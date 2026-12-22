@@ -89,11 +89,22 @@ const navigateInApp = (page: Page, url: string) =>
   );
 
 type TPortal = {
+  /** The id of the key the files were issued with. */
+  issuerId: string;
   files: EncryptedFilesHandlerHandle;
   pins: RecoveryKeyHandlerHandle;
   requests: string[];
   issued: Map<number, string>;
 };
+
+/** The key the portal has after a change; the settings name the one before it. */
+const changedKey = async (formerId: string, phraseMayBeKnown: boolean) => ({
+  id: crypto.randomUUID(),
+  publicKey: pub(await generateIdentityKeyPair()),
+  state: "active",
+  createdOn: "2026-12-01T10:00:00.0000000Z",
+  formerKeys: [{ id: formerId, phraseMayBeKnown }],
+});
 
 /**
  * A portal with an active recovery key and one private room of Alice whose
@@ -103,15 +114,22 @@ const servePortal = async (
   page: Page,
   mockRequest: WorkerFixture,
   baseUrl: string,
-  options: { canCreate?: boolean; pinnedElsewhere?: boolean; stranger?: boolean } = {},
+  options: {
+    canCreate?: boolean;
+    pinnedElsewhere?: boolean;
+    stranger?: boolean;
+    /** The key was changed since the files were issued. */
+    changed?: boolean;
+  } = {},
 ): Promise<TPortal> => {
   const recovery = await generateIdentityKeyPair();
   const recoveryKey = { id: crypto.randomUUID(), publicKey: pub(recovery), state: "active" };
+  const current = options.changed ? await changedKey(recoveryKey.id, false) : recoveryKey;
   const pins: { current: RecoveryKeyHandlerHandle | null } = { current: null };
   mockRequest.use(
-    filesSettingsHandler(TEST_PORT, { recoveryKey } as never),
+    filesSettingsHandler(TEST_PORT, { recoveryKey: current } as never),
     ...recoveryKeyHandlers(TEST_PORT, {
-      existing: recoveryKey as never,
+      existing: current as never,
       userId: TEST_USER_ID,
       handle: pins,
     }),
@@ -214,10 +232,16 @@ const servePortal = async (
     { id: "alice-1", userId: ALICE_ID, publicKey: pub(alice), privateKeyEnc: "" },
     { id: "member-1", userId: TEST_USER_ID, publicKey: memberPublicKey, privateKeyEnc: "" },
   ]);
-  files.current!.setRecoveryKey({ id: recoveryKey.id, state: "active" });
+  files.current!.setRecoveryKey({ id: current.id, state: "active" });
   if (options.canCreate === false) files.current!.setCallerMayCreate(false);
 
-  return { files: files.current!, pins: pins.current!, requests, issued };
+  return {
+    issuerId: recoveryKey.id,
+    files: files.current!,
+    pins: pins.current!,
+    requests,
+    issued,
+  };
 };
 
 /** Files whose entry of the member is no longer the one the organization issued. */
@@ -249,6 +273,11 @@ const title = (page: Page, id: number) =>
 
 const trustDialog = (page: Page) =>
   page.getByRole("dialog", { name: "Trust the organization key?" });
+
+const requestAgain = (page: Page) =>
+  page
+    .getByTestId("request_access_again")
+    .getByRole("button", { name: "Request access again" });
 
 const reloadAndUnlock = async (page: Page) => {
   await page.reload();
@@ -369,6 +398,62 @@ test.describe("Files the organization returned to a member", () => {
 
     await expect.poll(() => replaced(portal), { timeout: 20000 }).toEqual(FILE_IDS);
     await expect(title(page, STRANGER_FILE_ID)).toHaveCount(0);
+  });
+
+  test("A former key on a device without its pin: no dialog, and access is asked for again", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    const portal = await servePortal(page, mockRequest, baseUrl, { changed: true });
+    await expect(page.getByText(FIRST_SIGHT)).toBeVisible({ timeout: 15000 });
+
+    await openRoom(page);
+
+    await expect(requestAgain(page)).toHaveCount(FILE_IDS.length, { timeout: 20000 });
+    await expect(trustDialog(page)).toHaveCount(0);
+    for (const id of FILE_IDS) await expect(title(page, id)).toHaveCount(0);
+    expect(writes(portal)).toEqual([]);
+  });
+
+  test("A marked former key: files the user opened before stay closed, and access is asked for again", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    test.slow();
+    // A member who may only read keeps the issued entries.
+    const portal = await servePortal(page, mockRequest, baseUrl, { canCreate: false });
+    await expect(page.getByText(FIRST_SIGHT)).toBeVisible({ timeout: 15000 });
+    await openRoom(page);
+    await trustIssued(page);
+    for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
+
+    const changed = await changedKey(portal.issuerId, true);
+    portal.files.setRecoveryKey({ id: changed.id, state: "active" });
+    const reopen = async (recoveryKey: object) => {
+      mockRequest.use(filesSettingsHandler(TEST_PORT, { recoveryKey } as never));
+      // The names this tab opened go, so that the files are read again.
+      await page.evaluate(() => sessionStorage.clear());
+      await reloadAndUnlock(page);
+      const changeDialog = page.getByRole("dialog", { name: "Recovery key changed" });
+      await expect(changeDialog).toBeVisible({ timeout: 20000 });
+      await expect(changeDialog.getByText(/^Created on /)).toBeVisible();
+      await changeDialog.getByRole("button", { name: "Don't trust" }).click();
+      await expect(requestAgain(page)).toHaveCount(FILE_IDS.length, { timeout: 20000 });
+      for (const id of FILE_IDS) await expect(title(page, id)).toHaveCount(0);
+      await expect(trustDialog(page)).toHaveCount(0);
+    };
+    await reopen(changed);
+    // The device keeps the mark that later settings do not carry.
+    await reopen({ ...changed, formerKeys: undefined });
+
+    await requestAgain(page).first().click();
+    const dialog = page.getByRole("dialog", { name: "Request access again" });
+    await dialog.getByRole("button", { name: "Request access again" }).click();
+    await expect(requestAgain(page)).toHaveCount(FILE_IDS.length - 1);
+    expect(portal.requests.filter((r) => r.startsWith("DELETE "))).toHaveLength(1);
   });
 
   test("A member who may only read opens issued files with no error and no notice", async ({

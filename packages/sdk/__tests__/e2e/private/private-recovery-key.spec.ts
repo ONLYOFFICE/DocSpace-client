@@ -83,6 +83,7 @@ const ROOM_TITLE = "Recovery Room";
 const SECOND_ROOM_ID = 7102;
 const SECOND_ROOM_TITLE = "Second Recovery Room";
 const ALICE_ID = "11111111-1111-1111-1111-111111111111";
+const FORMER_KEY_ID = "0e0e0e0e-0000-4000-8000-000000000001";
 const FILE_ID = 8201;
 const SECOND_FILE_ID = 8202;
 // The client's notice, coverage dialog and change dialog; the SDK's second
@@ -119,7 +120,8 @@ type TPortal = {
  * A portal with an active recovery key and two private rooms of the user,
  * each holding a file Alice encrypted for herself and the user. With
  * `allowedInClient` the user's record already says existing files are allowed.
- * With `formerSenderKey` the files come from a key of Alice nobody lists.
+ * With `formerSenderKey` the files come from a key of Alice nobody lists, with
+ * `issuedByMarkedKey` from a former recovery key whose words may be known.
  */
 const servePortal = async (
   mockBoth: TMockBoth,
@@ -127,13 +129,21 @@ const servePortal = async (
   {
     allowedInClient = false,
     formerSenderKey = false,
-  }: { allowedInClient?: boolean; formerSenderKey?: boolean } = {},
+    issuedByMarkedKey = false,
+  }: {
+    allowedInClient?: boolean;
+    formerSenderKey?: boolean;
+    issuedByMarkedKey?: boolean;
+  } = {},
 ): Promise<TPortal> => {
   const recoveryPair = await generateIdentityKeyPair();
   const recoveryKey = {
     id: crypto.randomUUID(),
     publicKey: arrayBufferToBase64(recoveryPair.publicKey.buffer as ArrayBuffer),
     state: "active",
+    ...(issuedByMarkedKey && {
+      formerKeys: [{ id: FORMER_KEY_ID, phraseMayBeKnown: true }],
+    }),
   };
   const alice = await generateIdentityKeyPair();
   const aliceKey = {
@@ -153,8 +163,9 @@ const servePortal = async (
       encrypted: true,
       fileKeys: await wrapDekForRecipients({
         dek,
-        senderIdentity: formerSenderKey ? await generateIdentityKeyPair() : alice,
-        senderUserId: ALICE_ID,
+        senderIdentity:
+          formerSenderKey || issuedByMarkedKey ? await generateIdentityKeyPair() : alice,
+        senderUserId: issuedByMarkedKey ? FORMER_KEY_ID : ALICE_ID,
         recipients: [
           aliceKey,
           { userId: FIXTURE_USER_ID, publicKey: FIXTURE_IDENTITY.publicKey },
@@ -346,6 +357,26 @@ test.describe("(private) — the recovery key of the organization", () => {
     await expect(action).toHaveCount(0);
     expect(removals()).toEqual([`/${API_PREFIX}/files/${FILE_ID}/access/own`]);
     expect(entriesFor(portal.room, FILE_ID, FIXTURE_USER_ID)).toBe(0);
+  });
+
+  test("A file issued with a former key whose words may be known", async ({
+    page,
+    baseUrl,
+    port,
+    mockBoth,
+  }) => {
+    const portal = await servePortal(mockBoth, port, { issuedByMarkedKey: true });
+    await page.goto(`${baseUrl}${PRIVATE_LIST}/${ROOM_ID}${OPT_IN}`);
+    await uploadOne(page);
+
+    await expect(
+      page
+        .getByTestId("request_access_again")
+        .getByRole("button", { name: "Request access again" }),
+    ).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText(`file-${FILE_ID}.txt`)).toHaveCount(0);
+    await expect(page.getByText(CLIENT_DIALOGS)).toHaveCount(0);
+    expect(entriesFor(portal.room, FILE_ID, FIXTURE_USER_ID)).toBe(1);
   });
 
   test("The open room only, after the decision in the client", async ({

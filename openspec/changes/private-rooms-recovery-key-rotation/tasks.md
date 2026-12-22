@@ -32,7 +32,7 @@ How the work is checked in this stage:
 - [x] 3.3 A marked former key opens nothing, and the device keeps the mark. Verify: `UT room-file-access-tofu.test.ts`, `UT tofu-store.test.ts`. Red: a confirmed pin of a marked key; settings that lost the mark
 - [x] 3.4 Common:RequestAccessAgain for an entry issued with a former key that cannot be opened, in the client and in the SDK. Verify: `UT PrivateRoomReplacedKeyNotice.test.tsx`, `UT EncryptionShell.test.tsx`
 - [x] 3.5 The date next to the fingerprint in the tab, Keys management, the change dialog and the dialog about an issued file. Verify: `UT RecoveryKeyBlock.test.tsx`, `UT RecoveryKeyTrust.test.tsx`, `UT organizationKeyTab.test.tsx`; locales
-- [ ] 3.6 E2E of the group: `private-room-recovery-key.spec.ts`, `private-room-organization-files.spec.ts` with a file of a marked former key, and the recovery spec of the SDK. Verify: Docker; then ask for the push
+- [x] 3.6 E2E of the group: `private-room-recovery-key.spec.ts`, `private-room-organization-files.spec.ts` with a file of a marked former key, and the recovery spec of the SDK. Verify: Docker; then ask for the push
 
 ## 4. The change of the key
 

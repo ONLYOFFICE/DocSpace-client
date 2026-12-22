@@ -147,6 +147,8 @@ const newRecoveryKey = async () => {
 
 const fingerprint = (page: Page) =>
   page.getByTestId("organization_key_fingerprint");
+const createdOn = (page: Page) =>
+  page.getByTestId("recovery_key_created_on");
 
 /** Passes the three steps of the panel; returns the words shown. */
 const passPanel = async (
@@ -277,7 +279,7 @@ test.describe("Organization key tab", () => {
     await expectScreenshot(
       page,
       ["desktop", "organization-key", "recovery-admin.png"],
-      { mask: [fingerprint(page)] },
+      { mask: [fingerprint(page), createdOn(page)] },
     );
   });
 
@@ -325,7 +327,7 @@ test.describe("Organization key tab", () => {
     );
 
     await expectScreenshot(page, ["desktop", "organization-key", "owner.png"], {
-      mask: [fingerprint(page)],
+      mask: [fingerprint(page), createdOn(page)],
     });
   });
 

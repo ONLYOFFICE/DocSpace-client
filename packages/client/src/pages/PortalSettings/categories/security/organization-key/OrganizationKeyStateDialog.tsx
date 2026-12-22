@@ -36,11 +36,13 @@
 import { useTranslation } from "react-i18next";
 
 import {
+  deleteFormerRecoveryKeyWraps,
   deleteRecoveryKey,
   disableRecoveryKey,
   enableRecoveryKey,
 } from "@docspace/shared/api/privacy";
 import { answerOf, passwordRefusalOf } from "@docspace/shared/services/encryption/recovery-key-errors";
+import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
@@ -48,21 +50,28 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import { CallerPasswordDialog } from "./OrganizationKeyCommon";
 
-export type TKeyStateAction = "disable" | "enable" | "delete";
+export type TKeyStateAction = "disable" | "enable" | "delete" | "deleteFormer";
 
 /** In seconds, for a server that does not name its own in the files settings. */
 const DEFAULT_DELETION_DELAY = 7 * 24 * 60 * 60;
 
 // Spec: private-rooms/key-management, "A recovery administrator disables the organization key"
 // Spec: private-rooms/key-management, "The portal owner enables or deletes a disabled key"
+// Spec: private-rooms/key-management, "The portal owner deletes the entries of the former key"
 export const OrganizationKeyStateDialog = ({
   action,
   keyId,
+  formerKeyFiles,
+  isUnchecked,
   onTooLate,
   onClose,
 }: {
   action: TKeyStateAction;
   keyId: string;
+  /** The files with an entry for the former key only. */
+  formerKeyFiles?: number;
+  /** No full check of the current key was recorded. */
+  isUnchecked?: boolean;
   /** The key cannot be enabled any more, whatever the clock of the device says. */
   onTooLate: () => void;
   onClose: () => void;
@@ -87,6 +96,10 @@ export const OrganizationKeyStateDialog = ({
       title: t("Common:OrganizationKeyDeleteNow"),
       text: t("Common:OrganizationKeyDeleteNowText"),
     },
+    deleteFormer: {
+      title: t("Common:OrganizationKeyFormerDelete"),
+      text: t("Common:OrganizationKeyFormerDeleteText"),
+    },
   }[action];
 
   return (
@@ -105,7 +118,8 @@ export const OrganizationKeyStateDialog = ({
         try {
           if (action === "disable") await disableRecoveryKey(keyId, passwordHash);
           else if (action === "enable") await enableRecoveryKey(keyId, passwordHash);
-          else await deleteRecoveryKey(keyId, passwordHash);
+          else if (action === "delete") await deleteRecoveryKey(keyId, passwordHash);
+          else await deleteFormerRecoveryKeyWraps(keyId, passwordHash);
           await filesSettingsStore.refreshRecoveryKey();
         } catch (error) {
           const refusal = passwordRefusalOf(error);
@@ -126,6 +140,15 @@ export const OrganizationKeyStateDialog = ({
         return null;
       }}
       onClose={onClose}
-    />
+    >
+      {action === "deleteFormer" && formerKeyFiles ? (
+        <Text as="p" dataTestId="organization_key_former_delete_left">
+          {t("Common:OrganizationKeyFormerDeleteLeft", { count: formerKeyFiles })}
+        </Text>
+      ) : null}
+      {action === "deleteFormer" && isUnchecked ? (
+        <Text as="p">{t("Common:OrganizationKeyFormerDeleteUnchecked")}</Text>
+      ) : null}
+    </CallerPasswordDialog>
   );
 };

@@ -164,6 +164,7 @@ export type TPasswordRefusal = "refused" | "blocked" | null;
 export const CallerPasswordDialog = ({
   title,
   text,
+  children,
   label,
   submitLabel,
   testIds,
@@ -172,6 +173,8 @@ export const CallerPasswordDialog = ({
 }: {
   title: string;
   text: ReactNode;
+  /** Between the text and the field. */
+  children?: ReactNode;
   label: string;
   submitLabel: string;
   testIds: { dialog: string; field: string; submit: string; cancel: string };
@@ -216,6 +219,7 @@ export const CallerPasswordDialog = ({
       <ModalDialog.Body>
         <div className={styles.dialogBody}>
           <Text as="p">{text}</Text>
+          {children}
           <FieldContainer
             labelVisible
             labelText={label}

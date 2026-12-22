@@ -70,6 +70,9 @@ const OrganizationKey = () => {
   const [tooLateFor, setTooLateFor] = useState<string | null>(null);
   // Of the key they were counted for: a number from before a change says nothing after it.
   const [left, setLeft] = useState<{ keyId: string; files?: number } | null>(null);
+  const [check, setCheck] = useState<{ keyId: string; verifiedOn?: string } | null>(null);
+  const files = left?.keyId === activeRecoveryKey?.id ? left?.files : undefined;
+  const isCheckRead = !!check && check.keyId === activeRecoveryKey?.id;
   const formerKey = canManage ? recoveryKey?.formerKey : undefined;
 
   return (
@@ -107,8 +110,10 @@ const OrganizationKey = () => {
             formerKey={formerKey}
             currentKey={activeRecoveryKey}
             userId={userStore.user.id}
-            files={left?.keyId === activeRecoveryKey.id ? left?.files : undefined}
+            files={files}
             isOwner={isOwner}
+            canDelete={files !== undefined && isCheckRead}
+            onDelete={() => setChange({ action: "deleteFormer", keyId: formerKey.id })}
           />
         ) : null}
         {!fingerprint && canManage ? (
@@ -167,7 +172,8 @@ const OrganizationKey = () => {
       {activeRecoveryKey && canManage ? (
         <OrganizationKeyRooms
           key={activeRecoveryKey.id}
-          onFormerKeyFiles={(files) => setLeft({ keyId: activeRecoveryKey.id, files })}
+          onFormerKeyFiles={(read) => setLeft({ keyId: activeRecoveryKey.id, files: read })}
+          onVerifiedOn={(verifiedOn) => setCheck({ keyId: activeRecoveryKey.id, verifiedOn })}
         />
       ) : null}
       {panel ? (
@@ -176,6 +182,8 @@ const OrganizationKey = () => {
       {change ? (
         <OrganizationKeyStateDialog
           {...change}
+          formerKeyFiles={files}
+          isUnchecked={isCheckRead && !check.verifiedOn}
           onTooLate={() => setTooLateFor(change.keyId)}
           onClose={() => setChange(null)}
         />

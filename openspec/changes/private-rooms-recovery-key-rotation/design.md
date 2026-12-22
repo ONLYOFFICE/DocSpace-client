@@ -233,7 +233,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyCarryOverStop | Stop carrying over |
 | OrganizationKeyFormerDelete | Delete former stored keys |
 | OrganizationKeyFormerDeleteText | The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone. |
-| OrganizationKeyFormerDeleteLeft | {{count}} files are prepared with the former key only. They will no longer be prepared for recovery. |
+| OrganizationKeyFormerDeleteLeft | Files prepared with the former key only: {{count}}. They will no longer be prepared for recovery. |
 | OrganizationKeyFormerDeleteUnchecked | The files prepared with the new key have not been checked since the change. |
 | OrganizationKeyIssuedTitle | Returned files that rest on a former key |
 | OrganizationKeyIssuedText | These files open on the devices where the user trusted the former key. Return access again so that they open on new devices too. |

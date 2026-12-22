@@ -55,6 +55,8 @@ export const OrganizationKeyChange = ({
   userId,
   files,
   isOwner,
+  canDelete,
+  onDelete,
 }: {
   formerKey: NonNullable<TRecoveryKey["formerKey"]>;
   currentKey: PublishedRecoveryKey & { fingerprint: string };
@@ -62,6 +64,9 @@ export const OrganizationKeyChange = ({
   /** The files with an entry for the former key only; undefined while their number is not known. */
   files?: number;
   isOwner: boolean;
+  /** What the dialog of the deletion names is known. */
+  canDelete: boolean;
+  onDelete: () => void;
 }) => {
   const { t, i18n } = useTranslation(["Common"]);
   const { publicKey, changedOn } = formerKey;
@@ -110,14 +115,28 @@ export const OrganizationKeyChange = ({
         )}
         <Text lineHeight="20px">{t("Common:OrganizationKeyChangeBlocks")}</Text>
       </div>
-      {files === 0 ? null : (
-        <Button
-          size={ButtonSize.small}
-          label={t("Common:OrganizationKeyCarryOver")}
-          testId="organization_key_carry_over"
-          scale={false}
-          onClick={() => setIsCarrying(true)}
-        />
+      {files === 0 && !isOwner ? null : (
+        <div className={styles.actions}>
+          {files === 0 ? null : (
+            <Button
+              size={ButtonSize.small}
+              label={t("Common:OrganizationKeyCarryOver")}
+              testId="organization_key_carry_over"
+              scale={false}
+              onClick={() => setIsCarrying(true)}
+            />
+          )}
+          {isOwner ? (
+            <Button
+              size={ButtonSize.small}
+              label={t("Common:OrganizationKeyFormerDelete")}
+              testId="organization_key_former_delete"
+              scale={false}
+              isDisabled={!canDelete}
+              onClick={onDelete}
+            />
+          ) : null}
+        </div>
       )}
       {isCarrying ? (
         <OrganizationKeyCarryOver

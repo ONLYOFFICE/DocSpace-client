@@ -484,6 +484,17 @@ describe("Existing files are covered only after one confirmation", () => {
     expect((await recordOnServer())?.decision).toBe("declined");
   });
 
+  it("Changed key accepted with the question not answered", async () => {
+    await pinOnDevice(KEY_A, { noticeShown: true });
+    await writeRecord(KEY_A);
+    await resolveFor(KEY_B);
+
+    const state = await acceptChangedRecoveryKey(owner, KEY_B);
+
+    expect(state).toMatchObject({ decision: "none", askDecision: true });
+    expect(getTrustedRecoveryKey()).toEqual(KEY_B);
+  });
+
   it("Changed key accepted with no record", async () => {
     await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
     await resolveFor(KEY_B);

@@ -638,6 +638,41 @@ describe("The loop over rooms", () => {
     });
   });
 
+  describe("A key changed without the former words is covered by the members", () => {
+    const NEW_KEY = {
+      id: "66666666-6666-4666-8666-666666666666",
+      publicKey: btoa("changed".padEnd(32, ".")),
+    };
+
+    it("Member who allowed existing files", async () => {
+      env.trusted = NEW_KEY;
+      // The report is by the current key: a file with an entry for the former key only is in it.
+      const left = roomsWith({ 10: [1, 2], 20: [3] });
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("done");
+
+      expect(Array.from(left.values())).toEqual([[], []]);
+      const written = env.write.mock.calls.flatMap(([items]) =>
+        (items as Array<{ keys: ServerAccessKeyDto[] }>).flatMap((item) => item.keys),
+      );
+      expect(written).toHaveLength(3);
+      expect(new Set(written.map((entry) => entry.userId))).toEqual(new Set([NEW_KEY.id]));
+    });
+
+    it.each([
+      ["refused the new key or did not answer", null, "allowed"],
+      ["declined existing files", NEW_KEY, "declined"],
+      ["was not asked about existing files yet", NEW_KEY, "none"],
+    ])("Member who %s", async (_name, trusted, decision) => {
+      env.trusted = trusted;
+      env.state = { recordRead: true, decision };
+      roomsWith({ 10: [1] });
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("not-allowed");
+      expect(env.log).toEqual([]);
+    });
+  });
+
   describe("Existing files are covered by a pass in the background", () => {
     it("Rooms covered without being opened", async () => {
       const left = roomsWith({ 10: [1, 2], 20: [3] });

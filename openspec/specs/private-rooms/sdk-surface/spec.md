@@ -958,7 +958,8 @@ In version 4.1 the SDK SHALL redirect `/sdk/private`, `/sdk/private/[roomId]` an
 - **THEN** the redirect allows framing by the portal's own origin alone, as the private pages do
 
 ### Requirement: SDK shows nothing about the recovery key
-The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the notice, the decision about existing files, the acceptance of a changed key and the trust of an issued file belong to the client. It SHALL open a file key issued by the organization by the device's confirmed pin only and SHALL NOT replace or remove an entry of the user. Its one text change is the second wording of texts it already shows.
+
+The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the notice, the decision about existing files, the acceptance of a changed key and the trust of an issued file belong to the client. It SHALL open a file key issued by the organization by the device's confirmed pin only and SHALL NOT replace or remove an entry of the user unasked. Its one text change is the second wording of texts it already shows.
 
 #### Scenario: First sight in the SDK
 - **WHEN** a user whose browser has no pin and no record meets the recovery key in the SDK
@@ -995,6 +996,10 @@ The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of t
 #### Scenario: Portal settings of the organization key
 - **WHEN** the SDK is embedded by a host on a portal with a recovery key
 - **THEN** it offers no list of recovery administrators, no list of the rooms of the portal and no check of the files prepared for recovery
+
+#### Scenario: Key disabled while the SDK is open
+- **WHEN** the recovery key is disabled while a room is open in the SDK
+- **THEN** files uploaded from then on get no entry for the key, the pass stops, issued files the user confirmed go on opening, and nothing is shown
 
 ### Requirement: SDK writes the entry for a trusted recovery key without an interface
 The SDK SHALL take the recovery key from the files settings its private pages are rendered with, SHALL decide trust on the same pin and the same record as the client, and SHALL add the entry for a trusted recovery key on upload, creation and copy. While a changed key waits for the user it SHALL write no entry for that key, until the user accepted the change in the client.
@@ -1033,3 +1038,15 @@ The SDK SHALL run the pass over existing files for the private room that is open
 #### Scenario: Client tab runs the pass
 - **WHEN** a tab of the client holds the lock of the pass
 - **THEN** the SDK sends no request of the pass
+
+### Requirement: A user of the SDK asks for access to a file again
+
+The SDK SHALL offer for a file whose own entry does not open the action Common:RequestAccessAgain and its dialog as the client does, by the same rules, and SHALL send no request that removes an entry without the confirmation.
+
+#### Scenario: Confirmed in the SDK
+- **WHEN** the user confirms the dialog in the SDK
+- **THEN** one request removes the user's own entry of that file
+
+#### Scenario: Not confirmed in the SDK
+- **WHEN** the user closes the dialog
+- **THEN** no request is sent

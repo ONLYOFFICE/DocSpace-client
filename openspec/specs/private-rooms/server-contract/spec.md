@@ -1255,7 +1255,8 @@ The server SHALL answer the read of a link of a private item with no value in id
 - **THEN** the answer names the item by id, title and type
 
 ### Requirement: The files settings carry the recovery key of the portal
-The server SHALL include in the answer of the files settings request the recovery key of the portal, with its id, its 32-byte public key and its state, for a signed-in user, a guest included, of a self-hosted portal that has one. It SHALL leave the field out when the portal has no recovery key, on SaaS, and for a visitor of an external link, so that their answer is what it was. It SHALL NOT return a fingerprint, a private key or a secret.
+
+The server SHALL include in the answer of the files settings request the recovery key of the portal, with its id, its 32-byte public key and its state, active or disabled, for a signed-in user, a guest included, of a self-hosted portal that has one. It SHALL leave the field out when the portal has no recovery key or its key was deleted, on SaaS, and for a visitor of an external link. It SHALL NOT return a fingerprint, a private key or a secret.
 
 #### Scenario: Portal with a recovery key
 - **WHEN** a signed-in user of a self-hosted portal with an active recovery key reads the files settings
@@ -1272,6 +1273,14 @@ The server SHALL include in the answer of the files settings request the recover
 #### Scenario: Visitor of an external link
 - **WHEN** the files settings are read with the key of an external link and no session
 - **THEN** the answer has no recovery key field
+
+#### Scenario: Disabled key
+- **WHEN** the key is disabled and a recovery administrator, and then a user, read the files settings
+- **THEN** both answers carry the disabled state, and only the first names who disabled it, when, and the date of the deletion
+
+#### Scenario: Words checked
+- **WHEN** the words were checked
+- **THEN** the answer of a recovery administrator carries the time, and that of a user does not
 
 ### Requirement: The recovery key is created from its public half by the owner or a recovery administrator
 The server SHALL create the recovery key of a self-hosted portal from a 32-byte X25519 public key sent by the portal owner or a recovery administrator, SHALL assign it an id that names no user, group, link or stored file-key entry, and SHALL answer 201 with the key as the files settings carry it. It SHALL take no private key and no secret, SHALL refuse a public key with which the X25519 exchange gives an all-zero result, and SHALL create nothing otherwise.
@@ -1395,7 +1404,8 @@ The server SHALL take the file-key entries of several files with numeric ids in 
 - **THEN** the item of that file carries a refusal with status 500, which a client may send again later, and the other files are stored
 
 ### Requirement: The caller's own file keys of several files are read in one request
-The server SHALL answer a request on a self-hosted portal that names several files with numeric ids with one item per file: the wrapped file keys stored for the caller in the shape of the read for one file, or the refusal of a file the caller cannot read. It SHALL NOT return a wrap stored for another recipient, the recovery key included.
+
+The server SHALL answer a request on a self-hosted portal that names several files with numeric ids with one item per file: the wrapped file keys stored for the caller in the shape of the read for one file with the address of the file's content, or the refusal of a file the caller cannot read. It SHALL NOT return a wrap stored for another recipient, the recovery key included.
 
 #### Scenario: Own keys of several files
 - **WHEN** a member requests the keys of three files the member can read
@@ -1498,11 +1508,12 @@ The server SHALL report, to a member who may create in an active private room of
 - **WHEN** the id names no room
 - **THEN** the server answers 404
 
-### Requirement: The coverage of the portal is summarised for its owner
-The server SHALL answer the owner of a self-hosted portal with the number of encrypted files of private rooms and the number of those without an entry for the active recovery key, for the portal and, page by page, for each room that has such files, with the room's id and title, whether it is archived, the id of its owner and whether that owner was removed. It SHALL NOT return a file id, a key or a wrap.
+### Requirement: The coverage of the portal is summarised for recovery administrators
+
+The server SHALL answer a recovery administrator of a self-hosted portal with the number of encrypted files of private rooms, of those without an entry for the active recovery key and of those whose entry is not older than the last check, for the portal and, page by page, for each room that has such files, with the room's id and title, whether it is archived, the id of its owner and whether that owner was removed. It SHALL NOT return a file id, a key or a wrap.
 
 #### Scenario: Portal with uncovered files
-- **WHEN** the owner asks for the summary
+- **WHEN** the owner or a listed recovery administrator asks for the summary
 - **THEN** the totals count every private room, and the list holds only rooms with uncovered files, each with its id and its title
 
 #### Scenario: After a pass
@@ -1510,12 +1521,20 @@ The server SHALL answer the owner of a self-hosted portal with the number of enc
 - **THEN** the number of uncovered files is the number of files no such member holds a key for
 
 #### Scenario: Summary for somebody else or on SaaS
-- **WHEN** anybody but the portal owner asks, or the request is sent on a SaaS portal
+- **WHEN** anybody but a recovery administrator asks, or the request is sent on a SaaS portal
 - **THEN** the server answers 403
 
 #### Scenario: Summary without a recovery key
 - **WHEN** the owner asks on a portal without a recovery key
 - **THEN** the server answers 404
+
+#### Scenario: Never checked
+- **WHEN** no check of the current key was recorded
+- **THEN** every file with an entry counts as not checked
+
+#### Scenario: Entry stored in the second of the check
+- **WHEN** an entry was stored in the same second as the last check
+- **THEN** its file counts as not checked
 
 ### Requirement: A user's pin record of the recovery key is stored as an opaque value
 The server SHALL store for a signed-in user of a self-hosted portal one value the user's browser sends, as base64 of at most 1024 bytes, and SHALL return it to that user only, whether or not the portal has a recovery key and whether or not the private rooms application is on. It SHALL NOT interpret the value, SHALL answer an empty object when none is stored, and SHALL remove it with the user's settings when the user is removed.
@@ -1627,7 +1646,8 @@ The server SHALL carry, inside the recovery key of the files settings, a boolean
 - **THEN** the settings are those of a portal without a recovery key before this change
 
 ### Requirement: The recovery key and the list are changed with the caller's password
-The server SHALL create or replace the recovery key of a portal, and SHALL change the list of recovery administrators, only when the request carries the hash of the password of the caller's own account as the sign-in sends it, and the hash is that account's. It SHALL refuse a missing hash with one answer and a wrong password, also of a caller who signs in through SSO or LDAP and has set no password of the portal, with another, and SHALL store nothing in either case.
+
+The server SHALL create, replace, disable, enable or delete the recovery key of a portal, and SHALL change the list of recovery administrators, only when the request carries the hash of the password of the caller's own account as the sign-in sends it, and the hash is that account's. It SHALL refuse a missing hash with one answer and a wrong password, also of a caller who signs in through SSO or LDAP and has set no password of the portal, with another, and SHALL store nothing in either case.
 
 #### Scenario: Password correct
 - **WHEN** the portal owner or a recovery administrator creates or replaces the key with the hash of the own account's password
@@ -1649,12 +1669,17 @@ The server SHALL create or replace the recovery key of a portal, and SHALL chang
 - **WHEN** the list is written with the hash of the caller's password
 - **THEN** the server stores it, and without the hash or with a wrong one it refuses the write and the stored list is unchanged
 
+#### Scenario: Attempts from several addresses
+- **WHEN** the caller sends wrong passwords from several addresses
+- **THEN** they count together
+
 ### Requirement: A recovery administrator reads what a user needs returned
+
 The server SHALL give a recovery administrator, for a user of the portal: the private rooms of the user that have files that need access, with their titles, the number of files that need access and the number of those that have an entry for the recovery key; the ids of such files of one room, page by page in ascending order; and the public keys of the user with their ids. A file needs access when the user holds no file-key entry made for a key of the user's current set.
 
 #### Scenario: Rooms of a user
 - **WHEN** a recovery administrator asks for the rooms of a user who replaced the personal key
-- **THEN** every room the user can read that is not archived and has files that need access is named with its two counts
+- **THEN** every room the user can read, archived ones with their mark included, that has files that need access is named with its two counts
 
 #### Scenario: Files of a room
 - **WHEN** a recovery administrator asks for the files of one of those rooms after an id
@@ -1666,7 +1691,7 @@ The server SHALL give a recovery administrator, for a user of the portal: the pr
 
 #### Scenario: Archived room
 - **WHEN** the room is archived
-- **THEN** the server refuses the request for its files
+- **THEN** the server answers for its files as for any other room
 
 ### Requirement: A recovery administrator is given the organization's entries of a user's files
 The server SHALL give a recovery administrator the entries stored for the recovery key of the files of one room named in a request, at most 200 files, only when the named user may read the room, and only for files that still need access; any other file named SHALL be left out of the answer, and SHALL record each such request in the audit trail with the administrator, the user and the files. It SHALL NOT give an entry stored for any other recipient.
@@ -1692,6 +1717,7 @@ The server SHALL give a recovery administrator the entries stored for the recove
 - **THEN** the audit trail holds one event for the request, and the history of the room and of the files holds none
 
 ### Requirement: A recovery administrator stores file keys for a user
+
 The server SHALL store the file-key entries a recovery administrator sends for a user and one room, one entry per file and at most 200 per request, each for an encrypted file of a room the user may read and under a key id of the user's current set, and SHALL answer per element. It SHALL answer 409 for a file that needs no access. It SHALL record each request in the audit trail, SHALL NOT raise the event of a member writing file keys and SHALL announce nothing to the user.
 
 #### Scenario: Entries stored
@@ -1713,6 +1739,18 @@ The server SHALL store the file-key entries a recovery administrator sends for a
 #### Scenario: No announcement
 - **WHEN** entries were stored for a user whose page is open
 - **THEN** no socket event about them reaches that page
+
+#### Scenario: File without an entry for the recovery key
+- **WHEN** an element names a file of the room that has no entry for the recovery key
+- **THEN** that element is refused with 404 and the others are stored
+
+#### Scenario: Archived room
+- **WHEN** the room is archived and the user is its member
+- **THEN** the entries are stored
+
+#### Scenario: User removed meanwhile
+- **WHEN** the user is removed from the room while the request is handled
+- **THEN** the elements are refused with 403 and the user holds none of the entries
 
 ### Requirement: Routes of a recovery administrator are refused to everybody else
 The server SHALL refuse every route of a recovery administrator on a SaaS portal and to a caller who is neither the portal owner nor a listed DocSpace administrator, and every such route but those of the list and the creation of the key while the private rooms application is off or the portal has no active recovery key. Being a member of the room SHALL NOT be needed and SHALL NOT be enough. Every such route SHALL accept a browser session only.
@@ -1798,7 +1836,8 @@ The server SHALL give a recovery administrator, with each key pair a user holds 
 - **THEN** the answer lets the client choose the pair the user's own client chooses
 
 ### Requirement: A recovery administrator lists the private rooms of the portal
-The server SHALL give a recovery administrator of a portal with an active recovery key the private rooms of the portal in pages by keyset, in ascending order of the room id: for each the id, the title, the owner, whether the owner is disabled or removed, whether it is archived, and the numbers of its encrypted files and of those without an entry for the recovery key. The answer SHALL carry once the number of private rooms and the time of the last finished check, and no file, member or entry.
+
+The server SHALL give a recovery administrator of a portal with an active recovery key the private rooms of the portal in pages by keyset, in ascending order of the room id: for each the id, the title, the owner, whether the owner is disabled or removed, whether it is archived, and the numbers of its encrypted, uncovered and not checked files. The answer SHALL carry once the number of private rooms and the time of the last finished check, and no file, member or entry.
 
 #### Scenario: Room of an acting owner
 - **WHEN** a recovery administrator who is no member reads the list
@@ -1859,8 +1898,9 @@ The server SHALL let a recovery administrator add one active user who holds a pe
 - **WHEN** the server refuses a person without a personal key, a guest, an archived room or a member
 - **THEN** each refusal can be told from the others by the answer
 
-### Requirement: A recovery administrator assigns an owner to a private room whose owner is gone
-The server SHALL let a recovery administrator make a member of the room the owner of a private room, archived or not, only while the present owner is disabled or removed, and only when that member already holds the file keys of every file of the room that has an entry for the recovery key. It SHALL write an entry into the history of the room and record the action in the audit trail.
+### Requirement: A recovery administrator assigns an owner to a private room
+
+The server SHALL let a recovery administrator make a member of the room the owner of a private room, archived or not, whether or not the present owner is active, and only when that member already holds the file keys of every file of the room that has an entry for the recovery key. It SHALL write an entry into the history of the room and record the action in the audit trail.
 
 #### Scenario: Owner assigned
 - **WHEN** the owner of the room was removed and the named member holds the file keys
@@ -1871,8 +1911,8 @@ The server SHALL let a recovery administrator make a member of the room the owne
 - **THEN** the member becomes the owner, and the room stays archived
 
 #### Scenario: Acting owner
-- **WHEN** the present owner of the room is an active user
-- **THEN** the server answers 422
+- **WHEN** the present owner of the room is an active user and the named member holds the file keys
+- **THEN** the member becomes the owner, and the former owner becomes a room manager and gets an email
 
 #### Scenario: Candidate who is a guest or a user
 - **WHEN** the named member is a guest or of the user type, whatever their role in the room
@@ -1894,8 +1934,13 @@ The server SHALL let a recovery administrator make a member of the room the owne
 - **WHEN** a recovery administrator who is no member of a room asks for its members
 - **THEN** no route of a recovery administrator gives them
 
+#### Scenario: Present owner named
+- **WHEN** the named user is the present owner
+- **THEN** the server answers 200 and changes nothing
+
 ### Requirement: A recovery administrator reads the entries of the recovery key of a room
-The server SHALL give a recovery administrator the entries stored for the recovery key of the files of one private room, in pages in ascending order of the file id, each with the id of the user who wrote it. It SHALL give no entry stored for a user or a link, and SHALL record nothing in the audit trail for the read.
+
+The server SHALL give a recovery administrator the entries stored for the recovery key of the files of one private room, in pages in ascending order of the file id, each with the id of the user who wrote it. It SHALL give no entry stored for a user or a link, and SHALL record each page with entries in the audit trail before it answers.
 
 #### Scenario: Page of entries
 - **WHEN** a recovery administrator asks for the entries of a room after a file id
@@ -1907,7 +1952,7 @@ The server SHALL give a recovery administrator the entries stored for the recove
 
 #### Scenario: Audit
 - **WHEN** entries were read
-- **THEN** no audit record is written for the read
+- **THEN** one audit record names the caller, the room and the files of the page, and an empty page leaves none
 
 ### Requirement: A recovery administrator reads the header bytes of files that have an entry
 The server SHALL give a recovery administrator the first 4096 bytes of each named file of one private room, as base64, for at most 50 files per call and only for files that have an entry for the recovery key, and SHALL record each call in the audit trail with the room and the files.
@@ -1965,3 +2010,55 @@ The server SHALL store, in UTC, the time of a finished check a recovery administ
 #### Scenario: Never checked
 - **WHEN** no check was reported
 - **THEN** no time is given
+
+### Requirement: The recovery key is disabled, enabled and deleted
+
+The server SHALL disable an active recovery key for a recovery administrator, and enable or delete a disabled one for the portal owner alone, each with the id of the key and the hash of the caller's password. It SHALL answer 409 for another id or a state the call does not fit, and 409 to enabling once the deletion date has come. A deletion SHALL remove every entry of the key before it answers 204.
+
+#### Scenario: Disabled
+- **WHEN** a listed recovery administrator disables the key
+- **THEN** the answer carries the disabled state and a deletion date 7 days later
+
+#### Scenario: Enabled by somebody else
+- **WHEN** a listed recovery administrator enables or deletes the key
+- **THEN** the server answers 403 and changes nothing
+
+#### Scenario: Deleted
+- **WHEN** the owner deletes the disabled key
+- **THEN** no entry of the key is stored when the answer comes, the settings carry no key, and a new one can be created
+
+#### Scenario: Key not disabled
+- **WHEN** the owner deletes an active key
+- **THEN** the server answers 409 and removes nothing
+
+#### Scenario: SaaS
+- **WHEN** any of the three is sent on a SaaS portal
+- **THEN** the server answers 403
+
+#### Scenario: New key before the end
+- **WHEN** a public key is sent to create or replace while the key is disabled
+- **THEN** the server answers 409
+
+### Requirement: A disabled recovery key takes and gives no entry
+
+The server SHALL store no entry for a disabled recovery key, SHALL name its id among the skipped recipients, and SHALL answer 404 on every route that needs an active key. It SHALL go on giving users the entries issued with the key earlier.
+
+#### Scenario: Upload while the key is disabled
+- **WHEN** a file-key write names the disabled key next to a member
+- **THEN** the member's entry is stored and the id of the key is among the skipped
+
+#### Scenario: Rooms, summary, recovery
+- **WHEN** a recovery administrator asks for the rooms, the summary or the files of a user
+- **THEN** the server answers 404
+
+### Requirement: The time the words were checked is stored for the portal
+
+The server SHALL store, in UTC, the time a recovery administrator reports that the words of the key with the named id were checked, SHALL answer 409 for an id that is not the current key's, and SHALL give the time to recovery administrators in the files settings. It SHALL take no word.
+
+#### Scenario: Time recorded
+- **WHEN** a recovery administrator reports a check
+- **THEN** the time is stored and the settings carry it
+
+#### Scenario: Key that is not current
+- **WHEN** the report names a replaced key
+- **THEN** the server answers 409 and stores nothing

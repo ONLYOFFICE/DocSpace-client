@@ -1706,6 +1706,7 @@ The system SHALL pass every brand and product name into the texts about the reco
 - **THEN** every text is the one rendered before this change
 
 ### Requirement: Portal settings hold a tab for the organization key on a self-hosted portal
+
 The system SHALL show a tab (Common:OrganizationKeyTab) in the Security category of the portal settings only on a self-hosted portal with the private rooms application on: to the portal owner and to a recovery administrator always, and to another DocSpace administrator only while the files settings carry an active recovery key. Its address and its node of the settings tree SHALL follow the same rule; anybody else who opens the address SHALL be sent to the first tab of the category.
 
 #### Scenario: Owner without a key
@@ -1728,7 +1729,12 @@ The system SHALL show a tab (Common:OrganizationKeyTab) in the Security category
 - **WHEN** a DocSpace administrator who is neither the owner nor named in the list opens the address of the tab on a portal without a recovery key
 - **THEN** the first tab of the category is shown and no request names a recovery administrator
 
+#### Scenario: Disabled key
+- **WHEN** the key of the portal is disabled
+- **THEN** the tab is shown to the portal owner and to recovery administrators, and to nobody else
+
 ### Requirement: The organization key is created in three steps with the caller's password
+
 The system SHALL let the portal owner and every recovery administrator create the recovery key, in three steps: the 24 words with the fingerprint (Common:OrganizationKeyWordsTitle), some of the words typed back (Common:OrganizationKeyConfirmTitle), and the password of the caller's account (Common:OrganizationKeyPasswordTitle), sent hashed as the sign-in form sends it. The panel SHALL keep the words through a refused password and drop them and the password after the registration.
 
 #### Scenario: Key created
@@ -1767,6 +1773,18 @@ The system SHALL let the portal owner and every recovery administrator create th
 - **WHEN** a DocSpace administrator the list does not name opens the tab
 - **THEN** no action that creates a key is shown
 
+#### Scenario: Replacement impossible
+- **WHEN** the panel of the replacement opens while a file is prepared with the current key
+- **THEN** Common:OrganizationKeyReplaceRefused is shown, and no words are made or shown
+
+#### Scenario: Files prepared after the panel opened
+- **WHEN** the server refuses the replacement at the last step because a file was prepared meanwhile
+- **THEN** the panel says so and closes, and the words are dropped
+
+#### Scenario: Key created by somebody else
+- **WHEN** another administrator creates a key while the panel is open, or the server answers that one exists
+- **THEN** Common:OrganizationKeyCreatedByOther is shown, the panel closes, and the tab shows that key
+
 ### Requirement: The tab shows the fingerprint and the recovery administrators
 The system SHALL show to the portal owner and to recovery administrators, with or without a key, the list of recovery administrators (Common:OrganizationKeyAdminsTitle) with the portal owner first, marked Common:OrganizationKeyAdminsOwnerFixed and not removable, and, with an active key, the fingerprint of the key. Only DocSpace administrators SHALL be offered for the list. Common:OrganizationKeyAdminsRightsText SHALL say what the listed may do and that the list does not replace the words.
 
@@ -1799,7 +1817,8 @@ The system SHALL show to the portal owner and to recovery administrators, with o
 - **THEN** that tab stops showing the list and its actions without a reload and shows no error
 
 ### Requirement: The secret can be checked in the tab
-The system SHALL offer the action Common:OrganizationKeyCheckSecret to the portal owner and to recovery administrators: the 24 words typed into a dialog are compared with the published key in the browser, and the result is shown as Common:OrganizationKeyCheckMatch, Common:OrganizationKeyCheckOtherKey or the message of the recovery phrase input for words that are no phrase. The check SHALL send nothing and keep nothing: the words SHALL leave the state of the page as soon as they were checked.
+
+The system SHALL offer Common:OrganizationKeyCheckSecret to recovery administrators: the 24 words typed into a dialog are compared with the published key in the browser, and the result is Common:OrganizationKeyCheckMatch, Common:OrganizationKeyCheckOtherKey or the message of the recovery phrase input for words that are no phrase. The words SHALL never be sent and SHALL leave the state of the page once checked. A match SHALL be reported by the id of the key alone.
 
 #### Scenario: Words of the key
 - **WHEN** the words of the organization key are typed
@@ -1810,12 +1829,16 @@ The system SHALL offer the action Common:OrganizationKeyCheckSecret to the porta
 - **THEN** Common:OrganizationKeyCheckOtherKey is shown
 
 #### Scenario: No request
-- **WHEN** any words are checked
+- **WHEN** words that are no phrase, or the words of another key, are checked
 - **THEN** no request is sent
 
 #### Scenario: Words after the check
 - **WHEN** the result of a check is shown while the tab stays open
 - **THEN** no state of the tab or of its closed dialog holds the words
+
+#### Scenario: Request after a match
+- **WHEN** the words of the key are checked
+- **THEN** one request is sent, with the id of the key and no word
 
 ### Requirement: A key without wraps is replaced from the tab
 The system SHALL offer the action Common:OrganizationKeyReplace to the portal owner and to recovery administrators, with the same three steps as the creation and the same refusal of the password. When the server refuses the replacement because files are prepared for recovery with the key, it SHALL show Common:OrganizationKeyReplaceRefused and keep the key.
@@ -1832,15 +1855,9 @@ The system SHALL offer the action Common:OrganizationKeyReplace to the portal ow
 - **WHEN** the server refuses the password as wrong
 - **THEN** the key is unchanged, Common:OrganizationKeyPasswordWrong is shown, and the same words can be sent with another password
 
-### Requirement: The tab offers no way to switch the key off
-The system SHALL NOT offer, in the tab of the organization key, a way to switch the recovery key off, a replacement of a key that files are prepared for, a summary of the coverage of the portal or a reminder to check the secret. The counts of each room in the section of the rooms are no such summary.
-
-#### Scenario: Tab with an active key
-- **WHEN** the owner opens the tab on a portal with an active key
-- **THEN** its actions are the check of the secret, the replacement, the change of the list, the actions of the rooms and the check of the files prepared for recovery, and nothing else
-
 ### Requirement: A recovery administrator starts a recovery from the accounts list
-The system SHALL add the entry Common:RestoreAccess to the menu of an active user in the accounts list only when the recovery key of the files settings is active and says that the caller is a recovery administrator, and never for the caller's own row. It SHALL NOT send a request to learn whether the caller is one.
+
+The system SHALL add the entry Common:RestoreAccess to the menu of an active user in the accounts list only when the recovery key of the files settings is active and says that the caller is a recovery administrator, the caller's own row included. It SHALL NOT send a request to learn whether the caller is one.
 
 #### Scenario: Recovery administrator
 - **WHEN** a caller whom the files settings name a recovery administrator opens the menu of another active user
@@ -1854,8 +1871,13 @@ The system SHALL add the entry Common:RestoreAccess to the menu of an active use
 - **WHEN** any caller opens the accounts list, with or without a recovery key
 - **THEN** no request names a recovery administrator
 
+#### Scenario: Own row
+- **WHEN** a recovery administrator opens the menu of their own row
+- **THEN** the entry is shown, and the recovery runs as for any other user
+
 ### Requirement: The recovery dialog shows the fingerprint of the user's active key before the words
-The system SHALL open a recovery with a step that shows the fingerprint of the user's active key only, the text Common:RestoreAccessKeyText and the box Common:RestoreAccessFingerprintCompared, not ticked. The step of the words SHALL be unavailable until the administrator ticked the box. A user who has no key or no file to return SHALL end the dialog at that step with Common:RestoreAccessNothing.
+
+The system SHALL open a recovery with a step that shows the fingerprint of the user's active key only, the text Common:RestoreAccessKeyText and the box Common:RestoreAccessFingerprintCompared, not ticked. The step of the words SHALL be unavailable until the administrator ticked the box. The step SHALL also name the files that can be returned and those that cannot. A user who has no key, and one with no file to return, SHALL end the dialog there, each with a text of its own.
 
 #### Scenario: User with a new key
 - **WHEN** the dialog opens for a user who has set up a new key
@@ -1877,6 +1899,14 @@ The system SHALL open a recovery with a step that shows the fingerprint of the u
 - **WHEN** the user has no file that needs access and has an entry for the recovery key
 - **THEN** Common:RestoreAccessNothing is shown and the words are not asked for
 
+#### Scenario: User without a key
+- **WHEN** the user holds no personal key
+- **THEN** Common:RestoreAccessNoUserKey is shown and the words are not asked for
+
+#### Scenario: Files that cannot be returned
+- **WHEN** some files of the user have no entry for the recovery key
+- **THEN** Common:RestoreAccessNotPrepared names their number before the words are asked for
+
 ### Requirement: The words of the organization key are typed once per recovery
 The system SHALL ask for the 24 words once per recovery, in an input that counts the words and names a word that is no recovery word, as the input of the personal recovery phrase. Words that do not belong to the published key SHALL be answered with Common:RestoreAccessWrongWords and SHALL start nothing.
 
@@ -1889,6 +1919,7 @@ The system SHALL ask for the 24 words once per recovery, in an input that counts
 - **THEN** Common:RestoreAccessWrongWords is shown and no file is requested
 
 ### Requirement: A running recovery shows that the key is in memory and can be stopped
+
 The system SHALL show, for as long as the page holds the private half of the organization key, the block Common:RestoreAccessKeyInMemory, the progress Common:RestoreAccessProgress and the action Common:RestoreAccessStop. Stopping or closing the dialog SHALL end the recovery and remove the block.
 
 #### Scenario: Recovery running
@@ -1901,11 +1932,19 @@ The system SHALL show, for as long as the page holds the private half of the org
 
 #### Scenario: Ended
 - **WHEN** the recovery ends
-- **THEN** Common:RestoreAccessDone names the files returned, Common:RestoreAccessLeft those that could not be, and the block is gone
+- **THEN** Common:RestoreAccessDone names the files returned, Common:RestoreAccessLeft those that could not be, Common:RestoreAccessBadEntries those with a bad entry, Common:RestoreAccessUnchecked those that could not be checked, and the block is gone
 
 #### Scenario: Started again
 - **WHEN** the administrator opens the recovery of the same user after an interruption
 - **THEN** the words are asked for again and the progress starts from the files still to return
+
+#### Scenario: Ended with rooms left
+- **WHEN** some rooms could not be finished
+- **THEN** Common:RestoreAccessRoomsLeft names them, and the end is not shown as complete
+
+#### Scenario: Broken off
+- **WHEN** the key was disabled or the connection was lost during a recovery
+- **THEN** Common:RestoreAccessInterrupted is shown with the files returned so far
 
 ### Requirement: An issued file on a device without a confirmed pin is settled in one dialog
 The system SHALL raise the dialog Common:RecoveryKeyIssuedFileTitle in the client when a file key issued by the organization is read on a device whose pin of the recovery key is missing or not confirmed and no record of the user settles it, with the fingerprint of the key of the settings, Common:RecoveryKeyIssuedFileConfirmText and the actions to trust or not. It SHALL NOT answer on the user's behalf, and SHALL NOT be raised for a changed key.
@@ -1958,6 +1997,7 @@ The system SHALL show in the client one notice (Common:RecoveryKeyAccessReturned
 - **THEN** nothing happens on the user's page until a file with an issued entry is read
 
 ### Requirement: Texts that say access cannot be restored have a wording for a portal with a recovery key
+
 The system SHALL show every text that says a lost key, passphrase or recovery phrase leaves files closed for good in a second wording while the files settings the page holds carry an active recovery key: it names an administrator of the organization as the way to ask for access, and promises nothing. Otherwise it SHALL show the former text. Each second wording SHALL have its own key, chosen by a literal call, and name a brand or a product only through variables.
 
 #### Scenario: Each affected text
@@ -1979,6 +2019,10 @@ The system SHALL show every text that says a lost key, passphrase or recovery ph
 #### Scenario: Link visitor
 - **WHEN** one of these texts is shown to a visitor of an external link
 - **THEN** the former text is shown
+
+#### Scenario: What the second wording says
+- **WHEN** one of the second wordings is shown
+- **THEN** it says that an administrator may be able to return the access, and neither promises it nor names a time
 
 ### Requirement: Nothing of the organization key is offered in an OAuth frame
 The system SHALL NOT offer, inside a frame that signs in with an application token, the tab of the organization key, its address and its node of the settings tree, the entry Common:RestoreAccess of the accounts list, or any dialog of the key, of the rooms and of the check, and SHALL send no request of theirs there.
@@ -2042,6 +2086,7 @@ The system SHALL offer no way to add a person while the list holds four people b
 - **THEN** all six are shown, the action to add is unavailable, and removing is offered
 
 ### Requirement: The tab lists the private rooms of the portal to recovery administrators
+
 The system SHALL show to the portal owner and to recovery administrators of a portal with an active recovery key a section Common:Private that lists the private rooms of the portal in pages: the name, the owner, the marks Common:OrganizationKeyRoomOwnerGone and Common:OrganizationKeyRoomArchived, and the count Common:OrganizationKeyRoomFiles. It SHALL be neither shown nor requested for anybody else or without an active key.
 
 #### Scenario: Recovery administrator with a key
@@ -2076,7 +2121,12 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 - **WHEN** the server announces that entries for the recovery key were stored or deleted
 - **THEN** the rooms shown are read again with their counts, as after a dialog of a room
 
+#### Scenario: Files not checked
+- **WHEN** files of a room were prepared after the last check
+- **THEN** the row names their number
+
 ### Requirement: A recovery administrator adds a member to a private room from the tab
+
 The system SHALL offer on each room that is not archived the action Common:OrganizationKeyRoomAddMember: a person chosen among the active users who are no guests, a role the room offers the type of that person, and a confirmation whose text Common:OrganizationKeyRoomAddMemberText says that the acting owner of the room gets an email and that the history of the room gets an entry. A refusal of the server SHALL be shown and SHALL add nobody.
 
 #### Scenario: Member added
@@ -2101,7 +2151,7 @@ The system SHALL offer on each room that is not archived the action Common:Organ
 
 #### Scenario: Archived room
 - **WHEN** a room is archived
-- **THEN** the action is not offered, and Common:OrganizationKeyRoomArchivedRefused says why
+- **THEN** the action is not offered, Common:OrganizationKeyRoomArchivedRefused says why, and returning access to a present member is
 
 #### Scenario: Not confirmed
 - **WHEN** the administrator closes the confirmation
@@ -2130,8 +2180,9 @@ The system SHALL hand the file keys to the added member in the steps of a recove
 - **WHEN** the administrator adds to a room a person who is a member of it already
 - **THEN** the server's answer that the person is a member already leads to the hand-out for the files that person still lacks, and no second membership is made
 
-### Requirement: A recovery administrator assigns an owner to a room whose owner is gone
-The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on a room, archived or not, whose owner is disabled or removed, for a person chosen among the active DocSpace admins and room admins, with a confirmation (Common:OrganizationKeyRoomAssignOwnerText). When the server refuses a person who is no member or lacks file keys, it SHALL say so and offer the action that adds the person as a member and hands over the keys.
+### Requirement: A recovery administrator assigns an owner to a private room from the tab
+
+The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner on every private room, archived or not, for a person chosen among the active DocSpace admins and room admins, with a confirmation (Common:OrganizationKeyRoomAssignOwnerText). When the server refuses a person who is no member or lacks file keys, it SHALL say so and offer the action that adds the person as a member and hands over the keys.
 
 #### Scenario: Owner assigned
 - **WHEN** the administrator assigns a member who holds the keys of the files of the room
@@ -2150,12 +2201,20 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on 
 - **THEN** Common:OrganizationKeyRoomAssignOwnerNoKey is shown and the owner is unchanged
 
 #### Scenario: Room with an acting owner
-- **WHEN** the owner of a room is an active user
-- **THEN** the action is not offered
+- **WHEN** the owner of the room is an active user and the administrator chooses another person
+- **THEN** the confirmation says that the present owner becomes a room manager and gets an email (Common:OrganizationKeyRoomAssignOwnerActingText), and the row shows the new owner afterwards
 
 #### Scenario: Archived room whose owner is gone
 - **WHEN** an archived room has an owner who is disabled or removed
 - **THEN** the action is offered on it, and Common:OrganizationKeyRoomAddMember is not
+
+#### Scenario: Caller who is the acting owner
+- **WHEN** the caller owns the room and chooses another person
+- **THEN** the confirmation says that the caller becomes a room manager (Common:OrganizationKeyRoomAssignOwnerActingSelfText) and promises no email
+
+#### Scenario: Archived room, person who is no member
+- **WHEN** the server refuses the person for an archived room because they are no member
+- **THEN** Common:OrganizationKeyRoomArchivedRefused is shown, and no addition is offered
 
 #### Scenario: Users and guests are not offered as owners
 - **WHEN** the administrator chooses the new owner
@@ -2169,7 +2228,12 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner only on 
 - **WHEN** the administrator adds the person as a member, hands over the keys and assigns the owner again
 - **THEN** the person becomes the owner
 
+#### Scenario: The present owner is not offered
+- **WHEN** the administrator chooses the new owner
+- **THEN** the present owner is not among the people offered
+
 ### Requirement: The files prepared for recovery are checked from the tab
+
 The system SHALL offer to the portal owner and to recovery administrators of a portal with an active key the action Common:OrganizationKeyCheckWraps: the 24 words typed once, then a run over the rooms with the progress Common:OrganizationKeyCheckWrapsProgress, the block Common:RestoreAccessKeyInMemory and the action to stop. The tab SHALL show the time of the last full check (Common:OrganizationKeyCheckWrapsVerified) when the server names one.
 
 #### Scenario: Check started
@@ -2195,6 +2259,10 @@ The system SHALL offer to the portal owner and to recovery administrators of a p
 #### Scenario: Check that left rooms unread
 - **WHEN** a check ended without reading every room
 - **THEN** Common:OrganizationKeyCheckWrapsIncomplete is shown with the result, and the time of the last full check is unchanged
+
+#### Scenario: What the action says
+- **WHEN** the action is shown
+- **THEN** Common:OrganizationKeyCheckWrapsText says that reading the entries and the headers of the files is recorded in the audit trail
 
 ### Requirement: The result of the check names the bad entries and who wrote them
 The system SHALL show at the end of a check the number of entries that open (Common:OrganizationKeyCheckWrapsGood), of entries that do not (Common:OrganizationKeyCheckWrapsBad), of files that could not be checked (Common:OrganizationKeyCheckWrapsUnchecked), and, for the bad ones, each user who wrote them with a count (Common:OrganizationKeyCheckWrapsAuthor). It SHALL show no name of a file.
@@ -2241,3 +2309,175 @@ The system SHALL offer Common:OrganizationKeyCheckWrapsDelete only on a result t
 #### Scenario: Deletion refused for a room
 - **WHEN** the server refuses the deletion for one room for another reason than the password
 - **THEN** the entries of the other rooms are deleted, the number shown is the number deleted, and the entries of the refused room stay shown and offered for deletion
+
+### Requirement: The tab shows a disabled organization key and what can be done with it
+
+The system SHALL show in the tab, while the recovery key is disabled, who disabled it and when, the date its stored entries are deleted (Common:OrganizationKeyDisabledTitle, Common:OrganizationKeyDisabledText) and the fingerprint, and SHALL NOT offer to create or replace a key. The portal owner SHALL get the actions Common:OrganizationKeyEnable and Common:OrganizationKeyDeleteNow; a recovery administrator SHALL read that the owner decides.
+
+#### Scenario: Portal owner
+- **WHEN** the portal owner opens the tab while the key is disabled
+- **THEN** the block names the person, both dates and both actions
+
+#### Scenario: Recovery administrator
+- **WHEN** a listed recovery administrator opens it
+- **THEN** the block is shown with Common:OrganizationKeyDisabledOwnerDecides and without the actions
+
+#### Scenario: Administrator outside the list
+- **WHEN** a DocSpace administrator the list does not name opens the address of the tab while the key is disabled
+- **THEN** the first tab of the category is shown
+
+#### Scenario: Being deleted
+- **WHEN** the deletion date has come and the settings still carry the key
+- **THEN** Common:OrganizationKeyBeingDeleted is shown with no action, until the portal announces the change
+
+#### Scenario: Rooms, coverage and check
+- **WHEN** the key is disabled
+- **THEN** none of the three is shown or requested
+
+### Requirement: A recovery administrator disables the organization key
+
+The system SHALL offer the action Common:OrganizationKeyDisable to the portal owner and to recovery administrators while the key is active. Its dialog SHALL say that new files stop being prepared, that nobody's access can be returned meanwhile, on which date the stored entries are deleted and that only the owner can take it back, and SHALL ask for the password of the caller's account.
+
+#### Scenario: Disabled
+- **WHEN** the caller confirms with the right password
+- **THEN** one request is sent, and the tab shows the disabled key
+
+#### Scenario: Wrong password, and blocked attempts
+- **WHEN** the server refuses the password, or says that attempts are blocked
+- **THEN** Common:OrganizationKeyPasswordRefused or Common:OrganizationKeyPasswordBlocked is shown and the key stays active
+
+#### Scenario: Key changed meanwhile
+- **WHEN** the server answers that the key is another one or disabled already
+- **THEN** the settings are read again and the dialog closes with Common:OrganizationKeyStateChanged
+
+#### Scenario: Not confirmed
+- **WHEN** the caller closes the dialog
+- **THEN** no request is sent
+
+### Requirement: The portal owner enables or deletes a disabled key
+
+The system SHALL offer enabling and immediate deletion of a disabled key to the portal owner only, each in a dialog with the password of the owner's account. The dialog of the deletion SHALL say that every file prepared for recovery loses its entry for the organization, that this cannot be undone, and that a user opens the files returned to them earlier only on a device that knows the key.
+
+#### Scenario: Enabled
+- **WHEN** the owner confirms Common:OrganizationKeyEnable
+- **THEN** the tab shows the active key with the same fingerprint, and the files uploaded meanwhile are counted as not prepared
+
+#### Scenario: Deleted at once
+- **WHEN** the owner confirms Common:OrganizationKeyDeleteNow
+- **THEN** the dialog waits for the answer and closes, and the tab is that of a portal without a key, where a new one can be created
+
+#### Scenario: Deletion broken off
+- **WHEN** the request of the deletion fails or gets no answer
+- **THEN** the settings are read again, and the tab shows the state they carry
+
+#### Scenario: Too late to enable
+- **WHEN** the server answers that the deletion date has come
+- **THEN** Common:OrganizationKeyBeingDeleted is shown
+
+#### Scenario: Not confirmed
+- **WHEN** the owner closes either dialog
+- **THEN** no request is sent
+
+### Requirement: The tab shows how much of the portal is prepared for recovery
+
+The system SHALL show to recovery administrators of a portal with an active key how many encrypted files of private rooms there are, how many are prepared for recovery and how many of these were not checked since the last check (Common:OrganizationKeyCoverageTitle, Common:OrganizationKeyCoverageUnchecked), for the portal and for each room of the list. The numbers SHALL be read again when the portal announces a change of the entries.
+
+#### Scenario: Portal and rooms
+- **WHEN** a recovery administrator opens the tab
+- **THEN** the three numbers are shown for the portal and in each row of a room
+
+#### Scenario: Everything prepared and checked
+- **WHEN** no file is without an entry and none is unchecked
+- **THEN** the numbers alone are shown, with 0 files not checked, and no text says that every file can be recovered: a check may have found entries that do not open their files
+
+#### Scenario: Several announcements in a row
+- **WHEN** ten announcements arrive within a second
+- **THEN** the numbers are read again once
+
+#### Scenario: Summary refused
+- **WHEN** the request for the summary fails
+- **THEN** the rest of the tab is shown, with Common:OrganizationKeyCoverageFailed in the place of the numbers
+
+### Requirement: A member covers all files of their rooms from the tab
+
+The system SHALL offer to a caller with a personal key the action Common:OrganizationKeyCoverAll next to the numbers while files without an entry are left. The dialog of the decision about existing files asks first: confirming it SHALL allow them and start the pass, with its progress, over the private rooms where the caller may create. The other rooms with files not prepared, archived ones apart, SHALL be named with Common:OrganizationKeyCoverOthers, and no request that writes SHALL name them.
+
+#### Scenario: Started
+- **WHEN** a recovery administrator with an unlocked personal key, who declined existing files before, confirms the action
+- **THEN** the decision is recorded as allowed, the pass runs over their rooms and its progress is shown
+
+#### Scenario: Not confirmed
+- **WHEN** the caller closes or declines the dialog
+- **THEN** the recorded decision stays as it was and no pass starts
+
+#### Scenario: Personal key locked
+- **WHEN** the personal key is locked
+- **THEN** the unlock dialog is shown first, and nothing is written without it
+
+#### Scenario: Changed key waiting for its answer
+- **WHEN** the recovery key of the portal is not the one the caller trusts
+- **THEN** the dialog of the changed key is shown in the place of the question, and no pass starts
+
+#### Scenario: Rooms of others
+- **WHEN** rooms the caller cannot prepare have files not prepared
+- **THEN** those that are not archived are named with their owners, and no request of the pass names them
+
+#### Scenario: Pass runs in another tab
+- **WHEN** another tab of the browser holds the pass
+- **THEN** the action says that it runs already
+
+### Requirement: The tab reminds to check the words
+
+The system SHALL show Common:OrganizationKeyWordsReminder to recovery administrators when the settings name no time of a check, or one more than 180 days ago. A check that matches SHALL report the id of the key to the server and nothing of the words. The reminder SHALL block nothing.
+
+#### Scenario: Never checked
+- **WHEN** the settings carry no time of a check
+- **THEN** the reminder is shown with the action Common:OrganizationKeyCheckSecret
+
+#### Scenario: Checked
+- **WHEN** the words match
+- **THEN** the time is stored, and the reminder is gone without a reload
+
+#### Scenario: Half a year later
+- **WHEN** the last check was 181 days ago, and then 180
+- **THEN** the reminder is shown for the first and not for the second
+
+#### Scenario: Time not stored
+- **WHEN** the request that stores the time fails
+- **THEN** Common:OrganizationKeyCheckMatch is shown all the same, and the reminder stays
+
+### Requirement: The tab says what a restored backup keeps
+
+The system SHALL say in the tab, while the key is active, that after the portal was restored from a backup access can be returned only for files added after the restore (Common:OrganizationKeyBackupText): personal keys are not in a backup, so no member can prepare an older file again.
+
+#### Scenario: Active key
+- **WHEN** a recovery administrator opens the tab of an active key
+- **THEN** the text is shown
+
+#### Scenario: No key
+- **WHEN** the portal has no recovery key
+- **THEN** the text is not shown
+
+### Requirement: A user asks for access to a file again
+
+The system SHALL offer, for a file whose own entry does not open with the user's unlocked key, the action Common:RequestAccessAgain. Its dialog SHALL say that the entry is removed so that an administrator or a member can give the key again, and that another device of the user may still open the file. Only after the confirmation SHALL one request per file remove the user's own entry. It SHALL NOT be offered in an archived room or without an active recovery key.
+
+#### Scenario: Confirmed
+- **WHEN** the user confirms the dialog
+- **THEN** the entry is removed, and the file is among those a recovery administrator can return to the user
+
+#### Scenario: Not confirmed
+- **WHEN** the user closes the dialog
+- **THEN** no request is sent and the entry stays
+
+#### Scenario: Personal key locked
+- **WHEN** the personal key is locked
+- **THEN** the action is not offered
+
+#### Scenario: Archived room
+- **WHEN** the file is in an archived room
+- **THEN** the action is not offered
+
+#### Scenario: Refused
+- **WHEN** the server refuses the removal
+- **THEN** the file stays as it was and the refusal is shown

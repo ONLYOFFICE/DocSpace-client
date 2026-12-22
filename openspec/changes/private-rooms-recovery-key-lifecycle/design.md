@@ -34,9 +34,48 @@ Read on 2026-12-22; read again through CodeGraph in task 1.1.
 
 ### Server as asked
 
-The shapes are in "Shapes for the client" of the design of the server change.
-Task 2.1 replaces this paragraph with what the code holds, by controller action
-and DTO, at the commit the server team names.
+Read in the source at `248ae7edea` (branch `feature/private-rooms-organization-key`
+of the server: its groups 1, 2, 3 and 5). The routes are in
+`PrivacyRoomController`, the logic in `RecoveryKeyManager`.
+
+| Action | Route | Body and answer |
+|---|---|---|
+| `DisableRecoveryKey` | `PUT privacyroom/recoveryKey/disable` | `ChangeRecoveryKeyStateRequestDto { id, passwordHash }`; 200 `RecoveryKeyDto` |
+| `EnableRecoveryKey` | `PUT privacyroom/recoveryKey/enable` | the same |
+| `DeleteRecoveryKey` | `DELETE privacyroom/recoveryKey` | the same body; 204 |
+| `SetRecoveryKeyWordsChecked` | `PUT privacyroom/recoveryKey/words-checked` | `{ id }`; `RecoveryKeyWordsCheckedDto { id, wordsCheckedOn }` |
+
+- `RecoveryKeyDto` (the settings, the creation, the replacement, the change of the
+  state): `id`, `publicKey`, `state` (`active` or `disabled`), and for a recovery
+  administrator alone `isRecoveryAdmin`, `disabledBy`, `disabledOn`, `deletesOn`
+  while the key is disabled, and `wordsCheckedOn` once there is one.
+- Disabling is for the owner and a listed administrator, enabling and deleting for
+  the owner. The refusals of a change of the state, in order: 403 role or SaaS;
+  400 no `id`; 400 no `passwordHash`; 403 blocked or wrong password, each with its
+  `error.type`; 404 no key; 409 another `id`; 409 a state that does not fit, an
+  enabling from `deletesOn` on included. `deletesOn` is 7 days after `disabledOn`;
+  in the past it means that the deletion has not finished.
+- `words-checked`, in order: 403; 404 without an active key; 400 no `id`; 409
+  another `id`. Each stored change is announced by `s:change-recovery-key` with the
+  id and the state, the time of the words and of a check included, so the event may
+  name the state the client already knows.
+- While the key is disabled its id is among the skipped of a write, every route that
+  needs an active key answers 404, and `POST` and `PUT privacyroom/recoveryKey`
+  answer 409, for the same public key too.
+- `uncheckedFiles` is always in `RecoveryKeyCoverageDto`, its rooms and the rooms of
+  `RecoveryKeyRoomsDto`. An entry stored in the second of the check counts as not
+  checked. The summary is read by every recovery administrator.
+- `viewUrl` is in an item of `POST files/access/own` (`OwnFileKeysBatchDto`) that was
+  not refused.
+- `PUT recoveryKey/users/{userId}/rooms/{roomId}/access` answers 404 for a file
+  without an entry of the key, before it asks whether the file needs access.
+- `GET recoveryKey/rooms/{roomId}/wraps` leaves an audit event for a page with entries.
+
+In the server's delta only, and answered by the mocks from there until its groups 4
+and 7 land: the deletion (501 now), archived rooms on every recovery route but the
+addition of a member (403 now), `archived` in the rooms of a user
+(`RecoveryRoomDto`, declared and not filled), an owner for a room whose owner is
+active (422 now).
 
 ## Goals / Non-Goals
 

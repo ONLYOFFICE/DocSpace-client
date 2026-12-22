@@ -21,9 +21,9 @@ How the work is checked in this stage:
 - [x] 1.6 The comparison before a recovery and a hand-out writes (decisions 5 and 6), with the two counters in the dialog. Verify: `UT recovery-key-restore.test.ts`, `RestoreAccessDialog.test.tsx`; locales. Red: an entry with the key of another file
 - [x] 1.7 E2E of the group: `private-room-recovery-restore.spec.ts`, `private-room-recovery-key.spec.ts`, and `private-recovery-key.spec.ts` of the SDK. Verify: the three in Docker; then ask for the push
 
-## 2. Server contract (BLOCKED until the shapes are on the server branch)
+## 2. Server contract
 
-- [ ] 2.1 Update `../server`, run `codegraph sync` there, read the shapes at the commit the server team named, and write them into "Server as asked" with action and DTO; correct the server-contract delta where the code differs. Verify: the validation
+- [x] 2.1 Update `../server`, run `codegraph sync` there, read the shapes at the commit the server team named, and write them into "Server as asked" with action and DTO; correct the server-contract delta where the code differs. Verify: the validation
 - [ ] 2.2 Types and functions of `packages/shared/api` for the four routes and the new fields. Verify: `UT contract.test.ts`; TSC shared
 - [ ] 2.3 Mocks for them, and the changed answers: 409 while disabled, archived rooms, the assignment with an acting owner, 404 without an entry. Until the server's log entry for the logic they follow its delta and say so. Verify: TSC shared, client, sdk, login, management
 

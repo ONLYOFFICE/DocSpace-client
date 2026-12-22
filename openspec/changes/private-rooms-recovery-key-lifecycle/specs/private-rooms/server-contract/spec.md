@@ -84,7 +84,7 @@ The server SHALL include in the answer of the files settings request the recover
 
 ### Requirement: The coverage of the portal is summarised for recovery administrators
 
-The server SHALL answer a recovery administrator of a self-hosted portal with the number of encrypted files of private rooms the number of those without an entry for the active recovery key and of those whose entry is newer than the last check, for the portal and, page by page, for each room that has such files, with the room's id and title, whether it is archived, the id of its owner and whether that owner was removed. It SHALL NOT return a file id, a key or a wrap.
+The server SHALL answer a recovery administrator of a self-hosted portal with the number of encrypted files of private rooms, of those without an entry for the active recovery key and of those whose entry is not older than the last check, for the portal and, page by page, for each room that has such files, with the room's id and title, whether it is archived, the id of its owner and whether that owner was removed. It SHALL NOT return a file id, a key or a wrap.
 
 #### Scenario: Portal with uncovered files
 - **WHEN** the owner or a listed recovery administrator asks for the summary
@@ -105,6 +105,10 @@ The server SHALL answer a recovery administrator of a self-hosted portal with th
 #### Scenario: Never checked
 - **WHEN** no check of the current key was recorded
 - **THEN** every file with an entry counts as not checked
+
+#### Scenario: Entry stored in the second of the check
+- **WHEN** an entry was stored in the same second as the last check
+- **THEN** its file counts as not checked
 
 ### Requirement: A recovery administrator lists the private rooms of the portal
 

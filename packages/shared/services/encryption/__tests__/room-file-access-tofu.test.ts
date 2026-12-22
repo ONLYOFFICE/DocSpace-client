@@ -794,6 +794,36 @@ describe("A file key issued by the organization opens only with the pinned recov
     expect(tried).not.toContain(pubB64(listed));
   });
 
+  it("Key listed under the same id: a former key", async () => {
+    const listed = await generateIdentityKeyPair();
+    const onKeyChange = vi.fn<KeyMismatchResolver>(async () => "accept");
+    registerKeyMismatchHandler(onKeyChange);
+    const confirm = vi.fn(async () => true);
+    unregisterResolver = registerOrganizationKeyResolver(confirm);
+    noteRecoveryKeyOfSettings(
+      settingsKey(NEW_RECOVERY_ID, [{ id: RECOVERY_ID.toUpperCase(), phraseMayBeKnown: false }]),
+    );
+    vi.mocked(unwrapDEK).mockClear();
+
+    await expect(
+      open(await issue(listed), [{ userId: RECOVERY_ID, publicKey: pubB64(listed) }]),
+    ).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+
+    expect(unwrapDEK).not.toHaveBeenCalled();
+    expect(await getTofuStore(BOB_ID).readRecordOf(RECOVERY_ID)).toBeNull();
+    expect(onKeyChange).not.toHaveBeenCalled();
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("Former key the user confirmed", async () => {
+    await pinRecovery(recovery);
+    noteRecoveryKeyOfSettings(
+      settingsKey(NEW_RECOVERY_ID, [{ id: RECOVERY_ID, phraseMayBeKnown: false }]),
+    );
+
+    expect(await open(await issue(recovery))).toEqual(dek);
+  });
+
   it("Wrap of a key that is not pinned", async () => {
     await pinRecovery(recovery);
     const other = await generateIdentityKeyPair();

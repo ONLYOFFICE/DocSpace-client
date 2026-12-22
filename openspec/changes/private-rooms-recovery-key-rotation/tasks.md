@@ -28,7 +28,7 @@ How the work is checked in this stage:
 ## 3. Former keys and issued files
 
 - [x] 3.1 The former keys, their marks and the date of the key in `FilesSettingsStore` and in the settings the SDK and the editor read. Verify: `UT FilesSettingsStore.recoveryKey.test.ts`, `UT EncryptionShell.test.tsx`, `UT EncryptionProviderWrapper.recoveryKey.test.tsx`; TSC
-- [ ] 3.2 A former id is an id of the organization, never a peer (decision 7). Verify: `UT room-file-access-tofu.test.ts`. Red: a key the server lists under a former id
+- [x] 3.2 A former id is an id of the organization, never a peer (decision 7). Verify: `UT room-file-access-tofu.test.ts`. Red: a key the server lists under a former id
 - [ ] 3.3 A marked former key opens nothing, and the device keeps the mark. Verify: `UT room-file-access-tofu.test.ts`, `UT tofu-store.test.ts`. Red: a confirmed pin of a marked key; settings that lost the mark
 - [ ] 3.4 Common:RequestAccessAgain for an entry issued with a former key that cannot be opened, in the client and in the SDK. Verify: `UT PrivateRoomReplacedKeyNotice.test.tsx`, `UT EncryptionShell.test.tsx`
 - [ ] 3.5 The date next to the fingerprint in the tab, Keys management, the change dialog and the dialog about an issued file. Verify: `UT RecoveryKeyBlock.test.tsx`, `UT RecoveryKeyTrust.test.tsx`, `UT organizationKeyTab.test.tsx`; locales

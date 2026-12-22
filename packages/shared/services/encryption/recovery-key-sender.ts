@@ -128,12 +128,19 @@ export async function organizationKeyOf(
   const confirmedOf = (pin: TofuKeyEntry | null) =>
     pin?.origin === "confirmed" ? pin.publicKey : null;
   const pin = pinnedUnderId(record);
-  if (!pin && !sameKeyId(trustStateKeyId(), senderId) && !sameKeyId(settingsKey?.id, senderId)) {
+  const former = settingsKey?.formerKeys?.some((key) => sameKeyId(key.id, senderId));
+  if (
+    !pin &&
+    !former &&
+    !sameKeyId(trustStateKeyId(), senderId) &&
+    !sameKeyId(settingsKey?.id, senderId)
+  ) {
     return null;
   }
   if (!settingsKnown) throw new KeyCheckUnavailableError();
   const confirmed = confirmedOf(pin);
-  if (confirmed || !(await resolveOrganizationKey(senderId))) return { confirmed };
+  // Nobody is asked about a former key: only the current one can be confirmed.
+  if (confirmed || former || !(await resolveOrganizationKey(senderId))) return { confirmed };
   return {
     confirmed: confirmedOf(pinnedUnderId(await store.readRecordOf(RECOVERY_KEY_PIN_NAME))),
   };

@@ -290,7 +290,7 @@ describe("A member covers all files of their rooms from the tab", () => {
     expect(within(others).getByText("Room 20 (Ann & Co)")).toBeInTheDocument();
     expect(others).not.toHaveTextContent("Room 10");
     expect(others).not.toHaveTextContent("Room 30");
-    expect(loadPeople).toHaveBeenCalledWith(["owner-20"]);
+    await waitFor(() => expect(loadPeople).toHaveBeenCalledWith(["owner-20"]));
 
     await allow(user);
 

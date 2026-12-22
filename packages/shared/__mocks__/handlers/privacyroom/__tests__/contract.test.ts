@@ -3219,17 +3219,94 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
     expect((await deleteFormer(formerId)).status).toBe(404);
   });
 
-  it("Key named in a read (RecoveryKeyManager.DemandServed)", async () => {
-    expect((await call("GET", `${ROOM_URL}/wraps?keyId=${keyId}`)).status).toBe(200);
-    expect((await call("GET", `${ROOM_URL}/wraps?keyId=${formerId}`)).status).toBe(404);
+  const entryFor = (userId: string) => ({ userId, publicKeyId: userId, privateKeyEnc: "r" });
+
+  it("Key named in a read (RecoveryKeyManager.ServedKeyAsync, ../server at 45b6664005)", async () => {
+    filesHandle.current!.setFiles([751, 752].map((id) => ({ id, title: `${id}.docx`, encrypted: true })));
+    filesHandle.current!.setFileKeys(751, [entryFor(formerId)]);
+    filesHandle.current!.setFileKeys(752, [entryFor(formerId), entryFor(keyId)]);
+    const wrapsOf = async (id: string) =>
+      ((await call("GET", `${ROOM_URL}/wraps?keyId=${id}`)).body.response!.wraps as Array<{ fileId: number }>).map(
+        (wrap) => wrap.fileId,
+      );
+    const headersOf = async (id: string) =>
+      ((await call("POST", `${ROOM_URL}/headers`, { fileIds: [751, 752], keyId: id })).body
+        .response as unknown as Array<{ fileId: number }>).map((header) => header.fileId);
+
+    expect(await wrapsOf(keyId)).toEqual([752]);
+    expect(await headersOf(keyId)).toEqual([752]);
+    expect(await wrapsOf(formerId)).toEqual([751]);
+    expect(await headersOf(formerId)).toEqual([751]);
     expect((await call("GET", `${ROOM_URL}/wraps?keyId=one`)).status).toBe(400);
-    expect((await call("POST", `${ROOM_URL}/headers`, { fileIds: [751], keyId })).status).toBe(200);
+    expect((await call("GET", `${ROOM_URL}/wraps?keyId=${ADMIN}`)).status).toBe(404);
+
+    await deleteFormer(formerId);
+    expect((await call("GET", `${ROOM_URL}/wraps?keyId=${formerId}`)).status).toBe(404);
     expect((await call("POST", `${ROOM_URL}/headers`, { fileIds: [751], keyId: formerId })).status).toBe(404);
+  });
+
+  describe("Entries for the current key of a room (RecoveryKeyManager.SetRoomWrapsAsync, ../server at 45b6664005)", () => {
+    /** A value of the size and format of a version 3 wrap that names `maker`. */
+    const wrapOf = (maker: string) => {
+      const bytes = new Uint8Array(102);
+      bytes[4] = 3;
+      bytes.set(maker.replaceAll("-", "").match(/../g)!.map((byte) => Number.parseInt(byte, 16)), 38);
+      return btoa(String.fromCharCode(...Array.from(bytes)));
+    };
+    const put = (wraps: unknown, id: string | undefined = keyId) => call("PUT", `${ROOM_URL}/wraps`, { id, wraps });
+    const statuses = async (wraps: unknown) =>
+      ((await put(wraps)).body.response as unknown as Array<{ fileId: number; error?: { statusCode: number } }>).map(
+        (item) => [item.fileId, item.error?.statusCode ?? 200],
+      );
+
+    beforeEach(() => {
+      recoveryHandle.current!.setCaller(ADMIN);
+    });
+
+    it("Each item is decided on its own", async () => {
+      filesHandle.current!.setFiles([751, 752, 753, 754].map((id) => ({ id, title: `${id}.docx`, encrypted: true })));
+      filesHandle.current!.setFileKeys(751, [entryFor(formerId)]);
+      filesHandle.current!.setFileKeys(752, [entryFor(formerId), entryFor(keyId)]);
+      filesHandle.current!.setFileKeys(753, [entryFor(keyId)]);
+      filesHandle.current!.setFileKeys(754, [entryFor(formerId)]);
+      const wrap = wrapOf(ADMIN);
+
+      expect(
+        await statuses([
+          { fileId: 751, privateKeyEnc: wrap },
+          { fileId: 752, privateKeyEnc: wrap },
+          { fileId: 753, privateKeyEnc: wrap },
+          { fileId: 754, privateKeyEnc: wrapOf(BOB) },
+          { fileId: 999, privateKeyEnc: wrap },
+        ]),
+      ).toEqual([[751, 200], [752, 409], [753, 404], [754, 400], [999, 404]]);
+
+      expect(filesHandle.current!.getFile(751).fileKeys).toEqual([
+        entryFor(formerId),
+        { userId: keyId, publicKeyId: keyId, privateKeyEnc: wrap },
+      ]);
+      expect(recoveryHandle.current!.getAudit().at(-1)).toMatchObject({
+        action: "RecoveryKeyRoomWrapsStored",
+        fileIds: [751],
+      });
+    });
+
+    it("Request refused as a whole", async () => {
+      const item = { fileId: 751, privateKeyEnc: wrapOf(ADMIN) };
+      expect((await put([item], "")).status).toBe(400);
+      expect((await put(undefined)).status).toBe(400);
+      expect((await put([item, item])).status).toBe(400);
+      expect((await put([null])).status).toBe(400);
+      expect((await put(Array.from({ length: 201 }, (_, i) => ({ ...item, fileId: i + 1 })))).status).toBe(400);
+      expect((await put([item], formerId)).status).toBe(409);
+      recoveryHandle.current!.setCaller(BOB);
+      expect((await put([item])).status).toBe(403);
+      expect(recipients()).toEqual([CALLER, formerId]);
+    });
   });
 
   it("Calls whose logic the server has not yet (CustomHttpException 501)", async () => {
     const calls: Array<[string, string, unknown?]> = [
-      ["PUT", `${ROOM_URL}/wraps`, { id: keyId, wraps: [] }],
       ["GET", "/former/users"],
     ];
     for (const [method, path, body] of calls) {

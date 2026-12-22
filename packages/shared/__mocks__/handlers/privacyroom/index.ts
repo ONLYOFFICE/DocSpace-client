@@ -975,14 +975,23 @@ export const recoveryKeyHandlers = (
     if (coverage.archived && !allowArchived) return { refusal: errorResponse(403, "The room is archived") };
     return { room, coverage };
   };
+  const isCurrent = (keyId: string | null | undefined) =>
+    !keyId || keyId.toLowerCase() === key!.id.toLowerCase();
   /**
-   * RecoveryKeyManager.DemandServed (../server at 734a416413): 404 for a read that names another key than the current one.
-   * The server does not read by the id of the former key yet.
+   * RecoveryKeyManager.ServedKeyAsync (../server at 45b6664005): a read names the current key, or the former one while
+   * the change is open; 404 for any other.
    */
   const servedRefusal = (keyId: string | null | undefined) =>
-    keyId && keyId.toLowerCase() !== key!.id.toLowerCase()
-      ? errorResponse(404, "The key has no wraps to read")
-      : null;
+    isCurrent(keyId) || openChange()?.id.toLowerCase() === keyId!.toLowerCase()
+      ? null
+      : errorResponse(404, "The key has no wraps to read");
+  /** The entries of the served key; those of the former one only of files without an entry for the current key. */
+  const servedEntries = (room: ReturnType<typeof roomsOfPort>[number], keyId: string | null | undefined) => {
+    const current = room.recoveryEntries(key!.id);
+    if (isCurrent(keyId)) return current;
+    const covered = new Set(current.map((entry) => entry.fileId));
+    return room.recoveryEntries(keyId!).filter((entry) => !covered.has(entry.fileId));
+  };
   const roomLinkOf = (roomId: number) => `${BASE_URL}:${port}/rooms/shared/filter?folder=${roomId}`;
   /**
    * The roles an editing room offers a user (FileSecurity.AvailableRoomAccesses: Read, RoomManager, Editing,
@@ -1166,10 +1175,10 @@ export const recoveryKeyHandlers = (
      * Mirrors PrivacyRoomController.GetRecoveryKeyRoomWraps (HttpGet
      * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyRoomWrapsDto, shape at
      * RecoveryKeyManager.GetRoomWrapsAsync, ../server at 9671a42ea6 and
-     * dc50717df0, the optional `keyId` at 734a416413):
+     * dc50717df0, the optional `keyId` at 45b6664005):
      * `afterFileId` from 0 and `count` from 1 to 200 (200 when left out,
      * GetRecoveryKeyRoomWrapsRequestDto.MaxCount), else 400 from the model
-     * validation; the key checks and the room; then the entries stored for the recovery key only, ascending
+     * validation; the key checks and the room; then the entries stored for the served key only (servedEntries), ascending
      * by file id, after `afterFileId`, each with `makerId`, the user id at
      * bytes 38 to 53 of the wrap (EMPTY_GUID for a value that is no version
      * 3 wrap). A page that holds an entry is one audit event with the room
@@ -1192,7 +1201,7 @@ export const recoveryKeyHandlers = (
       if (refused) return refused;
       const found = successionRoom(roomId, true);
       if (found.refusal) return found.refusal;
-      const next = found.room.recoveryEntries(key!.id).filter((entry) => entry.fileId > after);
+      const next = servedEntries(found.room, keyId).filter((entry) => entry.fileId > after);
       const page = next.slice(0, count);
       if (page.length > 0) {
         const fileIds = page.map((entry) => entry.fileId);
@@ -1229,7 +1238,7 @@ export const recoveryKeyHandlers = (
       if (found.refusal) return found.refusal;
       const ids = fileIdsOf(body?.fileIds, 50);
       if (!ids) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
-      const withEntry = new Set(found.room.recoveryEntries(key!.id).map((entry) => entry.fileId));
+      const withEntry = new Set(servedEntries(found.room, body?.keyId).map((entry) => entry.fileId));
       const given = ids.filter((id) => withEntry.has(id)).sort((a, b) => a - b);
       if (given.length > 0) {
         audit.push({ action: "RecoveryKeyHeadersRead", userId: caller ?? "", roomId, fileIds: given });
@@ -1244,15 +1253,57 @@ export const recoveryKeyHandlers = (
 
     /**
      * Mirrors PrivacyRoomController.SetRecoveryKeyRoomWraps (HttpPut
-     * "recoveryKey/rooms/{roomId}/wraps", ../server at 734a416413): 403 on
-     * SaaS and for a caller who is no recovery administrator; then 501, the
-     * logic is not there yet.
+     * "recoveryKey/rooms/{roomId}/wraps", RecoveryAccessWrittenDto per item ->
+     * RecoveryKeyManager.SetRoomWrapsAsync, ../server at 45b6664005): the key
+     * checks and the room; 400 for a missing id, then for no list, more than
+     * RecoveryWriteRule.MaxItems (200) items, an empty item or a file named
+     * twice; 409 for another id than that of the current key. An item is 404
+     * for no encrypted file of the room or one without an entry for the key
+     * replaced last, 409 for one with an entry for both keys, 400 for a value
+     * that is no version 3 wrap made by the caller, 500 for a store that
+     * failed. The entries of the former key stay, and a request that stores one
+     * is one audit event. The socket events it sends are not modelled.
      */
     http.put(`${url}/rooms/:roomId(\\d+)/wraps`, async ({ request, params }) => {
-      const body = await request.json().catch(() => null);
-      requests.push({ method: "PUT", url: `${url}/rooms/${params.roomId}/wraps`, body });
-      if (opts.isSaas || !isRecoveryAdmin()) return errorResponse(403, "Access denied");
-      return errorResponse(501, "The operation is not available yet");
+      const roomId = Number(params.roomId);
+      const body = (await request.json().catch(() => null)) as {
+        id?: string;
+        wraps?: Array<{ fileId: number; privateKeyEnc: string } | null>;
+      } | null;
+      requests.push({ method: "PUT", url: `${url}/rooms/${roomId}/wraps`, body });
+      const refused = successionRefusal();
+      if (refused) return refused;
+      const found = successionRoom(roomId, true);
+      if (found.refusal) return found.refusal;
+      if (!body?.id) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'keyId')");
+      const wraps = body.wraps;
+      const fileIds = fileIdsOf(wraps?.map((wrap) => wrap?.fileId), 200);
+      if (!wraps || fileIds?.length !== wraps.length) {
+        return errorResponse(400, "Value does not fall within the expected range. (Parameter 'wraps')");
+      }
+      if (!isCurrent(body.id)) {
+        return errorResponse(409, "The id is not the id of the current recovery key");
+      }
+      const idsWith = (keyId: string | undefined) =>
+        new Set((keyId ? found.room.recoveryEntries(keyId) : []).map((entry) => entry.fileId));
+      const former = idsWith(lastFormerId());
+      const covered = idsWith(key!.id);
+      const answer = wraps.map((wrap) => {
+        const { fileId, privateKeyEnc } = wrap!;
+        const itemError = (statusCode: number, message: string) => ({ fileId, error: { statusCode, message } });
+        if (!former.has(fileId)) return itemError(404, "The required file was not found");
+        if (covered.has(fileId)) return itemError(409, "The file has a wrap for the current recovery key");
+        if (recoveryWrapMakerOf(privateKeyEnc) !== caller?.toLowerCase()) {
+          return itemError(400, "privateKeyEnc is no wrap for the recovery key made by the caller");
+        }
+        const outcome = found.room.storeForUser(fileId, { userId: key!.id, publicKeyId: key!.id, privateKeyEnc });
+        return outcome === "stored" ? { fileId } : itemError(500, "The wrap could not be stored. Try again later.");
+      });
+      const stored = answer.filter((item) => !("error" in item)).map((item) => item.fileId);
+      if (stored.length > 0) {
+        audit.push({ action: "RecoveryKeyRoomWrapsStored", userId: caller ?? "", roomId, fileIds: stored });
+      }
+      return okResponse(answer);
     }),
 
     /**

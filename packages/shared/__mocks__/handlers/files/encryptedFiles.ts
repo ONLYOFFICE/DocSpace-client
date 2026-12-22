@@ -1070,7 +1070,7 @@ export const encryptedFilesHandlers = (
         ...f.fileKeys.filter((k) => String(k.userId).toLowerCase() !== user),
         key,
       ];
-      createdOn.delete(`${fileId}:${key.userId}`);
+      createdOn.set(`${fileId}:${key.userId}`, new Date().toISOString());
       return "stored";
     },
     coverage: (keyId, verifiedOn = null, formerKeyId) => {

@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Jauni faili vairs netiks sagatavoti atkopšanai, un, kamēr atslēga ir atspējota, piekļuvi nevar atgriezt. {{date}} saglabātās atslēgas tiks dzēstas. Tikai īpašnieks var atkal iespējot atslēgu.",
   "OrganizationKeyEnable": "Iespējot atslēgu",
   "OrganizationKeyEnableText": "Jauni faili atkal tiks sagatavoti atkopšanai, un saglabātās atslēgas netiks dzēstas.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Jūs kļūsiet par telpas pārvaldnieku.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} kļūs par telpas pārvaldnieku un saņems e-pasta ziņojumu.",
   "OrganizationKeyRoomHandOutFailed": "Failu skaits, kuru atslēgas neizdevās nodot: {{count}}. Mēģiniet vēlreiz.",
   "OrganizationKeyStateChanged": "Atslēgu mainīja kāds cits. Lapā ir redzams tās pašreizējais stāvoklis.",
   "OrganizationKeyWordsReminder": "Pārbaudiet, vai jums joprojām ir šie 24 vārdi.",

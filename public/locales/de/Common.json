@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Neue Dateien werden nicht mehr für die Wiederherstellung vorbereitet, und solange der Schlüssel deaktiviert ist, kann kein Zugriff zurückgegeben werden. Am {{date}} werden die gespeicherten Schlüssel gelöscht. Nur der Besitzer kann den Schlüssel wieder aktivieren.",
   "OrganizationKeyEnable": "Schlüssel aktivieren",
   "OrganizationKeyEnableText": "Neue Dateien werden wieder für die Wiederherstellung vorbereitet, und die gespeicherten Schlüssel werden nicht gelöscht.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Sie werden Raum-Manager.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} wird Raum-Manager und erhält eine E-Mail.",
   "OrganizationKeyRoomHandOutFailed": "Die Schlüssel von {{count}} Dateien konnten nicht übergeben werden. Versuchen Sie es erneut.",
   "OrganizationKeyStateChanged": "Der Schlüssel wurde von einer anderen Person geändert. Die Seite zeigt seinen aktuellen Zustand.",
   "OrganizationKeyWordsReminder": "Prüfen Sie, ob Sie die 24 Wörter noch haben.",

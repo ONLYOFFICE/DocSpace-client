@@ -347,7 +347,13 @@ describe("File keys are handed to the added member with a compared fingerprint a
     expect(restoreUserAccess).toHaveBeenCalledWith(
       expect.objectContaining({
         userId: "bob",
-        room: { roomId: 7, title: "Room 7", filesToRecover: 3, recoverableFiles: 2 },
+        room: {
+          roomId: 7,
+          title: "Room 7",
+          filesToRecover: 3,
+          recoverableFiles: 2,
+          archived: false,
+        },
       }),
     );
     await act(async () =>
@@ -357,6 +363,7 @@ describe("File keys are handed to the added member with a compared fingerprint a
           title: "Room 7",
           filesToRecover: 3,
           recoverableFiles: 2,
+          archived: false,
           returned: 1,
           notReturned: 1,
           badEntries: 0,
@@ -413,7 +420,9 @@ describe("The recovery private key lives for one operation", () => {
   it("Hand-out after a recovery", async () => {
     const actor = userEvent.setup();
     vi.mocked(getRecoveryRooms).mockResolvedValue({
-      rooms: [{ roomId: 7, title: "Room 7", filesToRecover: 1, recoverableFiles: 1 }],
+      rooms: [
+        { roomId: 7, title: "Room 7", filesToRecover: 1, recoverableFiles: 1, archived: false },
+      ],
     });
     const recovery = render(
       <RestoreAccessDialog visible onClose={vi.fn()} user={{ id: "bob", displayName: "Bob" }} published={published} />,

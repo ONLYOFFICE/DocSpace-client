@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Nove datoteke ne bodo več pripravljene za obnovitev in dokler je ključ onemogočen, dostopa ni mogoče vrniti. {{date}} bodo shranjeni ključi izbrisani. Samo lastnik lahko ključ znova omogoči.",
   "OrganizationKeyEnable": "Omogoči ključ",
   "OrganizationKeyEnableText": "Nove datoteke bodo znova pripravljene za obnovitev, shranjeni ključi pa ne bodo izbrisani.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Postali boste upravljalec sobe.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} bo upravljalec sobe in bo prejel e-poštno sporočilo.",
   "OrganizationKeyRoomHandOutFailed": "Število datotek, katerih ključev ni bilo mogoče predati: {{count}}. Poskusite znova.",
   "OrganizationKeyStateChanged": "Ključ je spremenil nekdo drug. Stran prikazuje njegovo trenutno stanje.",
   "OrganizationKeyWordsReminder": "Preverite, ali še imate teh 24 besed.",

@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Нові файли більше не готуватимуться до відновлення, і доки ключ вимкнено, повернути доступ неможливо. {{date}} збережені ключі буде видалено. Знову ввімкнути ключ може лише власник.",
   "OrganizationKeyEnable": "Увімкнути ключ",
   "OrganizationKeyEnableText": "Нові файли знову готуватимуться до відновлення, а збережені ключі не буде видалено.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Ви станете менеджером кімнати.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} стане менеджером кімнати й отримає лист.",
   "OrganizationKeyRoomHandOutFailed": "Файлів, ключі яких не вдалося передати: {{count}}. Спробуйте ще раз.",
   "OrganizationKeyStateChanged": "Ключ змінено іншою людиною. На сторінці показано його поточний стан.",
   "OrganizationKeyWordsReminder": "Перевірте, що 24 слова досі у вас.",

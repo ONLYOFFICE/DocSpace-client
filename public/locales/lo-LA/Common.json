@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "ໄຟລ໌ໃໝ່ຈະບໍ່ຖືກກຽມສຳລັບການກູ້ຄືນອີກຕໍ່ໄປ ແລະ ບໍ່ສາມາດຄືນການເຂົ້າເຖິງໄດ້ໃນຂະນະທີ່ຄີຖືກປິດໃຊ້ງານ. ຄີທີ່ເກັບໄວ້ຈະຖືກລຶບໃນວັນທີ {{date}}. ມີແຕ່ເຈົ້າຂອງເທົ່ານັ້ນທີ່ສາມາດເປີດໃຊ້ງານຄີຄືນໃໝ່ໄດ້.",
   "OrganizationKeyEnable": "ເປີດໃຊ້ງານຄີ",
   "OrganizationKeyEnableText": "ໄຟລ໌ໃໝ່ຈະຖືກກຽມສຳລັບການກູ້ຄືນອີກຄັ້ງ ແລະ ຄີທີ່ເກັບໄວ້ຈະບໍ່ຖືກລຶບ.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "ທ່ານຈະກາຍເປັນຜູ້ຈັດການຫ້ອງ.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} ຈະກາຍເປັນຜູ້ຈັດການຫ້ອງ ແລະ ຈະໄດ້ຮັບອີເມວ.",
   "OrganizationKeyRoomHandOutFailed": "ບໍ່ສາມາດມອບຄີຂອງ {{count}} ໄຟລ໌ໄດ້. ກະລຸນາລອງໃໝ່.",
   "OrganizationKeyStateChanged": "ຄີຖືກປ່ຽນໂດຍຄົນອື່ນ. ໜ້ານີ້ສະແດງສະຖານະປັດຈຸບັນຂອງມັນ.",
   "OrganizationKeyWordsReminder": "ກວດເບິ່ງວ່າທ່ານຍັງມີ 24 ຄຳຢູ່.",

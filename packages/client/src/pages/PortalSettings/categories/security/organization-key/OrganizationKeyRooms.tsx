@@ -166,26 +166,22 @@ export const OrganizationKeyRooms = observer(() => {
             {rooms.map((room) => {
               const ownerGone = room.ownerDisabled || room.ownerRemoved;
               const actions = [
-                ...(room.archived
-                  ? []
-                  : [
-                      {
-                        key: "add",
-                        label: t("Common:OrganizationKeyRoomAddMember"),
-                        dataTestId: "organization_key_room_add",
-                        onClick: () => setAddTo(room),
-                      },
-                    ]),
-                ...(ownerGone
-                  ? [
-                      {
-                        key: "owner",
-                        label: t("Common:OrganizationKeyRoomAssignOwner"),
-                        dataTestId: "organization_key_room_assign_owner",
-                        onClick: () => setOwnerOf(room),
-                      },
-                    ]
-                  : []),
+                {
+                  key: "add",
+                  label: room.archived
+                    ? t("Common:RestoreAccess")
+                    : t("Common:OrganizationKeyRoomAddMember"),
+                  dataTestId: room.archived
+                    ? "organization_key_room_restore"
+                    : "organization_key_room_add",
+                  onClick: () => setAddTo(room),
+                },
+                {
+                  key: "owner",
+                  label: t("Common:OrganizationKeyRoomAssignOwner"),
+                  dataTestId: "organization_key_room_assign_owner",
+                  onClick: () => setOwnerOf(room),
+                },
               ];
               return (
                 <div key={room.roomId} className={styles.row} data-testid="organization_key_room">
@@ -244,7 +240,6 @@ export const OrganizationKeyRooms = observer(() => {
                     directionX="right"
                     directionY="both"
                     testId="organization_key_room_menu"
-                    isDisabled={actions.length === 0}
                     getData={() => actions}
                   />
                 </div>
@@ -279,6 +274,7 @@ export const OrganizationKeyRooms = observer(() => {
       {ownerOf && published ? (
         <AssignOwnerDialog
           room={ownerOf}
+          owner={owners[ownerOf.ownerId]}
           published={published}
           onClose={() => {
             setOwnerOf(null);

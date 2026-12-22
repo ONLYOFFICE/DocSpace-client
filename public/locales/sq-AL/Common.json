@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Skedarët e rinj nuk do të përgatiten më për rikuperim dhe qasja nuk mund të kthehet për sa kohë çelësi është i çaktivizuar. Më {{date}} çelësat e ruajtur do të fshihen. Vetëm pronari mund ta aktivizojë përsëri çelësin.",
   "OrganizationKeyEnable": "Aktivizo çelësin",
   "OrganizationKeyEnableText": "Skedarët e rinj do të përgatiten përsëri për rikuperim dhe çelësat e ruajtur nuk do të fshihen.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Ju do të bëheni menaxher i dhomës.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} do të bëhet menaxher i dhomës dhe do të marrë një email.",
   "OrganizationKeyRoomHandOutFailed": "Çelësat e {{count}} skedarëve nuk mund të dorëzoheshin. Provoni sërish.",
   "OrganizationKeyStateChanged": "Çelësi u ndryshua nga dikush tjetër. Faqja tregon gjendjen e tij aktuale.",
   "OrganizationKeyWordsReminder": "Kontrolloni nëse i keni ende 24 fjalët.",

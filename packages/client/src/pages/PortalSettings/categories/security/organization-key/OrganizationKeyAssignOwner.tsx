@@ -36,6 +36,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { TUser } from "@docspace/shared/api/people/types";
 import { setRecoveryRoomOwner } from "@docspace/shared/api/privacy";
 import { EmployeeType } from "@docspace/shared/enums";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
@@ -45,6 +46,9 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
+
+import { useStores } from "SRC_DIR/store/useStore";
 
 import {
   AddMemberDialog,
@@ -60,17 +64,21 @@ type TRefusal = "notMember" | "noKey" | "needsKeys";
 // AssignRecoveryRoomOwnerAsync refuses a guest and a user of the user type.
 const OWNER_TYPES = [EmployeeType.Admin, EmployeeType.RoomAdmin];
 
-// Spec: private-rooms/key-management, "A recovery administrator assigns an owner to a room whose owner is gone"
+// Spec: private-rooms/key-management, "A recovery administrator assigns an owner to a private room from the tab"
 export const AssignOwnerDialog = ({
   room,
+  owner,
   published,
   onClose,
 }: {
   room: TRecoveryKeyRoom;
+  /** The profile of the present owner; none for a removed one. */
+  owner?: Pick<TUser, "displayName">;
   published: PublishedRecoveryKey;
   onClose: () => void;
 }) => {
   const { t } = useTranslation(["Common"]);
+  const { userStore } = useStores();
   const [person, setPerson] = useState<TPerson | null>(null);
   const [refusal, setRefusal] = useState<TRefusal | null>(null);
   const [isSending, setIsSending] = useState(false);
@@ -82,6 +90,7 @@ export const AssignOwnerDialog = ({
         title={t("Common:OrganizationKeyRoomAssignOwner")}
         onChosen={setPerson}
         types={OWNER_TYPES}
+        excludeItems={[room.ownerId]}
         onClose={onClose}
       />
     );
@@ -117,8 +126,14 @@ export const AssignOwnerDialog = ({
     }
   };
 
+  const isOwnerActing = !room.ownerDisabled && !room.ownerRemoved;
+  // Nobody joins an archived room: only a present member can be handed the keys there.
+  const canHandOver = refusal === "needsKeys" || (refusal === "notMember" && !room.archived);
+
   const refusalText = {
-    notMember: t("Common:OrganizationKeyRoomAssignOwnerNotMember", { userName: person.displayName }),
+    notMember: room.archived
+      ? t("Common:OrganizationKeyRoomArchivedRefused")
+      : t("Common:OrganizationKeyRoomAssignOwnerNotMember", { userName: person.displayName }),
     noKey: t("Common:OrganizationKeyRoomAssignOwnerNoKey", { userName: person.displayName }),
     needsKeys: t("Common:OrganizationKeyRoomAssignOwnerNeedsKeys", { userName: person.displayName }),
   };
@@ -134,6 +149,15 @@ export const AssignOwnerDialog = ({
               roomTitle: room.title,
             })}
           </Text>
+          {isOwnerActing ? (
+            <Text as="p" dataTestId="organization_key_room_owner_acting">
+              {room.ownerId === userStore.user?.id
+                ? t("Common:OrganizationKeyRoomAssignOwnerActingSelfText")
+                : t("Common:OrganizationKeyRoomAssignOwnerActingText", {
+                    owner: owner ? Encoder.htmlDecode(owner.displayName) : t("Common:Unknown"),
+                  })}
+            </Text>
+          ) : null}
           {refusal ? (
             <Text
               as="p"
@@ -147,9 +171,11 @@ export const AssignOwnerDialog = ({
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
-        {refusal === "notMember" || refusal === "needsKeys" ? (
+        {canHandOver ? (
           <Button
-            label={t("Common:OrganizationKeyRoomAddMember")}
+            label={
+              room.archived ? t("Common:RestoreAccess") : t("Common:OrganizationKeyRoomAddMember")
+            }
             size={ButtonSize.normal}
             scale
             primary

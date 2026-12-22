@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Les nouveaux fichiers ne seront plus préparés pour la récupération et l'accès ne pourra pas être rendu tant que la clé est désactivée. Le {{date}}, les clés stockées seront supprimées. Seul le propriétaire peut réactiver la clé.",
   "OrganizationKeyEnable": "Activer la clé",
   "OrganizationKeyEnableText": "Les nouveaux fichiers seront à nouveau préparés pour la récupération et les clés stockées ne seront pas supprimées.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Vous deviendrez responsable de salle.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} deviendra responsable de salle et recevra un e-mail.",
   "OrganizationKeyRoomHandOutFailed": "Les clés de {{count}} fichiers n'ont pas pu être transmises. Réessayez.",
   "OrganizationKeyStateChanged": "La clé a été modifiée par quelqu'un d'autre. La page affiche son état actuel.",
   "OrganizationKeyWordsReminder": "Vérifiez que vous avez toujours les 24 mots.",

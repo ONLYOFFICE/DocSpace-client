@@ -462,6 +462,14 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner on every
 - **WHEN** an archived room has an owner who is disabled or removed
 - **THEN** the action is offered on it, and Common:OrganizationKeyRoomAddMember is not
 
+#### Scenario: Caller who is the acting owner
+- **WHEN** the caller owns the room and chooses another person
+- **THEN** the confirmation says that the caller becomes a room manager (Common:OrganizationKeyRoomAssignOwnerActingSelfText) and promises no email
+
+#### Scenario: Archived room, person who is no member
+- **WHEN** the server refuses the person for an archived room because they are no member
+- **THEN** Common:OrganizationKeyRoomArchivedRefused is shown, and no addition is offered
+
 #### Scenario: Users and guests are not offered as owners
 - **WHEN** the administrator chooses the new owner
 - **THEN** users of the user type and guests are not among the people offered

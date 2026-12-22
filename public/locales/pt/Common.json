@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Os novos ficheiros deixarão de ser preparados para recuperação e o acesso não poderá ser devolvido enquanto a chave estiver desativada. Em {{date}}, as chaves armazenadas serão eliminadas. Apenas o proprietário pode reativar a chave.",
   "OrganizationKeyEnable": "Ativar chave",
   "OrganizationKeyEnableText": "Os novos ficheiros voltarão a ser preparados para recuperação e as chaves armazenadas não serão eliminadas.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Passará a ser gestor de sala.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} passará a ser gestor de sala e receberá um e-mail.",
   "OrganizationKeyRoomHandOutFailed": "Não foi possível entregar as chaves de {{count}} ficheiros. Tente novamente.",
   "OrganizationKeyStateChanged": "A chave foi alterada por outra pessoa. A página mostra o seu estado atual.",
   "OrganizationKeyWordsReminder": "Verifique se ainda tem as 24 palavras.",

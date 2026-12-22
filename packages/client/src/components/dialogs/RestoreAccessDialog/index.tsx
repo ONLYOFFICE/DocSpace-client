@@ -180,7 +180,7 @@ const RestoreAccessDialog = ({
     }
   };
 
-  const title = room ? t("Common:OrganizationKeyRoomAddMember") : t("Common:RestoreAccess");
+  const title = room && !room.archived ? t("Common:OrganizationKeyRoomAddMember") : t("Common:RestoreAccess");
 
   if (step === "words")
     return (

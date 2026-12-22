@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "නව ගොනු තවදුරටත් ප්‍රතිසාධනය සඳහා සූදානම් නොකෙරෙන අතර, යතුර අබල කර ඇති විට ප්‍රවේශය ආපසු ලබා දිය නොහැක. {{date}} දින ගබඩා කර ඇති යතුරු මකා දැමෙනු ඇත. යතුර නැවත සබල කළ හැක්කේ හිමිකරුට පමණි.",
   "OrganizationKeyEnable": "යතුර සබල කරන්න",
   "OrganizationKeyEnableText": "නව ගොනු නැවත ප්‍රතිසාධනය සඳහා සූදානම් කෙරෙන අතර, ගබඩා කර ඇති යතුරු මකා නොදැමේ.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "ඔබ කාමර කළමණාකරු බවට පත් වේ.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} කාමර කළමණාකරු බවට පත් වන අතර විද්‍යුත් තැපෑලක් ලැබේ.",
   "OrganizationKeyRoomHandOutFailed": "ගොනු {{count}}ක යතුරු භාර දීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "OrganizationKeyStateChanged": "යතුර වෙනත් අයෙකු විසින් වෙනස් කර ඇත. පිටුව එහි වත්මන් තත්ත්වය පෙන්වයි.",
   "OrganizationKeyWordsReminder": "වචන 24 තවමත් ඔබ සතුව ඇති දැයි පරීක්ෂා කරන්න.",

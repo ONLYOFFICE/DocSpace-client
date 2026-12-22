@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Nove datoteke se više neće pripremati za oporavak, a dok je ključ onemogućen, pristup ne može da se vrati. Sačuvani ključevi biće izbrisani {{date}}. Samo vlasnik može ponovo da omogući ključ.",
   "OrganizationKeyEnable": "Omogući ključ",
   "OrganizationKeyEnableText": "Nove datoteke će se ponovo pripremati za oporavak, a sačuvani ključevi neće biti izbrisani.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Postaćete upravnik sobe.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} će postati upravnik sobe i dobiće imejl.",
   "OrganizationKeyRoomHandOutFailed": "Broj datoteka čiji ključevi nisu mogli da se predaju: {{count}}. Pokušajte ponovo.",
   "OrganizationKeyStateChanged": "Ključ je promenio neko drugi. Stranica prikazuje njegovo trenutno stanje.",
   "OrganizationKeyWordsReminder": "Proverite da li još uvek imate 24 reči.",

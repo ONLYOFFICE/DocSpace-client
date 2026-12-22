@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Fișierele noi nu vor mai fi pregătite pentru recuperare, iar accesul nu poate fi redat cât timp cheia este dezactivată. La {{date}}, cheile stocate vor fi șterse. Numai proprietarul poate reactiva cheia.",
   "OrganizationKeyEnable": "Activare cheie",
   "OrganizationKeyEnableText": "Fișierele noi vor fi pregătite din nou pentru recuperare, iar cheile stocate nu vor fi șterse.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Veți deveni manager de sală.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} va deveni manager de sală și va primi un e-mail.",
   "OrganizationKeyRoomHandOutFailed": "Numărul de fișiere ale căror chei nu au putut fi predate: {{count}}. Încercați din nou.",
   "OrganizationKeyStateChanged": "Cheia a fost modificată de altcineva. Pagina afișează starea ei actuală.",
   "OrganizationKeyWordsReminder": "Verificați dacă mai aveți cele 24 de cuvinte.",

@@ -59,7 +59,7 @@ export type VerifyCounts = {
 export type VerifyProgress = VerifyCounts & { roomsDone: number; roomsTotal: number };
 
 export type VerifyResult = VerifyCounts & {
-  /** Every private room that is not archived was read to its end. */
+  /** Every private room was read to its end, archived ones included. */
   complete: boolean;
   /** The session closed before the last room: the position stays for the next run. */
   stopped: boolean;
@@ -134,10 +134,6 @@ export async function verifyRecoveryWraps(params: {
     if (!session.isOpen) return stopped();
     // Spec: private-rooms/encryption-core, "An interrupted check goes on from where it stopped"
     if (saved && room.roomId < saved.roomId) {
-      roomsDone += 1;
-      continue;
-    }
-    if (room.archived) {
       roomsDone += 1;
       continue;
     }

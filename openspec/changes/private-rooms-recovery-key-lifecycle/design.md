@@ -34,8 +34,8 @@ Read on 2026-12-22; read again through CodeGraph in task 1.1.
 
 ### Server as asked
 
-Read in the source at `248ae7edea` (branch `feature/private-rooms-organization-key`
-of the server: its groups 1, 2, 3 and 5). The routes are in
+Read in the source at `edff365bf8` (branch `feature/private-rooms-organization-key`
+of the server: its groups 1, 2, 3, 5 and 7). The routes are in
 `PrivacyRoomController`, the logic in `RecoveryKeyManager`.
 
 | Action | Route | Body and answer |
@@ -71,11 +71,8 @@ of the server: its groups 1, 2, 3 and 5). The routes are in
   without an entry of the key, before it asks whether the file needs access.
 - `GET recoveryKey/rooms/{roomId}/wraps` leaves an audit event for a page with entries.
 
-In the server's delta only, and answered by the mocks from there until its groups 4
-and 7 land: the deletion (501 now), archived rooms on every recovery route but the
-addition of a member (403 now), `archived` in the rooms of a user
-(`RecoveryRoomDto`, declared and not filled), an owner for a room whose owner is
-active (422 now).
+In the server's delta only, and answered by the mocks from there until its group 4
+lands: the deletion (501 now).
 
 ## Goals / Non-Goals
 
@@ -169,6 +166,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyWordsReminder | Check that you still have the 24 words. |
 | OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files that room members prepare again. |
 | OrganizationKeyRoomAssignOwnerActingText | {{owner}} will become a room manager and will get an email. |
+| OrganizationKeyRoomAssignOwnerActingSelfText | You will become a room manager. |
 | OrganizationKeyRoomHandOutFailed | The keys of {{count}} files could not be handed over. Try again. |
 | RequestAccessAgain | Request access again |
 | RequestAccessAgainText | Your stored key for this file will be removed so that access can be given again. Another device of yours may still open the file. |

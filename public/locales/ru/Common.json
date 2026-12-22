@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Новые файлы больше не будут подготавливаться к восстановлению, и пока ключ отключён, вернуть доступ нельзя. {{date}} сохранённые ключи будут удалены. Снова включить ключ может только владелец.",
   "OrganizationKeyEnable": "Включить ключ",
   "OrganizationKeyEnableText": "Новые файлы снова будут подготавливаться к восстановлению, а сохранённые ключи не будут удалены.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Вы станете менеджером комнаты.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} станет менеджером комнаты и получит письмо.",
   "OrganizationKeyRoomHandOutFailed": "Файлов, ключи которых не удалось передать: {{count}}. Попробуйте ещё раз.",
   "OrganizationKeyStateChanged": "Ключ изменён другим человеком. На странице показано его текущее состояние.",
   "OrganizationKeyWordsReminder": "Проверьте, что 24 слова всё ещё у вас.",

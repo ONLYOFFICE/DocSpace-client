@@ -97,6 +97,7 @@ export const PersonSelector = ({
   />
 );
 
+/** Adds a member and hands them the keys; in an archived room it only hands them to a present member. */
 // Spec: private-rooms/key-management, "A recovery administrator adds a member to a private room from the tab"
 export const AddMemberDialog = ({
   room,
@@ -125,16 +126,18 @@ export const AddMemberDialog = ({
   const [access, setAccess] = useState<ShareAccessRights>(ShareAccessRights.ReadOnly);
   const [isRefused, setIsRefused] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const [isHandOut, setIsHandOut] = useState(false);
+  const [isHandOut, setIsHandOut] = useState(room.archived);
 
   if (!person)
     return (
       <PersonSelector
-        title={t("Common:OrganizationKeyRoomAddMember")}
+        title={
+          room.archived ? t("Common:RestoreAccess") : t("Common:OrganizationKeyRoomAddMember")
+        }
         onChosen={setPerson}
         onClose={onClose}
         // Spec: private-rooms/key-management, "The owner of the room is not offered"
-        excludeItems={[room.ownerId]}
+        excludeItems={room.archived ? undefined : [room.ownerId]}
       />
     );
 
@@ -150,6 +153,7 @@ export const AddMemberDialog = ({
           title: room.title,
           filesToRecover: room.totalFiles,
           recoverableFiles: room.totalFiles - room.uncoveredFiles,
+          archived: room.archived,
         }}
       />
     );

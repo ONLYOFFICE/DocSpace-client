@@ -336,9 +336,22 @@ describe("The time of the check is written only after a full pass", () => {
 
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
-    expect(requestedRooms()).not.toContain(2);
-    expect(result.complete).toBe(true);
+    expect(requestedRooms()).toContain(2);
+    expect(result).toMatchObject({ good: 2, complete: true });
     expect(setRecoveryKeyVerified).toHaveBeenCalledTimes(1);
+  });
+
+  it("Archived room refused", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2, { archived: true }), files: files(20, ["good"]) },
+    ];
+    server.refuseWraps.add(2);
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(result.complete).toBe(false);
+    expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
   });
 
   it("Room refused", async () => {

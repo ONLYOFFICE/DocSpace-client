@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "新文件将不再为恢复做准备，并且在密钥停用期间无法恢复访问。存储的密钥将于 {{date}} 删除。只有所有者可以重新启用密钥。",
   "OrganizationKeyEnable": "启用密钥",
   "OrganizationKeyEnableText": "新文件将再次为恢复做准备，存储的密钥不会被删除。",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "您将成为房间负责人。",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} 将成为房间负责人，并会收到一封电子邮件。",
   "OrganizationKeyRoomHandOutFailed": "有 {{count}} 个文件的密钥未能移交。请重试。",
   "OrganizationKeyStateChanged": "密钥已被其他人更改。页面显示其当前状态。",
   "OrganizationKeyWordsReminder": "请确认您仍保存着这 24 个单词。",

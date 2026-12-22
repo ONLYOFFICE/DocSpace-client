@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Los archivos nuevos dejarán de prepararse para la recuperación y no se podrá devolver el acceso mientras la clave esté desactivada. El {{date}} se eliminarán las claves almacenadas. Solo el propietario puede volver a activar la clave.",
   "OrganizationKeyEnable": "Activar clave",
   "OrganizationKeyEnableText": "Los archivos nuevos volverán a prepararse para la recuperación y las claves almacenadas no se eliminarán.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Usted pasará a ser gestor de sala.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} pasará a ser gestor de sala y recibirá un correo electrónico.",
   "OrganizationKeyRoomHandOutFailed": "No se pudieron entregar las claves de {{count}} archivos. Inténtelo de nuevo.",
   "OrganizationKeyStateChanged": "Otra persona ha cambiado la clave. La página muestra su estado actual.",
   "OrganizationKeyWordsReminder": "Compruebe que aún conserva las 24 palabras.",

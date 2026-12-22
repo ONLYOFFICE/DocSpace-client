@@ -471,7 +471,13 @@ describe("A running recovery can be stopped", () => {
 });
 
 describe("File keys are handed to a member the organization added", () => {
-  const ROOM = { roomId: 1, title: "Room 1", filesToRecover: 0, recoverableFiles: 0 };
+  const ROOM = {
+    roomId: 1,
+    title: "Room 1",
+    filesToRecover: 0,
+    recoverableFiles: 0,
+    archived: false,
+  };
   const handOut = async (onProgress?: (session: { close: () => void }) => void) => {
     const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
     const [room] = await restoreUserAccess({

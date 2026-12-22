@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Yeni fayllar artıq bərpa üçün hazırlanmayacaq və açar deaktiv olduğu müddətdə giriş qaytarıla bilməz. Saxlanılan açarlar {{date}} tarixində silinəcək. Açarı yalnız sahib yenidən aktivləşdirə bilər.",
   "OrganizationKeyEnable": "Açarı aktivləşdir",
   "OrganizationKeyEnableText": "Yeni fayllar yenidən bərpa üçün hazırlanacaq və saxlanılan açarlar silinməyəcək.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Siz otaq meneceri olacaqsınız.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} otaq meneceri olacaq və e-məktub alacaq.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} faylın açarlarını təhvil vermək mümkün olmadı. Yenidən cəhd edin.",
   "OrganizationKeyStateChanged": "Açar başqası tərəfindən dəyişdirilib. Səhifə onun cari vəziyyətini göstərir.",
   "OrganizationKeyWordsReminder": "24 sözün hələ də sizdə olduğunu yoxlayın.",

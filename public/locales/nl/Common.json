@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Nieuwe bestanden worden niet meer voorbereid voor herstel en de toegang kan niet worden teruggegeven zolang de sleutel is uitgeschakeld. Op {{date}} worden de opgeslagen sleutels verwijderd. Alleen de eigenaar kan de sleutel weer inschakelen.",
   "OrganizationKeyEnable": "Sleutel inschakelen",
   "OrganizationKeyEnableText": "Nieuwe bestanden worden weer voorbereid voor herstel en de opgeslagen sleutels worden niet verwijderd.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "U wordt kamerbeheerder.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} wordt kamerbeheerder en ontvangt een e-mail.",
   "OrganizationKeyRoomHandOutFailed": "De sleutels van {{count}} bestanden konden niet worden overgedragen. Probeer het opnieuw.",
   "OrganizationKeyStateChanged": "De sleutel is door iemand anders gewijzigd. De pagina toont de huidige status.",
   "OrganizationKeyWordsReminder": "Controleer of u de 24 woorden nog hebt.",

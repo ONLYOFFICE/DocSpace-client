@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Nowe pliki nie będą już przygotowywane do odzyskiwania, a dopóki klucz jest wyłączony, nie można przywrócić dostępu. {{date}} zapisane klucze zostaną usunięte. Tylko właściciel może ponownie włączyć klucz.",
   "OrganizationKeyEnable": "Włącz klucz",
   "OrganizationKeyEnableText": "Nowe pliki będą znów przygotowywane do odzyskiwania, a zapisane klucze nie zostaną usunięte.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Zostaniesz menedżerem pokoju.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} zostanie menedżerem pokoju i otrzyma wiadomość e-mail.",
   "OrganizationKeyRoomHandOutFailed": "Liczba plików, których kluczy nie udało się przekazać: {{count}}. Spróbuj ponownie.",
   "OrganizationKeyStateChanged": "Klucz został zmieniony przez kogoś innego. Strona pokazuje jego aktualny stan.",
   "OrganizationKeyWordsReminder": "Sprawdź, czy nadal masz te 24 słowa.",

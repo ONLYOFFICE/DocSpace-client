@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Các tệp mới sẽ không còn được chuẩn bị để khôi phục và không thể trả lại quyền truy cập khi khóa bị vô hiệu hóa. Vào {{date}}, các khóa đã lưu sẽ bị xóa. Chỉ chủ sở hữu mới có thể kích hoạt lại khóa.",
   "OrganizationKeyEnable": "Kích hoạt khóa",
   "OrganizationKeyEnableText": "Các tệp mới sẽ lại được chuẩn bị để khôi phục và các khóa đã lưu sẽ không bị xóa.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Bạn sẽ trở thành quản lý phòng.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} sẽ trở thành quản lý phòng và nhận được email.",
   "OrganizationKeyRoomHandOutFailed": "Không thể bàn giao khóa của {{count}} tệp. Hãy thử lại.",
   "OrganizationKeyStateChanged": "Khóa đã bị người khác thay đổi. Trang hiển thị trạng thái hiện tại của khóa.",
   "OrganizationKeyWordsReminder": "Hãy kiểm tra xem bạn có còn giữ 24 từ này không.",

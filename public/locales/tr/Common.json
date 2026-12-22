@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Yeni dosyalar artık kurtarma için hazırlanmayacak ve anahtar devre dışıyken erişim geri verilemeyecek. Saklanan anahtarlar {{date}} tarihinde silinecek. Anahtarı yalnızca sahibi yeniden etkinleştirebilir.",
   "OrganizationKeyEnable": "Anahtarı etkinleştir",
   "OrganizationKeyEnableText": "Yeni dosyalar yeniden kurtarma için hazırlanacak ve saklanan anahtarlar silinmeyecek.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Oda sorumlusu olacaksınız.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} oda sorumlusu olacak ve bir e-posta alacak.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} dosyanın anahtarları teslim edilemedi. Tekrar deneyin.",
   "OrganizationKeyStateChanged": "Anahtar başka biri tarafından değiştirildi. Sayfada geçerli durumu gösteriliyor.",
   "OrganizationKeyWordsReminder": "24 kelimenin hâlâ sizde olduğunu kontrol edin.",

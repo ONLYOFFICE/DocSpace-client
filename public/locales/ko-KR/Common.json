@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "새 파일은 더 이상 복구용으로 준비되지 않으며, 키가 비활성화된 동안에는 접근 권한을 복원할 수 없습니다. 저장된 키는 {{date}}에 삭제됩니다. 소유자만 키를 다시 활성화할 수 있습니다.",
   "OrganizationKeyEnable": "키 활성화",
   "OrganizationKeyEnableText": "새 파일이 다시 복구용으로 준비되며, 저장된 키는 삭제되지 않습니다.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "귀하는 룸 관리자가 됩니다.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} 님은 룸 관리자가 되고 이메일을 받습니다.",
   "OrganizationKeyRoomHandOutFailed": "파일 {{count}}개의 키를 전달하지 못했습니다. 다시 시도하세요.",
   "OrganizationKeyStateChanged": "다른 사람이 키를 변경했습니다. 페이지에 현재 상태가 표시됩니다.",
   "OrganizationKeyWordsReminder": "24개의 단어를 아직 가지고 있는지 확인하세요.",

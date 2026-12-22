@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Nové súbory sa už nebudú pripravovať na obnovenie a kým je kľúč deaktivovaný, prístup nemožno vrátiť. Dňa {{date}} budú uložené kľúče odstránené. Kľúč môže znova aktivovať iba vlastník.",
   "OrganizationKeyEnable": "Aktivovať kľúč",
   "OrganizationKeyEnableText": "Nové súbory sa budú opäť pripravovať na obnovenie a uložené kľúče nebudú odstránené.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Stanete sa manažérom miestnosti.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} sa stane manažérom miestnosti a dostane e-mail.",
   "OrganizationKeyRoomHandOutFailed": "Počet súborov, ktorých kľúče sa nepodarilo odovzdať: {{count}}. Skúste to znova.",
   "OrganizationKeyStateChanged": "Kľúč zmenil niekto iný. Stránka zobrazuje jeho aktuálny stav.",
   "OrganizationKeyWordsReminder": "Overte, že stále máte týchto 24 slov.",

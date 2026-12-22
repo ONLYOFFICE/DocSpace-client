@@ -125,16 +125,22 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
 vi.mock("@onlyoffice/apps-ui-kit/components/portal", () => ({
   Portal: ({ element }: { element: React.ReactNode }) => element,
 }));
-const selector = vi.hoisted(() => ({ roles: [] as unknown[] }));
+const selector = vi.hoisted(() => ({
+  roles: [] as unknown[],
+  excludeItems: undefined as string[] | undefined,
+}));
 vi.mock("@onlyoffice/apps-ui-kit/selectors/People", () => ({
   default: ({
     onSubmit,
     filter,
+    excludeItems,
   }: {
     onSubmit: (items: Array<{ id: string; label: string }>) => void;
     filter: { role: unknown[] };
+    excludeItems?: string[];
   }) => {
     selector.roles = filter.role;
+    selector.excludeItems = excludeItems;
     return (
       <button type="button" onClick={() => onSubmit([{ id: "bob", label: "Bob" }])}>
         pick Bob
@@ -218,7 +224,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("A recovery administrator assigns an owner to a room whose owner is gone", () => {
+describe("A recovery administrator assigns an owner to a private room from the tab", () => {
   it("Owner assigned", async () => {
     const actor = userEvent.setup();
     vi.mocked(setRecoveryRoomOwner).mockResolvedValue({ roomId: 1, ownerId: "bob" });
@@ -285,29 +291,105 @@ describe("A recovery administrator assigns an owner to a room whose owner is gon
     expect(screen.queryByTestId("organization_key_room_owner_add")).toBeNull();
   });
 
-  it("Room with an acting owner", async () => {
-    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
-      page([
-        room({ roomId: 1, ownerId: "alice", ownerRemoved: false }),
-        room({ roomId: 3, title: "Room 3", ownerRemoved: false, ownerDisabled: true }),
-      ]),
-    );
-    renderTab();
+  describe("Room with an acting owner", () => {
+    it("names the present owner in the confirmation and shows the new one", async () => {
+      const actor = userEvent.setup();
+      vi.mocked(setRecoveryRoomOwner).mockResolvedValue({ roomId: 1, ownerId: "bob" });
+      vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+        page([room({ ownerId: "alice", ownerRemoved: false })]),
+      );
+      renderTab();
+      await within(await row()).findByText("Name of alice");
+      await actor.click(within(await row()).getByTestId("organization_key_room_assign_owner"));
+      await actor.click(screen.getByRole("button", { name: "pick Bob" }));
 
-    const rows = await screen.findAllByTestId("organization_key_room");
-    expect(within(rows[0]).queryByTestId("organization_key_room_assign_owner")).toBeNull();
-    expect(within(rows[1]).getByTestId("organization_key_room_assign_owner")).toBeInTheDocument();
+      expect(screen.getByTestId("organization_key_room_owner_acting")).toHaveTextContent(
+        'Common:OrganizationKeyRoomAssignOwnerActingText {"owner":"Name of alice"}',
+      );
+      vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+        page([room({ ownerId: "bob", ownerRemoved: false })]),
+      );
+      await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+      expect(await within(await row()).findByText("Name of bob")).toBeInTheDocument();
+    });
+
+    it("promises no email to the caller", async () => {
+      const actor = userEvent.setup();
+      vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
+        page([room({ ownerId: "admin-1", ownerRemoved: false })]),
+      );
+      await openConfirmation(actor);
+
+      expect(screen.getByTestId("organization_key_room_owner_acting")).toHaveTextContent(
+        /^Common:OrganizationKeyRoomAssignOwnerActingSelfText$/,
+      );
+    });
+
+    it.each([{ ownerRemoved: true }, { ownerRemoved: false, ownerDisabled: true }])(
+      "says nothing of an owner who is gone: %o",
+      async (gone) => {
+        const actor = userEvent.setup();
+        vi.mocked(getRecoveryKeyRooms).mockResolvedValue(page([room(gone)]));
+        await openConfirmation(actor);
+
+        expect(screen.queryByTestId("organization_key_room_owner_acting")).toBeNull();
+      },
+    );
   });
 
-  it("Archived room whose owner is gone", async () => {
-    vi.mocked(getRecoveryKeyRooms).mockResolvedValue(
-      page([room({ roomId: 2, title: "Room 2", archived: true })]),
-    );
+  it("The present owner is not offered", async () => {
+    const actor = userEvent.setup();
     renderTab();
 
-    const row = await screen.findByTestId("organization_key_room");
-    expect(within(row).getByTestId("organization_key_room_assign_owner")).toBeInTheDocument();
-    expect(within(row).queryByTestId("organization_key_room_add")).toBeNull();
+    await actor.click(within(await row()).getByTestId("organization_key_room_assign_owner"));
+
+    expect(selector.excludeItems).toEqual(["gone"]);
+  });
+
+  describe("Archived room whose owner is gone", () => {
+    beforeEach(() => {
+      vi.mocked(getRecoveryKeyRooms).mockResolvedValue(page([room({ archived: true })]));
+    });
+
+    it("offers the owner and no new member", async () => {
+      renderTab();
+
+      expect(
+        within(await row()).getByTestId("organization_key_room_assign_owner"),
+      ).toBeInTheDocument();
+      expect(within(await row()).queryByTestId("organization_key_room_add")).toBeNull();
+    });
+
+    it("a person who is no member cannot be added", async () => {
+      const actor = userEvent.setup();
+      vi.mocked(setRecoveryRoomOwner).mockRejectedValue(refusal(400));
+      await openConfirmation(actor);
+
+      await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Common:OrganizationKeyRoomArchivedRefused",
+      );
+      expect(screen.queryByTestId("organization_key_room_owner_add")).toBeNull();
+    });
+
+    it("a member without the keys gets them with no addition", async () => {
+      const actor = userEvent.setup();
+      vi.mocked(setRecoveryRoomOwner).mockRejectedValue(refusal(409));
+      await openConfirmation(actor);
+      await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
+
+      const offer = await screen.findByTestId("organization_key_room_owner_add");
+      expect(offer).toHaveTextContent("Common:RestoreAccess");
+      await actor.click(offer);
+
+      expect(await screen.findByTestId("restore_access_key")).toBeInTheDocument();
+      expect(
+        within(screen.getByRole("dialog")).getByText("Common:RestoreAccess"),
+      ).toBeInTheDocument();
+      expect(addRecoveryRoomMember).not.toHaveBeenCalled();
+    });
   });
 
   it("Person without the keys", async () => {

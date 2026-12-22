@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "Нове датотеке се више неће припремати за опоравак, а док је кључ онемогућен, приступ не може да се врати. Сачувани кључеви биће избрисани {{date}}. Само власник може поново да омогући кључ.",
   "OrganizationKeyEnable": "Омогући кључ",
   "OrganizationKeyEnableText": "Нове датотеке ће се поново припремати за опоравак, а сачувани кључеви неће бити избрисани.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Постаћете менаџер собе.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} ће постати менаџер собе и добиће имејл.",
   "OrganizationKeyRoomHandOutFailed": "Број датотека чији кључеви нису могли да се предају: {{count}}. Покушајте поново.",
   "OrganizationKeyStateChanged": "Кључ је променио неко други. Страница приказује његово тренутно стање.",
   "OrganizationKeyWordsReminder": "Проверите да ли још увек имате 24 речи.",

@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Новите файлове вече няма да се подготвят за възстановяване и достъпът не може да бъде върнат, докато ключът е деактивиран. На {{date}} съхранените ключове ще бъдат изтрити. Само собственикът може да активира ключа отново.",
   "OrganizationKeyEnable": "Активиране на ключа",
   "OrganizationKeyEnableText": "Новите файлове отново ще се подготвят за възстановяване, а съхранените ключове няма да бъдат изтрити.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Вие ще станете управител на стая.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} ще стане управител на стая и ще получи имейл.",
   "OrganizationKeyRoomHandOutFailed": "Ключовете на {{count}} файла не можаха да бъдат предадени. Опитайте отново.",
   "OrganizationKeyStateChanged": "Ключът беше променен от някой друг. Страницата показва текущото му състояние.",
   "OrganizationKeyWordsReminder": "Проверете дали 24-те думи все още са у вас.",

@@ -1717,7 +1717,7 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
       }),
     );
 
-    // By the server's delta; its code still answers 403 (its group 7).
+    // DemandRecoveryRoomAsync, ../server at b144fe88a8.
     expect((await call(`${USER_URL}/rooms/71/files`)).body.response).toEqual({ fileIds: [71001], hasMore: false });
     expect((await call(`${USER_URL}/rooms/71/wraps`, "POST", { fileIds: [71001] })).status).toBe(200);
     const written = await call(`${USER_URL}/rooms/71/access`, "PUT", [
@@ -2463,7 +2463,7 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect(listed).toMatchObject({ ownerId: BOB, archived: true });
   });
 
-  // By the server's delta; its code still answers 422 for an active owner (its group 7).
+  // AssignRecoveryRoomOwnerAsync, ../server at 69b55f9ef7.
   it("Acting owner", async () => {
     filesHandle.current!.setFileKeys(721, [
       { userId: BOB, publicKeyId: `key-${BOB}`, privateKeyEnc: "b" },

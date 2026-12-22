@@ -1886,6 +1886,8 @@
   "OrganizationKeyDisableText": "新しいファイルは復元用に準備されなくなり、キーが無効になっている間はアクセスを戻せません。保存されているキーは {{date}} に削除されます。キーを再度有効にできるのは所有者のみです。",
   "OrganizationKeyEnable": "キーを有効にする",
   "OrganizationKeyEnableText": "新しいファイルは再び復元用に準備され、保存されているキーは削除されません。",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "あなたはルーム管理者になります。",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}}さんはルーム管理者になり、メールが届きます。",
   "OrganizationKeyRoomHandOutFailed": "{{count}}個のファイルのキーを引き渡せませんでした。もう一度お試しください。",
   "OrganizationKeyStateChanged": "キーは他のユーザーによって変更されました。ページには現在の状態が表示されています。",
   "OrganizationKeyWordsReminder": "24 個の単語がまだ手元にあることを確認してください。",

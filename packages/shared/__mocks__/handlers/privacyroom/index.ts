@@ -878,8 +878,8 @@ export const recoveryKeyHandlers = (
    * The room checks of DemandRecoveryAsync with a room, which the files, the
    * wraps and the write share:
    * 404 for a room the port does not serve, 400 for one that is not private,
-   * 403 for one the user cannot read. By the server's delta, not in its code
-   * yet (its group 7), an archived room is served like any other.
+   * 403 for one the user cannot read. An archived room is served like any
+   * other (../server at b144fe88a8).
    */
   const roomOf = (userId: string, roomId: number) => {
     const room = roomsOfPort(port).find((r) => r.roomId === roomId);
@@ -928,8 +928,8 @@ export const recoveryKeyHandlers = (
   };
   /**
    * 404 for a room the port does not serve, 400 for one that is not private, 403 for an archived one unless
-   * `allowArchived` (RecoveryKeyManager.DemandRecoveryRoomAsync, ../server at a522610f57). Every route but the addition
-   * of a member allows it by the server's delta; the entries, the headers and the deletion do not in its code yet (its group 7).
+   * `allowArchived` (RecoveryKeyManager.DemandRecoveryRoomAsync, ../server at b144fe88a8): only the addition of a member
+   * does not allow it.
    */
   const successionRoom = (roomId: number, allowArchived = false) => {
     const room = roomsOfPort(port).find((r) => r.roomId === roomId);
@@ -1067,9 +1067,9 @@ export const recoveryKeyHandlers = (
      * entry for the recovery key. Otherwise the member owns the room, the
      * history gets RoomChangeOwner (ChangeOwnerAsync) and the audit trail
      * RecoveryKeyRoomOwnerAssigned.
-     * By the server's delta, not in its code yet (its group 7): the room may
-     * have an active owner, who stays in it as a room manager and gets an
-     * email; the present owner named again is 200 and changes nothing.
+     * The room may have an active owner, who stays in it as a room manager
+     * and gets an email unless that is the caller; the present owner named
+     * again is 200 and changes nothing (../server at 69b55f9ef7).
      */
     http.put(`${url}/rooms/:roomId(\\d+)/owner`, async ({ request, params }) => {
       const roomId = Number(params.roomId);
@@ -1108,7 +1108,9 @@ export const recoveryKeyHandlers = (
         const isListed = room.members().some((m) => m.userId.toLowerCase() === formerOwner.toLowerCase());
         const pairs = userKeys.get(formerOwner.toLowerCase()) ?? [];
         room.addMember(formerOwner, ROOM_MANAGER, isListed ? [] : pairs);
-        emails.push({ to: formerOwner, roomId, roomLink: roomLinkOf(roomId) });
+        if (formerOwner.toLowerCase() !== (caller ?? "").toLowerCase()) {
+          emails.push({ to: formerOwner, roomId, roomLink: roomLinkOf(roomId) });
+        }
       }
       roomHistory.push({ roomId, action: "RoomChangeOwner", userId, by: caller ?? "" });
       audit.push({ action: "RecoveryKeyRoomOwnerAssigned", userId, roomId, fileIds: [] });
@@ -1585,8 +1587,8 @@ export const recoveryKeyHandlers = (
      * rooms on the port the user can read that have
      * files to recover, ascending by id, each with `filesToRecover`,
      * `recoverableFiles` (those with an entry of the recovery key) and
-     * `archived`. By the server's delta, not in its code yet (its group 7),
-     * archived rooms are among them.
+     * `archived`, always sent. Archived rooms are among them (../server at
+     * b144fe88a8).
      */
     http.get(`${usersUrl}/rooms`, ({ request, params }) => {
       const query = new URL(request.url);

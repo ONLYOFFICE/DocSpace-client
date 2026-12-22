@@ -1885,6 +1885,8 @@
   "OrganizationKeyDisableText": "Uusia tiedostoja ei enää valmistella palautusta varten, eikä käyttöoikeutta voi palauttaa, kun avain on poissa käytöstä. Tallennetut avaimet poistetaan {{date}}. Vain omistaja voi ottaa avaimen uudelleen käyttöön.",
   "OrganizationKeyEnable": "Ota avain käyttöön",
   "OrganizationKeyEnableText": "Uusia tiedostoja valmistellaan taas palautusta varten, eikä tallennettuja avaimia poisteta.",
+  "OrganizationKeyRoomAssignOwnerActingSelfText": "Sinusta tulee huoneen hallinnoija.",
+  "OrganizationKeyRoomAssignOwnerActingText": "Käyttäjästä {{owner}} tulee huoneen hallinnoija, ja hän saa sähköpostin.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} tiedoston avaimia ei voitu luovuttaa. Yritä uudelleen.",
   "OrganizationKeyStateChanged": "Joku muu on muuttanut avainta. Sivulla näkyy sen nykyinen tila.",
   "OrganizationKeyWordsReminder": "Tarkista, että sinulla on yhä nuo 24 sanaa.",

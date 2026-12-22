@@ -167,7 +167,7 @@ export type TRecoveryRoom = {
   filesToRecover: number;
   /** Those of them with an entry of the recovery key. */
   recoverableFiles: number;
-  archived?: boolean;
+  archived: boolean;
 };
 
 /** RecoveryRoomsDto: one page, ascending by `roomId`. */

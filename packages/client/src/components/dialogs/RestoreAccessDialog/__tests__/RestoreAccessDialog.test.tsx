@@ -69,6 +69,7 @@ const room = (returned: number, notReturned = 0): RestoreRoomProgress => ({
   title: "Room",
   filesToRecover: 3,
   recoverableFiles: 3,
+  archived: false,
   returned,
   notReturned,
   badEntries: 0,

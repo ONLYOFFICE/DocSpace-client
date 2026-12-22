@@ -193,6 +193,10 @@ describe("A recovery administrator adds a member to a private room from the tab"
     expect(
       within(archived).getByText("Common:OrganizationKeyRoomArchivedRefused"),
     ).toBeInTheDocument();
+    expect(within(archived).getByTestId("organization_key_room_restore")).toHaveTextContent(
+      "Common:RestoreAccess",
+    );
+    expect(within(open).queryByTestId("organization_key_room_restore")).toBeNull();
   });
 });
 

@@ -66,7 +66,7 @@ How the work is checked in this stage:
 
 - [x] 8.1 Bring every mock and contract test to the final server code. Verify: `UT contract.test.ts`; TSC in the six packages
 - [x] 8.7 (before 8.2) The two refusals of `5f0d70af0b`: a recovery during which the key was changed ends as interrupted and counts no file of the refused batch; the refusal of a new owner says to carry the files over first. Mocks and contract tests follow the server. Verify: `UT recovery-key-restore.test.ts`, `UT OrganizationKeyAssignOwner.test.tsx`, `UT contract.test.ts`; locales; TSC
-- [ ] 8.2 Once: the full private-room E2E suites of the client and the SDK in Docker. Verify: the totals and the date in "Closing runs" of design.md
+- [x] 8.2 Once: the full private-room E2E suites of the client and the SDK in Docker. Verify: the totals and the date in "Closing runs" of design.md
 - [ ] 8.3 With the server team: the client of `release/v4.1.0` against the server branch, on a portal without a key and on one with an unfinished change. Verify: the result in "Closing runs"
 - [ ] 8.4 The acceptance on the joint stand. Verify: the result of each step in "Closing runs":
   - a run broken off half-way and continued;

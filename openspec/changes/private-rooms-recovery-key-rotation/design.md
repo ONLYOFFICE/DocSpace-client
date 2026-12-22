@@ -264,6 +264,16 @@ stands for the whole list as soon as the words of one former key may be known.
 the check (`OrganizationKeyCheckWrapsBad`, `OrganizationKeyCheckWrapsUnchecked`,
 `OrganizationKeyCheckWrapsAuthor`), rooms not finished `RestoreAccessRoomsLeft`.
 
+## Closing runs
+
+- 2026-12-23, client in Docker, the private-room, encryption-key and
+  organization-key specs and `plugins/settings-tab` at `941cb30042a`: 323 passed,
+  none skipped or failed, no screenshot changed.
+- 2026-12-23, SDK in Docker, `__tests__/e2e/private` at `941cb30042a`: 59 passed,
+  7 skipped (`test.fixme` from before this stage), none failed. The build in the
+  container needed `NODE_OPTIONS=--max-old-space-size=4096`; with the default heap it
+  ran out of memory.
+
 ## Risks / Trade-offs
 
 - [An owner never ends the change] → the block stays for every recovery administrator,

@@ -102,10 +102,12 @@ const OrganizationKey = () => {
             ) : null}
           </div>
         ) : null}
-        {formerKey ? (
+        {formerKey && activeRecoveryKey && userStore.user ? (
           <OrganizationKeyChange
             formerKey={formerKey}
-            files={left?.keyId === activeRecoveryKey?.id ? left?.files : undefined}
+            currentKey={activeRecoveryKey}
+            userId={userStore.user.id}
+            files={left?.keyId === activeRecoveryKey.id ? left?.files : undefined}
             isOwner={isOwner}
           />
         ) : null}

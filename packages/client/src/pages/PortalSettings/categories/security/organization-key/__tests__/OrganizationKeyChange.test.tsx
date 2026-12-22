@@ -130,6 +130,7 @@ describe("The tab shows an unfinished change and what is left", () => {
     expect(button("OrganizationKeyReplace")).toBeNull();
     expect(button("OrganizationKeyDisable")).toBeNull();
     expect(button("OrganizationKeyCheckSecret")).toBeInTheDocument();
+    expect(button("OrganizationKeyCarryOver")).toBeInTheDocument();
   });
 
   it("No file left", async () => {
@@ -138,6 +139,7 @@ describe("The tab shows an unfinished change and what is left", () => {
 
     expect(await screen.findByText("Common:OrganizationKeyChangeLeft 0")).toBeInTheDocument();
     expect(screen.getByText("Common:OrganizationKeyChangeDeleteAdvice")).toBeInTheDocument();
+    expect(button("OrganizationKeyCarryOver")).toBeNull();
   });
 
   it("Recovery administrator", () => {

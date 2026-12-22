@@ -76,6 +76,8 @@ type RecoveryPhraseInputModalProps = {
   isLoading?: boolean;
   title?: string;
   hint?: string;
+  /** Shown between the hint and the field. */
+  children?: React.ReactNode;
 };
 
 export const RecoveryPhraseInputModal: React.FC<
@@ -88,6 +90,7 @@ export const RecoveryPhraseInputModal: React.FC<
   isLoading = false,
   title,
   hint,
+  children,
 }) => {
   const { t, ready } = useTranslation(["Common"]);
   const titleId = useId();
@@ -193,6 +196,7 @@ export const RecoveryPhraseInputModal: React.FC<
                 {hint ?? t("Common:RecoveryPhraseInputHint")}
               </Text>
             </div>
+            {children}
 
             <div className={styles.field}>
               <FieldContainer

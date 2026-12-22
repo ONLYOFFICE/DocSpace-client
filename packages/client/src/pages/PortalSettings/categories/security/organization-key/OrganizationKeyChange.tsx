@@ -37,21 +37,28 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { TRecoveryKey } from "@docspace/shared/api/files/types";
+import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
 
 import styles from "./OrganizationKey.module.scss";
+import { OrganizationKeyCarryOver } from "./OrganizationKeyCarryOver";
 
 // Spec: private-rooms/key-management, "The tab shows an unfinished change and what is left"
 export const OrganizationKeyChange = ({
   formerKey,
+  currentKey,
+  userId,
   files,
   isOwner,
 }: {
   formerKey: NonNullable<TRecoveryKey["formerKey"]>;
+  currentKey: PublishedRecoveryKey & { fingerprint: string };
+  userId: string;
   /** The files with an entry for the former key only; undefined while their number is not known. */
   files?: number;
   isOwner: boolean;
@@ -59,6 +66,7 @@ export const OrganizationKeyChange = ({
   const { t, i18n } = useTranslation(["Common"]);
   const { publicKey, changedOn } = formerKey;
   const [fingerprint, setFingerprint] = useState<string | null>(null);
+  const [isCarrying, setIsCarrying] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -74,32 +82,52 @@ export const OrganizationKeyChange = ({
   }, [publicKey]);
 
   return (
-    <div role="status" data-testid="organization_key_change">
-      <Text fontWeight={600} lineHeight="20px" className={styles.warning}>
-        {t("Common:OrganizationKeyChangeTitle")}
-      </Text>
-      <Text lineHeight="20px" dataTestId="organization_key_change_text">
-        {t("Common:OrganizationKeyChangeText", {
-          date: getCorrectDate(i18n.language, changedOn),
-        })}
-      </Text>
-      {fingerprint ? (
-        <Text className={styles.fingerprint} dataTestId="organization_key_former_fingerprint">
-          <FingerprintGroups fingerprint={fingerprint} />
+    <>
+      <div role="status" data-testid="organization_key_change">
+        <Text fontWeight={600} lineHeight="20px" className={styles.warning}>
+          {t("Common:OrganizationKeyChangeTitle")}
         </Text>
-      ) : null}
-      {files !== undefined ? (
-        <Text lineHeight="20px" dataTestId="organization_key_change_left">
-          {t("Common:OrganizationKeyChangeLeft", { count: files })}
+        <Text lineHeight="20px" dataTestId="organization_key_change_text">
+          {t("Common:OrganizationKeyChangeText", {
+            date: getCorrectDate(i18n.language, changedOn),
+          })}
         </Text>
-      ) : null}
-      {files === 0 ? (
-        <Text lineHeight="20px">{t("Common:OrganizationKeyChangeDeleteAdvice")}</Text>
-      ) : null}
-      {isOwner ? null : (
-        <Text lineHeight="20px">{t("Common:OrganizationKeyChangeOwnerDeletes")}</Text>
+        {fingerprint ? (
+          <Text className={styles.fingerprint} dataTestId="organization_key_former_fingerprint">
+            <FingerprintGroups fingerprint={fingerprint} />
+          </Text>
+        ) : null}
+        {files !== undefined ? (
+          <Text lineHeight="20px" dataTestId="organization_key_change_left">
+            {t("Common:OrganizationKeyChangeLeft", { count: files })}
+          </Text>
+        ) : null}
+        {files === 0 ? (
+          <Text lineHeight="20px">{t("Common:OrganizationKeyChangeDeleteAdvice")}</Text>
+        ) : null}
+        {isOwner ? null : (
+          <Text lineHeight="20px">{t("Common:OrganizationKeyChangeOwnerDeletes")}</Text>
+        )}
+        <Text lineHeight="20px">{t("Common:OrganizationKeyChangeBlocks")}</Text>
+      </div>
+      {files === 0 ? null : (
+        <Button
+          size={ButtonSize.small}
+          label={t("Common:OrganizationKeyCarryOver")}
+          testId="organization_key_carry_over"
+          scale={false}
+          onClick={() => setIsCarrying(true)}
+        />
       )}
-      <Text lineHeight="20px">{t("Common:OrganizationKeyChangeBlocks")}</Text>
-    </div>
+      {isCarrying ? (
+        <OrganizationKeyCarryOver
+          formerKey={formerKey}
+          formerFingerprint={fingerprint}
+          currentKey={currentKey}
+          userId={userId}
+          onClose={() => setIsCarrying(false)}
+        />
+      ) : null}
+    </>
   );
 };

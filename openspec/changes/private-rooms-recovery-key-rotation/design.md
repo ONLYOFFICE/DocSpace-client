@@ -217,7 +217,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyCarryOverLost | If the former words are lost, members have to open the portal and trust the new key: their browsers prepare the files again. Archived rooms have to be restored first. |
 | OrganizationKeyCarryOverProgress | Rooms done: {{done}} of {{total}} |
 | OrganizationKeyCarryOverDone | Files carried over: {{count}} |
-| OrganizationKeyCarryOverStop | Stop |
+| OrganizationKeyCarryOverStop | Stop carrying over |
 | OrganizationKeyFormerDelete | Delete former stored keys |
 | OrganizationKeyFormerDeleteText | The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone. |
 | OrganizationKeyFormerDeleteLeft | {{count}} files are prepared with the former key only. They will no longer be prepared for recovery. |

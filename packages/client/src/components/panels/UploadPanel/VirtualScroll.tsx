@@ -33,20 +33,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-export const isFailedRow = (item, uploaded) =>
-	!!item.error || (uploaded && !item.fileId);
+import type { ComponentProps } from "react";
 
-export const failedFirst = (files, uploaded) => {
-	const failed = [];
-	const others = [];
+import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
+import { ASIDE_PADDING_AFTER_LAST_ITEM } from "@docspace/shared/constants";
 
-	files.forEach((item) => {
-		if (isFailedRow(item, uploaded)) failed.push(item);
-		else others.push(item);
-	});
-
-	return {
-		items: failed.length ? [...failed, ...others] : files,
-		failedKey: failed.map((item) => item.uniqueId).join(","),
-	};
-};
+export const VirtualScroll = (props: ComponentProps<typeof Scrollbar>) => (
+  <Scrollbar
+    {...props}
+    paddingAfterLastItem={ASIDE_PADDING_AFTER_LAST_ITEM}
+    autoFocus
+  />
+);

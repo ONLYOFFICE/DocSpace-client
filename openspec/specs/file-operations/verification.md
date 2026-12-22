@@ -43,7 +43,11 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 161, 210, 248` | UNIT-CONFIRMED |
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:456, 557` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
-| Upload panel lists failed files first, upload order kept in both groups, a retried file back in place | `packages/client/src/components/panels/UploadPanel/__tests__/failedFirst.test.js:58, 85, 95` | UNIT-CONFIRMED |
+| **Failed files in the upload panel** | | |
+| Groups, their order, a retried file kept in its group, summary counts | `packages/client/src/store/uploadDataStore/__tests__/errorGroups.helpers.test.ts:46, 55, 64, 74, 80, 100, 126, 138` | UNIT-CONFIRMED |
+| View on opening, group retry and skip, password, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:87, 95, 103, 117, 139, 155, 179, 192, 204, 228` | UNIT-CONFIRMED |
+| Cards: up to three files, link to the rest, reason, actions, wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:109, 117, 130, 138, 152, 161` | UNIT-CONFIRMED |
+| Back button and the counting toast over the open list | `packages/client/src/components/panels/UploadPanel/index.js` | CODE-ONLY |
 | **Conversion offered on upload** | | |
 | Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 214, 240` | UNIT-CONFIRMED |
 | Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:378-585`; `upload/UploadDataStore.retry.test.ts:367, 623` | UNIT-CONFIRMED |

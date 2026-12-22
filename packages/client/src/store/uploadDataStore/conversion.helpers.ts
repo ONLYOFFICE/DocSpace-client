@@ -391,6 +391,23 @@ export function convertFileImpl(
   }
 }
 
+export function submitUploadPasswordImpl(
+  self: UploadDataStore,
+  t: TTranslation,
+  uniqueId: string,
+  password: string,
+) {
+  const index = self.uploadedFilesHistory.findIndex(
+    (f) => f.uniqueId === uniqueId,
+  );
+  if (index === -1) return;
+
+  const file = self.uploadedFilesHistory[index];
+  file.passwordTried = true;
+
+  self.convertFile({ ...file, action: "convert", password, index }, t);
+}
+
 export async function startConversionImpl(
   self: UploadDataStore,
   t: TTranslation,

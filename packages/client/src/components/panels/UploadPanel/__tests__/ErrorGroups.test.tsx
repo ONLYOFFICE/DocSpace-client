@@ -1,0 +1,182 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { TUploadFile } from "SRC_DIR/store/UploadDataStore";
+import { groupUploadErrors } from "SRC_DIR/store/uploadDataStore/errorGroups.helpers";
+
+const { stores } = vi.hoisted(() => ({
+  stores: {
+    uploadDataStore: {} as Record<string, unknown>,
+    filesSettingsStore: { getIconSrc: () => "icon.svg" },
+  },
+}));
+
+vi.mock("SRC_DIR/store/useStore", () => ({ useStores: () => stores }));
+
+import ErrorGroups from "../ErrorGroups";
+
+const file = (name: string, overrides: Partial<TUploadFile> = {}) =>
+  ({
+    uniqueId: name,
+    file: new File(["x"], name),
+    fileId: null,
+    action: "upload",
+    percent: 0,
+    ...overrides,
+  }) as TUploadFile;
+
+const renderGroups = (files: TUploadFile[]) => {
+  const uploadErrorGroups = groupUploadErrors(files);
+
+  Object.assign(stores.uploadDataStore, {
+    uploaded: true,
+    converted: true,
+    uploadErrorGroups,
+    uploadErrorsCount: files.length,
+    uploadSummary: {
+      total: 5,
+      uploaded: 5,
+      inProgress: 0,
+      waiting: 0,
+      percent: 100,
+      notUploaded: files.length,
+    },
+    setUploadPanelView: vi.fn(),
+    retryUploadErrors: vi.fn(),
+    skipUploadErrors: vi.fn(),
+    setPasswordInputVisible: vi.fn(),
+    submitUploadPassword: vi.fn(),
+  });
+
+  return render(<ErrorGroups />);
+};
+
+const failedFiles = (count: number) =>
+  Array.from({ length: count }, (_, i) =>
+    file(`report-${i}.pdf`, { error: "Server error" }),
+  );
+
+const protectedFiles = (count: number, overrides: Partial<TUploadFile> = {}) =>
+  Array.from({ length: count }, (_, i) =>
+    file(`contract-${i}.doc`, {
+      action: "convert",
+      error: "password",
+      needPassword: true,
+      ...overrides,
+    }),
+  );
+
+beforeEach(() => {
+  stores.uploadDataStore = {};
+});
+
+describe("ErrorGroups", () => {
+  it("lists up to three failed files with the server's reason", () => {
+    renderGroups(failedFiles(3));
+
+    expect(screen.getAllByTestId("upload_error_file")).toHaveLength(3);
+    expect(screen.getAllByText("Server error")).toHaveLength(3);
+    expect(screen.queryByTestId("upload_error_show_failed")).toBeNull();
+  });
+
+  it("replaces a longer list with a link to it", () => {
+    renderGroups(failedFiles(4));
+
+    expect(screen.queryByTestId("upload_error_file")).toBeNull();
+    expect(screen.getByText("UploadFailedDescription")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("upload_error_show_failed"));
+
+    expect(stores.uploadDataStore.setUploadPanelView).toHaveBeenCalledWith(
+      "failed",
+    );
+  });
+
+  it("keeps three protected files on screen and links to the rest", () => {
+    renderGroups(protectedFiles(5));
+
+    expect(screen.getAllByTestId("upload_error_enter_password")).toHaveLength(3);
+    expect(screen.getByTestId("upload_error_show_password")).toBeInTheDocument();
+    expect(screen.queryByTestId("upload_error_retry_password")).toBeNull();
+  });
+
+  it("retries and skips the whole group", () => {
+    renderGroups(failedFiles(2));
+
+    fireEvent.click(screen.getByTestId("upload_error_retry_failed"));
+    fireEvent.click(screen.getByTestId("upload_error_skip_failed"));
+
+    const { retryUploadErrors, skipUploadErrors } = stores.uploadDataStore;
+    expect(retryUploadErrors).toHaveBeenCalledWith(
+      expect.anything(),
+      "failed",
+    );
+    expect(skipUploadErrors).toHaveBeenCalledWith("failed");
+  });
+
+  it("offers no retry while the files of the group are being retried", () => {
+    renderGroups([
+      file("report.pdf", { error: "", retryGroup: "failed", percent: 45 }),
+    ]);
+
+    expect(screen.getByText("45%")).toBeInTheDocument();
+    expect(screen.queryByTestId("upload_error_retry_failed")).toBeNull();
+  });
+
+  it("reports a wrong password and sends the new one", () => {
+    renderGroups(
+      protectedFiles(1, { passwordInputVisible: true, passwordTried: true }),
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Common:IncorrectPassword",
+    );
+
+    const row = within(screen.getByTestId("upload_error_file"));
+    fireEvent.change(row.getByRole("textbox"), { target: { value: "secret" } });
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    fireEvent.click(row.getByTestId("upload_error_password_submit"));
+
+    expect(stores.uploadDataStore.submitUploadPassword).toHaveBeenCalledWith(
+      expect.anything(),
+      "contract-0.doc",
+      "secret",
+    );
+  });
+});

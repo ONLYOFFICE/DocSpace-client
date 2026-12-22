@@ -42,12 +42,8 @@ import { withTranslation } from "react-i18next";
 import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import InfoReactSvgUrl from "PUBLIC_DIR/images/info.react.svg?url";
 
-import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { ProgressBar } from "@onlyoffice/apps-ui-kit/components/progress-bar";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
-import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { SimulatePassword } from "@docspace/shared/components/simulate-password";
-import { resolveDisplayTitle } from "@docspace/shared/services/encryption/filename-cache";
 
 import CloseSvgUrl from "PUBLIC_DIR/images/icons/16/cross.react.svg?url";
 
@@ -57,21 +53,17 @@ import {
 	FileActions,
 } from "SRC_DIR/components/PanelComponents";
 
-import { isFailedRow } from "./failedFirst";
+import { getUploadFileName } from "./uploadFileName";
 
 class FileRow extends Component {
 	constructor(props) {
 		super(props);
 
 		this.state = {
-			password: "",
-			passwordValid: true,
 			showFinalProgress: false,
 		};
-		this.inputRef = React.createRef();
 		this.lastPercentRef = React.createRef();
 		this.lastPercentRef.current = props.item.percent;
-		this.onChangePassword = this.onChangePassword.bind(this);
 		this.progressTimeout = null;
 	}
 
@@ -95,13 +87,6 @@ class FileRow extends Component {
 			clearTimeout(this.progressTimeout);
 		}
 	}
-
-	onTextClick = () => {
-		const { togglePasswordInput, showPasswordInput, item } = this.props;
-
-		togglePasswordInput &&
-			togglePasswordInput(item.uniqueId, !showPasswordInput);
-	};
 
 	onRetryClick = () => {
 		const { item, retryUploadFiles, t } = this.props;
@@ -136,52 +121,6 @@ class FileRow extends Component {
 		setUploadPanelVisible(false);
 	};
 
-	onButtonClick = () => {
-		const { password } = this.state;
-		const { convertFile, item, uploadedFiles, t } = this.props;
-		const { fileId, toFolderId, fileInfo } = item;
-
-		if (this.hasError()) return;
-
-		const index = uploadedFiles.findIndex((f) => f.fileId === fileId);
-
-		const newItem = {
-			fileId,
-			toFolderId,
-			action: "convert",
-			fileInfo,
-			password,
-			index,
-		};
-		toastr.clear();
-		this.onTextClick();
-		convertFile(newItem, t);
-	};
-
-	onChangePassword(password) {
-		this.setState((prevState) => ({
-			password,
-			...(!prevState.passwordValid && { passwordValid: true }),
-		}));
-	}
-
-	hasError = () => {
-		const { password } = this.state;
-		const pass = password.trim();
-		if (!pass) {
-			this.setState({ passwordValid: false });
-			return true;
-		}
-
-		return false;
-	};
-
-	onKeyDown = (e) => {
-		if (e.key === "Enter") {
-			this.onButtonClick();
-		}
-	};
-
 	render() {
 		const {
 			t,
@@ -197,9 +136,6 @@ class FileRow extends Component {
 			onPluginClick,
 			theme,
 		} = this.props;
-
-		const { showPasswordInput } = this.props;
-		const { password, passwordValid } = this.state;
 
 		const fileExtension = ext ? (
 			<Text as="span" fontWeight="600" className="file-exst">
@@ -226,7 +162,6 @@ class FileRow extends Component {
 					/>
 				}
 				isMediaActive={isMediaActive}
-				showPasswordInput={showPasswordInput}
 				withoutBorder
 				isError={item.error}
 			>
@@ -285,14 +220,13 @@ class FileRow extends Component {
 
 					{item.fileId && !item.error && !this.state.showFinalProgress ? (
 						<FileActions item={item} />
-					) : isFailedRow(item, uploaded) && !this.state.showFinalProgress ? (
+					) : (item.error || (uploaded && !item.fileId)) &&
+						!this.state.showFinalProgress ? (
 						<ErrorFile
 							t={t}
 							item={item}
 							theme={theme}
-							onTextClick={this.onTextClick}
 							onRetryClick={this.onRetryClick}
-							showPasswordInput={showPasswordInput}
 						/>
 					) : (
 						<>
@@ -322,26 +256,6 @@ class FileRow extends Component {
 							) : null}
 						</>
 					)}
-
-					{showPasswordInput ? (
-						<div className="password-input">
-							<SimulatePassword
-								onChange={this.onChangePassword}
-								onKeyDown={this.onKeyDown}
-								hasError={!passwordValid}
-								forwardedRef={this.inputRef}
-							/>
-							<Button
-								className="conversion-button"
-								size="small"
-								scale
-								primary
-								label={t("Ready")}
-								onClick={this.onButtonClick}
-								isDisabled={!password}
-							/>
-						</div>
-					) : null}
 				</>
 			</StyledFileRow>
 		);
@@ -358,29 +272,7 @@ export default inject(
 		},
 		{ item },
 	) => {
-		let ext;
-		let splitted;
-
-		if (item.file) {
-			const infoExt = item?.fileInfo?.fileExst;
-			splitted = item.file.name.split(".");
-
-			if (infoExt) {
-				ext = infoExt;
-				splitted.splice(-1);
-			} else {
-				ext = splitted.length > 1 ? `.${splitted.pop()}` : "";
-			}
-		} else {
-			ext = item?.fileInfo?.fileExst;
-			const resolvedTitle = resolveDisplayTitle({
-				id: item.fileId,
-				title: item.fileInfo?.title,
-				encrypted: item.encrypted,
-			});
-			splitted = resolvedTitle.split(".");
-			if (ext) splitted.splice(-1);
-		}
+		const { name, ext } = getUploadFileName(item);
 
 		const { fileItemsList } = pluginStore;
 		const { enablePlugins, currentDeviceType } = settingsStore;
@@ -407,8 +299,6 @@ export default inject(
 			}
 		}
 
-		const name = splitted?.join(".");
-
 		const { theme } = settingsStore;
 		const { canViewedDocs, getIconSrc, isArchive, openOnNewPage } =
 			filesSettingsStore;
@@ -418,8 +308,6 @@ export default inject(
 			cancelCurrentFileConversion,
 			setUploadPanelVisible,
 
-			convertFile,
-			uploadedFilesHistory: uploadedFiles,
 			retryUploadFiles,
 		} = uploadDataStore;
 		const { playlist, setMediaViewerData, setCurrentItem } =
@@ -446,9 +334,6 @@ export default inject(
 			name,
 			isMediaActive,
 			downloadInCurrentTab,
-
-			convertFile,
-			uploadedFiles,
 
 			cancelCurrentUpload,
 			cancelCurrentFileConversion,

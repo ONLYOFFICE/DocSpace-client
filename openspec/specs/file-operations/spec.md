@@ -108,13 +108,7 @@ session finished despite the cancel SHALL be shown as uploaded.
 A file that fails SHALL be marked failed while the rest continue. One error SHALL be toasted as is; several SHALL be
 summed up in one toast; a quota error SHALL win with the uploaded and total counts; a password-protected file SHALL get
 its own warning. Retry SHALL re-upload a failed file, or only finalize again when its parts were all stored, and a quota
-retry SHALL re-upload exactly the files that failed for quota. The upload panel SHALL list failed files first.
-
-#### Scenario: Failed files on top
-
-- **WHEN** some files of a large upload fail
-- **THEN** the upload panel lists them first, both they and the other files in upload order, and a retried file goes
-  back to its place
+retry SHALL re-upload exactly the files that failed for quota.
 
 #### Scenario: Only finalize failed
 
@@ -125,6 +119,28 @@ retry SHALL re-upload exactly the files that failed for quota. The upload panel 
 
 - **WHEN** some files fail because the storage quota is exceeded
 - **THEN** the toast reports the quota with how many files were uploaded of the total
+
+### Requirement: Failed files in the upload panel
+
+Without errors the upload panel SHALL be a plain list of files. Opened after an error, it SHALL start with a summary and
+the failed files grouped by reason: password required, not enough storage, other failures. A group SHALL be retried or
+skipped as a whole, except that each protected file takes its own password; a retried file SHALL stay in its group until
+it is done. An error while the list is open SHALL leave the list in place, with a way back to the groups and one toast.
+
+#### Scenario: Panel opened after an error
+
+- **WHEN** some files of an upload failed and the user opens the panel
+- **THEN** it shows how many files were uploaded and the failed ones by reason, not mixed into the list
+
+#### Scenario: Error while the list is open
+
+- **WHEN** a file fails while the user looks at the list
+- **THEN** the list stays, a Back button appears and one toast counts the files that need attention
+
+#### Scenario: Last error skipped
+
+- **WHEN** the user skips or successfully retries the last failed files
+- **THEN** the panel shows the plain list again, or closes when no file is left
 
 ### Requirement: Conversion offered on upload
 

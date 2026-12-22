@@ -173,7 +173,7 @@ export function showFinishUploadToastrImpl(
     f.errorShown = true;
   });
 
-  if (totalErrorsCount === 0) return;
+  if (totalErrorsCount === 0 || self.uploadPanelVisible) return;
 
   const hasQuotaError = filesWithErrors.some((f) => f.isQuotaError);
 

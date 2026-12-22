@@ -88,7 +88,17 @@ import {
   setConversionPercentImpl,
   startConversionFromFilesImpl,
   startConversionImpl,
+  submitUploadPasswordImpl,
 } from "./uploadDataStore/conversion.helpers";
+import {
+  getUploadErrorGroup,
+  getUploadSummary,
+  groupUploadErrors,
+} from "./uploadDataStore/errorGroups.helpers";
+import type {
+  TUploadErrorGroup,
+  TUploadPanelView,
+} from "./uploadDataStore/errorGroups.helpers";
 import {
   cancelEncryptedBatchUploadImpl,
   deleteMovedEncryptedSourceImpl,
@@ -104,6 +114,8 @@ import {
   handleUploadConflictsImpl,
   keepBothPrivateNamesImpl,
   retryQuotaFailedFilesImpl,
+  retryUploadErrorsImpl,
+  skipUploadErrorsImpl,
   retryUploadFilesImpl,
   setConflictDialogDataImpl,
   startUploadImpl,
@@ -297,6 +309,8 @@ class UploadDataStore {
 
   uploadPanelVisible = false;
 
+  uploadPanelView: TUploadPanelView = "list";
+
   selectedUploadFile: TUploadFile[] = [];
 
   errors = 0;
@@ -403,8 +417,46 @@ class UploadDataStore {
   };
 
   setUploadPanelVisible = (uploadPanelVisible: boolean) => {
+    if (uploadPanelVisible && !this.uploadPanelVisible)
+      this.uploadPanelView = this.uploadErrorsCount > 0 ? "errors" : "list";
+
     this.uploadPanelVisible = uploadPanelVisible;
   };
+
+  setUploadPanelView = (view: TUploadPanelView) => {
+    this.uploadPanelView = view;
+  };
+
+  get uploadErrorGroups() {
+    return groupUploadErrors(this.uploadedFilesHistory);
+  }
+
+  get uploadErrorsCount() {
+    return this.uploadErrorGroups.reduce(
+      (count, { files }) => count + files.length,
+      0,
+    );
+  }
+
+  get uploadListFiles() {
+    return this.uploadedFilesHistory.filter((f) => !getUploadErrorGroup(f));
+  }
+
+  get uploadSummary() {
+    return getUploadSummary(this.uploadedFilesHistory, this.files);
+  }
+
+  setPasswordInputVisible = (uniqueId: string, visible: boolean) => {
+    const file = this.uploadedFilesHistory.find((f) => f.uniqueId === uniqueId);
+
+    if (file) file.passwordInputVisible = visible;
+  };
+
+  submitUploadPassword = (
+    t: TTranslation,
+    uniqueId: string,
+    password: string,
+  ) => submitUploadPasswordImpl(this, t, uniqueId, password);
 
   setConversionPanelVisible = (conversionVisible: boolean) => {
     this.conversionVisible = conversionVisible;
@@ -626,6 +678,12 @@ class UploadDataStore {
 
   retryQuotaFailedFiles = (t: TTranslation) =>
     retryQuotaFailedFilesImpl(this, t);
+
+  retryUploadErrors = (t: TTranslation, group: TUploadErrorGroup) =>
+    retryUploadErrorsImpl(this, t, group);
+
+  skipUploadErrors = (group: TUploadErrorGroup) =>
+    skipUploadErrorsImpl(this, group);
 
   startUploadFiles = (t: TTranslation, createNewIfExist = true) =>
     startUploadFilesImpl(this, t, createNewIfExist);

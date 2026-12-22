@@ -41,6 +41,8 @@ import type { ItemUploadContext } from "@docspace/shared/services/private-room/e
 import type { SkippedMemberKey } from "@docspace/shared/services/private-room/member-key-verification";
 import type { TUploadTarget } from "@docspace/shared/services/private-room/upload-target";
 
+import type { TUploadErrorGroup } from "./errorGroups.helpers";
+
 export type { TUploadTarget };
 
 export type TUploadBrowserFile = File & {
@@ -77,6 +79,9 @@ export type TUploadFile = {
   errorShown?: boolean;
   isCalculated?: boolean;
   needPassword?: boolean;
+  passwordTried?: boolean;
+  passwordInputVisible?: boolean;
+  retryGroup?: TUploadErrorGroup;
   convertProgress?: number;
   path?: number[];
   pendingFinalize?: TPendingFinalize | null;

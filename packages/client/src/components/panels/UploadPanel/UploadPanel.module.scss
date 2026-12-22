@@ -32,3 +32,158 @@
     padding-inline-end: 0px !important;
   }
 }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.nowrap {
+  flex: none;
+  white-space: nowrap;
+}
+
+.count {
+  flex: none;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+
+.secondary {
+  color: var(--upload-panel-secondary-color);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 16px;
+  padding-inline-end: 16px;
+}
+
+.groupsTitle {
+  margin-top: 8px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--upload-panel-summary-background);
+}
+
+.summaryProgress {
+  --progress-bar-size: 4px;
+  --progress-bar-bottom-margin: 0;
+  --progress-bar-track: var(--upload-panel-border-color);
+
+  flex: 1;
+  min-width: 0;
+}
+
+.checkIcon {
+  flex: none;
+
+  path {
+    fill: var(--files-panels-upload-positive-status-color);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--upload-panel-border-color);
+  border-radius: 6px;
+}
+
+.groupActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 8px 4px;
+}
+
+.more {
+  align-self: flex-start;
+  padding-block: 8px 4px;
+}
+
+.groupFiles {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.groupFilesDescription {
+  padding-block: 16px 8px;
+  padding-inline-end: 16px;
+}
+
+.virtualRow {
+  box-sizing: border-box;
+  padding-inline-end: 16px;
+}
+
+.errorFile {
+  display: flex;
+  flex-direction: column;
+}
+
+.errorFileMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.fileIcon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.fileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.fileProgress {
+  --progress-bar-size: 2px;
+  --progress-bar-bottom-margin: 0;
+  --progress-bar-track: var(--upload-panel-border-color);
+
+  margin-top: -4px;
+  margin-inline-start: 32px;
+}
+
+.passwordForm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+
+.passwordInput {
+  display: flex;
+  gap: 8px;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.passwordError {
+  color: var(--input-error-color);
+}

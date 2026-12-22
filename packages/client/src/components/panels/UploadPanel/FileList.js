@@ -33,95 +33,42 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useState, useCallback, useRef, useLayoutEffect } from "react";
-import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
+import React from "react";
 import AutoSizer from "react-virtualized-auto-sizer";
-import { VariableSizeList as List } from "react-window";
+import { FixedSizeList as List } from "react-window";
 import { inject, observer } from "mobx-react";
-import { ASIDE_PADDING_AFTER_LAST_ITEM } from "@docspace/shared/constants";
 import FileRow from "./FileRow";
-import { failedFirst } from "./failedFirst";
+import { VirtualScroll } from "./VirtualScroll";
 
 const rowHeight = 52;
-const rowIncreasedHeight = 88;
 
-const VirtualScroll = (props) => (
-	<Scrollbar
-		{...props}
-		paddingAfterLastItem={ASIDE_PADDING_AFTER_LAST_ITEM}
-		autoFocus
-	/>
+const getItemKey = (index, data) => data[index].uniqueId;
+
+const Row = ({ data, index, style }) => (
+	<div style={style}>
+		<FileRow item={data[index]} />
+	</div>
 );
 
-const getItemKey = (index, data) => data.items[index].uniqueId;
-
-const FileList = ({ uploadDataFiles, uploaded }) => {
-	const [passwordRows, setPasswordRows] = useState({});
-	const listRef = useRef(null);
-
-	const { items, failedKey } = failedFirst(uploadDataFiles, uploaded);
-
-	useLayoutEffect(() => {
-		if (listRef.current) {
-			listRef.current.resetAfterIndex(0);
-		}
-	}, [failedKey]);
-
-	const togglePasswordInput = useCallback((uniqueId, showInput) => {
-		if (listRef.current) {
-			listRef.current.resetAfterIndex(0, false);
-		}
-
-		setPasswordRows((prevState) => ({
-			...prevState,
-			[uniqueId]: showInput,
-		}));
-	}, []);
-
-	const getSize = (i) => {
-		return passwordRows[items[i].uniqueId] ? rowIncreasedHeight : rowHeight;
-	};
-
-	const renderRow = useCallback(({ data, index, style }) => {
-		const item = data.items[index];
-
-		return (
-			<div style={style}>
-				<FileRow
-					item={item}
-					showPasswordInput={!!data.passwordRows[item.uniqueId]}
-					togglePasswordInput={data.togglePasswordInput}
-				/>
-			</div>
-		);
-	}, []);
-
-	const renderList = ({ height, width }) => {
-		return (
+const FileList = ({ uploadListFiles }) => (
+	<AutoSizer>
+		{({ height, width }) => (
 			<List
-				ref={listRef}
 				className="List"
 				height={height}
 				width={width}
-				itemSize={getSize}
-				itemCount={items.length}
-				itemData={{ items, passwordRows, togglePasswordInput }}
+				itemSize={rowHeight}
+				itemCount={uploadListFiles.length}
+				itemData={uploadListFiles}
 				itemKey={getItemKey}
 				outerElementType={VirtualScroll}
 			>
-				{renderRow}
+				{Row}
 			</List>
-		);
-	};
+		)}
+	</AutoSizer>
+);
 
-	return <AutoSizer>{renderList}</AutoSizer>;
-};
-
-export default inject(({ uploadDataStore }) => {
-	const { uploadedFilesHistory, uploaded } = uploadDataStore;
-
-	return {
-		uploadDataFiles: uploadedFilesHistory,
-		uploaded,
-	};
-})(observer(FileList));
+export default inject(({ uploadDataStore }) => ({
+	uploadListFiles: uploadDataStore.uploadListFiles,
+}))(observer(FileList));

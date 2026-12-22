@@ -46,17 +46,129 @@ import {
   DialogAsideSkeleton,
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { LoadingButton } from "@onlyoffice/apps-ui-kit/components/loading-button";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import styles from "./UploadPanel.module.scss";
 import FileList from "./FileList";
+import ErrorGroups from "./ErrorGroups";
+import ErrorGroupFiles from "./ErrorGroupFiles";
+import UploadErrorsToast from "./UploadErrorsToast";
 import withLoader from "../../../HOCs/withLoader";
 
+const TOAST_TIMEOUT = 60000;
+
+const GROUP_TITLES = {
+  password: (t) => t("Common:PasswordRequired"),
+  storage: (t) => t("NotEnoughStorage"),
+  failed: (t) => t("UploadFailed"),
+};
+
 class UploadPanelComponent extends React.Component {
+  errorsToastId = null;
+
   componentDidMount() {
     const { setNeedErrorChecking } = this.props;
 
     setNeedErrorChecking(true, OPERATIONS_NAME.upload);
   }
+
+  componentDidUpdate(prevProps) {
+    const { uploadErrorsCount, uploadPanelView, setUploadPanelView } =
+      this.props;
+
+    if (uploadErrorsCount === 0 && uploadPanelView !== "list")
+      setUploadPanelView("list");
+    else if (
+      !["list", "errors"].includes(uploadPanelView) &&
+      !this.getCurrentGroup()
+    )
+      setUploadPanelView("errors");
+
+    if (uploadErrorsCount === 0 || uploadPanelView !== "list")
+      this.closeErrorsToast();
+    else if (uploadErrorsCount > prevProps.uploadErrorsCount)
+      this.showErrorsToast();
+  }
+
+  componentWillUnmount() {
+    this.closeErrorsToast();
+  }
+
+  showErrorsToast = () => {
+    const { uploadDataStore } = this.props;
+
+    if (this.errorsToastId && toastr.isActive(this.errorsToastId)) return;
+
+    this.errorsToastId = toastr.error(
+      <UploadErrorsToast uploadDataStore={uploadDataStore} />,
+      null,
+      TOAST_TIMEOUT,
+      true,
+    );
+  };
+
+  closeErrorsToast = () => {
+    if (!this.errorsToastId) return;
+
+    toastr.dismiss(this.errorsToastId);
+    this.errorsToastId = null;
+  };
+
+  onBackClick = () => {
+    const { setUploadPanelView } = this.props;
+    setUploadPanelView("errors");
+  };
+
+  getCurrentGroup = () => {
+    const { uploadErrorGroups, uploadPanelView } = this.props;
+
+    return uploadErrorGroups.find(({ group }) => group === uploadPanelView);
+  };
+
+  getTitle = () => {
+    const {
+      t,
+      uploaded,
+      converted,
+      uploadErrorsCount,
+      uploadPanelView,
+      isUploadingAndConversion,
+      isUploading,
+    } = this.props;
+
+    if (uploadErrorsCount > 0) {
+      if (uploadPanelView !== "list") {
+        const currentGroup = this.getCurrentGroup();
+
+        return currentGroup
+          ? GROUP_TITLES[currentGroup.group](t)
+          : t("Uploads");
+      }
+
+      if (uploaded && converted) return t("Uploaded");
+    }
+
+    if (isUploading) return t("Common:Uploading");
+
+    return isUploadingAndConversion
+      ? t("UploadingAndConversion")
+      : t("Files:Conversion");
+  };
+
+  renderBody = () => {
+    const { uploadErrorsCount, uploadPanelView } = this.props;
+
+    if (uploadErrorsCount === 0 || uploadPanelView === "list")
+      return <FileList />;
+
+    const currentGroup = this.getCurrentGroup();
+
+    return currentGroup ? (
+      <ErrorGroupFiles key={currentGroup.group} {...currentGroup} />
+    ) : (
+      <ErrorGroups />
+    );
+  };
 
   onClose = () => {
     const { uploadPanelVisible, setUploadPanelVisible, setNeedErrorChecking } =
@@ -82,7 +194,7 @@ class UploadPanelComponent extends React.Component {
     const { hideHeaderButton, uploadPercent, uploaded, converted } = this.props;
     const allProcessesFinished = uploaded && converted;
 
-    if (hideHeaderButton) return {};
+    if (hideHeaderButton || this.getCurrentGroup()) return {};
 
     if (allProcessesFinished) {
       return {
@@ -112,29 +224,26 @@ class UploadPanelComponent extends React.Component {
   };
 
   render() {
-    const { t, uploadPanelVisible, isUploadingAndConversion, isUploading } =
+    const { uploadPanelVisible, uploadErrorsCount, uploadPanelView } =
       this.props;
 
     const visible = uploadPanelVisible;
-
-    const title = isUploading
-      ? t("Common:Uploading")
-      : isUploadingAndConversion
-        ? t("UploadingAndConversion")
-        : t("Files:Conversion");
+    const isBackButton =
+      uploadErrorsCount > 0 &&
+      (uploadPanelView === "list" || !!this.getCurrentGroup());
 
     return (
       <ModalDialog
         visible={visible}
         onClose={this.onClose}
         displayType={ModalDialogType.aside}
+        isBackButton={isBackButton}
+        onBackClick={isBackButton ? this.onBackClick : undefined}
         {...this.getHeaderContent()}
       >
-        <ModalDialog.Header>{title}</ModalDialog.Header>
+        <ModalDialog.Header>{this.getTitle()}</ModalDialog.Header>
         <ModalDialog.Body>
-          <div className={styles.uploadBody}>
-            <FileList />
-          </div>
+          <div className={styles.uploadBody}>{this.renderBody()}</div>
         </ModalDialog.Body>
       </ModalDialog>
     );
@@ -159,6 +268,10 @@ export default inject(({ settingsStore, uploadDataStore }) => {
     isUploading,
     isUploadingAndConversion,
     uploadedFilesHistory,
+    uploadErrorGroups,
+    uploadErrorsCount,
+    uploadPanelView,
+    setUploadPanelView,
   } = uploadDataStore;
 
   const {
@@ -196,6 +309,12 @@ export default inject(({ settingsStore, uploadDataStore }) => {
     setNeedErrorChecking,
     hideHeaderButton,
     uploadPercent,
+
+    uploadDataStore,
+    uploadErrorGroups,
+    uploadErrorsCount,
+    uploadPanelView,
+    setUploadPanelView,
   };
 })(observer(UploadPanel));
 

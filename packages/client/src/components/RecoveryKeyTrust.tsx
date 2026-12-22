@@ -98,7 +98,7 @@ export const RecoveryKeyTrust = ({
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
   const { isKeyChangePending, isUnlocked, getIdentity } = useEncryption();
-  useRecoveryKeyOfSettings(settingsKey);
+  useRecoveryKeyOfSettings(settingsKey, userId);
   const recoveryKey = activeRecoveryKey ?? disabledRecoveryKey;
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
     useRecoveryKeyTrust(

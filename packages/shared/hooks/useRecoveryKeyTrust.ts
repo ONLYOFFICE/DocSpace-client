@@ -38,7 +38,11 @@ import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket
 
 import type { TRecoveryKey } from "../api/files/types";
 import { useEncryption } from "../context/encryption";
-import { noteRecoveryKeyOfSettings } from "../services/encryption/recovery-key-sender";
+import {
+  keepFormerKeyMarks,
+  noteRecoveryKeyOfSettings,
+} from "../services/encryption/recovery-key-sender";
+import { getTofuStore } from "../services/encryption/tofu-store";
 import {
   acceptChangedRecoveryKey,
   endRecoveryKeyTrust,
@@ -61,8 +65,14 @@ export function useRecoveryKeyTrustState() {
 
 /** Tells the check of issued files which keys the files settings of the page name. */
 // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
-export function useRecoveryKeyOfSettings(key: TRecoveryKey | undefined) {
-  useEffect(() => noteRecoveryKeyOfSettings(key), [key]);
+export function useRecoveryKeyOfSettings(
+  key: TRecoveryKey | undefined,
+  userId: string | undefined,
+) {
+  useEffect(() => {
+    noteRecoveryKeyOfSettings(key);
+    if (userId) void keepFormerKeyMarks(getTofuStore(userId));
+  }, [key, userId]);
 }
 
 /**

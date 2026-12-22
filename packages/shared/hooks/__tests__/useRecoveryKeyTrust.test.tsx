@@ -58,8 +58,9 @@ import {
   resetTofuStores,
 } from "../../services/encryption/tofu-store";
 import type { IdentityKeyPair } from "../../services/encryption/types";
+import { noteRecoveryKeyOfSettings } from "../../services/encryption/recovery-key-sender";
 import { arrayBufferToBase64 } from "../../services/encryption/utils";
-import { useRecoveryKeyTrust } from "../useRecoveryKeyTrust";
+import { useRecoveryKeyOfSettings, useRecoveryKeyTrust } from "../useRecoveryKeyTrust";
 
 const PIN_STORED = "s:change-recovery-key-pin";
 const USER_ID = "11111111-1111-4111-8111-111111111111";
@@ -102,6 +103,31 @@ afterEach(() => {
   env.isUnlocked = true;
   api.getRecoveryKeyPin.mockClear();
   api.setRecoveryKeyPin.mockClear();
+});
+
+describe("A former key whose words may be known opens no issued file", () => {
+  it("Marked key: the device keeps the mark once the settings are read, with the personal key locked", async () => {
+    env.isUnlocked = false;
+    await getTofuStore(USER_ID).acceptKey(RECOVERY_KEY_PIN_NAME, KEY_A.publicKey, {
+      keyId: KEY_A.id,
+      origin: "confirmed",
+    });
+    const settingsKey = {
+      ...KEY_B,
+      state: "active",
+      formerKeys: [{ id: KEY_A.id, phraseMayBeKnown: true }],
+    };
+
+    const view = renderHook(() => useRecoveryKeyOfSettings(settingsKey, USER_ID));
+
+    await waitFor(async () =>
+      expect((await getTofuStore(USER_ID).readKeys(RECOVERY_KEY_PIN_NAME))?.[0]).toMatchObject({
+        phraseMayBeKnown: true,
+      }),
+    );
+    view.unmount();
+    noteRecoveryKeyOfSettings(null);
+  });
 });
 
 describe("A record stored elsewhere is read again", () => {

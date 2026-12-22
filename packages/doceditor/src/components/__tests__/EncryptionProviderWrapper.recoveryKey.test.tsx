@@ -150,13 +150,21 @@ describe("Issued file keys in the editor", () => {
   const openInEditor = async (
     pinned: "confirmed" | "first-seen" | null,
     state = "active",
+    former = false,
   ) => {
     const user = await generateIdentityKeyPair();
     const recovery = await generateIdentityKeyPair();
     const dek = generateDEK();
     resetTofuStores();
     env.requests.length = 0;
-    env.settingsKey = { id: KEY_ID, publicKey: pub(recovery), state };
+    env.settingsKey = former
+      ? {
+          id: "0e0e0e0e-0000-4000-8000-000000000002",
+          publicKey: pub(user),
+          state,
+          formerKeys: [{ id: KEY_ID, phraseMayBeKnown: true }],
+        }
+      : { id: KEY_ID, publicKey: pub(recovery), state };
     if (pinned) {
       await getTofuStore(USER).checkKey(RECOVERY_KEY_PIN_NAME, pub(recovery));
       await getTofuStore(USER).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY_ID, origin: pinned });
@@ -210,6 +218,17 @@ describe("Issued file keys in the editor", () => {
     expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
     for (const write of writes) expect(write).not.toHaveBeenCalled();
     expect(await getTofuStore(USER).readRecordOf(KEY_ID)).toBeNull();
+    expect(env.trustHook).not.toHaveBeenCalled();
+    cleanup();
+    vi.restoreAllMocks();
+    noteRecoveryKeyOfSettings(null);
+  });
+
+  it("Marked key in the editor", async () => {
+    const { read, cleanup } = await openInEditor("confirmed", "active", true);
+
+    await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+    expect(env.requests).toEqual([{ method: "get", url: "/files/settings" }]);
     expect(env.trustHook).not.toHaveBeenCalled();
     cleanup();
     vi.restoreAllMocks();

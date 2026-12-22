@@ -824,6 +824,64 @@ describe("A file key issued by the organization opens only with the pinned recov
     expect(await open(await issue(recovery))).toEqual(dek);
   });
 
+  describe("A former key whose words may be known opens no issued file", () => {
+    const former = (phraseMayBeKnown: boolean) =>
+      settingsKey(NEW_RECOVERY_ID, [{ id: RECOVERY_ID, phraseMayBeKnown }]);
+
+    it("Marked key", async () => {
+      await pinRecovery(recovery);
+      const confirm = vi.fn(async () => true);
+      unregisterResolver = registerOrganizationKeyResolver(confirm);
+      noteRecoveryKeyOfSettings(former(true));
+
+      await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
+        OrganizationKeyNotTrustedError,
+      );
+      expect(confirm).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["with the key and no mark", () => former(false)],
+      ["with no key", () => null],
+      ["with the former key as the current one", () => settingsKey(RECOVERY_ID)],
+    ])("Mark missing later: settings %s", async (_, later) => {
+      await pinRecovery(recovery);
+      const confirm = vi.fn(async () => true);
+      unregisterResolver = registerOrganizationKeyResolver(confirm);
+      noteRecoveryKeyOfSettings(former(true));
+      await expect(open(await issue(recovery))).rejects.toThrow();
+      noteRecoveryKeyOfSettings(later());
+      // The page is loaded again: only the device remembers.
+      resetTofuStores();
+
+      await expect(open(await issue(recovery))).rejects.toBeInstanceOf(
+        OrganizationKeyNotTrustedError,
+      );
+      expect(confirm).not.toHaveBeenCalled();
+    });
+
+    it("Own entry", async () => {
+      await pinRecovery(recovery);
+      noteRecoveryKeyOfSettings(former(true));
+
+      expect(
+        await open(await issue(bob, BOB_ID), [{ userId: BOB_ID, publicKey: pubB64(bob) }]),
+      ).toEqual(dek);
+    });
+
+    it("Issued again", async () => {
+      await pinRecovery(recovery);
+      const current = await generateIdentityKeyPair();
+      await getTofuStore(BOB_ID).acceptKey(RECOVERY_KEY_PIN_NAME, pubB64(current), {
+        keyId: NEW_RECOVERY_ID,
+        origin: "confirmed",
+      });
+      noteRecoveryKeyOfSettings(former(true));
+
+      expect(await open(await issue(current, NEW_RECOVERY_ID))).toEqual(dek);
+    });
+  });
+
   it("Wrap of a key that is not pinned", async () => {
     await pinRecovery(recovery);
     const other = await generateIdentityKeyPair();

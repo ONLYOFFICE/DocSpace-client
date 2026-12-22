@@ -166,6 +166,25 @@ describe("TofuStore", () => {
     expect(list[0].keys).toHaveLength(1);
   });
 
+  it.each(["IndexedDB", "memory"])("Mark missing later: no write takes the mark back (%s)", async (kind) => {
+    if (kind === "memory") vi.stubGlobal("indexedDB", undefined);
+    const tofu = new TofuStore("alice");
+    const marked = { keyId: "KEY-A", origin: "confirmed" as const };
+    expect(await tofu.markPhraseMayBeKnown("portal", ["key-a"])).toBe(false);
+    await tofu.acceptKey("portal", "PKFORMERABCDEFGH", marked);
+    await tofu.acceptKey("portal", "PKCURRENTABCDEFG", { ...marked, keyId: "KEY-B" });
+
+    expect(await tofu.markPhraseMayBeKnown("portal", ["key-a"])).toBe(true);
+    await tofu.markPhraseMayBeKnown("portal", []);
+    await tofu.checkKey("portal", "PKFORMERABCDEFGH");
+    await tofu.acceptKey("portal", "PKFORMERABCDEFGH", marked);
+    await tofu.setExtras("portal", {}, { ...marked, publicKey: "PKFORMERABCDEFGH" });
+
+    const [former, current] = (await tofu.readKeys("portal")) ?? [];
+    expect(former).toMatchObject({ ...marked, phraseMayBeKnown: true });
+    expect(current).not.toHaveProperty("phraseMayBeKnown");
+  });
+
   it("getKeys returns every recorded key and [] for unknown or empty userId", async () => {
     const tofu = new TofuStore("alice");
     expect(await tofu.getKeys("bob")).toEqual([]);

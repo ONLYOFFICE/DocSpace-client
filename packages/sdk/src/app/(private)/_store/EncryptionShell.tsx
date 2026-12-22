@@ -46,6 +46,8 @@ import { PassphraseModal } from "@docspace/shared/dialogs/passphrase-modal";
 import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
 import { RequestAccessAgain } from "@docspace/shared/dialogs/request-access-again";
+import { getSettingsFiles } from "@docspace/shared/api/files";
+import { onRecoveryKeyAnnounced } from "@docspace/shared/services/encryption/recovery-key-announcement";
 import { HasRecoveryKeyProvider } from "@docspace/shared/context/recovery-key";
 import {
   useRecoveryKeyOfSettings,
@@ -97,8 +99,20 @@ export const PassphraseDialogAdapter: React.FC<PassphraseDialogProps> = ({
 /** Trust of the recovery key in the SDK: decided as in the client, shown nowhere. */
 export const RecoveryKeyTrustEffect = observer(() => {
   const identityStore = useEncryptionIdentityStore();
-  const recoveryKey = useFilesSettingsStore()?.filesSettings?.recoveryKey;
-  useRecoveryKeyOfSettings(recoveryKey);
+  const settingsStore = useFilesSettingsStore();
+  const recoveryKey = settingsStore?.filesSettings?.recoveryKey;
+  useRecoveryKeyOfSettings(recoveryKey, identityStore.ownerId ?? undefined);
+  React.useEffect(
+    () =>
+      onRecoveryKeyAnnounced(getSettingsFiles, (read) => {
+        if (!settingsStore?.filesSettings) return;
+        settingsStore.setFilesSettings({
+          ...settingsStore.filesSettings,
+          recoveryKey: read.recoveryKey,
+        });
+      }),
+    [settingsStore],
+  );
   const disabled = recoveryKey?.state === "disabled";
   const seen = disabled || recoveryKey?.state === "active" ? recoveryKey : undefined;
   useRecoveryKeyTrust(

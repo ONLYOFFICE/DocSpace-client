@@ -76,6 +76,17 @@ const pinRequests = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn() }));
 vi.mock("@docspace/shared/api/files", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   deleteOwnFileEncryptionKey: vi.fn(async () => undefined),
+  getSettingsFiles: vi.fn(),
+}));
+const socket = vi.hoisted(() => ({
+  on: vi.fn(),
+  off: vi.fn(),
+  emit: vi.fn(),
+  socketSubscribers: new Set<string>(),
+}));
+vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  default: socket,
 }));
 vi.mock("@docspace/shared/api/privacy", async (io) => ({
   ...((await io()) as Record<string, unknown>),
@@ -129,7 +140,10 @@ import { EncryptionProvider } from "@docspace/shared/context/encryption";
 import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
 import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
 import { openRecoveryKeyPin } from "@docspace/shared/services/encryption/recovery-key-pin";
-import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";
+import {
+  noteRecoveryKeyOfSettings,
+  OrganizationKeyNotTrustedError,
+} from "@docspace/shared/services/encryption/recovery-key-sender";
 import {
   getTrustedRecoveryKey,
   RECOVERY_KEY_PIN_NAME,
@@ -146,7 +160,8 @@ import {
 } from "@docspace/shared/services/encryption/room-file-access";
 import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
-import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
+import { deleteOwnFileEncryptionKey, getSettingsFiles } from "@docspace/shared/api/files";
+import type { TRecoveryKey } from "@docspace/shared/api/files/types";
 
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import {
@@ -158,7 +173,11 @@ import {
   FilesListStore,
   FilesListStoreContext,
 } from "@/app/(docspace)/_store/FilesListStore";
-import { FilesSettingsStoreContext } from "@/app/(docspace)/_store/FilesSettingsStore";
+import {
+  FilesSettingsStoreContext,
+  FilesSettingsStoreContextProvider,
+  useFilesSettingsStore,
+} from "@/app/(docspace)/_store/FilesSettingsStore";
 
 import {
   EncryptionShell,
@@ -525,6 +544,66 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(pinRequests.write).not.toHaveBeenCalled();
     for (const write of writes) expect(write).not.toHaveBeenCalled();
     vi.restoreAllMocks();
+  });
+
+  describe("Issued file and a former key whose words may be known", () => {
+    const former = async () => {
+      const { recovery, key } = await issuedKey();
+      const tofu = getTofuStore(frame.identity.ownerId!);
+      await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+      await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, origin: "confirmed" });
+      const changed: TRecoveryKey = {
+        ...KEY_B,
+        formerKeys: [{ id: key.id, phraseMayBeKnown: true }],
+      };
+      return { recovery, key, changed };
+    };
+    const expectClosed = async (recovery: IdentityKeyPair, keyId: string) => {
+      const { read } = await openIssued(recovery, keyId);
+      await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
+      expect(container.innerHTML).toBe("");
+      expect(toastr.info).not.toHaveBeenCalled();
+      expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
+    };
+    afterEach(() => {
+      vi.restoreAllMocks();
+      noteRecoveryKeyOfSettings(null);
+    });
+
+    it("Marked key", async () => {
+      const { recovery, key, changed } = await former();
+      await renderWith(changed);
+
+      await expectClosed(recovery, key.id);
+    });
+
+    it("Page open during the change", async () => {
+      const { recovery, key, changed } = await former();
+      const Settings = () => {
+        const store = useFilesSettingsStore();
+        React.useEffect(() => store.setFilesSettings({ recoveryKey: key } as never), [store]);
+        return <RecoveryKeyTrustEffect />;
+      };
+      container = document.createElement("div");
+      root = createRoot(container);
+      await act(async () =>
+        root?.render(
+          <FilesSettingsStoreContextProvider>
+            <Settings />
+          </FilesSettingsStoreContextProvider>,
+        ),
+      );
+      const { dek, read } = await openIssued(recovery, key.id);
+      expect(await read).toEqual(dek);
+      expect(getSettingsFiles).not.toHaveBeenCalled();
+
+      vi.mocked(getSettingsFiles).mockResolvedValue({ recoveryKey: changed } as never);
+      const announced = socket.on.mock.calls.filter(([name]) => name === "s:change-recovery-key");
+      await act(async () => announced.at(-1)?.[1]({ id: KEY_B.id, state: "active" }));
+
+      expect(getSettingsFiles).toHaveBeenCalledTimes(1);
+      await expectClosed(recovery, key.id);
+    });
   });
 
   it("Issued file on a device that only saw the key", async () => {

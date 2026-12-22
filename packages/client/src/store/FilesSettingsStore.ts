@@ -67,6 +67,7 @@ import {
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
+import { onRecoveryKeyAnnounced } from "@docspace/shared/services/encryption/recovery-key-announcement";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import { base64ToUint8Array } from "@docspace/shared/services/encryption/utils";
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
@@ -81,16 +82,6 @@ import type { TTreeFolder } from "./TreeFoldersStore";
 type TFilesApiWithForceSave = typeof api.files & {
   storeForceSave: (data: boolean) => Promise<boolean>;
   forceSave: (data: boolean) => Promise<boolean>;
-};
-
-/**
- * When the n-th read after an announcement (from 0) found no announced key,
- * the time since the announcement of the next read: 2, 5 and 10 seconds, then
- * every 30 seconds; null once five minutes would be passed.
- */
-const rereadAfterMs = (attempt: number) => {
-  const at = attempt < 3 ? [2000, 5000, 10000][attempt] : 10000 + 30000 * (attempt - 2);
-  return at <= 300000 ? at : null;
 };
 
 const isPublicKey = (base64: string) => {
@@ -322,44 +313,9 @@ class FilesSettingsStore {
       }) as () => void,
     );
 
-    // Only the answer to the latest announcement is applied. Another instance
-    // of the files service may still serve settings without the announced
-    // key, so they are read again with pauses until its id shows.
-    // Spec: encryption-core, "An announced recovery key the settings do not show yet is read again"
-    let latestAnnouncement = 0;
-    let rereadTimer: ReturnType<typeof setTimeout> | undefined;
-    SocketHelper?.on(
-      // Not in ui-kit's SocketEvents; carries the key's id and state only.
-      "s:change-recovery-key" as unknown as SocketEvents,
-      ((data?: { id?: string }) => {
-        const announcement = ++latestAnnouncement;
-        clearTimeout(rereadTimer);
-        const announcedId = data?.id?.toLowerCase();
-        const announcedAt = Date.now();
-
-        const read = (attempt: number) => {
-          api.files
-            .getSettingsFiles()
-            .then((settings) => {
-              if (announcement !== latestAnnouncement) return false;
-              this.setRecoveryKeyOf(settings);
-              return settings.recoveryKey?.id?.toLowerCase() === announcedId;
-            })
-            .catch(() => false)
-            .then((settled) => {
-              if (settled || !announcedId || announcement !== latestAnnouncement) {
-                return;
-              }
-              const at = rereadAfterMs(attempt);
-              if (at === null) return;
-              rereadTimer = setTimeout(
-                () => read(attempt + 1),
-                Math.max(0, announcedAt + at - Date.now()),
-              );
-            });
-        };
-        read(0);
-      }) as () => void,
+    onRecoveryKeyAnnounced(
+      () => api.files.getSettingsFiles(),
+      (settings) => this.setRecoveryKeyOf(settings),
     );
 
     // Spec: private-rooms/key-management, "A change of the list is announced"

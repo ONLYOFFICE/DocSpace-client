@@ -94,6 +94,17 @@ export function noteRecoveryKeyOfSettings(key: TRecoveryKey | null | undefined) 
   settingsKey = key ?? null;
 }
 
+/** Keeps with the device's pins that the words of a former key may be known to others. */
+// Spec: private-rooms/encryption-core, "A former key whose words may be known opens no issued file"
+export async function keepFormerKeyMarks(store: TofuStore): Promise<void> {
+  const marked = (settingsKey?.formerKeys ?? []).filter((key) => key.phraseMayBeKnown);
+  if (marked.length === 0) return;
+  await store.markPhraseMayBeKnown(
+    RECOVERY_KEY_PIN_NAME,
+    marked.map((key) => key.id),
+  );
+}
+
 /** For a page that may read a file key before its files settings: the check waits for them. */
 export function awaitRecoveryKeyOfSettings(read: Promise<TRecoveryKey | undefined>) {
   settingsRead = read.then(
@@ -116,6 +127,12 @@ export async function organizationKeyOf(
   senderId: string,
 ): Promise<{ confirmed: string | null } | null> {
   const settingsKnown = await settingsRead;
+  const former = settingsKey?.formerKeys?.find((key) => sameKeyId(key.id, senderId));
+  // Spec: private-rooms/encryption-core, "A former key whose words may be known opens no issued file"
+  if (former?.phraseMayBeKnown) {
+    await keepFormerKeyMarks(store);
+    return { confirmed: null };
+  }
   const record = await store.readRecordOf(RECOVERY_KEY_PIN_NAME);
   if (record === undefined) throw new KeyCheckUnavailableError();
   const pinnedUnderId = (of: TofuRecord | null | undefined) =>
@@ -128,7 +145,9 @@ export async function organizationKeyOf(
   const confirmedOf = (pin: TofuKeyEntry | null) =>
     pin?.origin === "confirmed" ? pin.publicKey : null;
   const pin = pinnedUnderId(record);
-  const former = settingsKey?.formerKeys?.some((key) => sameKeyId(key.id, senderId));
+  if (record?.keys.some((key) => key.phraseMayBeKnown && sameKeyId(key.keyId, senderId))) {
+    return { confirmed: null };
+  }
   if (
     !pin &&
     !former &&

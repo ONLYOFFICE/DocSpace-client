@@ -49,6 +49,8 @@ export type TofuKeyEntry = {
   /** Only a pinned recovery key has an id and an origin; without an origin it is read as seen for the first time. */
   keyId?: string;
   origin?: "first-seen" | "confirmed";
+  /** The words of this former recovery key may be known to others; never taken back. */
+  phraseMayBeKnown?: true;
 };
 
 /** The id of a recovery key and the origin of its trust, written with the key itself. */
@@ -581,20 +583,38 @@ export class TofuStore {
     extras: TofuRecordExtras,
     marked?: TofuKeyMark & { publicKey: string },
   ): Promise<boolean> {
-    const withExtras = (existing: TofuRecord): TofuRecord => {
+    return this.updateRecord(userId, (existing) => {
       if (!marked) return { ...existing, extras };
       const { publicKey, ...mark } = marked;
       const keys = existing.keys.map((k) =>
         keysEqual(k.publicKey, publicKey) ? withMark(k, mark) : k,
       );
       return { ...existing, keys, extras };
-    };
+    });
+  }
+
+  /** Marks the recovery keys pinned under these ids: their words may be known to others. */
+  // Spec: private-rooms/encryption-core, "A former key whose words may be known opens no issued file"
+  async markPhraseMayBeKnown(userId: string, keyIds: string[]): Promise<boolean> {
+    return this.updateRecord(userId, (existing) => ({
+      ...existing,
+      keys: existing.keys.map((k) =>
+        keyIds.some((id) => sameKeyId(k.keyId, id)) ? { ...k, phraseMayBeKnown: true } : k,
+      ),
+    }));
+  }
+
+  /** Changes a stored record; false when there is none or the write failed. */
+  private async updateRecord(
+    userId: string,
+    change: (existing: TofuRecord) => TofuRecord,
+  ): Promise<boolean> {
     const db = await this.openDB();
     if (db === NOT_OPEN) return false;
     if (!db) {
       const memory = this.getMemoryStore();
       const existing = normalizeRecord(memory.get(userId));
-      if (existing) memory.set(userId, withExtras(existing));
+      if (existing) memory.set(userId, change(existing));
       return !!existing;
     }
     // One readwrite transaction, so a key another tab adds meanwhile stays.
@@ -608,7 +628,7 @@ export class TofuStore {
           const existing = normalizeRecord(req.result);
           if (!existing) return;
           found = true;
-          store.put(withExtras(existing));
+          store.put(change(existing));
         };
         tx.oncomplete = () => resolve(found);
         tx.onerror = () => resolve(false);

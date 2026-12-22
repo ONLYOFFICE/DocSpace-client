@@ -166,7 +166,7 @@ self: FilesActionStore,action: string, item: TActionItem, t: TTranslation
           : 0;
     } else
       treeFolders[treeIndex].newItems =
-        (count as number) + (newCount as number);
+        (count as number) + Number(newCount);
   }
 
   const notificationsDisabled = isAgent(item)

@@ -126,6 +126,8 @@ export type TOwnFileKeysBatch = {
   fileId: number;
   /** Absent when the file was refused. */
   fileKeys?: TFileEncryptionInfo["fileKeys"];
+  /** The address of the stored, encrypted content, as in the information about the file; absent when it was refused. */
+  viewUrl?: string;
   error?: TFileKeysBatchError;
 };
 
@@ -365,10 +367,17 @@ export type TRecoveryKey = {
   id: string;
   /** X25519, 32 bytes in base64. */
   publicKey: string;
-  /** "active" today; a state added later must not be read as active. */
+  /** "active" or "disabled"; a state added later must not be read as active. */
   state: string;
   /** True for the portal owner and a listed DocSpace admin; absent for anybody else. */
   isRecoveryAdmin?: boolean;
+  /** Who disabled the key; this and the two times below only while it is disabled and only for a recovery administrator. */
+  disabledBy?: string;
+  disabledOn?: string;
+  /** When the key is deleted with its entries; in the past while the deletion has not finished. */
+  deletesOn?: string;
+  /** When somebody last confirmed the 24 words; only for a recovery administrator, absent until then. */
+  wordsCheckedOn?: string;
 };
 
 export type TFilesSettings = {

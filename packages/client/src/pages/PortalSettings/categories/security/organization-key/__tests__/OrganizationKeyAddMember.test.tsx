@@ -151,6 +151,7 @@ const room: TRecoveryKeyRoom = {
   archived: false,
   totalFiles: 3,
   uncoveredFiles: 1,
+  uncheckedFiles: 0,
 };
 const refusal = (status: number, type?: string) =>
   Object.assign(new Error(String(status)), {

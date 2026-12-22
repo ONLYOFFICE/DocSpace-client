@@ -24,10 +24,10 @@ How the work is checked in this stage:
 ## 2. Server contract
 
 - [x] 2.1 Update `../server`, run `codegraph sync` there, read the shapes at the commit the server team named, and write them into "Server as asked" with action and DTO; correct the server-contract delta where the code differs. Verify: the validation
-- [ ] 2.2 Types and functions of `packages/shared/api` for the four routes and the new fields. Verify: `UT contract.test.ts`; TSC shared
+- [x] 2.2 Types and functions of `packages/shared/api` for the four routes and the new fields. Verify: `UT contract.test.ts`; TSC shared
 - [ ] 2.3 Mocks for them, and the changed answers: 409 while disabled, archived rooms, the assignment with an acting owner, 404 without an entry. Until the server's log entry for the logic they follow its delta and say so. Verify: TSC shared, client, sdk, login, management
 
-## 3. A disabled key (BLOCKED by 2.2)
+## 3. A disabled key
 
 - [ ] 3.1 The disabled key in `FilesSettingsStore`, and every writer stops (decision 8). Verify: the store tests, `UT recovery-key-coverage.test.ts`. Red: an upload and the pass while the key is disabled
 - [ ] 3.2 Issued files open while the key is disabled and after it was deleted, by the pin alone (decision 9). Verify: `UT room-file-access-tofu.test.ts`. Red: a device without the pin
@@ -38,7 +38,7 @@ How the work is checked in this stage:
 ## 4. Creation, words and backup
 
 - [x] 4.1 The replacement that is impossible, and a key created by somebody else (decision 12). Verify: `UT OrganizationKeyCreatePanel.test.tsx`; locales
-- [ ] 4.2 BLOCKED by 2.2. The time of the words and the reminder. Verify: `UT organizationKeyCheck.test.tsx` at 180 and 181 days, no word in the request; locales. Red: the request of a check that does not match
+- [ ] 4.2 The time of the words and the reminder. Verify: `UT organizationKeyCheck.test.tsx` at 180 and 181 days, no word in the request; locales. Red: the request of a check that does not match
 - [x] 4.3 The text about a backup. Its sentence is checked on the stand in 8.4. Verify: locales
 
 ## 5. Recovery

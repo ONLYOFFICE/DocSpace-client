@@ -118,6 +118,7 @@ const room = (roomId: number, extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryK
   archived: false,
   totalFiles: 0,
   uncoveredFiles: 0,
+  uncheckedFiles: 0,
   ...extra,
 });
 

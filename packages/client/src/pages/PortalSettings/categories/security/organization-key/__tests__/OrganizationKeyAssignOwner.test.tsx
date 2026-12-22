@@ -169,6 +169,7 @@ const room = (extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryKeyRoom => ({
   archived: false,
   totalFiles: 2,
   uncoveredFiles: 0,
+  uncheckedFiles: 0,
   ...extra,
 });
 const page = (rooms: TRecoveryKeyRoom[]) => ({ total: rooms.length, hasMore: false, rooms });

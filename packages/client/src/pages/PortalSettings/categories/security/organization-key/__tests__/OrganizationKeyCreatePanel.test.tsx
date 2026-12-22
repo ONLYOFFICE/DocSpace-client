@@ -133,6 +133,7 @@ const roomOf = (roomId: number, totalFiles: number, uncoveredFiles: number) => (
   archived: false,
   totalFiles,
   uncoveredFiles,
+  uncheckedFiles: 0,
 });
 
 beforeEach(() => {

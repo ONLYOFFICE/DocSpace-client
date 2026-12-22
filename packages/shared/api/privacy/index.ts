@@ -62,6 +62,7 @@ import type {
   TRecoveryKeyFileHeader,
   TRecoveryKeyWrapsDeleted,
   TRecoveryKeyVerified,
+  TRecoveryKeyWordsChecked,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -112,7 +113,7 @@ export async function getRoomRecoveryKeyMissingFiles(
   })) as TRecoveryKeyMissingFiles;
 }
 
-/** The coverage of the portal by its recovery key, for its owner (getRecoveryKeyCoverage). */
+/** The coverage of the portal by its recovery key, for a recovery administrator (getRecoveryKeyCoverage). */
 export async function getRecoveryKeyCoverage(startIndex: number, count: number) {
   return (await request({
     method: "get",
@@ -297,6 +298,42 @@ export async function setRecoveryKeyVerified(keyId: string) {
     url: "privacyroom/recoveryKey/verified",
     data: { id: keyId },
   })) as TRecoveryKeyVerified;
+}
+
+/** Stores the time the words of the key `keyId` were checked; the words are never sent (setRecoveryKeyWordsChecked). */
+export async function setRecoveryKeyWordsChecked(keyId: string) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey/words-checked",
+    data: { id: keyId },
+  })) as TRecoveryKeyWordsChecked;
+}
+
+/** Disables the active key `keyId`, for a recovery administrator with their own password hash (disableRecoveryKey). */
+export async function disableRecoveryKey(keyId: string, passwordHash: string) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey/disable",
+    data: { id: keyId, passwordHash },
+  })) as TRecoveryKey;
+}
+
+/** Makes the disabled key `keyId` active again, for the portal owner with their own password hash (enableRecoveryKey). */
+export async function enableRecoveryKey(keyId: string, passwordHash: string) {
+  return (await request({
+    method: "put",
+    url: "privacyroom/recoveryKey/enable",
+    data: { id: keyId, passwordHash },
+  })) as TRecoveryKey;
+}
+
+/** Deletes the disabled key `keyId` with its entries, for the portal owner with their own password hash (deleteRecoveryKey). */
+export async function deleteRecoveryKey(keyId: string, passwordHash: string) {
+  await request({
+    method: "delete",
+    url: "privacyroom/recoveryKey",
+    data: { id: keyId, passwordHash },
+  });
 }
 
 /** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */

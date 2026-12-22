@@ -265,6 +265,37 @@ describe("The recovery key of the portal is read from the files settings", () =>
   });
 });
 
+describe("The former keys and the date come with the recovery key of the settings", () => {
+  const FORMER = { id: OTHER_KEY.id, phraseMayBeKnown: false };
+
+  it("Server that names none of them", () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+
+    expect(store.recoveryKey?.formerKeys).toBeUndefined();
+    expect(store.recoveryKey?.createdOn).toBeUndefined();
+  });
+
+  it("Page open during the change", async () => {
+    const store = createStore();
+    const createdOn = "2026-12-01T10:00:00.0000000Z";
+    store.setFilesSettings(settingsWith({ ...KEY, createdOn, formerKeys: [FORMER] }));
+    await vi.waitFor(() => expect(store.activeRecoveryKey?.id).toBe(KEY.id));
+    const held = store.activeRecoveryKey;
+
+    getSettingsFiles.mockResolvedValueOnce(
+      settingsWith({ ...KEY, createdOn, formerKeys: [{ ...FORMER, phraseMayBeKnown: true }] }),
+    );
+    announcementListener()!();
+
+    await vi.waitFor(() =>
+      expect(store.recoveryKey?.formerKeys).toEqual([{ ...FORMER, phraseMayBeKnown: true }]),
+    );
+    expect(store.recoveryKey?.createdOn).toBe(createdOn);
+    expect(store.activeRecoveryKey).toEqual(held);
+  });
+});
+
 describe("An announced recovery key the settings do not show yet is read again", () => {
   /** The times, since the announcement, at which the settings were read. */
   let readAt: number[] = [];

@@ -8,6 +8,7 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
+import type { TRecoveryKey } from "@docspace/shared/api/files/types";
 import type { TUser } from "@docspace/shared/api/people/types";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT =
@@ -15,7 +16,9 @@ import type { TUser } from "@docspace/shared/api/people/types";
 
 const env = vi.hoisted(() => ({
   requests: [] as { method: string; url: string }[],
-  settingsKey: null as { id: string; publicKey: string; state: string } | null,
+  settingsKey: null as TRecoveryKey | null,
+  /** Holds the answer of the files settings back, or fails it. */
+  settingsGate: null as Promise<void> | null,
   trustHook: vi.fn(),
   trustStateHook: vi.fn(),
 }));
@@ -24,7 +27,10 @@ const env = vi.hoisted(() => ({
 vi.mock("@docspace/shared/api/client", () => ({
   request: vi.fn(async (options: { method: string; url: string }) => {
     env.requests.push({ method: options.method, url: options.url });
-    if (options.url === "/files/settings") return { recoveryKey: env.settingsKey };
+    if (options.url === "/files/settings") {
+      await env.settingsGate;
+      return { recoveryKey: env.settingsKey };
+    }
     return options.url === "privacyroom/keys"
       ? [
           {
@@ -69,7 +75,9 @@ import {
   unwrapDekForCurrentUser,
   wrapDekForRecipients,
 } from "@docspace/shared/services/encryption/room-file-access";
+import { KeyCheckUnavailableError } from "@docspace/shared/services/encryption/errors";
 import {
+  awaitRecoveryKeyOfSettings,
   noteRecoveryKeyOfSettings,
   OrganizationKeyNotTrustedError,
 } from "@docspace/shared/services/encryption/recovery-key-sender";
@@ -206,6 +214,38 @@ describe("Issued file keys in the editor", () => {
     cleanup();
     vi.restoreAllMocks();
     noteRecoveryKeyOfSettings(null);
+  });
+
+  it("Every reader: the editor waits for the files settings before an issued file", async () => {
+    let answer = () => {};
+    env.settingsGate = new Promise((done) => {
+      answer = done;
+    });
+    const { dek, read, cleanup } = await openInEditor("confirmed");
+    const opened = vi.fn();
+    void read.then(opened);
+    await new Promise((done) => setTimeout(done, 20));
+
+    expect(opened).not.toHaveBeenCalled();
+    answer();
+    expect(await read).toEqual(dek);
+    cleanup();
+    vi.restoreAllMocks();
+    env.settingsGate = null;
+    noteRecoveryKeyOfSettings(null);
+  });
+
+  it("Every reader: the editor opens no issued file without the files settings", async () => {
+    const failure = vi.spyOn(console, "error").mockImplementation(() => {});
+    env.settingsGate = Promise.reject(new Error("network"));
+    const { read, cleanup } = await openInEditor("confirmed");
+
+    await expect(read).rejects.toBeInstanceOf(KeyCheckUnavailableError);
+    expect(failure).toHaveBeenCalledTimes(1);
+    cleanup();
+    vi.restoreAllMocks();
+    env.settingsGate = null;
+    awaitRecoveryKeyOfSettings(Promise.resolve(undefined));
   });
 
   it("Issued file in the editor on a device that only saw the key", async () => {

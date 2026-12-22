@@ -36,7 +36,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
+import type { TRecoveryKey } from "../api/files/types";
 import { useEncryption } from "../context/encryption";
+import { noteRecoveryKeyOfSettings } from "../services/encryption/recovery-key-sender";
 import {
   acceptChangedRecoveryKey,
   endRecoveryKeyTrust,
@@ -55,6 +57,12 @@ export function useRecoveryKeyTrustState() {
   const [state, setState] = useState(getRecoveryKeyTrustState);
   useEffect(() => subscribeRecoveryKeyTrust(setState), []);
   return state;
+}
+
+/** Tells the check of issued files which keys the files settings of the page name. */
+// Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
+export function useRecoveryKeyOfSettings(key: TRecoveryKey | undefined) {
+  useEffect(() => noteRecoveryKeyOfSettings(key), [key]);
 }
 
 /**

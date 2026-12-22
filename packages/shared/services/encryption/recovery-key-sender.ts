@@ -33,6 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { TRecoveryKey } from "../../api/files/types";
+
 import { AuthenticationError, KeyCheckUnavailableError } from "./errors";
 import { sameKeyId, type TofuKeyEntry, type TofuRecord, type TofuStore } from "./tofu-store";
 
@@ -72,7 +74,8 @@ export function bindTrustStateKeyId(read: () => string | undefined) {
   trustStateKeyId = read;
 }
 
-let settingsKeyId: string | null = null;
+let settingsKey: TRecoveryKey | null = null;
+let settingsRead: Promise<boolean> = Promise.resolve(true);
 let issuedListener: ((fileId: number) => void) | null = null;
 
 export function onIssuedFileOpened(listener: (fileId: number) => void) {
@@ -86,8 +89,20 @@ export function noteIssuedFile(fileId: number) {
   issuedListener?.(fileId);
 }
 
-export function noteRecoveryKeyOfSettings(id: string | null) {
-  settingsKeyId = id;
+/** The recovery key of the files settings the page holds, with the keys before it. */
+export function noteRecoveryKeyOfSettings(key: TRecoveryKey | null | undefined) {
+  settingsKey = key ?? null;
+}
+
+/** For a page that may read a file key before its files settings: the check waits for them. */
+export function awaitRecoveryKeyOfSettings(read: Promise<TRecoveryKey | undefined>) {
+  settingsRead = read.then(
+    (key) => {
+      noteRecoveryKeyOfSettings(key);
+      return true;
+    },
+    () => false,
+  );
 }
 
 /**
@@ -100,6 +115,7 @@ export async function organizationKeyOf(
   store: TofuStore,
   senderId: string,
 ): Promise<{ confirmed: string | null } | null> {
+  const settingsKnown = await settingsRead;
   const record = await store.readRecordOf(RECOVERY_KEY_PIN_NAME);
   if (record === undefined) throw new KeyCheckUnavailableError();
   const pinnedUnderId = (of: TofuRecord | null | undefined) =>
@@ -112,9 +128,10 @@ export async function organizationKeyOf(
   const confirmedOf = (pin: TofuKeyEntry | null) =>
     pin?.origin === "confirmed" ? pin.publicKey : null;
   const pin = pinnedUnderId(record);
-  if (!pin && !sameKeyId(trustStateKeyId(), senderId) && !sameKeyId(settingsKeyId, senderId)) {
+  if (!pin && !sameKeyId(trustStateKeyId(), senderId) && !sameKeyId(settingsKey?.id, senderId)) {
     return null;
   }
+  if (!settingsKnown) throw new KeyCheckUnavailableError();
   const confirmed = confirmedOf(pin);
   if (confirmed || !(await resolveOrganizationKey(senderId))) return { confirmed };
   return {

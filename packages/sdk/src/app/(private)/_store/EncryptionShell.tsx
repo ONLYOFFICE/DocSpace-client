@@ -47,7 +47,10 @@ import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
 import { RequestAccessAgain } from "@docspace/shared/dialogs/request-access-again";
 import { HasRecoveryKeyProvider } from "@docspace/shared/context/recovery-key";
-import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
+import {
+  useRecoveryKeyOfSettings,
+  useRecoveryKeyTrust,
+} from "@docspace/shared/hooks/useRecoveryKeyTrust";
 
 import { useFilesListStore } from "@/app/(docspace)/_store/FilesListStore";
 import { useFilesSettingsStore } from "@/app/(docspace)/_store/FilesSettingsStore";
@@ -95,6 +98,7 @@ export const PassphraseDialogAdapter: React.FC<PassphraseDialogProps> = ({
 export const RecoveryKeyTrustEffect = observer(() => {
   const identityStore = useEncryptionIdentityStore();
   const recoveryKey = useFilesSettingsStore()?.filesSettings?.recoveryKey;
+  useRecoveryKeyOfSettings(recoveryKey);
   const disabled = recoveryKey?.state === "disabled";
   const seen = disabled || recoveryKey?.state === "active" ? recoveryKey : undefined;
   useRecoveryKeyTrust(

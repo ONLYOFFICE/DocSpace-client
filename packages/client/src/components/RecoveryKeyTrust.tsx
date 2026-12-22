@@ -38,7 +38,11 @@ import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
+import type { TRecoveryKey } from "@docspace/shared/api/files/types";
+import {
+  useRecoveryKeyOfSettings,
+  useRecoveryKeyTrust,
+} from "@docspace/shared/hooks/useRecoveryKeyTrust";
 import { formatFingerprint } from "@docspace/shared/services/encryption/fingerprint";
 import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
 import { RecoveryKeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
@@ -58,6 +62,8 @@ import { registerIssuedEntryRewriter } from "@docspace/shared/services/private-r
 import { runPassAsOperation, type SetOperation } from "SRC_DIR/helpers/recoveryKeyPass";
 
 type RecoveryKeyTrustProps = {
+  /** The key as the files settings give it, with the keys before it. */
+  settingsKey?: TRecoveryKey;
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
   /** Opens the files issued before; nothing is written for it. */
   disabledRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
@@ -81,6 +87,7 @@ type RecoveryKeyTrustProps = {
  * Spec: private-rooms/key-management, "First sight of the recovery key is announced once"
  */
 export const RecoveryKeyTrust = ({
+  settingsKey,
   activeRecoveryKey,
   disabledRecoveryKey,
   userId,
@@ -91,6 +98,7 @@ export const RecoveryKeyTrust = ({
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
   const { isKeyChangePending, isUnlocked, getIdentity } = useEncryption();
+  useRecoveryKeyOfSettings(settingsKey);
   const recoveryKey = activeRecoveryKey ?? disabledRecoveryKey;
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
     useRecoveryKeyTrust(
@@ -314,6 +322,7 @@ export default inject<TStore>(
     selectedFolderStore,
     uploadDataStore,
   }) => ({
+    settingsKey: filesSettingsStore.recoveryKey,
     activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
     disabledRecoveryKey: filesSettingsStore.disabledRecoveryKey,
     refreshRecoveryKey: filesSettingsStore.refreshRecoveryKey,

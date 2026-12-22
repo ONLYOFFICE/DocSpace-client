@@ -46,6 +46,7 @@ vi.mock("../file-keys", async (io) => {
   return { ...actual, wipeDek: vi.fn(actual.wipeDek) };
 });
 
+import type { TRecoveryKey } from "../../../api/files/types";
 import { generateIdentityKeyPair } from "../identity";
 import { generateDEK } from "../file-keys";
 import {
@@ -646,6 +647,12 @@ describe("A file key issued by the organization opens only with the pinned recov
   let recovery: IdentityKeyPair;
   let dek: Uint8Array;
 
+  const settingsKey = (id: string, formerKeys?: TRecoveryKey["formerKeys"]): TRecoveryKey => ({
+    id,
+    publicKey: pubB64(recovery),
+    state: "active",
+    ...(formerKeys && { formerKeys }),
+  });
   const issue = async (by: IdentityKeyPair, senderId = RECOVERY_ID) =>
     wrapDekForRecipients({
       dek,
@@ -774,7 +781,7 @@ describe("A file key issued by the organization opens only with the pinned recov
     );
     resetMockIDB();
     resetTofuStores();
-    noteRecoveryKeyOfSettings(RECOVERY_ID);
+    noteRecoveryKeyOfSettings(settingsKey(RECOVERY_ID));
     await expect(open(fileKeys, roomMemberKeys)).rejects.toBeInstanceOf(
       OrganizationKeyNotTrustedError,
     );
@@ -799,7 +806,7 @@ describe("A file key issued by the organization opens only with the pinned recov
   it("Recovery key changed and not confirmed", async () => {
     await pinRecovery(recovery);
     const replaced = await generateIdentityKeyPair();
-    noteRecoveryKeyOfSettings(NEW_RECOVERY_ID);
+    noteRecoveryKeyOfSettings(settingsKey(NEW_RECOVERY_ID));
     const fileKeys = await issue(replaced, NEW_RECOVERY_ID);
 
     await expect(open(fileKeys)).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);

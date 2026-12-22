@@ -1866,6 +1866,7 @@
   "orContinueWith": "vai turpināt ar",
   "OrderSummary": "Pasnieguma kopsavilkums",
   "OrganizationAI": "{{organizationName}} MI",
+  "OrganizationKeyBackupText": "Pēc portāla atjaunošanas no atsargkopijas piekļuvi var atgriezt tikai tiem failiem, kurus telpu dalībnieki sagatavo atkārtoti.",
   "OrganizationKeyCreatedByOther": "Cits administrators jau ir izveidojis atslēgu.",
   "OriginalCopy": "Saglabājiet faila kopiju tā sākotnējā formātā",
   "OriginalFormat": "Oriģināls formāts",

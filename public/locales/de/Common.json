@@ -1867,6 +1867,7 @@
   "orContinueWith": "oder weiter mit",
   "OrderSummary": "Bestellübersicht",
   "OrganizationAI": "{{organizationName}} KI",
+  "OrganizationKeyBackupText": "Nach der Wiederherstellung des Portals aus einem Backup kann der Zugriff nur für Dateien zurückgegeben werden, die Raummitglieder erneut vorbereiten.",
   "OrganizationKeyCreatedByOther": "Ein anderer Administrator hat bereits einen Schlüssel erstellt.",
   "OriginalCopy": "Kopie der Datei im Originalformat speichern",
   "OriginalFormat": "Originalformat",

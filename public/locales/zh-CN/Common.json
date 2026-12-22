@@ -1867,6 +1867,7 @@
   "orContinueWith": "或选择",
   "OrderSummary": "订单摘要",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyBackupText": "从备份恢复门户后，只能恢复对房间成员重新准备的文件的访问。",
   "OrganizationKeyCreatedByOther": "其他管理员已创建密钥。",
   "OriginalCopy": "以原始格式保存文件副本",
   "OriginalFormat": "原始格式",

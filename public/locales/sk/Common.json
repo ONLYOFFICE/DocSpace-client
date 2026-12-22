@@ -1866,6 +1866,7 @@
   "orContinueWith": "alebo pokračujte s",
   "OrderSummary": "Zhrnutie objednávky",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyBackupText": "Po obnovení portálu zo zálohy možno vrátiť prístup iba k súborom, ktoré členovia miestností znova pripravia.",
   "OrganizationKeyCreatedByOther": "Kľúč už vytvoril iný správca.",
   "OriginalCopy": "Uložte kópiu súboru aj v pôvodnom formáte",
   "OriginalFormat": "Pôvodný formát",

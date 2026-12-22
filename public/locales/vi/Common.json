@@ -1866,6 +1866,7 @@
   "orContinueWith": "hoặc tiếp tục với",
   "OrderSummary": "Tóm tắt đơn hàng",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyBackupText": "Sau khi cổng thông tin được khôi phục từ bản sao lưu, chỉ có thể trả lại quyền truy cập cho các tệp mà thành viên phòng chuẩn bị lại.",
   "OrganizationKeyCreatedByOther": "Một quản trị viên khác đã tạo khóa.",
   "OriginalCopy": "Lưu bản sao của tệp ở định dạng gốc",
   "OriginalFormat": "Định dạng ban đầu",

@@ -77,6 +77,9 @@ const OrganizationKey = () => {
             <Text className={styles.fingerprint} dataTestId="organization_key_fingerprint">
               <FingerprintGroups fingerprint={fingerprint} />
             </Text>
+            <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
+              {t("Common:OrganizationKeyBackupText")}
+            </Text>
           </div>
         ) : null}
         {!fingerprint && canManage ? (

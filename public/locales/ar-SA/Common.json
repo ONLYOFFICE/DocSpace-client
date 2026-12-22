@@ -1866,6 +1866,7 @@
   "orContinueWith": "أو الاستمرار مع",
   "OrderSummary": "ملخص الطلب",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyBackupText": "بعد استعادة البوابة من نسخة احتياطية، لا يمكن إعادة الوصول إلا إلى الملفات التي يُعدّها أعضاء الغرف من جديد.",
   "OrganizationKeyCreatedByOther": "أنشأ مسؤول آخر مفتاحًا بالفعل.",
   "OriginalCopy": "احفظ نسخة من الملف بتنسيقه الأصلي",
   "OriginalFormat": "التنسيق الأصلي",

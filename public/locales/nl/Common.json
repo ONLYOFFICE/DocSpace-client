@@ -1866,6 +1866,7 @@
   "orContinueWith": "of ga verder met",
   "OrderSummary": "Besteloverzicht",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyBackupText": "Nadat het portaal is hersteld vanaf een back-up, kan de toegang alleen worden teruggegeven voor bestanden die kamerleden opnieuw voorbereiden.",
   "OrganizationKeyCreatedByOther": "Een andere beheerder heeft al een sleutel gemaakt.",
   "OriginalCopy": "Bewaar een kopie van het bestand in het oorspronkelijke formaat",
   "OriginalFormat": "Oorspronkelijk formaat",

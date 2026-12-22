@@ -1886,6 +1886,7 @@
   "OrganizationKeyAdminsPasswordTitle": "Confirm with password",
   "OrganizationKeyAdminsRightsText": "Recovery administrators hold the 24 words. Each of them can create and replace the organization key, change this list, return access to a user, add a member to any encrypted room and check the files prepared for recovery. These actions need their own password or the 24 words and are written to the audit trail. The list does not replace the words: keep them with people you trust.",
   "OrganizationKeyAdminsTitle": "Recovery administrators",
+  "OrganizationKeyBackupText": "After the portal is restored from a backup, access can be returned only for files that room members prepare again.",
   "OrganizationKeyCheckMatch": "These words belong to the organization key.",
   "OrganizationKeyCheckOtherKey": "These words belong to another key.",
   "OrganizationKeyCheckSecret": "Check the secret",

@@ -1866,6 +1866,7 @@
   "orContinueWith": "lub kontynuuj z",
   "OrderSummary": "Podsumowanie zamówienia",
   "OrganizationAI": "{{organizationName}} AI",
+  "OrganizationKeyBackupText": "Po przywróceniu portalu z kopii zapasowej dostęp można przywrócić tylko do plików, które członkowie pokojów przygotują ponownie.",
   "OrganizationKeyCreatedByOther": "Inny administrator utworzył już klucz.",
   "OriginalCopy": "Zapisz kopię pliku w oryginalnym formacie",
   "OriginalFormat": "Oryginalny format",

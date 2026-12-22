@@ -399,3 +399,22 @@ describe("The tab offers no way to switch the key off", () => {
     );
   });
 });
+
+describe("The tab says what a restored backup keeps", () => {
+  const renderTab = (portal: Portal) =>
+    render(
+      <Provider {...storesOf(portal)}>
+        <OrganizationKey />
+      </Provider>,
+    );
+
+  it("Active key", () => {
+    renderTab({ isRecoveryAdmin: true, recoveryKey: true });
+    expect(screen.getByText("Common:OrganizationKeyBackupText")).toBeInTheDocument();
+  });
+
+  it("No key", () => {
+    renderTab({ isRecoveryAdmin: true });
+    expect(screen.queryByText("Common:OrganizationKeyBackupText")).not.toBeInTheDocument();
+  });
+});

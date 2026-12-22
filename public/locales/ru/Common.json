@@ -1867,6 +1867,7 @@
   "orContinueWith": "или продолжить с",
   "OrderSummary": "Информация о заказе",
   "OrganizationAI": "ИИ {{organizationName}}",
+  "OrganizationKeyBackupText": "После восстановления портала из резервной копии доступ можно вернуть только к файлам, которые участники комнат подготовят заново.",
   "OrganizationKeyCreatedByOther": "Другой администратор уже создал ключ.",
   "OriginalCopy": "Сохранять копию файла в исходном формате",
   "OriginalFormat": "Исходный формат",

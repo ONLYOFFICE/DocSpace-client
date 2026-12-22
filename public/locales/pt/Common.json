@@ -1866,6 +1866,7 @@
   "orContinueWith": "ou continuar com",
   "OrderSummary": "Resumo do Pedido",
   "OrganizationAI": "{{organizationName}} IA",
+  "OrganizationKeyBackupText": "Após o restauro do portal a partir de um backup, o acesso só pode ser devolvido aos ficheiros que os membros das salas prepararem novamente.",
   "OrganizationKeyCreatedByOther": "Outro administrador já criou uma chave.",
   "OriginalCopy": "Guardar uma cópia do ficheiro no seu formato original",
   "OriginalFormat": "Formato original",

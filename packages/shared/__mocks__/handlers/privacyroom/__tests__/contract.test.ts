@@ -2839,7 +2839,7 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
   });
 });
 
-describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsync, EnableAsync at ../server dc50717df0, SetWordsCheckedAsync at 5f6f6d7515; the deletion by the server's delta)", () => {
+describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsync, EnableAsync at ../server dc50717df0, SetWordsCheckedAsync at 5f6f6d7515, DeleteAsync at b7228531ca)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ADMIN = "c4c4c4c4-0000-4000-8000-000000000001";
   const OTHER_KEY = "0e0e0e0e-0000-4000-8000-000000000001";

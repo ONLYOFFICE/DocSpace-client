@@ -1279,7 +1279,7 @@ export const recoveryKeyHandlers = (
     announcements.push({ id: key!.id, state: key!.state });
     audit.push({ action, userId: caller ?? "", roomId: 0, fileIds: [] });
   };
-  /** RecoveryKeyManager.DeletionDelay. */
+  /** RecoveryKeyDeletionDelay, the default of files:recoveryKey:deletionDelay (../server at b7228531ca). */
   const DELETION_DELAY = 7 * 24 * 60 * 60 * 1000;
 
   const stateHandlers = () => [
@@ -1335,13 +1335,13 @@ export const recoveryKeyHandlers = (
     }),
 
     /**
-     * PrivacyRoomController.DeleteRecoveryKey (HttpDelete "recoveryKey"). By
-     * the server's delta, not in its code yet (its group 4; ../server at
-     * 248ae7edea answers 501 after the check of the role): 403 on SaaS and
-     * for anybody but the portal owner, the shared refusals, 409 for an
-     * active key; otherwise every entry of the key on the port is deleted,
-     * the portal has no key and the answer is 204. A deletion broken off
-     * (500) is not modelled.
+     * Mirrors PrivacyRoomController.DeleteRecoveryKey (HttpDelete
+     * "recoveryKey" -> RecoveryKeyManager.DeleteAsync, ../server at
+     * b7228531ca): 403 on SaaS and for anybody but the portal owner, the
+     * shared refusals, 409 for an active key; otherwise every entry of the
+     * key on the port is deleted, the portal has no key and the answer is
+     * 204. Not modelled: a deletion broken off (500), which leaves a disabled
+     * key past its date, and the deletion on the date by the server itself.
      */
     http.delete(url, async ({ request }) => {
       const body = await readBody(request);
@@ -1736,7 +1736,9 @@ export const recoveryKeyHandlers = (
      * user's entries. A request that stores one is kept in `getAudit` as
      * RecoveryKeyAccessRestored with the ids stored (RecordRecovery, ../server
      * at ff460a46cc); no socket event is sent. The messages are
-     * the mock's.
+     * the mock's. Not modelled: 403 for the items stored when the user
+     * stopped reading the room during the write (DropUnlessReadAsync,
+     * ../server at 69b55f9ef7).
      */
     http.put(`${usersUrl}/rooms/:roomId/access`, async ({ request, params }) => {
       const body = (await readBody(request)) as unknown;

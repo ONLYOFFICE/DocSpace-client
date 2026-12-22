@@ -34,8 +34,8 @@ Read on 2026-12-22; read again through CodeGraph in task 1.1.
 
 ### Server as asked
 
-Read in the source at `edff365bf8` (branch `feature/private-rooms-organization-key`
-of the server: its groups 1, 2, 3, 5 and 7). The routes are in
+Read in the source at `b7228531ca` (branch `feature/private-rooms-organization-key`
+of the server: its groups 1 to 7). The routes are in
 `PrivacyRoomController`, the logic in `RecoveryKeyManager`.
 
 | Action | Route | Body and answer |
@@ -71,8 +71,11 @@ of the server: its groups 1, 2, 3, 5 and 7). The routes are in
   without an entry of the key, before it asks whether the file needs access.
 - `GET recoveryKey/rooms/{roomId}/wraps` leaves an audit event for a page with entries.
 
-In the server's delta only, and answered by the mocks from there until its group 4
-lands: the deletion (501 now).
+- `DELETE privacyroom/recoveryKey` deletes the key and its entries in the call. The
+  date is stored first: after a deletion that broke off (500) the key stays disabled
+  and enabling it answers 409, and a repeated call or the server's own pass, which also
+  deletes a key on its date, finishes it. The delay is the setting
+  `files:recoveryKey:deletionDelay`, 7 days by default.
 
 ## Goals / Non-Goals
 

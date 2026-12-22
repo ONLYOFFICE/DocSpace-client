@@ -99,7 +99,7 @@
           {
             "label": "Aspire : clear Docker artifacts",
             "task": "Backend | clear Aspire (Docker)",
-            "tooltip": "🛠️ Start the \"backend aspire clear Docker\" task"
+            "tooltip": "🛠️ Stop and remove the Aspire containers and the docspace-* volumes, plus the Meet and Chat volumes (their databases, files and keys)"
           }
         ],
         "tooltip": "🛠️ Server tasks"

@@ -201,6 +201,10 @@ The system SHALL report Common:EncryptedReencryptPartialFailure with the failure
 - **WHEN** the retry cannot re-wrap some files, for a reason other than a key the inviter no longer holds
 - **THEN** the pending marker stays and Common:EncryptedReencryptPartialFailure is shown again with the remaining count
 
+#### Scenario: File keys of the room changed elsewhere
+- **WHEN** the server announces a change of the file keys of the room whose members are shown, on a portal with a recovery key
+- **THEN** the pending markers of its members are read again; on a portal without a recovery key nothing is read
+
 ### Requirement: Member removal confirmation for encrypted rooms
 The system SHALL always ask for confirmation before removing a member from a private room, using Common:RemoveUserFromEncryptedRoomWarning as the confirmation text.
 

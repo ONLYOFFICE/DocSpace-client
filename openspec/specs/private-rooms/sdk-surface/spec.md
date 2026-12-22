@@ -958,7 +958,7 @@ In version 4.1 the SDK SHALL redirect `/sdk/private`, `/sdk/private/[roomId]` an
 - **THEN** the redirect allows framing by the portal's own origin alone, as the private pages do
 
 ### Requirement: SDK shows nothing about the recovery key
-The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the notice, the decision about existing files, the acceptance of a changed key and the trust of an issued file belong to the client. It SHALL open a file key issued by the organization by the device's pin only and SHALL NOT replace the issued entry. Its one text change is the second wording of texts it already shows.
+The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of the portal, and SHALL NOT offer a way to answer a question about it: the notice, the decision about existing files, the acceptance of a changed key and the trust of an issued file belong to the client. It SHALL open a file key issued by the organization by the device's confirmed pin only and SHALL NOT replace or remove an entry of the user. Its one text change is the second wording of texts it already shows.
 
 #### Scenario: First sight in the SDK
 - **WHEN** a user whose browser has no pin and no record meets the recovery key in the SDK
@@ -977,12 +977,24 @@ The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of t
 - **THEN** the requests, dialogs and texts are those before this change
 
 #### Scenario: Issued file on a pinned device
-- **WHEN** the SDK reads a file whose entry was issued with the recovery key the device pinned
+- **WHEN** the SDK reads a file whose entry was issued with the recovery key the device pinned and the user confirmed, on this device or through the user's record
 - **THEN** the file opens, no entry is written for the user, and no notice about returned access is shown
 
 #### Scenario: Issued file on a device without a pin
 - **WHEN** the SDK reads such a file on a device that holds no pin of the recovery key and whose user has no record that names the key
 - **THEN** the file does not open and no dialog about the recovery key is shown
+
+#### Scenario: Issued file on a device that only saw the key
+- **WHEN** the SDK reads such a file on a device that pinned the key at first sight, with no record of a confirmed key
+- **THEN** the file does not open, no dialog is shown, and the key stays trusted for new files
+
+#### Scenario: Own entry that does not open in the SDK
+- **WHEN** the SDK reads a file whose own entry of the user does not open
+- **THEN** no request removes the entry
+
+#### Scenario: Portal settings of the organization key
+- **WHEN** the SDK is embedded by a host on a portal with a recovery key
+- **THEN** it offers no list of recovery administrators, no list of the rooms of the portal and no check of the files prepared for recovery
 
 ### Requirement: SDK writes the entry for a trusted recovery key without an interface
 The SDK SHALL take the recovery key from the files settings its private pages are rendered with, SHALL decide trust on the same pin and the same record as the client, and SHALL add the entry for a trusted recovery key on upload, creation and copy. While a changed key waits for the user it SHALL write no entry for that key, until the user accepted the change in the client.

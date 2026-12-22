@@ -1,0 +1,144 @@
+# Design
+
+## Context
+
+No stashed design document. The decisions come from the review of stage 3b and
+from the owner's answers of 2026-12-22. The base is the branch at `3a81074a19a`
+after the merge of a fresh `release/v4.1.0` (task 1.1).
+
+### Client as it is
+
+Read on 2026-12-22; read again through CodeGraph in task 1.1.
+
+- In `packages/shared/services/private-room/`: the removal of an own entry is
+  `own-entry-removal.ts`, registered by `RecoveryKeyTrust.tsx`, with callers in
+  `recovery-key-sender.ts` and `room-file-access.ts`; the pins are in
+  `tofu-store.ts` and chosen by `organizationKeysOf` in `recovery-key-sender.ts`;
+  the pin record and the answers of the user are in `recovery-key-trust.ts`; the
+  recovery is `recovery-key-restore.ts`, the check with its comparison
+  (`session.check`, headers in batches of 50) `recovery-key-verify.ts`, the pass
+  `recovery-key-coverage.ts`, which reads own entries by `POST files/access/own`.
+- `FilesSettingsStore` counts a key as active only in the state `active`; the tab
+  hook (`useOrganizationKeyTab.ts`) asks for `activeRecoveryKey`. A disabled key
+  would look like no key, with the action to create one.
+- The tab: `packages/client/src/pages/PortalSettings/categories/security/organization-key/`.
+  The accounts menu: `packages/client/src/store/contacts/UsersStore.ts`. The
+  notice: `packages/client/src/pages/Home/Section/Body/PrivateRoomReplacedKeyNotice.tsx`.
+
+### Server as asked
+
+The shapes are in "Shapes for the client" of the design of the server change.
+Task 2.1 replaces this paragraph with what the code holds, by controller action
+and DTO, at the commit the server team names.
+
+## Goals / Non-Goals
+
+Goals: a disabled key is shown for what it is and stops the client from preparing
+files; the numbers of the coverage are honest; no automatic step takes a user's
+way to a file. Nothing changes on a portal without a key.
+
+Non-goals: two keys at once, a server copy of any private half, offline work.
+
+## Decisions
+
+1. **The own entry is never removed unasked.** The registration, the callback and
+   `reportKeyIdOf` go; `deleteOwnFileEncryptionKey` stays for the dialog. The
+   dialog sits next to the notice of a replaced key and in the shell of the SDK,
+   from one shared component.
+2. **Id and origin per pinned key.** `TofuKeyEntry` gets optional `keyId` and
+   `origin`, written in the transaction that writes the key. No new version of the
+   store: an entry without them is read, the old extras count for the key added
+   last. A sender id chooses one key; no match, no key.
+3. **Three answers of the record.** `readRecord` tells "none", "opens" and "does
+   not open". Automatic writes happen for the first two only.
+4. **An answer belongs to a key.** The key is taken before the question; after the
+   answer it is compared with the key held, and the personal key must be
+   unlocked. Only answers of a person are remembered for the page.
+5. **One comparison.** The part of `session.check` that reads the name in a header
+   becomes a function that takes a file key; the check, the recovery and the pass
+   call it. `recovery-session.ts` stays out of `lib-entry.ts`.
+6. **The recovery asks for headers before it issues**, in the batch size of the
+   check. A failed request for headers is a room not finished, never a bad entry.
+7. **The pass compares only entries somebody else wrote**, by the `viewUrl` of the
+   batch read, with the range request that reads encrypted names. Task 6.4
+   measures the requests per room; the numbers go here.
+8. **A disabled key is a third case, not "no key".** `FilesSettingsStore` keeps
+   `activeRecoveryKey` as it is, so every writer stops by itself, and adds the
+   disabled key for the tab and for opening issued files.
+9. **Opening does not depend on the state.** An issued entry opens by the pin of
+   the device. After a deletion a device without that pin cannot open it; the
+   pin record is not asked for, because a portal without a key sends no new
+   request. This limit is a scenario of encryption-core, and the dialog that
+   deletes the key says it.
+10. **Numbers come from the server.** The tab adds nothing up. Announcements within
+    a second lead to one read.
+11. **"Cover all" is the existing pass** with the decision of the caller recorded
+    as allowed. An administrator has no key of files of other rooms, so the tab
+    names who can help instead.
+12. **The replacement is checked before words are made** by the rooms list, room by
+    room until one has a prepared file. This is a hint; the 409 of the server
+    decides.
+13. **The reminder** is computed from the time in the settings, 180 days, in the
+    browser. It is no proof that the words exist.
+14. **Own access.** The entry of the menu loses its condition on the own row. After
+    a recovery of oneself the marks of closed files on the page are dropped.
+
+## Draft texts
+
+English values, settled in the review of each group; brand and product names only
+through variables. Every key gets a comment in `.meta` and all languages.
+
+| Key | Text |
+|---|---|
+| OrganizationKeyDisable | Disable key |
+| OrganizationKeyDisableText | New files will no longer be prepared for recovery, and access cannot be returned while the key is disabled. On {{date}} the stored keys will be deleted. Only the owner can enable the key again. |
+| OrganizationKeyDisabledTitle | The organization key is disabled |
+| OrganizationKeyDisabledText | Disabled by {{name}} on {{date}}. The stored keys will be deleted on {{deleteDate}}. |
+| OrganizationKeyDisabledOwnerDecides | Only the owner can enable the key again or delete it now. |
+| OrganizationKeyEnable | Enable key |
+| OrganizationKeyDeleteNow | Delete now |
+| OrganizationKeyDeleteNowText | The stored keys of {{count}} files will be deleted. This cannot be undone. Files returned to users earlier open only on devices that already trust this key. |
+| OrganizationKeyBeingDeleted | The deletion date has come. The stored keys are being deleted. You can create a new key when it is done. |
+| OrganizationKeyStateChanged | The key was changed by someone else. The page shows its current state. |
+| OrganizationKeyCreatedByOther | Another administrator has already created a key. |
+| OrganizationKeyCoverageTitle | Files prepared for recovery |
+| OrganizationKeyCoverageUnchecked | {{count}} not checked |
+| OrganizationKeyCoverageComplete | All files are prepared and checked. |
+| OrganizationKeyCoverageFailed | Could not load the numbers. |
+| OrganizationKeyCoverAll | Prepare all files |
+| OrganizationKeyCoverOthers | A member of these rooms has to open the portal to prepare their files. |
+| OrganizationKeyWordsReminder | Check that you still have the 24 words. |
+| OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files that room members prepare again. |
+| OrganizationKeyRoomAssignOwnerActingText | {{owner}} will become a room manager and will get an email. |
+| RequestAccessAgain | Request access again |
+| RequestAccessAgainText | Your stored key for this file will be removed so that access can be given again. Another device of yours may still open the file. |
+| RestoreAccessNoUserKey | This user has not set up a new encryption key yet. |
+| RestoreAccessNotPrepared | {{count}} files are not prepared for recovery and cannot be returned. |
+| RestoreAccessBadEntries | {{count}} files have a damaged stored key. |
+| RestoreAccessUnchecked | {{count}} files were returned without a check. |
+| RestoreAccessRoomsLeft | Some rooms were not finished: {{rooms}}. |
+| RestoreAccessInterrupted | The recovery was interrupted. Returned files: {{count}}. |
+
+## Risks / Trade-offs
+
+- [More requests in a recovery: up to 4 per 200 files] → they go in batches; the audit
+  trail names each read, and the text of the action says so.
+- [A device with several old pins asks once more] → one dialog, with the
+  fingerprint shown.
+- [A forged time in the reminder] → it decides nothing.
+- [A user in an archived room cannot ask again] → the server refuses the removal
+  there; an administrator returns access after the room is restored.
+
+## Migration Plan
+
+No migration of stored data. An older client of this branch reads the new fields
+of the pin store as unknown and ignores them.
+
+## Open Questions
+
+The three questions of the server's design, settled in task 1.2 in the journal of
+the contract page.
+
+## Closing runs
+
+Filled by group 8.

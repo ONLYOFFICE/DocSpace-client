@@ -143,8 +143,16 @@ of the pin store as unknown and ignores them.
 
 ## Open Questions
 
-The three questions of the server's design, settled in task 1.2 in the journal of
-the contract page.
+None open. The three questions of the server's design, answered by the client in
+task 1.2 as the server assumed:
+
+1. No state of its own for a key whose date has come: `disabled` with `deletesOn`
+   in the past. The tab tells it by the time (key-management, the tab of a
+   disabled key).
+2. The removal of an own entry stays refused with 403 in an archived room
+   (`FileStorageService.DeleteOwnFileKeyAsync`); the client offers no request for
+   access there (key-management, "A user asks for access to a file again").
+3. The names `words-checked`, `wordsCheckedOn` and `uncheckedFiles` stay.
 
 ## Closing runs
 

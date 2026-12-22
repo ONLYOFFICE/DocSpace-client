@@ -205,17 +205,17 @@
   :global(.open-location-button) {
     min-width: 16px;
     cursor: pointer;
-    display: none;
+    opacity: 0;
 
     @include mixins.tablet-and-below {
-      display: block;
+      opacity: 1;
     }
   }
 
   &:hover,
   &:focus-within {
     :global(.open-location-button) {
-      display: block;
+      opacity: 1;
     }
   }
 }

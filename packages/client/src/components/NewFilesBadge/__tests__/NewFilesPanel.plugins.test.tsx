@@ -40,6 +40,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { INotificationPanel } from "@onlyoffice/docspace-plugin-sdk";
 
+import PluginDefaultLogoUrl from "PUBLIC_DIR/images/plugin.default-logo.png";
+
 const { getNewFiles, getNewFolderFiles, toastError } = vi.hoisted(() => ({
   getNewFiles: vi.fn(),
   getNewFolderFiles: vi.fn(),
@@ -98,28 +100,31 @@ const renderPanel = (
   const onClose = vi.fn();
   const dispatchMessage = vi.fn();
 
-  render(
-    <Provider
-      pluginStore={{
-        dispatchMessage,
-        getPluginIconUrl: (name: string, icon: string) => `/${name}/${icon}`,
-        getPluginImageUrl: (name: string) => `/${name}/logo.svg`,
-      }}
-    >
+  const pluginStore = {
+    dispatchMessage,
+    getPluginIconUrl: (name: string, icon: string) => `/${name}/${icon}`,
+    getPluginImageUrl: (name: string) =>
+      name === "plugin-bare" ? undefined : `/${name}/logo.svg`,
+  };
+
+  const panelWith = (items: typeof pluginItems) => (
+    <Provider pluginStore={pluginStore}>
       <NewFilesPanelComponent
         position={{ top: 0, left: 0, maxHeight: 400 }}
         folderId={folderId}
         hasNewFiles={hasNewFiles}
-        pluginItems={pluginItems}
+        pluginItems={items}
         onClose={onClose}
         culture="en"
         markAsRead={markAsRead}
         openRoomId={null}
       />
-    </Provider>,
+    </Provider>
   );
+  const { rerender } = render(panelWith(pluginItems));
+  const changeItems = (items: typeof pluginItems) => rerender(panelWith(items));
 
-  return { markAsRead, onClose, dispatchMessage };
+  return { markAsRead, onClose, dispatchMessage, changeItems };
 };
 
 const groups = () => screen.getAllByTestId("plugin_notifications_group");
@@ -357,6 +362,34 @@ describe("NewFilesPanel: plugin messages above the new files", () => {
     expect(toastError).toHaveBeenCalledWith(
       "Common:SomethingWentWrong",
       "Label of chats",
+    );
+  });
+
+  it("closes when the files fail to load and the plugin added its messages after the opening", async () => {
+    let fail = (_: unknown) => {};
+    getNewFolderFiles.mockReturnValue(
+      new Promise((_, reject) => {
+        fail = reject;
+      }),
+    );
+    const { onClose, changeItems } = renderPanel([]);
+
+    changeItems([pluginItem("late", loaded("a"))]);
+    await act(async () => fail("offline"));
+
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(screen.queryByTestId("plugin_notifications_group")).toBeNull();
+  });
+
+  it("shows the default plugin logo on the rows of a plugin without an image", async () => {
+    renderPanel([pluginItem("bare", loaded("a"))], false);
+
+    const row = await screen.findByTestId("plugin_notification_a");
+
+    expect(PluginDefaultLogoUrl).toBeTruthy();
+    expect(row.querySelector("img")).toHaveAttribute(
+      "src",
+      PluginDefaultLogoUrl,
     );
   });
 });

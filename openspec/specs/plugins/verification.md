@@ -95,19 +95,19 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Counter with a panel, without one, none for `0` or an empty one | `article-notifications.spec.ts:209, 309`; `packages/client/src/components/AppsSidebar/PluginArticleNavigation/__tests__/pluginNavItems.test.ts:139, 156, 187` | E2E-CONFIRMED |
 | A sub-item's own messages and counter (scenario) | `article-notifications.spec.ts:284`; `packages/client/src/components/AppsSidebar/PluginArticleNavigation/__tests__/pluginNavItems.test.ts:163` | E2E-CONFIRMED |
 | Messages by day, the newest first, one with an unreadable date last | `article-notifications.spec.ts:209`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/notifications.helpers.test.ts:46, 56` | E2E-CONFIRMED |
-| A click closes the panel and runs the action of the message, its attachment or the location icon | `article-notifications.spec.ts:231, 242`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:147, 163, 270` | E2E-CONFIRMED |
+| A click closes the panel and runs the action of the message, its attachment or the location icon, the icon from the keyboard too | `article-notifications.spec.ts:231, 242`; `article-badge.spec.ts:260`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:147, 163, 270` | E2E-CONFIRMED |
 | Mark read runs the plugin's own, absent without one, closed with an error toast when it fails or never finishes, a panel opened later left open | `article-notifications.spec.ts:209`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:109, 202, 221, 240, 332` | E2E-CONFIRMED |
 | A plugin that fails, returns no list or an entry that cannot be drawn, or never answers: the panel closes with an error toast | `article-notifications.spec.ts:270`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:255, 321` | E2E-CONFIRMED |
 | **Plugin messages in the portal's sections** | | |
-| Each section's badge, folded too, none on Private and none for a plugin that counts nothing | `article-badge.spec.ts:181`; `packages/client/src/components/ClientArticleSidebar/__tests__/ClientArticleSidebar.test.tsx:598, 621, 634, 651` | E2E-CONFIRMED |
-| One number for messages and new files; plugins by name above the files; a failed one left out, the panel closed when nothing is left | `article-badge.spec.ts:211`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:136, 179, 198, 216, 291` | E2E-CONFIRMED |
-| New files that fail to load: the messages stay and are the only ones marked; the panel closed without them | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:258, 277` | UNIT-CONFIRMED |
-| Three newest, the rest behind the link | `article-badge.spec.ts:181`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:159` | E2E-CONFIRMED |
-| A click runs the message's action and closes the panel | `article-badge.spec.ts:235` | E2E-CONFIRMED |
+| Each section's badge, folded too, none on Private and none for a plugin that counts nothing | `article-badge.spec.ts:192`; `packages/client/src/components/ClientArticleSidebar/__tests__/ClientArticleSidebar.test.tsx:598, 621, 634, 651` | E2E-CONFIRMED |
+| One number for messages and new files; plugins by name above the files, with the default logo for one without an image; a failed one left out, the panel closed when nothing is left | `article-badge.spec.ts:222`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:141, 184, 203, 221, 296, 384` | E2E-CONFIRMED |
+| New files that fail to load: the messages stay and are the only ones marked; the panel closed without them, or with ones added after it opened | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:263, 282, 368` | UNIT-CONFIRMED |
+| Three newest, the rest behind the link | `article-badge.spec.ts:192`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:164` | E2E-CONFIRMED |
+| A click runs the message's action and closes the panel | `article-badge.spec.ts:246` | E2E-CONFIRMED |
 | Role, device and people filters; order by plugin; a new count and a removed item | `packages/client/src/store/__tests__/PluginStore.articleBadge.test.ts:105, 120, 137` | UNIT-CONFIRMED |
 | **Marking a section's plugin messages read** | | |
-| Messages marked and the badge cleared | `article-badge.spec.ts:181` | E2E-CONFIRMED |
-| Files and loaded plugins together, not before the rooms' files are listed; no button with nothing to mark; a failed plugin | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:232, 308, 317, 341` | UNIT-CONFIRMED |
+| Messages marked and the badge cleared | `article-badge.spec.ts:192` | E2E-CONFIRMED |
+| Files and loaded plugins together, not before the rooms' files are listed; no button with nothing to mark; a failed plugin | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:237, 313, 322, 346` | UNIT-CONFIRMED |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |

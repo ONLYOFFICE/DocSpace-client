@@ -103,7 +103,18 @@ const items = new Map([
     message("design", "Design team", 0),
     message("kate", "Kate Morgan", 5),
     message("sales", "Sales", 10),
-    message("board", "Board", 15),
+    {
+      ...message("board", "Board", 15),
+      attachments: [
+        {
+          title: "Minutes.docx",
+          onLocationClick: () => ({
+            actions: ["show-toast"],
+            toastProps: [{ type: "success", title: "Opened its room" }],
+          }),
+        },
+      ],
+    },
   ]),
 ]);
 `;
@@ -243,6 +254,32 @@ test.describe("Plugin messages in the portal's sections", () => {
     await page.getByTestId("plugin_notification_kate").click();
 
     await expect(page.getByText("Opened Kate Morgan")).toBeVisible();
+    await expect(panel(page)).toHaveCount(0);
+  });
+
+  test("The location of an attachment that has no other action is opened from the keyboard", async ({
+    mockRequest,
+    page,
+    baseUrl,
+  }) => {
+    await openPortal({ mockRequest, page, baseUrl }, [MESSENGER]);
+
+    await badge(page, ROOMS_ID).click();
+    await group(page, "Messenger").locator(".more-items__link").click();
+    await page.mouse.move(0, 0);
+
+    const board = page.getByTestId("plugin_notification_board");
+    const location = board.getByRole("button", { name: "Open location" });
+    await expect(location).toHaveCSS("opacity", "0");
+
+    await board.getByRole("button", { name: "Message of Board" }).focus();
+    await page.keyboard.press("Tab");
+
+    await expect(location).toBeFocused();
+    await expect(location).toHaveCSS("opacity", "1");
+    await page.keyboard.press("Enter");
+
+    await expect(page.getByText("Opened its room")).toBeVisible();
     await expect(panel(page)).toHaveCount(0);
   });
 });

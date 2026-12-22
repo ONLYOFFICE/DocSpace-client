@@ -401,8 +401,11 @@ const NewFilesBadge = ({
     onPanelHide();
   }, [folderId, newFilesPanelFolderId, onPanelHide]);
 
-  const count =
-    pluginBadge?.label ?? newFilesCount + sumBadgeCounts(pluginItems);
+  const sectionCount =
+    pluginItems.length > 0
+      ? newFilesCount + sumBadgeCounts(pluginItems)
+      : newFilesCount;
+  const count = pluginBadge?.label ?? sectionCount;
   const label = typeof count === "number" && count > 999 ? "999+" : count;
 
   return (

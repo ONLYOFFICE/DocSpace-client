@@ -252,10 +252,10 @@ test.describe("Plugin notifications in the sidebar", () => {
     const location = message(page, "kate").getByRole("button", {
       name: "Open location",
     });
-    await expect(location).toBeHidden();
+    await expect(location).toHaveCSS("opacity", "0");
 
     await message(page, "kate").getByText("Q4 budget.xlsx").hover();
-    await expect(location).toBeVisible();
+    await expect(location).toHaveCSS("opacity", "1");
     await expectElementScreenshot(message(page, "kate"), [
       "desktop",
       "plugins-article-notifications",

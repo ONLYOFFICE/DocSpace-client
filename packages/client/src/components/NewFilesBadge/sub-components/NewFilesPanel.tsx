@@ -46,6 +46,8 @@ import { RoomsType } from "@docspace/shared/enums";
 import { PluginErrorBoundary } from "SRC_DIR/components/plugins/PluginErrorBoundary";
 import { useStore } from "SRC_DIR/store/useStore";
 
+import PluginDefaultLogoUrl from "PUBLIC_DIR/images/plugin.default-logo.png";
+
 import type {
   NewFilesPanelInjectStore,
   NewFilesPanelProps,
@@ -132,6 +134,7 @@ export const NewFilesPanelComponent = ({
   const [withFiles, setWithFiles] = React.useState(hasNewFiles);
   const [isLoading, setIsLoading] = React.useState(withFiles);
   const [data, setData] = React.useState<TNewFiles[]>([]);
+  const [hasPlugins] = React.useState(pluginItems.length > 0);
 
   const requestRunning = React.useRef<boolean>(false);
   const dataFetched = React.useRef<boolean>(false);
@@ -142,7 +145,6 @@ export const NewFilesPanelComponent = ({
       ? folderId
       : null;
   const isRooms = roomsSection !== null;
-  const hasPlugins = pluginItems.length > 0;
 
   const fetchFolderIds = React.useMemo(
     () => (folderIds?.length ? folderIds : [folderId]),
@@ -298,7 +300,10 @@ export const NewFilesPanelComponent = ({
             isFirst={index === 0}
             fallbackIcon={
               <img
-                src={pluginStore.getPluginImageUrl(source.pluginName)}
+                src={
+                  pluginStore.getPluginImageUrl(source.pluginName) ||
+                  PluginDefaultLogoUrl
+                }
                 alt=""
               />
             }

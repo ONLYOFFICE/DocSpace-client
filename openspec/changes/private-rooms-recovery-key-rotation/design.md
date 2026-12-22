@@ -12,7 +12,8 @@ from a backup gives its users new ids, so a backup does not touch this change.
 
 ### Client as it is
 
-Read on 2026-12-22; read again through CodeGraph in task 1.1.
+Read through CodeGraph on 2026-12-22 and compared again in task 1.1, with
+`release/v4.1.0` merged and nothing in it missing from the branch.
 
 - `replaceRecoveryKey` in `packages/shared/services/encryption/recovery-key.ts`
   sends `PUT privacyroom/recoveryKey` and repeats a lost call.

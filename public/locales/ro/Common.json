@@ -2271,6 +2271,7 @@
   "ResetSettings": "Resetare setări",
   "Restore": "Restaurare",
   "RestoreAccessBadEntries": "Fișiere cu o cheie stocată deteriorată: {{count}}.",
+  "RestoreAccessFormerKey": "Este posibil ca unele dintre ele să fie pregătite numai cu cheia anterioară a organizației. Transferați mai întâi fișierele în setările cheii organizației.",
   "RestoreAccessInterrupted": "Recuperarea a fost întreruptă. Fișiere cu acces redat: {{count}}.",
   "RestoreAccessNotPrepared": "Fișiere care nu sunt pregătite pentru recuperare și la care accesul nu poate fi redat: {{count}}.",
   "RestoreAccessNoUserKey": "Acest utilizator nu a configurat încă o cheie de criptare nouă.",

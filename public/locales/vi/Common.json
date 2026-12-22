@@ -2270,6 +2270,7 @@
   "ResetSettings": "Thiết lập lại cài đặt",
   "Restore": "Khôi phục",
   "RestoreAccessBadEntries": "Tệp có khóa đã lưu bị hỏng: {{count}}.",
+  "RestoreAccessFormerKey": "Một số tệp có thể chỉ được chuẩn bị bằng khóa trước của tổ chức. Trước tiên hãy chuyển tệp trong phần cài đặt khóa của tổ chức.",
   "RestoreAccessInterrupted": "Quá trình khôi phục bị gián đoạn. Tệp đã được trả lại quyền truy cập: {{count}}.",
   "RestoreAccessNotPrepared": "Tệp chưa được chuẩn bị để khôi phục và không thể trả lại quyền truy cập: {{count}}.",
   "RestoreAccessNoUserKey": "Người dùng này chưa thiết lập khóa mã hóa mới.",

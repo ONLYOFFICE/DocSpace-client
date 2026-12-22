@@ -2270,6 +2270,7 @@
   "ResetSettings": "إعادة ضبط الإعدادات",
   "Restore": "استعادة",
   "RestoreAccessBadEntries": "ملفات بمفتاح مخزّن تالف: {{count}}.",
+  "RestoreAccessFormerKey": "قد يكون بعضها مُعدًّا بمفتاح المؤسسة السابق فقط. انقل الملفات أولاً في إعدادات مفتاح المؤسسة.",
   "RestoreAccessInterrupted": "تمت مقاطعة الاسترداد. الملفات التي أُعيد الوصول إليها: {{count}}.",
   "RestoreAccessNotPrepared": "ملفات غير مُعدّة للاسترداد ولا يمكن إعادة الوصول إليها: {{count}}.",
   "RestoreAccessNoUserKey": "لم يقم هذا المستخدم بإعداد مفتاح تشفير جديد بعد.",

@@ -2270,6 +2270,7 @@
   "ResetSettings": "Instellingen resetten",
   "Restore": "Herstel",
   "RestoreAccessBadEntries": "Bestanden met een beschadigde opgeslagen sleutel: {{count}}.",
+  "RestoreAccessFormerKey": "Sommige zijn mogelijk alleen met de vorige organisatiesleutel voorbereid. Zet de bestanden eerst over in de instellingen van de organisatiesleutel.",
   "RestoreAccessInterrupted": "Het herstel is onderbroken. Bestanden met teruggegeven toegang: {{count}}.",
   "RestoreAccessNotPrepared": "Bestanden die niet zijn voorbereid op herstel en waarvan de toegang niet kan worden teruggegeven: {{count}}.",
   "RestoreAccessNoUserKey": "Deze gebruiker heeft nog geen nieuwe versleutelingssleutel ingesteld.",

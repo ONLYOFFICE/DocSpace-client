@@ -35,6 +35,8 @@
 
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Provider } from "mobx-react";
+import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("react-i18next", () => ({
@@ -142,6 +144,9 @@ import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog"
 import { AddMemberDialog } from "../OrganizationKeyAddMember";
 
 const published = { id: "rk", publicKey: "pub" };
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <Provider filesSettingsStore={{}}>{children}</Provider>
+);
 const room: TRecoveryKeyRoom = {
   roomId: 7,
   title: "Room 7",
@@ -211,7 +216,7 @@ afterEach(() => vi.clearAllMocks());
 
 const onClose = vi.fn();
 const renderDialog = () =>
-  render(<AddMemberDialog room={room} published={published} onClose={onClose} />);
+  render(<AddMemberDialog room={room} published={published} onClose={onClose} />, { wrapper });
 
 const choose = async (actor: ReturnType<typeof userEvent.setup>) => {
   await actor.click(screen.getByRole("button", { name: "pick Bob" }));
@@ -426,6 +431,7 @@ describe("The recovery private key lives for one operation", () => {
     });
     const recovery = render(
       <RestoreAccessDialog visible onClose={vi.fn()} user={{ id: "bob", displayName: "Bob" }} published={published} />,
+      { wrapper },
     );
     await screen.findByTestId("restore_access_key");
     await actor.click(

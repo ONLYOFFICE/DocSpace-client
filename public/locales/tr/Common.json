@@ -2270,6 +2270,7 @@
   "ResetSettings": "Ayarları sıfırla",
   "Restore": "Geri Yükle",
   "RestoreAccessBadEntries": "Depolanan anahtarı hasarlı dosyalar: {{count}}.",
+  "RestoreAccessFormerKey": "Bazıları yalnızca kuruluşun önceki anahtarıyla hazırlanmış olabilir. Önce kuruluş anahtarının ayarlarında dosyaları aktarın.",
   "RestoreAccessInterrupted": "Kurtarma yarıda kesildi. Erişimi geri verilen dosyalar: {{count}}.",
   "RestoreAccessNotPrepared": "Kurtarma için hazırlanmamış ve erişimi geri verilemeyecek dosyalar: {{count}}.",
   "RestoreAccessNoUserKey": "Bu kullanıcı henüz yeni bir şifreleme anahtarı ayarlamadı.",

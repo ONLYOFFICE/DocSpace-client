@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { observer } from "mobx-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -62,6 +63,7 @@ import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
+import { useStores } from "SRC_DIR/store/useStore";
 import keysStyles from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.module.scss";
 import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
@@ -101,6 +103,7 @@ const RestoreAccessDialog = ({
   room?: TRecoveryRoom;
 }) => {
   const { t } = useTranslation(["Common"]);
+  const { filesSettingsStore } = useStores();
   const [keys, setKeys] = useState<UserKey[] | null>(null);
   const [files, setFiles] = useState<FileCounts>({ recoverable: 0, notPrepared: 0 });
   const [step, setStep] = useState<"keys" | "words" | "run">("keys");
@@ -211,9 +214,16 @@ const RestoreAccessDialog = ({
   const badEntries = rooms.reduce((sum, room) => sum + room.badEntries, 0);
   const unchecked = rooms.reduce((sum, room) => sum + room.unchecked, 0);
   const unfinished = rooms.filter((listed) => listed.unfinished);
+  // Spec: private-rooms/key-management, "The recovery of a user says when files may rest on the former key"
+  const formerKeyNote = filesSettingsStore.recoveryKey?.formerKey ? (
+    <Text as="p">{t("Common:RestoreAccessFormerKey")}</Text>
+  ) : null;
   const notPrepared =
     files.notPrepared > 0 ? (
-      <Text as="p">{t("Common:RestoreAccessNotPrepared", { count: files.notPrepared })}</Text>
+      <>
+        <Text as="p">{t("Common:RestoreAccessNotPrepared", { count: files.notPrepared })}</Text>
+        {formerKeyNote}
+      </>
     ) : null;
 
   return (
@@ -292,11 +302,14 @@ const RestoreAccessDialog = ({
                           : t("Common:RestoreAccessDone", { count: returned })}
                   </Text>
                   {withoutEntry > 0 ? (
-                    <Text as="p">
-                      {room
-                        ? t("Common:OrganizationKeyRoomHandOutLeft", { count: withoutEntry })
-                        : t("Common:RestoreAccessNotPrepared", { count: withoutEntry })}
-                    </Text>
+                    <>
+                      <Text as="p">
+                        {room
+                          ? t("Common:OrganizationKeyRoomHandOutLeft", { count: withoutEntry })
+                          : t("Common:RestoreAccessNotPrepared", { count: withoutEntry })}
+                      </Text>
+                      {formerKeyNote}
+                    </>
                   ) : null}
                   {left > 0 ? (
                     <Text as="p">
@@ -352,4 +365,4 @@ const RestoreAccessDialog = ({
   );
 };
 
-export default RestoreAccessDialog;
+export default observer(RestoreAccessDialog);

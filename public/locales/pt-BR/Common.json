@@ -2271,6 +2271,7 @@
   "ResetSettings": "Redefinir configurações",
   "Restore": "Restaurar",
   "RestoreAccessBadEntries": "Arquivos com uma chave armazenada danificada: {{count}}.",
+  "RestoreAccessFormerKey": "Alguns deles podem estar preparados somente com a chave anterior da organização. Primeiro transfira os arquivos nas configurações da chave da organização.",
   "RestoreAccessInterrupted": "A recuperação foi interrompida. Arquivos com acesso devolvido: {{count}}.",
   "RestoreAccessNotPrepared": "Arquivos que não estão preparados para a recuperação e cujo acesso não pode ser devolvido: {{count}}.",
   "RestoreAccessNoUserKey": "Este usuário ainda não configurou uma nova chave de criptografia.",

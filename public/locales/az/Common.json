@@ -2270,6 +2270,7 @@
   "ResetSettings": "Tənzimləmələri sıfırla",
   "Restore": "Bərpa et",
   "RestoreAccessBadEntries": "Saxlanılan açarı zədələnmiş fayllar: {{count}}.",
+  "RestoreAccessFormerKey": "Onların bəzisi yalnız təşkilatın əvvəlki açarı ilə hazırlanmış ola bilər. Əvvəlcə təşkilat açarının parametrlərində faylları yeni açara keçirin.",
   "RestoreAccessInterrupted": "Bərpa yarımçıq qaldı. Girişi qaytarılan fayllar: {{count}}.",
   "RestoreAccessNotPrepared": "Bərpaya hazırlanmayan və girişi qaytarıla bilməyən fayllar: {{count}}.",
   "RestoreAccessNoUserKey": "Bu istifadəçi hələ yeni şifrələmə açarı qurmayıb.",

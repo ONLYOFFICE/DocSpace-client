@@ -2271,6 +2271,7 @@
   "ResetSettings": "Einstellungen zurücksetzen",
   "Restore": "Wiederherstellen",
   "RestoreAccessBadEntries": "Dateien mit beschädigtem gespeichertem Schlüssel: {{count}}.",
+  "RestoreAccessFormerKey": "Einige davon sind möglicherweise nur mit dem früheren Organisationsschlüssel vorbereitet. Übertragen Sie zuerst die Dateien in den Einstellungen des Organisationsschlüssels.",
   "RestoreAccessInterrupted": "Die Wiederherstellung wurde unterbrochen. Dateien mit wiederhergestelltem Zugriff: {{count}}.",
   "RestoreAccessNotPrepared": "Dateien, die nicht für die Wiederherstellung vorbereitet sind und nicht zurückgegeben werden können: {{count}}.",
   "RestoreAccessNoUserKey": "Dieser Benutzer hat noch keinen neuen Verschlüsselungsschlüssel eingerichtet.",

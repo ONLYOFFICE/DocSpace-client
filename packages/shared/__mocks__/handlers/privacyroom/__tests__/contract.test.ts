@@ -3349,6 +3349,32 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
       expect((await users())!.users).toHaveLength(2);
     });
 
+    it("Files issued with a former key are recovered again (AbstractQueries.RecoveryRoomsAsync, RecoveryTargetsAsync, ../server at ed58f1667d)", async () => {
+      const PAIR = "0e0e0e0e-0000-4000-8000-000000000001";
+      recoveryHandle.current!.setUserKeys(BOB, [{ id: PAIR, publicKey: btoa("b".repeat(32)) }]);
+      const held = (sender: string) => ({ ...issued(BOB, sender), publicKeyId: PAIR });
+      filesHandle.current!.setFiles([751, 752, 753].map((id) => ({ id, title: `${id}.docx`, encrypted: true })));
+      filesHandle.current!.setFileKeys(751, [held(formerId), entryFor(keyId)]);
+      filesHandle.current!.setFileKeys(752, [held(formerId), entryFor(formerId)]);
+      filesHandle.current!.setFileKeys(753, [held(keyId), entryFor(keyId)]);
+      const ofUser = `/users/${BOB}/rooms`;
+      const room = async () =>
+        ((await call("GET", ofUser)).body.response!.rooms as Array<Record<string, unknown>>).find(
+          ({ roomId }) => roomId === FILES_ROOM_ID,
+        );
+
+      expect(await room()).toMatchObject({ filesToRecover: 2, recoverableFiles: 1 });
+      expect((await call("GET", `${ofUser}/${FILES_ROOM_ID}/files`)).body.response).toMatchObject({ fileIds: [751] });
+
+      const write = await call("PUT", `${ofUser}/${FILES_ROOM_ID}/access`, [
+        { fileId: 751, publicKeyId: PAIR, privateKeyEnc: wrapOf(keyId) },
+        { fileId: 753, publicKeyId: PAIR, privateKeyEnc: wrapOf(keyId) },
+      ]);
+      expect(write.body.response).toMatchObject([{ fileId: 751 }, { fileId: 753, error: { statusCode: 409 } }]);
+      expect(await room()).toMatchObject({ filesToRecover: 1, recoverableFiles: 0 });
+      expect((await users())!.users).toContainEqual({ userId: BOB, files: 1 });
+    });
+
     it("Anybody else", async () => {
       expect((await call("GET", "/former/users?count=101")).status).toBe(400);
       expect((await call("GET", "/former/users?afterUserId=one")).status).toBe(400);

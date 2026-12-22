@@ -932,7 +932,7 @@ export const recoveryKeyHandlers = (
   const roomOf = (userId: string, roomId: number) => {
     const room = roomsOfPort(port).find((r) => r.roomId === roomId);
     if (!room) return { refusal: errorResponse(404, "The room is not found") };
-    const recovery = room.recovery(userId, keyIdsOf(userId), key!.id);
+    const recovery = room.recovery(userId, keyIdsOf(userId), key!.id, formerSenders());
     if (!recovery.isPrivate) {
       return { refusal: errorResponse(400, "The room is not a private room") };
     }
@@ -1163,6 +1163,7 @@ export const recoveryKeyHandlers = (
       if (keyIdsOf(userId).length === 0) {
         return errorResponse(403, "The user does not have an encryption key", NO_KEY_TYPE);
       }
+      // HasRecoverableFilesAsync (../server at ed58f1667d) counts an entry a former key issued as held.
       const lacking = room
         .recovery(userId, keyIdsOf(userId), key!.id)
         .files.filter((file) => file.wrap !== null);
@@ -1807,7 +1808,7 @@ export const recoveryKeyHandlers = (
       if (refused) return refused;
       const from = (start as { value: number }).value;
       const rooms = roomsOfPort(port)
-        .map((room) => room.recovery(userId, keyIdsOf(userId), key!.id))
+        .map((room) => room.recovery(userId, keyIdsOf(userId), key!.id, formerSenders()))
         .filter((r) => r.isPrivate && r.readable && r.files.length > 0)
         .slice(from, from + (count as { value: number }).value)
         .map((r) => ({

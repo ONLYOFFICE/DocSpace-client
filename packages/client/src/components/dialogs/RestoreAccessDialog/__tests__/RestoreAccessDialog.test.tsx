@@ -1,5 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Provider } from "mobx-react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("react-i18next", () => ({
@@ -106,6 +107,7 @@ let breakOff: () => void;
 let progress: (rooms: RestoreRoomProgress[]) => void;
 
 beforeEach(() => {
+  filesSettingsStore.recoveryKey = {};
   vi.mocked(getRecoveryUserKeys).mockResolvedValue([{ id: "k1", publicKey: "abcd", date: "2026-01-01T00:00:00Z" }]);
   vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [room(0)] });
   session = fakeSession();
@@ -122,9 +124,16 @@ beforeEach(() => {
 
 afterEach(() => vi.clearAllMocks());
 
+const filesSettingsStore: { recoveryKey?: { formerKey?: object } } = {};
+
 const renderDialog = (visible = true, onClose = vi.fn()) =>
   render(
     <RestoreAccessDialog visible={visible} onClose={onClose} user={user} published={published} />,
+    {
+      wrapper: ({ children }) => (
+        <Provider filesSettingsStore={filesSettingsStore}>{children}</Provider>
+      ),
+    },
   );
 
 const compared = () =>
@@ -475,5 +484,54 @@ describe("A dialog of the organization key with something to lose asks before it
 
     expect(confirmation()).toBeUndefined();
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("The recovery of a user says when files may rest on the former key", () => {
+  const note = "Common:RestoreAccessFormerKey";
+  const partlyPrepared = { ...room(0), recoverableFiles: 2 };
+
+  it("Unfinished change", async () => {
+    filesSettingsStore.recoveryKey = { formerKey: { id: "former" } };
+    vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [partlyPrepared] });
+    const actor = userEvent.setup();
+    renderDialog();
+    await screen.findByTestId("restore_access_key");
+    expect(screen.getByText('Common:RestoreAccessNotPrepared {"count":1}')).toBeInTheDocument();
+    expect(screen.getByText(note)).toBeInTheDocument();
+
+    await tickAndContinue(actor);
+    await actor.click(screen.getByRole("button", { name: "submit words" }));
+    await screen.findByTestId("restore_access_key_in_memory");
+    act(() => progress([{ ...partlyPrepared, returned: 2 }]));
+    await act(async () => finish());
+
+    expect(screen.getByTestId("restore_access_end")).toHaveTextContent(note);
+  });
+
+  it("Unfinished change: no file that can be returned", async () => {
+    filesSettingsStore.recoveryKey = { formerKey: { id: "former" } };
+    vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [{ ...room(0), recoverableFiles: 0 }] });
+    renderDialog();
+
+    expect(await screen.findByText("Common:RestoreAccessNothing")).toBeInTheDocument();
+    expect(screen.getByText(note)).toBeInTheDocument();
+  });
+
+  it("Unfinished change: every file prepared", async () => {
+    filesSettingsStore.recoveryKey = { formerKey: { id: "former" } };
+    renderDialog();
+    await screen.findByTestId("restore_access_key");
+
+    expect(screen.queryByText(note)).not.toBeInTheDocument();
+  });
+
+  it("No unfinished change", async () => {
+    vi.mocked(getRecoveryRooms).mockResolvedValue({ rooms: [partlyPrepared] });
+    renderDialog();
+    await screen.findByTestId("restore_access_key");
+
+    expect(screen.getByText('Common:RestoreAccessNotPrepared {"count":1}')).toBeInTheDocument();
+    expect(screen.queryByText(note)).not.toBeInTheDocument();
   });
 });

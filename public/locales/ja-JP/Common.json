@@ -2271,6 +2271,7 @@
   "ResetSettings": "設定をリセット",
   "Restore": "元に戻す",
   "RestoreAccessBadEntries": "保存されたキーが破損しているファイル: {{count}}件。",
+  "RestoreAccessFormerKey": "一部は以前の組織キーだけで準備されている可能性があります。先に組織キーの設定でファイルを引き継いでください。",
   "RestoreAccessInterrupted": "復旧が中断されました。アクセスを戻したファイル: {{count}}件。",
   "RestoreAccessNotPrepared": "復旧の準備ができておらず、アクセスを戻せないファイル: {{count}}件。",
   "RestoreAccessNoUserKey": "このユーザーはまだ新しい暗号化キーを設定していません。",

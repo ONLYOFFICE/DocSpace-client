@@ -2385,6 +2385,7 @@
   "RestoreAccessDescription": "Return access to the files of encrypted rooms to {{userName}}, who has set up a new encryption key.",
   "RestoreAccessDone": "Access returned to {{count}} files.",
   "RestoreAccessFingerprintCompared": "I compared the fingerprint with the user",
+  "RestoreAccessFormerKey": "Some of them may be prepared with the former organization key only. Carry the files over in the settings of the organization key first.",
   "RestoreAccessInterrupted": "The recovery was interrupted. Returned files: {{count}}.",
   "RestoreAccessKeyInMemory": "The organization key is in memory on this page.",
   "RestoreAccessKeyText": "The files will be encrypted for this key of the user. Ask the user for the fingerprint shown in their profile, outside this site, and compare it with this one.",

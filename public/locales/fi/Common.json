@@ -2270,6 +2270,7 @@
   "ResetSettings": "Nollaa asetukset",
   "Restore": "Palauttaa",
   "RestoreAccessBadEntries": "Tiedostot, joiden tallennettu avain on vioittunut: {{count}}.",
+  "RestoreAccessFormerKey": "Osa niistä voi olla valmisteltu vain organisaation aiemmalla avaimella. Siirrä tiedostot ensin organisaation avaimen asetuksissa.",
   "RestoreAccessInterrupted": "Palautus keskeytyi. Tiedostot, joiden käyttöoikeus palautettiin: {{count}}.",
   "RestoreAccessNotPrepared": "Tiedostot, joita ei ole valmisteltu palautusta varten ja joiden käyttöoikeutta ei voi palauttaa: {{count}}.",
   "RestoreAccessNoUserKey": "Tämä käyttäjä ei ole vielä määrittänyt uutta salausavainta.",

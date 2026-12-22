@@ -2271,6 +2271,7 @@
   "ResetSettings": "Reimposta impostazioni",
   "Restore": "Ripristinare",
   "RestoreAccessBadEntries": "File con una chiave memorizzata danneggiata: {{count}}.",
+  "RestoreAccessFormerKey": "Alcuni potrebbero essere preparati solo con la chiave precedente dell'organizzazione. Trasferisca prima i file nelle impostazioni della chiave dell'organizzazione.",
   "RestoreAccessInterrupted": "Il recupero è stato interrotto. File con accesso restituito: {{count}}.",
   "RestoreAccessNotPrepared": "File non preparati per il recupero e il cui accesso non può essere restituito: {{count}}.",
   "RestoreAccessNoUserKey": "Questo utente non ha ancora configurato una nuova chiave di crittografia.",

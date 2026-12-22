@@ -2271,6 +2271,7 @@
   "ResetSettings": "Réinitialiser les paramètres",
   "Restore": "Restaurer",
   "RestoreAccessBadEntries": "Fichiers dont la clé enregistrée est endommagée : {{count}}.",
+  "RestoreAccessFormerKey": "Certains d'entre eux sont peut-être préparés uniquement avec l'ancienne clé de l'organisation. Transférez d'abord les fichiers dans les paramètres de la clé de l'organisation.",
   "RestoreAccessInterrupted": "La récupération a été interrompue. Fichiers dont l'accès a été rendu : {{count}}.",
   "RestoreAccessNotPrepared": "Fichiers qui ne sont pas préparés pour la récupération et dont l'accès ne peut pas être rendu : {{count}}.",
   "RestoreAccessNoUserKey": "Cet utilisateur n'a pas encore configuré de nouvelle clé de chiffrement.",

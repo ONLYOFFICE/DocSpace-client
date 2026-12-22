@@ -2270,6 +2270,7 @@
   "ResetSettings": "Atiestatnēt iestatījumus",
   "Restore": "Atjaunot",
   "RestoreAccessBadEntries": "Faili ar bojātu saglabāto atslēgu: {{count}}.",
+  "RestoreAccessFormerKey": "Daži no tiem, iespējams, ir sagatavoti tikai ar iepriekšējo organizācijas atslēgu. Vispirms pārnesiet failus organizācijas atslēgas iestatījumos.",
   "RestoreAccessInterrupted": "Atkopšana tika pārtraukta. Faili ar atgrieztu piekļuvi: {{count}}.",
   "RestoreAccessNotPrepared": "Faili, kas nav sagatavoti atkopšanai un kuriem nevar atgriezt piekļuvi: {{count}}.",
   "RestoreAccessNoUserKey": "Šis lietotājs vēl nav iestatījis jaunu šifrēšanas atslēgu.",

@@ -2270,6 +2270,7 @@
   "ResetSettings": "Ponastavi nastavitve",
   "Restore": "Obnovi",
   "RestoreAccessBadEntries": "Datoteke s poškodovanim shranjenim ključem: {{count}}.",
+  "RestoreAccessFormerKey": "Nekatere od njih so morda pripravljene samo s prejšnjim ključem organizacije. Najprej prenesite datoteke v nastavitvah ključa organizacije.",
   "RestoreAccessInterrupted": "Obnovitev je bila prekinjena. Datoteke z vrnjenim dostopom: {{count}}.",
   "RestoreAccessNotPrepared": "Datoteke, ki niso pripravljene za obnovitev in do katerih dostopa ni mogoče vrniti: {{count}}.",
   "RestoreAccessNoUserKey": "Ta uporabnik še ni nastavil novega šifrirnega ključa.",

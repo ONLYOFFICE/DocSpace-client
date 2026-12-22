@@ -12,7 +12,7 @@ import { generateIdentityKeyPair } from "../../encryption/identity";
 import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-trust";
 import { selectUserKey } from "../../encryption/select-user-key";
 import { openRecoverySession } from "../../encryption/recovery-session";
-import { unwrapDekForCurrentUser } from "../../encryption/room-file-access";
+import { unwrapDekForCurrentUser, wrapDekForRecipients } from "../../encryption/room-file-access";
 import { getTofuStore, resetTofuStores } from "../../encryption/tofu-store";
 import type { IdentityKeyPair } from "../../encryption/types";
 import { arrayBufferToBase64 } from "../../encryption/utils";
@@ -250,6 +250,27 @@ describe("Access is returned to a user from the organization's entries", () => {
       });
     expect(await opens(user, USER_KEY_ID)).toEqual(deks.get(1));
     expect(await opens(old, pairs[1].id).catch(() => null)).not.toEqual(deks.get(1));
+  });
+
+  it("Files issued with a former key", async () => {
+    const formerId = "55555555-5555-4555-8555-555555555555";
+    const senderOf = (entry: string) => Buffer.from(entry, "base64").subarray(38, 54).toString("hex");
+    await addFiles(1, [1]);
+    const [issued] = await wrapDekForRecipients({
+      dek: deks.get(1)!.slice(),
+      senderIdentity: await generateIdentityKeyPair(),
+      senderUserId: formerId,
+      recipients: [{ userId: USER_ID, publicKeyId: USER_KEY_ID, publicKey: pub(user) }],
+      fileId: 1,
+    });
+    server.stored.set(1, issued.privateKeyEnc);
+    expect(senderOf(server.stored.get(1)!)).toBe(formerId.replaceAll("-", ""));
+
+    const [room] = await restore();
+
+    expect([room.returned, room.notReturned]).toEqual([1, 0]);
+    expect(senderOf(server.stored.get(1)!)).toBe(KEY_ID.replaceAll("-", ""));
+    expect(server.requests).toEqual(["rooms", "files 1 0", "wraps 1 1", "headers 1 1", "access 1 1"]);
   });
 
   it("File of an author who replaced the key", async () => {

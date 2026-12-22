@@ -2270,6 +2270,7 @@
   "ResetSettings": "Zresetuj ustawienia",
   "Restore": "Odzyskaj",
   "RestoreAccessBadEntries": "Pliki z uszkodzonym zapisanym kluczem: {{count}}.",
+  "RestoreAccessFormerKey": "Niektóre z nich mogą być przygotowane tylko poprzednim kluczem organizacji. Najpierw przenieś pliki w ustawieniach klucza organizacji.",
   "RestoreAccessInterrupted": "Odzyskiwanie zostało przerwane. Pliki z przywróconym dostępem: {{count}}.",
   "RestoreAccessNotPrepared": "Pliki nieprzygotowane do odzyskiwania, do których nie można przywrócić dostępu: {{count}}.",
   "RestoreAccessNoUserKey": "Ten użytkownik nie skonfigurował jeszcze nowego klucza szyfrowania.",

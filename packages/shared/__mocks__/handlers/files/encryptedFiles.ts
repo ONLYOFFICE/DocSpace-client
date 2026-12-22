@@ -366,8 +366,16 @@ export type RoomRecovery = {
 
 export type RoomFileAccess = {
   roomId: number;
-  /** The room as the recovery routes read it for `userId`, whose current key ids are `keyIds`. */
-  recovery: (userId: string, keyIds: string[], recoveryKeyId: string) => RoomRecovery;
+  /**
+   * The room as the recovery routes read it for `userId`, whose current key ids are `keyIds`; an entry one of
+   * `formerSenders` issued does not count as held.
+   */
+  recovery: (
+    userId: string,
+    keyIds: string[],
+    recoveryKeyId: string,
+    formerSenders?: string[],
+  ) => RoomRecovery;
   /** Who holds an entry of an encrypted file that one of `senders` issued, once for each such entry; nobody outside a private room. */
   issuedTo: (senders: string[]) => string[];
   /** Stores a user's entry of one file in place of theirs; "not-found" for no encrypted file of the room. */
@@ -1043,13 +1051,14 @@ export const encryptedFilesHandlers = (
 
   const access: RoomFileAccess = {
     roomId,
-    recovery: (userId, keyIds, recoveryKeyId) => {
+    recovery: (userId, keyIds, recoveryKeyId, formerSenders = []) => {
       const user = userId.toLowerCase();
       const current = keyIds.map((id) => id.toLowerCase());
       const keyOf = recoveryKeyId.toLowerCase();
       const ownsCurrent = (k: EncryptedFileKey) =>
         String(k.userId).toLowerCase() === user &&
-        current.indexOf(String(k.publicKeyId).toLowerCase()) !== -1;
+        current.indexOf(String(k.publicKeyId).toLowerCase()) !== -1 &&
+        !isIssuedBy(k, formerSenders);
       return {
         roomId,
         title: roomTitle,

@@ -2271,6 +2271,7 @@
   "ResetSettings": "Resetujte podešavanja",
   "Restore": "Povrati",
   "RestoreAccessBadEntries": "Datoteke sa oštećenim sačuvanim ključem: {{count}}.",
+  "RestoreAccessFormerKey": "Neke od njih su možda pripremljene samo prethodnim ključem organizacije. Prvo prenesite datoteke u podešavanjima ključa organizacije.",
   "RestoreAccessInterrupted": "Oporavak je prekinut. Datoteke sa vraćenim pristupom: {{count}}.",
   "RestoreAccessNotPrepared": "Datoteke koje nisu pripremljene za oporavak i kojima se pristup ne može vratiti: {{count}}.",
   "RestoreAccessNoUserKey": "Ovaj korisnik još nije podesio novi ključ za šifrovanje.",

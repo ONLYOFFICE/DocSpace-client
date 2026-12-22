@@ -2270,6 +2270,7 @@
   "ResetSettings": "Rivendosni cilësimet në fillim",
   "Restore": "Rivendosni",
   "RestoreAccessBadEntries": "Skedarë me çelës të ruajtur të dëmtuar: {{count}}.",
+  "RestoreAccessFormerKey": "Disa prej tyre mund të jenë përgatitur vetëm me çelësin e mëparshëm të organizatës. Së pari kaloni skedarët te cilësimet e çelësit të organizatës.",
   "RestoreAccessInterrupted": "Rikuperimi u ndërpre. Skedarë me qasje të kthyer: {{count}}.",
   "RestoreAccessNotPrepared": "Skedarë që nuk janë përgatitur për rikuperim dhe qasja te të cilët nuk mund të kthehet: {{count}}.",
   "RestoreAccessNoUserKey": "Ky përdorues nuk ka konfiguruar ende një çelës të ri kriptimi.",

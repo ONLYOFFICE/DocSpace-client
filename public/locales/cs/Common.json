@@ -2270,6 +2270,7 @@
   "ResetSettings": "Obnovit nastavení",
   "Restore": "Obnovit",
   "RestoreAccessBadEntries": "Soubory s poškozeným uloženým klíčem: {{count}}.",
+  "RestoreAccessFormerKey": "Některé z nich mohou být připraveny pouze předchozím klíčem organizace. Nejprve soubory převeďte v nastavení klíče organizace.",
   "RestoreAccessInterrupted": "Obnovení bylo přerušeno. Soubory s vráceným přístupem: {{count}}.",
   "RestoreAccessNotPrepared": "Soubory, které nejsou připraveny k obnovení a přístup k nim nelze vrátit: {{count}}.",
   "RestoreAccessNoUserKey": "Tento uživatel si ještě nenastavil nový šifrovací klíč.",

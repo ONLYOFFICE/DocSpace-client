@@ -2271,6 +2271,7 @@
   "ResetSettings": "重置设置",
   "Restore": "恢复",
   "RestoreAccessBadEntries": "已存储密钥损坏的文件：{{count}} 个。",
+  "RestoreAccessFormerKey": "其中一些可能仅用旧组织密钥准备。请先在组织密钥的设置中转移文件。",
   "RestoreAccessInterrupted": "恢复已中断。已恢复访问的文件：{{count}} 个。",
   "RestoreAccessNotPrepared": "未做恢复准备、无法恢复访问的文件：{{count}} 个。",
   "RestoreAccessNoUserKey": "该用户尚未设置新的加密密钥。",

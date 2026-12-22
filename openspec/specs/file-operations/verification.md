@@ -48,6 +48,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:378-585`; `upload/UploadDataStore.retry.test.ts:367, 623` | UNIT-CONFIRMED |
 | **What the conversion question names** | | |
 | The files to convert listed by type with the format each becomes, a type of several folded; the other files keep their formats | `packages/client/src/components/dialogs/ConvertDialog/__tests__/ConversionFileList.test.tsx:62, 84, 92, 105`; `upload/UploadDataStore.conversion.test.ts:192`; `packages/client/src/components/dialogs/ConvertDialog/index.js` (the panel and its texts) | UNIT-CONFIRMED |
+| **What the conversion question offers** | | |
+| Continue and Close only, no setting changed from the panel | `packages/client/src/components/dialogs/ConvertDialog/index.js:135-156` (`onConvert`), the footer of the same file | CODE-ONLY |
 | **Moving and copying** | | |
 | Folder selector, conflict check with `checkMoveOrCopyBatchItems`, progress, refresh | `packages/client/src/components/FilesSelector/index.tsx:320-344`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:47, 56`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:60` | UNIT-CONFIRMED |
 | Form filling room accepts only PDF forms, with the warning | `packages/client/src/components/FilesSelector/index.tsx:254-296` | CODE-ONLY |

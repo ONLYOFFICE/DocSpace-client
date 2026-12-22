@@ -44,7 +44,6 @@ import {
 } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
 import { RadioButtonGroup } from "@onlyoffice/apps-ui-kit/components/radio-button-group";
 
 import styles from "./ConvertDialog.module.scss";
@@ -59,8 +58,6 @@ const ConvertDialogComponent = (props) => {
     folderId,
     convertFileFromFiles,
     convertItem,
-    setStoreOriginal,
-    hideConfirmConvert,
     storeOriginalFiles,
     convertUploadedFiles,
     setConvertDialogVisible,
@@ -115,7 +112,6 @@ const ConvertDialogComponent = (props) => {
     getConversionFormat,
   );
 
-  const [hideMessage, setHideMessage] = useState(false);
   const [selectedOptionType, setSelectedOptionType] = useState(
     options[0].value,
   );
@@ -123,10 +119,6 @@ const ConvertDialogComponent = (props) => {
   const onChangeRadioButton = (e) => {
     setSelectedOptionType(e.target.value);
   };
-
-  const onChangeFormat = () =>
-    setStoreOriginal(!storeOriginalFiles, "storeOriginalFiles");
-  const onChangeMessageVisible = () => setHideMessage(!hideMessage);
 
   const onClose = () => {
     setConvertDialogVisible(false);
@@ -159,7 +151,6 @@ const ConvertDialogComponent = (props) => {
       item.fileInfo = convertItem;
       convertFileFromFiles(item, t, convertItem.isOpen, true);
     } else {
-      hideMessage && hideConfirmConvert();
       convertUploadedFiles(t, createNewIfExist);
     }
   };
@@ -175,7 +166,6 @@ const ConvertDialogComponent = (props) => {
       isLarge
       withBodyScroll
       withoutPadding
-      withFooterCheckboxes
     >
       <ModalDialog.Header>
         {convertSingleFile
@@ -230,40 +220,18 @@ const ConvertDialogComponent = (props) => {
       </ModalDialog.Body>
       <ModalDialog.Footer>
         <div className={classNames(styles.footer, "convert_dialog_footer")}>
-          <div className={styles.convertDialogCheckboxes}>
-            <Checkbox
-              className="convert_dialog_checkbox"
-              label={t("Common:SaveOriginalFormatMessage")}
-              isChecked={storeOriginalFiles}
-              onChange={onChangeFormat}
-              dataTestId="convert_dialog_save_original_checkbox"
-            />
-            {convertSingleFile && sortedFolder ? (
-              <div
-                className={`convert_dialog_file-destination ${
-                  storeOriginalFiles ? "file-destination_visible" : ""
-                }`}
-              >
-                <Trans
-                  t={t}
-                  i18nKey="ConvertedFileDestination"
-                  ns="ConvertDialog"
-                >
-                  The file copy will be created in the
-                  {{ folderTitle: rootFolderTitle }} folder
-                </Trans>
-              </div>
-            ) : null}
-            {!convertSingleFile ? (
-              <Checkbox
-                className="convert_dialog_checkbox"
-                label={t("Common:HideMessage")}
-                isChecked={hideMessage}
-                onChange={onChangeMessageVisible}
-                dataTestId="convert_dialog_hide_message_checkbox"
-              />
-            ) : null}
-          </div>
+          {convertSingleFile && sortedFolder ? (
+            <div
+              className={`convert_dialog_file-destination ${
+                storeOriginalFiles ? "file-destination_visible" : ""
+              }`}
+            >
+              <Trans t={t} i18nKey="ConvertedFileDestination" ns="ConvertDialog">
+                The file copy will be created in the
+                {{ folderTitle: rootFolderTitle }} folder
+              </Trans>
+            </div>
+          ) : null}
           <div className={styles.convertDialogButtons}>
             <Button
               key="ContinueButton"
@@ -315,8 +283,6 @@ export default inject(
     } = uploadDataStore;
     const {
       storeOriginalFiles,
-      setStoreOriginal,
-      hideConfirmConvert,
       isDocument,
       isSpreadsheet,
       isPresentation,
@@ -358,8 +324,6 @@ export default inject(
       folderId,
       convertFileFromFiles,
       convertItem,
-      setStoreOriginal,
-      hideConfirmConvert,
       storeOriginalFiles,
       convertUploadedFiles,
       setConvertDialogVisible,

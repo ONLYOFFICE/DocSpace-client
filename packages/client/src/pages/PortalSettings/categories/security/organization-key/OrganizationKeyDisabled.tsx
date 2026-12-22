@@ -39,23 +39,31 @@ import { useTranslation } from "react-i18next";
 import { getUserById } from "@docspace/shared/api/people";
 import type { TUser } from "@docspace/shared/api/people/types";
 import type { TRecoveryKey } from "@docspace/shared/api/files/types";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
 import styles from "./OrganizationKey.module.scss";
+import type { TKeyStateAction } from "./OrganizationKeyStateDialog";
 
 // Spec: private-rooms/key-management, "The tab shows a disabled organization key and what can be done with it"
 export const OrganizationKeyDisabled = ({
   recoveryKey,
   isOwner,
+  isTooLate,
+  onAction,
 }: {
   recoveryKey: TRecoveryKey;
   isOwner: boolean;
+  /** The server refused to enable the key because its deletion date has come. */
+  isTooLate: boolean;
+  onAction: (action: TKeyStateAction) => void;
 }) => {
   const { t, i18n } = useTranslation(["Common"]);
   const { disabledBy, disabledOn, deletesOn } = recoveryKey;
-  const isBeingDeleted = !!deletesOn && Date.parse(deletesOn) <= Date.now();
+  const isBeingDeleted =
+    isTooLate || (!!deletesOn && Date.parse(deletesOn) <= Date.now());
   const [name, setName] = useState<string | null>(null);
 
   useEffect(() => {
@@ -92,7 +100,24 @@ export const OrganizationKeyDisabled = ({
               })}
             </Text>
           ) : null}
-          {isOwner ? null : (
+          {isOwner ? (
+            <div className={styles.actions}>
+              <Button
+                size={ButtonSize.small}
+                label={t("Common:OrganizationKeyEnable")}
+                testId="organization_key_enable"
+                scale={false}
+                onClick={() => onAction("enable")}
+              />
+              <Button
+                size={ButtonSize.small}
+                label={t("Common:OrganizationKeyDeleteNow")}
+                testId="organization_key_delete"
+                scale={false}
+                onClick={() => onAction("delete")}
+              />
+            </div>
+          ) : (
             <Text lineHeight="20px">{t("Common:OrganizationKeyDisabledOwnerDecides")}</Text>
           )}
         </>

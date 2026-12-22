@@ -184,6 +184,7 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
       "Common:OrganizationKeyCheckSecret",
       "Common:OrganizationKeyReplace",
+      "Common:OrganizationKeyDisable",
       "Common:Remove",
       "Common:AddButton",
     ]);
@@ -402,7 +403,7 @@ describe("The list of recovery administrators holds four people besides the owne
   });
 });
 
-describe("The tab offers no way to switch the key off", () => {
+describe("A recovery administrator disables the organization key: the actions of the tab", () => {
   it("Tab with an active key", async () => {
     renderTab({ isOwner: true });
 
@@ -414,6 +415,7 @@ describe("The tab offers no way to switch the key off", () => {
     ).toEqual([
       "Common:AddButton",
       "Common:OrganizationKeyCheckSecret",
+      "Common:OrganizationKeyDisable",
       "Common:OrganizationKeyReplace",
       "Common:Remove",
     ]);

@@ -51,6 +51,7 @@ import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
 import { OrganizationKeyDisabled } from "./OrganizationKeyDisabled";
 import { OrganizationKeyRooms } from "./OrganizationKeyRooms";
+import { OrganizationKeyStateDialog, type TKeyStateAction } from "./OrganizationKeyStateDialog";
 import { isRecoveryAdminOf } from "./useOrganizationKeyTab";
 
 const OrganizationKey = () => {
@@ -63,6 +64,8 @@ const OrganizationKey = () => {
   // Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
   const canManage = isOwner || isRecoveryAdmin;
   const [panel, setPanel] = useState<"create" | "replace" | null>(null);
+  const [change, setChange] = useState<{ action: TKeyStateAction; keyId: string } | null>(null);
+  const [tooLateFor, setTooLateFor] = useState<string | null>(null);
 
   return (
     <div className={styles.tab} data-testid="organization_key_tab">
@@ -71,7 +74,12 @@ const OrganizationKey = () => {
           {t("Common:OrganizationKeyDescription")}
         </Text>
         {disabledRecoveryKey && recoveryKey && canManage ? (
-          <OrganizationKeyDisabled recoveryKey={recoveryKey} isOwner={isOwner} />
+          <OrganizationKeyDisabled
+            recoveryKey={recoveryKey}
+            isOwner={isOwner}
+            isTooLate={tooLateFor === recoveryKey.id}
+            onAction={(action) => setChange({ action, keyId: recoveryKey.id })}
+          />
         ) : null}
         {fingerprint ? (
           <div>
@@ -113,6 +121,13 @@ const OrganizationKey = () => {
                 <Text fontSize="12px">{t("Common:OrganizationKeyReplaceText")}</Text>
               }
             />
+            <Button
+              size={ButtonSize.small}
+              label={t("Common:OrganizationKeyDisable")}
+              testId="organization_key_disable"
+              scale={false}
+              onClick={() => setChange({ action: "disable", keyId: activeRecoveryKey.id })}
+            />
           </OrganizationKeyCheck>
         ) : null}
       </section>
@@ -125,6 +140,13 @@ const OrganizationKey = () => {
       {activeRecoveryKey && canManage ? <OrganizationKeyRooms /> : null}
       {panel ? (
         <OrganizationKeyCreatePanel mode={panel} onClose={() => setPanel(null)} />
+      ) : null}
+      {change ? (
+        <OrganizationKeyStateDialog
+          {...change}
+          onTooLate={() => setTooLateFor(change.keyId)}
+          onClose={() => setChange(null)}
+        />
       ) : null}
     </div>
   );

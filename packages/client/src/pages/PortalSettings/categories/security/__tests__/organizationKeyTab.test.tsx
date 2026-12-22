@@ -383,18 +383,19 @@ describe("A key without wraps is replaced from the tab: who may", () => {
   });
 });
 
-describe("The tab offers no way to switch the key off", () => {
+describe("A recovery administrator disables the organization key: the actions of the tab", () => {
   it("Tab with an active key", () => {
     renderTab({ isOwner: true, recoveryKey: true });
 
     expect(buttonNames()).not.toContain("Common:OrganizationKeyCreate");
     for (const name of buttonNames()) {
-      expect(name).toMatch(/OrganizationKey(CheckSecret|Replace|Admins)/);
+      expect(name).toMatch(/OrganizationKey(CheckSecret|Replace|Disable|Admins)/);
     }
     expect(buttonNames()).toEqual(
       expect.arrayContaining([
         "Common:OrganizationKeyCheckSecret",
         "Common:OrganizationKeyReplace",
+        "Common:OrganizationKeyDisable",
       ]),
     );
   });

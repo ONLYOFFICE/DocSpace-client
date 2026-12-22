@@ -34,7 +34,7 @@ The system SHALL offer the action Common:OrganizationKeyDisable to the portal ow
 
 #### Scenario: Wrong password, and blocked attempts
 - **WHEN** the server refuses the password, or says that attempts are blocked
-- **THEN** Common:OrganizationKeyPasswordWrong or Common:OrganizationKeyPasswordBlocked is shown and the key stays active
+- **THEN** Common:OrganizationKeyPasswordRefused or Common:OrganizationKeyPasswordBlocked is shown and the key stays active
 
 #### Scenario: Key changed meanwhile
 - **WHEN** the server answers that the key is another one or disabled already
@@ -46,7 +46,7 @@ The system SHALL offer the action Common:OrganizationKeyDisable to the portal ow
 
 ### Requirement: The portal owner enables or deletes a disabled key
 
-The system SHALL offer enabling and immediate deletion of a disabled key to the portal owner only, each in a dialog with the password of the owner's account. The dialog of the deletion SHALL say how many files lose their entry for the organization, that this cannot be undone, and that a user opens the files returned to them earlier only on a device that knows the key.
+The system SHALL offer enabling and immediate deletion of a disabled key to the portal owner only, each in a dialog with the password of the owner's account. The dialog of the deletion SHALL say that every file prepared for recovery loses its entry for the organization, that this cannot be undone, and that a user opens the files returned to them earlier only on a device that knows the key.
 
 #### Scenario: Enabled
 - **WHEN** the owner confirms Common:OrganizationKeyEnable
@@ -529,6 +529,12 @@ The system SHALL show every text that says a lost key, passphrase or recovery ph
 #### Scenario: What the second wording says
 - **WHEN** one of the second wordings is shown
 - **THEN** it says that an administrator may be able to return the access, and neither promises it nor names a time
+
+## REMOVED Requirements
+
+### Requirement: The tab offers no way to switch the key off
+**Reason**: The tab now disables, enables and deletes the key, shows the summary of the coverage and reminds to check the words.
+**Migration**: None. A key that files are prepared for is still not replaced ("A key without wraps is replaced from the tab").
 
 ## RENAMED Requirements
 

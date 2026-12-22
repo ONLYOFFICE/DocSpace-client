@@ -149,7 +149,8 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyDisabledOwnerDecides | Only the owner can enable the key again or delete it now. |
 | OrganizationKeyEnable | Enable key |
 | OrganizationKeyDeleteNow | Delete now |
-| OrganizationKeyDeleteNowText | The stored keys of {{count}} files will be deleted. This cannot be undone. Files returned to users earlier open only on devices that already trust this key. |
+| OrganizationKeyEnableText | New files will be prepared for recovery again, and the stored keys will not be deleted. |
+| OrganizationKeyDeleteNowText | The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Files returned to users earlier open only on devices that already trust this key. |
 | OrganizationKeyBeingDeleted | The deletion date has come. The stored keys are being deleted. You can create a new key when it is done. |
 | OrganizationKeyStateChanged | The key was changed by someone else. The page shows its current state. |
 | OrganizationKeyCreatedByOther | Another administrator has already created a key. |

@@ -50,6 +50,8 @@ import {
   freeSkillName,
   isValidSkillName,
   parseSkillFile,
+  readSkillText,
+  repairSkillText,
   SKILL_EXTENSION,
   toSkillName,
 } from "@docspace/shared/utils/skillFile";
@@ -69,17 +71,17 @@ const titleOf = (file: Pick<TFile, "title">) =>
     ? file.title.slice(0, -SKILL_EXTENSION.length)
     : file.title;
 
-/** Reads the text of a skill file with the caller's session. */
-export const readSkillText = async (file: Pick<TFile, "viewUrl">) => {
-  const response = await fetch(file.viewUrl);
-  if (!response.ok) throw new Error(response.statusText);
-  return response.text();
-};
-
 type EditSkillDialogProps = {
   file?: TFile | null;
   /** The skill set a new skill is created in: the dialog opens empty. */
   folderId?: number | string | null;
+  /**
+   * A Markdown file the skill set refused to take by copy or move, its
+   * frontmatter wrong or missing: its text opens in the form of a new skill
+   * of the set (`folderId`), and the save creates that skill. The file itself
+   * stays where it is.
+   */
+  sourceFile?: TFile | null;
   /** Opened by "View instructions": the instructions alone, laid out as they read, not to be changed. */
   readOnly?: boolean;
   onClose?: () => void;
@@ -99,6 +101,7 @@ type EditSkillDialogProps = {
 const EditSkillDialog = ({
   file,
   folderId = null,
+  sourceFile = null,
   readOnly = false,
   onClose,
   refreshFiles,
@@ -107,8 +110,10 @@ const EditSkillDialog = ({
   const { t } = useTranslation(["Common"]);
 
   const isNew = !file && folderId !== null;
+  // The file the form is filled from: the skill edited, or the file being fixed.
+  const readFile = file ?? (isNew ? sourceFile : null);
   // A new skill has nothing to read: its form opens at once.
-  const [isLoading, setIsLoading] = React.useState(!isNew);
+  const [isLoading, setIsLoading] = React.useState(!!readFile);
   const [isFailed, setIsFailed] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
   // "Edit" in the instructions view turns the same dialog into the form.
@@ -117,11 +122,11 @@ const EditSkillDialog = ({
   // the way a skill is written. Its description is left empty, with a hint
   // of what to write: text put there would be saved as it is.
   const [name, setName] = React.useState(() =>
-    file ? titleOf(file) : isNew ? t("Common:NewSkill") : "",
+    readFile ? titleOf(readFile) : isNew ? t("Common:NewSkill") : "",
   );
   const [description, setDescription] = React.useState("");
   const [body, setBody] = React.useState(() =>
-    isNew ? t("Common:SkillTemplateInstructions") : "",
+    isNew && !readFile ? t("Common:SkillTemplateInstructions") : "",
   );
   // The name is not called wrong before the user has changed it.
   const [isNameChanged, setIsNameChanged] = React.useState(false);
@@ -164,12 +169,14 @@ const EditSkillDialog = ({
   }, [setId, fileId]);
 
   React.useEffect(() => {
-    if (!file) return undefined;
+    if (!readFile) return undefined;
     let cancelled = false;
-    readSkillText(file)
+    readSkillText(readFile)
       .then((text) => {
         if (cancelled) return;
-        const skill = parseSkillFile(text);
+        // A file being fixed is read as an assistant handed it over: out of
+        // its code fence, its frontmatter put back at the top.
+        const skill = parseSkillFile(file ? text : repairSkillText(text));
         extraRef.current = skill.extra;
         setSavedName(skill.name);
         setDescription(skill.description);
@@ -184,7 +191,7 @@ const EditSkillDialog = ({
     return () => {
       cancelled = true;
     };
-  }, [file]);
+  }, [readFile, file]);
 
   // Expanded, Escape brings the form back instead of closing the dialog;
   // a key the editor took (its search panel) is left to it.
@@ -250,10 +257,14 @@ const EditSkillDialog = ({
       </ModalDialog>
     );
 
-  const isRenamed = !file || name.trim() !== titleOf(file);
+  const isRenamed = !readFile || name.trim() !== titleOf(readFile);
   // A name the Files service would refuse (a file written by hand) is not
-  // kept: the save would fail until the skill is renamed.
-  const keptName = !isRenamed && isValidSkillName(savedName) ? savedName : "";
+  // kept: the save would fail until the skill is renamed. A file being fixed
+  // keeps its name only while no skill of the set carries it.
+  const keptName =
+    !isRenamed && isValidSkillName(savedName) && (file || !takenNames.includes(savedName))
+      ? savedName
+      : "";
   const skillName = keptName || freeSkillName(toSkillName(name), takenNames);
   const isValidName = skillName !== "";
   const canSave = !isLoading && !isFailed && isValidName && description.trim() !== "" && !isSaving;
@@ -319,7 +330,7 @@ const EditSkillDialog = ({
             {t("Common:SkillInstructions")}
             <span className={styles.headerNote}>{name.trim()}</span>
           </>
-        ) : isNew ? (
+        ) : isNew && !sourceFile ? (
           t("Common:NewSkill")
         ) : (
           t("Common:EditSkill")
@@ -396,11 +407,13 @@ export { EditSkillDialog as PureEditSkillDialog };
 
 export default inject(({ dialogsStore, filesStore, skillsStore }: TStore) => ({
   file: dialogsStore.editSkillFile,
-  folderId: dialogsStore.newSkillFolderId,
+  folderId: dialogsStore.newSkillFolderId ?? dialogsStore.fixSkillFile?.folderId ?? null,
+  sourceFile: dialogsStore.fixSkillFile?.file ?? null,
   readOnly: dialogsStore.editSkillReadOnly,
   onClose: () => {
     dialogsStore.setEditSkillFile(null);
     dialogsStore.setNewSkillFolderId(null);
+    dialogsStore.setFixSkillFile(null);
   },
   refreshFiles: filesStore.refreshFiles,
   forgetSkill: skillsStore.forget,

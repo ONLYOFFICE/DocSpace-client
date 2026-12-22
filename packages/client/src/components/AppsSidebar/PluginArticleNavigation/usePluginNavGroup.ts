@@ -33,27 +33,18 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { createElement, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
-import type {
-  NavMenuGroup,
-  NavMenuItem,
-} from "@onlyoffice/apps-ui-kit/components/nav-menu";
+import type { NavMenuGroup } from "@onlyoffice/apps-ui-kit/components/nav-menu";
 
-import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
 import type { Section } from "SRC_DIR/helpers/plugins/enums";
 import {
-  appearsInSection,
-  getPluginSectionPath,
-  isPluginSectionPathActive,
-} from "SRC_DIR/helpers/plugins/navigation";
-import type PluginStore from "SRC_DIR/store/PluginStore";
-
-export type PluginNavigationItems = NonNullable<
-  PluginStore["articleNavigationItemsList"]
->;
+  buildPluginNavItems,
+  PLUGIN_GROUP_ID,
+  type PluginNavigationItems,
+} from "./pluginNavItems";
 
 type UsePluginNavGroupProps = {
   section?: Section;
@@ -65,11 +56,7 @@ type UsePluginNavGroupResult = {
   activePluginItemId?: string;
 };
 
-const PLUGIN_GROUP_ID = "plugin-navigation";
-
 const EMPTY_RESULT: UsePluginNavGroupResult = { pluginGroup: null };
-
-const getNavItemId = (itemKey: string) => `${PLUGIN_GROUP_ID}-${itemKey}`;
 
 export const usePluginNavGroup = ({
   section,
@@ -82,42 +69,14 @@ export const usePluginNavGroup = ({
   return useMemo(() => {
     if (!section || !items?.length) return EMPTY_RESULT;
 
-    const sectionItems = items.filter(({ value }) =>
-      appearsInSection(value.appears, section),
+    const { navItems, activeItemId } = buildPluginNavItems(
+      section,
+      items,
+      pathname,
+      navigate,
     );
 
-    if (sectionItems.length === 0) return EMPTY_RESULT;
-
-    const navItems = sectionItems.map<NavMenuItem>(({ key, value }) => {
-      const { label, icon, badge, notifications, pluginName } = value;
-      const id = getNavItemId(key);
-      const path = getPluginSectionPath(section, key);
-      const showBadge = badge !== undefined && badge !== 0 && badge !== "";
-
-      return {
-        id,
-        label,
-        icon,
-        onClick: () => navigate(path),
-        showBadge,
-        labelBadge: showBadge ? badge : undefined,
-        badgeComponent:
-          showBadge && notifications
-            ? createElement(NewFilesBadge, {
-                folderId: id,
-                pluginBadge: {
-                  label: badge,
-                  source: { key, pluginName, label, notifications },
-                  icon,
-                },
-              })
-            : undefined,
-      };
-    });
-
-    const activeItem = sectionItems.find(({ key }) =>
-      isPluginSectionPathActive(pathname, section, key),
-    );
+    if (navItems.length === 0) return EMPTY_RESULT;
 
     return {
       // Captioned like the products above, so the plugins' entries - external
@@ -128,7 +87,7 @@ export const usePluginNavGroup = ({
         label: t("Common:IntegrationsSectionTitle"),
         items: navItems,
       },
-      activePluginItemId: activeItem && getNavItemId(activeItem.key),
+      activePluginItemId: activeItemId,
     };
   }, [section, items, pathname, navigate, t]);
 };

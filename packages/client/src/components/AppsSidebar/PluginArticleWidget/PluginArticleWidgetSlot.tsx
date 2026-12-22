@@ -42,16 +42,16 @@ import { NavMenu } from "@onlyoffice/apps-ui-kit/components/nav-menu";
 import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 import type { IArticleWidgetItemClient } from "SRC_DIR/helpers/plugins/types";
 
-import styles from "./ArticleWidgetSlot.module.scss";
+import styles from "./PluginArticleWidgetSlot.module.scss";
 
 const COLLAPSED_ITEM_ID = "article-plugin-widget";
 
-type ArticleWidgetSlotProps = {
+type PluginArticleWidgetSlotProps = {
   item: IArticleWidgetItemClient;
   showText: boolean;
 };
 
-const ArticleWidgetSlot = ({ item, showText }: ArticleWidgetSlotProps) => {
+const PluginArticleWidgetSlot = ({ item, showText }: PluginArticleWidgetSlotProps) => {
   const { pathname } = useLocation();
   const anchorRef = useRef<HTMLDivElement>(null);
   const [openedAt, setOpenedAt] = useState<string | null>(null);
@@ -110,4 +110,4 @@ const ArticleWidgetSlot = ({ item, showText }: ArticleWidgetSlotProps) => {
   );
 };
 
-export default ArticleWidgetSlot;
+export default PluginArticleWidgetSlot;

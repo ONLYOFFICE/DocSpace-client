@@ -1117,3 +1117,46 @@ the plan are listed in the proposal, "Decided by the owner of the plan".
 The joint run of the closing group is recorded here step by step (tasks
 7.2 and 7.4); the stage page gets one entry when it starts and one when it
 ends.
+
+### Run of 7.2 on 2026-12-22: passed
+
+The developer's local stand (`localhost:8092`, self-hosted): the server of
+the paired branch at `01ce4c03e0`, Document Server 10.0.5; the client of
+`release/v4.1.0` at `bf09f3ef691` and the client of this branch at
+`5530ed587e3`, switched on the same dev ports. The run without a recovery key
+is the server's run of 7.4; this run covers the portal with one. The owner of
+the portal was the room owner, S (room admin) the member; both reset their
+encryption keys at the start, since the earlier passphrases were unknown.
+
+1. Client of this branch: the owner created a recovery key (fingerprint
+   F22E546E ... 71BA51EA). The organization key tab listed the rooms with
+   their counts.
+2. Released client: the owner created room 33 and uploaded files 81 and 82.
+   The room had no wraps for the recovery key (2 of 2 not prepared), as the
+   released client does not know the key. The owner invited S: one
+   `PUT files/{id}/access` per file, 200, each with the entries of the owner
+   and S; S opened the room and read both names.
+3. Client of this branch: on opening room 33 the owner saw the notice of the
+   key and its one-time confirmation; after "Allow recovery" both files had a
+   wrap for the recovery key (0 of 2 not prepared).
+4. Released client, recovery wraps present: the owner created a password link
+   (`PUT files/rooms/33/links`, 200), and the client wrote the link's entries
+   (`PUT files/{id}/access` for 81 and 82, 200). The two wraps for the
+   recovery key were still there.
+5. S reset the key and made a new one. Device without the pin of S's former
+   key (the owner's pin stores deleted): after unlocking, the background pass
+   wrote S's entries (two `PUT files/{id}/access`, 200); the report of missing
+   keys was empty and both recovery wraps were kept.
+6. S reset the key again. Device that pinned S's former key: the pass left S
+   out, the report named S for 81 and 82, the members panel showed S as
+   "Access pending"; its retry opened the dialog of a changed key, and while
+   it was open the report was unchanged. After "Trust new key" the client
+   wrote 81 and 82 (two `PUT files/{id}/access`, 200); the report was empty,
+   both recovery wraps were kept, and S read both names again.
+
+Every write of the released client was answered 200, and no write of it
+removed a wrap for the recovery key. The steps of groups 3 to 6 with the
+client of this branch are the server's run of 7.5 on 2026-12-21
+(`e2acf9a53a`). Seen outside this stage, as in the server's run: one view of
+room 33 after the link was created sent `access/missing?userIds=<link id>`
+about ten times.

@@ -1160,3 +1160,54 @@ client of this branch are the server's run of 7.5 on 2026-12-21
 (`e2acf9a53a`). Seen outside this stage, as in the server's run: one view of
 room 33 after the link was created sent `access/missing?userIds=<link id>`
 about ten times.
+
+### Run of 7.4 on 2026-12-22: passed
+
+The same stand: the server at `01ce4c03e0`, Document Server 10.0.5.14 with
+the encryption library, the client of this branch at `5530ed587e3`. The owner
+of the portal acted as the recovery administrator, S (room admin) as the
+member whose entries the organization issued. Room 33 of the run of 7.2.
+
+1. S was removed from room 33 and added again from the organization key tab
+   ("Add a member", Viewer; the fingerprint of S's key compared, the 24 words
+   entered): "Keys handed over for 2 files" (81, 82).
+2. Device of S that pinned the key at first sight and did not confirm it:
+   the client showed "Trust the organization key?", left unanswered. File 81
+   in the editor did not open ("Something went wrong."); no dialog about the
+   recovery key was shown. The editor read `privacyroom/keys`,
+   `files/81/access` and `files/file/81/publickeys` and sent nothing else.
+3. In the client S chose "Trust key", then "Allow recovery". File 81 then
+   reached the step after its key ("This file format cannot be opened in an
+   encrypted room"): a `.txt` file does not open in the editor of an
+   encrypted room in any case, so the rest of the run used a document.
+4. The owner created `r74-doc.docx` (83) in room 33 with the client of this
+   branch; it got a recovery wrap. S was removed and added again from the
+   tab: "Keys handed over for 3 files". S's role was raised to Editor.
+5. Device of S with the confirmed pin: 83 opened in the editor, in editing
+   mode, with nothing about the recovery key shown. S typed a line and
+   saved ("All changes saved"); after the editor was closed the file was at
+   version 3. Reopened: the line was there.
+6. During step 5 and the reopening the editor sent no request naming the
+   recovery key and no `PUT files/{id}/access`. S's entry of 83 and the
+   recovery wraps of room 33 were byte-identical before and after (hashes
+   of the answers compared); the report of missing keys of room 33 was
+   empty.
+7. The portal was brought to no recovery key as in the server's run of 7.4:
+   the key's settings row, the pin records of the owner and S and the three
+   wraps for the key were removed from the database (the portal had no
+   list row), and the five-minute settings cache let expire. The
+   organization key tab then offered "Create organization key".
+8. Owner, client of this branch: room 33 showed no dialog and sent no
+   request naming the recovery key. The owner created `r74-nokey.docx` (84):
+   the owner's and S's entries were written, no wrap for a recovery key.
+   The editor opened it in editing mode; the owner typed a line and saved,
+   the file reached version 3, and reopened it with the line there. The
+   editor read `privacyroom/keys`, `files/settings`, `files/84/access`,
+   `files/file/84/publickeys` and posted `files/file/84/recent`, nothing
+   else; the report of missing keys of room 33 was empty.
+9. S, the device whose pin of the removed key stays confirmed: 83 still
+   opened in the editor after a reload.
+
+Seen outside this stage: S's editor of 83, left open for about half an hour,
+showed the stored name of the file in its tab title instead of the
+decrypted one; a reload showed the decrypted name again.

@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Nové súbory sa budú opäť pripravovať na obnovenie a uložené kľúče nebudú odstránené.",
   "OrganizationKeyRoomHandOutFailed": "Počet súborov, ktorých kľúče sa nepodarilo odovzdať: {{count}}. Skúste to znova.",
   "OrganizationKeyStateChanged": "Kľúč zmenil niekto iný. Stránka zobrazuje jeho aktuálny stav.",
+  "OrganizationKeyWordsReminder": "Overte, že stále máte týchto 24 slov.",
   "OriginalCopy": "Uložte kópiu súboru aj v pôvodnom formáte",
   "OriginalFormat": "Pôvodný formát",
   "OrSelectFromAvailableMatches": "Alebo vyberte z dostupných zhodení",

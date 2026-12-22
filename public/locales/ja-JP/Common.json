@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "新しいファイルは再び復元用に準備され、保存されているキーは削除されません。",
   "OrganizationKeyRoomHandOutFailed": "{{count}}個のファイルのキーを引き渡せませんでした。もう一度お試しください。",
   "OrganizationKeyStateChanged": "キーは他のユーザーによって変更されました。ページには現在の状態が表示されています。",
+  "OrganizationKeyWordsReminder": "24 個の単語がまだ手元にあることを確認してください。",
   "OriginalCopy": "ファイルのコピーをオリジナルの形式で保存する",
   "OriginalFormat": "オリジナル形式",
   "OrSelectFromAvailableMatches": "または利用可能な一致から選択",

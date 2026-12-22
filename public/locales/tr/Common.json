@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Yeni dosyalar yeniden kurtarma için hazırlanacak ve saklanan anahtarlar silinmeyecek.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} dosyanın anahtarları teslim edilemedi. Tekrar deneyin.",
   "OrganizationKeyStateChanged": "Anahtar başka biri tarafından değiştirildi. Sayfada geçerli durumu gösteriliyor.",
+  "OrganizationKeyWordsReminder": "24 kelimenin hâlâ sizde olduğunu kontrol edin.",
   "OriginalCopy": "Dosyanın bir kopyasını orijinal biçiminde kaydedin",
   "OriginalFormat": "Orijinal format",
   "OrSelectFromAvailableMatches": "Veya mevcut eşleşmeler arasından seçin",

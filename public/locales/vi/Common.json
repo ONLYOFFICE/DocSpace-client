@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Các tệp mới sẽ lại được chuẩn bị để khôi phục và các khóa đã lưu sẽ không bị xóa.",
   "OrganizationKeyRoomHandOutFailed": "Không thể bàn giao khóa của {{count}} tệp. Hãy thử lại.",
   "OrganizationKeyStateChanged": "Khóa đã bị người khác thay đổi. Trang hiển thị trạng thái hiện tại của khóa.",
+  "OrganizationKeyWordsReminder": "Hãy kiểm tra xem bạn có còn giữ 24 từ này không.",
   "OriginalCopy": "Lưu bản sao của tệp ở định dạng gốc",
   "OriginalFormat": "Định dạng ban đầu",
   "OrSelectFromAvailableMatches": "Hoặc chọn từ các mục có sẵn",

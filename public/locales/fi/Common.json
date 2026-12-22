@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Uusia tiedostoja valmistellaan taas palautusta varten, eikä tallennettuja avaimia poisteta.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} tiedoston avaimia ei voitu luovuttaa. Yritä uudelleen.",
   "OrganizationKeyStateChanged": "Joku muu on muuttanut avainta. Sivulla näkyy sen nykyinen tila.",
+  "OrganizationKeyWordsReminder": "Tarkista, että sinulla on yhä nuo 24 sanaa.",
   "OriginalCopy": "Tallenna kopio tiedostosta sen alkuperäisessä muodossa",
   "OriginalFormat": "Alkuperäinen muoto",
   "OrSelectFromAvailableMatches": "Tai valitse saatavilla olevista osumista",

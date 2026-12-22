@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Nove datoteke bodo znova pripravljene za obnovitev, shranjeni ključi pa ne bodo izbrisani.",
   "OrganizationKeyRoomHandOutFailed": "Število datotek, katerih ključev ni bilo mogoče predati: {{count}}. Poskusite znova.",
   "OrganizationKeyStateChanged": "Ključ je spremenil nekdo drug. Stran prikazuje njegovo trenutno stanje.",
+  "OrganizationKeyWordsReminder": "Preverite, ali še imate teh 24 besed.",
   "OriginalCopy": "Shranite kopijo datoteke v njeni izvirni obliki",
   "OriginalFormat": "Izvirni format",
   "OrSelectFromAvailableMatches": "Ali pa izberite iz na seznamu dostopnih oglasov",

@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "Նոր ֆայլերը կրկին կպատրաստվեն վերականգնման համար, և պահված բանալիները չեն ջնջվի։",
   "OrganizationKeyRoomHandOutFailed": "Չհաջողվեց փոխանցել {{count}} ֆայլի բանալիները։ Կրկին փորձեք։",
   "OrganizationKeyStateChanged": "Բանալին փոխել է մեկ ուրիշը։ Էջը ցույց է տալիս դրա ընթացիկ վիճակը։",
+  "OrganizationKeyWordsReminder": "Ստուգեք, որ 24 բառերը դեռ ձեզ մոտ են։",
   "OriginalCopy": "Պահպանել ֆայլի պատճենն իր բնօրինակ ձևաչափով",
   "OriginalFormat": "Սկզբնական ձեւաչափ",
   "OrSelectFromAvailableMatches": "Կամ ընտրեք հասանելի համապատասխաններից",

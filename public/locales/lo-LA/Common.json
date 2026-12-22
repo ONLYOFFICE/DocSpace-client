@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "ໄຟລ໌ໃໝ່ຈະຖືກກຽມສຳລັບການກູ້ຄືນອີກຄັ້ງ ແລະ ຄີທີ່ເກັບໄວ້ຈະບໍ່ຖືກລຶບ.",
   "OrganizationKeyRoomHandOutFailed": "ບໍ່ສາມາດມອບຄີຂອງ {{count}} ໄຟລ໌ໄດ້. ກະລຸນາລອງໃໝ່.",
   "OrganizationKeyStateChanged": "ຄີຖືກປ່ຽນໂດຍຄົນອື່ນ. ໜ້ານີ້ສະແດງສະຖານະປັດຈຸບັນຂອງມັນ.",
+  "OrganizationKeyWordsReminder": "ກວດເບິ່ງວ່າທ່ານຍັງມີ 24 ຄຳຢູ່.",
   "OriginalCopy": "ບັນທຶກສຳເນົາໄຟລ໌ໄວ້ໃນຮູບແບບຕົ້ນສະບັບ",
   "OriginalFormat": "ຮູບແບບຕົ້ນສະບັບ",
   "OrSelectFromAvailableMatches": "ຫຼື ເລືອກຈາກຜົນທີ່ກົງກັນທີ່ມີຢູ່",

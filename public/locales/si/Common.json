@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "නව ගොනු නැවත ප්‍රතිසාධනය සඳහා සූදානම් කෙරෙන අතර, ගබඩා කර ඇති යතුරු මකා නොදැමේ.",
   "OrganizationKeyRoomHandOutFailed": "ගොනු {{count}}ක යතුරු භාර දීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "OrganizationKeyStateChanged": "යතුර වෙනත් අයෙකු විසින් වෙනස් කර ඇත. පිටුව එහි වත්මන් තත්ත්වය පෙන්වයි.",
+  "OrganizationKeyWordsReminder": "වචන 24 තවමත් ඔබ සතුව ඇති දැයි පරීක්ෂා කරන්න.",
   "OriginalCopy": "මුල් ආකෘතියෙන් ද ගොනුවේ පිටපතක් සුරකින්න",
   "OriginalFormat": "මුල් ආකෘතිය",
   "OrSelectFromAvailableMatches": "නැතහොත්, ලබා ගත හැකි ගැලපීම් වලින් තෝරන්න",

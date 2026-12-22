@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "新文件将再次为恢复做准备，存储的密钥不会被删除。",
   "OrganizationKeyRoomHandOutFailed": "有 {{count}} 个文件的密钥未能移交。请重试。",
   "OrganizationKeyStateChanged": "密钥已被其他人更改。页面显示其当前状态。",
+  "OrganizationKeyWordsReminder": "请确认您仍保存着这 24 个单词。",
   "OriginalCopy": "以原始格式保存文件副本",
   "OriginalFormat": "原始格式",
   "OrSelectFromAvailableMatches": "或从可用匹配项中选择",

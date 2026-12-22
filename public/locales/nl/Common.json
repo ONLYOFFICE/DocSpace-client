@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Nieuwe bestanden worden weer voorbereid voor herstel en de opgeslagen sleutels worden niet verwijderd.",
   "OrganizationKeyRoomHandOutFailed": "De sleutels van {{count}} bestanden konden niet worden overgedragen. Probeer het opnieuw.",
   "OrganizationKeyStateChanged": "De sleutel is door iemand anders gewijzigd. De pagina toont de huidige status.",
+  "OrganizationKeyWordsReminder": "Controleer of u de 24 woorden nog hebt.",
   "OriginalCopy": "Bewaar een kopie van het bestand in het oorspronkelijke formaat",
   "OriginalFormat": "Oorspronkelijk formaat",
   "OrSelectFromAvailableMatches": "Of selecteer uit beschikbare overeenkomsten",

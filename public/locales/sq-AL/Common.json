@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Skedarët e rinj do të përgatiten përsëri për rikuperim dhe çelësat e ruajtur nuk do të fshihen.",
   "OrganizationKeyRoomHandOutFailed": "Çelësat e {{count}} skedarëve nuk mund të dorëzoheshin. Provoni sërish.",
   "OrganizationKeyStateChanged": "Çelësi u ndryshua nga dikush tjetër. Faqja tregon gjendjen e tij aktuale.",
+  "OrganizationKeyWordsReminder": "Kontrolloni nëse i keni ende 24 fjalët.",
   "OriginalCopy": "Ruani një kopje të skedarit në formatin e tij origjinal",
   "OriginalFormat": "Formati origjinal",
   "OrSelectFromAvailableMatches": "Ose zgjidhni nga përputhjet e disponueshme",

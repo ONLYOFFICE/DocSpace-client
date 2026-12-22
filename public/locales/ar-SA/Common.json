@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "ستُعدّ الملفات الجديدة للاستعادة من جديد، ولن تُحذف المفاتيح المخزّنة.",
   "OrganizationKeyRoomHandOutFailed": "عدد الملفات التي تعذّر تسليم مفاتيحها: {{count}}. حاول مرة أخرى.",
   "OrganizationKeyStateChanged": "غيّر شخص آخر المفتاح. تعرض الصفحة حالته الحالية.",
+  "OrganizationKeyWordsReminder": "تحقّق من أن الكلمات الـ 24 لا تزال لديك.",
   "OriginalCopy": "احفظ نسخة من الملف بتنسيقه الأصلي",
   "OriginalFormat": "التنسيق الأصلي",
   "OrSelectFromAvailableMatches": "أو اختر من التطابقات المتاحة",

@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Yeni fayllar yenidən bərpa üçün hazırlanacaq və saxlanılan açarlar silinməyəcək.",
   "OrganizationKeyRoomHandOutFailed": "{{count}} faylın açarlarını təhvil vermək mümkün olmadı. Yenidən cəhd edin.",
   "OrganizationKeyStateChanged": "Açar başqası tərəfindən dəyişdirilib. Səhifə onun cari vəziyyətini göstərir.",
+  "OrganizationKeyWordsReminder": "24 sözün hələ də sizdə olduğunu yoxlayın.",
   "OriginalCopy": "Faylın nüsxəsini orijinal formatda da yadda saxla",
   "OriginalFormat": "Orijinal format",
   "OrSelectFromAvailableMatches": "Və ya mövcud uyğunluqlardan seçin",

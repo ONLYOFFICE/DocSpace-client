@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "Neue Dateien werden wieder für die Wiederherstellung vorbereitet, und die gespeicherten Schlüssel werden nicht gelöscht.",
   "OrganizationKeyRoomHandOutFailed": "Die Schlüssel von {{count}} Dateien konnten nicht übergeben werden. Versuchen Sie es erneut.",
   "OrganizationKeyStateChanged": "Der Schlüssel wurde von einer anderen Person geändert. Die Seite zeigt seinen aktuellen Zustand.",
+  "OrganizationKeyWordsReminder": "Prüfen Sie, ob Sie die 24 Wörter noch haben.",
   "OriginalCopy": "Kopie der Datei im Originalformat speichern",
   "OriginalFormat": "Originalformat",
   "OrSelectFromAvailableMatches": "Oder aus den verfügbaren Treffern auswählen",

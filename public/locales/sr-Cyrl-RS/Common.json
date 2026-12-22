@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "Нове датотеке ће се поново припремати за опоравак, а сачувани кључеви неће бити избрисани.",
   "OrganizationKeyRoomHandOutFailed": "Број датотека чији кључеви нису могли да се предају: {{count}}. Покушајте поново.",
   "OrganizationKeyStateChanged": "Кључ је променио неко други. Страница приказује његово тренутно стање.",
+  "OrganizationKeyWordsReminder": "Проверите да ли још увек имате 24 речи.",
   "OriginalCopy": "Сачувај копију датотеке у оригиналном формату",
   "OriginalFormat": "Оригинални формат",
   "OrSelectFromAvailableMatches": "Или изаберите из доступних понуђених опција",

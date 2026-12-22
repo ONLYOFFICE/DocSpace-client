@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Нові файли знову готуватимуться до відновлення, а збережені ключі не буде видалено.",
   "OrganizationKeyRoomHandOutFailed": "Файлів, ключі яких не вдалося передати: {{count}}. Спробуйте ще раз.",
   "OrganizationKeyStateChanged": "Ключ змінено іншою людиною. На сторінці показано його поточний стан.",
+  "OrganizationKeyWordsReminder": "Перевірте, що 24 слова досі у вас.",
   "OriginalCopy": "Зберігати копію файлу в оригінальному форматі",
   "OriginalFormat": "Оригінальний формат",
   "OrSelectFromAvailableMatches": "Або виберіть із доступних збігів",

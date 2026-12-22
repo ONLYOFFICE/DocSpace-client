@@ -419,3 +419,41 @@ describe("The tab says what a restored backup keeps", () => {
     expect(screen.queryByText("Common:OrganizationKeyBackupText")).not.toBeInTheDocument();
   });
 });
+
+describe("The tab reminds to check the words", () => {
+  const storesWith = (recoveryKey: object) => {
+    const stores = storesOf({ isOwner: true, recoveryKey: true });
+    stores.filesSettingsStore = observable(
+      { ...stores.filesSettingsStore, recoveryKey },
+      {},
+      { deep: false },
+    ) as typeof stores.filesSettingsStore;
+    return stores;
+  };
+
+  it("Checked elsewhere: the reminder is gone without a reload", () => {
+    const key = { id: "rk", publicKey: "pub", state: "active", isRecoveryAdmin: true };
+    const stores = storesWith(key);
+    render(
+      <Provider {...stores}>
+        <OrganizationKey />
+      </Provider>,
+    );
+    expect(screen.getByText("Common:OrganizationKeyWordsReminder")).toBeInTheDocument();
+
+    act(() =>
+      runInAction(() =>
+        Object.assign(stores.filesSettingsStore, {
+          recoveryKey: { ...key, wordsCheckedOn: new Date().toISOString() },
+        }),
+      ),
+    );
+    expect(screen.queryByText("Common:OrganizationKeyWordsReminder")).toBeNull();
+  });
+
+  it("No key, and an administrator outside the list", () => {
+    renderTab({ isOwner: true });
+    renderTab({ recoveryKey: true });
+    expect(screen.queryByText("Common:OrganizationKeyWordsReminder")).toBeNull();
+  });
+});

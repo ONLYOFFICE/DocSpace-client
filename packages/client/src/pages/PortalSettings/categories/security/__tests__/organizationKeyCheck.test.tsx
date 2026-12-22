@@ -1,10 +1,14 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@docspace/shared/services/encryption/recovery-key", () => ({
   checkRecoverySecret: vi.fn(),
+}));
+vi.mock("@docspace/shared/api/client", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  request: vi.fn(),
 }));
 const realModal = vi.hoisted(() => ({ on: false }));
 vi.mock("@docspace/shared/dialogs/key-recovery", async (io) => {
@@ -23,26 +27,43 @@ vi.mock("@docspace/shared/dialogs/key-recovery", async (io) => {
   };
 });
 
+import { request } from "@docspace/shared/api/client";
 import { checkRecoverySecret } from "@docspace/shared/services/encryption/recovery-key";
 
 import { OrganizationKeyCheck } from "../organization-key/OrganizationKeyCheck";
 
 const published = { id: "rk", publicKey: "pub" };
 
-const checkWith = async (result: "match" | "otherKey") => {
+const CHECKED_ON = "2026-12-22T10:00:00.0000000Z";
+const onChecked = vi.fn();
+const daysAgo = (days: number) =>
+  new Date(Date.now() - days * 24 * 60 * 60 * 1000 + 60_000).toISOString();
+const renderCheck = (wordsCheckedOn?: string) =>
+  render(
+    <OrganizationKeyCheck
+      published={published}
+      wordsCheckedOn={wordsCheckedOn}
+      onChecked={onChecked}
+    />,
+  );
+const reminder = () => screen.queryByText("Common:OrganizationKeyWordsReminder");
+
+const checkWith = async (result: "match" | "otherKey" | "invalidWords") => {
   const user = userEvent.setup();
-  vi.mocked(checkRecoverySecret).mockResolvedValue({
-    result,
-    keyId: "rk",
-    fingerprint: "a1b2",
-  });
-  render(<OrganizationKeyCheck published={published} />);
+  vi.mocked(checkRecoverySecret).mockResolvedValue(
+    result === "invalidWords" ? { result } : { result, keyId: "rk", fingerprint: "a1b2" },
+  );
+  renderCheck();
   await user.click(
     screen.getByRole("button", { name: "Common:OrganizationKeyCheckSecret" }),
   );
   await user.click(screen.getByRole("button", { name: "submit words" }));
   return screen.findByRole("status");
 };
+
+beforeEach(() => {
+  vi.mocked(request).mockResolvedValue({ id: "rk", wordsCheckedOn: CHECKED_ON });
+});
 
 afterEach(() => {
   realModal.on = false;
@@ -63,12 +84,22 @@ describe("The secret can be checked in the tab", () => {
     );
   });
 
-  it("No request", async () => {
+  it("Request after a match", async () => {
+    await checkWith("match");
+
+    expect(vi.mocked(request).mock.calls).toEqual([
+      [{ method: "put", url: "privacyroom/recoveryKey/words-checked", data: { id: "rk" } }],
+    ]);
+  });
+
+  it.each(["otherKey", "invalidWords"] as const)("No request: %s", async (result) => {
     const open = vi.spyOn(XMLHttpRequest.prototype, "open");
     const fetch = vi.spyOn(globalThis, "fetch");
 
-    await checkWith("match");
+    await checkWith(result);
 
+    expect(request).not.toHaveBeenCalled();
+    expect(onChecked).not.toHaveBeenCalled();
     expect(open).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
   });
@@ -82,7 +113,7 @@ describe("The secret can be checked in the tab", () => {
       keyId: "rk",
       fingerprint: "a1b2",
     });
-    const view = render(<OrganizationKeyCheck published={published} />);
+    const view = renderCheck();
     await user.click(
       screen.getByRole("button", { name: "Common:OrganizationKeyCheckSecret" }),
     );
@@ -98,5 +129,35 @@ describe("The secret can be checked in the tab", () => {
       expect((field as HTMLInputElement).value).not.toContain("abandon");
     }
     expect(view.container.ownerDocument.body.innerHTML).not.toContain("abandon");
+  });
+});
+
+describe("The tab reminds to check the words", () => {
+  it("Never checked", () => {
+    renderCheck();
+    expect(reminder()).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Common:OrganizationKeyCheckSecret" }),
+    ).toBeInTheDocument();
+  });
+
+  it("Half a year later", () => {
+    const { unmount } = renderCheck(daysAgo(181));
+    expect(reminder()).toBeInTheDocument();
+    unmount();
+    renderCheck(daysAgo(180));
+    expect(reminder()).toBeNull();
+  });
+
+  it("Checked", async () => {
+    await checkWith("match");
+    await waitFor(() => expect(onChecked).toHaveBeenCalledWith(CHECKED_ON));
+  });
+
+  it("Time not stored", async () => {
+    vi.mocked(request).mockRejectedValue(new Error("gone"));
+    expect(await checkWith("match")).toHaveTextContent("Common:OrganizationKeyCheckMatch");
+    expect(onChecked).not.toHaveBeenCalled();
+    expect(reminder()).toBeInTheDocument();
   });
 });

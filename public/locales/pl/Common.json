@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Nowe pliki będą znów przygotowywane do odzyskiwania, a zapisane klucze nie zostaną usunięte.",
   "OrganizationKeyRoomHandOutFailed": "Liczba plików, których kluczy nie udało się przekazać: {{count}}. Spróbuj ponownie.",
   "OrganizationKeyStateChanged": "Klucz został zmieniony przez kogoś innego. Strona pokazuje jego aktualny stan.",
+  "OrganizationKeyWordsReminder": "Sprawdź, czy nadal masz te 24 słowa.",
   "OriginalCopy": "Zapisz kopię pliku w oryginalnym formacie",
   "OriginalFormat": "Oryginalny format",
   "OrSelectFromAvailableMatches": "Lub wybierz z dostępnych dopasowań",

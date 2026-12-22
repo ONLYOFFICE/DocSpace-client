@@ -107,7 +107,15 @@ const OrganizationKey = () => {
           />
         ) : null}
         {activeRecoveryKey && canManage ? (
-          <OrganizationKeyCheck published={activeRecoveryKey}>
+          <OrganizationKeyCheck
+            published={activeRecoveryKey}
+            wordsCheckedOn={recoveryKey?.wordsCheckedOn}
+            onChecked={(wordsCheckedOn) => {
+              const key = filesSettingsStore.recoveryKey;
+              if (key?.id !== activeRecoveryKey.id) return;
+              filesSettingsStore.setRecoveryKey({ ...key, wordsCheckedOn });
+            }}
+          >
             <Button
               size={ButtonSize.small}
               label={t("Common:OrganizationKeyReplace")}

@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "Новые файлы снова будут подготавливаться к восстановлению, а сохранённые ключи не будут удалены.",
   "OrganizationKeyRoomHandOutFailed": "Файлов, ключи которых не удалось передать: {{count}}. Попробуйте ещё раз.",
   "OrganizationKeyStateChanged": "Ключ изменён другим человеком. На странице показано его текущее состояние.",
+  "OrganizationKeyWordsReminder": "Проверьте, что 24 слова всё ещё у вас.",
   "OriginalCopy": "Сохранять копию файла в исходном формате",
   "OriginalFormat": "Исходный формат",
   "OrSelectFromAvailableMatches": "Или выберите из доступных совпадений",

@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "Nove datoteke će se ponovo pripremati za oporavak, a sačuvani ključevi neće biti izbrisani.",
   "OrganizationKeyRoomHandOutFailed": "Broj datoteka čiji ključevi nisu mogli da se predaju: {{count}}. Pokušajte ponovo.",
   "OrganizationKeyStateChanged": "Ključ je promenio neko drugi. Stranica prikazuje njegovo trenutno stanje.",
+  "OrganizationKeyWordsReminder": "Proverite da li još uvek imate 24 reči.",
   "OriginalCopy": "Sačuvaj kopiju datoteke u originalnom formatu",
   "OriginalFormat": "Originalni format",
   "OrSelectFromAvailableMatches": "Ili izaberite iz dostupnih podudaranja",

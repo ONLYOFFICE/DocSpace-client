@@ -1880,6 +1880,7 @@
   "OrganizationKeyEnableText": "Jauni faili atkal tiks sagatavoti atkopšanai, un saglabātās atslēgas netiks dzēstas.",
   "OrganizationKeyRoomHandOutFailed": "Failu skaits, kuru atslēgas neizdevās nodot: {{count}}. Mēģiniet vēlreiz.",
   "OrganizationKeyStateChanged": "Atslēgu mainīja kāds cits. Lapā ir redzams tās pašreizējais stāvoklis.",
+  "OrganizationKeyWordsReminder": "Pārbaudiet, vai jums joprojām ir šie 24 vārdi.",
   "OriginalCopy": "Saglabājiet faila kopiju tā sākotnējā formātā",
   "OriginalFormat": "Oriģināls formāts",
   "OrSelectFromAvailableMatches": "Vai izvēlēties no pieejamajām atbilstībām",

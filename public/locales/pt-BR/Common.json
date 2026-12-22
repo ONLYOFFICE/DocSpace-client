@@ -1881,6 +1881,7 @@
   "OrganizationKeyEnableText": "Os novos arquivos voltarão a ser preparados para recuperação, e as chaves armazenadas não serão excluídas.",
   "OrganizationKeyRoomHandOutFailed": "Não foi possível entregar as chaves de {{count}} arquivos. Tente novamente.",
   "OrganizationKeyStateChanged": "A chave foi alterada por outra pessoa. A página mostra o estado atual dela.",
+  "OrganizationKeyWordsReminder": "Verifique se você ainda tem as 24 palavras.",
   "OriginalCopy": "Salve uma cópia do arquivo no formato original",
   "OriginalFormat": "Formato Original",
   "OrSelectFromAvailableMatches": "Ou selecione de entre as correspondências disponíveis",

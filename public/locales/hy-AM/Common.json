@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Յուրաքանչյուր ուղարկված ձևաթուղթ հայտնվում է մեկ ակնարկի մեջ — ավելի չի կարիք էլ.-փոստի կցանյութ որոնելու:",
   "DashboardInstallBulletInvite": "Հրավիրեք ձեր թիմը",
   "DashboardInstallBulletInviteDescription": "Ձեր աշխատանքային տարածքի բոլոր անդամները կարող են անմիջապես լրացնել ձևաթղթեր — լրացուցիչ հրավերների կարիք չկա:",
-  "DashboardInstallBulletStarter": "Սկսեք ձևանմուշից",
-  "DashboardInstallBulletStarterDescription": "Սկսեք դատարկ ձևաթղթից կամ ընտրեք պատրաստ ձևանմուշ — պայմանագրեր, հայտեր, հարցումներ և ոչ միայն:",
   "DashboardInstallCancelled": "Տեղադրումը չեղարկված է",
   "DashboardInstallConfirmIntro": "Ստեղծեք ձևաթղթեր, կիսեք դրանք ձեր թիմի հետ և տեսեք բոլոր պատասխանները մեկ տեղում: Մի պահ — մենք ամեն ինչ կպատրաստենք ձեզ համար:",
   "DashboardInstallConfirmTitle": "Տեղադրել {{module}}",

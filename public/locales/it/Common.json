@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Ogni modulo inviato finisce in un unico riepilogo — niente più rincorrere allegati e-mail.",
   "DashboardInstallBulletInvite": "Invitare il tuo team",
   "DashboardInstallBulletInviteDescription": "Tutti nel tuo spazio di lavoro possono compilare i moduli immediatamente, senza inviti aggiuntivi.",
-  "DashboardInstallBulletStarter": "Iniziare con un modello",
-  "DashboardInstallBulletStarterDescription": "Inizia da un modulo vuoto o scegli un modello già pronto — contratti, richieste, sondaggi e altro ancora.",
   "DashboardInstallCancelled": "Installazione annullata",
   "DashboardInstallConfirmIntro": "Crea moduli, condividili con il tuo team e visualizza tutte le risposte in un unico posto. Configureremo tutto per te in un attimo.",
   "DashboardInstallConfirmTitle": "Installa {{module}}",

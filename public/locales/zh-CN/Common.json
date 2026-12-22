@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "每份提交的表单都汇总到一个概览中 — 无需再追踪电子邮件附件。",
   "DashboardInstallBulletInvite": "邀请您的团队",
   "DashboardInstallBulletInviteDescription": "您工作区中的所有人可以立即填写表单，无需额外邀请。",
-  "DashboardInstallBulletStarter": "从模板开始",
-  "DashboardInstallBulletStarterDescription": "从空白表单开始，或选择现成的模板 — 合同、请求、调查等。",
   "DashboardInstallCancelled": "安装已取消",
   "DashboardInstallConfirmIntro": "构建表单，与您的团队共享，并在一处查看所有回复。我们将立即为您完成所有设置。",
   "DashboardInstallConfirmTitle": "安装{{module}}",

@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Сваки попуњени образац доспева у један преглед — без даљег тражења прилога е-поште.",
   "DashboardInstallBulletInvite": "Позовите свој тим",
   "DashboardInstallBulletInviteDescription": "Сви у вашем радном простору могу одмах попунити обрасце — нема потребе за додатним позивницама.",
-  "DashboardInstallBulletStarter": "Почните са шаблоном",
-  "DashboardInstallBulletStarterDescription": "Почните са празним обрасцем или изаберите готови шаблон — уговори, захтеви, анкете и још много тога.",
   "DashboardInstallCancelled": "Инсталација отказана",
   "DashboardInstallConfirmIntro": "Направите обрасце, поделите их са тимом и видите све одговоре на једном месту. Све ћемо поставити за вас за тренутак.",
   "DashboardInstallConfirmTitle": "Инсталирај {{module}}",

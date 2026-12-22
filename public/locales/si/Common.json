@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "ඉදිරිපත් කළ සෑම පෝරමයක්ම එකම දළ සමාලෝචනයකට ලැඳේ — ඊ-මේල් ඇමුණුම් හොයා යාම තව නැත.",
   "DashboardInstallBulletInvite": "ඔබේ කණ්ඩායම ආරාධනා කරන්න",
   "DashboardInstallBulletInviteDescription": "ඔබේ වැඩ අවකාශයේ සෑම කෙනෙකුටම කෙලින්ම පෝරම පුරවා ගත හැකිය — අමතර ආරාධනා අවශ්‍ය නොවේ.",
-  "DashboardInstallBulletStarter": "සැකිල්ලකින් ආරම්භ කරන්න",
-  "DashboardInstallBulletStarterDescription": "හිස් පෝරමයකින් ආරම්භ කරන්න හෝ ලෑස්ති ආකෘතිපත්‍රයක් තෝරන්න — ගිවිසුම්, ඉල්ලීම්, සමීක්ෂාව සහ තවත් දේ.",
   "DashboardInstallCancelled": "ස්ථාපනය අවලංගු කරන ලදී",
   "DashboardInstallConfirmIntro": "පෝරම නිර්මාණය කරන්න, ඒවා ඔබේ කණ්ඩායම සමඟ බෙදා ගන්න, සහ සියලු පිළිතුරු එකම තැනකදී බලන්න. අපි ඔබ වෙනුවෙන් සෑම දෙයක්ම සකස් කරන්නෙමු.",
   "DashboardInstallConfirmTitle": "{{module}} ස්ථාපනය කරන්න",

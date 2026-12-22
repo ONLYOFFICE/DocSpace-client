@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Κάθε υποβεβλημένη φόρμα καταλήγει σε μια ενιαία επισκόπηση — χωρίς πλέον να κυνηγάτε συνημμένα email.",
   "DashboardInstallBulletInvite": "Προσκαλέστε την ομάδα σας",
   "DashboardInstallBulletInviteDescription": "Όλοι στον χώρο εργασίας σας μπορούν να συμπληρώσουν φόρμες αμέσως, χωρίς επιπλέον προσκλήσεις.",
-  "DashboardInstallBulletStarter": "Ξεκινήστε με ένα πρότυπο",
-  "DashboardInstallBulletStarterDescription": "Ξεκινήστε από μια κενή φόρμα ή επιλέξτε ένα έτοιμο πρότυπο — συμβόλαια, αιτήματα, έρευνες και άλλα.",
   "DashboardInstallCancelled": "Η εγκατάσταση ακυρώθηκε",
   "DashboardInstallConfirmIntro": "Δημιουργήστε φόρμες, μοιραστείτε τις με την ομάδα σας και δείτε όλες τις απαντήσεις σε ένα μέρος. Θα ρυθμίσουμε τα πάντα για εσάς σε λίγο.",
   "DashboardInstallConfirmTitle": "Εγκατάσταση {{module}}",

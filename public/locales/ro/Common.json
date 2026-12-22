@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Fiecare formular trimis ajunge într-o prezentare generală unică — nu mai trebuie să căutați atașamente de e-mail.",
   "DashboardInstallBulletInvite": "Invitați echipa dvs.",
   "DashboardInstallBulletInviteDescription": "Toată lumea din spațiul dvs. de lucru poate completa formulare imediat, fără invitații suplimentare.",
-  "DashboardInstallBulletStarter": "Începeți cu un șablon",
-  "DashboardInstallBulletStarterDescription": "Începeți de la un formular necompletat sau alegeți un șablon gata făcut — contracte, solicitări, sondaje și mai mult.",
   "DashboardInstallCancelled": "Instalare anulată",
   "DashboardInstallConfirmIntro": "Creați formulare, partajați-le cu echipa dvs. și vedeți toate răspunsurile într-un singur loc. Vom configura totul pentru dvs. în scurt timp.",
   "DashboardInstallConfirmTitle": "Instalare {{module}}",

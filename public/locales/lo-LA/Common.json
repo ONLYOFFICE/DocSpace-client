@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "ແບບຟອມທີ່ສົ່ງທຸກອັນຈະລົງໃນພາບລວມດຽວ — ບໍ່ຕ້ອງຕາມຫາໄຟລ໌ແນບອີເມລອີກຕໍ່ໄປ.",
   "DashboardInstallBulletInvite": "ເຊີນທີມຂອງທ່ານ",
   "DashboardInstallBulletInviteDescription": "ທຸກຄົນໃນພື້ນທີ່ເຮັດວຽກຂອງທ່ານສາມາດຕອບແບບຟອມໄດ້ທັນທີ, ໂດຍບໍ່ຕ້ອງການຄຳເຊີນເພີ່ມເຕີມ.",
-  "DashboardInstallBulletStarter": "ເລີ່ມດ້ວຍແມ່ແບບ",
-  "DashboardInstallBulletStarterDescription": "ເລີ່ມຈາກແບບຟອມຫວ່າງ ຫຼືເລືອກແມ່ແບບທີ່ກຽມໄວ້ — ສັນຍາ, ຄຳຮ້ອງ, ການສໍາຫຼວດ ແລະອື່ນໆ.",
   "DashboardInstallCancelled": "ຍົກເລີກການຕິດຕັ້ງແລ້ວ",
   "DashboardInstallConfirmIntro": "ສ້າງແບບຟອມ, ແບ່ງປັນກັບທີມ ແລະເບິ່ງຄຳຕອບທັງໝົດໃນບ່ອນດຽວ. ພວກເຮົາຈະຕັ້ງຄ່າທຸກຢ່າງໃຫ້ທ່ານໃນຂະນະນີ້.",
   "DashboardInstallConfirmTitle": "ຕິດຕັ້ງ {{module}}",

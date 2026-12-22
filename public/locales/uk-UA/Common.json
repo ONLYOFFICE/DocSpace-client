@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Кожна заповнена форма потрапляє до єдиного огляду — більше ніякого пошуку вкладень у листах.",
   "DashboardInstallBulletInvite": "Запросіть свою команду",
   "DashboardInstallBulletInviteDescription": "Усі користувачі робочого простору можуть одразу заповнювати форми — жодних додаткових запрошень.",
-  "DashboardInstallBulletStarter": "Почніть із шаблону",
-  "DashboardInstallBulletStarterDescription": "Почніть із порожньої форми або виберіть готовий шаблон — договори, заявки, опитування та інше.",
   "DashboardInstallCancelled": "Встановлення скасовано",
   "DashboardInstallConfirmIntro": "Створюйте форми, діліться ними з командою та переглядайте всі відповіді в одному місці. Ми налаштуємо все для вас за мить.",
   "DashboardInstallConfirmTitle": "Встановити {{module}}",

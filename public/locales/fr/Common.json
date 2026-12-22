@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Chaque formulaire soumis atterrit dans une vue d'ensemble unique — fini de courir après les pièces jointes par e-mail.",
   "DashboardInstallBulletInvite": "Inviter votre équipe",
   "DashboardInstallBulletInviteDescription": "Tout le monde dans votre espace de travail peut remplir des formulaires immédiatement, sans invitations supplémentaires.",
-  "DashboardInstallBulletStarter": "Commencer avec un modèle",
-  "DashboardInstallBulletStarterDescription": "Commencez à partir d'un formulaire vierge ou choisissez un modèle prêt à l'emploi — contrats, demandes, sondages et plus encore.",
   "DashboardInstallCancelled": "Installation annulée",
   "DashboardInstallConfirmIntro": "Créez des formulaires, partagez-les avec votre équipe et consultez toutes les réponses en un seul endroit. Nous allons tout configurer pour vous dans un instant.",
   "DashboardInstallConfirmTitle": "Installer {{module}}",

@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Mỗi biểu mẫu được gửi đều xuất hiện trong một tổng quan duy nhất — không còn phải tìm kiếm tệp đính kèm email nữa.",
   "DashboardInstallBulletInvite": "Mời nhóm của bạn",
   "DashboardInstallBulletInviteDescription": "Mọi người trong không gian làm việc của bạn có thể điền vào biểu mẫu ngay lập tức, không cần lời mời thêm.",
-  "DashboardInstallBulletStarter": "Bắt đầu với mẫu",
-  "DashboardInstallBulletStarterDescription": "Bắt đầu từ một biểu mẫu trống hoặc chọn mẫu có sẵn — hợp đồng, yêu cầu, khảo sát và nhiều hơn nữa.",
   "DashboardInstallCancelled": "Đã hủy cài đặt",
   "DashboardInstallConfirmIntro": "Tạo biểu mẫu, chia sẻ với nhóm của bạn và xem tất cả câu trả lời ở một nơi. Chúng tôi sẽ thiết lập mọi thứ cho bạn trong giây lát.",
   "DashboardInstallConfirmTitle": "Cài đặt {{module}}",

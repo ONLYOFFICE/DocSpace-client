@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Každý odeslaný formulář se zobrazí v jednom přehledu — žádné pronásledování e-mailových příloh.",
   "DashboardInstallBulletInvite": "Pozvěte svůj tým",
   "DashboardInstallBulletInviteDescription": "Všichni ve vašem pracovním prostoru mohou ihned vyplňovat formuláře — bez dalších pozvánek.",
-  "DashboardInstallBulletStarter": "Začněte se šablonou",
-  "DashboardInstallBulletStarterDescription": "Začněte od prázdného formuláře nebo vyberte připravený šablonu — smlouvy, žádosti, průzkumy a další.",
   "DashboardInstallCancelled": "Instalace zrušena",
   "DashboardInstallConfirmIntro": "Vytvářejte formuláře, sdílejte je s týmem a prohlížejte všechny odpovědi na jednom místě. Vše za okamžik nastavíme za vás.",
   "DashboardInstallConfirmTitle": "Nainstalovat {{module}}",

@@ -68,7 +68,6 @@ import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
 import CatalogRoomsIcon from "PUBLIC_DIR/images/icons/16/catalog.rooms.react.svg";
 import PeopleIcon from "PUBLIC_DIR/images/icons/16/people.react.svg";
-import TemplateIcon from "PUBLIC_DIR/images/icons/16/catalog.documents.react.svg";
 import FormRoomLightIllustration from "PUBLIC_DIR/images/emptyview/empty.form.room.light.svg";
 import FormRoomDarkIllustration from "PUBLIC_DIR/images/emptyview/empty.form.room.dark.svg";
 
@@ -99,6 +98,7 @@ const InstallAiFormsDialogComponent = ({
 }: InstallAiFormsDialogProps) => {
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
+  const savingRef = React.useRef<Promise<void> | null>(null);
 
   const steps: InstallStep[] = React.useMemo(
     () =>
@@ -124,14 +124,18 @@ const InstallAiFormsDialogComponent = ({
 
   const handleInstall = React.useCallback(
     async (onStep: (id: string) => void, signal: AbortSignal) => {
+      savingRef.current = null;
       const { roomId } = await installAiFormsModule(onStep);
       if (signal.aborted) return;
-      await installAiForms?.(roomId);
+      savingRef.current = installAiForms?.(roomId) ?? null;
+      await savingRef.current;
     },
     [installAiForms],
   );
 
   const handleCleanup = React.useCallback(async () => {
+    await savingRef.current?.catch(() => {});
+    savingRef.current = null;
     await uninstallAiForms?.();
   }, [uninstallAiForms]);
 
@@ -145,11 +149,6 @@ const InstallAiFormsDialogComponent = ({
       Icon: PeopleIcon,
       title: t("Common:DashboardInstallBulletInvite"),
       description: t("Common:DashboardInstallBulletInviteDescription"),
-    },
-    {
-      Icon: TemplateIcon,
-      title: t("Common:DashboardInstallBulletStarter"),
-      description: t("Common:DashboardInstallBulletStarterDescription"),
     },
   ];
 

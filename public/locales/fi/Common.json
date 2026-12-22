@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Jokainen lähetetty lomake päätyy yhteen yleiskatsaukseen — ei enää sähköpostin liitteiden metsästämistä.",
   "DashboardInstallBulletInvite": "Kutsu tiimisi",
   "DashboardInstallBulletInviteDescription": "Kaikki työtilassasi voivat täyttää lomakkeita välittömästi — ylimääräisiä kutsuja ei tarvita.",
-  "DashboardInstallBulletStarter": "Aloita mallista",
-  "DashboardInstallBulletStarterDescription": "Aloita tyhjästä lomakkeesta tai valitse valmis malli — sopimukset, pyynnöt, kyselyt ja muut.",
   "DashboardInstallCancelled": "Asennus peruutettu",
   "DashboardInstallConfirmIntro": "Luo lomakkeita, jaa ne tiimillesi ja katso kaikki vastaukset yhdessä paikassa. Järjestämme kaiken puolestasi hetkessä.",
   "DashboardInstallConfirmTitle": "Asenna {{module}}",

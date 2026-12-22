@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Göndərilən hər forma tək bir ümumi baxışa düşür — artıq e-poçt əlavələrini axtarmaq lazım deyil.",
   "DashboardInstallBulletInvite": "Komandanızı dəvət edin",
   "DashboardInstallBulletInviteDescription": "İş sahənizdəki hər kəs əlavə dəvətlərə ehtiyac olmadan dərhal formaları doldurmaq imkanına sahibdir.",
-  "DashboardInstallBulletStarter": "Şablonla başlayın",
-  "DashboardInstallBulletStarterDescription": "Boş bir forma ilə başlayın və ya hazır şablon seçin — müqavilələr, sorğular, anketlər və daha çox.",
   "DashboardInstallCancelled": "Quraşdırma ləğv edildi",
   "DashboardInstallConfirmIntro": "Formalar yaradın, onları komandanızla paylaşın və bütün cavabları bir yerdə görün. Hər şeyi bir anında sizin üçün quracağıq.",
   "DashboardInstallConfirmTitle": "{{module}} quraşdırın",

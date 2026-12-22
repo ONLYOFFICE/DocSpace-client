@@ -692,8 +692,6 @@
   "DashboardInstallBulletCreateRoomDescription": "Jedes ausgefüllte Formular landet in einer zentralen Übersicht — keine E-Mail-Anhänge mehr hinterherjagen.",
   "DashboardInstallBulletInvite": "Ihr Team einladen",
   "DashboardInstallBulletInviteDescription": "Alle in Ihrem Arbeitsbereich können Formulare sofort ausfüllen — ohne zusätzliche Einladungen.",
-  "DashboardInstallBulletStarter": "Mit einer Vorlage beginnen",
-  "DashboardInstallBulletStarterDescription": "Starten Sie mit einem leeren Formular oder wählen Sie eine fertige Vorlage — Verträge, Anfragen, Umfragen und mehr.",
   "DashboardInstallCancelled": "Installation abgebrochen",
   "DashboardInstallConfirmIntro": "Erstellen Sie Formulare, teilen Sie sie mit Ihrem Team und sehen Sie alle Antworten an einem Ort. Wir richten alles in Kürze für Sie ein.",
   "DashboardInstallConfirmTitle": "{{module}} installieren",

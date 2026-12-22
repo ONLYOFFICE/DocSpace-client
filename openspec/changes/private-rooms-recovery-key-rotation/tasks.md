@@ -22,7 +22,7 @@ How the work is checked in this stage:
 
 - [x] 2.1 Settle "Server as asked" with the server team: the route of the change, the shapes, the limit of a page, how issued entries are found. Write the answers into design.md and the deltas. Verify: the validation of 1.1
 - [x] 2.2 The method `carry` of the recovery session (decision 5), tested with made-up entries. Verify: `UT recovery-session.test.ts`, the composition test `UT bundle-contract.test.ts`. Red: an entry with the key of another file; a closed session
-- [ ] 2.3 BLOCKED until the server shapes land. Read them at the commit the server team named, replace "Server as asked" with action and DTO, correct the server-contract delta where the code differs; types and functions of `packages/shared/api`, mocks and contract tests. Verify: `UT contract.test.ts`, `UT files-settings-contract.test.ts`; TSC in shared, client, sdk, doceditor, login and management
+- [x] 2.3 BLOCKED until the server shapes land. Read them at the commit the server team named, replace "Server as asked" with action and DTO, correct the server-contract delta where the code differs; types and functions of `packages/shared/api`, mocks and contract tests. Verify: `UT contract.test.ts`, `UT files-settings-contract.test.ts`; TSC in shared, client, sdk, doceditor, login and management
 - [x] 2.4 The names of the confirmed phrase as the server has them since `08c65a2106`: `PUT privacyroom/recoveryKey/phraseConfirmed`, `phraseConfirmedOn`. Verify: `UT contract.test.ts`, `UT organizationKeyCheck.test.tsx`, `UT organizationKeyTab.test.tsx`; TSC in shared, client, sdk, doceditor, login and management
 
 ## 3. Former keys and issued files

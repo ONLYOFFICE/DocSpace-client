@@ -378,6 +378,14 @@ export type TRecoveryKey = {
   deletesOn?: string;
   /** When somebody last confirmed the 24 words; only for a recovery administrator, absent until then. */
   phraseConfirmedOn?: string;
+  /** Absent for a key the portal stored without this time. */
+  createdOn?: string;
+  /** The keys the portal had before, oldest first, the deleted ones included; absent while there is none. */
+  formerKeys?: Array<{ id: string; phraseMayBeKnown: boolean }>;
+  /** Seconds between disabling and the deletion; only for a recovery administrator. */
+  deletionDelay?: number;
+  /** The key replaced last while an entry for it is stored: the change is not finished. Only for a recovery administrator. */
+  formerKey?: { id: string; publicKey: string; changedOn: string };
 };
 
 export type TFilesSettings = {

@@ -129,6 +129,8 @@ export type TRecoveryKeyCoverageRoom = {
   uncoveredFiles: number;
   /** Those with an entry newer than the last finished check, or every one with an entry while there was none. */
   uncheckedFiles: number;
+  /** Those of `uncoveredFiles` with an entry for the former key; absent when the server does not count them. */
+  formerKeyFiles?: number;
   archived: boolean;
   ownerId: string;
   /** The account of the room's owner no longer exists. */
@@ -142,6 +144,8 @@ export type TRecoveryKeyCoverage = {
   uncoveredFiles: number;
   /** Those with an entry newer than the last finished check, or every one with an entry while there was none. */
   uncheckedFiles: number;
+  /** Those of `uncoveredFiles` with an entry for the former key; absent when the server does not count them. */
+  formerKeyFiles?: number;
   /** When the last full check of the entries finished; absent while none did. */
   verifiedOn?: string;
   /** Only rooms with uncovered files, ascending by id. */
@@ -209,6 +213,8 @@ export type TRecoveryKeyRoom = {
   uncoveredFiles: number;
   /** Those with an entry newer than the last finished check, or every one with an entry while there was none. */
   uncheckedFiles: number;
+  /** Those of `uncoveredFiles` with an entry for the former key; absent when the server does not count them. */
+  formerKeyFiles?: number;
 };
 
 /** One page of the private rooms of the portal (RecoveryKeyRoomsDto). */
@@ -248,3 +254,12 @@ export type TRecoveryKeyVerified = { id: string; verifiedOn: string };
 
 /** The time the recovery phrase of a key was reported as confirmed (RecoveryKeyPhraseConfirmedDto). */
 export type TRecoveryKeyPhraseConfirmed = { id: string; phraseConfirmedOn: string };
+
+/** SetRecoveryKeyWrapRequest: an entry for the current recovery key of one file. */
+export type TRecoveryKeyWrapItem = { fileId: number; privateKeyEnc: string };
+
+/** One page of the users who hold file keys issued with a former recovery key, ascending by id (FormerRecoveryKeyUsersDto). */
+export type TFormerRecoveryKeyUsers = {
+  users: Array<{ userId: string; files: number }>;
+  hasMore: boolean;
+};

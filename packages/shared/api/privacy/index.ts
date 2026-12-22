@@ -63,6 +63,8 @@ import type {
   TRecoveryKeyWrapsDeleted,
   TRecoveryKeyVerified,
   TRecoveryKeyPhraseConfirmed,
+  TRecoveryKeyWrapItem,
+  TFormerRecoveryKeyUsers,
 } from "./types";
 
 export async function setEncryptionKeys(data: TPrivacyRoomRequest) {
@@ -260,22 +262,54 @@ export async function setRecoveryRoomOwner(roomId: number, userId: string) {
 
 const recoveryRoomUrl = (roomId: number) => `privacyroom/recoveryKey/rooms/${roomId}`;
 
-/** One page of the entries of the recovery key of a room, after `afterFileId` (getRecoveryKeyRoomWraps). */
-export async function getRecoveryKeyRoomWraps(roomId: number, afterFileId = 0, count?: number) {
+/**
+ * One page of the entries of the recovery key of a room, after `afterFileId`
+ * (getRecoveryKeyRoomWraps): of the current key, or of the former key `keyId`.
+ */
+export async function getRecoveryKeyRoomWraps(
+  roomId: number,
+  afterFileId = 0,
+  count?: number,
+  keyId?: string,
+) {
   return (await request({
     method: "get",
     url: `${recoveryRoomUrl(roomId)}/wraps`,
-    params: count === undefined ? { afterFileId } : { afterFileId, count },
+    params: {
+      afterFileId,
+      ...(count === undefined ? {} : { count }),
+      ...(keyId === undefined ? {} : { keyId }),
+    },
   })) as TRecoveryKeyRoomWraps;
 }
 
-/** The first 4096 bytes of at most 50 files of a room that have an entry (getRecoveryKeyFileHeaders). */
-export async function getRecoveryKeyFileHeaders(roomId: number, fileIds: number[]) {
+/**
+ * The first 4096 bytes of at most 50 files of a room that have an entry
+ * (getRecoveryKeyFileHeaders): for the current key, or for the former key `keyId`.
+ */
+export async function getRecoveryKeyFileHeaders(
+  roomId: number,
+  fileIds: number[],
+  keyId?: string,
+) {
   return ((await request({
     method: "post",
     url: `${recoveryRoomUrl(roomId)}/headers`,
-    data: { fileIds },
+    data: keyId === undefined ? { fileIds } : { fileIds, keyId },
   })) ?? []) as TRecoveryKeyFileHeader[];
+}
+
+/** Stores at most 200 entries for the current key `keyId` of files of a room, answered per file (setRecoveryKeyRoomWraps). */
+export async function setRecoveryKeyRoomWraps(
+  roomId: number,
+  keyId: string,
+  wraps: TRecoveryKeyWrapItem[],
+) {
+  return ((await request({
+    method: "put",
+    url: `${recoveryRoomUrl(roomId)}/wraps`,
+    data: { id: keyId, wraps },
+  })) ?? []) as TRecoveryAccessWritten[];
 }
 
 /** Deletes the entries of the recovery key of at most 200 files of a room, with the caller's password hash (deleteRecoveryKeyWraps). */
@@ -336,13 +370,44 @@ export async function deleteRecoveryKey(keyId: string, passwordHash: string) {
   });
 }
 
-/** Replaces a recovery key no file is wrapped for yet (replaceRecoveryKey). */
-export async function replaceRecoveryKey(publicKey: string, passwordHash: string) {
+/**
+ * Changes the recovery key (replaceRecoveryKey); the entries of the key before
+ * it stay. `phraseMayBeKnown` marks that key for good.
+ */
+export async function replaceRecoveryKey(
+  publicKey: string,
+  passwordHash: string,
+  phraseMayBeKnown?: boolean,
+) {
   return (await request({
     method: "put",
     url: "privacyroom/recoveryKey",
-    data: { publicKey, passwordHash },
+    data:
+      phraseMayBeKnown === undefined
+        ? { publicKey, passwordHash }
+        : { publicKey, passwordHash, phraseMayBeKnown },
   })) as TRecoveryKey;
+}
+
+/** Deletes every entry of the former key `keyId`, which ends the change, for the portal owner with their own password hash (deleteFormerRecoveryKeyWraps). */
+export async function deleteFormerRecoveryKeyWraps(keyId: string, passwordHash: string) {
+  await request({
+    method: "delete",
+    url: "privacyroom/recoveryKey/former",
+    data: { id: keyId, passwordHash },
+  });
+}
+
+/** One page of the users who hold file keys issued with a former key, after `afterUserId` (getFormerRecoveryKeyUsers). */
+export async function getFormerRecoveryKeyUsers(afterUserId?: string, count?: number) {
+  return (await request({
+    method: "get",
+    url: "privacyroom/recoveryKey/former/users",
+    params: {
+      ...(afterUserId === undefined ? {} : { afterUserId }),
+      ...(count === undefined ? {} : { count }),
+    },
+  })) as TFormerRecoveryKeyUsers;
 }
 
 export async function getEncryptionKeys() {

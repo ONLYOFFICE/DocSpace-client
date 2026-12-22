@@ -492,7 +492,7 @@ export type RecoveryKeyHandlerHandle = {
   getRequests: () => RequestLog[];
   /** What `s:change-recovery-key` carried, in order: the id and the state only. */
   getAnnouncements: () => Array<{ id: string; state: string }>;
-  /** Whether a file holds a wrap for the current key; a replacement answers 409 while it does. */
+  /** Whether a file no room of the port serves holds a wrap for the current key; a replacement then opens a change. */
   setKeyHasWraps: (hasWraps: boolean) => void;
   /** The signed-in caller; null for a link visitor without a session. */
   setCaller: (userId: string | null) => void;
@@ -645,6 +645,9 @@ export const recoveryKeyHandlers = (
 ) => {
   let key: TRecoveryKey | null = opts.existing ?? null;
   let keyHasWraps = false;
+  // RecoveryKeySettings.FormerKeys, oldest first, the deleted keys included.
+  const formerKeys: Array<{ id: string; publicKey: string; changedOn: string; phraseMayBeKnown: boolean }> = [];
+  let formerHasWraps = false;
   let caller: string | null = opts.userId ?? "user";
   const pins = new Map<string, string>();
   const pinAnnouncements: string[] = [];
@@ -728,11 +731,7 @@ export const recoveryKeyHandlers = (
         caller = userId;
       },
       getPinAnnouncements: () => pinAnnouncements.slice(),
-      getSettingsRecoveryKey: () =>
-        key &&
-        (isRecoveryAdmin()
-          ? { ...key, isRecoveryAdmin: true }
-          : { id: key.id, publicKey: key.publicKey, state: key.state }),
+      getSettingsRecoveryKey: () => key && (isRecoveryAdmin() ? adminsAnswer(key) : publicAnswer(key)),
       getRecoveryAdmins: () => recoveryAdmins.slice(),
       setDocSpaceAdmin: (userId, isAdmin) => {
         const id = userId.toLowerCase();
@@ -800,6 +799,8 @@ export const recoveryKeyHandlers = (
       reset: () => {
         key = opts.existing ?? null;
         keyHasWraps = false;
+        formerKeys.length = 0;
+        formerHasWraps = false;
         caller = opts.userId ?? "user";
         pins.clear();
         pinAnnouncements.length = 0;
@@ -819,6 +820,7 @@ export const recoveryKeyHandlers = (
       id?: unknown;
       publicKey?: unknown;
       passwordHash?: unknown;
+      phraseMayBeKnown?: unknown;
     } | null;
   };
   // The caller's own password (RecoveryKeyManager.DemandPasswordAsync, ../server at 7c8d86f53c,
@@ -840,14 +842,46 @@ export const recoveryKeyHandlers = (
     return null;
   };
   const issue = (publicKey: string) => {
-    key = { id: crypto.randomUUID(), publicKey, state: "active" };
+    key = { id: crypto.randomUUID(), publicKey, state: "active", createdOn: new Date().toISOString() };
     // RecoveryKeyManager.SaveNewAsync (../server at 571a4e579c): a new key has no time of a check.
     verifiedOn = null;
     announcements.push({ id: key.id, state: key.state });
     return key;
   };
-  // Only the owner creates or replaces the key, so its answers carry the flag (../server at 81c4e22428).
-  const ownersAnswer = (k: TRecoveryKey) => ({ ...k, isRecoveryAdmin: true });
+  /** RecoveryKeyDeletionDelay in seconds, the default of files:recoveryKey:deletionDelay (../server at b7228531ca). */
+  const DELETION_DELAY = 7 * 24 * 60 * 60;
+  /** RecoveryKeyManager.GetOpenChangeAsync (../server at 734a416413): the key replaced last while a file has a wrap for it. */
+  const openChange = () => {
+    const former = formerKeys[formerKeys.length - 1];
+    if (!former) return null;
+    const hasWraps =
+      formerHasWraps || roomsOfPort(port).some((room) => room.recoveryEntries(former.id).length > 0);
+    return hasWraps ? former : null;
+  };
+  // RecoveryKeyMapper.MapKeyAsync (../server at 734a416413): the first for anybody, the second for a recovery administrator.
+  const formerKeysOfAnswer = () =>
+    formerKeys.length > 0
+      ? { formerKeys: formerKeys.map(({ id, phraseMayBeKnown }) => ({ id, phraseMayBeKnown })) }
+      : {};
+  const publicAnswer = (k: TRecoveryKey): TRecoveryKey => ({
+    id: k.id,
+    publicKey: k.publicKey,
+    state: k.state,
+    ...(k.createdOn ? { createdOn: k.createdOn } : {}),
+    ...formerKeysOfAnswer(),
+  });
+  const adminsAnswer = (k: TRecoveryKey): TRecoveryKey => {
+    const former = openChange();
+    return {
+      ...k,
+      ...formerKeysOfAnswer(),
+      ...(former
+        ? { formerKey: { id: former.id, publicKey: former.publicKey, changedOn: former.changedOn } }
+        : {}),
+      isRecoveryAdmin: true,
+      deletionDelay: DELETION_DELAY,
+    };
+  };
 
   const url = `${BASE_URL}:${port}/${API_PREFIX}/privacyroom/recoveryKey`;
 
@@ -939,6 +973,14 @@ export const recoveryKeyHandlers = (
     if (coverage.archived && !allowArchived) return { refusal: errorResponse(403, "The room is archived") };
     return { room, coverage };
   };
+  /**
+   * RecoveryKeyManager.DemandServed (../server at 734a416413): 404 for a read that names another key than the current one.
+   * The server does not read by the id of the former key yet.
+   */
+  const servedRefusal = (keyId: string | null | undefined) =>
+    keyId && keyId.toLowerCase() !== key!.id.toLowerCase()
+      ? errorResponse(404, "The key has no wraps to read")
+      : null;
   const roomLinkOf = (roomId: number) => `${BASE_URL}:${port}/rooms/shared/filter?folder=${roomId}`;
   /**
    * The roles an editing room offers a user (FileSecurity.AvailableRoomAccesses: Read, RoomManager, Editing,
@@ -1121,7 +1163,7 @@ export const recoveryKeyHandlers = (
      * Mirrors PrivacyRoomController.GetRecoveryKeyRoomWraps (HttpGet
      * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyRoomWrapsDto, shape at
      * RecoveryKeyManager.GetRoomWrapsAsync, ../server at 9671a42ea6 and
-     * dc50717df0):
+     * dc50717df0, the optional `keyId` at 734a416413):
      * `afterFileId` from 0 and `count` from 1 to 200 (200 when left out,
      * GetRecoveryKeyRoomWrapsRequestDto.MaxCount), else 400 from the model
      * validation; the key checks and the room; then the entries stored for the recovery key only, ascending
@@ -1136,10 +1178,14 @@ export const recoveryKeyHandlers = (
       requests.push({ method: "GET", url: `${url}/rooms/${roomId}/wraps?${query}` });
       const after = query.has("afterFileId") ? Number(query.get("afterFileId")) : 0;
       const count = query.has("count") ? Number(query.get("count")) : 200;
-      if (!Number.isInteger(after) || after < 0 || !Number.isInteger(count) || count < 1 || count > 200) {
+      const keyId = query.get("keyId");
+      if (
+        !Number.isInteger(after) || after < 0 || !Number.isInteger(count) || count < 1 || count > 200 ||
+        (keyId !== null && !GUID.test(keyId))
+      ) {
         return errorResponse(400, "The value is out of range");
       }
-      const refused = successionRefusal();
+      const refused = successionRefusal() ?? servedRefusal(keyId);
       if (refused) return refused;
       const found = successionRoom(roomId, true);
       if (found.refusal) return found.refusal;
@@ -1172,9 +1218,9 @@ export const recoveryKeyHandlers = (
      */
     http.post(`${url}/rooms/:roomId(\\d+)/headers`, async ({ request, params }) => {
       const roomId = Number(params.roomId);
-      const body = (await request.json().catch(() => null)) as { fileIds?: unknown } | null;
+      const body = (await request.json().catch(() => null)) as { fileIds?: unknown; keyId?: string } | null;
       requests.push({ method: "POST", url: `${url}/rooms/${roomId}/headers`, body });
-      const refused = successionRefusal();
+      const refused = successionRefusal() ?? servedRefusal(body?.keyId);
       if (refused) return refused;
       const found = successionRoom(roomId, true);
       if (found.refusal) return found.refusal;
@@ -1191,6 +1237,19 @@ export const recoveryKeyHandlers = (
           header: btoa(String.fromCharCode(...Array.from(found.room.headerOf(fileId) ?? []))),
         })),
       );
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.SetRecoveryKeyRoomWraps (HttpPut
+     * "recoveryKey/rooms/{roomId}/wraps", ../server at 734a416413): 403 on
+     * SaaS and for a caller who is no recovery administrator; then 501, the
+     * logic is not there yet.
+     */
+    http.put(`${url}/rooms/:roomId(\\d+)/wraps`, async ({ request, params }) => {
+      const body = await request.json().catch(() => null);
+      requests.push({ method: "PUT", url: `${url}/rooms/${params.roomId}/wraps`, body });
+      if (opts.isSaas || !isRecoveryAdmin()) return errorResponse(403, "Access denied");
+      return errorResponse(501, "The operation is not available yet");
     }),
 
     /**
@@ -1275,20 +1334,27 @@ export const recoveryKeyHandlers = (
     }
     return null;
   };
+  const OPEN_CHANGE_MESSAGE = "A file has a wrap for the former recovery key";
+  /** RecoveryKeySettings.FormerKeysWithThis: the current key joins the former ones. */
+  const retire = (phraseMayBeKnown: boolean) =>
+    formerKeys.push({
+      id: key!.id,
+      publicKey: key!.publicKey,
+      changedOn: new Date().toISOString(),
+      phraseMayBeKnown,
+    });
   const announceKey = (action: string) => {
     announcements.push({ id: key!.id, state: key!.state });
     audit.push({ action, userId: caller ?? "", roomId: 0, fileIds: [] });
   };
-  /** RecoveryKeyDeletionDelay, the default of files:recoveryKey:deletionDelay (../server at b7228531ca). */
-  const DELETION_DELAY = 7 * 24 * 60 * 60 * 1000;
-
   const stateHandlers = () => [
     /**
      * Mirrors PrivacyRoomController.DisableRecoveryKey (HttpPut
      * "recoveryKey/disable", ChangeRecoveryKeyStateRequestDto ->
-     * RecoveryKeyManager.DisableAsync, ../server at dc50717df0): 403 on SaaS
+     * RecoveryKeyManager.DisableAsync, ../server at 734a416413): 403 on SaaS
      * and for a caller who is no recovery administrator, the shared refusals
-     * (`stateRefusal`), 409 for a key already disabled; otherwise the key as
+     * (`stateRefusal`), 409 for a key already disabled and while a wrap of
+     * the former key is stored; otherwise the key as
      * the settings give it to the caller, deleted 7 days later. No entry is
      * removed; the files mock follows `setRecoveryKey`.
      */
@@ -1299,16 +1365,17 @@ export const recoveryKeyHandlers = (
       const refused = stateRefusal(body);
       if (refused) return refused;
       if (key!.state !== "active") return errorResponse(409, "The recovery key is already disabled");
+      if (openChange()) return errorResponse(409, OPEN_CHANGE_MESSAGE);
       const now = Date.now();
       key = {
         ...key!,
         state: "disabled",
         disabledBy: caller ?? "",
         disabledOn: new Date(now).toISOString(),
-        deletesOn: new Date(now + DELETION_DELAY).toISOString(),
+        deletesOn: new Date(now + DELETION_DELAY * 1000).toISOString(),
       };
       announceKey("RecoveryKeyDisabled");
-      return okResponse(ownersAnswer(key));
+      return okResponse(adminsAnswer(key));
     }),
 
     /**
@@ -1331,7 +1398,7 @@ export const recoveryKeyHandlers = (
       const { disabledBy: _by, disabledOn: _on, deletesOn: _deletes, ...kept } = key!;
       key = { ...kept, state: "active" };
       announceKey("RecoveryKeyEnabled");
-      return okResponse(ownersAnswer(key));
+      return okResponse(adminsAnswer(key));
     }),
 
     /**
@@ -1355,10 +1422,63 @@ export const recoveryKeyHandlers = (
         for (const entry of room.recoveryEntries(id)) room.deleteRecoveryEntry(entry.fileId, id);
       }
       announceKey("RecoveryKeyDeleted");
+      retire(false);
       key = null;
       keyHasWraps = false;
       verifiedOn = null;
       return new Response(null, { status: 204 });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.DeleteFormerRecoveryKeyWraps (HttpDelete
+     * "recoveryKey/former" -> RecoveryKeyManager.DeleteFormerWrapsAsync,
+     * ../server at 734a416413): 403 on SaaS and for anybody but the portal
+     * owner, 400 without `id` or for the empty id, the password, 404 without
+     * a key, 409 for an id that is not the one of the key replaced last;
+     * otherwise every wrap of that key is deleted and the answer is 204. A
+     * call that finds none is neither recorded nor announced.
+     */
+    http.delete(`${url}/former`, async ({ request }) => {
+      const body = await readBody(request);
+      requests.push({ method: "DELETE", url: `${url}/former`, body });
+      if (opts.isSaas || !isPortalOwner()) return errorResponse(403, "Access denied");
+      if (!isKeyId(body?.id)) return missingId();
+      const refusedPassword = passwordRefusal(body);
+      if (refusedPassword) return refusedPassword;
+      if (!key) return errorResponse(404, "The portal has no recovery key");
+      const former = formerKeys[formerKeys.length - 1];
+      if (former?.id.toLowerCase() !== body!.id.toLowerCase()) {
+        return errorResponse(409, "The id is not the id of the recovery key replaced last");
+      }
+      if (openChange()) {
+        for (const room of roomsOfPort(port)) {
+          for (const entry of room.recoveryEntries(former.id)) {
+            room.deleteRecoveryEntry(entry.fileId, former.id);
+          }
+        }
+        formerHasWraps = false;
+        announceKey("RecoveryKeyFormerWrapsDeleted");
+      }
+      return new Response(null, { status: 204 });
+    }),
+
+    /**
+     * Mirrors PrivacyRoomController.GetFormerRecoveryKeyUsers (HttpGet
+     * "recoveryKey/former/users", GetFormerRecoveryKeyUsersRequestDto,
+     * ../server at 734a416413): `count` from 1 to 100 and `afterUserId` an id,
+     * else 400 from the model validation; 403 on SaaS and for a caller who is
+     * no recovery administrator; then 501, the logic is not there yet.
+     */
+    http.get(`${url}/former/users`, ({ request }) => {
+      const query = new URL(request.url).searchParams;
+      requests.push({ method: "GET", url: `${url}/former/users?${query}` });
+      const count = query.has("count") ? Number(query.get("count")) : 100;
+      const after = query.get("afterUserId");
+      if (!Number.isInteger(count) || count < 1 || count > 100 || (after !== null && !GUID.test(after))) {
+        return errorResponse(400, "The value is out of range");
+      }
+      if (opts.isSaas || !isRecoveryAdmin()) return errorResponse(403, "Access denied");
+      return errorResponse(501, "The operation is not available yet");
     }),
 
     /**
@@ -1409,22 +1529,22 @@ export const recoveryKeyHandlers = (
       if (key) {
         return errorResponse(409, "The portal already has a recovery key");
       }
-      return okResponse(ownersAnswer(issue(body!.publicKey as string)), 201);
+      return okResponse(adminsAnswer(issue(body!.publicKey as string)), 201);
     }),
 
     /**
      * Mirrors PrivacyRoomControllerCommon.ReplaceRecoveryKey ->
      * RecoveryKeyManager.ReplaceAsync (HttpPut "recoveryKey", operationId
-     * replaceRecoveryKey, ../server at bba0618c8a): in the server's order,
+     * replaceRecoveryKey, ../server at 734a416413): in the server's order,
      * 403 "Access denied" on SaaS and for anybody but the portal owner and a listed administrator, 400
      * and 403 for the key and the password as at creation, 404 without a key, 200 with the current key and no
-     * announcement for the public key the portal has, 409 while a file the
-     * coverage summary counts holds a wrap for the current key
-     * (`setKeyHasWraps`); otherwise the wraps left under the current id are
-     * deleted and 200 answers a new id, announced. The check, the deletion and
-     * the save hold the lock under which a wrap is stored, so no wrap stays
-     * under the former id; the files mock keeps its own key (`setRecoveryKey`)
-     * and skips a write under a former one.
+     * announcement for the public key the portal has, 409 while a file holds
+     * a wrap for the key replaced before; otherwise 200 answers a new id,
+     * announced, the key before it joins the former ones with
+     * `phraseMayBeKnown` and its wraps stay. The check and the save hold the
+     * lock under which a wrap is stored, so none is stored under the former id
+     * afterwards; the files mock keeps its own key (`setRecoveryKey`) and
+     * skips a write under a former one.
      */
     /**
      * Mirrors PrivacyRoomControllerCommon.GetRecoveryKeyCoverage ->
@@ -1843,11 +1963,12 @@ export const recoveryKeyHandlers = (
       if (!key) return errorResponse(404, "The portal has no recovery key");
       // ReplaceAsync (../server at dc50717df0): even for the public key the portal has.
       if (key.state !== "active") return errorResponse(409, "The recovery key is disabled");
-      if (key.publicKey === body!.publicKey) return okResponse(ownersAnswer(key));
-      if (keyHasWraps) {
-        return errorResponse(409, "A file has a wrap for the recovery key");
-      }
-      return okResponse(ownersAnswer(issue(body!.publicKey as string)));
+      if (key.publicKey === body!.publicKey) return okResponse(adminsAnswer(key));
+      if (openChange()) return errorResponse(409, OPEN_CHANGE_MESSAGE);
+      retire(body!.phraseMayBeKnown === true);
+      formerHasWraps = keyHasWraps;
+      keyHasWraps = false;
+      return okResponse(adminsAnswer(issue(body!.publicKey as string)));
     }),
   ];
 };

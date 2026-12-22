@@ -580,6 +580,9 @@ describe("SDK shows nothing about the recovery key", () => {
       "getRecoveryKeyFileHeaders",
       "deleteRecoveryKeyWraps",
       "setRecoveryKeyVerified",
+      "setRecoveryKeyRoomWraps",
+      "deleteFormerRecoveryKeyWraps",
+      "getFormerRecoveryKeyUsers",
       "recovery-key-verify",
     ];
 

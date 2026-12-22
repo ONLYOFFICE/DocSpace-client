@@ -146,7 +146,13 @@ const send = async (method: "POST" | "PUT", body: KeyBody) => {
 
 /** The key as the mock stores it: the answers of the owner's calls add the flag. */
 const stored = (answer: unknown) => {
-  const { isRecoveryAdmin: _flag, ...key } = answer as Record<string, unknown>;
+  const {
+    isRecoveryAdmin: _flag,
+    deletionDelay: _delay,
+    formerKeys: _formerKeys,
+    formerKey: _formerKey,
+    ...key
+  } = answer as Record<string, unknown>;
   return key;
 };
 // Every creation and replacement carries the owner's password, as the
@@ -539,7 +545,9 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
       id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       publicKey: PUBLIC_KEY,
       state: "active",
+      createdOn: expect.stringMatching(/Z$/),
       isRecoveryAdmin: true,
+      deletionDelay: 604800,
     });
     expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(body.response));
   });
@@ -547,13 +555,8 @@ describe("privacyroom mock - POST /privacyroom/recoveryKey (CreateRecoveryKey)",
   it("Recovery key registered", async () => {
     const { body } = await create({ publicKey: PUBLIC_KEY });
 
-    // The id, the public key, the state and the owner's flag; no private key, file key or wrap.
-    expect(Object.keys(body.response!).sort()).toEqual([
-      "id",
-      "isRecoveryAdmin",
-      "publicKey",
-      "state",
-    ]);
+    // No private key, file key or wrap.
+    expect(Object.keys(body.response!).sort()).toEqual(["createdOn", "deletionDelay", "id", "isRecoveryAdmin", "publicKey", "state"]);
   });
 
   it("Key already exists (RecoveryKeyManager.StoreAsync, CustomHttpException 409)", async () => {
@@ -666,21 +669,38 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
       id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       publicKey: SECOND,
       state: "active",
+      createdOn: expect.stringMatching(/Z$/),
+      formerKeys: [{ id: first.id, phraseMayBeKnown: false }],
       isRecoveryAdmin: true,
+      deletionDelay: 604800,
     });
     expect(body.response!.id).not.toBe(first.id);
     expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(body.response));
   });
 
-  it("Key with wraps (CustomHttpException 409)", async () => {
+  it("Key with wraps", async () => {
     const first = await created();
     recoveryHandle.current!.setKeyHasWraps(true);
 
     const { status, body } = await send("PUT", { publicKey: SECOND });
 
+    expect(status).toBe(200);
+    expect(body.response).toMatchObject({
+      publicKey: SECOND,
+      formerKey: { id: first.id, publicKey: FIRST, changedOn: expect.stringMatching(/Z$/) },
+    });
+  });
+
+  it("Change not ended (CustomHttpException 409)", async () => {
+    await created();
+    recoveryHandle.current!.setKeyHasWraps(true);
+    const second = (await send("PUT", { publicKey: SECOND })).body.response!;
+
+    const { status, body } = await send("PUT", { publicKey: btoa("z".repeat(32)) });
+
     expect(status).toBe(409);
-    expect(body.error?.message).toBe("A file has a wrap for the recovery key");
-    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
+    expect(body.error?.message).toBe("A file has a wrap for the former recovery key");
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(second));
   });
 
   it("No key to replace (ItemNotFoundException)", async () => {
@@ -2894,7 +2914,12 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
     expect(settings()).toMatchObject({ state: "disabled", disabledBy: OWNER });
 
     recoveryHandle.current!.setCaller(BOB);
-    expect(settings()).toEqual({ id: keyId, publicKey: btoa("k".repeat(32)), state: "disabled" });
+    expect(settings()).toEqual({
+      id: keyId,
+      publicKey: btoa("k".repeat(32)),
+      state: "disabled",
+      createdOn: expect.stringMatching(/Z$/),
+    });
   });
 
   it("Order of the refusals", async () => {
@@ -2940,7 +2965,9 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
       id: keyId,
       publicKey: btoa("k".repeat(32)),
       state: "active",
+      createdOn: expect.stringMatching(/Z$/),
       isRecoveryAdmin: true,
+      deletionDelay: 604800,
     });
   });
 
@@ -3031,5 +3058,157 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
     expect(own.viewUrl).toBe(info.response.viewUrl);
     expect(refused).toHaveProperty("error");
     expect(refused).not.toHaveProperty("viewUrl");
+  });
+});
+
+describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.ReplaceAsync, DisableAsync, DeleteFormerWrapsAsync, RecoveryKeyMapper.MapKeyAsync, ../server at 734a416413)", () => {
+  const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
+  const ROOM_URL = `/rooms/${FILES_ROOM_ID}`;
+  const ADMIN = "c5c5c5c5-0000-4000-8000-000000000001";
+  const FIRST = btoa("k".repeat(32));
+  const SECOND = btoa("x".repeat(32));
+  let formerId = "";
+  let keyId = "";
+  const call = async (method: string, path: string, body?: unknown) => {
+    const res = await fetch(`${KEY_URL}${path}`, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    const text = await res.text();
+    return {
+      status: res.status,
+      body: (text ? JSON.parse(text) : {}) as {
+        response?: Record<string, unknown>;
+        error?: { message?: string; type?: string };
+      },
+    };
+  };
+  const replace = (publicKey: string, phraseMayBeKnown?: boolean) =>
+    call("PUT", "", withPassword({ publicKey, phraseMayBeKnown }));
+  const deleteFormer = (id: string) => call("DELETE", "/former", withPassword({ id }));
+  const settings = () => recoveryHandle.current!.getSettingsRecoveryKey();
+  const recipients = () => filesHandle.current!.getFile(751).fileKeys.map((k) => k.userId);
+
+  beforeEach(async () => {
+    formerId = (await call("POST", "", withPassword({ publicKey: FIRST }))).body.response!.id as string;
+    recoveryHandle.current!.setDocSpaceAdmin(ADMIN, true);
+    await call("PUT", "/admins", withPassword({ userIds: [ADMIN] }));
+    filesHandle.current!.setFiles([{ id: 751, title: "a.docx", encrypted: true }]);
+    filesHandle.current!.setFileKeys(751, [
+      { userId: CALLER, publicKeyId: `key-${CALLER}`, privateKeyEnc: "w" },
+      { userId: formerId, publicKeyId: formerId, privateKeyEnc: "r" },
+    ]);
+    keyId = (await replace(SECOND, true)).body.response!.id as string;
+  });
+
+  it("Key with wraps", async () => {
+    const rooms = (await call("GET", "/rooms")).body.response!.rooms as Array<Record<string, unknown>>;
+
+    expect(recipients()).toEqual([CALLER, formerId]);
+    expect(rooms.find((room) => room.roomId === FILES_ROOM_ID)).toMatchObject({ totalFiles: 1, uncoveredFiles: 1 });
+  });
+
+  it("Recovery administrator during a change", () => {
+    recoveryHandle.current!.setCaller(ADMIN);
+
+    expect(settings()).toEqual({
+      id: keyId,
+      publicKey: SECOND,
+      state: "active",
+      createdOn: expect.stringMatching(/Z$/),
+      formerKeys: [{ id: formerId, phraseMayBeKnown: true }],
+      formerKey: { id: formerId, publicKey: FIRST, changedOn: expect.stringMatching(/Z$/) },
+      isRecoveryAdmin: true,
+      deletionDelay: 604800,
+    });
+  });
+
+  it("Signed-in user", () => {
+    recoveryHandle.current!.setCaller(BOB);
+
+    expect(settings()).toEqual({
+      id: keyId,
+      publicKey: SECOND,
+      state: "active",
+      createdOn: expect.stringMatching(/Z$/),
+      formerKeys: [{ id: formerId, phraseMayBeKnown: true }],
+    });
+  });
+
+  it("Repeated request", async () => {
+    const { status, body } = await replace(SECOND, false);
+
+    expect(status).toBe(200);
+    expect(body.response).toMatchObject({ id: keyId, formerKeys: [{ id: formerId, phraseMayBeKnown: true }] });
+  });
+
+  it("Change of the key not ended", async () => {
+    const { status, body } = await call("PUT", "/disable", withPassword({ id: keyId }));
+
+    expect([status, body.error?.message]).toEqual([409, "A file has a wrap for the former recovery key"]);
+    expect(settings()?.state).toBe("active");
+  });
+
+  it("Deleted", async () => {
+    expect((await deleteFormer(formerId)).status).toBe(204);
+
+    expect(recipients()).toEqual([CALLER]);
+    expect(settings()).not.toHaveProperty("formerKey");
+    expect(settings()?.formerKeys).toEqual([{ id: formerId, phraseMayBeKnown: true }]);
+    expect(recoveryHandle.current!.getAnnouncements().at(-1)).toEqual({ id: keyId, state: "active" });
+    expect((await call("PUT", "/disable", withPassword({ id: keyId }))).status).toBe(200);
+  });
+
+  it("Answer lost", async () => {
+    const deletions = () =>
+      recoveryHandle.current!.getAudit().filter((e) => e.action === "RecoveryKeyFormerWrapsDeleted").length;
+    await deleteFormer(formerId);
+    const announced = recoveryHandle.current!.getAnnouncements().length;
+
+    expect((await deleteFormer(formerId)).status).toBe(204);
+
+    expect(deletions()).toBe(1);
+    expect(recoveryHandle.current!.getAnnouncements()).toHaveLength(announced);
+  });
+
+  it("Order of the refusals of the deletion", async () => {
+    recoveryHandle.current!.setCaller(ADMIN);
+    expect((await call("DELETE", "/former", {})).status).toBe(403);
+    recoveryHandle.current!.setCaller("user");
+    expect((await call("DELETE", "/former", { passwordHash: "wrong" })).status).toBe(400);
+    expect((await call("DELETE", "/former", { id: formerId })).status).toBe(400);
+    const wrong = await call("DELETE", "/former", { id: keyId, passwordHash: "wrong" });
+    expect([wrong.status, wrong.body.error?.type]).toEqual([403, PASSWORD_REFUSED_TYPE]);
+    expect((await deleteFormer(keyId)).status).toBe(409);
+    expect(recipients()).toEqual([CALLER, formerId]);
+  });
+
+  it("Deletion on a portal without a recovery key", async () => {
+    recoveryHandle.current!.reset();
+
+    expect((await deleteFormer(formerId)).status).toBe(404);
+  });
+
+  it("Key named in a read (RecoveryKeyManager.DemandServed)", async () => {
+    expect((await call("GET", `${ROOM_URL}/wraps?keyId=${keyId}`)).status).toBe(200);
+    expect((await call("GET", `${ROOM_URL}/wraps?keyId=${formerId}`)).status).toBe(404);
+    expect((await call("GET", `${ROOM_URL}/wraps?keyId=one`)).status).toBe(400);
+    expect((await call("POST", `${ROOM_URL}/headers`, { fileIds: [751], keyId })).status).toBe(200);
+    expect((await call("POST", `${ROOM_URL}/headers`, { fileIds: [751], keyId: formerId })).status).toBe(404);
+  });
+
+  it("Calls whose logic the server has not yet (CustomHttpException 501)", async () => {
+    const calls: Array<[string, string, unknown?]> = [
+      ["PUT", `${ROOM_URL}/wraps`, { id: keyId, wraps: [] }],
+      ["GET", "/former/users"],
+    ];
+    for (const [method, path, body] of calls) {
+      recoveryHandle.current!.setCaller(ADMIN);
+      expect((await call(method, path, body)).status).toBe(501);
+      recoveryHandle.current!.setCaller(BOB);
+      expect((await call(method, path, body)).status).toBe(403);
+    }
+    expect((await call("GET", "/former/users?count=101")).status).toBe(400);
   });
 });

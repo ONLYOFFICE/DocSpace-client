@@ -66,28 +66,28 @@ Read in the source at `69db4d2891` of the branch
 - `RecoveryKeyDto` carries no time of creation. The delay is
   `RecoveryKeyDeletionDelay`, from 1 minute to 365 days, 7 days by default.
 
-### Server as asked
+### Server shapes
 
-**Nothing in this table exists yet.** It is what the client needs, for the change of
-the same name in `../server`; names and shapes are the server team's to settle. Task
-2.1 replaces it with what the code has.
+Read in the source at `734a416413` of the same branch. The routes start with
+`privacyroom/recoveryKey` and are in `PrivacyRoomController`; the logic is in
+`RecoveryKeyManager`. "Shape only" answers 501 after the sign-in, the installation and
+the role: its logic lands with a later group of the server change.
 
-| What | Proposed form |
-|---|---|
-| Change of a key with entries | the present `PUT privacyroom/recoveryKey` with one more field, the mark that the words may be known; 409 only while entries of a former key are stored or the key is disabled |
-| Settings, for every signed-in user | in `RecoveryKeyDto`: the time of creation; the former keys as `{ id, mark }` |
-| Settings, for a recovery administrator | the former key whose entries are stored: id, public key, time of the change; the delay of the deletion |
-| Entries and headers of the former key | the present two routes of a room with the id of the key; for the former key only files without an entry for the current one |
-| Entries for the current key by an administrator | `PUT privacyroom/recoveryKey/rooms/{roomId}/wraps`, an item per file, an answer per item |
-| Deletion of the former entries | `DELETE privacyroom/recoveryKey/former`, `{ id, passwordHash }`, the owner alone, 204 |
-| Counts | the number of files resting on the former key only in the summary, in its rooms and in the rooms of the portal |
-| A file needs access | also when the only entry of the user names a former recovery key as its sender; the store decides again at the moment of the write |
-| People with such entries | `GET privacyroom/recoveryKey/former/users`, pages of `{ userId, files }` |
-| Refusal to disable | 409 while entries of a former key are stored |
+| What | Action and DTO | State |
+|---|---|---|
+| Change of a key with entries | `ReplaceRecoveryKey` (`PUT`), `ReplaceRecoveryKeyRequestDto { publicKey, passwordHash, phraseMayBeKnown }`; 409 while an entry of the key replaced before is stored or the key is disabled | works |
+| Settings, for every signed-in user | `RecoveryKeyDto.createdOn`, `formerKeys: FormerRecoveryKeyDto { id, phraseMayBeKnown }`, oldest first, the deleted ones included | works |
+| Settings, for a recovery administrator | `formerKey: RecoveryKeyChangeDto { id, publicKey, changedOn }` while the change is open; `deletionDelay` in seconds | works |
+| Refusal to disable | `DisableRecoveryKey` (`PUT disable`): 409 while the change is open | works |
+| Deletion of the former entries | `DeleteFormerRecoveryKeyWraps` (`DELETE former`), `{ id, passwordHash }`, the owner alone, 204; 409 for an id that is not the one of the key replaced last | works |
+| Entries and headers of the former key | `GetRecoveryKeyRoomWraps` with `keyId` in the query, `GetRecoveryKeyFileHeaders` with `keyId` in the body | the current id only, the former one is 404 |
+| Entries for the current key by an administrator | `SetRecoveryKeyRoomWraps` (`PUT rooms/{roomId}/wraps`), `{ id, wraps: [{ fileId, privateKeyEnc }] }`, 0 to 200 items, a file named once; `RecoveryAccessWrittenDto` per item | shape only |
+| Counts | `formerKeyFiles` in `RecoveryKeyCoverageDto`, its rooms and `RecoveryKeyRoomDto` | left out of the answers |
+| People with issued entries | `GetFormerRecoveryKeyUsers` (`GET former/users`), `afterUserId`, `count` from 1 to 100; `FormerRecoveryKeyUsersDto { users: [{ userId, files }], hasMore }` | shape only |
+| A file needs access | also when the only entry of the user names a former key as its sender; the store decides again at the moment of the write | not yet |
 
-The sender is written in clear in the 102 bytes of an entry, 16 bytes from offset
-38, as the maker of a version 3 wrap is. How the server finds such entries without
-reading every row is for the server team; the client only reads the answer.
+The mocks follow the state column. Groups 5 and 6 bring the rest when the server names
+the commit of its logic.
 
 ### Settled with the server team
 

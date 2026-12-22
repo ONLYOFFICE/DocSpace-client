@@ -244,6 +244,9 @@ export function handleUploadAndOptionalConversionImpl(
         createNewIfExist,
         isUploadAction: true,
         files: uploadData.conversionFiles,
+        // The dialog says the other files keep their formats (a PDF, a docx).
+        hasFilesWithoutConversion:
+          newUploadData.newFilesWithoutConversion.length > 0,
       });
     }
   }

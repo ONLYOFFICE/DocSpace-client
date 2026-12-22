@@ -42,7 +42,7 @@ vi.mock("SRC_DIR/components/plugins/PluginWrappedComponent", () => ({
   default: () => <p data-testid="widget">widget</p>,
 }));
 
-import ArticleWidgetSlot from "../ArticleWidgetSlot";
+import PluginArticleWidgetSlot from "../PluginArticleWidgetSlot";
 import type { IArticleWidgetItemClient } from "SRC_DIR/helpers/plugins/types";
 
 const item = (icon?: string): IArticleWidgetItemClient => ({
@@ -65,12 +65,12 @@ const GoElsewhere = () => {
 const renderSlot = (slotItem: IArticleWidgetItemClient, showText: boolean) =>
   render(
     <MemoryRouter initialEntries={["/rooms/shared"]}>
-      <ArticleWidgetSlot item={slotItem} showText={showText} />
+      <PluginArticleWidgetSlot item={slotItem} showText={showText} />
       <GoElsewhere />
     </MemoryRouter>,
   );
 
-describe("ArticleWidgetSlot", () => {
+describe("PluginArticleWidgetSlot", () => {
   it("renders the widget in the expanded sidebar", () => {
     renderSlot(item(), true);
 

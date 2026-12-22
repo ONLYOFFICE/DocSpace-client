@@ -86,6 +86,11 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:99-314` | E2E-CONFIRMED |
 | Widget placement, first by name, filters, sections, collapsed sidebar, phone | `article-widget.spec.ts:181-421` | E2E-CONFIRMED |
 | An item or widget that names no section: Files, Accounts and Settings, not Developer Tools | `article-navigation.spec.ts:403`; `article-widget.spec.ts:299`; `helpers/navigation.test.ts:50, 57` | E2E-CONFIRMED |
+| **Navigation sub-items** | | |
+| One level deep in the item's sub-menu in the plugin's order, after an update too, own page, marked when open, only in the item's sections, hidden with their item (scenario); an entry that is not an item or has no key skipped | `article-navigation.spec.ts:581, 603, 616, 632`; `packages/client/src/components/AppsSidebar/PluginArticleNavigation/__tests__/pluginNavItems.test.ts:72, 92, 104, 115, 128, 142`; `packages/client/src/store/__tests__/PluginStore.navigationSubItems.test.ts:109, 131, 153, 163, 175, 188, 199, 214, 267` | E2E-CONFIRMED |
+| A sub-item that repeats the key of its item (scenario), of another item or of an earlier sub-item left out | `packages/client/src/store/__tests__/PluginStore.navigationSubItems.test.ts:227, 240, 254` | UNIT-CONFIRMED |
+| A sub-item's card on the Developer Tools overview opens its page | `article-navigation.spec.ts:647` | E2E-CONFIRMED |
+| A sub-item's card on the Home page: the cards are built from every listed item, sub-items included | `packages/client/src/pages/Dashboard/hooks/usePluginModuleItems.tsx:53` | CODE-ONLY |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |

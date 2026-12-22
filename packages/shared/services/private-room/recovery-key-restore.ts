@@ -36,6 +36,7 @@
 import {
   getRecoveryFiles,
   getRecoveryRooms,
+  getRecoveryUserKeys,
   getRecoveryWraps,
   setRecoveryAccess,
 } from "../../api/privacy";
@@ -58,7 +59,7 @@ export type RestoreRoomProgress = TRecoveryRoom & {
   badEntries: number;
   /** Returned files whose header gave no name to compare the key with. */
   unchecked: number;
-  /** The headers of the room could not be read, so some of its files were not tried. */
+  /** A request for the room failed, so some of its files were not tried. */
   unfinished: boolean;
 };
 
@@ -71,8 +72,84 @@ const notStarted = (room: TRecoveryRoom): RestoreRoomProgress => ({
   unfinished: false,
 });
 
+/** Returns the files of one room, adding to its counts batch by batch; stops when the session closes. */
+async function restoreRoom(params: {
+  session: RecoverySession;
+  userId: string;
+  userKey: Pick<TRecoveryUserKey, "id" | "publicKey">;
+  room: RestoreRoomProgress;
+  report: () => void;
+}) {
+  const { session, userId, userKey, room, report } = params;
+  const recipient = {
+    userId,
+    publicKey: userKey.publicKey,
+    publicKeyId: userKey.id,
+  };
+  let afterFileId = 0;
+  let hasMore = true;
+  while (hasMore) {
+    if (!session.isOpen) return;
+    const files = await getRecoveryFiles(userId, room.roomId, afterFileId, FILES_PAGE);
+    hasMore = files.hasMore && files.fileIds.length > 0;
+    afterFileId = files.fileIds[files.fileIds.length - 1] ?? afterFileId;
+
+    for (let i = 0; i < files.fileIds.length; i += BATCH) {
+      if (!session.isOpen) return;
+      const batch = files.fileIds.slice(i, i + BATCH);
+      const wraps = await getRecoveryWraps(userId, room.roomId, batch);
+      if (!session.isOpen) return;
+      const headers = await readRecoveryHeaders(
+        room.roomId,
+        wraps.map((wrap) => wrap.fileId),
+      );
+      const items: TRecoveryAccessItem[] = [];
+      const unchecked = new Set<number>();
+      let badEntries = 0;
+      for (const wrap of wraps) {
+        try {
+          const { check, entries } = await session.issue({
+            fileId: wrap.fileId,
+            wrapped: wrap.privateKeyEnc,
+            header: headers.get(wrap.fileId),
+            recipients: [recipient],
+          });
+          if (check === "bad") {
+            badEntries += 1;
+            continue;
+          }
+          if (check === "unchecked") unchecked.add(wrap.fileId);
+          items.push({
+            fileId: wrap.fileId,
+            publicKeyId: userKey.id,
+            privateKeyEnc: entries[0].privateKeyEnc,
+          });
+        } catch {
+          if (!session.isOpen) return;
+        }
+      }
+
+      let returned = 0;
+      if (items.length > 0) {
+        if (!session.isOpen) return;
+        const written = await setRecoveryAccess(userId, room.roomId, items);
+        const accepted = written.filter(
+          (item) => !item.error || item.error.statusCode === 409,
+        );
+        returned = accepted.length;
+        room.unchecked += accepted.filter((item) => unchecked.has(item.fileId)).length;
+      }
+      room.returned += returned;
+      room.badEntries += badEntries;
+      room.notReturned += batch.length - returned - badEntries;
+      report();
+    }
+  }
+}
+
 // Spec: private-rooms/encryption-core, "Access is returned to a user from the organization's entries"
 // With `room`, the hand-out of "File keys are handed to a member the organization added": that room only.
+// Rejects when the recovery cannot go on at all; the counts so far were given to `onProgress`.
 export async function restoreUserAccess(params: {
   session: RecoverySession;
   userId: string;
@@ -81,88 +158,27 @@ export async function restoreUserAccess(params: {
   onProgress?: (rooms: RestoreRoomProgress[]) => void;
 }): Promise<RestoreRoomProgress[]> {
   const { session, userId, userKey, room: onlyRoom, onProgress } = params;
-  const recipient = {
-    userId,
-    publicKey: userKey.publicKey,
-    publicKeyId: userKey.id,
-  };
 
-  const rooms: RestoreRoomProgress[] = onlyRoom
-    ? [notStarted(onlyRoom)]
-    : [];
+  const rooms: RestoreRoomProgress[] = onlyRoom ? [notStarted(onlyRoom)] : [];
   for (let startIndex = 0; !onlyRoom && session.isOpen; startIndex += ROOMS_PAGE) {
     const page = (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
     rooms.push(...page.map(notStarted));
     if (page.length < ROOMS_PAGE) break;
   }
-  onProgress?.(rooms.map((room) => ({ ...room })));
+  const report = () => onProgress?.(rooms.map((room) => ({ ...room })));
+  report();
 
   for (const room of rooms) {
-    let afterFileId = 0;
-    let hasMore = true;
-    while (hasMore && !room.unfinished) {
+    if (!session.isOpen) return rooms;
+    try {
+      await restoreRoom({ session, userId, userKey, room, report });
+    } catch {
       if (!session.isOpen) return rooms;
-      const files = await getRecoveryFiles(userId, room.roomId, afterFileId, FILES_PAGE);
-      hasMore = files.hasMore && files.fileIds.length > 0;
-      afterFileId = files.fileIds[files.fileIds.length - 1] ?? afterFileId;
-
-      for (let i = 0; i < files.fileIds.length; i += BATCH) {
-        if (!session.isOpen) return rooms;
-        const batch = files.fileIds.slice(i, i + BATCH);
-        const wraps = await getRecoveryWraps(userId, room.roomId, batch);
-        if (!session.isOpen) return rooms;
-        let headers: Map<number, Uint8Array>;
-        try {
-          headers = await readRecoveryHeaders(
-            room.roomId,
-            wraps.map((wrap) => wrap.fileId),
-          );
-        } catch {
-          room.unfinished = true;
-          onProgress?.(rooms.map((r) => ({ ...r })));
-          break;
-        }
-        const items: TRecoveryAccessItem[] = [];
-        const unchecked = new Set<number>();
-        let badEntries = 0;
-        for (const wrap of wraps) {
-          try {
-            const { check, entries } = await session.issue({
-              fileId: wrap.fileId,
-              wrapped: wrap.privateKeyEnc,
-              header: headers.get(wrap.fileId),
-              recipients: [recipient],
-            });
-            if (check === "bad") {
-              badEntries += 1;
-              continue;
-            }
-            if (check === "unchecked") unchecked.add(wrap.fileId);
-            items.push({
-              fileId: wrap.fileId,
-              publicKeyId: userKey.id,
-              privateKeyEnc: entries[0].privateKeyEnc,
-            });
-          } catch {
-            if (!session.isOpen) return rooms;
-          }
-        }
-
-        let returned = 0;
-        if (items.length > 0) {
-          if (!session.isOpen) return rooms;
-          const written = await setRecoveryAccess(userId, room.roomId, items);
-          const accepted = written.filter(
-            (item) => !item.error || item.error.statusCode === 409,
-          );
-          returned = accepted.length;
-          room.unchecked += accepted.filter((item) => unchecked.has(item.fileId)).length;
-        }
-        room.returned += returned;
-        room.badEntries += badEntries;
-        room.notReturned += batch.length - returned - badEntries;
-        onProgress?.(rooms.map((r) => ({ ...r })));
-      }
+      room.unfinished = true;
+      report();
+      // The refusal of a room has the status of the refusal of the key. This request asks for
+      // no room: it fails, and ends the recovery, when the key is gone or the server is.
+      await getRecoveryUserKeys(userId);
     }
   }
   return rooms;

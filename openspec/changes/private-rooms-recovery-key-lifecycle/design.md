@@ -120,6 +120,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | RequestAccessAgain | Request access again |
 | RequestAccessAgainText | Your stored key for this file will be removed so that access can be given again. Another device of yours may still open the file. |
 | RestoreAccessNoUserKey | This user has not set up a new encryption key yet. |
+| RestoreAccessRecoverable | {{count}} files can be returned. |
 | RestoreAccessNotPrepared | {{count}} files are not prepared for recovery and cannot be returned. |
 | RestoreAccessBadEntries | {{count}} files have a damaged stored key. |
 | RestoreAccessUnchecked | {{count}} files were returned without a check. |

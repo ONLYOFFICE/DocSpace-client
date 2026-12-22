@@ -27,9 +27,17 @@ const server = vi.hoisted(() => ({
   contentKeys: new Map<number, Uint8Array>(),
   withoutHeader: new Set<number>(),
   headersFailIn: null as number | null,
+  refusedRoom: null as number | null,
+  /** The key was disabled, or the server cannot be reached: every request fails. */
+  gone: false,
 }));
 
 vi.mock("../../../api/privacy", () => ({
+  getRecoveryUserKeys: async () => {
+    server.requests.push("keys");
+    if (server.gone) throw new Error("404");
+    return [];
+  },
   getRecoveryRooms: async (_userId: string, startIndex: number, count: number) => {
     server.requests.push("rooms");
     const rooms = Array.from(server.rooms)
@@ -49,6 +57,7 @@ vi.mock("../../../api/privacy", () => ({
     count: number,
   ) => {
     server.requests.push(`files ${roomId} ${afterFileId}`);
+    if (server.gone || server.refusedRoom === roomId) throw new Error("403");
     const ids = Array.from(server.rooms.get(roomId)!.keys())
       .filter((id) => id > afterFileId)
       .sort((a, b) => a - b);
@@ -157,6 +166,8 @@ beforeEach(async () => {
   server.contentKeys.clear();
   server.withoutHeader.clear();
   server.headersFailIn = null;
+  server.refusedRoom = null;
+  server.gone = false;
   deks.clear();
 });
 
@@ -329,6 +340,45 @@ describe("Access is returned to a user from the organization's entries", () => {
     expect(rooms[0]).toMatchObject({ returned: 0, notReturned: 0, badEntries: 0, unfinished: true });
     expect(rooms[1]).toMatchObject({ returned: 1, unfinished: false });
     expect(Array.from(server.stored.keys())).toEqual([500]);
+  });
+
+  it("One room fails", async () => {
+    await addFiles(1, [1]);
+    await addFiles(2, [500]);
+    await addFiles(3, [900]);
+    server.refusedRoom = 2;
+
+    const rooms = await restore();
+
+    expect(rooms.map((room) => [room.roomId, room.returned, room.unfinished])).toEqual([
+      [1, 1, false],
+      [2, 0, true],
+      [3, 1, false],
+    ]);
+  });
+
+  it("Broken off: the key is gone in the middle of a recovery", async () => {
+    await addFiles(1, [1]);
+    await addFiles(2, [500]);
+    await addFiles(3, [900]);
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const progress: number[] = [];
+
+    await expect(
+      restoreUserAccess({
+        session,
+        userId: USER_ID,
+        userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+        onProgress: (rooms) => {
+          progress.push(rooms.reduce((sum, room) => sum + room.returned, 0));
+          if (server.stored.size === 1) server.gone = true;
+        },
+      }),
+    ).rejects.toThrow();
+    session.close();
+
+    expect(progress.at(-1)).toBe(1);
+    expect(server.requests.slice(-2)).toEqual(["files 2 0", "keys"]);
   });
 
   it("Nothing kept in the browser", async () => {

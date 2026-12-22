@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React from "react";
+import React, { useRef } from "react";
 import { inject, observer } from "mobx-react";
 
 import { unlinkTfaApp } from "@docspace/shared/api/settings";
@@ -81,6 +81,11 @@ const Dialogs = ({
   restoreAccessDialogVisible,
   activeRecoveryKey,
 }) => {
+  // A recovery that was opened keeps its key, so that it can say how it ended when the key is disabled.
+  const restoreKey = useRef(null);
+  if (!restoreAccessDialogVisible) restoreKey.current = null;
+  else if (!restoreKey.current) restoreKey.current = activeRecoveryKey;
+
   return (
     <>
       {changeEmailVisible ? (
@@ -169,12 +174,12 @@ const Dialogs = ({
         />
       ) : null}
 
-      {restoreAccessDialogVisible && activeRecoveryKey ? (
+      {restoreAccessDialogVisible && restoreKey.current ? (
         <RestoreAccessDialog
           visible={restoreAccessDialogVisible}
           onClose={closeDialogs}
           user={data}
-          published={activeRecoveryKey}
+          published={restoreKey.current}
         />
       ) : null}
     </>

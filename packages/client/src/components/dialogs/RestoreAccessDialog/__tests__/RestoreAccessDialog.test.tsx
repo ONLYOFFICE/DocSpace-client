@@ -2,6 +2,12 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (key: string, options?: Record<string, unknown>) =>
+      options && key !== "Common:RestoreAccessDescription" ? `${key} ${JSON.stringify(options)}` : key,
+  }),
+}));
 vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryUserKeys: vi.fn(),
   getRecoveryRooms: vi.fn(),
@@ -90,6 +96,7 @@ const fakeSession = () => {
 
 let session: ReturnType<typeof fakeSession>;
 let finish: () => void;
+let breakOff: () => void;
 let progress: (rooms: RestoreRoomProgress[]) => void;
 
 beforeEach(() => {
@@ -99,7 +106,8 @@ beforeEach(() => {
   vi.mocked(openRecoverySession).mockResolvedValue(session);
   vi.mocked(restoreUserAccess).mockImplementation(
     ({ onProgress }) =>
-      new Promise((resolve) => {
+      new Promise((resolve, reject) => {
+        breakOff = () => reject(new Error("404"));
         progress = (rooms) => onProgress?.(rooms);
         finish = () => resolve([]);
       }),
@@ -209,6 +217,35 @@ describe("The recovery dialog shows the fingerprint of the user's active key bef
     expect(screen.queryByTestId("restore_access_continue")).not.toBeInTheDocument();
   });
 
+  it("User without a key", async () => {
+    vi.mocked(getRecoveryUserKeys).mockResolvedValue([]);
+    renderDialog();
+
+    expect(await screen.findByText("Common:RestoreAccessNoUserKey")).toBeInTheDocument();
+    expect(screen.queryByText("Common:RestoreAccessNothing")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("restore_access_continue")).not.toBeInTheDocument();
+  });
+
+  it("Files that cannot be returned", async () => {
+    vi.mocked(getRecoveryRooms)
+      .mockResolvedValueOnce({
+        rooms: Array.from({ length: 100 }, (_, i) => ({ ...room(0), roomId: i + 1 })),
+      })
+      .mockResolvedValueOnce({ rooms: [{ ...room(0), roomId: 101, filesToRecover: 5, recoverableFiles: 1 }] });
+    renderDialog();
+    await screen.findByTestId("restore_access_key");
+
+    expect(screen.getByText('Common:RestoreAccessRecoverable {"count":301}')).toBeInTheDocument();
+    expect(screen.getByText('Common:RestoreAccessNotPrepared {"count":4}')).toBeInTheDocument();
+  });
+
+  it("Every file prepared: nothing is said of files that cannot be returned", async () => {
+    renderDialog();
+    await screen.findByTestId("restore_access_key");
+
+    expect(screen.queryByText(/RestoreAccessNotPrepared/)).not.toBeInTheDocument();
+  });
+
   it("Nothing to return: rooms listed with no entry of the key", async () => {
     vi.mocked(getRecoveryRooms)
       .mockResolvedValueOnce({
@@ -295,8 +332,10 @@ describe("A running recovery shows that the key is in memory and can be stopped"
       "Common:RestoreAccessLeft",
     );
     expect(session.isOpen).toBe(false);
-    expect(screen.queryByText("Common:RestoreAccessBadEntries")).not.toBeInTheDocument();
-    expect(screen.queryByText("Common:RestoreAccessUnchecked")).not.toBeInTheDocument();
+    const end = screen.getByTestId("restore_access_end");
+    expect(end).toHaveTextContent('Common:RestoreAccessDone {"count":2}');
+    expect(end).not.toHaveTextContent("Common:RestoreAccessBadEntries");
+    expect(end).not.toHaveTextContent("Common:RestoreAccessUnchecked");
   });
 
   it("Ended: files with a bad entry and files not checked", async () => {
@@ -304,9 +343,37 @@ describe("A running recovery shows that the key is in memory and can be stopped"
     act(() => progress([{ ...room(2), badEntries: 1, unchecked: 2 }]));
     await act(async () => finish());
 
-    expect(screen.getByText("Common:RestoreAccessBadEntries")).toBeInTheDocument();
-    expect(screen.getByText("Common:RestoreAccessUnchecked")).toBeInTheDocument();
-    expect(screen.queryByText("Common:RestoreAccessLeft")).not.toBeInTheDocument();
+    const end = screen.getByTestId("restore_access_end");
+    expect(end).toHaveTextContent('Common:RestoreAccessBadEntries {"count":1}');
+    expect(end).toHaveTextContent('Common:RestoreAccessUnchecked {"count":2}');
+    expect(end).not.toHaveTextContent("Common:RestoreAccessLeft");
+  });
+
+  it("Ended with rooms left", async () => {
+    await startRecovery();
+    act(() =>
+      progress([
+        room(2),
+        { ...room(0), roomId: 2, title: "Second", unfinished: true },
+        { ...room(1), roomId: 3, title: "Third", unfinished: true },
+      ]),
+    );
+    await act(async () => finish());
+
+    const end = screen.getByTestId("restore_access_end");
+    expect(end).toHaveTextContent('Common:RestoreAccessRoomsLeft {"rooms":"Second, Third"}');
+    expect(end).not.toHaveTextContent("Common:RestoreAccessDone");
+  });
+
+  it("Broken off", async () => {
+    await startRecovery();
+    act(() => progress([room(2)]));
+    await act(async () => breakOff());
+
+    const end = screen.getByTestId("restore_access_end");
+    expect(end).toHaveTextContent('Common:RestoreAccessInterrupted {"count":2}');
+    expect(end).not.toHaveTextContent("Common:RestoreAccessDone");
+    expect(session.isOpen).toBe(false);
   });
 
   it("Started again", async () => {

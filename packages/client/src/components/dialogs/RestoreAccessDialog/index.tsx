@@ -68,13 +68,18 @@ type UserKey = { id: string; publicKey: string; fingerprint: string };
 
 const ROOMS_PAGE = 100;
 
+type FileCounts = { recoverable: number; notPrepared: number };
+
 // The rooms listed are those with a file to recover; only an entry of the key makes one returnable.
-async function hasReturnableFiles(userId: string, room?: TRecoveryRoom) {
-  if (room) return room.recoverableFiles > 0;
+async function countFiles(userId: string, room?: TRecoveryRoom): Promise<FileCounts> {
+  const counts = { recoverable: 0, notPrepared: 0 };
   for (let startIndex = 0; ; startIndex += ROOMS_PAGE) {
-    const { rooms } = await getRecoveryRooms(userId, startIndex, ROOMS_PAGE);
-    if (rooms.some((listed) => listed.recoverableFiles > 0)) return true;
-    if (rooms.length < ROOMS_PAGE) return false;
+    const rooms = room ? [room] : (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
+    for (const { filesToRecover, recoverableFiles } of rooms) {
+      counts.recoverable += recoverableFiles;
+      counts.notPrepared += filesToRecover - recoverableFiles;
+    }
+    if (rooms.length < ROOMS_PAGE) return counts;
   }
 }
 
@@ -94,12 +99,12 @@ const RestoreAccessDialog = ({
 }) => {
   const { t } = useTranslation(["Common"]);
   const [keys, setKeys] = useState<UserKey[] | null>(null);
-  const [hasFiles, setHasFiles] = useState(false);
+  const [files, setFiles] = useState<FileCounts>({ recoverable: 0, notPrepared: 0 });
   const [step, setStep] = useState<"keys" | "words" | "run">("keys");
   const [wordsError, setWordsError] = useState<string | null>(null);
   const [rooms, setRooms] = useState<RestoreRoomProgress[]>([]);
   const [inMemory, setInMemory] = useState(false);
-  const [ended, setEnded] = useState(false);
+  const [outcome, setOutcome] = useState<"ended" | "interrupted" | null>(null);
   const [compared, setCompared] = useState(false);
   const session = useRef<RecoverySession | null>(null);
   const unmounted = useRef(false);
@@ -117,15 +122,15 @@ const RestoreAccessDialog = ({
 
   useEffect(() => {
     let live = true;
-    Promise.all([getRecoveryUserKeys(user.id), hasReturnableFiles(user.id, room)])
-      .then(async ([userKeys, returnable]) => {
+    Promise.all([getRecoveryUserKeys(user.id), countFiles(user.id, room)])
+      .then(async ([userKeys, counts]) => {
         const active = selectUserKey(userKeys);
         const withFingerprint = active
           ? [{ ...active, fingerprint: await getPublicKeyFingerprint(active.publicKey) }]
           : [];
         if (!live) return;
         setKeys(withFingerprint);
-        setHasFiles(returnable);
+        setFiles(counts);
       })
       .catch((error) => {
         if (live) toastr.error(error);
@@ -164,11 +169,11 @@ const RestoreAccessDialog = ({
         room,
         onProgress: setRooms,
       });
-    } catch (error) {
-      toastr.error(error as string);
+      setOutcome("ended");
+    } catch {
+      setOutcome("interrupted");
     } finally {
       opened.close();
-      setEnded(true);
     }
   };
 
@@ -186,12 +191,17 @@ const RestoreAccessDialog = ({
       />
     );
 
-  const canStart = !!keys?.length && hasFiles;
+  const canStart = !!keys?.length && files.recoverable > 0;
   const total = rooms.reduce((sum, room) => sum + room.recoverableFiles, 0);
   const returned = rooms.reduce((sum, room) => sum + room.returned, 0);
   const left = rooms.reduce((sum, room) => sum + room.notReturned, 0);
   const badEntries = rooms.reduce((sum, room) => sum + room.badEntries, 0);
   const unchecked = rooms.reduce((sum, room) => sum + room.unchecked, 0);
+  const unfinished = rooms.filter((listed) => listed.unfinished);
+  const notPrepared =
+    files.notPrepared > 0 ? (
+      <Text as="p">{t("Common:RestoreAccessNotPrepared", { count: files.notPrepared })}</Text>
+    ) : null;
 
   return (
     <ModalDialog
@@ -215,6 +225,8 @@ const RestoreAccessDialog = ({
                       userName: user.displayName,
                     })}
               </Text>
+              <Text as="p">{t("Common:RestoreAccessRecoverable", { count: files.recoverable })}</Text>
+              {notPrepared}
               <Text as="p">{t("Common:RestoreAccessKeyText")}</Text>
               {keys.map((key) => (
                 <Text
@@ -233,8 +245,13 @@ const RestoreAccessDialog = ({
                 dataTestId="restore_access_fingerprint_compared"
               />
             </>
+          ) : keys.length === 0 ? (
+            <Text as="p">{t("Common:RestoreAccessNoUserKey")}</Text>
           ) : (
-            <Text as="p">{t("Common:RestoreAccessNothing")}</Text>
+            <>
+              <Text as="p">{t("Common:RestoreAccessNothing")}</Text>
+              {notPrepared}
+            </>
           )
         ) : null}
         {step === "run" ? (
@@ -247,12 +264,18 @@ const RestoreAccessDialog = ({
                 {t("Common:RestoreAccessKeyInMemory")}
               </Text>
             ) : null}
-            {ended ? (
+            {outcome ? (
               <div role="status" data-testid="restore_access_end">
                 <Text as="p">
-                  {room
-                    ? t("Common:OrganizationKeyRoomHandOutDone", { count: returned })
-                    : t("Common:RestoreAccessDone", { count: returned })}
+                  {outcome === "interrupted"
+                    ? t("Common:RestoreAccessInterrupted", { count: returned })
+                    : unfinished.length > 0
+                      ? t("Common:RestoreAccessRoomsLeft", {
+                          rooms: unfinished.map((listed) => listed.title).join(", "),
+                        })
+                      : room
+                        ? t("Common:OrganizationKeyRoomHandOutDone", { count: returned })
+                        : t("Common:RestoreAccessDone", { count: returned })}
                 </Text>
                 {left > 0 ? (
                   <Text as="p">

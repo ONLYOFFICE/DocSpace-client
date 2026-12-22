@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Opětovné připojení úložiště",
   "RecoverDescribeYourProblemPlaceholder": "Popište svůj problém",
   "RecoverTitle": "Obnovení přístupu",
+  "RecoveryKeyCreatedOn": "Vytvořeno dne {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Na novém zařízení porovnejte otisk a datum se svým správcem mimo tento web.",
   "RecoveryFileNotSelected": "Chyba při obnově. Soubor pro obnovení nebyl vybrán.",
   "RecoveryKitFooter": "Vygenerováno na vašem zařízení. Tento dokument nebyl nikdy odeslán na servery {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Na libovolném zařízení otevřete nastavení šifrovacích klíčů, zvolte „{{action}}“ a zadejte těchto {{wordCount}} slov v pořadí.",

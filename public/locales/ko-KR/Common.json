@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "스토리지 다시 연결",
   "RecoverDescribeYourProblemPlaceholder": "겪고 계신 문제를 설명해주세요",
   "RecoverTitle": "액세스 복원",
+  "RecoveryKeyCreatedOn": "생성일: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "새 기기에서는 이 사이트가 아닌 다른 방법으로 관리자와 지문 및 날짜를 비교하세요.",
   "RecoveryFileNotSelected": "복원 오류입니다. 복원 파일이 선택되지 않았습니다",
   "RecoveryKitFooter": "사용자의 기기에서 생성되었습니다. 이 문서는 {{organizationName}} {{productName}} 서버로 전송된 적이 없습니다.",
   "RecoveryKitHowText": "아무 기기에서나 암호화 키 설정을 열고 “{{action}}”을(를) 선택한 다음, 이 {{wordCount}}개의 단어를 순서대로 입력하세요.",

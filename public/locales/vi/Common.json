@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Kết nối lại bộ nhớ",
   "RecoverDescribeYourProblemPlaceholder": "Mô tả vấn đề của bạn",
   "RecoverTitle": "Khôi phục truy cập",
+  "RecoveryKeyCreatedOn": "Tạo vào {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Trên thiết bị mới, hãy so sánh dấu vân tay và ngày với quản trị viên của bạn bên ngoài trang web này.",
   "RecoveryFileNotSelected": "Lỗi khôi phục. Tập tin khôi phục không được chọn.",
   "RecoveryKitFooter": "Được tạo trên thiết bị của bạn. Tài liệu này chưa bao giờ được gửi đến máy chủ của {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Trên bất kỳ thiết bị nào, hãy mở cài đặt khóa mã hóa, chọn “{{action}}” và nhập {{wordCount}} từ này theo đúng thứ tự.",

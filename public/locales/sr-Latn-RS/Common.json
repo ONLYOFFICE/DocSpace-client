@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Ponovo poveži skladište",
   "RecoverDescribeYourProblemPlaceholder": "Opiši svoj problem",
   "RecoverTitle": "Oporavak pristupa",
+  "RecoveryKeyCreatedOn": "Kreirano: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Na novom uređaju uporedite otisak i datum sa svojim administratorom van ovog sajta.",
   "RecoveryFileNotSelected": "Greška pri oporavku. Datoteka za oporavak nije odabrana.",
   "RecoveryKitFooter": "Napravljeno na vašem uređaju. Ovaj dokument nikada nije poslat na servere {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Na bilo kom uređaju otvorite podešavanja ključeva za šifrovanje, izaberite „{{action}}“ i unesite ove {{wordCount}} reči redom.",

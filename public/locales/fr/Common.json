@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Reconnecter le stockage",
   "RecoverDescribeYourProblemPlaceholder": "Décrivez votre problème",
   "RecoverTitle": "Récupération d'accès",
+  "RecoveryKeyCreatedOn": "Créée le {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Sur un nouvel appareil, comparez l'empreinte et la date avec votre administrateur en dehors de ce site.",
   "RecoveryFileNotSelected": "Erreur de récupération. Fichier de récupération non sélectionné.",
   "RecoveryKitFooter": "Généré sur votre appareil. Ce document n'a jamais été envoyé aux serveurs de {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Sur n'importe quel appareil, ouvrez les paramètres des clés de chiffrement, choisissez « {{action}} », puis saisissez ces {{wordCount}} mots dans l'ordre.",

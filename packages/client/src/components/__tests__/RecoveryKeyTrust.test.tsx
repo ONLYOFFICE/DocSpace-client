@@ -346,6 +346,33 @@ describe("Recovery-key change dialog", () => {
     ).toBeNull();
   });
 
+  it("The date of the new key next to its fingerprint", async () => {
+    await pinnedBefore("none");
+    const settingsKey = { ...NEW_KEY, state: "active", createdOn: "2026-12-01T10:00:00.0000000Z" };
+    const view = render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={NEW_KEY}
+        settingsKey={settingsKey}
+        userId={USER_ID}
+        isPrivateSection
+      />,
+    );
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+    expect(screen.getByText("Common:RecoveryKeyCreatedOn")).toBeVisible();
+
+    // Server that names no date.
+    view.rerender(
+      <RecoveryKeyTrust
+        activeRecoveryKey={NEW_KEY}
+        settingsKey={{ ...NEW_KEY, state: "active" }}
+        userId={USER_ID}
+        isPrivateSection
+      />,
+    );
+    expect(changeDialog()).not.toBeNull();
+    expect(screen.queryByText("Common:RecoveryKeyCreatedOn")).toBeNull();
+  });
+
   it("User who did not allow existing files", async () => {
     await pinnedBefore("declined");
     renderChanged();
@@ -707,12 +734,20 @@ describe("An issued file on a device without a confirmed pin is settled in one d
   });
 
   it("Disabled key", async () => {
-    render(<RecoveryKeyTrust disabledRecoveryKey={KEY} userId={USER_ID} isPrivateSection />);
+    render(
+      <RecoveryKeyTrust
+        disabledRecoveryKey={KEY}
+        settingsKey={{ ...KEY, state: "disabled", createdOn: "2026-12-01T10:00:00.0000000Z" }}
+        userId={USER_ID}
+        isPrivateSection
+      />,
+    );
     await waitFor(() => expect(getTrustState().outcome).toBe("trusted"));
     expect(notices()).toEqual([]);
     expect(screen.queryAllByRole("dialog")).toHaveLength(0);
 
     const answer = resolveOrganizationKey(KEY.id);
+    expect(await screen.findByText("Common:RecoveryKeyCreatedOn")).toBeVisible();
     await userEvent.click(
       await screen.findByRole("button", { name: "Common:RecoveryKeyIssuedFileAccept" }),
     );

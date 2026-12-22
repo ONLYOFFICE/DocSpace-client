@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Reconectați spaţiu de stocare",
   "RecoverDescribeYourProblemPlaceholder": "Descrieți problema",
   "RecoverTitle": "Restabilirea accesului",
+  "RecoveryKeyCreatedOn": "Creată la {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Pe un dispozitiv nou, comparați amprenta digitală și data cu administratorul dvs. în afara acestui site.",
   "RecoveryFileNotSelected": "Eroare la recuperarea. Fișierul de recuperare nu a fost selectat.",
   "RecoveryKitFooter": "Generat pe dispozitivul dvs. Acest document nu a fost trimis niciodată către serverele {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Pe orice dispozitiv, deschideți setările cheilor de criptare, alegeți „{{action}}” și introduceți aceste {{wordCount}} cuvinte în ordine.",

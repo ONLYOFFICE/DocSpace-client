@@ -2259,6 +2259,8 @@
   "RecoveryKeyCoverageTitle": "Allow recovery of your files?",
   "RecoveryKeyCoverageDescription": "Your organization uses a recovery key for encrypted rooms. If you allow it, the files that are already in your encrypted rooms, including those created before today, can be opened by whoever holds that key.",
   "RecoveryKeyFingerprint": "Recovery key fingerprint",
+  "RecoveryKeyCreatedOn": "Created on {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "On a new device, compare the fingerprint and the date with your administrator outside this site.",
   "RecoveryKeyCoverageVerifyHint": "Before you allow it, compare this fingerprint with the one your administrator gave you outside this site.",
   "RecoveryKeyCoverageAccept": "Allow recovery",
   "RecoveryKeyCoverageDecline": "Not now",

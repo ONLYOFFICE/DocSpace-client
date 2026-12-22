@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Կրկին միացրեք պահեստը",
   "RecoverDescribeYourProblemPlaceholder": "Նկարագրեք ձեր խնդիրը",
   "RecoverTitle": "Մատչման վերականգնում",
+  "RecoveryKeyCreatedOn": "Ստեղծված՝ {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Նոր սարքում համեմատեք մատնահետքը և ամսաթիվը ձեր ադմինիստրատորի հետ այս կայքից դուրս։",
   "RecoveryFileNotSelected": "Վերականգնման սխալ. Վերականգնման ֆայլը ընտրված չէ:",
   "RecoveryKitFooter": "Ստեղծվել է ձեր սարքում: Այս փաստաթուղթը երբեք չի ուղարկվել {{organizationName}} {{productName}}-ի սերվերներ:",
   "RecoveryKitHowText": "Ցանկացած սարքում բացեք գաղտնագրման բանալիների կարգավորումները, ընտրեք «{{action}}» և հերթականությամբ մուտքագրեք այս {{wordCount}} բառերը:",

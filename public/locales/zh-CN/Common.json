@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "重新连接存储空间",
   "RecoverDescribeYourProblemPlaceholder": "描述您的问题",
   "RecoverTitle": "恢复访问权限",
+  "RecoveryKeyCreatedOn": "创建于 {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "在新设备上，请在本网站之外与您的管理员核对指纹和日期。",
   "RecoveryFileNotSelected": "恢复错误。未选择恢复文件",
   "RecoveryKitFooter": "在您的设备上生成。此文档从未发送到 {{organizationName}} {{productName}} 服务器。",
   "RecoveryKitHowText": "在任意设备上，打开加密密钥设置，选择“{{action}}”，然后按顺序输入这 {{wordCount}} 个单词。",

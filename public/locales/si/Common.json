@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "ආචයනය යළි සබඳින්න",
   "RecoverDescribeYourProblemPlaceholder": "ගැටලුව පැහැදිලි කරන්න",
   "RecoverTitle": "ප්‍රවේශය නැවත ලබා ගැනීම",
+  "RecoveryKeyCreatedOn": "සාදන ලද්දේ: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "නව උපාංගයක දී, ඇඟිලි සලකුණ සහ දිනය මෙම අඩවියෙන් පිටත දී ඔබේ පරිපාලක සමඟ සසඳන්න.",
   "RecoveryFileNotSelected": "ප්‍රතිසාධන දෝෂයකි. ප්‍රතිසාධන ගොනුව තෝරා නැත.",
   "RecoveryKitFooter": "ඔබගේ උපකරණයේ ජනනය කරන ලදී. මෙම ලේඛනය කිසි විටෙක {{organizationName}} {{productName}} සේවාදායක වෙත යවා නොමැත.",
   "RecoveryKitHowText": "ඕනෑම උපකරණයක සංකේතන යතුරු සැකසුම් විවෘත කර, “{{action}}” තෝරා, මෙම වචන {{wordCount}} පිළිවෙළින් ඇතුළත් කරන්න.",

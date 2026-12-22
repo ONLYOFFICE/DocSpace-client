@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Opslag opnieuw aansluiten",
   "RecoverDescribeYourProblemPlaceholder": "Beschrijf uw probleem",
   "RecoverTitle": "Toegang herstellen",
+  "RecoveryKeyCreatedOn": "Aangemaakt op {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Vergelijk op een nieuw apparaat de vingerafdruk en de datum met uw beheerder buiten deze site om.",
   "RecoveryFileNotSelected": "Herstelfout. Herstelbestand niet geselecteerd.",
   "RecoveryKitFooter": "Gegenereerd op uw apparaat. Dit document is nooit naar de servers van {{organizationName}} {{productName}} verzonden.",
   "RecoveryKitHowText": "Open op een willekeurig apparaat de instellingen voor versleutelingssleutels, kies “{{action}}” en voer deze {{wordCount}} woorden in de juiste volgorde in.",

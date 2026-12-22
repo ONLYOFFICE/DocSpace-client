@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Ponovno poveži shrambo",
   "RecoverDescribeYourProblemPlaceholder": "Opišite vaš problem",
   "RecoverTitle": "Dostop za obnovo",
+  "RecoveryKeyCreatedOn": "Ustvarjeno: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "V novi napravi primerjajte prstni odtis in datum s svojim skrbnikom zunaj tega spletnega mesta.",
   "RecoveryFileNotSelected": "Napaka pri obnovitvi. Datoteka za obnovitev ni izbrana.",
   "RecoveryKitFooter": "Ustvarjeno v vaši napravi. Ta dokument ni bil nikoli poslan na strežnike {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Na kateri koli napravi odprite nastavitve šifrirnih ključev, izberite »{{action}}« in vnesite teh {{wordCount}} besed po vrstnem redu.",

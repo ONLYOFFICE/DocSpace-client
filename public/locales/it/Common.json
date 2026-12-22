@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Ricollega l'archivio",
   "RecoverDescribeYourProblemPlaceholder": "Descrivi il tuo problema",
   "RecoverTitle": "Ripristino dell'accesso",
+  "RecoveryKeyCreatedOn": "Creata il {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Su un nuovo dispositivo, confronti l'impronta digitale e la data con l'amministratore al di fuori di questo sito.",
   "RecoveryFileNotSelected": "Errore di ripristino. File di ripristino non selezionato.",
   "RecoveryKitFooter": "Generato sul suo dispositivo. Questo documento non è mai stato inviato ai server di {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Su qualsiasi dispositivo, apra le impostazioni delle chiavi di crittografia, scelga “{{action}}” e inserisca queste {{wordCount}} parole in ordine.",

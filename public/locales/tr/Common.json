@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Depolamayı yeniden bağla",
   "RecoverDescribeYourProblemPlaceholder": "Sorununuzu tarif edin",
   "RecoverTitle": "Erişim kurtarma",
+  "RecoveryKeyCreatedOn": "Oluşturulma tarihi: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Yeni bir cihazda parmak izini ve tarihi bu site dışında yöneticinizle karşılaştırın.",
   "RecoveryFileNotSelected": "Kurtarma hatası. Kurtarma dosyası seçilmedi.",
   "RecoveryKitFooter": "Cihazınızda oluşturuldu. Bu belge hiçbir zaman {{organizationName}} {{productName}} sunucularına gönderilmedi.",
   "RecoveryKitHowText": "Herhangi bir cihazda şifreleme anahtarı ayarlarını açın, “{{action}}” seçeneğini seçin ve bu {{wordCount}} kelimeyi sırayla girin.",

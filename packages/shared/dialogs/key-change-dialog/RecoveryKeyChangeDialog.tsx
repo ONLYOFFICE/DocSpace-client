@@ -43,6 +43,7 @@ import {
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
+import { RecoveryKeyDate } from "../../components/recovery-key-date";
 import { getPublicKeyFingerprint } from "../../services/encryption/identity";
 import { formatFingerprint } from "../../services/encryption/fingerprint";
 import { LATIN_NUMBERING_SYSTEM } from "../../utils/latin-digits";
@@ -59,6 +60,8 @@ export type RecoveryKeyChangeDialogProps = {
   knownLastSeenAt?: number;
   /** Base64 public key of the recovery key of the settings. */
   newPublicKey: string;
+  /** When that key was created; absent when the portal does not say. */
+  newCreatedOn?: string;
   /** The user allowed recovery of the files made before. */
   coversExisting: boolean;
   isLoading?: boolean;
@@ -103,6 +106,7 @@ const RecoveryKeyChangeDialog = ({
   knownFirstSeenAt,
   knownLastSeenAt,
   newPublicKey,
+  newCreatedOn,
   coversExisting,
   isLoading = false,
   onAccept,
@@ -165,6 +169,7 @@ const RecoveryKeyChangeDialog = ({
                 {t("Common:KeyChangedNewFingerprint")}
               </Text>
               <Text className={styles.fingerprintValue}>{newFp || "..."}</Text>
+              <RecoveryKeyDate createdOn={newCreatedOn} className={styles.metaLine} />
             </div>
           </div>
 

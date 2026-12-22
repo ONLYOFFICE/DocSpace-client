@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Saxlanılan yeri yenidən qoşun",
   "RecoverDescribeYourProblemPlaceholder": "Probleminizi təsvir edin",
   "RecoverTitle": "Girişin bərpası",
+  "RecoveryKeyCreatedOn": "Yaradılma tarixi: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Yeni cihazda barmaq izini və tarixi administratorunuzla bu saytdan kənarda tutuşdurun.",
   "RecoveryFileNotSelected": "Bərpa xətası. Bərpa olunacaq fayl seçilməyib.",
   "RecoveryKitFooter": "Cihazınızda yaradılıb. Bu sənəd heç vaxt {{organizationName}} {{productName}} serverlərinə göndərilməyib.",
   "RecoveryKitHowText": "İstənilən cihazda şifrələmə açarı parametrlərini açın, “{{action}}” seçin və bu {{wordCount}} sözü ardıcıllıqla daxil edin.",

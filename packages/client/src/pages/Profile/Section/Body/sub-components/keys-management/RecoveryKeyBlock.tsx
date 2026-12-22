@@ -39,6 +39,7 @@ import { useTranslation } from "react-i18next";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
+import { RecoveryKeyDate } from "@docspace/shared/components/recovery-key-date";
 import { useEncryption } from "@docspace/shared/context/encryption";
 import { activateAsButton } from "@docspace/shared/dialogs/key-dialog-keys";
 import { useRecoveryKeyTrustState } from "@docspace/shared/hooks/useRecoveryKeyTrust";
@@ -50,6 +51,8 @@ import styles from "./KeysManagement.module.scss";
 type RecoveryKeyBlockProps = {
   /** Fingerprint of the active recovery key of the files settings. */
   fingerprint?: string;
+  /** When that key was created; absent when the portal does not say. */
+  createdOn?: string;
 };
 
 /**
@@ -57,7 +60,7 @@ type RecoveryKeyBlockProps = {
  * while the personal key is unlocked the decision about existing files.
  * Spec: private-rooms/key-management, "Keys management shows the recovery key of the organization"
  */
-export const RecoveryKeyBlock = ({ fingerprint }: RecoveryKeyBlockProps) => {
+export const RecoveryKeyBlock = ({ fingerprint, createdOn }: RecoveryKeyBlockProps) => {
   const { t } = useTranslation(["Common"]);
   const { isUnlocked } = useEncryption();
   const { outcome, decision } = useRecoveryKeyTrustState();
@@ -88,6 +91,12 @@ export const RecoveryKeyBlock = ({ fingerprint }: RecoveryKeyBlockProps) => {
       >
         <FingerprintGroups fingerprint={fingerprint} />
       </Text>
+      <RecoveryKeyDate createdOn={createdOn} />
+      {createdOn ? (
+        <Text as="p" className={styles.recoveryText}>
+          {t("Common:RecoveryKeyCompareOnNewDevice")}
+        </Text>
+      ) : null}
       {showDecision ? (
         <div className={styles.deviceRow}>
           <Text fontSize="13px" dataTestId="recovery_key_block_decision">
@@ -116,4 +125,5 @@ export const RecoveryKeyBlock = ({ fingerprint }: RecoveryKeyBlockProps) => {
 
 export default inject(({ filesSettingsStore }: TStore) => ({
   fingerprint: filesSettingsStore?.activeRecoveryKey?.fingerprint,
+  createdOn: filesSettingsStore?.recoveryKey?.createdOn,
 }))(observer(RecoveryKeyBlock));

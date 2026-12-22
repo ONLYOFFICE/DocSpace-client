@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "ເຊື່ອມຕໍ່ບ່ອນເກັບຂໍ້ມູນຄືນໃໝ່",
   "RecoverDescribeYourProblemPlaceholder": "ອະທິບາຍບັນຫາຂອງທ່ານ",
   "RecoverTitle": "ການກູ້ຄືນການເຂົ້າເຖິງ",
+  "RecoveryKeyCreatedOn": "ສ້າງໃນວັນທີ {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "ໃນອຸປະກອນໃໝ່ ໃຫ້ປຽບທຽບລາຍນິ້ວມື ແລະ ວັນທີກັບຜູ້ດູແລລະບົບຂອງທ່ານ ນອກເວັບໄຊນີ້.",
   "RecoveryFileNotSelected": "ຂໍ້ຜິດພາດໃນການຟື້ນຟູ. ບໍ່ໄດ້ເລືອກໄຟລ໌ຟື້ນຟູ.",
   "RecoveryKitFooter": "ສ້າງຂຶ້ນໃນອຸປະກອນຂອງທ່ານ. ເອກະສານນີ້ບໍ່ເຄີຍຖືກສົ່ງໄປຫາເຊີບເວີຂອງ {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "ໃນອຸປະກອນໃດກໍໄດ້, ເປີດການຕັ້ງຄ່າກະແຈເຂົ້າລະຫັດ, ເລືອກ “{{action}}” ແລ້ວປ້ອນຄຳສັບ {{wordCount}} ຄຳນີ້ຕາມລຳດັບ.",

@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Поново повежи складиште",
   "RecoverDescribeYourProblemPlaceholder": "Опиши свој проблем",
   "RecoverTitle": "Опоравк приступа",
+  "RecoveryKeyCreatedOn": "Креирано: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "На новом уређају упоредите отисак прста и датум са својим администратором ван овог сајта.",
   "RecoveryFileNotSelected": "Опоравак грешка. Датотека за опоравак није одабрана.",
   "RecoveryKitFooter": "Направљено на вашем уређају. Овај документ никада није послат на сервере {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "На било ком уређају отворите подешавања кључева за шифровање, изаберите „{{action}}“ и унесите ове {{wordCount}} речи редом.",

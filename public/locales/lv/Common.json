@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Atkārtoti pievienot krātuvi",
   "RecoverDescribeYourProblemPlaceholder": "Aprakstiet savu problēmu",
   "RecoverTitle": "Piekļuves atkopšana",
+  "RecoveryKeyCreatedOn": "Izveidota: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Jaunā ierīcē salīdziniet nospiedumu un datumu ar savu administratoru ārpus šīs vietnes.",
   "RecoveryFileNotSelected": "Atkopšanas kļūda. Atkopšanas fails nav atlasīts.",
   "RecoveryKitFooter": "Izveidots jūsu ierīcē. Šis dokuments nekad nav nosūtīts uz {{organizationName}} {{productName}} serveriem.",
   "RecoveryKitHowText": "Jebkurā ierīcē atveriet šifrēšanas atslēgu iestatījumus, izvēlieties “{{action}}” un ievadiet šos {{wordCount}} vārdus pēc kārtas.",

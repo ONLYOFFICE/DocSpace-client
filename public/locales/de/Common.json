@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "Speicher wieder verbinden",
   "RecoverDescribeYourProblemPlaceholder": "Bitte Problem beschreiben",
   "RecoverTitle": "Zugriffswiederherstellung",
+  "RecoveryKeyCreatedOn": "Erstellt am {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Vergleichen Sie auf einem neuen Gerät den Fingerabdruck und das Datum außerhalb dieser Website mit Ihrem Administrator.",
   "RecoveryFileNotSelected": "Fehler bei der Wiederherstellung. Datei zur Wiederherstellung nicht ausgewählt.",
   "RecoveryKitFooter": "Auf Ihrem Gerät erstellt. Dieses Dokument wurde nie an die Server von {{organizationName}} {{productName}} gesendet.",
   "RecoveryKitHowText": "Öffnen Sie auf einem beliebigen Gerät die Einstellungen für Verschlüsselungsschlüssel, wählen Sie „{{action}}“ und geben Sie diese {{wordCount}} Wörter der Reihe nach ein.",

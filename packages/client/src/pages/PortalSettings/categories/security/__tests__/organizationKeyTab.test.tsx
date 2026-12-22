@@ -39,7 +39,7 @@ vi.mock("@docspace/shared/utils/oauthToken", async (io) => ({
   isOAuthFrame: () => frame.oauth,
 }));
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: "en" } }),
   withTranslation: () => (Component: React.ComponentType<Record<string, unknown>>) => (props: object) => (
     <Component t={(key: string) => key} tReady {...props} />
   ),
@@ -187,6 +187,30 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
     expect(
       screen.queryByRole("button", { name: "Common:OrganizationKeyCreate" }),
     ).toBeNull();
+  });
+
+  it("The date of the recovery key is shown with its fingerprint", () => {
+    const stores = storesOf({ recoveryKey: true });
+    const createdOn = "2026-12-01T10:00:00.0000000Z";
+    const view = render(
+      <Provider
+        {...stores}
+        filesSettingsStore={{ ...stores.filesSettingsStore, recoveryKey: { id: "rk", createdOn } }}
+      >
+        <OrganizationKey />
+      </Provider>,
+    );
+    expect(screen.getByText("Common:RecoveryKeyCreatedOn")).toBeInTheDocument();
+    view.unmount();
+
+    // Server that names no date.
+    render(
+      <Provider {...stores}>
+        <OrganizationKey />
+      </Provider>,
+    );
+    expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
+    expect(screen.queryByText("Common:RecoveryKeyCreatedOn")).toBeNull();
   });
 
   it("SaaS portal", () => {

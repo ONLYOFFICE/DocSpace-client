@@ -221,6 +221,33 @@ describe("Keys management shows the recovery key of the organization", () => {
     expect(review()).toBeNull();
   });
 
+  describe("The date of the recovery key is shown with its fingerprint", () => {
+    const renderFromStore = (createdOn?: string) =>
+      render(
+        <Provider
+          filesSettingsStore={{ activeRecoveryKey: KEY, recoveryKey: { ...KEY, createdOn } }}
+        >
+          <RecoveryKeyBlockFromStore />
+        </Provider>,
+      );
+
+    it("User on a new device", () => {
+      encryption.isUnlocked = false;
+      renderFromStore("2026-12-01T10:00:00.0000000Z");
+
+      expect(screen.getByText("Common:RecoveryKeyCreatedOn")).toBeVisible();
+      expect(screen.getByText("Common:RecoveryKeyCompareOnNewDevice")).toBeVisible();
+    });
+
+    it("Server that names no date", () => {
+      renderFromStore();
+
+      expect(screen.getAllByTestId("key_fingerprint_group")).toHaveLength(8);
+      expect(screen.queryByText("Common:RecoveryKeyCreatedOn")).toBeNull();
+      expect(screen.queryByText("Common:RecoveryKeyCompareOnNewDevice")).toBeNull();
+    });
+  });
+
   it("Portal without a recovery key", () => {
     const { container } = render(
       <Provider filesSettingsStore={{ activeRecoveryKey: null }}>

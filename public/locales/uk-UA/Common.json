@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Повторно під’єднати сховище",
   "RecoverDescribeYourProblemPlaceholder": "Опишіть свою проблему",
   "RecoverTitle": "Відновлення доступу",
+  "RecoveryKeyCreatedOn": "Створено: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "На новому пристрої звірте відбиток і дату з адміністратором поза цим сайтом.",
   "RecoveryFileNotSelected": "Помилка відновлення. Файл відновлення не вибрано.",
   "RecoveryKitFooter": "Створено на вашому пристрої. Цей документ ніколи не надсилався на сервери {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "На будь-якому пристрої відкрийте налаштування ключів шифрування, виберіть «{{action}}» і введіть ці {{wordCount}} слова по порядку.",

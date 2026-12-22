@@ -272,14 +272,17 @@ export const RecoveryKeyTrust = ({
     key && key.id === recoveryKey?.id && key.publicKey === recoveryKey.publicKey
       ? fingerprint
       : undefined;
+  const createdOnOf = (key: SeenRecoveryKey) =>
+    key.id === settingsKey?.id ? settingsKey.createdOn : undefined;
   const issuedFingerprint = fingerprintOf(issued?.key ?? null);
   const askingFingerprint = fingerprintOf(asking);
 
-  if (issuedFingerprint && !reviewing && !isKeyChangePending) {
+  if (issued && issuedFingerprint && !reviewing && !isKeyChangePending) {
     return (
       <OrganizationFileTrustDialog
         visible
         fingerprint={issuedFingerprint}
+        createdOn={createdOnOf(issued.key)}
         onAccept={() => settleIssued(true)}
         onRefuse={() => settleIssued(false)}
       />
@@ -294,6 +297,7 @@ export const RecoveryKeyTrust = ({
         knownFirstSeenAt={state.formerKey?.firstSeenAt}
         knownLastSeenAt={state.formerKey?.lastSeenAt}
         newPublicKey={reviewing.publicKey}
+        newCreatedOn={createdOnOf(reviewing)}
         coversExisting={state.decision === "allowed"}
         isLoading={saving}
         onAccept={() => settleChange(reviewing, true)}

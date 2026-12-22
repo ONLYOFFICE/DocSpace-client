@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "أعد توصيل وحدة التخزين",
   "RecoverDescribeYourProblemPlaceholder": "اشرح مشكلتك",
   "RecoverTitle": "استعادة الوصول",
+  "RecoveryKeyCreatedOn": "تاريخ الإنشاء: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "على جهاز جديد، قارن البصمة والتاريخ مع المسؤول الخاص بك خارج هذا الموقع.",
   "RecoveryFileNotSelected": "خطأ في الاسترداد. لم يتم تحديد ملف الاسترداد.",
   "RecoveryKitFooter": "تم إنشاؤه على جهازك. لم يُرسل هذا المستند مطلقًا إلى خوادم {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "على أي جهاز، افتح إعدادات مفاتيح التشفير، واختر «{{action}}»، ثم أدخل هذه الكلمات وعددها {{wordCount}} بالترتيب.",

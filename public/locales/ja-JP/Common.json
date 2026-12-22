@@ -2162,6 +2162,8 @@
   "ReconnectStorage": "ストレージを再接続する",
   "RecoverDescribeYourProblemPlaceholder": "ご質問を説明ください",
   "RecoverTitle": "アクセス回復機能",
+  "RecoveryKeyCreatedOn": "作成日：{{date}}",
+  "RecoveryKeyCompareOnNewDevice": "新しいデバイスでは、このサイト以外の方法で、フィンガープリントと日付を管理者と照合してください。",
   "RecoveryFileNotSelected": "回復エラー。回復ファイルが選択されていません。",
   "RecoveryKitFooter": "お使いのデバイス上で生成されました。この文書は{{organizationName}} {{productName}}のサーバーに送信されていません。",
   "RecoveryKitHowText": "任意のデバイスで暗号化キーの設定を開き、「{{action}}」を選択して、これらの{{wordCount}}語を順番に入力してください。",

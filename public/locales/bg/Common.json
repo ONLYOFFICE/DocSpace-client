@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Повторно свързване на хранилището",
   "RecoverDescribeYourProblemPlaceholder": "Опишете проблема си",
   "RecoverTitle": "Възстановяване на достъп",
+  "RecoveryKeyCreatedOn": "Създаден на {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "На ново устройство сравнете отпечатъка и датата с вашия администратор извън този сайт.",
   "RecoveryFileNotSelected": "Грешка при възстановяване. Файлът за възстановяване не е избран.",
   "RecoveryKitFooter": "Генерирано на вашето устройство. Този документ никога не е изпращан към сървърите на {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "На което и да е устройство отворете настройките на ключовете за шифроване, изберете „{{action}}“ и въведете тези {{wordCount}} думи по ред.",

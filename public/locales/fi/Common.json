@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Yhdistä tallennustila uudelleen",
   "RecoverDescribeYourProblemPlaceholder": "Kuvaile ongelmasi",
   "RecoverTitle": "Pääsyn palautus",
+  "RecoveryKeyCreatedOn": "Luotu {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Vertaa uudella laitteella sormenjälkeä ja päivämäärää järjestelmänvalvojasi kanssa tämän sivuston ulkopuolella.",
   "RecoveryFileNotSelected": "Palautusvirhe. Palautustiedostoa ei ole valittu.",
   "RecoveryKitFooter": "Luotu laitteellasi. Tätä asiakirjaa ei ole koskaan lähetetty {{organizationName}} {{productName}}-palvelimille.",
   "RecoveryKitHowText": "Avaa millä tahansa laitteella salausavainten asetukset, valitse ”{{action}}” ja syötä nämä {{wordCount}} sanaa järjestyksessä.",

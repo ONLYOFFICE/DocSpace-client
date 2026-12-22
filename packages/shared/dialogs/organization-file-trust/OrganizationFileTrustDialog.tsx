@@ -43,6 +43,7 @@ import {
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
+import { RecoveryKeyDate } from "../../components/recovery-key-date";
 import { formatFingerprint } from "../../services/encryption/fingerprint";
 import { KEY_DIALOG_DISPLAY_TYPE } from "../key-dialog-display";
 
@@ -51,6 +52,8 @@ import styles from "../recovery-key-coverage/RecoveryKeyCoverageDialog.module.sc
 export type OrganizationFileTrustDialogProps = {
   visible: boolean;
   fingerprint: string;
+  /** When the key was created; absent when the portal does not say. */
+  createdOn?: string;
   isLoading?: boolean;
   onAccept: () => void;
   onRefuse: () => void;
@@ -60,6 +63,7 @@ export type OrganizationFileTrustDialogProps = {
 const OrganizationFileTrustDialog = ({
   visible,
   fingerprint,
+  createdOn,
   isLoading = false,
   onAccept,
   onRefuse,
@@ -92,6 +96,7 @@ const OrganizationFileTrustDialog = ({
             <Text className={styles.fingerprint} dataTestId="recovery_key_fingerprint">
               {formatFingerprint(fingerprint)}
             </Text>
+            <RecoveryKeyDate createdOn={createdOn} className={styles.label} />
           </div>
         </div>
       </ModalDialog.Body>

@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Reconectar armazenamento",
   "RecoverDescribeYourProblemPlaceholder": "Descreva o seu problema",
   "RecoverTitle": "Recuperação de acesso",
+  "RecoveryKeyCreatedOn": "Criada em {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Num novo dispositivo, compare a impressão digital e a data com o seu administrador fora deste site.",
   "RecoveryFileNotSelected": "Erro na recuperação. O ficheiro de Recuperação não foi selecionado.",
   "RecoveryKitFooter": "Gerado no seu dispositivo. Este documento nunca foi enviado para os servidores do {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Em qualquer dispositivo, abra as definições das chaves de encriptação, escolha “{{action}}” e introduza estas {{wordCount}} palavras por ordem.",

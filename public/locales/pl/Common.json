@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Podłącz pamięć ponownie",
   "RecoverDescribeYourProblemPlaceholder": "Opisz swój problem",
   "RecoverTitle": "Odzyskiwanie dostępu",
+  "RecoveryKeyCreatedOn": "Utworzono: {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Na nowym urządzeniu porównaj odcisk palca i datę ze swoim administratorem poza tą witryną.",
   "RecoveryFileNotSelected": "Błąd odzyskiwania. Nie wybrano pliku odzyskiwania.",
   "RecoveryKitFooter": "Wygenerowano na Twoim urządzeniu. Ten dokument nigdy nie został wysłany na serwery {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Na dowolnym urządzeniu otwórz ustawienia kluczy szyfrowania, wybierz „{{action}}” i wprowadź te {{wordCount}} słowa po kolei.",

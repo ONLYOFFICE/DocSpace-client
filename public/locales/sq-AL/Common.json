@@ -2161,6 +2161,8 @@
   "ReconnectStorage": "Rilidhni hapësirën ruajtëse",
   "RecoverDescribeYourProblemPlaceholder": "Përshkruani problemin tuaj",
   "RecoverTitle": "Rikuperimi i qasjes",
+  "RecoveryKeyCreatedOn": "Krijuar më {{date}}",
+  "RecoveryKeyCompareOnNewDevice": "Në një pajisje të re, krahasoni gjurmën dixhitale dhe datën me administratorin tuaj jashtë këtij sajti.",
   "RecoveryFileNotSelected": "Gabim rikuperimi. Skedari i rikuperimit nuk është zgjedhur.",
   "RecoveryKitFooter": "U krijua në pajisjen tuaj. Ky dokument nuk është dërguar kurrë në serverët e {{organizationName}} {{productName}}.",
   "RecoveryKitHowText": "Në çdo pajisje, hapni cilësimet e çelësave të enkriptimit, zgjidhni “{{action}}” dhe futni këto {{wordCount}} fjalë sipas radhës.",

@@ -37,6 +37,7 @@ import { observer } from "mobx-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { RecoveryKeyDate } from "@docspace/shared/components/recovery-key-date";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
@@ -89,6 +90,7 @@ const OrganizationKey = () => {
             <Text className={styles.fingerprint} dataTestId="organization_key_fingerprint">
               <FingerprintGroups fingerprint={fingerprint} />
             </Text>
+            <RecoveryKeyDate createdOn={recoveryKey?.createdOn} className={styles.secondary} />
             {activeRecoveryKey ? (
               <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
                 {t("Common:OrganizationKeyBackupText")}

@@ -2487,6 +2487,7 @@
   "SkillCommand": "コマンド",
   "SkillCommandInChat": "チャットでのコマンド：",
   "SkillDescriptionHint": "このスキルをいつ自動的に適用するかをアシスタントに伝えます。",
+  "SkillFileFixOffer": "{{title}} はこのままではスキルにできません。ファイル先頭の名前と説明がないか、書き方が正しくありません。<1>スキルエディターで修正</1>",
   "SkillInstructions": "指示",
   "SkillNameNeedsLetterOrDigit": "名前には文字または数字を1つ以上含める必要があります",
   "Skills": "スキル",

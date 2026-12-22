@@ -2487,6 +2487,7 @@
   "SkillCommand": "Komanda",
   "SkillCommandInChat": "Komanda u ćaskanju:",
   "SkillDescriptionHint": "Govori asistentu kada da samostalno primeni ovu veštinu.",
+  "SkillFileFixOffer": "{{title}} ne može da postane veština u ovom obliku: naziv i opis na početku datoteke nedostaju ili su pogrešno napisani. <1>Ispravi u uređivaču veština</1>",
   "SkillInstructions": "Instrukcije",
   "SkillNameNeedsLetterOrDigit": "Naziv mora da sadrži bar jedno slovo ili cifru",
   "Skills": "Veštine",

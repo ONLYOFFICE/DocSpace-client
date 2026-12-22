@@ -2487,6 +2487,7 @@
   "SkillCommand": "命令",
   "SkillCommandInChat": "对话中的命令：",
   "SkillDescriptionHint": "告诉助手何时自行应用此技能。",
+  "SkillFileFixOffer": "{{title}} 无法直接作为技能使用：文件开头的名称和描述缺失或格式不正确。<1>在技能编辑器中修复</1>",
   "SkillInstructions": "指令",
   "SkillNameNeedsLetterOrDigit": "名称必须至少包含一个字母或数字",
   "Skills": "技能",

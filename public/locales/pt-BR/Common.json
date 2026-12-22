@@ -2487,6 +2487,7 @@
   "SkillCommand": "Comando",
   "SkillCommandInChat": "Comando no chat:",
   "SkillDescriptionHint": "Informa ao assistente quando aplicar esta habilidade por conta própria.",
+  "SkillFileFixOffer": "{{title}} não pode se tornar uma habilidade como está: o nome e a descrição no início do arquivo estão ausentes ou escritos incorretamente. <1>Corrigir no editor de habilidades</1>",
   "SkillInstructions": "Instruções",
   "SkillNameNeedsLetterOrDigit": "O nome deve conter pelo menos uma letra ou um número",
   "Skills": "Habilidades",

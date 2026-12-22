@@ -2490,6 +2490,7 @@
   "SkillCommand": "Command",
   "SkillCommandInChat": "Command in chat:",
   "SkillDescriptionHint": "Tells the assistant when to apply this skill on its own.",
+  "SkillFileFixOffer": "{{title}} cannot become a skill as it is: its name and description at the top of the file are missing or written wrong. <1>Fix in the skill editor</1>",
   "SkillInstructions": "Instructions",
   "SkillNameNeedsLetterOrDigit": "The name must contain at least one letter or digit",
   "Skills": "Skills",

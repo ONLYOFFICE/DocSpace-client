@@ -208,6 +208,32 @@ Save SHALL rewrite the file in place with the new description and instructions a
 - **WHEN** the Files service refuses the saved file
 - **THEN** its message is shown and the dialog stays open with the user's text
 
+### Requirement: Fixing a file a skill set refused
+When a copy or a move of files only into a skill set fails and one of its Markdown files has a frontmatter the Files service refuses (none at the start of the file, not YAML, a name or a description it does not take), the operation's own error SHALL still be shown, and a warning (`Common:SkillFileFixOffer`) SHALL name the first such file and offer to fix it. Nothing SHALL be offered for a batch with a folder, for another room, or when the files cannot be read.
+
+#### Scenario: Description with a colon
+- **WHEN** the user copies "PDF review.md", whose description reads `Use when asked: review a PDF` without quotes, into a skill set and the copy is refused
+- **THEN** the operation's error is shown and a warning offers to fix "PDF review.md"
+
+#### Scenario: Batch with a folder
+- **WHEN** a copy of a folder and a Markdown file into a skill set is refused
+- **THEN** no fix is offered
+
+### Requirement: The fix of a refused file
+The offer SHALL open the skill dialog as Edit skill on the refused file's text, taken out of a code fence and the answer around it, with the `---` lines given back to a `name` and a `description` copied without them. The name SHALL be the file's title; the command SHALL keep the file's name unless a skill of the set carries it. Save SHALL create the skill in the set as "New skill" does, and the file itself SHALL stay where it was.
+
+#### Scenario: Saved into the set
+- **WHEN** the user opens the fix of "PDF review.md" and saves
+- **THEN** "PDF review.md" with the command "/pdf-review" and the quoted description is created in the skill set, and the original file is unchanged
+
+#### Scenario: File in a code fence
+- **WHEN** the refused file holds an assistant's answer with the skill in a ```` ```markdown ```` fence
+- **THEN** the dialog opens on the skill's description and instructions, without the fence and the answer
+
+#### Scenario: Name taken in the set
+- **WHEN** a skill of the set is already called "pdf-review"
+- **THEN** the fixed skill is saved as "/pdf-review-2"
+
 ### Requirement: Use a skill set in the chat
 A row of the Skill sets list SHALL offer "Use in chat", which opens the chat on the default agent in a new conversation with that skill set connected. A row of an opened skill set SHALL offer the same for one skill, with the skill's call in the draft.
 

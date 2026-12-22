@@ -2487,6 +2487,7 @@
   "SkillCommand": "Befehl",
   "SkillCommandInChat": "Befehl im Chat:",
   "SkillDescriptionHint": "Teilt dem Assistenten mit, wann er diesen Skill selbstständig anwenden soll.",
+  "SkillFileFixOffer": "{{title}} kann so nicht als Skill verwendet werden: Name und Beschreibung am Anfang der Datei fehlen oder sind falsch geschrieben. <1>Im Skill-Editor korrigieren</1>",
   "SkillInstructions": "Anweisungen",
   "SkillNameNeedsLetterOrDigit": "Der Name muss mindestens einen Buchstaben oder eine Ziffer enthalten",
   "Skills": "Skills",

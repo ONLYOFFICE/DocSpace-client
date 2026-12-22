@@ -107,7 +107,7 @@ export const OrganizationKeyStateDialog = ({
       title={texts.title}
       text={texts.text}
       label={t("Common:Password")}
-      submitLabel={texts.title}
+      submitLabel={action === "deleteFormer" ? t("Common:Delete") : texts.title}
       testIds={{
         dialog: "organization_key_state_dialog",
         field: "organization_key_state_password",

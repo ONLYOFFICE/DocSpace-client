@@ -87,6 +87,7 @@ const OUTSIDER_ID = "33333333-3333-4333-8333-333333333333";
 const USER_ID = String(successSelf.id);
 const AUTHOR_ID = "55555555-5555-4555-8555-555555555555";
 const OLD_KEY_ID = "66666666-6666-4666-8666-666666666666";
+const FORMER_KEY_ID = "77777777-0000-4777-8777-777777777777";
 const ROOM_ID = 9640;
 const OTHER_ROOM_ID = 9650;
 const ROOM_URL = `/encrypted/${ROOM_ID}/filter?folder=${ROOM_ID}`;
@@ -110,13 +111,13 @@ const memberKey = () => {
 
 /**
  * A file the member reset access to; the organization holds its entry, made by
- * `makerUserId`. With `forCurrentKey` the member's entry is for the key the
- * member holds, from a key of the author that nobody lists any more.
+ * `makerUserId`. With `issuedBy` the member's entry is for the key the member
+ * holds, from a key of that sender that the member's device does not trust.
  */
 const seed = async (
   id: number,
   makerUserId: string,
-  forCurrentKey = false,
+  issuedBy?: string,
 ): Promise<EncryptedFileSeed> => {
   const plain = new TextEncoder().encode(`file ${id}`);
   const { encryptedBlob, dek } = await encryptFile(plain, { fileName: `file-${id}.txt` });
@@ -127,11 +128,11 @@ const seed = async (
     recoveryKeyId: RECOVERY_KEY.id,
     fileId: id,
   });
-  const ownEntry = forCurrentKey
+  const ownEntry = issuedBy
     ? await wrapDekForRecipients({
         dek,
         senderIdentity: await generateIdentityKeyPair(),
-        senderUserId: AUTHOR_ID,
+        senderUserId: issuedBy,
         recipients: [{ userId: USER_ID, publicKey: memberKey().publicKey, publicKeyId: memberKey().id }],
         fileId: id,
       })
@@ -158,7 +159,8 @@ const servePortal = async (
   mockRequest: WorkerFixture,
   options: {
     caller: typeof owner;
-    rooms: Array<{ roomId: number; files: Array<[id: number, maker: string, forCurrentKey?: boolean]> }>;
+    formerKeyIds?: string[];
+    rooms: Array<{ roomId: number; files: Array<[id: number, maker: string, issuedBy?: string]> }>;
   },
 ): Promise<TPortal> => {
   const self: { current: unknown } = { current: options.caller };
@@ -178,6 +180,7 @@ const servePortal = async (
     ),
     ...recoveryKeyHandlers(TEST_PORT, {
       existing: RECOVERY_KEY as never,
+      formerKeyIds: options.formerKeyIds,
       userId: String(options.caller.id),
       ownerId: options.caller.isOwner ? String(options.caller.id) : OWNER_ID,
       docSpaceAdmins: [OUTSIDER_ID],
@@ -363,6 +366,37 @@ test.describe("Recovery of one user", () => {
     }
   });
 
+  test("A file issued with a former key comes back", async ({ page, mockRequest, baseUrl }) => {
+    test.slow();
+    const portal = await servePortal(mockRequest, {
+      caller: owner,
+      formerKeyIds: [FORMER_KEY_ID],
+      rooms: [{ roomId: ROOM_ID, files: [[9648, AUTHOR_ID, FORMER_KEY_ID]] }],
+    });
+    const [room] = portal.rooms;
+    mockRequest.use(privateRoomListHandler(TEST_PORT, { roomId: ROOM_ID, title: `Room ${ROOM_ID}`, ownerId: AUTHOR_ID }));
+    const issuer = () => {
+      const entry = room.getFile(9648).fileKeys.find((k) => String(k.userId) === USER_ID)!;
+      return Buffer.from(entry.privateKeyEnc, "base64").subarray(38, 54).toString("hex");
+    };
+    expect(issuer()).toBe(FORMER_KEY_ID.replaceAll("-", ""));
+
+    await page.goto(`${baseUrl}/accounts/people/filter`);
+    const dialog = await startRecovery(page);
+    await expect(dialog.getByRole("status")).toHaveText("Access returned to 1 files.", { timeout: 30000 });
+    expect(issuer()).toBe(RECOVERY_KEY.id.replaceAll("-", ""));
+
+    portal.signInAsMember();
+    await seedEncryptionKey(page, mockRequest, baseUrl);
+    await page.evaluate(
+      (url) => (window as unknown as { DocSpace: { navigate: (to: string) => void } }).DocSpace.navigate(url),
+      ROOM_URL,
+    );
+    const trust = page.getByRole("dialog", { name: "Trust the organization key?" });
+    await trust.getByRole("button", { name: "Trust key" }).click({ timeout: 20000 });
+    await expect(page.getByRole("row", { name: /^file-9648\.txt / })).toBeVisible({ timeout: 20000 });
+  });
+
   test("A recovery stopped in the middle goes on", async ({ page, mockRequest, baseUrl }) => {
     test.slow();
     const portal = await servePortal(mockRequest, {
@@ -417,7 +451,7 @@ test.describe("Recovery of one user", () => {
     test.slow();
     const portal = await servePortal(mockRequest, {
       caller: owner,
-      rooms: [{ roomId: ROOM_ID, files: [[9646, AUTHOR_ID, true]] }],
+      rooms: [{ roomId: ROOM_ID, files: [[9646, AUTHOR_ID, AUTHOR_ID]] }],
     });
     const [room] = portal.rooms;
     mockRequest.use(privateRoomListHandler(TEST_PORT, { roomId: ROOM_ID, title: `Room ${ROOM_ID}`, ownerId: AUTHOR_ID }));

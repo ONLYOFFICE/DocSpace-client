@@ -551,6 +551,8 @@ export type RecoveryKeyHandlersOptions = {
   isAppOff?: boolean;
   /** A key the portal already has. */
   existing?: TRecoveryKey;
+  /** The keys the portal had before, oldest first, with no entry of their own left. */
+  formerKeyIds?: string[];
   /** The signed-in caller, whose pin record the pin routes keep; "user" when left out. */
   userId?: string;
   /** The portal owner; the first caller when left out, and nobody when `isOwner` is false. */
@@ -646,7 +648,15 @@ export const recoveryKeyHandlers = (
   let key: TRecoveryKey | null = opts.existing ?? null;
   let keyHasWraps = false;
   // RecoveryKeySettings.FormerKeys, oldest first, the deleted keys included.
-  const formerKeys: Array<{ id: string; publicKey: string; changedOn: string; phraseMayBeKnown: boolean }> = [];
+  const seededFormerKeys = () =>
+    (opts.formerKeyIds ?? []).map((id) => ({
+      id,
+      publicKey: "",
+      changedOn: new Date(0).toISOString(),
+      phraseMayBeKnown: false,
+    }));
+  const formerKeys: Array<{ id: string; publicKey: string; changedOn: string; phraseMayBeKnown: boolean }> =
+    seededFormerKeys();
   let formerHasWraps = false;
   let caller: string | null = opts.userId ?? "user";
   const pins = new Map<string, string>();
@@ -799,7 +809,7 @@ export const recoveryKeyHandlers = (
       reset: () => {
         key = opts.existing ?? null;
         keyHasWraps = false;
-        formerKeys.length = 0;
+        formerKeys.splice(0, formerKeys.length, ...seededFormerKeys());
         formerHasWraps = false;
         caller = opts.userId ?? "user";
         pins.clear();

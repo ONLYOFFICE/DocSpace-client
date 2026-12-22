@@ -45,12 +45,15 @@ import {
 import {
   API_PREFIX,
   BASE_URL,
+  expectElementScreenshot,
   expectScreenshot,
   type WorkerFixture,
 } from "@docspace/shared/__mocks__/e2e";
 import { filesSettingsResolver } from "@docspace/shared/__mocks__/handlers/files/filesSettings";
 import { encryptFile, generateDEK } from "@docspace/shared/services/encryption/file-keys";
 import { wrapDekForRecoveryKey } from "@docspace/shared/services/encryption/hpke";
+import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
+import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-file-access";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import type { Page } from "@playwright/test";
 import { http } from "msw";
@@ -293,6 +296,81 @@ test.describe("Organization key: files carried over from the former key", () => 
 
     wsMock.emitSocketEvent("s:change-recovery-key-coverage");
     await expect(left(page)).toContainText("1");
+    wsMock.closeConnection();
+  });
+
+  test("The owner returns files issued with the former key and deletes its entries", async ({
+    page,
+    mockRequest,
+    baseUrl,
+    wsMock,
+  }) => {
+    test.slow();
+    await wsMock.setupWebSocketMock();
+    const portal = await servePortal(mockRequest);
+    const [room] = portal.rooms;
+    const bob = await generateIdentityKeyPair();
+    const bobKey = {
+      id: "55555555-5555-4555-8555-555555555555",
+      publicKey: arrayBufferToBase64(bob.publicKey.buffer as ArrayBuffer),
+    };
+    portal.recovery.setUserKeys(BOB_ID, [bobKey]);
+    const [issued] = await wrapDekForRecipients({
+      dek: generateDEK(),
+      senderIdentity: await generateIdentityKeyPair(),
+      senderUserId: FORMER_KEY.id,
+      recipients: [{ userId: BOB_ID, publicKeyId: bobKey.id, publicKey: bobKey.publicKey }],
+      fileId: 701,
+    });
+    room.setFileKeys(701, [...room.getFile(701).fileKeys, issued]);
+    const currentId = await changeKey(page, baseUrl, portal);
+
+    const list = page.getByTestId("organization_key_issued");
+    const recovery = page.getByRole("dialog").filter({ hasText: "Restore access" });
+    const formerNote = recovery.getByText("Some of them may be prepared with the former organization key only.");
+    await expect(list.getByTestId("organization_key_issued_user")).toContainText(["Bob StoneFiles: 1"]);
+    await expectElementScreenshot(list, ["desktop", "organization-key", "issued-list.png"]);
+    await list.getByTestId("organization_key_issued_restore").click();
+    await expect(recovery).toContainText("4 files are not prepared for recovery and cannot be returned.");
+    await expect(formerNote).toBeVisible();
+    await recovery.getByTestId("restore_access_close").click();
+
+    await page.getByTestId("organization_key_carry_over").click();
+    await enterWords(page, FORMER_WORDS);
+    await expect(wordsDialog(page)).toContainText("Enter the 24 words of the new key.");
+    await enterWords(page, NEW_WORDS);
+    await expect(result(page)).toContainText("Files carried over: 3");
+    await runDialog(page).getByTestId("organization_key_carry_close").click();
+    wsMock.emitSocketEvent("s:change-recovery-key-coverage");
+    await expect(left(page)).toContainText("1");
+
+    await list.getByTestId("organization_key_issued_restore").click();
+    await recovery.getByTestId("restore_access_fingerprint_compared").click();
+    await recovery.getByTestId("restore_access_continue").click();
+    await recovery.locator("#recoveryPhraseInput").fill(NEW_WORDS);
+    await recovery.getByRole("button", { name: "Continue" }).click();
+    await expect(recovery.getByTestId("restore_access_end")).toContainText("Access returned to 3 files.");
+    await recovery.getByTestId("restore_access_close").click();
+    await expect(list).toHaveCount(0);
+
+    const deletion = page.getByTestId("organization_key_state_dialog");
+    await page.getByTestId("organization_key_former_delete").click();
+    await expect(deletion).toContainText("Files prepared with the former key only: 1.");
+    await expect(deletion).toContainText("have not been checked since the change");
+    await expectScreenshot(page, ["desktop", "organization-key", "former-delete.png"], {
+      mask: [page.getByTestId("recovery_key_created_on"), page.getByTestId("organization_key_change_text")],
+    });
+    await deletion.getByTestId("organization_key_state_password").locator("input").fill("another password");
+    await deletion.getByTestId("organization_key_state_confirm").click();
+    await expect(deletion).toContainText("The password was not accepted");
+    expect(filesOf(portal, FORMER_KEY.id)).toEqual([701, 702, 703, 801]);
+    await deletion.getByTestId("organization_key_state_password").locator("input").fill(PASSWORD);
+    await deletion.getByTestId("organization_key_state_confirm").click();
+
+    await expect(page.getByTestId("organization_key_change")).toHaveCount(0);
+    await expect(page.getByTestId("organization_key_disable")).toBeVisible();
+    expect(filesOf(portal, FORMER_KEY.id)).toEqual([]);
+    expect(filesOf(portal, currentId)).toEqual([701, 703, 801]);
     wsMock.closeConnection();
   });
 });

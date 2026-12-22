@@ -34,7 +34,7 @@
  */
 
 
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
@@ -396,5 +396,61 @@ describe("The organization key is created in three steps with the caller's passw
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
     expect(toastr.success).toHaveBeenCalledWith("Common:OrganizationKeyCreated");
     expect(toastr.error).not.toHaveBeenCalled();
+  });
+});
+
+describe("A dialog of the organization key with something to lose asks before it closes", () => {
+  const confirmation = () =>
+    screen.queryAllByRole("dialog").find((dialog) =>
+      dialog.textContent?.includes("Common:UnsavedChangesDescription"),
+    );
+
+  it("Words shown", async () => {
+    const user = userEvent.setup();
+    const { onClose } = renderPanel();
+    const before = await shownWords();
+
+    await user.keyboard("{Escape}");
+    expect(confirmation()).toBeDefined();
+    expect(onClose).not.toHaveBeenCalled();
+
+    await user.click(within(confirmation()!).getByRole("button", { name: "Common:CancelButton" }));
+    expect(confirmation()).toBeUndefined();
+    expect(await shownWords()).toEqual(before);
+
+    await user.click(
+      within(screen.getByTestId("organization_key_create_panel")).getByTestId("aside_header_close_icon_button"),
+    );
+    await user.click(within(confirmation()!).getByRole("button", { name: "Common:CloseButton" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not close while the key is being registered", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registerRecoveryKey).mockImplementation(() => new Promise(() => {}));
+    const { onClose } = renderPanel();
+    await toPasswordStep(user);
+    await typePassword(user, "secret");
+
+    await user.keyboard("{Escape}");
+
+    expect(confirmation()).toBeUndefined();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Nothing to lose", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+      total: 1,
+      hasMore: false,
+      rooms: [roomOf(1, 2, 1)],
+    });
+    const user = userEvent.setup();
+    const { onClose } = renderPanel("replace");
+    await screen.findByText("Common:OrganizationKeyReplaceRefused");
+
+    await user.keyboard("{Escape}");
+
+    expect(confirmation()).toBeUndefined();
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

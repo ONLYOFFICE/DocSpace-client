@@ -43,6 +43,7 @@ vi.mock("react-i18next", () => ({
     t: (key: string, options?: object) =>
       options ? `${key} ${JSON.stringify(options)}` : key,
     i18n: { language: "en" },
+    ready: true,
   }),
 }));
 vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
@@ -387,6 +388,70 @@ describe("The result of the check names the bad entries and who wrote them", () 
 
     expect(close).toHaveBeenCalled();
     expect(verifyRecoveryWraps).not.toHaveBeenCalled();
+  });
+});
+
+describe("A dialog of the organization key with something to lose asks before it closes", () => {
+  const confirmation = () =>
+    screen.queryAllByRole("dialog").find((dialog) =>
+      dialog.textContent?.includes("Common:UnsavedChangesDescription"),
+    );
+
+  it("Run in progress", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    vi.mocked(verifyRecoveryWraps).mockImplementation(() => new Promise(() => {}));
+    renderDialog({ onClose });
+    await user.click(screen.getByRole("button", { name: "submit words" }));
+    await screen.findByTestId("organization_key_wraps_stop");
+
+    await user.keyboard("{Escape}");
+
+    expect(confirmation()).toBeDefined();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(fake.session!.close).not.toHaveBeenCalled();
+
+    await user.click(within(confirmation()!).getByRole("button", { name: "Common:CancelButton" }));
+    expect(confirmation()).toBeUndefined();
+    expect(fake.session!.isOpen).toBe(true);
+
+    await user.keyboard("{Escape}");
+    await user.click(within(confirmation()!).getByRole("button", { name: "Common:CloseButton" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("Bad entries shown", async () => {
+    const onClose = vi.fn();
+    const { user } = await runWith(twoAuthors, { onClose });
+
+    await user.click(
+      within(screen.getByTestId("organization_key_wraps_check_dialog")).getByTestId("aside_header_close_icon_button"),
+    );
+
+    expect(confirmation()).toBeDefined();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Escape in the deletion of bad entries closes the deletion alone", async () => {
+    const onClose = vi.fn();
+    const { user } = await runWith(twoAuthors, { onClose });
+    await openDeletion(user);
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByTestId("organization_key_wraps_delete_dialog")).toBeNull();
+    expect(confirmation()).toBeUndefined();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Nothing to lose: a result without bad entries", async () => {
+    const onClose = vi.fn();
+    const { user } = await runWith(outcome(), { onClose });
+
+    await user.keyboard("{Escape}");
+
+    expect(confirmation()).toBeUndefined();
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

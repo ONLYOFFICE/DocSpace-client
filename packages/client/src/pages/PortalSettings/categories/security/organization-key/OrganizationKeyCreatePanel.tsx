@@ -66,7 +66,9 @@ import { useStores } from "SRC_DIR/store/useStore";
 import phraseStyles from "@docspace/shared/dialogs/key-generation/RecoveryPhraseDisplayModal.module.scss";
 
 import styles from "./OrganizationKey.module.scss";
+import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
+import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
 
 type Step = "words" | "confirm" | "password";
 const STEPS: Step[] = ["words", "confirm", "password"];
@@ -142,6 +144,14 @@ export const OrganizationKeyCreatePanel = observer(({
     if (activeFingerprint !== draft.current?.fingerprint) onCreatedByOther();
   }, [activeFingerprint, isLoading]);
 
+  // Spec: private-rooms/key-management, "A dialog of the organization key with something to lose asks before it closes"
+  const { requestClose, confirmation } = useKeyDialogCloseGuard({
+    visible: true,
+    dirty: words.length > 0,
+    onCancel: onClose,
+    busy: isLoading,
+  });
+
   const current = draft.current;
   const positions = current?.positions ?? [];
 
@@ -190,166 +200,169 @@ export const OrganizationKeyCreatePanel = observer(({
   };
 
   return (
-    <ModalDialog
-      visible
-      onClose={onClose}
-      displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
-      autoMaxHeight
-      dataTestId="organization_key_create_panel"
-    >
-      <ModalDialog.Header>
-        {isImpossible
-          ? t("Common:OrganizationKeyReplace")
-          : step === "words"
-            ? t("Common:OrganizationKeyWordsTitle")
-            : step === "confirm"
-              ? t("Common:OrganizationKeyConfirmTitle")
-              : t("Common:OrganizationKeyPasswordTitle")}
-      </ModalDialog.Header>
-      <ModalDialog.Body>
-        {isImpossible ? null : (
-          <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
-            {mode === "create"
-              ? t("Common:OrganizationKeyCreate")
-              : t("Common:OrganizationKeyReplace")}
-            {" \u00b7 "}
-            {t("Common:KeySetupStep", { step: STEPS.indexOf(step) + 1, total: STEPS.length })}
-          </Text>
-        )}
-        {isImpossible ? (
-          <Text as="p">{t("Common:OrganizationKeyReplaceRefused")}</Text>
-        ) : step === "words" ? (
-          <div className={styles.dialogBody}>
-            <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
-            <ol
-              dir="ltr"
-              className={phraseStyles.phraseBox}
-              data-testid="organization_key_words"
-            >
-              {words.map((word, index) => (
-                <li key={index} className={phraseStyles.phraseWord}>
-                  {word}
-                </li>
-              ))}
-            </ol>
-            {current ? (
-              <Text
-                fontSize="13px"
-                className={styles.fingerprint}
-                dataTestId="organization_key_draft_fingerprint"
-              >
-                <FingerprintGroups fingerprint={current.fingerprint} />
-              </Text>
-            ) : null}
-          </div>
-        ) : step === "confirm" ? (
-          <div className={styles.dialogBody}>
-            <Text as="p">
-              {t("Common:OrganizationKeyConfirmText", {
-                positions: positions.map((p) => p + 1).join(", "),
-              })}
+    <>
+      <ModalDialog
+        visible
+        onClose={requestClose}
+        displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
+        autoMaxHeight
+        dataTestId="organization_key_create_panel"
+      >
+        <ModalDialog.Header>
+          {isImpossible
+            ? t("Common:OrganizationKeyReplace")
+            : step === "words"
+              ? t("Common:OrganizationKeyWordsTitle")
+              : step === "confirm"
+                ? t("Common:OrganizationKeyConfirmTitle")
+                : t("Common:OrganizationKeyPasswordTitle")}
+        </ModalDialog.Header>
+        <ModalDialog.Body>
+          {isImpossible ? null : (
+            <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
+              {mode === "create"
+                ? t("Common:OrganizationKeyCreate")
+                : t("Common:OrganizationKeyReplace")}
+              {" \u00b7 "}
+              {t("Common:KeySetupStep", { step: STEPS.indexOf(step) + 1, total: STEPS.length })}
             </Text>
-            {positions.map((position, index) => (
-              <FieldContainer
-                key={position}
-                labelVisible
-                labelText={t("Common:OrganizationKeyConfirmWord", { position: position + 1 })}
-                isVertical
-                hasError={typedWrong}
+          )}
+          {isImpossible ? (
+            <Text as="p">{t("Common:OrganizationKeyReplaceRefused")}</Text>
+          ) : step === "words" ? (
+            <div className={styles.dialogBody}>
+              <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
+              <ol
+                dir="ltr"
+                className={phraseStyles.phraseBox}
+                data-testid="organization_key_words"
               >
-                <TextInput
-                  type={InputType.text}
-                  value={typed[index] ?? ""}
+                {words.map((word, index) => (
+                  <li key={index} className={phraseStyles.phraseWord}>
+                    {word}
+                  </li>
+                ))}
+              </ol>
+              {current ? (
+                <Text
+                  fontSize="13px"
+                  className={styles.fingerprint}
+                  dataTestId="organization_key_draft_fingerprint"
+                >
+                  <FingerprintGroups fingerprint={current.fingerprint} />
+                </Text>
+              ) : null}
+            </div>
+          ) : step === "confirm" ? (
+            <div className={styles.dialogBody}>
+              <Text as="p">
+                {t("Common:OrganizationKeyConfirmText", {
+                  positions: positions.map((p) => p + 1).join(", "),
+                })}
+              </Text>
+              {positions.map((position, index) => (
+                <FieldContainer
+                  key={position}
+                  labelVisible
+                  labelText={t("Common:OrganizationKeyConfirmWord", { position: position + 1 })}
+                  isVertical
                   hasError={typedWrong}
-                  testId={`organization_key_confirm_word_${position + 1}`}
-                  onChange={(e) => {
-                    const next = typed.slice();
-                    next[index] = e.target.value;
-                    setTyped(next);
-                  }}
+                >
+                  <TextInput
+                    type={InputType.text}
+                    value={typed[index] ?? ""}
+                    hasError={typedWrong}
+                    testId={`organization_key_confirm_word_${position + 1}`}
+                    onChange={(e) => {
+                      const next = typed.slice();
+                      next[index] = e.target.value;
+                      setTyped(next);
+                    }}
+                  />
+                </FieldContainer>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.dialogBody}>
+              <Text as="p">{t("Common:OrganizationKeyPasswordText")}</Text>
+              <FieldContainer
+                labelVisible
+                labelText={t("Common:Password")}
+                labelFor={passwordId}
+                isVertical
+                hasError={passwordRefused}
+                errorMessage={
+                  refusal === "blocked"
+                    ? t("Common:OrganizationKeyPasswordBlocked")
+                    : t("Common:OrganizationKeyPasswordWrong")
+                }
+              >
+                <PasswordInput
+                  id={passwordId}
+                  simpleView
+                  isDisableTooltip
+                  scale
+                  inputValue={password}
+                  hasError={passwordRefused}
+                  isDisabled={isLoading}
+                  testId="organization_key_password"
+                  onChange={(_event, value) => setPassword(value ?? "")}
                 />
               </FieldContainer>
-            ))}
-          </div>
-        ) : (
-          <div className={styles.dialogBody}>
-            <Text as="p">{t("Common:OrganizationKeyPasswordText")}</Text>
-            <FieldContainer
-              labelVisible
-              labelText={t("Common:Password")}
-              labelFor={passwordId}
-              isVertical
-              hasError={passwordRefused}
-              errorMessage={
-                refusal === "blocked"
-                  ? t("Common:OrganizationKeyPasswordBlocked")
-                  : t("Common:OrganizationKeyPasswordWrong")
-              }
-            >
-              <PasswordInput
-                id={passwordId}
-                simpleView
-                isDisableTooltip
-                scale
-                inputValue={password}
-                hasError={passwordRefused}
-                isDisabled={isLoading}
-                testId="organization_key_password"
-                onChange={(_event, value) => setPassword(value ?? "")}
-              />
-            </FieldContainer>
-          </div>
-        )}
-      </ModalDialog.Body>
-      <ModalDialog.Footer>
-        {isImpossible ? null : step === "words" ? (
-          <Button
-            primary
-            size={ButtonSize.normal}
-            scale
-            label={t("Common:Next")}
-            isDisabled={!current}
-            testId="organization_key_words_next"
-            onClick={() => setStep("confirm")}
-          />
-        ) : step === "confirm" ? (
-          <>
+            </div>
+          )}
+        </ModalDialog.Body>
+        <ModalDialog.Footer>
+          {isImpossible ? null : step === "words" ? (
             <Button
               primary
               size={ButtonSize.normal}
               scale
               label={t("Common:Next")}
-              testId="organization_key_confirm_next"
-              onClick={onConfirm}
+              isDisabled={!current}
+              testId="organization_key_words_next"
+              onClick={() => setStep("confirm")}
             />
+          ) : step === "confirm" ? (
+            <>
+              <Button
+                primary
+                size={ButtonSize.normal}
+                scale
+                label={t("Common:Next")}
+                testId="organization_key_confirm_next"
+                onClick={onConfirm}
+              />
+              <Button
+                size={ButtonSize.normal}
+                scale
+                label={t("Common:Back")}
+                testId="organization_key_confirm_back"
+                onClick={() => setStep("words")}
+              />
+            </>
+          ) : (
             <Button
+              primary
               size={ButtonSize.normal}
               scale
-              label={t("Common:Back")}
-              testId="organization_key_confirm_back"
-              onClick={() => setStep("words")}
+              label={t("Common:OrganizationKeyRegister")}
+              isDisabled={!password}
+              isLoading={isLoading}
+              testId="organization_key_register"
+              onClick={onRegister}
             />
-          </>
-        ) : (
+          )}
           <Button
-            primary
             size={ButtonSize.normal}
             scale
-            label={t("Common:OrganizationKeyRegister")}
-            isDisabled={!password}
-            isLoading={isLoading}
-            testId="organization_key_register"
-            onClick={onRegister}
+            label={isImpossible ? t("Common:CloseButton") : t("Common:CancelButton")}
+            testId="organization_key_cancel"
+            onClick={onClose}
           />
-        )}
-        <Button
-          size={ButtonSize.normal}
-          scale
-          label={isImpossible ? t("Common:CloseButton") : t("Common:CancelButton")}
-          testId="organization_key_cancel"
-          onClick={onClose}
-        />
-      </ModalDialog.Footer>
-    </ModalDialog>
+        </ModalDialog.Footer>
+      </ModalDialog>
+      <UnsavedChangesDialog {...confirmation} confirmLabel={t("Common:CloseButton")} />
+    </>
   );
 });

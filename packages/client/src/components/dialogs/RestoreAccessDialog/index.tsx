@@ -63,7 +63,9 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
 import keysStyles from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.module.scss";
+import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
+import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
 
 type UserKey = { id: string; publicKey: string; fingerprint: string };
 
@@ -182,6 +184,13 @@ const RestoreAccessDialog = ({
 
   const title = room && !room.archived ? t("Common:OrganizationKeyRoomAddMember") : t("Common:RestoreAccess");
 
+  // Spec: private-rooms/key-management, "A dialog of the organization key with something to lose asks before it closes"
+  const { requestClose, confirmation } = useKeyDialogCloseGuard({
+    visible,
+    dirty: inMemory,
+    onCancel: onClose,
+  });
+
   if (step === "words")
     return (
       <RecoveryPhraseInputModal
@@ -208,135 +217,138 @@ const RestoreAccessDialog = ({
     ) : null;
 
   return (
-    <ModalDialog
-      visible={visible}
-      onClose={onClose}
-      displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
-      autoMaxHeight
-    >
-      <ModalDialog.Header>{title}</ModalDialog.Header>
-      <ModalDialog.Body>
-        {step === "keys" && keys ? (
-          canStart ? (
-            <>
-              <Text as="p">
-                {room
-                  ? t("Common:OrganizationKeyRoomHandOutText", {
-                      userName: user.displayName,
-                      roomTitle: room.title,
-                    })
-                  : t("Common:RestoreAccessDescription", {
-                      userName: user.displayName,
-                    })}
-              </Text>
-              <Text as="p">{t("Common:RestoreAccessRecoverable", { count: files.recoverable })}</Text>
-              {notPrepared}
-              <Text as="p">{t("Common:RestoreAccessKeyText")}</Text>
-              {keys.map((key) => (
-                <Text
-                  as="p"
-                  key={key.id}
-                  className={keysStyles.monoValue}
-                  dataTestId="restore_access_key"
-                >
-                  <FingerprintGroups fingerprint={key.fingerprint} />
-                </Text>
-              ))}
-              <Checkbox
-                isChecked={compared}
-                onChange={() => setCompared((checked) => !checked)}
-                label={t("Common:RestoreAccessFingerprintCompared")}
-                dataTestId="restore_access_fingerprint_compared"
-              />
-            </>
-          ) : keys.length === 0 ? (
-            <Text as="p">{t("Common:RestoreAccessNoUserKey")}</Text>
-          ) : (
-            <>
-              <Text as="p">{t("Common:RestoreAccessNothing")}</Text>
-              {notPrepared}
-            </>
-          )
-        ) : null}
-        {step === "run" ? (
-          <>
-            <Text as="p" dataTestId="restore_access_progress">
-              {t("Common:RestoreAccessProgress", { done: returned, total })}
-            </Text>
-            {inMemory ? (
-              <Text as="p" role="status" dataTestId="restore_access_key_in_memory">
-                {t("Common:RestoreAccessKeyInMemory")}
-              </Text>
-            ) : null}
-            {outcome ? (
-              <div role="status" data-testid="restore_access_end">
+    <>
+      <ModalDialog
+        visible={visible}
+        onClose={requestClose}
+        displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
+        autoMaxHeight
+      >
+        <ModalDialog.Header>{title}</ModalDialog.Header>
+        <ModalDialog.Body>
+          {step === "keys" && keys ? (
+            canStart ? (
+              <>
                 <Text as="p">
-                  {outcome === "interrupted"
-                    ? t("Common:RestoreAccessInterrupted", { count: returned })
-                    : unfinished.length > 0
-                      ? t("Common:RestoreAccessRoomsLeft", {
-                          rooms: unfinished.map((listed) => listed.title).join(", "),
-                        })
-                      : room
-                        ? t("Common:OrganizationKeyRoomHandOutDone", { count: returned })
-                        : t("Common:RestoreAccessDone", { count: returned })}
+                  {room
+                    ? t("Common:OrganizationKeyRoomHandOutText", {
+                        userName: user.displayName,
+                        roomTitle: room.title,
+                      })
+                    : t("Common:RestoreAccessDescription", {
+                        userName: user.displayName,
+                      })}
                 </Text>
-                {withoutEntry > 0 ? (
-                  <Text as="p">
-                    {room
-                      ? t("Common:OrganizationKeyRoomHandOutLeft", { count: withoutEntry })
-                      : t("Common:RestoreAccessNotPrepared", { count: withoutEntry })}
+                <Text as="p">{t("Common:RestoreAccessRecoverable", { count: files.recoverable })}</Text>
+                {notPrepared}
+                <Text as="p">{t("Common:RestoreAccessKeyText")}</Text>
+                {keys.map((key) => (
+                  <Text
+                    as="p"
+                    key={key.id}
+                    className={keysStyles.monoValue}
+                    dataTestId="restore_access_key"
+                  >
+                    <FingerprintGroups fingerprint={key.fingerprint} />
                   </Text>
-                ) : null}
-                {left > 0 ? (
+                ))}
+                <Checkbox
+                  isChecked={compared}
+                  onChange={() => setCompared((checked) => !checked)}
+                  label={t("Common:RestoreAccessFingerprintCompared")}
+                  dataTestId="restore_access_fingerprint_compared"
+                />
+              </>
+            ) : keys.length === 0 ? (
+              <Text as="p">{t("Common:RestoreAccessNoUserKey")}</Text>
+            ) : (
+              <>
+                <Text as="p">{t("Common:RestoreAccessNothing")}</Text>
+                {notPrepared}
+              </>
+            )
+          ) : null}
+          {step === "run" ? (
+            <>
+              <Text as="p" dataTestId="restore_access_progress">
+                {t("Common:RestoreAccessProgress", { done: returned, total })}
+              </Text>
+              {inMemory ? (
+                <Text as="p" role="status" dataTestId="restore_access_key_in_memory">
+                  {t("Common:RestoreAccessKeyInMemory")}
+                </Text>
+              ) : null}
+              {outcome ? (
+                <div role="status" data-testid="restore_access_end">
                   <Text as="p">
-                    {room
-                      ? t("Common:OrganizationKeyRoomHandOutFailed", { count: left })
-                      : t("Common:RestoreAccessLeft", { count: left })}
+                    {outcome === "interrupted"
+                      ? t("Common:RestoreAccessInterrupted", { count: returned })
+                      : unfinished.length > 0
+                        ? t("Common:RestoreAccessRoomsLeft", {
+                            rooms: unfinished.map((listed) => listed.title).join(", "),
+                          })
+                        : room
+                          ? t("Common:OrganizationKeyRoomHandOutDone", { count: returned })
+                          : t("Common:RestoreAccessDone", { count: returned })}
                   </Text>
-                ) : null}
-                {badEntries > 0 ? (
-                  <Text as="p">{t("Common:RestoreAccessBadEntries", { count: badEntries })}</Text>
-                ) : null}
-                {unchecked > 0 ? (
-                  <Text as="p">{t("Common:RestoreAccessUnchecked", { count: unchecked })}</Text>
-                ) : null}
-              </div>
-            ) : null}
-          </>
-        ) : null}
-      </ModalDialog.Body>
-      <ModalDialog.Footer>
-        {step === "keys" && canStart ? (
-          <Button
-            label={t("Common:ContinueButton")}
-            size={ButtonSize.normal}
-            scale
-            primary
-            testId="restore_access_continue"
-            isDisabled={!compared}
-            onClick={() => setStep("words")}
-          />
-        ) : null}
-        {inMemory ? (
-          <Button
-            label={t("Common:RestoreAccessStop")}
-            size={ButtonSize.normal}
-            scale
-            testId="restore_access_stop"
-            onClick={() => session.current?.close()}
-          />
-        ) : (
-          <Button
-            label={t("Common:CloseButton")}
-            size={ButtonSize.normal}
-            scale
-            testId="restore_access_close"
-            onClick={onClose}
-          />
-        )}
-      </ModalDialog.Footer>
-    </ModalDialog>
+                  {withoutEntry > 0 ? (
+                    <Text as="p">
+                      {room
+                        ? t("Common:OrganizationKeyRoomHandOutLeft", { count: withoutEntry })
+                        : t("Common:RestoreAccessNotPrepared", { count: withoutEntry })}
+                    </Text>
+                  ) : null}
+                  {left > 0 ? (
+                    <Text as="p">
+                      {room
+                        ? t("Common:OrganizationKeyRoomHandOutFailed", { count: left })
+                        : t("Common:RestoreAccessLeft", { count: left })}
+                    </Text>
+                  ) : null}
+                  {badEntries > 0 ? (
+                    <Text as="p">{t("Common:RestoreAccessBadEntries", { count: badEntries })}</Text>
+                  ) : null}
+                  {unchecked > 0 ? (
+                    <Text as="p">{t("Common:RestoreAccessUnchecked", { count: unchecked })}</Text>
+                  ) : null}
+                </div>
+              ) : null}
+            </>
+          ) : null}
+        </ModalDialog.Body>
+        <ModalDialog.Footer>
+          {step === "keys" && canStart ? (
+            <Button
+              label={t("Common:ContinueButton")}
+              size={ButtonSize.normal}
+              scale
+              primary
+              testId="restore_access_continue"
+              isDisabled={!compared}
+              onClick={() => setStep("words")}
+            />
+          ) : null}
+          {inMemory ? (
+            <Button
+              label={t("Common:RestoreAccessStop")}
+              size={ButtonSize.normal}
+              scale
+              testId="restore_access_stop"
+              onClick={() => session.current?.close()}
+            />
+          ) : (
+            <Button
+              label={t("Common:CloseButton")}
+              size={ButtonSize.normal}
+              scale
+              testId="restore_access_close"
+              onClick={onClose}
+            />
+          )}
+        </ModalDialog.Footer>
+      </ModalDialog>
+      <UnsavedChangesDialog {...confirmation} confirmLabel={t("Common:CloseButton")} />
+    </>
   );
 };
 

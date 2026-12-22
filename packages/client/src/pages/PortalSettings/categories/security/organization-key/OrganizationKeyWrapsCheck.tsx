@@ -64,7 +64,9 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
 import { CallerPasswordDialog } from "./OrganizationKeyCommon";
+import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
+import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
 
 // Spec: private-rooms/key-management, "Bad entries are deleted from the tab only after a separate confirmation"
 const DeleteBadDialog = ({
@@ -174,6 +176,13 @@ export const WrapsCheckDialog = ({
     });
   };
 
+  // Spec: private-rooms/key-management, "A dialog of the organization key with something to lose asks before it closes"
+  const { requestClose, confirmation } = useKeyDialogCloseGuard({
+    visible: true,
+    dirty: inMemory || !!result?.bad.length,
+    onCancel: onClose,
+  });
+
   if (step === "words")
     return (
       <RecoveryPhraseInputModal
@@ -197,7 +206,7 @@ export const WrapsCheckDialog = ({
     <>
       <ModalDialog
         visible
-        onClose={onClose}
+        onClose={requestClose}
         displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
         dataTestId="organization_key_wraps_check_dialog"
@@ -293,6 +302,7 @@ export const WrapsCheckDialog = ({
           onClose={() => setIsDeleting(false)}
         />
       ) : null}
+      <UnsavedChangesDialog {...confirmation} confirmLabel={t("Common:CloseButton")} />
     </>
   );
 };

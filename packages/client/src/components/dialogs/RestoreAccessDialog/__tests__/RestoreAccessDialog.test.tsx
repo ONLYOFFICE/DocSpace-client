@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,6 +6,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string, options?: Record<string, unknown>) =>
       options && key !== "Common:RestoreAccessDescription" ? `${key} ${JSON.stringify(options)}` : key,
+    ready: true,
   }),
 }));
 vi.mock("@docspace/shared/api/privacy", () => ({
@@ -121,9 +122,9 @@ beforeEach(() => {
 
 afterEach(() => vi.clearAllMocks());
 
-const renderDialog = (visible = true) =>
+const renderDialog = (visible = true, onClose = vi.fn()) =>
   render(
-    <RestoreAccessDialog visible={visible} onClose={vi.fn()} user={user} published={published} />,
+    <RestoreAccessDialog visible={visible} onClose={onClose} user={user} published={published} />,
   );
 
 const compared = () =>
@@ -135,9 +136,9 @@ const tickAndContinue = async (actor: ReturnType<typeof userEvent.setup>) => {
   await actor.click(screen.getByTestId("restore_access_continue"));
 };
 
-const startRecovery = async () => {
+const startRecovery = async (onClose = vi.fn()) => {
   const actor = userEvent.setup();
-  const view = renderDialog();
+  const view = renderDialog(true, onClose);
   await tickAndContinue(actor);
   await actor.click(screen.getByRole("button", { name: "submit words" }));
   await screen.findByTestId("restore_access_key_in_memory");
@@ -441,5 +442,38 @@ describe("A running recovery shows that the key is in memory and can be stopped"
 
     expect(session.close).toHaveBeenCalled();
     expect(restoreUserAccess).not.toHaveBeenCalled();
+  });
+});
+
+describe("A dialog of the organization key with something to lose asks before it closes", () => {
+  const confirmation = () =>
+    screen.queryAllByRole("dialog").find((dialog) =>
+      dialog.textContent?.includes("Common:UnsavedChangesDescription"),
+    );
+
+  it("Run in progress", async () => {
+    const onClose = vi.fn();
+    const { actor } = await startRecovery(onClose);
+
+    await actor.keyboard("{Escape}");
+
+    expect(confirmation()).toBeDefined();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(session.close).not.toHaveBeenCalled();
+
+    await actor.click(within(confirmation()!).getByRole("button", { name: "Common:CloseButton" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("Nothing to lose", async () => {
+    const actor = userEvent.setup();
+    const onClose = vi.fn();
+    renderDialog(true, onClose);
+    await screen.findByTestId("restore_access_key");
+
+    await actor.keyboard("{Escape}");
+
+    expect(confirmation()).toBeUndefined();
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

@@ -1430,6 +1430,9 @@ importers:
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
         version: file:onlyoffice-apps-ui-kit.tgz(ae20caea5ed99189dbb8f24b8bc25160)
+      '@onlyoffice/docspace-api-sdk':
+        specifier: file:../../onlyoffice-docspace-api-sdk-4.1.0-5408648d.tgz
+        version: file:onlyoffice-docspace-api-sdk-4.1.0-5408648d.tgz(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@react-spring/web':
         specifier: 9.7.5
         version: 9.7.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

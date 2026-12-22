@@ -33,56 +33,41 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { request } from "../client";
-import { TApiKey, TApiKeyParamsRequest, TApiKeyRequest } from "./types";
+import { ApiKeysApi } from "@onlyoffice/docspace-api-sdk";
+
+import { call, createSdkApi } from "../sdk";
+import type { TApiKey, TApiKeyParamsRequest, TApiKeyRequest } from "./types";
+
+const apiKeysApi = createSdkApi(ApiKeysApi);
 
 export async function getApiKeys(signal?: AbortSignal) {
-  const res = await request({
-    method: "get",
-    url: "/keys",
-    signal,
-  });
-
-  return res as TApiKey[];
+  return call<TApiKey[]>(apiKeysApi.getApiKeys({ signal }));
 }
 
-export async function createApiKey(data: TApiKeyRequest) {
-  const res = await request({
-    method: "post",
-    url: "/keys",
-    data,
-  });
-
-  return res as TApiKey;
+export async function createApiKey({ expiresInDays, ...data }: TApiKeyRequest) {
+  return call<TApiKey>(
+    apiKeysApi.createApiKey({
+      createApiKeyRequestDto: {
+        ...data,
+        ...(expiresInDays && { expiresInDays: Number(expiresInDays) }),
+      },
+    }),
+  );
 }
 
 export async function changeApiKeyStatus(
   keyId: TApiKey["id"],
   params: TApiKeyParamsRequest,
 ) {
-  const res = await request({
-    method: "put",
-    url: `/keys/${keyId}`,
-    data: params,
-  });
-  return res;
+  return call<boolean>(
+    apiKeysApi.updateApiKey({ keyId, updateApiKeyRequest: params }),
+  );
 }
 
 export async function deleteApiKey(keyId: TApiKey["id"]) {
-  const res = await request({
-    method: "delete",
-    url: `/keys/${keyId}`,
-  });
-
-  return res;
+  return call<boolean>(apiKeysApi.deleteApiKey({ keyId }));
 }
 
 export async function getApiKeyPermissions(signal?: AbortSignal) {
-  const res = await request({
-    method: "get",
-    url: "/keys/permissions",
-    signal,
-  });
-
-  return res as string[];
+  return call<string[]>(apiKeysApi.getAllPermissions({ signal }));
 }

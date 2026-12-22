@@ -34,7 +34,7 @@
  */
 
 export type TApiKey = {
-  id: number;
+  id: string;
   createBy: {
     avatarMax: string;
     avatarMedium: string;
@@ -57,6 +57,7 @@ export type TApiKey = {
 export type TApiKeyRequest = {
   name: string;
   expiresInDays?: string;
+  permissions?: string[];
 };
 
 export type TApiKeyParamsRequest = {

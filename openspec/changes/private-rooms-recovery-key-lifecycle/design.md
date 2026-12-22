@@ -240,3 +240,34 @@ task 1.2 as the server assumed:
   - In both runs the client sent no request naming the recovery key. The only
     refusals were reads of the room, 403, in the second the former owner left
     it.
+- 2026-12-22, task 8.4: the acceptance by the list of the contract
+  page, passed. The client of this branch at `1a420baf174`, the server at
+  `4eef30462e`, the deletion delay set to 10 minutes. The server session drove
+  the browser and checked the letters, the events and the stored entries (its
+  `design.md`, "Joint runs"); the requests and the screenshots of all 11 steps
+  were read here. Order of the run: 1-4, 8, 9, 7, 6, 11, 10, 5.
+  - 1-4: the disabled key took no entry for a new file and names stayed
+    readable. Enabled again, the file was covered after "Prepare all files" and
+    a visit of its member. Deleted by the owner, the key left the tab with the
+    offer to create one; files got entries for the new key only after "Trust
+    new key".
+  - 5: at the date the tabs of the owner and of the administrator changed to
+    "no key" by themselves, with no request to delete from any browser.
+  - 6: in an archived room the check read the files, access was handed to a
+    member with a new key, one entry that did not open its file was deleted;
+    no addition of a member was offered.
+  - 7: the assignment of an owner who was no member was refused with 400, and
+    the dialog led through the addition and the hand-out back to it.
+  - 8, 9: an administrator demoted and promoted again saw the fingerprint
+    alone; an administrator with a new personal key returned 3 of 3 files to
+    themself.
+  - 10: after the restore the coverage was 0 of 8 under the same key. User ids
+    are new, so the recovery administrators are named again, and personal keys
+    are not in a backup, so only files made afterwards can be prepared.
+  - 11: the entry made before a change in the editor opened the saved version.
+  - Two files of a sender who had left the room were covered at a later visit
+    than the first: the pass opens them with the pinned key of that sender, and
+    the device pinned it only then, in another room (encryption-core, "Peer
+    public keys are pinned on first use").
+  - Found by the run and fixed: a pin record that says the same was written
+    again (`bd0f234340e`, not on the stand; covered by a unit test).

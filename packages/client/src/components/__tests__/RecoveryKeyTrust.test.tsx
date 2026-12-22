@@ -80,11 +80,9 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
-import { noteUnopenableOwnEntry } from "@docspace/shared/services/encryption/recovery-key-sender";
-import {
-  OWN_ENTRY_REMOVAL_DELAY_MS,
-  reportKeyIdOf,
-} from "@docspace/shared/services/private-room/own-entry-removal";
+import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
+import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-file-access";
+import { decryptDownloadedFile } from "@docspace/shared/services/private-room/encrypted-download";
 import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
 import {
   openRecoveryKeyPin,
@@ -816,39 +814,90 @@ describe("Returned access is announced once", () => {
   });
 });
 
-describe("An own entry for the current key that does not open is removed", () => {
-  const OWN = { userId: USER_ID, publicKey: "own-public", publicKeyId: "own-key-id" };
-
-  it("Removal registered with a recovery key", async () => {
-    const ownKeys = vi.fn(() => OWN);
-    const view = render(
-      <RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} getUserEncryptionKeys={ownKeys} />,
-    );
-
-    await waitFor(() => expect(reportKeyIdOf(USER_ID)).toBe("own-key-id"));
-    expect(ownKeys).toHaveBeenLastCalledWith(keyPair.publicKey);
-    view.unmount();
-    expect(reportKeyIdOf(USER_ID)).toBeUndefined();
+describe("An own entry that does not open stays until the user decides", () => {
+  const AUTHOR_ID = "22222222-2222-4222-8222-222222222222";
+  const OWN_KEY_ID = "77777777-7777-4777-8777-777777777777";
+  const pub = (pair: IdentityKeyPair) =>
+    arrayBufferToBase64(pair.publicKey.buffer as ArrayBuffer);
+  const ownKeys = () => ({
+    userId: USER_ID,
+    publicKey: pub(keyPair),
+    publicKeyId: OWN_KEY_ID,
   });
-});
 
-describe("Nothing changes on a portal without a recovery key", () => {
-  it("Own entry that does not open without a recovery key", async () => {
+  /** Downloads a file whose own entry was made with `by` and claims `senderId`. */
+  const download = async (
+    fileId: number,
+    by: IdentityKeyPair,
+    senderId: string,
+    roomMemberKeys: { userId: string; publicKey: string }[],
+  ) => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const fileKeys = await wrapDekForRecipients({
+        dek: generateDEK(),
+        senderIdentity: by,
+        senderUserId: senderId,
+        recipients: [{ userId: USER_ID, publicKey: pub(keyPair), publicKeyId: OWN_KEY_ID }],
+        fileId,
+      });
+      await expect(
+        decryptDownloadedFile({
+          encryptedData: new ArrayBuffer(0),
+          fileId,
+          fileKeys,
+          roomMemberKeys,
+          userKeys: [{ id: OWN_KEY_ID }],
+          userId: USER_ID,
+          identity: keyPair,
+          originalFileName: "file.docx",
+          originalFileType: "",
+        }),
+      ).resolves.toMatchObject({ success: false });
+      await vi.advanceTimersByTimeAsync(60_000);
+    } finally {
+      vi.useRealTimers();
+    }
+  };
+  const renderWithKey = async (key: typeof KEY | null) => {
     render(
       <RecoveryKeyTrust
-        activeRecoveryKey={null}
+        activeRecoveryKey={key}
         userId={USER_ID}
-        getUserEncryptionKeys={() => ({
-          userId: USER_ID,
-          publicKey: "own-public",
-          publicKeyId: "own-key-id",
-        })}
+        getUserEncryptionKeys={ownKeys}
       />,
     );
+    if (key) await waitFor(() => expect(getTrustState().outcome).toBe("trusted"));
+  };
 
-    expect(reportKeyIdOf(USER_ID)).toBeUndefined();
-    noteUnopenableOwnEntry(5);
-    await new Promise((done) => setTimeout(done, OWN_ENTRY_REMOVAL_DELAY_MS + 100));
+  it("Author with a new key, reader on a new device", async () => {
+    await renderWithKey(KEY);
+    const formerKey = await generateIdentityKeyPair();
+    const newKey = await generateIdentityKeyPair();
+
+    await download(5, formerKey, AUTHOR_ID, [{ userId: AUTHOR_ID, publicKey: pub(newKey) }]);
+
+    expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
+  });
+
+  it("Entry that opens with no sender key: issued by the organization", async () => {
+    const tofu = getTofuStore(USER_ID);
+    await tofu.checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
+    await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: KEY.id, origin: "confirmed" });
+    await renderWithKey(KEY);
+
+    await download(6, await generateIdentityKeyPair(), KEY.id, []);
+
+    expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
+  });
+
+  it("Portal without a recovery key", async () => {
+    await renderWithKey(null);
+
+    await download(7, await generateIdentityKeyPair(), AUTHOR_ID, [
+      { userId: AUTHOR_ID, publicKey: pub(await generateIdentityKeyPair()) },
+    ]);
+
     expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
   });
 });

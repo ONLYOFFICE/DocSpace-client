@@ -56,7 +56,6 @@ import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
 import { runRecoveryKeyPass } from "@docspace/shared/services/private-room/recovery-key-coverage";
 import { registerIssuedEntryRewriter } from "@docspace/shared/services/private-room/recovery-key-rewrite";
-import { registerOwnEntryRemoval } from "@docspace/shared/services/private-room/own-entry-removal";
 
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
@@ -194,14 +193,6 @@ export const RecoveryKeyTrust = ({
         toastr.info(t("Common:RecoveryKeyAccessReturnedNotice", { count })),
     });
   }, [hasRecoveryKey, t]);
-  // Spec: private-rooms/encryption-core, "An own entry for the current key that does not open is removed"
-  useEffect(() => {
-    if (!hasRecoveryKey || !userId) return undefined;
-    return registerOwnEntryRemoval(
-      userId,
-      () => ownKeysRef.current?.(identityRef.current()?.publicKey)?.publicKeyId,
-    );
-  }, [hasRecoveryKey, userId]);
 
   const settleIssued = (trusted: boolean) => {
     issued?.(trusted);

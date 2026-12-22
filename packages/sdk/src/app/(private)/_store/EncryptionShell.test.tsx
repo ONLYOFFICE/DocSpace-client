@@ -142,11 +142,6 @@ import {
 import type { IdentityKeyPair } from "@docspace/shared/services/encryption/types";
 import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
 import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
-import { noteUnopenableOwnEntry } from "@docspace/shared/services/encryption/recovery-key-sender";
-import {
-  OWN_ENTRY_REMOVAL_DELAY_MS,
-  reportKeyIdOf,
-} from "@docspace/shared/services/private-room/own-entry-removal";
 
 import { FilesSettingsStoreContext } from "@/app/(docspace)/_store/FilesSettingsStore";
 
@@ -372,7 +367,6 @@ describe("SDK shows nothing about the recovery key", () => {
       currentUserId: frame.identity.ownerId!,
       currentIdentity: user,
       fileId: 7,
-      reportKeyId: reportKeyIdOf(frame.identity.ownerId!),
     });
     return { dek, read, writes };
   };
@@ -441,19 +435,16 @@ describe("SDK shows nothing about the recovery key", () => {
     vi.restoreAllMocks();
   });
 
-  it("Own entry that does not open in the SDK", async () => {
+  it("An own entry that does not open stays: Editor, link visitor and SDK", async () => {
     const { key } = await issuedKey();
     const tofu = getTofuStore(frame.identity.ownerId!);
     await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
     await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, origin: "confirmed" });
     await renderWith(key);
-    expect(reportKeyIdOf(frame.identity.ownerId!)).toBeUndefined();
 
     const { read } = await openIssued(await generateIdentityKeyPair(), key.id);
 
     await expect(read).rejects.toBeInstanceOf(OrganizationKeyNotTrustedError);
-    noteUnopenableOwnEntry(7);
-    await new Promise((done) => setTimeout(done, OWN_ENTRY_REMOVAL_DELAY_MS + 100));
     expect(deleteOwnFileEncryptionKey).not.toHaveBeenCalled();
     vi.restoreAllMocks();
   });

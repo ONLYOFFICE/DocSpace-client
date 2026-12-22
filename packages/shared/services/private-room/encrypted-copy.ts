@@ -41,7 +41,6 @@ import { NoAccessError } from "../encryption/errors";
 import type { IdentityKeyPair } from "../encryption/types";
 import type { MoveSourceRef } from "./encrypted-upload";
 import { loadFileSenderKeysSafe } from "./room-member-keys";
-import { reportKeyIdOf } from "./own-entry-removal";
 
 type EncryptedItem = {
   id: number;
@@ -84,7 +83,6 @@ export async function decryptEncryptedItemToFile(
       currentUserId,
       currentIdentity: identity,
       fileId: item.id,
-      reportKeyId: reportKeyIdOf(currentUserId),
     });
   } catch (error) {
     reportPotentialGhostState(error);

@@ -171,10 +171,8 @@ export const OrganizationKeyCreatePanel = observer(({
     try {
       const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
       setPassword("");
-      await (mode === "create" ? registerRecoveryKey : replaceRecoveryKey)(
-        current,
-        passwordHash,
-      );
+      if (mode === "create") await registerRecoveryKey(current, passwordHash);
+      else await replaceRecoveryKey(current, passwordHash, false);
       await filesSettingsStore.refreshRecoveryKey();
       toastr.success(t("Common:OrganizationKeyCreated"));
       onClose();

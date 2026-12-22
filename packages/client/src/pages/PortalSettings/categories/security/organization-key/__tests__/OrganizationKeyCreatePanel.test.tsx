@@ -268,7 +268,7 @@ describe("A key without wraps is replaced from the tab", () => {
     await typePassword(user, "secret");
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
-    expect(replaceRecoveryKey).toHaveBeenCalledWith(expect.anything(), "hash-of-secret");
+    expect(replaceRecoveryKey).toHaveBeenCalledWith(expect.anything(), "hash-of-secret", false);
     expect(registerRecoveryKey).not.toHaveBeenCalled();
     expect(refreshRecoveryKey).toHaveBeenCalled();
   });

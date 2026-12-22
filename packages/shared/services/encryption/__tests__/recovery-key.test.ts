@@ -76,7 +76,7 @@ const sendRecoveryKey = vi.hoisted(() =>
 );
 // The replacement request: answers 200 with a new id, as replaceRecoveryKey does.
 const sendReplacement = vi.hoisted(() =>
-  vi.fn(async (publicKey: string, _passwordHash: string) => ({
+  vi.fn(async (publicKey: string, _passwordHash: string, _phraseMayBeKnown?: boolean) => ({
     id: "88888888-8888-4888-8888-888888888888",
     publicKey,
     state: "active",
@@ -405,36 +405,39 @@ describe("A recovery key is registered only after its words are confirmed", () =
   });
 });
 
-describe("A recovery key without wraps is replaced through the same steps", () => {
+describe("The recovery key is changed through the steps of the creation", () => {
   const confirmed = async () => {
     const draft = await generateRecoveryKey();
     confirmRecoveryWords(draft, wordsAsked(draft));
     return draft;
   };
 
-  it("Key replaced", async () => {
+  it.each([
+    [false, undefined],
+    [true, true],
+  ])("Key replaced (words may be known: %s)", async (phraseMayBeKnown, mark) => {
     const draft = await confirmed();
 
-    const replaced = await replaceRecoveryKey(draft, PASSWORD_HASH);
+    const replaced = await replaceRecoveryKey(draft, PASSWORD_HASH, phraseMayBeKnown);
 
     expect(replaced).toEqual({
       id: "88888888-8888-4888-8888-888888888888",
       fingerprint: draft.fingerprint,
     });
     expect(sendReplacement).toHaveBeenCalledTimes(1);
-    expect(sendReplacement.mock.calls[0]).toEqual([expect.any(String), PASSWORD_HASH]);
+    expect(sendReplacement.mock.calls[0]).toEqual([expect.any(String), PASSWORD_HASH, mark]);
     expect(base64ToUint8Array(sendReplacement.mock.calls[0][0])).toHaveLength(32);
     expect(sendRecoveryKey).not.toHaveBeenCalled();
   });
 
-  it("Files already wrapped for the key", async () => {
+  it("Change not ended", async () => {
     const refusal = Object.assign(
-      new Error("A file has a wrap for the recovery key"),
+      new Error("A file has a wrap for the former recovery key"),
       { response: { status: 409 } },
     );
     sendReplacement.mockRejectedValueOnce(refusal);
 
-    await expect(replaceRecoveryKey(await confirmed(), PASSWORD_HASH)).rejects.toBe(refusal);
+    await expect(replaceRecoveryKey(await confirmed(), PASSWORD_HASH, false)).rejects.toBe(refusal);
     expect(sendReplacement).toHaveBeenCalledTimes(1);
   });
 
@@ -444,22 +447,23 @@ describe("A recovery key without wraps is replaced through the same steps", () =
       Object.assign(new Error("Network Error"), { response: undefined }),
     );
 
-    const replaced = await replaceRecoveryKey(draft, PASSWORD_HASH);
+    const replaced = await replaceRecoveryKey(draft, PASSWORD_HASH, true);
 
     expect(replaced.id).toBe("88888888-8888-4888-8888-888888888888");
     expect(sendReplacement).toHaveBeenCalledTimes(2);
     expect(sendReplacement.mock.calls[1]).toEqual(sendReplacement.mock.calls[0]);
+    expect(sendReplacement.mock.calls[1][2]).toBe(true);
     expect(getSettingsFiles).not.toHaveBeenCalled();
   });
 
   it("Replacement before confirmation", async () => {
     const draft = await generateRecoveryKey();
 
-    await expect(replaceRecoveryKey(draft, PASSWORD_HASH)).rejects.toBeInstanceOf(
+    await expect(replaceRecoveryKey(draft, PASSWORD_HASH, false)).rejects.toBeInstanceOf(
       RecoveryKeyNotConfirmedError,
     );
     await expect(
-      replaceRecoveryKey({ ...draft } as RecoveryKeyDraft, PASSWORD_HASH),
+      replaceRecoveryKey({ ...draft } as RecoveryKeyDraft, PASSWORD_HASH, false),
     ).rejects.toBeInstanceOf(RecoveryKeyNotConfirmedError);
     expect(sendReplacement).not.toHaveBeenCalled();
   });
@@ -482,7 +486,11 @@ describe("Creating and replacing the recovery key needs the owner's password", (
 
   for (const [name, call, send] of [
     ["registration", registerRecoveryKey, sendRecoveryKey],
-    ["replacement", replaceRecoveryKey, sendReplacement],
+    [
+      "replacement",
+      (draft: RecoveryKeyDraft, hash: string) => replaceRecoveryKey(draft, hash, false),
+      sendReplacement,
+    ],
   ] as const) {
     it(`Wrong password (${name})`, async () => {
       const { draft } = await confirmedKeepingEntry();

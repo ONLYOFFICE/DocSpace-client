@@ -36,7 +36,7 @@ How the work is checked in this stage:
 
 ## 4. The change of the key
 
-- [ ] 4.1 BLOCKED by 2.3. The change of a key with entries and its mark in `recovery-key.ts`; a refusal because a change has not ended. Verify: `UT recovery-key.test.ts`, the lost answer included
+- [x] 4.1 The change of a key with entries and its mark in `recovery-key.ts`; a refusal because a change has not ended. Verify: `UT recovery-key.test.ts`, the lost answer included
 - [ ] 4.2 The first step with the reason; `isAnyFilePrepared` and `OrganizationKeyReplaceRefused` go. Verify: `UT OrganizationKeyCreatePanel.test.tsx`; locales; `translate-stale`. Red: the mark in the request for each answer
 - [ ] 4.3 The block of an unfinished change and the numbers of the portal and of the rooms; no action to disable or change meanwhile. Verify: a new test of the block for the owner, a recovery administrator and another administrator, `UT OrganizationKeyCoverage.test.tsx`, `UT OrganizationKeyRooms.test.tsx`; locales
 - [ ] 4.4 The dialog of disabling takes the delay from the settings. Verify: `UT OrganizationKeyStateDialog.test.tsx` with 7 days and with another delay

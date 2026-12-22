@@ -126,7 +126,12 @@ Non-goals: two keys at once, a server copy of any private half, offline work.
     a second lead to one read.
 11. **"Cover all" is the existing pass** with the decision of the caller recorded
     as allowed. An administrator has no key of files of other rooms, so the tab
-    names who can help instead.
+    names who can help instead. The question is the dialog of the first decision,
+    with the fingerprint; "Not now" in it only closes it here, because the button
+    is no place to withdraw a decision. The page runs one pass: the button joins a
+    run that started by itself. The tab shows the progress, since the settings
+    have no panel of operations. An archived room is not named: nobody can
+    prepare its files until it is restored.
 12. **The replacement is checked before words are made** by the rooms list, room by
     room until one has a prepared file. This is a hint; the 409 of the server
     decides.
@@ -160,6 +165,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyCoverageFailed | Could not load the numbers. |
 | OrganizationKeyCoverAll | Prepare all files |
 | OrganizationKeyCoverOthers | A member of these rooms has to open the portal to prepare their files. |
+| OrganizationKeyCoverRunning | Files are already being prepared in another browser tab. |
 | OrganizationKeyWordsReminder | Check that you still have the 24 words. |
 | OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files that room members prepare again. |
 | OrganizationKeyRoomAssignOwnerActingText | {{owner}} will become a room manager and will get an email. |

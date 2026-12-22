@@ -37,8 +37,6 @@ import { observer } from "mobx-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getUserById } from "@docspace/shared/api/people";
-import type { TUser } from "@docspace/shared/api/people/types";
 import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
@@ -54,7 +52,7 @@ import { useStores } from "SRC_DIR/store/useStore";
 import { AddMemberDialog } from "./OrganizationKeyAddMember";
 import { AssignOwnerDialog } from "./OrganizationKeyAssignOwner";
 import styles from "./OrganizationKey.module.scss";
-import { PersonCell } from "./OrganizationKeyCommon";
+import { PersonCell, usePeople } from "./OrganizationKeyCommon";
 import { OrganizationKeyCoverage } from "./OrganizationKeyCoverage";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
 
@@ -84,7 +82,7 @@ export const OrganizationKeyRooms = observer(() => {
   const [rooms, setRooms] = useState<TRecoveryKeyRoom[] | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [owners, setOwners] = useState<Record<string, TUser>>({});
+  const [owners, loadOwners] = usePeople();
   const [verifiedOn, setVerifiedOn] = useState<string | undefined>();
   const [coverageReads, setCoverageReads] = useState(0);
 
@@ -108,19 +106,13 @@ export const OrganizationKeyRooms = observer(() => {
       setRooms((shown) => [...(afterRoomId && shown ? shown : []), ...read]);
       setHasMore(page.hasMore);
       setVerifiedOn(page.verifiedOn);
-      const ownerIds = Array.from(new Set(read.map((room) => room.ownerId)));
-      ownerIds.forEach((id) => {
-        // A removed owner has no profile to read: the row keeps its mark.
-        getUserById(id)
-          .then((user: TUser) => setOwners((known) => ({ ...known, [id]: user })))
-          .catch(() => {});
-      });
+      loadOwners(read.map((room) => room.ownerId));
     } catch (error) {
       if (token === generation.current) toastr.error(error as Error);
     } finally {
       if (token === generation.current) setIsLoading(false);
     }
-  }, []);
+  }, [loadOwners]);
 
   useEffect(() => {
     void load(0);
@@ -151,7 +143,9 @@ export const OrganizationKeyRooms = observer(() => {
     };
   }, [reloadShown]);
 
-  const coverage = <OrganizationKeyCoverage reads={coverageReads} />;
+  const coverage = (
+    <OrganizationKeyCoverage reads={coverageReads} people={owners} loadPeople={loadOwners} />
+  );
   if (!rooms) return coverage;
 
   return (

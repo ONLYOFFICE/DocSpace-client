@@ -73,6 +73,9 @@ vi.mock("react-i18next", () => ({
       options ? `${key} ${JSON.stringify(options)}` : key,
   }),
 }));
+vi.mock("@docspace/shared/context/encryption", () => ({
+  useEncryption: () => ({ hasConfiguredKey: false }),
+}));
 vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryKeyAdmins: vi.fn(async () => ({ ownerId: "owner", userIds: ["admin-1"] })),
   setRecoveryKeyAdmins: vi.fn(),

@@ -261,7 +261,7 @@ export type PassOutcome =
  * The rooms of the Private section the user may create in. The section lists
  * no archived room, and a room without the create right is never named.
  */
-async function listRoomsToCover(): Promise<number[]> {
+export async function listRoomsToCover(): Promise<number[]> {
   const ids: number[] = [];
   for (let page = 0; ; page += 1) {
     const filter = RoomsFilter.getDefault(undefined, RoomSearchArea.PrivateRooms);

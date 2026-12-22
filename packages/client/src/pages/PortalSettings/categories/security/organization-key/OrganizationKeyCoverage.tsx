@@ -33,38 +33,188 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { observer } from "mobx-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { TUser } from "@docspace/shared/api/people/types";
 import { getRecoveryKeyCoverage } from "@docspace/shared/api/privacy";
-import type { TRecoveryKeyCoverage } from "@docspace/shared/api/privacy/types";
+import type {
+  TRecoveryKeyCoverage,
+  TRecoveryKeyCoverageRoom,
+} from "@docspace/shared/api/privacy/types";
+import { useEncryption } from "@docspace/shared/context/encryption";
+import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
+import { useRecoveryKeyTrustState } from "@docspace/shared/hooks/useRecoveryKeyTrust";
+import {
+  requestRecoveryKeyReview,
+  type SeenRecoveryKey,
+  setRecoveryKeyDecision,
+} from "@docspace/shared/services/encryption/recovery-key-trust";
+import {
+  listRoomsToCover,
+  type PassProgress,
+} from "@docspace/shared/services/private-room/recovery-key-coverage";
+import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
+import { runPassAsOperation } from "SRC_DIR/helpers/recoveryKeyPass";
 import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
+import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
 
 const ROOMS_PAGE_SIZE = 100;
+const OTHERS_SHOWN = 5;
+
+/** The rooms with files not prepared that the caller cannot prepare; an archived one takes no entry from anybody. */
+async function readRoomsOfOthers(first: TRecoveryKeyCoverage) {
+  if (first.rooms.length === 0) return [];
+  const rooms = first.rooms.slice();
+  let page = first.rooms;
+  while (page.length === ROOMS_PAGE_SIZE) {
+    page = (await getRecoveryKeyCoverage(rooms.length, ROOMS_PAGE_SIZE)).rooms;
+    rooms.push(...page);
+  }
+  const own = new Set(await listRoomsToCover());
+  return rooms.filter((room) => !room.archived && !own.has(room.roomId));
+}
+
+// Spec: private-rooms/key-management, "A member covers all files of their rooms from the tab"
+const CoverAll = observer(() => {
+  const { t } = useTranslation(["Common"]);
+  const { filesSettingsStore, uploadDataStore, userStore } = useStores();
+  const { hasConfiguredKey, getIdentity, requireIdentity } = useEncryption();
+  const trust = useRecoveryKeyTrustState();
+  // Trust is decided after the unlock: the wish waits for it, then the question holds the key it shows.
+  const [isWanted, setIsWanted] = useState(false);
+  const [asking, setAsking] = useState<SeenRecoveryKey | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [progress, setProgress] = useState<PassProgress | null>(null);
+  const [isRunning, setIsRunning] = useState(false);
+  const [isElsewhere, setIsElsewhere] = useState(false);
+  const { outcome, recordRead, key } = trust;
+
+  useEffect(() => {
+    if (outcome !== "trusted") setAsking(null);
+    if (!isWanted || outcome === "none") return;
+    setIsWanted(false);
+    if (outcome === "trusted" && recordRead) setAsking(key);
+    else if (outcome === "changed") requestRecoveryKeyReview();
+    else toastr.error(t("Common:SomethingWentWrong"));
+  }, [isWanted, outcome, recordRead, key, t]);
+
+  const published = filesSettingsStore.activeRecoveryKey;
+  const userId = userStore.user?.id;
+  if (!published || !userId || !hasConfiguredKey) return null;
+
+  const onStart = async () => {
+    setIsElsewhere(false);
+    if (await requireIdentity()) setIsWanted(true);
+  };
+
+  const onAllow = async (shown: SeenRecoveryKey) => {
+    const keyPair = getIdentity();
+    if (!keyPair) return;
+    setIsSaving(true);
+    await setRecoveryKeyDecision({ userId, keyPair }, shown, "allowed");
+    setIsSaving(false);
+    setAsking(null);
+    setIsRunning(true);
+    try {
+      const ended = await runPassAsOperation(
+        userId,
+        uploadDataStore.secondaryProgressDataStore.setSecondaryProgressBarData,
+        setProgress,
+      );
+      if (ended === "busy") setIsElsewhere(true);
+      else if (ended !== "done" && ended !== "locked") {
+        toastr.error(t("Common:SomethingWentWrong"));
+      }
+    } catch (error) {
+      toastr.error(error as Error);
+    } finally {
+      setIsRunning(false);
+      setProgress(null);
+    }
+  };
+
+  return (
+    <>
+      <div className={styles.actions}>
+        <Button
+          size={ButtonSize.small}
+          label={t("Common:OrganizationKeyCoverAll")}
+          scale={false}
+          isLoading={isRunning}
+          testId="organization_key_cover_all"
+          onClick={onStart}
+        />
+        <Text
+          fontSize="12px"
+          className={styles.secondary}
+          role="status"
+          dataTestId="organization_key_cover_status"
+        >
+          {isElsewhere ? t("Common:OrganizationKeyCoverRunning") : null}
+          {progress
+            ? `${t("Common:ReEncryptingFiles")}: ${progress.roomsDone} / ${progress.roomsTotal}`
+            : null}
+        </Text>
+      </div>
+      {asking && asking.id === published.id ? (
+        <RecoveryKeyCoverageDialog
+          visible
+          fingerprint={published.fingerprint}
+          isLoading={isSaving}
+          onAllow={() => onAllow(asking)}
+          onDecline={() => setAsking(null)}
+          onClose={() => setAsking(null)}
+        />
+      ) : null}
+    </>
+  );
+});
 
 // Spec: private-rooms/key-management, "The tab shows how much of the portal is prepared for recovery"
 export const OrganizationKeyCoverage = ({
   reads,
+  people,
+  loadPeople,
 }: {
   /** Another number asks for the summary again. */
   reads: number;
+  people: Record<string, TUser>;
+  loadPeople: (ids: string[]) => void;
 }) => {
   const { t } = useTranslation(["Common"]);
   const [coverage, setCoverage] = useState<TRecoveryKeyCoverage | "failed" | null>(null);
+  const [others, setOthers] = useState<TRecoveryKeyCoverageRoom[]>([]);
+  const [areAllShown, setAreAllShown] = useState(false);
 
   useEffect(() => {
     let stale = false;
     getRecoveryKeyCoverage(0, ROOMS_PAGE_SIZE)
-      .then((read) => !stale && setCoverage(read))
+      .then(async (read) => {
+        if (stale) return;
+        setCoverage(read);
+        // Without the caller's own rooms nobody can be named.
+        const rooms = await readRoomsOfOthers(read).catch(() => []);
+        if (!stale) setOthers(rooms);
+      })
       .catch(() => !stale && setCoverage("failed"));
     return () => {
       stale = true;
     };
   }, [reads]);
+
+  const shown = areAllShown ? others : others.slice(0, OTHERS_SHOWN);
+  const shownOwners = shown.map((room) => room.ownerId).join();
+  useEffect(() => {
+    if (shownOwners) loadPeople(shownOwners.split(","));
+  }, [shownOwners, loadPeople]);
 
   if (!coverage) return null;
 
@@ -89,6 +239,31 @@ export const OrganizationKeyCoverage = ({
                 ? t("Common:OrganizationKeyCoverageComplete")
                 : t("Common:OrganizationKeyCoverageUnchecked", { count: coverage.uncheckedFiles })}
             </Text>
+            {coverage.uncoveredFiles > 0 ? <CoverAll /> : null}
+            {coverage.uncoveredFiles > 0 && others.length > 0 ? (
+              <div data-testid="organization_key_cover_others">
+                <Text className={styles.description}>{t("Common:OrganizationKeyCoverOthers")}</Text>
+                {shown.map((room) => {
+                  const owner = people[room.ownerId];
+                  return (
+                    <Text key={room.roomId} fontSize="13px" truncate>
+                      {owner
+                        ? `${room.title} (${Encoder.htmlDecode(owner.displayName)})`
+                        : room.title}
+                    </Text>
+                  );
+                })}
+                {others.length > shown.length ? (
+                  <Button
+                    size={ButtonSize.small}
+                    label={t("Common:ShowMore")}
+                    scale={false}
+                    testId="organization_key_cover_others_more"
+                    onClick={() => setAreAllShown(true)}
+                  />
+                ) : null}
+              </div>
+            ) : null}
           </>
         )}
       </section>

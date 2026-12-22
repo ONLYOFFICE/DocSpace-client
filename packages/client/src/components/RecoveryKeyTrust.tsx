@@ -36,7 +36,6 @@
 import { useEffect, useRef, useState } from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
-import uniqueid from "lodash/uniqueId";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useRecoveryKeyTrust } from "@docspace/shared/hooks/useRecoveryKeyTrust";
@@ -54,9 +53,9 @@ import {
   trustIssuedRecoveryKey,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { isPrivateRoomsRoute } from "@docspace/shared/utils/common";
-import { OPERATIONS_NAME } from "@docspace/shared/constants";
-import { runRecoveryKeyPass } from "@docspace/shared/services/private-room/recovery-key-coverage";
 import { registerIssuedEntryRewriter } from "@docspace/shared/services/private-room/recovery-key-rewrite";
+
+import { runPassAsOperation, type SetOperation } from "SRC_DIR/helpers/recoveryKeyPass";
 
 type RecoveryKeyTrustProps = {
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
@@ -73,12 +72,7 @@ type RecoveryKeyTrustProps = {
     userId: string | null;
     publicKeyId: string | null;
   };
-  setSecondaryProgressBarData?: (data: {
-    operation: string;
-    operationId: string;
-    percent: number;
-    completed?: boolean;
-  }) => void;
+  setSecondaryProgressBarData?: SetOperation;
 };
 
 /**
@@ -246,7 +240,6 @@ export const RecoveryKeyTrust = ({
 
   // The pass over existing files: once per unlock and key, when the user
   // allows, and again for a changed key the user trusted or a key enabled again.
-  // Spec: private-rooms/encryption-core, "The client shows a pass that writes as an operation"
   const passFor = useRef<string | null>(null);
   const passKeyId =
     isUnlocked &&
@@ -263,30 +256,8 @@ export const RecoveryKeyTrust = ({
     }
     if (!passKeyId || !userId || passFor.current === passKeyId) return;
     passFor.current = passKeyId;
-    const operation = OPERATIONS_NAME.roomReencryption;
-    const operationId = uniqueid("operation_");
-    let shown = false;
-    void runRecoveryKeyPass(userId, ({ roomsDone, roomsTotal, covered }) => {
-      if (covered === 0) return;
-      shown = true;
-      setSecondaryProgressBarData?.({
-        operation,
-        operationId,
-        percent: Math.floor((roomsDone / roomsTotal) * 100),
-      });
-    })
-      // A run that failed waits for the next unlock; the server keeps the state.
-      .catch(() => undefined)
-      .finally(() => {
-        if (shown) {
-          setSecondaryProgressBarData?.({
-            operation,
-            operationId,
-            percent: 100,
-            completed: true,
-          });
-        }
-      });
+    // A run that failed waits for the next unlock; the server keeps the state.
+    void runPassAsOperation(userId, setSecondaryProgressBarData).catch(() => undefined);
   }, [isUnlocked, hasRecoveryKey, passKeyId, userId, setSecondaryProgressBarData]);
 
   const fingerprintOf = (key: SeenRecoveryKey | null) =>

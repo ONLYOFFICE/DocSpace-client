@@ -90,19 +90,27 @@ The system SHALL show to recovery administrators of a portal with an active key 
 
 ### Requirement: A member covers all files of their rooms from the tab
 
-The system SHALL offer the action Common:OrganizationKeyCoverAll next to the numbers. Confirming it SHALL allow existing files as the caller's own decision and start the pass, with its progress, over the private rooms where the caller may create. For the other rooms with files not prepared it SHALL say that a member of the room has to open the portal (Common:OrganizationKeyCoverOthers), and SHALL send no request that writes for them.
+The system SHALL offer to a caller with a personal key the action Common:OrganizationKeyCoverAll next to the numbers while files without an entry are left. The dialog of the decision about existing files asks first: confirming it SHALL allow them and start the pass, with its progress, over the private rooms where the caller may create. The other rooms with files not prepared, archived ones apart, SHALL be named with Common:OrganizationKeyCoverOthers, and no request that writes SHALL name them.
 
 #### Scenario: Started
 - **WHEN** a recovery administrator with an unlocked personal key, who declined existing files before, confirms the action
 - **THEN** the decision is recorded as allowed, the pass runs over their rooms and its progress is shown
 
+#### Scenario: Not confirmed
+- **WHEN** the caller closes or declines the dialog
+- **THEN** the recorded decision stays as it was and no pass starts
+
 #### Scenario: Personal key locked
 - **WHEN** the personal key is locked
 - **THEN** the unlock dialog is shown first, and nothing is written without it
 
+#### Scenario: Changed key waiting for its answer
+- **WHEN** the recovery key of the portal is not the one the caller trusts
+- **THEN** the dialog of the changed key is shown in the place of the question, and no pass starts
+
 #### Scenario: Rooms of others
-- **WHEN** rooms the caller is no member of have files not prepared
-- **THEN** they are named with their owners, and no request of the pass names them
+- **WHEN** rooms the caller cannot prepare have files not prepared
+- **THEN** those that are not archived are named with their owners, and no request of the pass names them
 
 #### Scenario: Pass runs in another tab
 - **WHEN** another tab of the browser holds the pass

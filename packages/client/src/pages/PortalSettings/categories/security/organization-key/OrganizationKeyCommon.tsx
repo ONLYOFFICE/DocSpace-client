@@ -33,9 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { getUserById } from "@docspace/shared/api/people";
 import Filter from "@docspace/shared/api/people/filter";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { EmployeeStatus, type EmployeeType } from "@docspace/shared/enums";
@@ -57,6 +58,22 @@ import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
+
+/** Profiles by id, each asked for once; a removed person has none to read. */
+export const usePeople = () => {
+  const [people, setPeople] = useState<Record<string, TUser>>({});
+  const asked = useRef(new Set<string>());
+  const loadPeople = useCallback((ids: string[]) => {
+    ids.forEach((id) => {
+      if (asked.current.has(id)) return;
+      asked.current.add(id);
+      getUserById(id)
+        .then((user: TUser) => setPeople((known) => ({ ...known, [id]: user })))
+        .catch(() => {});
+    });
+  }, []);
+  return [people, loadPeople] as const;
+};
 
 /** A person on the tab: avatar, name and a secondary line; a placeholder while the profile loads. */
 export const PersonCell = ({

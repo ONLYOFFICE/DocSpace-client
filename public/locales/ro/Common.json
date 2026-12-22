@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} IA",
   "OrganizationKeyBackupText": "După restaurarea portalului dintr-o copie de rezervă, accesul poate fi redat numai pentru fișierele pe care membrii sălilor le pregătesc din nou.",
   "OrganizationKeyCreatedByOther": "Un alt administrator a creat deja o cheie.",
+  "OrganizationKeyRoomHandOutFailed": "Numărul de fișiere ale căror chei nu au putut fi predate: {{count}}. Încercați din nou.",
   "OriginalCopy": "Salvați o copie a fișierului în formatul original",
   "OriginalFormat": "Formatul original",
   "OrSelectFromAvailableMatches": "Sau selectați din potrivirile disponibile",

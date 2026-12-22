@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "بعد استعادة البوابة من نسخة احتياطية، لا يمكن إعادة الوصول إلا إلى الملفات التي يُعدّها أعضاء الغرف من جديد.",
   "OrganizationKeyCreatedByOther": "أنشأ مسؤول آخر مفتاحًا بالفعل.",
+  "OrganizationKeyRoomHandOutFailed": "عدد الملفات التي تعذّر تسليم مفاتيحها: {{count}}. حاول مرة أخرى.",
   "OriginalCopy": "احفظ نسخة من الملف بتنسيقه الأصلي",
   "OriginalFormat": "التنسيق الأصلي",
   "OrSelectFromAvailableMatches": "أو اختر من التطابقات المتاحة",

@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Po obnovení portálu zo zálohy možno vrátiť prístup iba k súborom, ktoré členovia miestností znova pripravia.",
   "OrganizationKeyCreatedByOther": "Kľúč už vytvoril iný správca.",
+  "OrganizationKeyRoomHandOutFailed": "Počet súborov, ktorých kľúče sa nepodarilo odovzdať: {{count}}. Skúste to znova.",
   "OriginalCopy": "Uložte kópiu súboru aj v pôvodnom formáte",
   "OriginalFormat": "Pôvodný formát",
   "OrSelectFromAvailableMatches": "Alebo vyberte z dostupných zhodení",

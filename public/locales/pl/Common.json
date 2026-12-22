@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Po przywróceniu portalu z kopii zapasowej dostęp można przywrócić tylko do plików, które członkowie pokojów przygotują ponownie.",
   "OrganizationKeyCreatedByOther": "Inny administrator utworzył już klucz.",
+  "OrganizationKeyRoomHandOutFailed": "Liczba plików, których kluczy nie udało się przekazać: {{count}}. Spróbuj ponownie.",
   "OriginalCopy": "Zapisz kopię pliku w oryginalnym formacie",
   "OriginalFormat": "Oryginalny format",
   "OrSelectFromAvailableMatches": "Lub wybierz z dostępnych dopasowań",

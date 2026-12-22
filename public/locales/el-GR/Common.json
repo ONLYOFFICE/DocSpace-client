@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Μετά την επαναφορά της πύλης από αντίγραφο ασφαλείας, η πρόσβαση μπορεί να επιστραφεί μόνο για αρχεία που τα μέλη των δωματίων προετοιμάζουν ξανά.",
   "OrganizationKeyCreatedByOther": "Ένας άλλος διαχειριστής έχει ήδη δημιουργήσει κλειδί.",
+  "OrganizationKeyRoomHandOutFailed": "Δεν ήταν δυνατή η παράδοση των κλειδιών για {{count}} αρχεία. Προσπαθήστε ξανά.",
   "OriginalCopy": "Αποθηκεύστε ένα αντίγραφο του αρχείου στην αρχική του μορφή",
   "OriginalFormat": "Αρχική μορφή",
   "OrSelectFromAvailableMatches": "Ή επιλέξτε από τα διαθέσιμα αποτελέσματα",

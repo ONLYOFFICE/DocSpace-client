@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "උපස්ථයකින් ද්වාරය ප්‍රතිසාධනය කළ පසු, ප්‍රවේශය ආපසු ලබා දිය හැක්කේ කාමර සාමාජිකයන් නැවත සූදානම් කරන ගොනු සඳහා පමණි.",
   "OrganizationKeyCreatedByOther": "වෙනත් පරිපාලකයෙක් දැනටමත් යතුරක් සාදා ඇත.",
+  "OrganizationKeyRoomHandOutFailed": "ගොනු {{count}}ක යතුරු භාර දීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "OriginalCopy": "මුල් ආකෘතියෙන් ද ගොනුවේ පිටපතක් සුරකින්න",
   "OriginalFormat": "මුල් ආකෘතිය",
   "OrSelectFromAvailableMatches": "නැතහොත්, ලබා ගත හැකි ගැලපීම් වලින් තෝරන්න",

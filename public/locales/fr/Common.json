@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Après la restauration du portail à partir d'une sauvegarde, l'accès ne peut être rendu que pour les fichiers que les membres des salles préparent à nouveau.",
   "OrganizationKeyCreatedByOther": "Un autre administrateur a déjà créé une clé.",
+  "OrganizationKeyRoomHandOutFailed": "Les clés de {{count}} fichiers n'ont pas pu être transmises. Réessayez.",
   "OriginalCopy": "Enregistrer une copie du fichier dans son format d'origine",
   "OriginalFormat": "Format d'origine",
   "OrSelectFromAvailableMatches": "Ou sélectionnez parmi les correspondances disponibles",

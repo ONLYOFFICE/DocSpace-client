@@ -198,6 +198,7 @@ const RestoreAccessDialog = ({
   const total = rooms.reduce((sum, room) => sum + room.recoverableFiles, 0);
   const returned = rooms.reduce((sum, room) => sum + room.returned, 0);
   const left = rooms.reduce((sum, room) => sum + room.notReturned, 0);
+  const withoutEntry = rooms.reduce((sum, room) => sum + room.filesToRecover - room.recoverableFiles, 0);
   const badEntries = rooms.reduce((sum, room) => sum + room.badEntries, 0);
   const unchecked = rooms.reduce((sum, room) => sum + room.unchecked, 0);
   const unfinished = rooms.filter((listed) => listed.unfinished);
@@ -280,10 +281,17 @@ const RestoreAccessDialog = ({
                         ? t("Common:OrganizationKeyRoomHandOutDone", { count: returned })
                         : t("Common:RestoreAccessDone", { count: returned })}
                 </Text>
+                {withoutEntry > 0 ? (
+                  <Text as="p">
+                    {room
+                      ? t("Common:OrganizationKeyRoomHandOutLeft", { count: withoutEntry })
+                      : t("Common:RestoreAccessNotPrepared", { count: withoutEntry })}
+                  </Text>
+                ) : null}
                 {left > 0 ? (
                   <Text as="p">
                     {room
-                      ? t("Common:OrganizationKeyRoomHandOutLeft", { count: left })
+                      ? t("Common:OrganizationKeyRoomHandOutFailed", { count: left })
                       : t("Common:RestoreAccessLeft", { count: left })}
                   </Text>
                 ) : null}

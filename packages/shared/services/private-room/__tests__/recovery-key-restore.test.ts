@@ -58,8 +58,10 @@ vi.mock("../../../api/privacy", () => ({
   ) => {
     server.requests.push(`files ${roomId} ${afterFileId}`);
     if (server.gone || server.refusedRoom === roomId) throw new Error("403");
-    const ids = Array.from(server.rooms.get(roomId)!.keys())
-      .filter((id) => id > afterFileId)
+    // Only files with an entry are listed, as by GetRecoveryFilesAsync of the server.
+    const ids = Array.from(server.rooms.get(roomId)!)
+      .filter(([id, wrap]) => wrap && id > afterFileId)
+      .map(([id]) => id)
       .sort((a, b) => a - b);
     return { fileIds: ids.slice(0, count), hasMore: ids.length > count };
   },
@@ -287,7 +289,7 @@ describe("Access is returned to a user from the organization's entries", () => {
 
     const [room] = await restore();
 
-    expect([room.returned, room.notReturned]).toEqual([2, 1]);
+    expect(room).toMatchObject({ returned: 2, notReturned: 1 });
     expect(Array.from(server.stored.keys())).toEqual([1, 3]);
   });
 
@@ -488,7 +490,7 @@ describe("File keys are handed to a member the organization added", () => {
 
     const room = await handOut();
 
-    expect([room.returned, room.notReturned]).toEqual([1, 1]);
+    expect(room).toMatchObject({ returned: 1, notReturned: 0 });
     expect(server.stored.has(2)).toBe(false);
   });
 
@@ -499,7 +501,7 @@ describe("File keys are handed to a member the organization added", () => {
 
     const room = await handOut();
 
-    expect(room).toMatchObject({ returned: 1, notReturned: 1, badEntries: 1 });
+    expect(room).toMatchObject({ returned: 1, notReturned: 0, badEntries: 1 });
     expect(server.stored.has(2)).toBe(false);
   });
 

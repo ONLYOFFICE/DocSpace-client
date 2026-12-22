@@ -58,7 +58,7 @@ How the work is checked in this stage:
 
 ## 7. Texts
 
-- [ ] 7.1 The second wordings that promised access; the texts of the check about the audit trail and about deleted entries; the hand-out that tells a missing entry from a failure. Verify: locales; `translate-stale` finds none of the changed keys
+- [x] 7.1 The second wordings that promised access; the texts of the check about the audit trail and about deleted entries; the hand-out that tells a missing entry from a failure. Verify: locales; `translate-stale` finds none of the changed keys
 
 ## 8. Integration and closing
 

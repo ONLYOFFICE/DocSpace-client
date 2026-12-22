@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Nakon vraćanja portala iz rezervne kopije, pristup se može vratiti samo za datoteke koje članovi soba ponovo pripreme.",
   "OrganizationKeyCreatedByOther": "Drugi administrator je već kreirao ključ.",
+  "OrganizationKeyRoomHandOutFailed": "Broj datoteka čiji ključevi nisu mogli da se predaju: {{count}}. Pokušajte ponovo.",
   "OriginalCopy": "Sačuvaj kopiju datoteke u originalnom formatu",
   "OriginalFormat": "Originalni format",
   "OrSelectFromAvailableMatches": "Ili izaberite iz dostupnih podudaranja",

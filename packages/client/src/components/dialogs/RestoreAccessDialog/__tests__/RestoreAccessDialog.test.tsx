@@ -351,6 +351,17 @@ describe("A running recovery shows that the key is in memory and can be stopped"
     expect(end).toHaveTextContent('Common:RestoreAccessBadEntries {"count":1}');
     expect(end).toHaveTextContent('Common:RestoreAccessUnchecked {"count":2}');
     expect(end).not.toHaveTextContent("Common:RestoreAccessLeft");
+    expect(end).not.toHaveTextContent("Common:RestoreAccessNotPrepared");
+  });
+
+  it("Ended: files without an entry are told from those that failed", async () => {
+    await startRecovery();
+    act(() => progress([{ ...room(2), recoverableFiles: 2 }]));
+    await act(async () => finish());
+
+    const end = screen.getByTestId("restore_access_end");
+    expect(end).toHaveTextContent('Common:RestoreAccessNotPrepared {"count":1}');
+    expect(end).not.toHaveTextContent("Common:RestoreAccessLeft");
   });
 
   it("Ended with rooms left", async () => {

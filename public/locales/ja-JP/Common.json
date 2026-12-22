@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "ポータルをバックアップから復元した後は、ルームメンバーが再度準備したファイルのみアクセスを戻すことができます。",
   "OrganizationKeyCreatedByOther": "別の管理者がすでにキーを作成しています。",
+  "OrganizationKeyRoomHandOutFailed": "{{count}}個のファイルのキーを引き渡せませんでした。もう一度お試しください。",
   "OriginalCopy": "ファイルのコピーをオリジナルの形式で保存する",
   "OriginalFormat": "オリジナル形式",
   "OrSelectFromAvailableMatches": "または利用可能な一致から選択",

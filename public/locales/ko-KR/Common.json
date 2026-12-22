@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "백업에서 포털을 복원한 후에는 방 구성원이 다시 준비한 파일에 대해서만 접근 권한을 복원할 수 있습니다.",
   "OrganizationKeyCreatedByOther": "다른 관리자가 이미 키를 만들었습니다.",
+  "OrganizationKeyRoomHandOutFailed": "파일 {{count}}개의 키를 전달하지 못했습니다. 다시 시도하세요.",
   "OriginalCopy": "파일 복사본을 원본 형식으로 저장",
   "OriginalFormat": "원본 형식",
   "OrSelectFromAvailableMatches": "또는 사용 가능한 일치 항목에서 선택하십시오",

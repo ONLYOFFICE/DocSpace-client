@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} KI",
   "OrganizationKeyBackupText": "Nach der Wiederherstellung des Portals aus einem Backup kann der Zugriff nur für Dateien zurückgegeben werden, die Raummitglieder erneut vorbereiten.",
   "OrganizationKeyCreatedByOther": "Ein anderer Administrator hat bereits einen Schlüssel erstellt.",
+  "OrganizationKeyRoomHandOutFailed": "Die Schlüssel von {{count}} Dateien konnten nicht übergeben werden. Versuchen Sie es erneut.",
   "OriginalCopy": "Kopie der Datei im Originalformat speichern",
   "OriginalFormat": "Originalformat",
   "OrSelectFromAvailableMatches": "Oder aus den verfügbaren Treffern auswählen",

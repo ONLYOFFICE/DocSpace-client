@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} ԱԲ",
   "OrganizationKeyBackupText": "Պորտալը պահուստից վերականգնելուց հետո հասանելիությունը կարելի է վերադարձնել միայն այն ֆայլերի համար, որոնք սենյակների անդամները կրկին կպատրաստեն։",
   "OrganizationKeyCreatedByOther": "Մեկ այլ ադմինիստրատոր արդեն ստեղծել է բանալի։",
+  "OrganizationKeyRoomHandOutFailed": "Չհաջողվեց փոխանցել {{count}} ֆայլի բանալիները։ Կրկին փորձեք։",
   "OriginalCopy": "Պահպանել ֆայլի պատճենն իր բնօրինակ ձևաչափով",
   "OriginalFormat": "Սկզբնական ձեւաչափ",
   "OrSelectFromAvailableMatches": "Կամ ընտրեք հասանելի համապատասխաններից",

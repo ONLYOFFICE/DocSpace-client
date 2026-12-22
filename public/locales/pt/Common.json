@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} IA",
   "OrganizationKeyBackupText": "Após o restauro do portal a partir de um backup, o acesso só pode ser devolvido aos ficheiros que os membros das salas prepararem novamente.",
   "OrganizationKeyCreatedByOther": "Outro administrador já criou uma chave.",
+  "OrganizationKeyRoomHandOutFailed": "Não foi possível entregar as chaves de {{count}} ficheiros. Tente novamente.",
   "OriginalCopy": "Guardar uma cópia do ficheiro no seu formato original",
   "OriginalFormat": "Formato original",
   "OrSelectFromAvailableMatches": "Ou selecione entre as correspondências disponíveis",

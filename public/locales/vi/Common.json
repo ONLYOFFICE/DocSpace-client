@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Sau khi cổng thông tin được khôi phục từ bản sao lưu, chỉ có thể trả lại quyền truy cập cho các tệp mà thành viên phòng chuẩn bị lại.",
   "OrganizationKeyCreatedByOther": "Một quản trị viên khác đã tạo khóa.",
+  "OrganizationKeyRoomHandOutFailed": "Không thể bàn giao khóa của {{count}} tệp. Hãy thử lại.",
   "OriginalCopy": "Lưu bản sao của tệp ở định dạng gốc",
   "OriginalFormat": "Định dạng ban đầu",
   "OrSelectFromAvailableMatches": "Hoặc chọn từ các mục có sẵn",

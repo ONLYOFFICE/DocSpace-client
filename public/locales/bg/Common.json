@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} ИИ",
   "OrganizationKeyBackupText": "След възстановяване на портала от резервно копие достъпът може да бъде върнат само за файлове, които членовете на стаите подготвят отново.",
   "OrganizationKeyCreatedByOther": "Друг администратор вече е създал ключ.",
+  "OrganizationKeyRoomHandOutFailed": "Ключовете на {{count}} файла не можаха да бъдат предадени. Опитайте отново.",
   "OriginalCopy": "Запазете копие на файла в оригиналния му формат",
   "OriginalFormat": "Оригинален формат",
   "OrSelectFromAvailableMatches": "Или изберете от наличните съвпадения",

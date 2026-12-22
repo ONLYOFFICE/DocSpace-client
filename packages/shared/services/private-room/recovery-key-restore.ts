@@ -54,6 +54,7 @@ const BATCH = 200;
 
 export type RestoreRoomProgress = TRecoveryRoom & {
   returned: number;
+  /** Files with an entry for the recovery key whose return failed; one without an entry is never listed. */
   notReturned: number;
   /** Files whose entry holds the key of another file: nothing was written for them. */
   badEntries: number;

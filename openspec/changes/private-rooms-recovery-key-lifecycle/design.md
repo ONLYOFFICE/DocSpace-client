@@ -123,6 +123,7 @@ through variables. Every key gets a comment in `.meta` and all languages.
 | OrganizationKeyWordsReminder | Check that you still have the 24 words. |
 | OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files that room members prepare again. |
 | OrganizationKeyRoomAssignOwnerActingText | {{owner}} will become a room manager and will get an email. |
+| OrganizationKeyRoomHandOutFailed | The keys of {{count}} files could not be handed over. Try again. |
 | RequestAccessAgain | Request access again |
 | RequestAccessAgainText | Your stored key for this file will be removed so that access can be given again. Another device of yours may still open the file. |
 | RestoreAccessNoUserKey | This user has not set up a new encryption key yet. |

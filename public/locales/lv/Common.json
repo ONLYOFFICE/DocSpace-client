@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} MI",
   "OrganizationKeyBackupText": "Pēc portāla atjaunošanas no atsargkopijas piekļuvi var atgriezt tikai tiem failiem, kurus telpu dalībnieki sagatavo atkārtoti.",
   "OrganizationKeyCreatedByOther": "Cits administrators jau ir izveidojis atslēgu.",
+  "OrganizationKeyRoomHandOutFailed": "Failu skaits, kuru atslēgas neizdevās nodot: {{count}}. Mēģiniet vēlreiz.",
   "OriginalCopy": "Saglabājiet faila kopiju tā sākotnējā formātā",
   "OriginalFormat": "Oriģināls formāts",
   "OrSelectFromAvailableMatches": "Vai izvēlēties no pieejamajām atbilstībām",

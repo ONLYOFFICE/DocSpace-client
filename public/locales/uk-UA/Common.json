@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Після відновлення порталу з резервної копії доступ можна повернути лише до файлів, які учасники кімнат підготують знову.",
   "OrganizationKeyCreatedByOther": "Інший адміністратор уже створив ключ.",
+  "OrganizationKeyRoomHandOutFailed": "Файлів, ключі яких не вдалося передати: {{count}}. Спробуйте ще раз.",
   "OriginalCopy": "Зберігати копію файлу в оригінальному форматі",
   "OriginalFormat": "Оригінальний формат",
   "OrSelectFromAvailableMatches": "Або виберіть із доступних збігів",

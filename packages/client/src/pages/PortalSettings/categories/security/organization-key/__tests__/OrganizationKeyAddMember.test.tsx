@@ -356,7 +356,7 @@ describe("File keys are handed to the added member with a compared fingerprint a
           title: "Room 7",
           filesToRecover: 3,
           recoverableFiles: 2,
-          returned: 2,
+          returned: 1,
           notReturned: 1,
           badEntries: 0,
           unchecked: 0,
@@ -367,8 +367,9 @@ describe("File keys are handed to the added member with a compared fingerprint a
 
     expect(screen.getByTestId("restore_access_progress")).toBeInTheDocument();
     const end = await screen.findByTestId("restore_access_end");
-    expect(end).toHaveTextContent('Common:OrganizationKeyRoomHandOutDone {"count":2}');
+    expect(end).toHaveTextContent('Common:OrganizationKeyRoomHandOutDone {"count":1}');
     expect(end).toHaveTextContent('Common:OrganizationKeyRoomHandOutLeft {"count":1}');
+    expect(end).toHaveTextContent('Common:OrganizationKeyRoomHandOutFailed {"count":1}');
     expect(session.close).toHaveBeenCalled();
   });
 

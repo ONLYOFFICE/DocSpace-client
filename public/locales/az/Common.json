@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Portal ehtiyat nüsxədən bərpa edildikdən sonra giriş yalnız otaq üzvlərinin yenidən hazırladığı fayllar üçün qaytarıla bilər.",
   "OrganizationKeyCreatedByOther": "Başqa administrator artıq açar yaradıb.",
+  "OrganizationKeyRoomHandOutFailed": "{{count}} faylın açarlarını təhvil vermək mümkün olmadı. Yenidən cəhd edin.",
   "OriginalCopy": "Faylın nüsxəsini orijinal formatda da yadda saxla",
   "OriginalFormat": "Orijinal format",
   "OrSelectFromAvailableMatches": "Və ya mövcud uyğunluqlardan seçin",

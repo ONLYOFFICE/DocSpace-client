@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "Nadat het portaal is hersteld vanaf een back-up, kan de toegang alleen worden teruggegeven voor bestanden die kamerleden opnieuw voorbereiden.",
   "OrganizationKeyCreatedByOther": "Een andere beheerder heeft al een sleutel gemaakt.",
+  "OrganizationKeyRoomHandOutFailed": "De sleutels van {{count}} bestanden konden niet worden overgedragen. Probeer het opnieuw.",
   "OriginalCopy": "Bewaar een kopie van het bestand in het oorspronkelijke formaat",
   "OriginalFormat": "Oorspronkelijk formaat",
   "OrSelectFromAvailableMatches": "Of selecteer uit beschikbare overeenkomsten",

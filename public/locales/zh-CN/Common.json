@@ -1869,6 +1869,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "从备份恢复门户后，只能恢复对房间成员重新准备的文件的访问。",
   "OrganizationKeyCreatedByOther": "其他管理员已创建密钥。",
+  "OrganizationKeyRoomHandOutFailed": "有 {{count}} 个文件的密钥未能移交。请重试。",
   "OriginalCopy": "以原始格式保存文件副本",
   "OriginalFormat": "原始格式",
   "OrSelectFromAvailableMatches": "或从可用匹配项中选择",

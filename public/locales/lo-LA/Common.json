@@ -1868,6 +1868,7 @@
   "OrganizationAI": "{{organizationName}} AI",
   "OrganizationKeyBackupText": "ຫຼັງຈາກກູ້ຄືນພອດທັລຈາກການສຳຮອງຂໍ້ມູນ, ສາມາດຄືນການເຂົ້າເຖິງໄດ້ສະເພາະໄຟລ໌ທີ່ສະມາຊິກຫ້ອງກຽມຄືນໃໝ່ເທົ່ານັ້ນ.",
   "OrganizationKeyCreatedByOther": "ຜູ້ດູແລລະບົບຄົນອື່ນໄດ້ສ້າງຄີແລ້ວ.",
+  "OrganizationKeyRoomHandOutFailed": "ບໍ່ສາມາດມອບຄີຂອງ {{count}} ໄຟລ໌ໄດ້. ກະລຸນາລອງໃໝ່.",
   "OriginalCopy": "ບັນທຶກສຳເນົາໄຟລ໌ໄວ້ໃນຮູບແບບຕົ້ນສະບັບ",
   "OriginalFormat": "ຮູບແບບຕົ້ນສະບັບ",
   "OrSelectFromAvailableMatches": "ຫຼື ເລືອກຈາກຜົນທີ່ກົງກັນທີ່ມີຢູ່",

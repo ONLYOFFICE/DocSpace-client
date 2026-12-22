@@ -49,14 +49,15 @@ import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
+import { OrganizationKeyDisabled } from "./OrganizationKeyDisabled";
 import { OrganizationKeyRooms } from "./OrganizationKeyRooms";
 import { isRecoveryAdminOf } from "./useOrganizationKeyTab";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore, userStore } = useStores();
-  const { activeRecoveryKey } = filesSettingsStore;
-  const fingerprint = activeRecoveryKey?.fingerprint;
+  const { activeRecoveryKey, disabledRecoveryKey, recoveryKey } = filesSettingsStore;
+  const fingerprint = (activeRecoveryKey ?? disabledRecoveryKey)?.fingerprint;
   const isRecoveryAdmin = isRecoveryAdminOf(filesSettingsStore);
   const isOwner = !!userStore.user?.isOwner;
   // Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
@@ -69,6 +70,9 @@ const OrganizationKey = () => {
         <Text className={styles.description} lineHeight="20px">
           {t("Common:OrganizationKeyDescription")}
         </Text>
+        {disabledRecoveryKey && recoveryKey && canManage ? (
+          <OrganizationKeyDisabled recoveryKey={recoveryKey} isOwner={isOwner} />
+        ) : null}
         {fingerprint ? (
           <div>
             <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
@@ -77,9 +81,11 @@ const OrganizationKey = () => {
             <Text className={styles.fingerprint} dataTestId="organization_key_fingerprint">
               <FingerprintGroups fingerprint={fingerprint} />
             </Text>
-            <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
-              {t("Common:OrganizationKeyBackupText")}
-            </Text>
+            {activeRecoveryKey ? (
+              <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
+                {t("Common:OrganizationKeyBackupText")}
+              </Text>
+            ) : null}
           </div>
         ) : null}
         {!fingerprint && canManage ? (
@@ -113,7 +119,7 @@ const OrganizationKey = () => {
       {canManage ? (
         <>
           <StyledSettingsSeparator />
-          <OrganizationKeyAdmins hasKey={!!activeRecoveryKey} />
+          <OrganizationKeyAdmins hasKey={!!fingerprint} />
         </>
       ) : null}
       {activeRecoveryKey && canManage ? <OrganizationKeyRooms /> : null}

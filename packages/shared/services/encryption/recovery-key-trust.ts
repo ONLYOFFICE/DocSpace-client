@@ -62,6 +62,8 @@ export type RecoveryKeyTrustOutcome =
   | "first-sight"
   | "trusted"
   | "changed"
+  /** A former key whose words may be known to others is back: nobody is asked about it. */
+  | "withdrawn"
   | "unavailable";
 
 /** The recovery key of the files settings; a disabled one is written for nowhere. */
@@ -525,6 +527,16 @@ async function decide(
   }
   const read = await readRecord(owner);
   if (superseded()) return only(EMPTY);
+  // Spec: encryption-core, "A former key whose words may be known is not accepted again"
+  if (
+    stored?.keys.some(
+      (k) =>
+        k.phraseMayBeKnown &&
+        (sameKeyId(k.keyId, key.id) || keysEqual(k.publicKey, key.publicKey)),
+    )
+  ) {
+    return only(settle("withdrawn", key, "none", true, false, silent));
+  }
   writesUnasked = read !== "unreadable" && read !== "unopenable";
   const record = read === "unopenable" ? null : read;
   const decided = decideRecoveryKeyTrust(key, pin, record);

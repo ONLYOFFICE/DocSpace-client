@@ -30,6 +30,25 @@ The system SHALL NOT protect the 24 words against the code of the page they are 
 - **WHEN** a recovery administrator enters the 24 words
 - **THEN** no request carries them, and nothing derived from them is left in the storage of the browser
 
+### Requirement: A former key whose words may be known is not accepted again
+The system SHALL accept no recovery key of the files settings that the device pinned and marked as a former one whose words may be known to others, by its id or by its public half. It SHALL ask nobody about that key, SHALL write nothing for it, neither an entry nor a pin nor the user's record, and no record of the user SHALL settle it, in the client and in the SDK. Files SHALL go on opening, uploading and downloading by the user's own entries.
+
+#### Scenario: Marked key in the settings
+- **WHEN** the files settings name a marked key as the recovery key, and it is the key the device saw last
+- **THEN** new files get no entry for it, the pass over existing files does not start, and no dialog offers to trust it
+
+#### Scenario: Record that confirms the marked key
+- **WHEN** a newer record of the user names the marked key as confirmed
+- **THEN** the key MUST NOT be accepted
+
+#### Scenario: Marked key under another id
+- **WHEN** the settings name the public half of a marked key under a new id
+- **THEN** the key MUST NOT be accepted
+
+#### Scenario: Another key after it
+- **WHEN** the administrator replaces the marked key with a new one
+- **THEN** the new key is met as any changed key
+
 ## MODIFIED Requirements
 
 ### Requirement: Access is returned to a user from the organization's entries

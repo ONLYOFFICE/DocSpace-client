@@ -159,6 +159,19 @@ describe("Keys management shows the recovery key of the organization", () => {
     ).toBeVisible();
   });
 
+  // Requirement "A recovery key that is not accepted is reported with what to do"
+  it("Keys management", async () => {
+    await pinnedWith("allowed");
+    await getTofuStore(USER_ID).markPhraseMayBeKnown(RECOVERY_KEY_PIN_NAME, [KEY.id]);
+    renderPage();
+
+    expect(await screen.findByTestId("recovery_key_block_withdrawn")).toHaveTextContent(
+      "Common:RecoveryKeyWithdrawnText",
+    );
+    expect(review()).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("Portal with a recovery key", () => {
     encryption.isUnlocked = false;
     render(<RecoveryKeyBlock fingerprint={FINGERPRINT} />);

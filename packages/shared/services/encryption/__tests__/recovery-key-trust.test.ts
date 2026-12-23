@@ -434,6 +434,67 @@ describe("A changed recovery key is used only after the user confirms it", () =>
   });
 });
 
+describe("A former key whose words may be known is not accepted again", () => {
+  const markedOnDevice = async () => {
+    await pinOnDevice(KEY_A, { decision: "allowed", noticeShown: true });
+    await store().markPhraseMayBeKnown(RECOVERY_KEY_PIN_NAME, [KEY_A.id]);
+  };
+  const expectRefused = (key: SeenRecoveryKey) => {
+    expect(getRecoveryKeyTrustState()).toMatchObject({
+      outcome: "withdrawn",
+      key,
+      decision: "none",
+      showNotice: false,
+      askDecision: false,
+      raiseChangeDialog: false,
+    });
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+  };
+
+  it("Marked key in the settings", async () => {
+    await markedOnDevice();
+    await resolveFor(KEY_A);
+    expectRefused(KEY_A);
+
+    await acceptChangedRecoveryKey(owner, KEY_A);
+    await setRecoveryKeyDecision(owner, KEY_A, "allowed");
+    expectRefused(KEY_A);
+  });
+
+  it("Record that confirms the marked key", async () => {
+    await markedOnDevice();
+    await store().acceptKey(RECOVERY_KEY_PIN_NAME, KEY_B.publicKey, {
+      keyId: KEY_B.id,
+      origin: "confirmed",
+    });
+    await writeRecord(KEY_A, { origin: "confirmed", writtenAt: Date.now() + 60_000 });
+    await resolveFor(KEY_A);
+
+    expectRefused(KEY_A);
+    expect(await lastPin()).toMatchObject({ keyId: KEY_B.id });
+  });
+
+  it("Marked key under another id", async () => {
+    await markedOnDevice();
+    const again = { ...KEY_A, id: KEY_B.id };
+    await resolveFor(again);
+
+    expectRefused(again);
+  });
+
+  it("Another key after it", async () => {
+    await markedOnDevice();
+    await resolveFor(KEY_A);
+    await resolveFor(KEY_B);
+
+    expect(getRecoveryKeyTrustState()).toMatchObject({
+      outcome: "changed",
+      raiseChangeDialog: true,
+    });
+  });
+});
+
 describe("Existing files are covered only after one confirmation", () => {
   it("Not asked yet", async () => {
     const state = await resolveFor(KEY_A);

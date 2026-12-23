@@ -276,6 +276,22 @@ describe("A member covers all files of their rooms from the tab", () => {
     expect(reported()).toEqual([]);
   });
 
+  // Requirement "A recovery key that is not accepted is reported with what to do"
+  it("Coverage asked from the tab", async () => {
+    const user = userEvent.setup();
+    setTrust({ outcome: "withdrawn", key: KEY, recordRead: false, decision: "none" });
+    renderBlock();
+
+    await user.click(await screen.findByTestId("organization_key_cover_all"));
+
+    await waitFor(() =>
+      expect(toastr.error).toHaveBeenCalledWith("Common:RecoveryKeyWithdrawnText"),
+    );
+    expect(env.review).not.toHaveBeenCalled();
+    expect(env.decide).not.toHaveBeenCalled();
+    expect(reported()).toEqual([]);
+  });
+
   it("Rooms of others", async () => {
     const user = userEvent.setup();
     trusted("none");

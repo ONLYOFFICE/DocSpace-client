@@ -2284,6 +2284,8 @@
   "RecoveryKeyChangedVerify": "Compare the new fingerprint with the one your administrator gave you outside this site before you trust it.",
   "RecoveryKeyChangedBarText": "The recovery key of your organization has changed. Your browser does not prepare new files for recovery until you review the change.",
   "RecoveryKeyReview": "Review key",
+  "RecoveryKeyWithdrawnTitle": "Recovery key not accepted",
+  "RecoveryKeyWithdrawnText": "Your organization already replaced this recovery key because its 24 words may be known to others. Your browser does not accept it and does not prepare files for recovery with it. Ask your administrator to replace the key.",
   "RecoveryKeyCoverageTitle": "Allow recovery of your files?",
   "RecoveryKeyCoverageDescription": "Your organization uses a recovery key for encrypted rooms. If you allow it, the files that are already in your encrypted rooms, including those created before today, can be opened by whoever holds that key.",
   "RecoveryKeyFingerprint": "Recovery key fingerprint",

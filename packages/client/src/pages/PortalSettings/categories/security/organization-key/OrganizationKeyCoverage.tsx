@@ -103,6 +103,7 @@ const CoverAll = observer(() => {
     setIsWanted(false);
     if (outcome === "trusted" && recordRead) setAsking(key);
     else if (outcome === "changed") requestRecoveryKeyReview();
+    else if (outcome === "withdrawn") toastr.error(t("Common:RecoveryKeyWithdrawnText"));
     else toastr.error(t("Common:SomethingWentWrong"));
   }, [isWanted, outcome, recordRead, key, t]);
 

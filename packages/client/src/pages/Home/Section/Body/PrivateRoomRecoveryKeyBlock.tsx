@@ -56,6 +56,7 @@ type PrivateRoomRecoveryKeyBlockProps = {
  * The bar above the file list of a private room while a changed recovery key
  * waits for the user; it opens the change dialog again.
  * Spec: private-rooms/key-management, "A recovery-key change that waits is reported by a block in a private room"
+ * Spec: private-rooms/key-management, "A recovery key that is not accepted is reported with what to do"
  */
 export const PrivateRoomRecoveryKeyBlock = ({
   isPrivate,
@@ -63,9 +64,10 @@ export const PrivateRoomRecoveryKeyBlock = ({
   const { t } = useTranslation(["Common"]);
   const titleId = useId();
   const { isUnlocked } = useEncryption();
-  const { outcome } = useRecoveryKeyTrustState();
+  const { outcome, key } = useRecoveryKeyTrustState();
+  const isWithdrawn = outcome === "withdrawn" && !key?.disabled;
 
-  if (!isPrivate || !isUnlocked || outcome !== "changed") return null;
+  if (!isPrivate || !isUnlocked || (outcome !== "changed" && !isWithdrawn)) return null;
 
   return (
     <section
@@ -78,19 +80,25 @@ export const PrivateRoomRecoveryKeyBlock = ({
       </span>
       <div className={styles.body}>
         <Text as="h2" id={titleId} fontSize="13px" fontWeight={600}>
-          {t("Common:RecoveryKeyChangedTitle")}
+          {isWithdrawn
+            ? t("Common:RecoveryKeyWithdrawnTitle")
+            : t("Common:RecoveryKeyChangedTitle")}
         </Text>
         <Text fontSize="12px" className={styles.text}>
-          {t("Common:RecoveryKeyChangedBarText")}
+          {isWithdrawn
+            ? t("Common:RecoveryKeyWithdrawnText")
+            : t("Common:RecoveryKeyChangedBarText")}
         </Text>
       </div>
-      <Button
-        primary
-        size={ButtonSize.small}
-        label={t("Common:RecoveryKeyReview")}
-        onClick={requestRecoveryKeyReview}
-        testId="private_room_recovery_key_block_review"
-      />
+      {isWithdrawn ? null : (
+        <Button
+          primary
+          size={ButtonSize.small}
+          label={t("Common:RecoveryKeyReview")}
+          onClick={requestRecoveryKeyReview}
+          testId="private_room_recovery_key_block_review"
+        />
+      )}
     </section>
   );
 };

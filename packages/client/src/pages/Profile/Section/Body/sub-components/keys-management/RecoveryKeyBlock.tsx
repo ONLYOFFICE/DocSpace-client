@@ -100,6 +100,11 @@ export const RecoveryKeyBlock = ({ fingerprint, createdOn }: RecoveryKeyBlockPro
           {t("Common:RecoveryKeyCompareOnNewDevice")}
         </Text>
       ) : null}
+      {isUnlocked && outcome === "withdrawn" ? (
+        <Text as="p" className={styles.recoveryText} dataTestId="recovery_key_block_withdrawn">
+          {t("Common:RecoveryKeyWithdrawnText")}
+        </Text>
+      ) : null}
       {showDecision ? (
         <div className={styles.deviceRow}>
           <Text fontSize="13px" dataTestId="recovery_key_block_decision">

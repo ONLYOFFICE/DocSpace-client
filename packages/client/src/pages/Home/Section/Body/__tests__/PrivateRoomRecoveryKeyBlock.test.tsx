@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const encryption = vi.hoisted(() => ({ isUnlocked: true }));
-const trust = vi.hoisted(() => ({ outcome: "changed" as string }));
+const trust = vi.hoisted(() => ({ outcome: "changed" as string, key: null as object | null }));
 const review = vi.hoisted(() => vi.fn());
 
 vi.mock("@docspace/shared/context/encryption", () => ({
@@ -25,6 +25,7 @@ const block = () => screen.queryByTestId("private_room_recovery_key_block");
 afterEach(() => {
   encryption.isUnlocked = true;
   trust.outcome = "changed";
+  trust.key = null;
 });
 
 describe("A recovery-key change that waits is reported by a block in a private room", () => {
@@ -62,5 +63,24 @@ describe("A recovery-key change that waits is reported by a block in a private r
       rerender(<PrivateRoomRecoveryKeyBlock isPrivate />);
       expect(block()).toBeNull();
     }
+  });
+});
+
+describe("A recovery key that is not accepted is reported with what to do", () => {
+  it("Private room opened", () => {
+    trust.outcome = "withdrawn";
+    render(<PrivateRoomRecoveryKeyBlock isPrivate />);
+
+    expect(block()).toHaveTextContent("Common:RecoveryKeyWithdrawnTitle");
+    expect(block()).toHaveTextContent("Common:RecoveryKeyWithdrawnText");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("Disabled key", () => {
+    trust.outcome = "withdrawn";
+    trust.key = { disabled: true };
+    render(<PrivateRoomRecoveryKeyBlock isPrivate />);
+
+    expect(block()).toBeNull();
   });
 });

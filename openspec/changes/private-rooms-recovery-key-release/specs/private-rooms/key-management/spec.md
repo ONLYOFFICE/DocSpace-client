@@ -69,6 +69,25 @@ The system SHALL apply the one addition or removal the caller asked for to the l
 - **WHEN** the list has been filled while the caller types the password for an addition
 - **THEN** no request is sent, the dialog closes, and Common:OrganizationKeyAdminsLimitReached is shown
 
+### Requirement: A recovery key that is not accepted is reported with what to do
+While the active recovery key is one the browser does not accept again (encryption-core, "A former key whose words may be known is not accepted again"), the system SHALL show Common:RecoveryKeyWithdrawnTitle and Common:RecoveryKeyWithdrawnText in the block above the file list of a private room and that text in Keys management, with no action to accept or review the key. The block SHALL NOT be shown while the personal key is locked. The SDK SHALL show nothing.
+
+#### Scenario: Private room opened
+- **WHEN** a user whose browser does not accept the recovery key opens a private room
+- **THEN** the block says why and that the administrator has to replace the key, and it has no button
+
+#### Scenario: Keys management
+- **WHEN** the same user opens Keys management with the personal key unlocked
+- **THEN** the text is shown with the recovery key, and Common:RecoveryKeyReview is not offered
+
+#### Scenario: Coverage asked from the tab
+- **WHEN** an administrator whose browser does not accept the key asks to cover all files of their rooms
+- **THEN** the text is shown and no file is prepared
+
+#### Scenario: Disabled key
+- **WHEN** the key is disabled
+- **THEN** the block is not shown
+
 ## MODIFIED Requirements
 
 ### Requirement: A user asks for access to a file again

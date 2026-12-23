@@ -177,6 +177,33 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
     ).toBeInTheDocument();
   });
 
+  describe("The tab of the organization key leads to the administrator guide", () => {
+    const GUIDE = "https://help.example.com/organization-key";
+    const renderTab = (portal: Portal, organizationKeyHelpUrl?: string) => {
+      const stores = storesOf(portal);
+      render(
+        <Provider {...stores} settingsStore={{ ...stores.settingsStore, organizationKeyHelpUrl }}>
+          <OrganizationKey />
+        </Provider>,
+      );
+    };
+    const link = () => screen.queryByRole("link", { name: "Common:LearnMore" });
+
+    it.each([
+      ["Address configured", { recoveryKey: true }],
+      ["Before the key is created", { isOwner: true }],
+    ])("%s", (_name, portal) => {
+      renderTab(portal, GUIDE);
+      expect(link()).toHaveAttribute("href", GUIDE);
+      expect(link()).toHaveAttribute("target", "_blank");
+    });
+
+    it("Address not configured", () => {
+      renderTab({ isOwner: true, recoveryKey: true });
+      expect(link()).toBeNull();
+    });
+  });
+
   it("Owner with a key sees the fingerprint", () => {
     render(
       <Provider {...storesOf({ isOwner: true, recoveryKey: true })}>

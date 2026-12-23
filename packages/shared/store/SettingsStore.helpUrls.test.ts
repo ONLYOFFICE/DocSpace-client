@@ -82,6 +82,18 @@ describe("SettingsStore.customFilterHelpUrl", () => {
   });
 });
 
+describe("SettingsStore.organizationKeyHelpUrl", () => {
+  it("Address configured", () => {
+    const store = createStore({ organizationkey: "/docspace/organization-key" });
+
+    expect(store.organizationKeyHelpUrl).toBe(`${DOMAIN}/docspace/organization-key`);
+  });
+
+  it("Address not configured", () => {
+    expect(createStore({}).organizationKeyHelpUrl).toBeUndefined();
+  });
+});
+
 describe("SettingsStore.privateRoomsHelpUrl", () => {
   it("Help article configured", () => {
     const store = createStore({ privaterooms: "/docspace/private-rooms.aspx" });

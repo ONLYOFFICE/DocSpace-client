@@ -304,6 +304,7 @@ export type THelpCenterEntries = {
   login: string;
   managingusers: string;
   oauth: string;
+  organizationkey?: string;
   passwordstrength: string;
   privaterooms?: string;
   renaming: string;

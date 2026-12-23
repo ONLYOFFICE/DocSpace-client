@@ -49,6 +49,7 @@ import {
   type WorkerFixture,
 } from "@docspace/shared/__mocks__/e2e";
 import { adminOnlyUser } from "@docspace/shared/__mocks__/handlers/people/self";
+import { settingsAuth } from "@docspace/shared/__mocks__/handlers/settings/settings";
 import { filesSettingsResolver } from "@docspace/shared/__mocks__/handlers/files/filesSettings";
 import { EmployeeStatus, EmployeeType } from "@docspace/shared/enums";
 import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/identity";
@@ -253,6 +254,36 @@ test.describe("Organization key tab", () => {
     await expect(page.getByTestId("organization_key_admin")).toContainText(NAMES[ADMIN_ID]);
     expect(handle.current?.getRecoveryAdmins()).toEqual([ADMIN_ID]);
     await expectScreenshot(page, ["desktop", "organization-key", "owner-before-key.png"]);
+  });
+
+  test("The guide is linked before the key is created", async ({
+    page,
+    mockRequest,
+    baseUrl,
+  }) => {
+    const { externalResources } = settingsAuth.response;
+    const { helpcenter } = externalResources;
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.Authenticated, {
+        externalResources: {
+          ...externalResources,
+          helpcenter: {
+            ...helpcenter,
+            entries: { ...helpcenter.entries, organizationkey: "/organization-key" },
+          },
+        },
+      }),
+      adminsHandler([]),
+      peopleHandler(),
+      filesSettings({ current: null }),
+      ...recoveryKeyHandlers(TEST_PORT, { userId: OWNER_ID, ownerId: OWNER_ID }),
+    );
+
+    await page.goto(`${baseUrl}${URL}`);
+    await expect(page.getByTestId("organization_key_create")).toBeVisible();
+    const guide = page.getByTestId("organization_key_learn_more");
+    await expect(guide).toHaveAttribute("href", `${helpcenter.domain}/organization-key`);
+    await expect(guide).toHaveAttribute("target", "_blank");
   });
 
   test("The appointed administrator creates the key, adds a colleague and replaces the key", async ({

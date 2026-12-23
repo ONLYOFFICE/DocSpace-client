@@ -22,7 +22,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 3.1 Write `docs/private-rooms/organization-key.md` by "Contents of the guide" of design.md, in the words of the interface. Verify: every label it quotes exists in `Common.json`; every limit of the recovery key in `private-rooms/encryption-core` is in it
 - [ ] 3.2 Go through each section by hand on a stand and correct the guide by what happened, both kinds of backup included. Verify: a table in design.md, "Runs of the guide": section, date, result
 - [ ] 3.3 WAITS for support and the owner of the plan, who get the guide after a reader who knows nothing else has gone through it, with the questions that are left. Settle their remarks. Verify: the date of the approval in design.md
-- [ ] 3.4 The link of the tab: the address in the settings store without a fallback (design decision 5), its type, the settings mock, Common:LearnMore as in the neighbouring tabs. Verify: `UT organizationKeyTab.test.tsx` for the three scenarios of the requirement; TSC in shared, client, sdk, doceditor, login and management; one case in `portal-settings-organization-key.spec.ts` in Docker
+- [x] 3.4 The link of the tab: the address in the settings store without a fallback (design decision 5), entry `organizationkey`, its type, Common:LearnMore as in the neighbouring tabs. Verify: `UT organizationKeyTab.test.tsx` for the three scenarios of the requirement; TSC in shared, client, sdk, doceditor, login and management; one case in `portal-settings-organization-key.spec.ts` in Docker
 
 ## 4. Outside review
 

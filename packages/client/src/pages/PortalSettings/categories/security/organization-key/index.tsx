@@ -40,6 +40,7 @@ import { useTranslation } from "react-i18next";
 import { RecoveryKeyDate } from "@docspace/shared/components/recovery-key-date";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
+import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 
 import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
@@ -59,7 +60,7 @@ import { isRecoveryAdminOf } from "./useOrganizationKeyTab";
 
 const OrganizationKey = () => {
   const { t } = useTranslation(["Common"]);
-  const { filesSettingsStore, userStore } = useStores();
+  const { filesSettingsStore, settingsStore, userStore } = useStores();
   const { activeRecoveryKey, disabledRecoveryKey, recoveryKey } = filesSettingsStore;
   const fingerprint = (activeRecoveryKey ?? disabledRecoveryKey)?.fingerprint;
   const isRecoveryAdmin = isRecoveryAdminOf(filesSettingsStore);
@@ -82,6 +83,17 @@ const OrganizationKey = () => {
         <Text className={styles.description} lineHeight="20px">
           {t("Common:OrganizationKeyDescription")}
         </Text>
+        {settingsStore.organizationKeyHelpUrl ? (
+          <Link
+            dataTestId="organization_key_learn_more"
+            color={settingsStore.currentColorScheme?.main?.accent ?? undefined}
+            target={LinkTarget.blank}
+            isHovered
+            href={settingsStore.organizationKeyHelpUrl}
+          >
+            {t("Common:LearnMore")}
+          </Link>
+        ) : null}
         {disabledRecoveryKey && recoveryKey && canManage ? (
           <OrganizationKeyDisabled
             recoveryKey={recoveryKey}

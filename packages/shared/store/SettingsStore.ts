@@ -1021,6 +1021,13 @@ class SettingsStore {
       : undefined;
   }
 
+  /** Administrator guide to the organization key; no fallback, as for the guide above. */
+  get organizationKeyHelpUrl() {
+    return this.helpCenterDomain && this.helpCenterEntries?.organizationkey
+      ? `${this.helpCenterDomain}${this.helpCenterEntries.organizationkey}`
+      : undefined;
+  }
+
   get templateGalleryAvailable() {
     return !!(this.formGallery && this.formGallery.domain !== "");
   }

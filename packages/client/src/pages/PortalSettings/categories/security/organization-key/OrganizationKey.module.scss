@@ -24,6 +24,10 @@
     align-self: flex-start;
     margin-top: 8px;
   }
+
+  & > a {
+    align-self: flex-start;
+  }
 }
 
 .heading {

@@ -1001,6 +1001,14 @@ The SDK SHALL NOT show a notice, a dialog or a block about the recovery key of t
 - **WHEN** the recovery key is disabled while a room is open in the SDK
 - **THEN** files uploaded from then on get no entry for the key, the pass stops, issued files the user confirmed go on opening, and nothing is shown
 
+#### Scenario: Key changed while the SDK is open
+- **WHEN** the recovery key is changed while a room is open in the SDK
+- **THEN** files uploaded from then on get no entry for the new key until the user confirmed it in the client, and nothing is shown
+
+#### Scenario: Issued file and a former key whose words may be known
+- **WHEN** the SDK reads a file whose entry was issued with a former key marked so in the files settings
+- **THEN** the file does not open whatever pin the device holds, no dialog about the recovery key is shown, and Common:RequestAccessAgain is offered by the rules of any own entry that does not open
+
 ### Requirement: SDK writes the entry for a trusted recovery key without an interface
 The SDK SHALL take the recovery key from the files settings its private pages are rendered with, SHALL decide trust on the same pin and the same record as the client, and SHALL add the entry for a trusted recovery key on upload, creation and copy. While a changed key waits for the user it SHALL write no entry for that key, until the user accepted the change in the client.
 

@@ -1326,7 +1326,7 @@ The server SHALL announce the creation of the recovery key, its replacement and 
 - **THEN** that page receives the new id and reads the files settings again
 
 ### Requirement: The entry of the recovery key is written once per file
-The server SHALL store the file-key entry of the active recovery key only when the file has none, and SHALL keep a stored one without failing the request or the entries of the other recipients. It SHALL accept that entry only as a version 3 wrap whose maker's id is the caller's and whose key id is the id of the recovery key. While the portal has no active recovery key, an entry for that id SHALL be skipped as one for an unknown recipient.
+The server SHALL store the file-key entry of the active recovery key only when the file has none for that key, and SHALL keep a stored one without failing the request or the entries of the other recipients. It SHALL accept that entry only as a version 3 wrap whose maker's id is the caller's and whose key id is the id of the recovery key. While the portal has no active recovery key, an entry for that id SHALL be skipped as one for an unknown recipient.
 
 #### Scenario: First entry for the recovery key
 - **WHEN** a room member with create rights writes entries for the members and one for the active recovery key of a file that has none
@@ -1358,11 +1358,15 @@ The server SHALL store the file-key entry of the active recovery key only when t
 
 #### Scenario: Key replaced since it was read
 - **WHEN** the recovery key is replaced between the read of the files settings and a write of an entry for it
-- **THEN** no entry is stored under the former id, that id is reported as skipped and the other entries are stored; a replacement that comes after the entry was stored is refused with 409
+- **THEN** no entry is stored under the former id, that id is reported as skipped and the other entries are stored; an entry stored before the change stays under the former id
 
 #### Scenario: Caller without create rights
 - **WHEN** a viewer of the room writes an entry for the recovery key
 - **THEN** the server answers 403 and stores nothing
+
+#### Scenario: File with an entry of the former key
+- **WHEN** a member writes an entry for the active recovery key of a file that has one for the former key only
+- **THEN** it is stored, and the entry of the former key stays as it is
 
 ### Requirement: File keys of several files are written in one request
 The server SHALL take the file-key entries of several files with numeric ids in one request on a self-hosted portal, apply to each file the rules of the write for one file and a limit of entries per file, and answer one item per file in the order sent: the skipped ids and the ids already stored, or the status code and the message of the refusal of that file. A refused file SHALL NOT fail the others, and a failure of the storage SHALL be told from a refusal of the caller.
@@ -1438,20 +1442,32 @@ The server SHALL NOT list the recovery key in the answer of the room member publ
 - **WHEN** the owner asks for the missing file keys of a room that holds a file without an entry for the recovery key
 - **THEN** the answer does not report the recovery key
 
-### Requirement: A recovery key that has no wraps is replaced by the owner or a recovery administrator
-The server SHALL replace the recovery key of a self-hosted portal with a new 32-byte X25519 public key sent by the portal owner or a recovery administrator, only while no file-key entry is stored under the id of the current key, and SHALL answer 200 with the new key under a new id, issued as at creation. An entry written at the same moment SHALL NOT be left under the former id. The server SHALL announce the new id to open pages.
+### Requirement: The recovery key is changed by the owner or a recovery administrator
+The server SHALL change the recovery key of a self-hosted portal to a new 32-byte X25519 public key sent by the portal owner or a recovery administrator, whether or not files have entries for the current key, and SHALL answer 200 with the new key under a new id, issued as at creation. The key before it SHALL become a former key that keeps its entries. The request SHALL say whether the words of that key may be known to others. The server SHALL announce the new id to open pages.
 
 #### Scenario: Key without wraps replaced
 - **WHEN** the owner or a recovery administrator sends a new public key while no file has an entry for the current recovery key
-- **THEN** the server answers 200 with a new id, that public key and the active state, and the files settings carry the new key
+- **THEN** the server answers 200 with a new id, that public key and the active state, the files settings carry the new key, and the change has ended with the answer
 
 #### Scenario: Key with wraps
-- **WHEN** a new public key is sent while a file has an entry for the current recovery key
-- **THEN** the server answers 409 and the stored key stays as it was
+- **WHEN** a new public key is sent while files have entries for the current recovery key
+- **THEN** the server answers 200 with the new key, every one of those entries is stored as before under the id of the former key, and those files count as files without an entry for the active key
+
+#### Scenario: Change not ended
+- **WHEN** a new public key is sent while an entry of a former key is stored, of a file outside the private rooms too
+- **THEN** the server answers 409 and the stored keys stay as they were
+
+#### Scenario: Entry written at the same moment
+- **WHEN** an entry for the current key is written while the key is changed
+- **THEN** it is stored under the former id before the change, or its id is among the skipped after it, and it is never stored under the new id
 
 #### Scenario: No key to replace
 - **WHEN** the request is sent on a portal without a recovery key
 - **THEN** the server answers 404
+
+#### Scenario: Disabled key
+- **WHEN** the request is sent while the key is disabled
+- **THEN** the server answers 409 and changes nothing
 
 #### Scenario: Replacement by somebody else or on SaaS
 - **WHEN** anybody but the portal owner and the recovery administrators sends the request, or it is sent on a SaaS portal
@@ -1462,7 +1478,7 @@ The server SHALL replace the recovery key of a self-hosted portal with a new 32-
 - **THEN** the server answers 400 and replaces nothing
 
 #### Scenario: The public key the portal already has
-- **WHEN** the public key of the current recovery key is sent
+- **WHEN** the public key of the current recovery key is sent, as after a lost answer
 - **THEN** the server answers 200 with the current key and changes nothing
 
 ### Requirement: Files of a room without an entry for the recovery key are reported
@@ -1675,7 +1691,7 @@ The server SHALL create, replace, disable, enable or delete the recovery key of 
 
 ### Requirement: A recovery administrator reads what a user needs returned
 
-The server SHALL give a recovery administrator, for a user of the portal: the private rooms of the user that have files that need access, with their titles, the number of files that need access and the number of those that have an entry for the recovery key; the ids of such files of one room, page by page in ascending order; and the public keys of the user with their ids. A file needs access when the user holds no file-key entry made for a key of the user's current set.
+The server SHALL give a recovery administrator, for a user of the portal: the private rooms of the user that have files that need access, with their titles, the number of files that need access and the number of those that have an entry for the recovery key; the ids of such files of one room, page by page in ascending order; and the public keys of the user with their ids. A file needs access when the user holds no entry for a key of the current set, or only one issued with a former recovery key.
 
 #### Scenario: Rooms of a user
 - **WHEN** a recovery administrator asks for the rooms of a user who replaced the personal key
@@ -1692,6 +1708,14 @@ The server SHALL give a recovery administrator, for a user of the portal: the pr
 #### Scenario: Archived room
 - **WHEN** the room is archived
 - **THEN** the server answers for its files as for any other room
+
+#### Scenario: Entry issued with a former key
+- **WHEN** the only entry of the user for a file names a former recovery key as its sender
+- **THEN** the file needs access
+
+#### Scenario: Entry issued with the current key
+- **WHEN** the entry of the user names the current recovery key as its sender
+- **THEN** the file does not need access
 
 ### Requirement: A recovery administrator is given the organization's entries of a user's files
 The server SHALL give a recovery administrator the entries stored for the recovery key of the files of one room named in a request, at most 200 files, only when the named user may read the room, and only for files that still need access; any other file named SHALL be left out of the answer, and SHALL record each such request in the audit trail with the administrator, the user and the files. It SHALL NOT give an entry stored for any other recipient.
@@ -1733,7 +1757,7 @@ The server SHALL store the file-key entries a recovery administrator sends for a
 - **THEN** that element is refused and the others are stored
 
 #### Scenario: File that needs no access
-- **WHEN** an element names a file the user already holds an entry for under a current key, as in a batch sent twice
+- **WHEN** an element names a file the user already holds an entry for under a current key that was not issued with a former recovery key, as in a batch sent twice
 - **THEN** that element is answered 409 and the stored entry is unchanged
 
 #### Scenario: No announcement
@@ -1751,6 +1775,18 @@ The server SHALL store the file-key entries a recovery administrator sends for a
 #### Scenario: User removed meanwhile
 - **WHEN** the user is removed from the room while the request is handled
 - **THEN** the elements are refused with 403 and the user holds none of the entries
+
+#### Scenario: Entry issued with a former key replaced
+- **WHEN** an element names a file whose entry of the user was issued with a former recovery key
+- **THEN** the entry sent takes its place in one step, and the user is at no moment without an entry
+
+#### Scenario: User replaced the entry meanwhile
+- **WHEN** the user's own client replaced the issued entry before the element is stored
+- **THEN** that element is answered 409 and the user's own entry is unchanged
+
+#### Scenario: Entry issued with a former key sent
+- **WHEN** an element carries an entry issued with a former recovery key, as when the key was changed during a recovery
+- **THEN** that element is answered 409 and not stored, and the others are stored
 
 ### Requirement: Routes of a recovery administrator are refused to everybody else
 The server SHALL refuse every route of a recovery administrator on a SaaS portal and to a caller who is neither the portal owner nor a listed DocSpace administrator, and every such route but those of the list and the creation of the key while the private rooms application is off or the portal has no active recovery key. Being a member of the room SHALL NOT be needed and SHALL NOT be enough. Every such route SHALL accept a browser session only.
@@ -1900,7 +1936,7 @@ The server SHALL let a recovery administrator add one active user who holds a pe
 
 ### Requirement: A recovery administrator assigns an owner to a private room
 
-The server SHALL let a recovery administrator make a member of the room the owner of a private room, archived or not, whether or not the present owner is active, and only when that member already holds the file keys of every file of the room that has an entry for the recovery key. It SHALL write an entry into the history of the room and record the action in the audit trail.
+The server SHALL let a recovery administrator make a member of the room the owner of a private room, archived or not, whether or not the present owner is active, and only when that member already holds the file keys of every file of the room that has an entry for the recovery key or for the key replaced last. It SHALL write an entry into the history of the room and record the action in the audit trail.
 
 #### Scenario: Owner assigned
 - **WHEN** the owner of the room was removed and the named member holds the file keys
@@ -1924,6 +1960,10 @@ The server SHALL let a recovery administrator make a member of the room the owne
 
 #### Scenario: Candidate without the file keys
 - **WHEN** the named user lacks the key of a file that has an entry for the recovery key
+- **THEN** the server answers 409, and the owner is unchanged
+
+#### Scenario: File that rests on the former key
+- **WHEN** the named user lacks the key of a file whose only entry of the organization is for the key replaced last
 - **THEN** the server answers 409, and the owner is unchanged
 
 #### Scenario: Member without a personal key
@@ -2039,6 +2079,10 @@ The server SHALL disable an active recovery key for a recovery administrator, an
 - **WHEN** a public key is sent to create or replace while the key is disabled
 - **THEN** the server answers 409
 
+#### Scenario: Change of the key not ended
+- **WHEN** the active key is sent to be disabled while an entry of a former key is stored
+- **THEN** the server answers 409 and the key stays active
+
 ### Requirement: A disabled recovery key takes and gives no entry
 
 The server SHALL store no entry for a disabled recovery key, SHALL name its id among the skipped recipients, and SHALL answer 404 on every route that needs an active key. It SHALL go on giving users the entries issued with the key earlier.
@@ -2062,3 +2106,144 @@ The server SHALL store, in UTC, the time a recovery administrator reports that t
 #### Scenario: Key that is not current
 - **WHEN** the report names a replaced key
 - **THEN** the server answers 409 and stores nothing
+
+### Requirement: The files settings name the date of the recovery key and the former keys
+The server SHALL add to the recovery key of the files settings the time the key was created and the ids of the former keys of the portal, each with the mark that its words may be known to others when the change said so. For a recovery administrator alone it SHALL add the delay between disabling and deletion and, while entries of a former key are stored, the id and the public key of that key and the time of the change.
+
+#### Scenario: Signed-in user
+- **WHEN** a user who is no recovery administrator reads the files settings after a change
+- **THEN** the answer names the time of the current key and the ids of the former keys with their marks, and neither the public key of a former key nor the delay
+
+#### Scenario: Recovery administrator during a change
+- **WHEN** a recovery administrator reads them while an entry of the former key is stored
+- **THEN** the answer also carries the id and the public key of that key and the time of the change
+
+#### Scenario: Change ended
+- **WHEN** the last entry of the former key was deleted
+- **THEN** the public key of the former key is given to nobody, and its id and its mark stay among the former keys
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the portal has no recovery key
+- **THEN** the answer is what it was before, and it names no former key
+
+#### Scenario: Key stored without its time
+- **WHEN** the portal holds a key stored without the time of its creation
+- **THEN** the answer carries the key without that time
+
+### Requirement: A mark of known words is given with the change and stays
+The server SHALL store the mark that the words of a former key may be known to others only as the change of the key says it, SHALL keep it for as long as the portal exists, and SHALL offer no way to take it back or to give it later.
+
+#### Scenario: Change with the mark
+- **WHEN** the key is changed with the mark
+- **THEN** every later answer of the files settings that carries a recovery key names that former key with the mark, after the end of the change too
+
+#### Scenario: Repeated request
+- **WHEN** the same public key is sent again with another mark
+- **THEN** the stored mark is unchanged
+
+### Requirement: The entries of a former key stay until the portal owner deletes them
+The server SHALL keep the entries stored for a former key through every other write, and SHALL delete all of them for the portal owner alone, with the id of that key and the hash of the password of the owner's account. It SHALL answer 204 only when none is left; the change of the key has ended then. It SHALL delete no entry of the current key, of a user or of a link, and SHALL record the call in the audit trail and announce it.
+
+#### Scenario: Deleted
+- **WHEN** the owner sends the id of the former key and the right password
+- **THEN** no entry of that key is stored when the answer comes, and the current key can be disabled or changed again
+
+#### Scenario: Somebody else
+- **WHEN** a listed recovery administrator sends the request
+- **THEN** the server answers 403 and deletes nothing
+
+#### Scenario: Password missing or wrong
+- **WHEN** the request comes without a password hash or with a wrong one
+- **THEN** the server refuses it as it refuses a change of the key, and deletes nothing
+
+#### Scenario: Another id
+- **WHEN** the id is not that of the key replaced last
+- **THEN** the server answers 409 and deletes nothing
+
+#### Scenario: Answer lost
+- **WHEN** the owner repeats the call for the key replaced last after its entries were deleted
+- **THEN** the server answers 204, and the audit trail gets no second record
+
+#### Scenario: Deletion broken off
+- **WHEN** a deletion fails
+- **THEN** the change has not ended, every entry of the former key is still stored, and a repeated call deletes them
+
+#### Scenario: Entries issued with the former key
+- **WHEN** the entries of the former key are deleted
+- **THEN** the entries the users got with it stay as they are
+
+### Requirement: A recovery administrator reads what still rests on the former key
+The server SHALL give a recovery administrator, for one private room, the entries of the former key of those files that have none for the current key, in pages in ascending order of the file id, each with the id of its author, and the first 4096 bytes of at most 50 such files per call. Archived rooms SHALL be served like any other. Each page with entries and each call for headers SHALL be recorded in the audit trail.
+
+#### Scenario: Page of entries
+- **WHEN** a recovery administrator asks for the entries of the former key in a room after a file id
+- **THEN** the answer holds the next entries in ascending order of the file id
+
+#### Scenario: File with both entries
+- **WHEN** a file has an entry for the former key and one for the current key
+- **THEN** it is not in the answer
+
+#### Scenario: No former key
+- **WHEN** no entry of a former key is stored on the portal, or the id is neither that of the former key nor that of the current one
+- **THEN** the server answers 404
+
+### Requirement: A recovery administrator writes entries for the current key in a room
+The server SHALL store entries for the current recovery key that a recovery administrator sends for files of one private room, archived ones included, whether or not the administrator is a member: at most 200 per request, each only for a file that has an entry of the former key and none of the current one, and each a version 3 wrap that names the caller as its maker. It SHALL answer per element, SHALL keep the entries of the former key and SHALL record each request in the audit trail.
+
+#### Scenario: Entries stored
+- **WHEN** a recovery administrator sends entries for files that rest on the former key only
+- **THEN** they are stored, and both entries of each file exist
+
+#### Scenario: Entry written meanwhile
+- **WHEN** a member wrote an entry for the current key of a file before the element is stored
+- **THEN** that element is answered 409, the stored entry is unchanged and the others are stored
+
+#### Scenario: File without an entry of the former key
+- **WHEN** an element names a file of the room that has none
+- **THEN** that element is answered 404 and nothing is stored for it
+
+#### Scenario: File outside the room
+- **WHEN** an element names a file that is no encrypted file of the room
+- **THEN** that element is refused and the others are stored
+
+#### Scenario: Wrap of another maker or format
+- **WHEN** an element holds a value that is no version 3 wrap, or one that names another maker
+- **THEN** that element is answered 400 and nothing is stored for it
+
+#### Scenario: Another key id
+- **WHEN** the request names an id that is not that of the current key
+- **THEN** the server answers 409 and stores nothing
+
+#### Scenario: Anybody else
+- **WHEN** a member of the room who is no recovery administrator sends the request
+- **THEN** the server answers 403 and stores nothing
+
+### Requirement: The coverage counts the files that rest on the former key only
+The server SHALL add to the summary of the coverage and to each room of the list of private rooms the number of encrypted files that have an entry for the former key and none for the current one. These files SHALL also count as files without an entry for the active key. The number SHALL be 0 while no entry of a former key is stored.
+
+#### Scenario: Right after a change
+- **WHEN** the key of a portal with prepared files was changed and nothing was written since
+- **THEN** the number equals the number of files that were prepared
+
+#### Scenario: File prepared for both
+- **WHEN** a file has an entry for each of the two keys
+- **THEN** it is counted as prepared and not among the files that rest on the former key
+
+#### Scenario: Archived room
+- **WHEN** such a file lies in an archived room
+- **THEN** it is counted
+
+### Requirement: The people who hold entries issued with a former key are listed
+The server SHALL give a recovery administrator, in pages, the ids of the active users who hold a file-key entry that names a former recovery key as its sender, each with the number of such files in private rooms. It SHALL give no file id, no key and no entry.
+
+#### Scenario: User with an issued entry
+- **WHEN** a user holds an entry issued with a former key
+- **THEN** the user is named with the number of files
+
+#### Scenario: Entry replaced by the user
+- **WHEN** the user's client replaced the last such entry by the user's own
+- **THEN** the user is not named
+
+#### Scenario: Anybody else
+- **WHEN** a caller who is no recovery administrator asks
+- **THEN** the server answers 403

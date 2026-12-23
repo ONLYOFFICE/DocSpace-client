@@ -134,6 +134,10 @@ For an encrypted file, the editor SHALL NOT mount the document editor component 
 - **WHEN** the user's access entry of the file names a key that is not in the user's key list and the unlocked key does not open it
 - **THEN** the page shows Common:EncryptedFileKeyReplaced, no button and no editor component
 
+#### Scenario: Issued with a former key the device does not accept
+- **WHEN** the user's access entry was issued with a former organization key that is marked as possibly known to others or that this device did not confirm
+- **THEN** the page shows Common:EncryptedFileCannotOpenHeader with Common:EncryptedFileIssuedClosedHint, which sends the user to an administrator, no button and no editor component
+
 #### Scenario: No key
 - **WHEN** the key flow ends in the no-key state
 - **THEN** a dialog titled Common:EncryptedFileNoKeyTitle shows Common:EncryptedFileNoKeyText with the actions Common:GenerateNewKey and Common:CloseButton, and no editor component is mounted

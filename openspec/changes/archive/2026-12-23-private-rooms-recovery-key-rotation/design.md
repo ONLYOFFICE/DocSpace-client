@@ -165,8 +165,11 @@ progress kept in the browser, returning access from the former key directly.
    users at once and with no comparison of a fingerprint. Instead a file issued with a
    former key counts as a file that needs access, so the present recovery with its step
    of the fingerprint returns it, and the tab lists the people. After an ordinary
-   change most of the list empties by itself: a user who opens such a file gets an own
-   entry (`recovery-key-rewrite.ts`).
+   change a user who opens such a file gets an own entry (`recovery-key-rewrite.ts`) if
+   they may create files in the room: its owner, a room manager, a content creator. The
+   server answers 403 for the file of anybody else, and of everybody in an archived
+   room. That is expected and shown to nobody: the issued entry stays, and the person
+   stays in the list until access is returned with the current key.
 7. **Three kinds of sender id**: the current key, a former key, a marked former key.
    The settings name them all, so an id of a former key is never taken for a peer. A
    marked one is refused before the pin is read, and the mark is written to the pin

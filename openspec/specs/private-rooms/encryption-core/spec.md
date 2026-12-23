@@ -850,7 +850,7 @@ The system SHALL send the server nothing of a recovery key but its public half. 
 - **THEN** it holds the id and the public key of the recovery key and nothing of the words or the private half
 
 ### Requirement: The recovery private key lives for one operation
-The system SHALL hold no reference to the private half of a recovery key or to its words once its operation has ended, and SHALL zero every buffer of key material it created or got from the crypto library, on success or failure. One recovery, one hand-out to a member of a room and one check of the stored entries are one operation each. Neither SHALL enter the personal key cache, a remembered-device record, a passkey record, browser storage, an error text or a log. Erasing is best effort.
+The system SHALL hold no reference to the private half of a recovery key or to its words once its operation has ended, and SHALL zero every buffer of key material it created or got from the crypto library, on success or failure. One recovery, one hand-out, one check of the entries and one run that carries files over are one operation each. Neither SHALL enter the personal key cache, a remembered-device record, a passkey record, browser storage, an error text or a log. Erasing is best effort.
 
 #### Scenario: Operation ends
 - **WHEN** an operation that derived the recovery key ends, with a result or with an error
@@ -883,6 +883,10 @@ The system SHALL hold no reference to the private half of a recovery key or to i
 #### Scenario: Personal key cache
 - **WHEN** the modules that cache the personal key, remember a device or hold a passkey are inspected
 - **THEN** none of them imports the module that holds the private half of the recovery key
+
+#### Scenario: Run that carries files over
+- **WHEN** the run ends, is stopped or fails
+- **THEN** the former key is gone, and the next run asks for both phrases again
 
 ### Requirement: The recovery secret can be checked against the published key
 The system SHALL check a recovery secret by deriving the key pair again and comparing its public half with the public key the portal publishes, and SHALL name the id and the fingerprint of the key it compared with. The check SHALL send the server nothing, and SHALL tell a secret that is no valid secret from a valid one that belongs to another key.
@@ -1016,23 +1020,27 @@ The system SHALL, when the answer to the registration of a recovery key does not
 - **WHEN** the answer is lost and the settings read again carry a different public key
 - **THEN** the owner is told that the portal has another recovery key and that the words shown do not belong to it, and nothing is sent again
 
-### Requirement: A recovery key without wraps is replaced through the same steps
-The system SHALL let the portal owner replace a recovery key that no file is wrapped for yet, through the three steps of the creation. A replacement whose answer does not arrive SHALL be sent again with the same public key, and the answer that the portal already has that key SHALL end it as a success. It SHALL report a refusal with its cause and leave the published key as it is.
+### Requirement: The recovery key is changed through the steps of the creation
+The system SHALL let the portal owner and recovery administrators change the recovery key, with or without files wrapped for it, through the three steps of the creation, with the answer whether the words of the former key may be known to others. A change whose answer does not arrive SHALL be sent again with the same public key, and the answer that the portal already has that key SHALL end it as a success. It SHALL report a refusal with its cause and leave the published key as it is.
 
 #### Scenario: Key replaced
-- **WHEN** the owner confirms new words and the server accepts the replacement
+- **WHEN** the caller confirms new words and the server accepts the change
 - **THEN** the id of the new key is returned and the files settings carry the new key
 
 #### Scenario: Files already wrapped for the key
-- **WHEN** the server refuses the replacement because a file is wrapped for the current key
+- **WHEN** files are wrapped for the current key when it is changed
+- **THEN** the change is accepted, and those files go on resting on the former key until they are carried over or prepared again
+
+#### Scenario: Change not ended
+- **WHEN** the server refuses the change because an earlier one has not ended
 - **THEN** the refusal is reported with that cause and the published key stays
 
 #### Scenario: Answer to a replacement lost
-- **WHEN** the answer to a replacement does not arrive and the same public key is sent again
-- **THEN** the answer carrying that public key ends the replacement as a success with its id, and no new words are generated
+- **WHEN** the answer to a change does not arrive and the same public key is sent again
+- **THEN** the answer carrying that public key ends the change as a success with its id, and no new words are generated
 
 #### Scenario: Replacement before confirmation
-- **WHEN** a replacement is asked for a generated key whose words were not confirmed
+- **WHEN** a change is asked for a generated key whose words were not confirmed
 - **THEN** it is refused and no request is sent
 
 ### Requirement: An announced recovery key the settings do not show yet is read again
@@ -1441,7 +1449,7 @@ The system SHALL, when the device's pin equals the recovery key of the settings 
 
 ### Requirement: Trust in the recovery key ends with its conditions
 
-The system SHALL stop writing entries for the recovery key the moment the files settings carry no key, the key is not active, the key differs from the trusted one, or the personal key is locked: on upload, creation and copy, and in the pass before its next write. Files issued with a key the user confirmed on the device SHALL go on opening.
+The system SHALL stop writing entries for the recovery key the moment the files settings carry no key, the key is not active, the key differs from the trusted one, or the personal key is locked: on upload, creation and copy, and in the pass before its next write. Files issued with a key the user confirmed on the device SHALL go on opening, unless the words of that key may be known to others.
 
 #### Scenario: Key removed from the settings
 - **WHEN** the files settings read again carry no recovery key
@@ -1470,6 +1478,10 @@ The system SHALL stop writing entries for the recovery key the moment the files 
 #### Scenario: Key enabled again
 - **WHEN** the portal owner enables the key and the device pinned it before
 - **THEN** entries for new files are written again with no dialog, and the pass covers the files uploaded meanwhile
+
+#### Scenario: Key changed during the pass
+- **WHEN** the key is changed on another screen while the pass or a recovery runs
+- **THEN** both stop before their next write
 
 ### Requirement: A replaced recovery key stops being active at once
 The system SHALL stop counting a recovery key as active as soon as the files settings carry another key, and SHALL count the new key as active only once its fingerprint is computed. When the server names the id of the recovery key among the recipients it skipped in a file-key write, the system SHALL read the files settings again. Ids of the recovery key SHALL be compared without regard to case.
@@ -1514,7 +1526,7 @@ The system SHALL, before every batch of the pass over existing files, check that
 
 ### Requirement: A file key issued by the organization opens only with the pinned recovery key
 
-The system SHALL treat a version 2 wrap whose sender is the id of a recovery key the device pinned, or of the one in the files settings the page holds, as issued by the organization, and SHALL open it only with the public key the device pinned under that very id and whose trust is confirmed. It SHALL NOT use a key the server lists under that id, SHALL NOT pin a key under that id as a peer, and SHALL NOT ask the peer key-change question for it.
+The system SHALL treat a version 2 wrap whose sender is the id of a recovery key the device pinned, or of a current or former one in the files settings the page holds, as issued by the organization, and SHALL open it only with the public key the device pinned under that very id and whose trust is confirmed. It SHALL NOT use a key the server lists under that id, SHALL NOT pin a key under that id as a peer, and SHALL NOT ask the peer key-change question for it.
 
 #### Scenario: Wrap of the pinned key
 - **WHEN** a user's entry of a file was issued with the recovery key the device pinned and the trust of that pin is confirmed
@@ -1551,6 +1563,14 @@ The system SHALL treat a version 2 wrap whose sender is the id of a recovery key
 #### Scenario: Key deleted, device without the pin
 - **WHEN** the files settings carry no recovery key and the device holds no confirmed pin under the id the entry names
 - **THEN** the file does not open and no dialog about the recovery key is shown
+
+#### Scenario: Former key the user confirmed
+- **WHEN** the entry names a former key without the mark of known words, which the device pinned and the user confirmed
+- **THEN** the file opens
+
+#### Scenario: Former key on a device without its pin
+- **WHEN** the entry names a former key of the files settings and the device holds no confirmed pin under that id
+- **THEN** the file does not open, no dialog about the recovery key is shown, and nothing is pinned under that id
 
 ### Requirement: An issued file key waits for a confirmed pin of the recovery key
 
@@ -1631,7 +1651,7 @@ The system SHALL treat a recipient the server names as refused in the answer of 
 - **THEN** the operation behaves as before this change
 
 ### Requirement: The private half of the recovery key is held by one recovery session
-The system SHALL derive the private half of the recovery key only from words that derive the published key of the portal, and SHALL keep it inside one session that serves one operation: a recovery of one user, a hand-out to one member of one room, or a check of the stored entries. The session SHALL give its holder no way to read the key or a file key. It SHALL be closed, and the key zeroed, when the operation ends, when it is stopped and when the page is closed or hidden for unloading.
+The system SHALL derive the private half of a recovery key only from words that derive its published key, and SHALL keep it inside one session that serves one operation: a recovery of one user, a hand-out to one member of one room, a check of the stored entries, or carrying files over. The session SHALL give its holder no way to read the key or a file key. It SHALL be closed, and the key zeroed, when the operation ends, when it is stopped and when the page is closed or hidden for unloading.
 
 #### Scenario: Words of another key
 - **WHEN** the words derive a public key other than the published one
@@ -1656,6 +1676,10 @@ The system SHALL derive the private half of the recovery key only from words tha
 #### Scenario: Entry checked
 - **WHEN** the session checks a stored entry against the header of its file
 - **THEN** its holder learns whether the entry opens the file and gets neither the file key nor the name of the file
+
+#### Scenario: Files carried over
+- **WHEN** files are carried over from the former key
+- **THEN** the session holds the private half of the former key only, and the new words are checked against the current key and dropped before the first request for an entry
 
 ### Requirement: Access is returned to a user from the organization's entries
 
@@ -1688,6 +1712,10 @@ The system SHALL, in a recovery, read room by room the files that need access an
 #### Scenario: Batch sent twice
 - **WHEN** a write is repeated after its answer was lost and the server answers that the files need no access
 - **THEN** those files count as returned, and the recovery goes on
+
+#### Scenario: Key changed during a recovery
+- **WHEN** the server answers 409 for a file, and the settings read again name another recovery key than the one of the session
+- **THEN** the recovery ends as interrupted, the files of that batch do not count as returned, and nothing more is written
 
 #### Scenario: Nothing kept in the browser
 - **WHEN** a recovery ended on a device that remembers the administrator's personal key and has a passkey enrolled
@@ -1898,7 +1926,7 @@ The system SHALL ask the server to record the time of a check, with the id of th
 - **THEN** no time is recorded or shown, and the files settings are read again
 
 ### Requirement: An interrupted check goes on from where it stopped
-The system SHALL keep in the browser, per user and recovery key, the position of a running check: the id of the room, the last file id, the counts and the bad entries with their authors. A check started again SHALL ask for the words and go on from the first listed room whose id is not below the saved one; the position SHALL be dropped when the check ends, and one kept for another recovery key SHALL be ignored. It SHALL hold no word, no key and no name of a file.
+The system SHALL keep in the browser, per user and recovery key, the position of a running check: the id of the room, the last file id, the counts and the bad entries with their authors. A check started again SHALL ask for the words and go on from the first listed room whose id is not below the saved one; the position SHALL be dropped when the check ends, and one kept for another recovery key or saved more than 24 hours ago SHALL be ignored. It SHALL hold no word, no key and no name of a file.
 
 #### Scenario: Page reloaded during a check
 - **WHEN** the page is reloaded in the middle of a check and the check is started again
@@ -1916,6 +1944,14 @@ The system SHALL keep in the browser, per user and recovery key, the position of
 - **WHEN** the storage of the browser is inspected during a check
 - **THEN** it holds ids and counts only, and nothing derived from the recovery secret
 
+#### Scenario: Position older than a day
+- **WHEN** a check is started more than 24 hours after the last position was saved
+- **THEN** the position is dropped and the check starts from the first room
+
+#### Scenario: Position without a time
+- **WHEN** the kept position names no time
+- **THEN** it is dropped like an old one
+
 ### Requirement: An own entry that does not open stays until the user decides
 
 The system SHALL leave a user's own file-key entry on the server when it does not open, whatever the reason, and SHALL report the file as closed to that user. It SHALL send no request that removes the entry unless the user asked for it in the dialog made for that.
@@ -1931,3 +1967,135 @@ The system SHALL leave a user's own file-key entry on the server when it does no
 #### Scenario: Editor, link visitor and SDK
 - **WHEN** such an entry is read in the editor, on the page of a link visitor or in the SDK
 - **THEN** no request removes it
+
+### Requirement: A former key whose words may be known opens no issued file
+The system SHALL release no file key issued with a former recovery key that the files settings mark as possibly known to others, whatever pin the device holds, in the client, in the editor and in the SDK. A device that read the mark SHALL keep it with the pin for good. An entry the user's own client has already put in the place of an issued one SHALL go on opening.
+
+#### Scenario: Marked key
+- **WHEN** an entry names a marked former key that the device pinned and the user confirmed
+- **THEN** the file key MUST NOT be released, and no dialog offers to trust that key
+
+#### Scenario: Mark missing later
+- **WHEN** a device that read the mark gets files settings without it
+- **THEN** the file key MUST NOT be released
+
+#### Scenario: Page open during the change
+- **WHEN** the key is changed with the mark while a room is open
+- **THEN** the settings are read again, and an issued file opened after that stays closed
+
+#### Scenario: Own entry
+- **WHEN** the user opened the issued file before the change and the own entry took its place
+- **THEN** the file opens
+
+#### Scenario: Issued again
+- **WHEN** an administrator returned the file with the current key and the user confirmed that key
+- **THEN** the file opens
+
+### Requirement: Files are carried over from the former key with both phrases
+The system SHALL carry files over only after the words of the former key derive its public key and the words of the current key derive the public key of the files settings. It SHALL then go through the rooms of the portal that have files resting on the former key only, archived ones included, open each entry with the session of the former key, wrap the file key for the current recovery key as a version 3 wrap made by the administrator, and write the entries in batches per room.
+
+#### Scenario: All files carried over
+- **WHEN** a run ends without a refusal and without a bad entry
+- **THEN** no file rests on the former key only, and every file that was prepared can be recovered with the new words
+
+#### Scenario: New words of another key
+- **WHEN** the new words do not derive the public key of the files settings
+- **THEN** no entry is requested and nothing is written
+
+#### Scenario: Former words of another key
+- **WHEN** the former words do not derive the public key of the former key
+- **THEN** no entry is requested and nothing is written
+
+#### Scenario: Administrator who is no member
+- **WHEN** the administrator is a member of none of the rooms
+- **THEN** the files are carried over all the same, and the administrator gets no entry of any file
+
+#### Scenario: Room refused
+- **WHEN** the server refuses a request for one room
+- **THEN** the room is named as not finished and the run goes on with the next one
+
+#### Scenario: Another key during the run
+- **WHEN** the server answers that the current key is another one
+- **THEN** the run stops before its next write
+
+### Requirement: An entry of the former key is compared with its file before it is carried over
+The system SHALL compare the file key of each entry of the former key with the header of its file before it writes. A file whose entry does not open, or whose key does not decrypt the name in the header, SHALL NOT be written and SHALL be counted as bad with the author of the entry. A file whose header holds no name SHALL be carried over and counted as not checked. A failed request for headers SHALL leave the room not finished.
+
+#### Scenario: Entry with the key of another file
+- **WHEN** the key from an entry does not decrypt the name in the header
+- **THEN** no entry for the current key is written for the file, and the result names it as bad with its author
+
+#### Scenario: Entry that does not open
+- **WHEN** an entry does not open with the session of the former key
+- **THEN** the same applies
+
+#### Scenario: Header without a name
+- **WHEN** the header of a file holds no name
+- **THEN** the file is carried over and counted as not checked
+
+#### Scenario: Headers not given
+- **WHEN** the request for the headers fails
+- **THEN** nothing of that batch is written, and none of its files is counted as bad
+
+### Requirement: Carrying over goes on from what the server still lists
+The system SHALL keep no progress of a run in the browser. A run started again SHALL ask for both phrases and read only the files the server still lists as resting on the former key. A file that got an entry for the current key from somebody else meanwhile SHALL count as done.
+
+#### Scenario: Interrupted run
+- **WHEN** the page is closed in the middle of a run and the run is started again
+- **THEN** files carried over before are not read again, and no storage of the browser holds a mark of the first run
+
+#### Scenario: Member and administrator at the same time
+- **WHEN** a member uploads or prepares a file for the current key while the run carries it over
+- **THEN** one entry for the current key is stored, the file counts as done, and the entry of the former key is still there
+
+#### Scenario: Two administrators
+- **WHEN** two administrators run it at the same time
+- **THEN** neither run fails and every file has one entry for the current key
+
+### Requirement: Carrying over deletes nothing and writes nothing for a user
+The system SHALL NOT, while it carries files over, ask the server to delete an entry of the former key, and SHALL NOT write or replace an entry of a user or a link. An entry issued to a user with the former key SHALL be issued anew only by a recovery of that user, with the fingerprint of the user's key compared as in every recovery.
+
+#### Scenario: Run ended
+- **WHEN** a run has carried every file over
+- **THEN** every entry of the former key is still stored, and no request named a user as a recipient
+
+#### Scenario: Issued entry
+- **WHEN** a user holds an entry issued with the former key
+- **THEN** it is unchanged after the run
+
+### Requirement: A key changed without the former words is covered by the members
+The system SHALL let the key be changed when the former words are lost. The files SHALL then get entries for the new key from the browsers of the members who hold their keys, by the pass over existing files, once each member trusts the new key and allows existing files. A file no such member holds a key for SHALL stay without one.
+
+#### Scenario: Member who allowed existing files
+- **WHEN** a member who allowed existing files accepts the new key
+- **THEN** the pass covers the files of the rooms the member may create in, those resting on the former key included
+
+#### Scenario: Member who did not accept the new key
+- **WHEN** a member refused the new key or did not answer
+- **THEN** no entry is written by that member for either key, and the files stay in the number of files not prepared
+
+#### Scenario: Archived room
+- **WHEN** a file resting on the former key lies in an archived room
+- **THEN** no member prepares it until the room is restored
+
+### Requirement: A change of the recovery key does not change the keys of the files
+The system SHALL NOT give a file a new key when the recovery key is changed, and SHALL NOT claim that it does: whoever read the key of a file with the former words keeps it. The change protects the entries written after it, and the deletion of the entries of the former key ends their use.
+
+#### Scenario: File after a change
+- **WHEN** the recovery key is changed and the file is carried over
+- **THEN** the content of the file and the entries of its members are unchanged
+
+#### Scenario: What the dialog says
+- **WHEN** the caller says that the former words may be known to others
+- **THEN** the dialog says that the files keep their keys and that the entries of the former key should be deleted soon
+
+### Requirement: A new device cannot prove that the key it is shown is the latest
+The system SHALL NOT claim to a user on a device without a pin that the recovery key it is shown is the latest one of the organization: a server that returns earlier settings together with an earlier record of the user is not told apart from one that is up to date. The fingerprint and the date of the key, compared outside the portal, are the only means.
+
+#### Scenario: Earlier settings and record
+- **WHEN** a device without a pin is given an earlier recovery key and an earlier record that names it
+- **THEN** the key is pinned as the record says, and Keys management shows its fingerprint and its date
+
+#### Scenario: Device that knows a later record
+- **WHEN** a device that opened a later record is given the earlier ones
+- **THEN** the earlier record is ignored, and the pin MUST NOT be replaced without the user

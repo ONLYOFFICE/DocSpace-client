@@ -1625,6 +1625,21 @@ const SectionFilterContent = ({
       default: true,
     };
 
+    // An open knowledge base is sorted by what its columns show: who added
+    // a file or a website and when. A website has no modification date.
+    const addedBy = {
+      id: "sort-by_added-by",
+      key: SortByFieldName.Author,
+      label: t("Common:AddedBy"),
+      default: true,
+    };
+    const added = {
+      id: "sort-by_added",
+      key: SortByFieldName.CreationDate,
+      label: t("Common:Added"),
+      default: true,
+    };
+
     commonOptions.push(name);
 
     if (isRooms) {
@@ -1640,6 +1655,10 @@ const SectionFilterContent = ({
       commonOptions.push(erasure);
       commonOptions.push(size);
       // commonOptions.push(type);
+    } else if (selectedFolderRoomType === RoomsType.KnowledgeRoom) {
+      commonOptions.push(addedBy);
+      commonOptions.push(added);
+      commonOptions.push(size);
     } else {
       // commonOptions.push(authorOption);
       // commonOptions.push(creationDate);
@@ -1653,6 +1672,7 @@ const SectionFilterContent = ({
     isRooms,
     isAiHubFolder,
     isContactsPage,
+    selectedFolderRoomType,
 
     t,
     userId,

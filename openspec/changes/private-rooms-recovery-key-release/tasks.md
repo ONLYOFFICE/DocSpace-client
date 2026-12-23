@@ -95,7 +95,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 ## 10. Outcomes of the preparation of files
 
 - [x] 10.1 The tab says why a run of "Prepare all files" ended and what to do, with a text for each outcome; a lock of the personal key is not told as a change of the organization key. Verify: `UT recovery-key-coverage.test.ts`, `UT OrganizationKeyCoverage.test.tsx`; `texts.mjs`; locales
-- [ ] 10.2 The E2E specs of the recovery key once in Docker, then ask for the push
+- [x] 10.2 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-23: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
 
 ## Workflow follow-up
 

@@ -38,7 +38,6 @@ import {
   FolderType,
   RoomsType,
   RoomSearchArea,
-  SortByFieldName,
 } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getEncryptedOperationErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
@@ -74,6 +73,7 @@ import FilesFilter from "@docspace/shared/api/files/filter";
 import { openingNewTab } from "@docspace/shared/utils/openingNewTab";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
 import { createFolderNavigation } from "SRC_DIR/helpers/createFolderNavigation";
+import { setKnowledgeBaseSort } from "SRC_DIR/helpers/knowledgeBaseSort";
 import { hideInfoPanel } from "SRC_DIR/helpers/info-panel";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
@@ -260,8 +260,7 @@ self: FilesActionStore,item: {
 
   // A knowledge base opens by when its files and websites were added.
   if (roomType === RoomsType.KnowledgeRoom) {
-    filter.sortBy = SortByFieldName.CreationDate;
-    filter.sortOrder = FilesFilter.getDefault().sortOrder;
+    setKnowledgeBaseSort(filter);
   }
 
   const url = getCategoryUrl(categoryType, id);

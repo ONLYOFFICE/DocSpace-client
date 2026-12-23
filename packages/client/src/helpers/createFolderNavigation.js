@@ -35,7 +35,7 @@
 
 import FilesFilter from "@docspace/shared/api/files/filter";
 
-import { RoomsType, SortByFieldName } from "@docspace/shared/enums";
+import { RoomsType } from "@docspace/shared/enums";
 import { getUserFilter } from "@docspace/shared/utils/userFilterUtils";
 import {
   FILTER_ARCHIVE_DOCUMENTS,
@@ -45,6 +45,7 @@ import {
 import { CategoryType } from "@docspace/shared/constants";
 
 import { getCategoryUrl, getCategoryTypeByFolderTypeInSection } from "./utils";
+import { setKnowledgeBaseSort } from "./knowledgeBaseSort";
 
 export const createFolderNavigation = async (
   item,
@@ -104,8 +105,7 @@ export const createFolderNavigation = async (
 
   // A knowledge base opens by when its files and websites were added.
   if (isRoom && itemRoomType === RoomsType.KnowledgeRoom) {
-    filter.sortBy = SortByFieldName.CreationDate;
-    filter.sortOrder = FilesFilter.getDefault().sortOrder;
+    setKnowledgeBaseSort(filter);
   }
 
   filter.folder = id;

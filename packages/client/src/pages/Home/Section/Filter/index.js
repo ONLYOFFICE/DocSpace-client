@@ -93,6 +93,7 @@ import {
   isCreateButtonFloating,
 } from "SRC_DIR/helpers/getSectionCreateButton";
 import { getAiWorkspaceListType } from "SRC_DIR/helpers/aiWorkspace";
+import { setKnowledgeBaseSort } from "SRC_DIR/helpers/knowledgeBaseSort";
 
 import ViewRowsReactSvgUrl from "PUBLIC_DIR/images/view-rows.react.svg?url";
 import ViewTilesReactSvgUrl from "PUBLIC_DIR/images/view-tiles.react.svg?url";
@@ -1828,6 +1829,11 @@ const SectionFilterContent = ({
       navigate(`${path}/filter?${newFilter.toUrlParams(userId)}`);
     } else {
       const newFilter = FilesFilter.getDefault();
+
+      // A knowledge base returns to its own sort, not to the last
+      // modification, which it does not offer.
+      if (selectedFolderRoomType === RoomsType.KnowledgeRoom)
+        setKnowledgeBaseSort(newFilter);
 
       newFilter.folder = filter.folder;
       newFilter.folderType = filter.folderType;

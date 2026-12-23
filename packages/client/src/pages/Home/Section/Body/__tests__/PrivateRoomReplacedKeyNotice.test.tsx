@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -41,6 +41,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
 import {
   clearEncryptedFilenameCache,
+  forgetClosedEntryFile,
   markClosedEntryFile,
 } from "@docspace/shared/services/encryption/filename-cache";
 
@@ -242,6 +243,21 @@ describe("A user asks for access to a file again", () => {
     expect(screen.getByText("one.docx")).toBeInTheDocument();
     expect(await openDialog()).toHaveTextContent("Common:RequestAccessAgainText");
     expect(api.remove).toHaveBeenCalledTimes(1);
+  });
+
+  it("Another file after a refusal", async () => {
+    api.remove.mockRejectedValue(Object.assign(new Error("409"), { response: { status: 409 } }));
+    markClosedEntryFile(2);
+    renderFiles();
+    await userEvent.click(screen.getAllByRole("button", ACTION)[0]);
+    const dialog = screen.getByRole("dialog", ACTION);
+    await confirm(dialog);
+    await within(dialog).findByRole("alert");
+    // The access came back while the refusal was shown.
+    act(() => forgetClosedEntryFile(1));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+    expect(await openDialog()).toHaveTextContent("Common:RequestAccessAgainText");
   });
 
   it("Refused", async () => {

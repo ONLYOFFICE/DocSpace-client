@@ -160,4 +160,12 @@ describe("The tab of the organization key stays open while the key changes elsew
     expect(tab).toBeInTheDocument();
     expect(screen.queryByTestId("first_tab")).toBeNull();
   });
+
+  it("Administrator outside the list, no active key left", async () => {
+    await openTab(KEY, false);
+    await announce({ ...KEY, state: "disabled" });
+
+    expect(await screen.findByTestId("first_tab")).toBeInTheDocument();
+    expect(screen.queryByTestId("organization_key_tab")).toBeNull();
+  });
 });

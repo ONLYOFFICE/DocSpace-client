@@ -129,7 +129,10 @@ export const RequestAccessAgain = ({
             size={ButtonSize.extraSmall}
             label={t("Common:RequestAccessAgain")}
             aria-describedby={`${id}-${file.id}`}
-            onClick={() => setAskedId(Number(file.id))}
+            onClick={() => {
+              setIsRefused(false);
+              setAskedId(Number(file.id));
+            }}
           />
         </div>
       ))}

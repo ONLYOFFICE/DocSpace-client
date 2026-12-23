@@ -244,7 +244,7 @@ The system SHALL show, in the client, a run of the pass that writes entries in t
 - **THEN** no operation is shown
 
 #### Scenario: Pass that did not reach every file
-- **WHEN** a run that wrote entries was stopped, by a lock of the personal key, a change of the recovery key or a refused write, or could not read a room or store a file
+- **WHEN** a run that wrote entries was stopped, by a lock of the personal key, a change of the recovery key or a refused write, or could not read a room, or the server refused or did not store a file
 - **THEN** the operation ends as one with an error, not as one done
 
 ### Requirement: A replaced recovery key stops being active at once

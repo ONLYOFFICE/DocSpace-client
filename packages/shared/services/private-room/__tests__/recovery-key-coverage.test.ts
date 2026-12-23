@@ -616,6 +616,20 @@ describe("The loop over rooms", () => {
       expect(await runRecoveryKeyPass(ALICE)).toBe("partly");
     });
 
+    it("File refused by the server: the pass is not told as done", async () => {
+      roomsWith({ 10: [1, 2] });
+      env.write.mockImplementation(async (items: Array<{ fileId: number }>) =>
+        items.map(({ fileId }) => ({
+          fileId,
+          skippedUserIds: [],
+          alreadyWrittenUserIds: [],
+          ...(fileId === 2 && { error: { statusCode: 403, message: "Access denied" } }),
+        })),
+      );
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("partly");
+    });
+
     it("Report that does not move on", async () => {
       roomsWith({ 10: [1], 20: [7] });
       const report = env.report.getMockImplementation()!;

@@ -265,7 +265,7 @@ export type PassProgress = {
 
 export type PassOutcome =
   | "done"
-  /** The end was reached, but a room could not be read or a file could not be stored. */
+  /** The end was reached, but a room could not be read or a file was refused or not stored. */
   | "partly"
   /** No trusted key, no record read, or existing files not allowed. */
   | "not-allowed"
@@ -339,7 +339,7 @@ export async function runRecoveryKeyPass(
         } catch {
           // A room that cannot be read waits for the next run.
         }
-        if (!result || result.failed > 0) isPartly = true;
+        if (!result || result.failed > 0 || result.refused > 0) isPartly = true;
         onProgress?.({ roomsDone: i + 1, roomsTotal: rooms.length, covered });
         if (result?.stopped) return result.stopped;
       }

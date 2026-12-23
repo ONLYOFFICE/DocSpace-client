@@ -40,7 +40,7 @@ The system SHALL show in the tab of the organization key a link (Common:LearnMor
 - **THEN** no link is shown
 
 ### Requirement: The tab of the organization key stays open while the key changes elsewhere
-The system SHALL keep an open tab of the organization key, with its open panel, while another administrator creates, changes, disables or deletes the key, also until the fingerprint of the new key is ready. The panel then closes with its own message, once, and the tab shows the key of the settings. Until that fingerprint is ready the tab SHALL offer no action to create a key.
+The system SHALL keep an open tab of the organization key, with its open panel, while another administrator creates, changes, disables or deletes the key, also until the fingerprint of the new key is ready. The panel then closes with its own message, once, and the tab shows the key of the settings. Until that fingerprint is ready the tab SHALL offer no action to create a key. An administrator the list does not name keeps the tab while the portal has an active key.
 
 #### Scenario: Panel of the creation open
 - **WHEN** another administrator creates a key while the words are shown in the panel
@@ -53,6 +53,10 @@ The system SHALL keep an open tab of the organization key, with its open panel, 
 #### Scenario: Administrator outside the list with the tab open
 - **WHEN** the key is changed while a DocSpace administrator the list does not name has the tab open
 - **THEN** the tab stays open and shows the new fingerprint
+
+#### Scenario: Administrator outside the list, no active key left
+- **WHEN** the key is disabled or deleted while a DocSpace administrator the list does not name has the tab open
+- **THEN** the first tab of the category is shown
 
 ### Requirement: The list of recovery administrators is changed as it is when it is saved
 The system SHALL apply the one addition or removal the caller asked for to the list the tab holds at the moment the password is sent, not to the list at the moment of the choice, so that a change somebody else saved meanwhile stays. An addition the list has no room for any more SHALL NOT be sent, and Common:OrganizationKeyAdminsLimitReached SHALL say so.
@@ -117,6 +121,10 @@ The system SHALL offer, for a file whose own entry does not open with the user's
 #### Scenario: Entry issued with a former key
 - **WHEN** the own entry was issued with a former key, and the device holds no confirmed pin of that key or the words of that key may be known to others
 - **THEN** the action is offered as for any own entry that does not open
+
+#### Scenario: Another file after a refusal
+- **WHEN** the user asks for access to another file after the portal refused one
+- **THEN** the dialog explains the request and offers it, and says nothing of the refusal
 
 #### Scenario: Nobody could give the key again
 - **WHEN** the server refuses the removal with 409, because no other user and no recovery key holds the key of the file

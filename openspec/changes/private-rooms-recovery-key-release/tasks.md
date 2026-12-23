@@ -77,7 +77,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 8.6 Creating a file, and an upload in the SDK, take the id of the pair that is unlocked. Verify: `UT select-user-key.test.ts`, `UT encryptedFileCreation.test.ts`, `UT useEncryptedFileCreation.test.tsx`, `UT encrypted-upload-orchestrator.test.ts`
 - [x] 8.7 The entry that returns access follows the switch of the private rooms app. Verify: `UT UsersStore.contextOptions.test.ts`
 - [x] 8.8 Texts with a number read well for one file; the metadata of the new texts is renewed. Verify: `texts.mjs`; locales
-- [ ] 8.9 Unit tests for a stop just before a write and for a pin that cannot be read or stored. Verify: `UT recovery-key-restore.test.ts`, `UT recovery-key-carry.test.ts`, `UT recovery-key-trust.test.ts`, `UT recovery-key-pin.test.ts`, `UT room-file-access-tofu.test.ts` (proven red)
+- [x] 8.9 Unit tests for a stop just before a write and for a pin that cannot be read or stored. Verify: `UT recovery-key-restore.test.ts`, `UT recovery-key-carry.test.ts`, `UT recovery-key-trust.test.ts`, `UT recovery-key-pin.test.ts`, `UT room-file-access-tofu.test.ts` (proven red)
 - [ ] 8.10 The E2E specs of the recovery key once in Docker, then ask for the push
 
 ## Workflow follow-up

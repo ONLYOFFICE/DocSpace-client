@@ -97,6 +97,14 @@ describe("recovery-key pin record", () => {
     );
   });
 
+  it("seals no record of a public key that is not 32 bytes", async () => {
+    const alice = await owner(ALICE_ID);
+    for (const size of [31, 33]) {
+      const publicKey = arrayBufferToBase64(new Uint8Array(size));
+      expect(() => sealRecoveryKeyPin({ ...pinOf(), publicKey }, alice)).toThrow(RangeError);
+    }
+  });
+
   it("keeps the notice mark apart from the decision", async () => {
     const alice = await owner(ALICE_ID);
     const pin = { ...pinOf("allowed"), noticeShown: false };

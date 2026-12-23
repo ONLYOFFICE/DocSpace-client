@@ -216,6 +216,22 @@ describe("The recovery key is pinned per user under a constant name", () => {
     expect(setRecoveryKeyPin).not.toHaveBeenCalled();
   });
 
+  it("Pin cannot be stored at first sight", async () => {
+    vi.spyOn(TofuStore.prototype, "checkKey").mockResolvedValue({ kind: "unavailable" });
+
+    expect((await resolveFor(KEY_A)).outcome).toBe("unavailable");
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(setRecoveryKeyPin).not.toHaveBeenCalled();
+  });
+
+  it("Pin of the user's record cannot be stored", async () => {
+    await writeRecord(KEY_A);
+    vi.spyOn(TofuStore.prototype, "acceptKey").mockResolvedValue(false);
+
+    expect((await resolveFor(KEY_A)).outcome).toBe("unavailable");
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
   it("Personal key locked", async () => {
     const state = await resolveRecoveryKeyTrust(KEY_A, null);
 
@@ -385,6 +401,16 @@ describe("A changed recovery key is used only after the user confirms it", () =>
     expect(getTrustedRecoveryKey()).toEqual(KEY_B);
     expect(await recordOnServer()).toMatchObject({ keyId: KEY_B.id });
     expect((await lastPin())?.keyId).toBe(KEY_B.id);
+  });
+
+  it("Change accepted and its pin cannot be stored", async () => {
+    await changed();
+    const before = server.value;
+    vi.spyOn(TofuStore.prototype, "acceptKey").mockResolvedValue(false);
+
+    expect((await acceptChangedRecoveryKey(owner, KEY_B)).outcome).toBe("unavailable");
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(server.value).toBe(before);
   });
 
   it("Change refused", async () => {

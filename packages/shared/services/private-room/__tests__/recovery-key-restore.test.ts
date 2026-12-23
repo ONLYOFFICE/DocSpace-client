@@ -516,6 +516,29 @@ describe("Access is returned to a user from the organization's entries", () => {
 });
 
 describe("A running recovery can be stopped", () => {
+  it("Stopped before the write", async () => {
+    await addFiles(1, [1, 2]);
+    const session = await openRecoverySession(KEY_WORDS, PUBLISHED);
+    const issue = session.issue;
+    let issued = 0;
+    vi.spyOn(session, "issue").mockImplementation(async (params) => {
+      const made = await issue(params);
+      issued += 1;
+      if (issued === 2) session.close();
+      return made;
+    });
+
+    const [room] = await restoreUserAccess({
+      session,
+      userId: USER_ID,
+      userKey: { id: USER_KEY_ID, publicKey: pub(user) },
+    });
+
+    expect(issued).toBe(2);
+    expect(room.returned).toBe(0);
+    expect(server.requests.filter((request) => request.startsWith("access"))).toEqual([]);
+  });
+
   it("Stop makes no further request", async () => {
     await addFiles(1, range(1, 250));
     await addFiles(2, [500]);

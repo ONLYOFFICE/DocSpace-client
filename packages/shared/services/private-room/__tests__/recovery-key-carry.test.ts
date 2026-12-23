@@ -325,6 +325,25 @@ describe("Carrying over goes on from what the server still lists", () => {
     ).toEqual([12, 21]);
   });
 
+  it("Stopped before the write", async () => {
+    server.rooms = [{ roomId: 1, title: "One", files: [await fileOf(11), await fileOf(12)] }];
+    const session = await openRecoverySession(FORMER_WORDS, FORMER_KEY);
+    const carry = session.carry;
+    let made = 0;
+    vi.spyOn(session, "carry").mockImplementation(async (params) => {
+      const entry = await carry(params);
+      made += 1;
+      if (made === 2) session.close();
+      return entry;
+    });
+    vi.mocked(privacy.setRecoveryKeyRoomWraps).mockClear();
+
+    expect(await run({ session })).toEqual({ ...clean, carried: 0, unchecked: 0, stopped: true });
+    expect(made).toBe(2);
+    expect(privacy.setRecoveryKeyRoomWraps).not.toHaveBeenCalled();
+    expect(coveredIds()).toEqual([]);
+  });
+
   it("Member and administrator at the same time", async () => {
     server.rooms = [{ roomId: 1, title: "One", files: [await fileOf(11), await fileOf(12), await fileOf(13)] }];
     const [first, second] = server.rooms[0].files;

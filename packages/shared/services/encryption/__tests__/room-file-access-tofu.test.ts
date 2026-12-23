@@ -746,6 +746,15 @@ describe("A file key issued by the organization opens only with the pinned recov
     expect(await fresh.organizationKeyOf(store, ALICE_ID)).toBeNull();
   });
 
+  it("Pins of the device cannot be read", async () => {
+    const { organizationKeyOf } = await import("../recovery-key-sender");
+    const store = { readRecordOf: async () => undefined } as unknown as TofuStore;
+
+    await expect(organizationKeyOf(store, RECOVERY_ID)).rejects.toMatchObject({
+      name: "KeyCheckUnavailableError",
+    });
+  });
+
   it("Files settings not read: the read failed", async () => {
     await pinRecovery(recovery);
     vi.resetModules();

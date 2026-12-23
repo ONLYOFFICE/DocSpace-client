@@ -86,7 +86,11 @@ vi.mock("@docspace/shared/api/privacy", () => ({
   setRecoveryRoomOwner: vi.fn(),
   addRecoveryRoomMember: vi.fn(),
   getRecoveryUserKeys: vi.fn(),
-  getRecoveryRooms: vi.fn(),
+  getRecoveryRooms: vi.fn(async () => ({
+    rooms: [
+      { roomId: 1, title: "Room 1", filesToRecover: 2, recoverableFiles: 2, archived: false },
+    ],
+  })),
 }));
 vi.mock("@docspace/shared/api/rooms", async (io) => ({
   ...((await io()) as Record<string, unknown>),

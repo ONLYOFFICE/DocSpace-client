@@ -192,6 +192,13 @@ beforeEach(() => {
   vi.mocked(getRecoveryUserKeys).mockResolvedValue([
     { id: "k1", publicKey: "abcd", date: "2026-01-01T00:00:00Z" },
   ]);
+  // The member already holds one of the three files of the room, and lacks files elsewhere.
+  vi.mocked(getRecoveryRooms).mockResolvedValue({
+    rooms: [
+      { roomId: 5, title: "Room 5", filesToRecover: 9, recoverableFiles: 9, archived: false },
+      { roomId: 7, title: "Room 7", filesToRecover: 2, recoverableFiles: 1, archived: false },
+    ],
+  });
   vi.mocked(addRecoveryRoomMember).mockResolvedValue({
     roomId: 7,
     userId: "bob",
@@ -317,6 +324,31 @@ describe("A recovery administrator adds a member to a private room from the tab"
     expect(getRecoveryUserKeys).not.toHaveBeenCalled();
   });
 
+  it("Files the member still lacks", async () => {
+    const actor = userEvent.setup();
+    renderDialog();
+    await choose(actor);
+    await actor.click(screen.getByTestId("organization_key_room_add_confirm"));
+
+    expect(await screen.findByText('Common:RestoreAccessRecoverable {"count":1}')).toBeVisible();
+    expect(screen.getByText('Common:RestoreAccessNotPrepared {"count":1}')).toBeVisible();
+  });
+
+  it("Member who lacks nothing in the room", async () => {
+    vi.mocked(getRecoveryRooms).mockResolvedValue({
+      rooms: [
+        { roomId: 5, title: "Room 5", filesToRecover: 9, recoverableFiles: 9, archived: false },
+      ],
+    });
+    const actor = userEvent.setup();
+    renderDialog();
+    await choose(actor);
+    await actor.click(screen.getByTestId("organization_key_room_add_confirm"));
+
+    expect(await screen.findByText("Common:RestoreAccessNothing")).toBeVisible();
+    expect(screen.queryByTestId("restore_access_continue")).toBeNull();
+  });
+
   it("Not confirmed", async () => {
     const actor = userEvent.setup();
     renderDialog();
@@ -355,8 +387,8 @@ describe("File keys are handed to the added member with a compared fingerprint a
         room: {
           roomId: 7,
           title: "Room 7",
-          filesToRecover: 3,
-          recoverableFiles: 2,
+          filesToRecover: 2,
+          recoverableFiles: 1,
           archived: false,
         },
       }),

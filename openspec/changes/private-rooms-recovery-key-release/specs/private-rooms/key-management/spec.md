@@ -404,3 +404,26 @@ The system SHALL show, once per session and once more after the user resets thei
 #### Scenario: Entry of an organization key that is not trusted
 - **WHEN** filename recovery, a download or a copy meets an entry the organization issued with a key this device does not trust
 - **THEN** the ghost-state toast is not shown and the session's one toast is not used up
+
+### Requirement: File keys are handed to the added member with a compared fingerprint and the words
+The system SHALL hand the file keys to the added member in the steps of a recovery: the fingerprint of the member's active key with the box Common:RestoreAccessFingerprintCompared, the 24 words only after the box is ticked, then the progress with the block Common:RestoreAccessKeyInMemory and the action to stop. The end SHALL name the files handed over (Common:OrganizationKeyRoomHandOutDone) and those without an entry for the recovery key (Common:OrganizationKeyRoomHandOutLeft).
+
+#### Scenario: Box not ticked
+- **WHEN** the administrator has not ticked the box
+- **THEN** the words cannot be entered
+
+#### Scenario: Keys handed over
+- **WHEN** the words of the organization key are entered
+- **THEN** the progress is shown, and at the end the counts of files handed over and left
+
+#### Scenario: Stopped
+- **WHEN** the administrator stops the hand-out or closes the dialog
+- **THEN** no further request is sent, and the member stays a member with the keys handed so far
+
+#### Scenario: Started again from the room
+- **WHEN** the administrator adds to a room a person who is a member of it already
+- **THEN** the server's answer that the person is a member already leads to the hand-out for the files that person still lacks, and no second membership is made
+
+#### Scenario: Files the member still lacks
+- **WHEN** the hand-out starts for a person who already holds the keys of some files of the room
+- **THEN** the numbers name only the files that person still lacks, and with none of them Common:RestoreAccessNothing is shown and the words are not asked for

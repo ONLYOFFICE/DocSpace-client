@@ -148,13 +148,7 @@ export const AddMemberDialog = ({
         onClose={onClose}
         user={person}
         published={published}
-        room={{
-          roomId: room.roomId,
-          title: room.title,
-          filesToRecover: room.totalFiles,
-          recoverableFiles: room.totalFiles - room.uncoveredFiles,
-          archived: room.archived,
-        }}
+        room={room}
       />
     );
 

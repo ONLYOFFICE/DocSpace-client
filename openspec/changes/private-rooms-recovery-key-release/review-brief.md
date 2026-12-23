@@ -4,9 +4,9 @@ What is asked: a decision on **one question** (section 2) and a look at the
 constructions of section 3. They cannot be altered once a customer has created a
 key without a second pass over all of that customer's files. No customer has one yet.
 
-A preliminary review of the code against the RFCs was done on 2026-12-23 by an AI
-agent that took no part in the work. It is preparation, not an approval; section 4
-says what it checked, so that you can repeat or skip it.
+Two preliminary reviews of the code against the RFCs were done on 2026-12-23 by AI
+agents that took no part in the work. They are preparation, not an approval; section 4
+says what they checked, so that you can repeat or skip it.
 
 ## 1. The system in short
 
@@ -18,7 +18,9 @@ A self-hosted portal may add an organization recovery key. Its private half is
 derived from 24 words that only people hold; the server has the public half. Browsers
 of members then store one more wrap of each DEK, for the recovery key. An
 administrator with the words can later open that wrap and wrap the DEK for a user who
-lost their own key.
+lost their own key. The administrator cannot start before confirming that they compared
+the fingerprint of the user's new key with the user. This and the user's own comparison
+of the organization's fingerprint are the protection against a substituted key.
 
 The encryption protects against a leak of the storage and against a server that only
 watches. It does not claim to protect against a server that changes its answers.
@@ -40,8 +42,14 @@ watches. It does not claim to protect against a server that changes its answers.
   makers who have left or replaced their key.
 
 What (a) leaves open: a server that substitutes both the file and its wrap gets a
-recovery to hand its own DEK to the user, as an entry issued by the organization. An
-active server is outside the model, see section 1.
+recovery to hand its own DEK to the user, as an entry issued by the organization. It does
+not learn the earlier content, whose DEK it never had. A file keeps its DEK through its
+versions, so what the user writes into that file afterwards is open to it. An active
+server is outside the model, see section 1.
+
+Both preliminary reviews recommend (a). The second one adds that mode auth would not hold
+against a holder of the words: "sender authentication cannot be expected to hold in the
+Auth mode if the recipient private key skR is compromised" (RFC 9180, 9.1.1).
 
 ## 3. The constructions
 
@@ -87,10 +95,14 @@ info  = "docspace-dek-wrap-v2" | 0x01 | recovery key id (16) | user id (16) | fi
 
 So one X25519 key pair is the recipient in base mode and the sender in auth mode. The
 two uses differ in the mode, the label and the version byte. The user opens such an
-entry only with the public key pinned and confirmed on the device. Please say so if one
-key pair must not serve both uses: a second pair, derived from the same words under
-another label, would have to be on the server and in the pin before the first portal
-creates a key.
+entry only with the public key pinned and confirmed on the device.
+
+RFC 9180, 9.2.3, allows one key pair in several modes and says that there is no formal
+proof for it. Please confirm that this is enough. If it is not, a second pair is derived
+from the same words under another label. That is cheapest before the first portal creates
+a key. Later it needs no second pass over the files, because version 3 wraps stay
+addressed to the recipient key, but it needs a change of the server and a new comparison
+of the fingerprint by every user.
 
 ### Trust record, 191 bytes
 
@@ -120,7 +132,7 @@ ends, is stopped or the page is left. It is not all: every wrap and unwrap hands
 library a copy of the private half, and these copies, like the BigInt values made of
 them, are left to the garbage collector.
 
-## 4. Checked in the preliminary review
+## 4. Checked in the preliminary reviews
 
 | Subject | Result | How |
 |---|---|---|
@@ -128,6 +140,7 @@ them, are left to the garbage collector.
 | Derivation | The published key of the test is reproduced | A second implementation in Python, its X25519 checked with RFC 7748 6.1 |
 | Entropy of `ikm` | Meets RFC 9180 7.1.3 | Text of the RFC |
 | Version 3 wrap | The fixed sample opens to the expected DEK | Key schedule of RFC 9180 written out in Python |
+| All values of section 6 | Reproduced again | A third implementation, on `node:crypto` only |
 | Public keys of low order | An all-zero shared secret is refused, RFC 9180 7.1.4; the server refuses such a recovery key too | Code; `hpke.test.ts`, "Public key of low order" for the refusal in the browser |
 | Mixing versions 2 and 3 | Fails: version byte, mode and label differ | Code and tests |
 | A device that sees the key for the first time | Cannot tell the latest key; an accepted limit | Main spec, section 5 |
@@ -149,6 +162,11 @@ In `openspec/specs/private-rooms/encryption-core/spec.md` and, added by this cha
 - Replacing the recovery key does not change the DEKs. Former wraps, in the database until
   they are deleted and in every earlier copy of it, open with the former words.
 - The page on which the words are typed is delivered by the server.
+
+One more, not in the specs yet: there is no protection against a quantum computer. X25519
+gives none, one recovery key opens every covered file, and the wraps are in the database
+and in every copy of it. The version and suite bytes of the wrap leave room for another
+suite later.
 
 ## 6. Test vectors
 

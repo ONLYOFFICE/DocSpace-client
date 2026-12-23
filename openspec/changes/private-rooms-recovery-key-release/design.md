@@ -101,7 +101,10 @@ the paired branches; nothing new on a portal without a key.
    here only the date and the outcome are recorded. The preliminary review of
    2026-12-23 settled all but one question, whether base mode without an
    authenticated maker is acceptable for a format that stays; the last two subjects
-   are accepted limits, stated in full by the deltas of this change.
+   are accepted limits, stated in full by the deltas of this change. A second
+   preliminary review of the same day, by another AI agent, recommends to accept base
+   mode and one key pair in both uses, and asks for no change of the format. By
+   decision 9 it does not tick 4.2; its evidence went into the brief.
 
 7. **The full runs are repeated on the final state.** The wide private-room suites
    last ran before task 8.8 of stage 4b, and the texts of nearly every screen

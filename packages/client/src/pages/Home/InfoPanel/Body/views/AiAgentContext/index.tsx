@@ -37,17 +37,12 @@ import React from "react";
 import { observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
-import { FOLDER_CONTEXTS_LIMIT } from "@onlyoffice/ai-chat";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { Tooltip } from "@onlyoffice/apps-ui-kit/components/tooltip";
-import {
-  useI18n as useAiChatI18n,
-  useStores as useAiChatStores,
-} from "@onlyoffice/apps-ui-kit/ai-agent/providers";
-import { useAiChatStoreOptional } from "@onlyoffice/apps-ui-kit/ai-agent/providers/ai-chat-store";
+import { useI18n as useAiChatI18n } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
 import {
   getAiProject,
   getAiProjectSkills,
@@ -64,8 +59,6 @@ import RoomItem from "SRC_DIR/pages/AiProjects/sub-components/project/RoomItem";
 import SkillIcon from "SRC_DIR/components/SkillIcon";
 
 import TrashReactSvgUrl from "PUBLIC_DIR/images/icons/16/trash.react.svg?url";
-import FolderIcon from "PUBLIC_DIR/images/icons/16/catalog.folder.react.svg";
-import RoomIcon from "PUBLIC_DIR/images/icons/16/catalog.rooms.react.svg";
 
 import styles from "./AiAgentContext.module.scss";
 
@@ -73,9 +66,6 @@ import styles from "./AiAgentContext.module.scss";
 // name, drawn as the composer's slash menu draws a skill's, not as the
 // browser's own title.
 const TOOLTIP_ID = "ai-agent-context-tooltip";
-
-// The working folders of this portal, as the chat's store marks them.
-const PORTAL_CLOUD = "docspace";
 
 type TContext = {
   skillSets: TAiProjectSource[];
@@ -173,78 +163,6 @@ const RemoveButton = ({ testId, name, onClick }: RemoveButtonProps) => {
   );
 };
 
-/**
- * Working folders: the folders and rooms the user connected to the chat that
- * runs on the agent. They are the user's own, not the agent's: every member
- * removes one from its row and connects one more with "Manage working
- * folders...", while none is connected the section says so,
- * as in the composer's menus, until the limit. Rendered only while the chat
- * runs on the agent, which is when the chat's stores hold its sources.
- */
-const DataSources = () => {
-  const { t } = useTranslation(["Common"]);
-  const { t: chatT } = useAiChatI18n();
-  const { useCloudsStore } = useAiChatStores();
-  const folders = useCloudsStore((s) => s.selectedFolderContexts);
-  const disconnect = useCloudsStore((s) => s.deselectFolderContext);
-  const addDataSource = useAiChatStoreOptional()?.addDataSource;
-
-  const rows = folders.filter((item) => item.cloud === PORTAL_CLOUD);
-
-  return (
-    <Section
-      testId="ai-agent-context-data-sources"
-      label={chatT("DataSources")}
-      hint={chatT("DataSourcesHint")}
-    >
-      {rows.length === 0 ? (
-        <Text
-          className={styles.empty}
-          data-testid="ai-agent-context-data-sources-empty"
-        >
-          {chatT("DataSourcesEmpty")}
-        </Text>
-      ) : null}
-      {rows.map(({ cloud, room }) => (
-        <div
-          className={styles.dataSource}
-          key={room.id}
-          data-testid="ai-agent-context-data-source"
-        >
-          <span className={styles.dataSourceIcon} aria-hidden>
-            {/* A source picked before the kind was recorded is a folder. */}
-            {room.kind === "room" ? <RoomIcon /> : <FolderIcon />}
-          </span>
-          <Text
-            className={styles.dataSourceName}
-            fontSize="13px"
-            fontWeight={600}
-            lineHeight="15px"
-            data-tooltip-id={TOOLTIP_ID}
-            data-tooltip-content={room.name}
-            truncate
-            noSelect
-          >
-            {room.name}
-          </Text>
-          <RemoveButton
-            testId="ai-agent-context-remove-data-source"
-            name={room.name}
-            onClick={() => disconnect(cloud, room.id)}
-          />
-        </div>
-      ))}
-      {addDataSource && rows.length < FOLDER_CONTEXTS_LIMIT ? (
-        <ManageRow
-          testId="ai-agent-context-manage-data-sources"
-          label={t("Common:ManageSources")}
-          onClick={addDataSource}
-        />
-      ) : null}
-    </Section>
-  );
-};
-
 type AiAgentContextProps = {
   /** The agent's room id. */
   id: number;
@@ -257,8 +175,7 @@ type AiAgentContextProps = {
  * and its knowledge bases. Each
  * section is headed as the same list is in the composer's slash menu: a
  * caption and a line saying what the assistant does with it, which is all
- * an empty section shows. A name opens its room. While the chat runs on the
- * agent, the user's own data sources of that chat come last. Those who may
+ * an empty section shows. A name opens its room. Those who may
  * edit the agent get a bin at the end of every skill set and knowledge base,
  * which unlinks it from the agent, and a "Manage ..." row under each
  * section ("Manage skill sets...", "Manage knowledge bases..."), which
@@ -271,9 +188,6 @@ const AiAgentContext = ({ id }: AiAgentContextProps) => {
   const { t: chatT } = useAiChatI18n();
   const aiProjectsStore = useStore("aiProjectsStore");
   const dialogsStore = useStore("dialogsStore");
-  // The chat runs on this agent: on its page, or picked in the chat panel.
-  const isChatAgent =
-    useStore("aiPresetsStore").activePreset?.id === String(id);
 
   const [context, setContext] = React.useState<TContext | null>(null);
   const [failed, setFailed] = React.useState(false);
@@ -457,7 +371,6 @@ const AiAgentContext = ({ id }: AiAgentContextProps) => {
           "knowledge",
         ),
       )}
-      {isChatAgent ? <DataSources /> : null}
       <Tooltip id={TOOLTIP_ID} place="right" maxWidth="400px" />
     </div>
   );

@@ -45,7 +45,6 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { AiChatPanelBody } from "@onlyoffice/apps-ui-kit/ai-agent/ai-chat-panel";
 import { useAiChatStore } from "@onlyoffice/apps-ui-kit/ai-agent/providers/ai-chat-store";
 import { useIsAiChatAvailable } from "@onlyoffice/apps-ui-kit/ai-agent/providers/availability";
-import { useStores } from "@onlyoffice/apps-ui-kit/ai-agent/providers";
 import type { TAiProject } from "@docspace/shared/api/ai/projects";
 import { getFolderInfo } from "@docspace/shared/api/files";
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
@@ -61,7 +60,6 @@ import {
   type ChatNoAccessStoreProps,
 } from "SRC_DIR/Hooks/useChatNoAccess";
 
-import { readProjectFolder, writeProjectFolder } from "./folderContextMemory";
 import styles from "./AiProjectView.module.scss";
 
 type AiProjectViewProps = {
@@ -109,7 +107,6 @@ const AiProjectView = ({
   const navigate = useNavigate();
   const aiChatStore = useAiChatStore();
   const isAiChatAvailable = useIsAiChatAvailable();
-  const { useCloudsStore } = useStores();
   // Without these the chat cannot tell a portal whose models are all
   // switched off from one with no provider, and offers to connect one
   // (Bug 83381).
@@ -142,14 +139,12 @@ const AiProjectView = ({
         profileName: profile?.name ?? null,
         instructionsRooms: toChatRooms(instructionsRooms),
         knowledgeRooms: toChatRooms(knowledgeRooms),
-        // The folder this project's chat last worked in comes back with it.
-        folderContext: readProjectFolder(userId, roomId),
       });
     });
     return () => {
       cancelled = true;
     };
-  }, [store, aiChatStore, roomId, inRoom, userId, t]);
+  }, [store, aiChatStore, roomId, inRoom, t]);
 
   // Set while the view unmounts, so closing the project on the way out is
   // not taken for a project that dropped under it.
@@ -300,8 +295,7 @@ const AiProjectView = ({
   // The project's Skill sets and Knowledge bases are its settings: the
   // chat's "+" menu lists them and its "Manage ..." opens the selector of
   // the project's rooms of that list, as the project's form does - for
-  // those who may change the project; a member only sees the lists. The
-  // folders of Data sources stay the member's own pick. A Skill set
+  // those who may change the project; a member only sees the lists. A Skill set
   // disconnected from its row in the composer's slash menu is saved to the
   // project; when the save fails, the chat goes back
   // to the rooms the project has. A Knowledge base is unlinked from the
@@ -341,25 +335,6 @@ const AiProjectView = ({
     });
     return () => aiChatStore.setSourcesManager(null);
   }, [aiChatStore, store, canEditSources]);
-
-  // The folder the chat works in is remembered for the project while it is
-  // open: picked or swapped in the composer, it is kept; disconnected, it is
-  // forgotten. Once the project view is left, the folder would keep scoping
-  // every round with nothing on screen to show or remove it, so it goes with
-  // the view - after the memory stops listening, so leaving is not taken
-  // for disconnecting.
-  React.useEffect(() => {
-    if (!inRoom) return undefined;
-    const unsubscribe = useCloudsStore.subscribe((state, previous) => {
-      if (state.selectedFolderContext === previous.selectedFolderContext) return;
-      const selected = state.selectedFolderContext;
-      writeProjectFolder(userId, roomId, selected ? { cloud: selected.cloud, ...selected.room } : null);
-    });
-    return () => {
-      unsubscribe();
-      useCloudsStore.getState().clearFolderContext();
-    };
-  }, [useCloudsStore, inRoom, roomId, userId]);
 
   // Only a member reads an agent; until the membership is read, or once it
   // ends and the read above sends the user back to the list, nothing shows.

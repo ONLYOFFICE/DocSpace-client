@@ -101,7 +101,11 @@ export const RecoveryKeyTrustEffect = observer(() => {
   const identityStore = useEncryptionIdentityStore();
   const settingsStore = useFilesSettingsStore();
   const recoveryKey = settingsStore?.filesSettings?.recoveryKey;
-  useRecoveryKeyOfSettings(recoveryKey, identityStore.ownerId ?? undefined);
+  useRecoveryKeyOfSettings(
+    recoveryKey,
+    identityStore.ownerId ?? undefined,
+    !!settingsStore?.filesSettings,
+  );
   React.useEffect(
     () =>
       onRecoveryKeyAnnounced(getSettingsFiles, (read) => {

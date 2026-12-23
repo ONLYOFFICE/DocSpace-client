@@ -9,6 +9,7 @@ import { persistDeviceUnlock } from "../../encryption/device-unlock-store";
 import { encryptFile, generateDEK } from "../../encryption/file-keys";
 import { wrapDekForRecoveryKey } from "../../encryption/hpke";
 import { generateIdentityKeyPair } from "../../encryption/identity";
+import { noteRecoveryKeyOfSettings } from "../../encryption/recovery-key-sender";
 import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-trust";
 import { selectUserKey } from "../../encryption/select-user-key";
 import { openRecoverySession } from "../../encryption/recovery-session";
@@ -170,6 +171,7 @@ const range = (from: number, count: number) =>
   Array.from({ length: count }, (_, i) => from + i);
 
 beforeEach(async () => {
+  noteRecoveryKeyOfSettings(null);
   user = await generateIdentityKeyPair();
   server.rooms.clear();
   server.stored.clear();

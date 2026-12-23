@@ -94,6 +94,8 @@ import type {
   TRecoveryKey,
 } from "@docspace/shared/api/files/types";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
+import { organizationKeyOf } from "@docspace/shared/services/encryption/recovery-key-sender";
+import type { TofuStore } from "@docspace/shared/services/encryption/tofu-store";
 
 import FilesSettingsStore from "../FilesSettingsStore";
 import type PluginStore from "../PluginStore";
@@ -262,6 +264,36 @@ describe("The recovery key of the portal is read from the files settings", () =>
 
     expect(seen.length).toBeGreaterThan(0);
     expect(seen.every((id) => id === KEY.id)).toBe(true);
+  });
+});
+
+describe("A file key issued by the organization opens only with the pinned recovery key", () => {
+  // The device pinned the key and the user confirmed it.
+  const pins = {
+    readRecordOf: async () => ({
+      keys: [{ keyId: KEY.id, publicKey: KEY.publicKey, origin: "confirmed", lastSeenAt: 1 }],
+    }),
+    markPhraseMayBeKnown: async () => true,
+  } as unknown as TofuStore;
+
+  it("Files settings not read yet", async () => {
+    let answer = (_: TFilesSettings) => {};
+    getSettingsFiles.mockReturnValueOnce(
+      new Promise((done) => {
+        answer = done;
+      }),
+    );
+    void createStore().getFilesSettings();
+    const settled = vi.fn();
+    const read = organizationKeyOf(pins, KEY.id);
+    read.then(settled, settled);
+    await new Promise((done) => setTimeout(done, 20));
+    expect(settled).not.toHaveBeenCalled();
+
+    answer(
+      settingsWith({ ...OTHER_KEY, formerKeys: [{ id: KEY.id, phraseMayBeKnown: true }] }),
+    );
+    expect(await read).toEqual({ confirmed: null, closed: true });
   });
 });
 

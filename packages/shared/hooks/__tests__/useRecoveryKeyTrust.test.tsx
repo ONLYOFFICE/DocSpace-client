@@ -118,7 +118,7 @@ describe("A former key whose words may be known opens no issued file", () => {
       formerKeys: [{ id: KEY_A.id, phraseMayBeKnown: true }],
     };
 
-    const view = renderHook(() => useRecoveryKeyOfSettings(settingsKey, USER_ID));
+    const view = renderHook(() => useRecoveryKeyOfSettings(settingsKey, USER_ID, true));
 
     await waitFor(async () =>
       expect((await getTofuStore(USER_ID).readKeys(RECOVERY_KEY_PIN_NAME))?.[0]).toMatchObject({

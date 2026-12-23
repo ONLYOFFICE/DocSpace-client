@@ -64,6 +64,7 @@ import { runPassAsOperation, type SetOperation } from "SRC_DIR/helpers/recoveryK
 type RecoveryKeyTrustProps = {
   /** The key as the files settings give it, with the keys before it. */
   settingsKey?: TRecoveryKey;
+  isSettingsRead?: boolean;
   activeRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
   /** Opens the files issued before; nothing is written for it. */
   disabledRecoveryKey?: { id: string; publicKey: string; fingerprint: string } | null;
@@ -88,6 +89,7 @@ type RecoveryKeyTrustProps = {
  */
 export const RecoveryKeyTrust = ({
   settingsKey,
+  isSettingsRead = false,
   activeRecoveryKey,
   disabledRecoveryKey,
   userId,
@@ -98,7 +100,7 @@ export const RecoveryKeyTrust = ({
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
   const { isKeyChangePending, isUnlocked, getIdentity } = useEncryption();
-  useRecoveryKeyOfSettings(settingsKey, userId);
+  useRecoveryKeyOfSettings(settingsKey, userId, isSettingsRead);
   const recoveryKey = activeRecoveryKey ?? disabledRecoveryKey;
   const { state, markNoticeShown, setDecision, acceptChange, refuseChange } =
     useRecoveryKeyTrust(
@@ -327,6 +329,7 @@ export default inject<TStore>(
     uploadDataStore,
   }) => ({
     settingsKey: filesSettingsStore.recoveryKey,
+    isSettingsRead: !!filesSettingsStore.filesSettings,
     activeRecoveryKey: filesSettingsStore.activeRecoveryKey,
     disabledRecoveryKey: filesSettingsStore.disabledRecoveryKey,
     refreshRecoveryKey: filesSettingsStore.refreshRecoveryKey,

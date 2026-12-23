@@ -75,7 +75,8 @@ export function bindTrustStateKeyId(read: () => string | undefined) {
 }
 
 let settingsKey: TRecoveryKey | null = null;
-let settingsRead: Promise<boolean> = Promise.resolve(true);
+// Until a page read its files settings nothing is known of the keys they name.
+let settingsRead: Promise<boolean> = Promise.resolve(false);
 let issuedListener: ((fileId: number) => void) | null = null;
 
 export function onIssuedFileOpened(listener: (fileId: number) => void) {
@@ -92,6 +93,7 @@ export function noteIssuedFile(fileId: number) {
 /** The recovery key of the files settings the page holds, with the keys before it. */
 export function noteRecoveryKeyOfSettings(key: TRecoveryKey | null | undefined) {
   settingsKey = key ?? null;
+  settingsRead = Promise.resolve(true);
 }
 
 /** Keeps with the device's pins that the words of a former key may be known to others. */
@@ -105,7 +107,7 @@ export async function keepFormerKeyMarks(store: TofuStore): Promise<void> {
   );
 }
 
-/** For a page that may read a file key before its files settings: the check waits for them. */
+/** A page hands over its read of the files settings: the check waits for it. */
 export function awaitRecoveryKeyOfSettings(read: Promise<TRecoveryKey | undefined>) {
   settingsRead = read.then(
     (key) => {

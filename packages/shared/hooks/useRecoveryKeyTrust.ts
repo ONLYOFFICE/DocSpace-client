@@ -68,11 +68,13 @@ export function useRecoveryKeyTrustState() {
 export function useRecoveryKeyOfSettings(
   key: TRecoveryKey | undefined,
   userId: string | undefined,
+  isSettingsRead: boolean,
 ) {
   useEffect(() => {
+    if (!isSettingsRead) return;
     noteRecoveryKeyOfSettings(key);
     if (userId) void keepFormerKeyMarks(getTofuStore(userId));
-  }, [key, userId]);
+  }, [key, userId, isSettingsRead]);
 }
 
 /**

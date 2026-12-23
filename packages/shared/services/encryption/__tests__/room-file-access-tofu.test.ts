@@ -70,6 +70,7 @@ import {
 } from "../errors";
 import { inspectVersion2Wrap, unwrapDEK } from "../hpke";
 import {
+  awaitRecoveryKeyOfSettings,
   noteRecoveryKeyOfSettings,
   OrganizationKeyNotTrustedError,
   registerOrganizationKeyResolver,
@@ -688,6 +689,7 @@ describe("A file key issued by the organization opens only with the pinned recov
     resetMockIDB();
     resetTofuStores();
     unregisterKeyMismatchHandler();
+    noteRecoveryKeyOfSettings(null);
     vi.stubGlobal("indexedDB", mockIDB);
   });
 
@@ -711,6 +713,53 @@ describe("A file key issued by the organization opens only with the pinned recov
     noteRecoveryKeyOfSettings(null);
 
     expect(await open(await issue(recovery))).toEqual(dek);
+  });
+
+  it("Files settings not read yet", async () => {
+    await pinRecovery(recovery);
+    let answer = (_: TRecoveryKey | undefined) => {};
+    awaitRecoveryKeyOfSettings(
+      new Promise((done) => {
+        answer = done;
+      }),
+    );
+    const settled = vi.fn();
+    const read = open(await issue(recovery));
+    read.then(settled, settled);
+    await new Promise((done) => setTimeout(done, 20));
+    expect(settled).not.toHaveBeenCalled();
+
+    answer(settingsKey(NEW_RECOVERY_ID, [{ id: RECOVERY_ID, phraseMayBeKnown: true }]));
+    await expect(read).rejects.toMatchObject(STAYS_CLOSED);
+  });
+
+  it("Files settings not read: before the first read", async () => {
+    await pinRecovery(recovery);
+    const record = await getTofuStore(BOB_ID).readRecordOf(RECOVERY_KEY_PIN_NAME);
+    vi.resetModules();
+    const fresh = await import("../recovery-key-sender");
+    const store = { readRecordOf: async () => record } as unknown as TofuStore;
+
+    await expect(fresh.organizationKeyOf(store, RECOVERY_ID)).rejects.toMatchObject({
+      name: "KeyCheckUnavailableError",
+    });
+    expect(await fresh.organizationKeyOf(store, ALICE_ID)).toBeNull();
+  });
+
+  it("Files settings not read: the read failed", async () => {
+    await pinRecovery(recovery);
+    vi.resetModules();
+    const fresh = await import("../recovery-key-sender");
+    const store = getTofuStore(BOB_ID);
+    fresh.awaitRecoveryKeyOfSettings(Promise.reject(new Error("network")));
+    await expect(fresh.organizationKeyOf(store, RECOVERY_ID)).rejects.toMatchObject({
+      name: "KeyCheckUnavailableError",
+    });
+
+    fresh.awaitRecoveryKeyOfSettings(Promise.resolve(settingsKey(RECOVERY_ID)));
+    expect(await fresh.organizationKeyOf(store, RECOVERY_ID)).toMatchObject({
+      confirmed: pubB64(recovery),
+    });
   });
 
   it("Issued file after the deletion of the key, on a device without the pin", async () => {

@@ -5,7 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 
 import { generateDEK } from "../../encryption/file-keys";
 import { generateIdentityKeyPair } from "../../encryption/identity";
-import { noteIssuedFile } from "../../encryption/recovery-key-sender";
+import { noteIssuedFile, noteRecoveryKeyOfSettings } from "../../encryption/recovery-key-sender";
 import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-trust";
 import {
   unwrapDekForCurrentUser,
@@ -95,6 +95,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  noteRecoveryKeyOfSettings(null);
   resetMockIDB();
   vi.stubGlobal("indexedDB", mockIDB);
   resetTofuStores();

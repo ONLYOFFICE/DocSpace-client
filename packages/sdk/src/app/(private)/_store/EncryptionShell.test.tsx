@@ -141,6 +141,7 @@ import { generateIdentityKeyPair } from "@docspace/shared/services/encryption/id
 import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
 import { openRecoveryKeyPin } from "@docspace/shared/services/encryption/recovery-key-pin";
 import {
+  awaitRecoveryKeyOfSettings,
   noteRecoveryKeyOfSettings,
   OrganizationKeyNotTrustedError,
 } from "@docspace/shared/services/encryption/recovery-key-sender";
@@ -543,6 +544,33 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(pinRequests.read).not.toHaveBeenCalled();
     expect(pinRequests.write).not.toHaveBeenCalled();
     for (const write of writes) expect(write).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
+
+  it("Files settings not read yet", async () => {
+    const { recovery, key } = await issuedKey();
+    const tofu = getTofuStore(frame.identity.ownerId!);
+    await tofu.checkKey(RECOVERY_KEY_PIN_NAME, key.publicKey);
+    await tofu.setExtras(RECOVERY_KEY_PIN_NAME, { keyId: key.id, origin: "confirmed" });
+    awaitRecoveryKeyOfSettings(new Promise(() => {}));
+    container = document.createElement("div");
+    root = createRoot(container);
+    await act(async () =>
+      root?.render(
+        <FilesSettingsStoreContextProvider>
+          <RecoveryKeyTrustEffect />
+        </FilesSettingsStoreContextProvider>,
+      ),
+    );
+
+    const { read } = await openIssued(recovery, key.id);
+    const settled = vi.fn();
+    read.then(settled, settled);
+    await new Promise((done) => setTimeout(done, 20));
+
+    expect(settled).not.toHaveBeenCalled();
+    expect(container.innerHTML).toBe("");
+    noteRecoveryKeyOfSettings(null);
     vi.restoreAllMocks();
   });
 

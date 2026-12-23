@@ -32,6 +32,62 @@ The system SHALL NOT protect the 24 words against the code of the page they are 
 
 ## MODIFIED Requirements
 
+### Requirement: A file key issued by the organization opens only with the pinned recovery key
+
+The system SHALL treat a version 2 wrap whose sender is the id of a recovery key the device pinned, or of a current or former one in the files settings the page holds, as issued by the organization, and SHALL open it only with the public key the device pinned under that very id and whose trust is confirmed. It SHALL NOT use a key the server lists under that id, SHALL NOT pin a key under that id as a peer, and SHALL NOT ask the peer key-change question for it.
+
+#### Scenario: Wrap of the pinned key
+- **WHEN** a user's entry of a file was issued with the recovery key the device pinned and the trust of that pin is confirmed
+- **THEN** the file key is released
+
+#### Scenario: Pin seen for the first time
+- **WHEN** the entry was issued with the recovery key the device pinned at first sight, and the trust was not confirmed since
+- **THEN** the file key MUST NOT be released by that pin alone
+
+#### Scenario: Key listed under the same id
+- **WHEN** the entry names the id of the recovery key as its sender, and the keys of the room or of the file hold a public key under that id
+- **THEN** that key MUST NOT be tried, and nothing is pinned under that id
+
+#### Scenario: Wrap of a key that is not pinned
+- **WHEN** the entry opens with no public key the device pinned for the recovery key
+- **THEN** the file key is not released and the file does not open
+
+#### Scenario: Recovery key changed and not confirmed
+- **WHEN** the entry was issued with the recovery key of the settings while the device pins the former key and the change is not confirmed
+- **THEN** the file does not open until the user confirmed the change
+
+#### Scenario: Every reader
+- **WHEN** such an entry is read by the list, the viewer, a download, a copy, an invitation, a link creation, the member re-wrap or the pass
+- **THEN** the same check applies before the file key is used
+
+#### Scenario: Wrap that names another pinned key
+- **WHEN** the device pinned two recovery keys and an entry names the id of one but opens with the other
+- **THEN** the file key MUST NOT be released
+
+#### Scenario: Key deleted from the portal
+- **WHEN** the files settings carry no recovery key any more, and the entry names a key the device pinned and the user confirmed
+- **THEN** the file opens
+
+#### Scenario: Key deleted, device without the pin
+- **WHEN** the files settings carry no recovery key and the device holds no confirmed pin under the id the entry names
+- **THEN** the file does not open and no dialog about the recovery key is shown
+
+#### Scenario: Former key the user confirmed
+- **WHEN** the entry names a former key without the mark of known words, which the device pinned and the user confirmed
+- **THEN** the file opens
+
+#### Scenario: Former key on a device without its pin
+- **WHEN** the entry names a former key of the files settings and the device holds no confirmed pin under that id
+- **THEN** the file does not open, no dialog about the recovery key is shown, and nothing is pinned under that id
+
+#### Scenario: Files settings not read yet
+- **WHEN** a page of the client, of the SDK or of the editor reads such an entry while its files settings are being read
+- **THEN** the check waits for that read and decides by the keys it names
+
+#### Scenario: Files settings not read
+- **WHEN** the files settings were not asked for yet or their read failed, and the entry names a key the device pinned
+- **THEN** the file key MUST NOT be released, the answer is that the check is unavailable, and nobody is asked about the key
+
 ### Requirement: A new device cannot prove that the key it is shown is the latest
 The system SHALL NOT claim to a user on a device without a pin that the recovery key it is shown is the latest one of the organization: a server that returns earlier settings together with an earlier record of the user is not told apart from one that is up to date. The same holds for the mark of a former key whose words may be known. The fingerprint, compared outside the portal, is the only means; the date shown with it comes from the server and proves nothing.
 

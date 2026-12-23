@@ -68,6 +68,7 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
 import { onRecoveryKeyAnnounced } from "@docspace/shared/services/encryption/recovery-key-announcement";
+import { awaitRecoveryKeyOfSettings } from "@docspace/shared/services/encryption/recovery-key-sender";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import { base64ToUint8Array } from "@docspace/shared/services/encryption/utils";
 import type { AuthStore } from "@docspace/shared/store/AuthStore";
@@ -478,8 +479,11 @@ class FilesSettingsStore {
   getFilesSettings = () => {
     if (this.isLoadedSettingsTree) return Promise.resolve();
 
-    return api.files
-      .getSettingsFiles()
+    const read = api.files.getSettingsFiles();
+    // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
+    awaitRecoveryKeyOfSettings(read.then((settings) => settings.recoveryKey));
+
+    return read
       .then((settings) => {
         this.setFilesSettings(settings);
         this.setIsLoaded(true);

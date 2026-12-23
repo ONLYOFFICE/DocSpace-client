@@ -563,9 +563,12 @@ const SectionBodyContent = (props) => {
   return (
     <>
       <KnowledgeVectorizationBar />
-      <PrivateRoomLockedBlock />
-      <PrivateRoomRecoveryKeyBlock />
-      <PrivateRoomReplacedKeyNotice />
+      {/* The table reads from here whether a notice stands above it. */}
+      <div data-files-notices="" style={{ display: "contents" }}>
+        <PrivateRoomLockedBlock />
+        <PrivateRoomRecoveryKeyBlock />
+        <PrivateRoomReplacedKeyNotice />
+      </div>
       <ClientSearchProgress />
       {/* Where the list is for useRowFocus in every layout: the mobile one
           has no section scroller to find it by. No box of its own, so the

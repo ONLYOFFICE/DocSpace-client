@@ -44,6 +44,12 @@
   }
 }
 
+// Under a notice the table does not rise into the section's top padding: the
+// notice stands there.
+:global([data-files-notices]:not(:empty) ~ [data-files-list]) .table {
+  margin-top: 0;
+}
+
 // The drag-and-drop wrapper of a row adds no box of its own.
 .dragAndDrop {
   display: contents;

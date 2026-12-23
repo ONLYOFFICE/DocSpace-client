@@ -184,14 +184,14 @@ export const OrganizationKeyCoverage = ({
   reads,
   people,
   loadPeople,
-  onFormerKeyFiles,
+  onCoverage,
 }: {
   /** Another number asks for the summary again. */
   reads: number;
   people: Record<string, TUser>;
   loadPeople: (ids: string[]) => void;
-  /** Takes the files with an entry for the former key only; undefined when their number is not known. */
-  onFormerKeyFiles?: (files: number | undefined) => void;
+  /** Takes the summary each time it is read; undefined when the read failed. */
+  onCoverage?: (read: TRecoveryKeyCoverage | undefined) => void;
 }) => {
   const { t } = useTranslation(["Common"]);
   const [coverage, setCoverage] = useState<TRecoveryKeyCoverage | "failed" | null>(null);
@@ -204,7 +204,7 @@ export const OrganizationKeyCoverage = ({
       .then(async (read) => {
         if (stale) return;
         setCoverage(read);
-        onFormerKeyFiles?.(read.formerKeyFiles);
+        onCoverage?.(read);
         // Without the caller's own rooms nobody can be named.
         const rooms = await readRoomsOfOthers(read).catch(() => []);
         if (!stale) setOthers(rooms);
@@ -212,7 +212,7 @@ export const OrganizationKeyCoverage = ({
       .catch(() => {
         if (stale) return;
         setCoverage("failed");
-        onFormerKeyFiles?.(undefined);
+        onCoverage?.(undefined);
       });
     return () => {
       stale = true;

@@ -38,7 +38,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
-import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+import type { TRecoveryKeyCoverage, TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { ContextMenuButton } from "@onlyoffice/apps-ui-kit/components/context-menu-button";
@@ -74,10 +74,10 @@ const StatusBadge = ({ label, testId }: { label: string; testId: string }) => (
 
 // Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
 export const OrganizationKeyRooms = observer(({
-  onFormerKeyFiles,
+  onCoverage,
   onVerifiedOn,
 }: {
-  onFormerKeyFiles?: (files: number | undefined) => void;
+  onCoverage?: (read: TRecoveryKeyCoverage | undefined) => void;
   /** Takes the time of the last full check of the key; undefined when there was none. */
   onVerifiedOn?: (verifiedOn: string | undefined) => void;
 }) => {
@@ -156,7 +156,7 @@ export const OrganizationKeyRooms = observer(({
       reads={coverageReads}
       people={owners}
       loadPeople={loadOwners}
-      onFormerKeyFiles={onFormerKeyFiles}
+      onCoverage={onCoverage}
     />
   );
   if (!rooms) return coverage;

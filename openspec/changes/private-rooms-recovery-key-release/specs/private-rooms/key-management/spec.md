@@ -350,3 +350,30 @@ The system SHALL show a dialog (Common:RecoveryKeyChangedTitle) when the recover
 #### Scenario: New key only seen elsewhere
 - **WHEN** the user's record names the new key as seen for the first time on another device or in the SDK
 - **THEN** the dialog is shown on this device all the same
+
+### Requirement: The portal owner deletes the entries of the former key
+The system SHALL offer the action Common:OrganizationKeyFormerDelete to the portal owner alone while entries of the former key are stored. Its dialog SHALL name the number of files that rest on the former key only and lose their preparation, SHALL say when no full check of the current key was recorded since the change, SHALL name the number of files not checked and advise the check first, and SHALL ask for the password of the owner's account.
+
+#### Scenario: Deleted
+- **WHEN** the owner confirms with the right password
+- **THEN** one request is sent, the block of the unfinished change is gone, and the actions to disable and to change the key are offered again
+
+#### Scenario: Files left
+- **WHEN** files rest on the former key only
+- **THEN** Common:OrganizationKeyFormerDeleteLeft names their number before the password can be sent
+
+#### Scenario: No check since the change
+- **WHEN** no full check of the current key was recorded
+- **THEN** Common:OrganizationKeyFormerDeleteUnchecked is shown, and the deletion is still possible
+
+#### Scenario: Files not checked
+- **WHEN** files have an entry for the current key that no finished check covers
+- **THEN** Common:OrganizationKeyFormerDeleteUncheckedFiles names their number and advises the check before the password can be sent, and the deletion is still possible
+
+#### Scenario: Password refused or blocked
+- **WHEN** the server refuses the password or says that attempts are blocked
+- **THEN** Common:OrganizationKeyPasswordRefused or Common:OrganizationKeyPasswordBlocked is shown and nothing is deleted
+
+#### Scenario: Not confirmed
+- **WHEN** the owner closes the dialog
+- **THEN** no request is sent

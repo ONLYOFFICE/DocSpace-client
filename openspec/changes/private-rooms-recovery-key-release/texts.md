@@ -1,7 +1,7 @@
 # Interface texts about the organization recovery key: for legal approval
 
 What is asked: answers to the **seven questions** below, and approval of the texts under
-each. They are the 53 texts that need a legal judgement. The other 162 are at
+each. They are the 53 texts that need a legal judgement. The other 163 are at
 the end for completeness: statements of fact and plain labels.
 
 Every statement was checked on 2026-12-23 against the specification of the product by an AI
@@ -184,12 +184,13 @@ These texts were not exact about what the product does.
 | OrganizationKeyReplaceText | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Every user will be asked to review the new key. | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Users who have already seen the present key will be asked to review the new one. |
 | OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files added after the restore. | After a restore from a portal backup, access can be returned only for files added after the restore. |
 
-## Statements of fact (79)
+## Statements of fact (80)
 
 Checked against the specification. Reading them is optional.
 
 | Key | Place | Text |
 |---|---|---|
+| `OrganizationKeyFormerDeleteUncheckedFiles` | Org key tab: delete former keys dialog | Prepared files not checked yet: {{count}}. Check the prepared files before you delete the former stored keys. |
 | `RecoveryKeyChangedReturned` | Dialog/block: recovery key changed | Your organization already replaced this key before. This device last saw it: {{date}} |
 | `RecoveryKeyWithdrawnText` | Block in an encrypted room, Keys management: key not accepted | Your organization already replaced this recovery key because its 24 words may be known to others. Your browser does not accept it and does not prepare files for recovery with it. Ask your administrator to replace the key. |
 | `DeleteKeyAffectedRooms` | Keys management: delete key dialog | You will no longer be able to open the files of these encrypted rooms: {{rooms}} |

@@ -1,0 +1,29 @@
+{
+  "key_path": "OrganizationKeyFormerDeleteUncheckedFiles",
+  "content": "Prepared files not checked yet: {{count}}. Check the prepared files before you delete the former stored keys.",
+  "content_en_sha1_hash": "51092c9d81cafca766bbf103b8fbd350bbf77da0",
+  "created_at": "2026-12-23T12:00:00.000Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
+  "comment": {
+    "text": "In the dialog where the portal owner deletes the stored keys made with the former organization key. {{count}} is the number of files whose stored key for the current key no finished check covers. The dialog advises to run the check first (button OrganizationKeyCheckWraps); the deletion is still possible.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T12:00:00.000Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyStateDialog.tsx",
+      "line_number": 160,
+      "context": "{action === \"deleteFormer\" && isUnchecked ? (\n <Text as=\"p\">{t(\"Common:OrganizationKeyFormerDeleteUnchecked\")}</Text>\n ) : null}\n {action === \"deleteFormer\" && uncheckedFiles ? (\n <Text as=\"p\" dataTestId=\"organization_key_former_delete_unchecked\">\n {t(\"Common:OrganizationKeyFormerDeleteUncheckedFiles\", { count: uncheckedFiles })}\n </Text>\n ) : null}\n </CallerPasswordDialog>\n );\n };",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

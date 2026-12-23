@@ -114,11 +114,11 @@ const renderTab = (isOwner = true) => {
   return settings.refreshRecoveryKey;
 };
 
-const portal = (formerKeyFiles: number, verifiedOn?: string) => {
+const portal = (formerKeyFiles: number, verifiedOn?: string, uncheckedFiles = 0) => {
   vi.mocked(getRecoveryKeyCoverage).mockResolvedValue({
     totalFiles: 9,
     uncoveredFiles: 5,
-    uncheckedFiles: 0,
+    uncheckedFiles,
     formerKeyFiles,
     rooms: [],
   });
@@ -203,6 +203,26 @@ describe("The portal owner deletes the entries of the former key", () => {
 
     expect(unchecked()).toBeInTheDocument();
     expect(screen.queryByTestId("organization_key_former_delete_left")).toBeNull();
+    expect(screen.queryByTestId("organization_key_former_delete_unchecked")).toBeNull();
+  });
+
+  it("Files not checked", async () => {
+    portal(0, "2026-12-21T10:00:00Z", 4);
+    renderTab();
+    await confirm();
+
+    await waitFor(() => expect(deleteFormerRecoveryKeyWraps).toHaveBeenCalledTimes(1));
+  });
+
+  it("Files not checked: the advice", async () => {
+    portal(0, "2026-12-21T10:00:00Z", 4);
+    renderTab();
+    await openDialog();
+
+    expect(
+      screen.getByText("Common:OrganizationKeyFormerDeleteUncheckedFiles 4"),
+    ).toBeInTheDocument();
+    expect(unchecked()).toBeNull();
   });
 
   it.each([

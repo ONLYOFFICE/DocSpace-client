@@ -1979,6 +1979,7 @@
   "OrganizationKeyFormerDeleteLeft": "Files prepared with the former key only: {{count}}. They will no longer be prepared for recovery.",
   "OrganizationKeyFormerDeleteText": "The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone.",
   "OrganizationKeyFormerDeleteUnchecked": "The files prepared with the new key have not been checked since the change.",
+  "OrganizationKeyFormerDeleteUncheckedFiles": "Prepared files not checked yet: {{count}}. Check the prepared files before you delete the former stored keys.",
   "OrganizationKeyIssuedClosedText": "Some of these files may be closed. Return access again so that they open.",
   "OrganizationKeyIssuedFiles": "Files: {{count}}",
   "OrganizationKeyIssuedText": "These files open on the devices where the user trusted the former key. Return access again so that they open on new devices too.",

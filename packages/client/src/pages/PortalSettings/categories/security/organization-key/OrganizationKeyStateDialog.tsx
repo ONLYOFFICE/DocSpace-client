@@ -62,6 +62,7 @@ export const OrganizationKeyStateDialog = ({
   action,
   keyId,
   formerKeyFiles,
+  uncheckedFiles,
   isUnchecked,
   onTooLate,
   onClose,
@@ -70,6 +71,8 @@ export const OrganizationKeyStateDialog = ({
   keyId: string;
   /** The files with an entry for the former key only. */
   formerKeyFiles?: number;
+  /** The files whose entry for the current key was not checked. */
+  uncheckedFiles?: number;
   /** No full check of the current key was recorded. */
   isUnchecked?: boolean;
   /** The key cannot be enabled any more, whatever the clock of the device says. */
@@ -151,6 +154,11 @@ export const OrganizationKeyStateDialog = ({
       ) : null}
       {action === "deleteFormer" && isUnchecked ? (
         <Text as="p">{t("Common:OrganizationKeyFormerDeleteUnchecked")}</Text>
+      ) : null}
+      {action === "deleteFormer" && uncheckedFiles ? (
+        <Text as="p" dataTestId="organization_key_former_delete_unchecked">
+          {t("Common:OrganizationKeyFormerDeleteUncheckedFiles", { count: uncheckedFiles })}
+        </Text>
       ) : null}
     </CallerPasswordDialog>
   );

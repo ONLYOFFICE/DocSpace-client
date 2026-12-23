@@ -44,7 +44,7 @@ import panelStyles from "../../new-files-panel.module.scss";
 import { sortByDate } from "./notifications.helpers";
 import type {
   NotificationGroupProps,
-  NotificationRowsProps,
+  NotificationGroupRowsProps,
 } from "./PluginNotifications.types";
 
 import { NotificationLoaderRows } from "./NotificationLoader";
@@ -56,12 +56,19 @@ import styles from "./PluginNotifications.module.scss";
 const SHORT_LIST_LENGTH = 3;
 
 const NotificationGroupRows = ({
+  count,
   notifications,
   ...rowProps
-}: NotificationRowsProps) => {
+}: NotificationGroupRowsProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  if (!notifications) return <NotificationLoaderRows count={1} />;
+  if (!notifications)
+    return (
+      <NotificationLoaderRows
+        count={Math.min(count, SHORT_LIST_LENGTH)}
+        hasMore={count > SHORT_LIST_LENGTH}
+      />
+    );
 
   if (notifications.length === 0) return <NotificationPlaceholder />;
 

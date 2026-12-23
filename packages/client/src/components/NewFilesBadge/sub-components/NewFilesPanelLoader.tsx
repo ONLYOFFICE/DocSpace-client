@@ -41,16 +41,20 @@ import styles from "../new-files-panel.module.scss";
 
 type NewFilesPanelLoaderProps = {
   isRooms: boolean;
+  isFirst: boolean;
 };
 
-export const NewFilesPanelLoader = ({ isRooms }: NewFilesPanelLoaderProps) => {
+export const NewFilesPanelLoader = ({
+  isRooms,
+  isFirst,
+}: NewFilesPanelLoaderProps) => {
   if (isRooms)
     return (
       <>
         <div
           className={classNames(styles.item, {
             [styles.isRooms]: isRooms,
-            [styles.isFirst]: true,
+            [styles.isFirst]: isFirst,
             [styles.isLoader]: true,
           })}
         >
@@ -133,7 +137,7 @@ export const NewFilesPanelLoader = ({ isRooms }: NewFilesPanelLoaderProps) => {
     <div
       className={classNames(styles.item, {
         [styles.isRooms]: false,
-        [styles.isFirst]: true,
+        [styles.isFirst]: isFirst,
         [styles.isLoader]: true,
       })}
     >

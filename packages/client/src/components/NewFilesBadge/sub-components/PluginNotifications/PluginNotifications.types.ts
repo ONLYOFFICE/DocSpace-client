@@ -81,7 +81,12 @@ export type NotificationListProps = NotificationRowsProps & {
   culture?: string;
 };
 
-export type NotificationGroupProps = NotificationRowsProps & {
+export type NotificationGroupRowsProps = NotificationRowsProps & {
+  /** The plugin's own number of messages, all that is known while they load. */
+  count: number;
+};
+
+export type NotificationGroupProps = NotificationGroupRowsProps & {
   label: string;
   isFirst: boolean;
 };

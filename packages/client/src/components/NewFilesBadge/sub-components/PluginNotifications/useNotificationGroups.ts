@@ -70,8 +70,8 @@ const loadNotifications = async (panel: INotificationPanel) => {
   return loaded[0] ?? null;
 };
 
-export const useNotificationGroups = (
-  sources: NotificationSource[],
+export const useNotificationGroups = <T extends NotificationSource>(
+  sources: T[],
   onClose: VoidFunction,
   hasOtherContent = false,
 ) => {

@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Führen Sie ein Upgrade auf eine kostenpflichtige Lizenz durch, um alle Funktionen weiterhin nutzen zu können.",
   "TrialExpiredTitle": "Die Testlizenz ist abgelaufen",
   "UnpackedSizeLimits": "Größenbeschränkungen für entpackte Dateien",
-  "UnpackedSizeLimitsDescription": "Office-Dateien sind komprimiert, daher ist ihre entpackte Größe größer als die Datei selbst. Geben Sie die Grenzen in Bytes ein oder lassen Sie ein Feld leer, um die Standardgrenze des Editors zu verwenden.",
+  "UnpackedSizeLimitsDescription": "Office-Dateien sind komprimiert, daher ist ihre entpackte Größe größer als die Datei selbst. Geben Sie die Grenzen in Bytes ein oder lassen Sie ein Feld leer, um die Standardgrenze des Editors zu verwenden. Zum Beispiel entsprechen 104857600 Bytes 100MB.",
   "UnusedSubscriptionCredit": "Nicht genutztes Abonnement-Guthaben",
   "UnusedSubscriptionCreditTooltip": "<1>Der nicht genutzte Teil Ihres aktuellen Abonnements wird automatisch auf Ihr neues Abonnement angerechnet.</1><2>Nicht genutzt: {{amount}}</2><3>Ihr Abrechnungszyklus beginnt heute neu.</3>",
   "UseEditorsInProduct": "Diese Editoren in {{organizationName}} {{editorsName}} verwenden",

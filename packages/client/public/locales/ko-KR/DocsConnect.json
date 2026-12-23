@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "모든 기능을 계속 사용하려면 유료 라이선스로 업그레이드하세요.",
   "TrialExpiredTitle": "무료 체험 라이선스가 만료되었습니다",
   "UnpackedSizeLimits": "압축 해제된 파일 크기 제한",
-  "UnpackedSizeLimitsDescription": "오피스 파일은 압축되어 있으므로 압축을 해제한 크기가 파일 자체보다 큽니다. 제한을 바이트 단위로 입력하거나 편집기의 기본 제한을 사용하려면 필드를 비워 두세요.",
+  "UnpackedSizeLimitsDescription": "오피스 파일은 압축되어 있으므로 압축을 해제한 크기가 파일 자체보다 큽니다. 제한을 바이트 단위로 입력하거나 편집기의 기본 제한을 사용하려면 필드를 비워 두세요. 예를 들어 104857600바이트는 100MB입니다.",
   "UnusedSubscriptionCredit": "사용하지 않은 구독 크레딧",
   "UnusedSubscriptionCreditTooltip": "<1>현재 구독에서 사용하지 않은 부분은 새 구독에 자동으로 적용됩니다.</1><2>미사용: {{amount}}</2><3>청구 주기는 오늘부터 다시 시작됩니다.</3>",
   "UseEditorsInProduct": "{{organizationName}} {{editorsName}}에서 이 편집기 사용",

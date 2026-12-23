@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Päivitä maksulliseen lisenssiin jatkaaksesi kaikkien ominaisuuksien käyttöä.",
   "TrialExpiredTitle": "Kokeilulisenssi on vanhentunut",
   "UnpackedSizeLimits": "Puretun tiedostokoon rajat",
-  "UnpackedSizeLimitsDescription": "Office-tiedostot on pakattu, joten niiden purettu koko on suurempi kuin itse tiedosto. Anna rajat tavuina tai jätä kenttä tyhjäksi, jolloin käytetään editorin oletusrajaa.",
+  "UnpackedSizeLimitsDescription": "Office-tiedostot on pakattu, joten niiden purettu koko on suurempi kuin itse tiedosto. Anna rajat tavuina tai jätä kenttä tyhjäksi, jolloin käytetään editorin oletusrajaa. Esimerkiksi 104857600 tavua on 100 Mt.",
   "UnusedSubscriptionCredit": "Käyttämätön tilauskrediitti",
   "UnusedSubscriptionCreditTooltip": "<1>Nykyisen tilauksesi käyttämätön osuus hyvitetään automaattisesti uuteen tilaukseesi.</1><2>Käyttämätön: {{amount}}</2><3>Laskutusjaksosi alkaa uudelleen tänään.</3>",
   "UseEditorsInProduct": "Käytä näitä editoreita {{organizationName}} {{editorsName}}-tuotteessa",

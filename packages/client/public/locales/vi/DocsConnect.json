@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Nâng cấp lên giấy phép trả phí để tiếp tục sử dụng tất cả các tính năng.",
   "TrialExpiredTitle": "Giấy phép dùng thử đã hết hạn",
   "UnpackedSizeLimits": "Giới hạn kích thước tệp sau giải nén",
-  "UnpackedSizeLimitsDescription": "Các tệp Office được nén nên kích thước sau giải nén lớn hơn chính tệp đó. Hãy nhập giới hạn tính bằng byte hoặc để trống một trường để dùng giới hạn mặc định của trình chỉnh sửa.",
+  "UnpackedSizeLimitsDescription": "Các tệp Office được nén nên kích thước sau giải nén lớn hơn chính tệp đó. Hãy nhập giới hạn tính bằng byte hoặc để trống một trường để dùng giới hạn mặc định của trình chỉnh sửa. Ví dụ: 104857600 byte là 100MB.",
   "UnusedSubscriptionCredit": "Tín dụng đăng ký chưa sử dụng",
   "UnusedSubscriptionCreditTooltip": "<1>Phần chưa sử dụng của gói đăng ký hiện tại sẽ được tự động áp dụng cho gói đăng ký mới của bạn.</1><2>Chưa sử dụng: {{amount}}</2><3>Chu kỳ thanh toán của bạn sẽ bắt đầu lại từ hôm nay.</3>",
   "UseEditorsInProduct": "Sử dụng các trình chỉnh sửa này trong {{organizationName}} {{editorsName}}",

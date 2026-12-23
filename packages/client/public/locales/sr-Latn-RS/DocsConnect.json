@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Nadogradite na plaćenu licencu da biste nastavili da koristite sve funkcije.",
   "TrialExpiredTitle": "Probna licenca je istekla",
   "UnpackedSizeLimits": "Ograničenja veličine raspakovanih datoteka",
-  "UnpackedSizeLimitsDescription": "Office datoteke su komprimovane, pa je njihova raspakovana veličina veća od same datoteke. Unesite ograničenja u bajtovima ili ostavite polje prazno da biste koristili podrazumevano ograničenje uređivača.",
+  "UnpackedSizeLimitsDescription": "Office datoteke su komprimovane, pa je njihova raspakovana veličina veća od same datoteke. Unesite ograničenja u bajtovima ili ostavite polje prazno da biste koristili podrazumevano ograničenje uređivača. Na primer, 104857600 bajtova je 100MB.",
   "UnusedSubscriptionCredit": "Neiskorišćeni kredit pretplate",
   "UnusedSubscriptionCreditTooltip": "<1>Neiskorišćeni deo vaše tekuće pretplate se automatski primenjuje na vašu novu pretplatu.</1><2>Neiskorišćeno: {{amount}}</2><3>Vaš ciklus naplate će se restartovati danas.</3>",
   "UseEditorsInProduct": "Koristi ove uređivače u {{organizationName}} {{editorsName}}",

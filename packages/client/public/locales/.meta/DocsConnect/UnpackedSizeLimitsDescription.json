@@ -1,9 +1,9 @@
 {
   "key_path": "UnpackedSizeLimitsDescription",
-  "content": "Office files are compressed, so their unpacked size is larger than the file itself. Enter the limits in bytes, or leave a field empty to use the editor's default limit.",
-  "content_en_sha1_hash": "5d20e3445456c0b40db55ec3eaf78896663b859a",
+  "content": "Office files are compressed, so their unpacked size is larger than the file itself. Enter the limits in bytes, or leave a field empty to use the editor's default limit. For example, 104857600 bytes is 100MB.",
+  "content_en_sha1_hash": "e98afbb72cad7fc672e0c58226dfbb5ec7372efd",
   "created_at": "2026-12-23T12:25:06.430Z",
-  "updated_at": "2026-12-23T12:25:45.939Z",
+  "updated_at": "2026-12-23T13:54:13.306Z",
   "comment": {
     "text": "Hint under the Unpacked file size limits heading on the Settings tab of Docs Connect. Office files (docx, xlsx, pptx, vsdx) are compressed archives. The editor is the document editing service, not a person; an empty field means its built-in limit applies.",
     "is_auto": true,

@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Upgrade to a paid license to continue using all features.",
   "TrialExpiredTitle": "The trial license has expired",
   "UnpackedSizeLimits": "Unpacked file size limits",
-  "UnpackedSizeLimitsDescription": "Office files are compressed, so their unpacked size is larger than the file itself. Enter the limits in bytes, or leave a field empty to use the editor's default limit.",
+  "UnpackedSizeLimitsDescription": "Office files are compressed, so their unpacked size is larger than the file itself. Enter the limits in bytes, or leave a field empty to use the editor's default limit. For example, 104857600 bytes is 100MB.",
   "UnusedSubscriptionCredit": "Unused subscription credit",
   "UnusedSubscriptionCreditTooltip": "<1>The unused portion of your current subscription is automatically applied toward your new subscription.</1><2>Unused: {{amount}}</2><3>Your billing cycle will restart today.</3>",
   "UseEditorsInProduct": "Use these editors in {{organizationName}} {{editorsName}}",

@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Uaktualnij do płatnej licencji, aby dalej korzystać ze wszystkich funkcji.",
   "TrialExpiredTitle": "Licencja próbna wygasła",
   "UnpackedSizeLimits": "Limity rozmiaru rozpakowanych plików",
-  "UnpackedSizeLimitsDescription": "Pliki pakietu Office są skompresowane, dlatego ich rozmiar po rozpakowaniu jest większy niż sam plik. Wprowadź limity w bajtach albo pozostaw pole puste, aby użyć domyślnego limitu edytora.",
+  "UnpackedSizeLimitsDescription": "Pliki pakietu Office są skompresowane, dlatego ich rozmiar po rozpakowaniu jest większy niż sam plik. Wprowadź limity w bajtach albo pozostaw pole puste, aby użyć domyślnego limitu edytora. Na przykład 104857600 bajtów to 100MB.",
   "UnusedSubscriptionCredit": "Niewykorzystany kredyt subskrypcji",
   "UnusedSubscriptionCreditTooltip": "<1>Niewykorzystana część Twojej obecnej subskrypcji zostanie automatycznie zaliczona na poczet nowej subskrypcji.</1><2>Niewykorzystane: {{amount}}</2><3>Twój cykl rozliczeniowy rozpocznie się dzisiaj od nowa.</3>",
   "UseEditorsInProduct": "Używaj tych edytorów w {{organizationName}} {{editorsName}}",

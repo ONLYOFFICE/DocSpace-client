@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Tüm özellikleri kullanmaya devam etmek için ücretli bir lisansa yükseltin.",
   "TrialExpiredTitle": "Deneme lisansının süresi doldu",
   "UnpackedSizeLimits": "Sıkıştırması açılmış dosya boyutu sınırları",
-  "UnpackedSizeLimitsDescription": "Office dosyaları sıkıştırılmıştır, bu nedenle açılmış boyutları dosyanın kendisinden büyüktür. Sınırları bayt cinsinden girin veya düzenleyicinin varsayılan sınırını kullanmak için alanı boş bırakın.",
+  "UnpackedSizeLimitsDescription": "Office dosyaları sıkıştırılmıştır, bu nedenle açılmış boyutları dosyanın kendisinden büyüktür. Sınırları bayt cinsinden girin veya düzenleyicinin varsayılan sınırını kullanmak için alanı boş bırakın. Örneğin, 104857600 bayt 100MB'tır.",
   "UnusedSubscriptionCredit": "Kullanılmamış abonelik kredisi",
   "UnusedSubscriptionCreditTooltip": "<1>Mevcut aboneliğinizin kullanılmamış kısmı otomatik olarak yeni aboneliğinize uygulanır.</1><2>Kullanılmamış: {{amount}}</2><3>Faturalandırma döngünüz bugün yeniden başlayacaktır.</3>",
   "UseEditorsInProduct": "Bu düzenleyicileri {{organizationName}} {{editorsName}}'da kullan",

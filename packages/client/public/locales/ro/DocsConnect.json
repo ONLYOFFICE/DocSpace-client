@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Faceți upgrade la o licență plătită pentru a continua să utilizați toate funcțiile.",
   "TrialExpiredTitle": "Licența de încercare a expirat",
   "UnpackedSizeLimits": "Limite de dimensiune a fișierelor decomprimate",
-  "UnpackedSizeLimitsDescription": "Fișierele Office sunt comprimate, așa că dimensiunea lor decomprimată este mai mare decât fișierul în sine. Introduceți limitele în octeți sau lăsați un câmp gol pentru a utiliza limita implicită a editorului.",
+  "UnpackedSizeLimitsDescription": "Fișierele Office sunt comprimate, așa că dimensiunea lor decomprimată este mai mare decât fișierul în sine. Introduceți limitele în octeți sau lăsați un câmp gol pentru a utiliza limita implicită a editorului. De exemplu, 104857600 de octeți înseamnă 100MB.",
   "UnusedSubscriptionCredit": "Credit neutilizat din abonament",
   "UnusedSubscriptionCreditTooltip": "<1>Partea neutilizată din abonamentul dvs. actual este aplicată automat la noul dvs. abonament.</1><2>Neutilizat: {{amount}}</2><3>Ciclul dvs. de facturare va reporni astăzi.</3>",
   "UseEditorsInProduct": "Utilizați aceste editoare în {{organizationName}} {{editorsName}}",

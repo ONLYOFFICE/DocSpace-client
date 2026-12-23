@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Přejděte na placenou licenci a pokračujte v používání všech funkcí.",
   "TrialExpiredTitle": "Platnost zkušební licence vypršela",
   "UnpackedSizeLimits": "Omezení velikosti rozbalených souborů",
-  "UnpackedSizeLimitsDescription": "Soubory Office jsou komprimované, takže jejich rozbalená velikost je větší než samotný soubor. Zadejte limity v bajtech, nebo nechte pole prázdné, aby se použil výchozí limit editoru.",
+  "UnpackedSizeLimitsDescription": "Soubory Office jsou komprimované, takže jejich rozbalená velikost je větší než samotný soubor. Zadejte limity v bajtech, nebo nechte pole prázdné, aby se použil výchozí limit editoru. Například 104857600 bajtů je 100 MB.",
   "UnusedSubscriptionCredit": "Nevyužitý kredit z předplatného",
   "UnusedSubscriptionCreditTooltip": "<1>Nevyužitá část vašeho aktuálního předplatného bude automaticky uplatněna na nové předplatné.</1><2>Nevyužito: {{amount}}</2><3>Váš fakturační cyklus se dnes restartuje.</3>",
   "UseEditorsInProduct": "Používat tyto editory v {{organizationName}} {{editorsName}}",

@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Passez à une licence payante pour continuer à utiliser toutes les fonctionnalités.",
   "TrialExpiredTitle": "La licence d'essai a expiré",
   "UnpackedSizeLimits": "Limites de taille de fichier décompressé",
-  "UnpackedSizeLimitsDescription": "Les fichiers Office sont compressés, leur taille décompressée est donc supérieure à celle du fichier lui-même. Saisissez les limites en octets ou laissez un champ vide pour utiliser la limite par défaut de l'éditeur.",
+  "UnpackedSizeLimitsDescription": "Les fichiers Office sont compressés, leur taille décompressée est donc supérieure à celle du fichier lui-même. Saisissez les limites en octets ou laissez un champ vide pour utiliser la limite par défaut de l'éditeur. Par exemple, 104857600 octets correspondent à 100 Mo.",
   "UnusedSubscriptionCredit": "Crédit d'abonnement inutilisé",
   "UnusedSubscriptionCreditTooltip": "<1>La portion inutilisée de votre abonnement actuel est automatiquement appliquée à votre nouvel abonnement.</1><2>Inutilisé : {{amount}}</2><3>Votre cycle de facturation redémarrera aujourd'hui.</3>",
   "UseEditorsInProduct": "Utiliser ces éditeurs dans {{organizationName}} {{editorsName}}",

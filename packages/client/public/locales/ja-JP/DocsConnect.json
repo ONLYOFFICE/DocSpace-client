@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "すべての機能を引き続きご利用いただくには、有料ライセンスにアップグレードしてください。",
   "TrialExpiredTitle": "試用ライセンスの有効期限が切れました",
   "UnpackedSizeLimits": "展開後のファイルサイズの上限",
-  "UnpackedSizeLimitsDescription": "Office ファイルは圧縮されているため、展開後のサイズは元のファイルより大きくなります。上限をバイト単位で入力するか、エディタの既定の上限を使用する場合は空欄のままにしてください。",
+  "UnpackedSizeLimitsDescription": "Office ファイルは圧縮されているため、展開後のサイズは元のファイルより大きくなります。上限をバイト単位で入力するか、エディタの既定の上限を使用する場合は空欄のままにしてください。例えば、104857600 バイトは 100MB です。",
   "UnusedSubscriptionCredit": "未使用のサブスクリプションクレジット",
   "UnusedSubscriptionCreditTooltip": "<1>現在のサブスクリプションの未使用分は、新しいサブスクリプションに自動的に充当されます。</1><2>未使用：{{amount}}</2><3>請求サイクルは本日から再開されます。</3>",
   "UseEditorsInProduct": "これらのエディタを{{organizationName}} {{editorsName}}で使用する",

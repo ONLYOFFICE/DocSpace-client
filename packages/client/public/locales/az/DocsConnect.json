@@ -152,7 +152,7 @@
   "TrialExpiredDescription": "Bütün funksiyalardan istifadəni davam etdirmək üçün ödənişli lisenziyaya keçin.",
   "TrialExpiredTitle": "Sınaq lisenziyasının müddəti bitib",
   "UnpackedSizeLimits": "Açılmış fayl ölçüsü limitləri",
-  "UnpackedSizeLimitsDescription": "Ofis faylları sıxılmış olur, buna görə də onların açılmış ölçüsü faylın özündən böyükdür. Limitləri baytla daxil edin və ya redaktorun standart limitindən istifadə etmək üçün sahəni boş buraxın.",
+  "UnpackedSizeLimitsDescription": "Ofis faylları sıxılmış olur, buna görə də onların açılmış ölçüsü faylın özündən böyükdür. Limitləri baytla daxil edin və ya redaktorun standart limitindən istifadə etmək üçün sahəni boş buraxın. Məsələn, 104857600 bayt 100MB deməkdir.",
   "UnusedSubscriptionCredit": "İstifadə olunmamış abunəlik krediti",
   "UnusedSubscriptionCreditTooltip": "<1>Cari abunəliyinizin istifadə olunmamış hissəsi avtomatik olaraq yeni abunəliyinizə tətbiq edilir.</1><2>İstifadə olunmamış: {{amount}}</2><3>Ödəniş dövrünüz bu gün yenidən başlayacaq.</3>",
   "UseEditorsInProduct": "Bu redaktorları {{organizationName}} {{editorsName}}-da istifadə et",

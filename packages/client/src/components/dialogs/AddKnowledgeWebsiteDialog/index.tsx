@@ -63,7 +63,20 @@ import styles from "./AddKnowledgeWebsiteDialog.module.scss";
 // The scheme an address starts with: no text to translate.
 const URL_PLACEHOLDER = "https://";
 
-type TError = "invalid" | "tooLong" | "exists" | null;
+type TError = "invalid" | "tooLong" | "exists" | "refused" | null;
+
+/**
+ * The reason the server gives for refusing an address, in the language of
+ * the portal: the host does not exist or is not allowed, or could not be
+ * checked.
+ */
+const getRefusalReason = (err: unknown): string => {
+  const message = (
+    err as { response?: { data?: { error?: { message?: unknown } } } }
+  )?.response?.data?.error?.message;
+
+  return typeof message === "string" ? message.trim() : "";
+};
 
 /**
  * Adds a public website to the open knowledge base: one address, which the
@@ -79,6 +92,7 @@ const AddKnowledgeWebsiteDialog = () => {
 
   const [value, setValue] = useState("");
   const [error, setError] = useState<TError>(null);
+  const [refusalReason, setRefusalReason] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   const roomId = selectedFolderStore.id;
@@ -125,8 +139,15 @@ const AddKnowledgeWebsiteDialog = () => {
       const status = (err as { response?: { status?: number } })?.response
         ?.status;
 
+      // The address passed the checks of the form, so a 400 is about its
+      // host: the server tells which, and "Invalid link" would not.
+      const reason = status === 400 ? getRefusalReason(err) : "";
+
       if (status === 409) setError("exists");
-      else if (status === 400) setError("invalid");
+      else if (reason) {
+        setRefusalReason(reason);
+        setError("refused");
+      } else if (status === 400) setError("invalid");
       else toastr.error(err as Error);
     } finally {
       setIsSaving(false);
@@ -158,7 +179,9 @@ const AddKnowledgeWebsiteDialog = () => {
             errorMessage={
               error === "exists"
                 ? t("Common:WebsiteAlreadyAdded")
-                : error === "tooLong"
+                : error === "refused"
+                  ? refusalReason
+                  : error === "tooLong"
                   ? t("Common:WebsiteUrlTooLong", {
                       maxLength: MAX_WEBSITE_URL_LENGTH,
                     })

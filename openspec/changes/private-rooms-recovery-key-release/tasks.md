@@ -70,7 +70,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 ## 8. Findings of the review of the whole branch
 
 - [x] 8.1 A registration or a change of the key answered with a status of 5xx is settled like a lost answer, and a repeated press recognizes the key the caller created. Verify: `UT recovery-key.test.ts`, `UT OrganizationKeyCreatePanel.test.tsx`
-- [ ] 8.2 The toast about the user's own keys is not shown for an entry of an organization key that is not trusted. Verify: `UT ghost-state-notifier.test.ts`
+- [x] 8.2 The toast about the user's own keys is not shown for an entry of an organization key that is not trusted. Verify: `UT ghost-state-notifier.test.ts`
 - [ ] 8.3 The hand-out to a member counts the files that member still lacks. Verify: `UT OrganizationKeyAddMember.test.tsx`, `UT OrganizationKeyAssignOwner.test.tsx`, `UT RestoreAccessDialog.test.tsx`
 - [ ] 8.4 The dialogs of the tab stay until the server has answered, tie their errors to the fields, and say that a run was stopped; one unreadable profile does not hide the other names. Verify: UT of the folder `organization-key`
 - [ ] 8.5 The coverage dialog is raised once per page and key, and closes when the decision was made elsewhere. Verify: `UT RecoveryKeyTrust.test.tsx`

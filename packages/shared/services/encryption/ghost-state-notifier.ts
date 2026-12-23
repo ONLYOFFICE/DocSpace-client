@@ -39,6 +39,7 @@ import {
   KeyReplacedError,
   NoAccessError,
 } from "./errors";
+import { OrganizationKeyNotTrustedError } from "./recovery-key-sender";
 
 const SESSION_KEY = "encryption-ghost-state-notified";
 
@@ -83,6 +84,8 @@ export const reportPotentialGhostState = (error: unknown): void => {
   if (error instanceof KeyCheckUnavailableError) return;
   // Spec: private-rooms/key-management, "Ghost-state notification"
   if (error instanceof KeyReplacedError) return;
+  // The organization key is not trusted here: the user's own key is in order.
+  if (error instanceof OrganizationKeyNotTrustedError) return;
   if (
     !(error instanceof NoAccessError) &&
     !(error instanceof AuthenticationError)

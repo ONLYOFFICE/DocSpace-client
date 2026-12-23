@@ -48,6 +48,7 @@ import {
   reportPotentialGhostState,
   resetGhostStateGate,
 } from "../ghost-state-notifier";
+import { OrganizationKeyNotTrustedError } from "../recovery-key-sender";
 
 describe("A peer key that could not be checked is reported per operation", () => {
   const handler = vi.fn();
@@ -106,6 +107,17 @@ describe("Unreadable file", () => {
     registerGhostStateHandler(handler);
 
     reportPotentialGhostState(new KeyReplacedError());
+    expect(handler).not.toHaveBeenCalled();
+
+    reportPotentialGhostState(new NoAccessError());
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
+  it("Entry of an organization key that is not trusted", () => {
+    registerGhostStateHandler(handler);
+
+    reportPotentialGhostState(new OrganizationKeyNotTrustedError());
+    reportPotentialGhostState(new OrganizationKeyNotTrustedError(true));
     expect(handler).not.toHaveBeenCalled();
 
     reportPotentialGhostState(new NoAccessError());

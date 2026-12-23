@@ -385,3 +385,22 @@ The system SHALL offer the action Common:OrganizationKeyFormerDelete to the port
 #### Scenario: Not confirmed
 - **WHEN** the owner closes the dialog
 - **THEN** no request is sent
+
+### Requirement: Ghost-state notification
+The system SHALL show, once per session and once more after the user resets their keys, a toast (Common:GhostStateDetected) linking to Keys management when a download, copy or filename recovery fails because the user's key cannot unwrap the file. It SHALL NOT show that toast for a file whose access entry names a key the user no longer holds.
+
+#### Scenario: Unreadable file
+- **WHEN** an encrypted operation finds no usable wrap for the current user
+- **THEN** the ghost-state toast appears once, later failures in the session stay silent
+
+#### Scenario: File wrapped for a previous key
+- **WHEN** filename recovery, a download or a copy meets a file whose access entry names a key that is not in the user's key list
+- **THEN** the ghost-state toast is not shown and the session's one toast is not used up
+
+#### Scenario: After a key reset
+- **WHEN** the toast was shown in the session, the user resets their keys and an encrypted operation again finds no usable wrap
+- **THEN** the toast is shown once more
+
+#### Scenario: Entry of an organization key that is not trusted
+- **WHEN** filename recovery, a download or a copy meets an entry the organization issued with a key this device does not trust
+- **THEN** the ghost-state toast is not shown and the session's one toast is not used up

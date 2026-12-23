@@ -1,7 +1,7 @@
 # Interface texts about the organization recovery key: for legal approval
 
 What is asked: answers to the **seven questions** below, and approval of the texts under
-each. They are the 53 texts that need a legal judgement. The other 166 are at
+each. They are the 53 texts that need a legal judgement. The other 172 are at
 the end for completeness: statements of fact and plain labels.
 
 Every statement was checked on 2026-12-23 against the specification of the product by an AI
@@ -273,12 +273,18 @@ Checked against the specification. Reading them is optional.
 | `UnusedEncryptionKeysNotice` | Keys management: unused keys | {{count}} more encryption key(s) are stored for your account but not used. Files shared only with them cannot be opened. |
 | `UnusedEncryptionKeysNoticeWithRecoveryKey` | Keys management: unused keys | {{count}} more encryption key(s) are stored for your account but not used. Files shared only with them cannot be opened; an administrator of your organization may be able to return your access to them. |
 
-## Labels, instructions and messages (84)
+## Labels, instructions and messages (90)
 
 No approval needed.
 
 | Key | Place | Text |
 |---|---|---|
+| `OrganizationKeyCoverPartly` | Org key tab: coverage block | Some files were not prepared: they could not be read or saved. Try again later. |
+| `OrganizationKeyCoverNotStored` | Org key tab: coverage block | The prepared files could not be saved, so the preparation stopped. Try again later. |
+| `OrganizationKeyCoverNotAllowed` | Org key tab: coverage block | The preparation stopped because recovery of your existing files is not allowed. To allow it, press "{{action}}" again. |
+| `OrganizationKeyCoverNoBrowser` | Org key tab: coverage block | This browser cannot prepare files for recovery. Open the portal in an up-to-date browser and try again. |
+| `OrganizationKeyCoverLocked` | Org key tab: coverage block | The preparation stopped because your encryption key was locked. It starts again after you unlock the key. |
+| `OrganizationKeyCoverKeyChanged` | Org key tab: coverage block | The organization key changed, so the preparation stopped. Press "{{action}}" again to go on with the new key. |
 | `OrganizationKeyConfirmWrong` | Org key tab (portal settings, Security) | Some of these words do not match your list. Check them and try again. |
 | `RecoveryKeyWithdrawnTitle` | Block in an encrypted room: key not accepted | Recovery key not accepted |
 | `OrganizationKeyAdminsPasswordText` | Org key tab: administrators list | Enter the password of your account to change the list of recovery administrators. |

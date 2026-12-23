@@ -92,6 +92,11 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 9.8 The mocks name the server commit they were last compared with, and the closing runs compare it with the server branch. Verify: the command of 5.3 prints nothing
 - [x] 9.9 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-23: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
 
+## 10. Outcomes of the preparation of files
+
+- [x] 10.1 The tab says why a run of "Prepare all files" ended and what to do, with a text for each outcome; a lock of the personal key is not told as a change of the organization key. Verify: `UT recovery-key-coverage.test.ts`, `UT OrganizationKeyCoverage.test.tsx`; `texts.mjs`; locales
+- [ ] 10.2 The E2E specs of the recovery key once in Docker, then ask for the push
+
 ## Workflow follow-up
 
 - Archive this change, together with the server's part if it opens one.

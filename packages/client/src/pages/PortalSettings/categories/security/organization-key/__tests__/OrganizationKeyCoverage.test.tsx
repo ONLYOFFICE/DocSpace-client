@@ -15,6 +15,7 @@ const env = vi.hoisted(() => ({
   decide: vi.fn(),
   review: vi.fn(),
   hasConfiguredKey: true,
+  isUnlocked: true,
 }));
 
 vi.mock("react-i18next", () => {
@@ -25,6 +26,7 @@ vi.mock("react-i18next", () => {
 vi.mock("@docspace/shared/context/encryption", () => ({
   useEncryption: () => ({
     hasConfiguredKey: env.hasConfiguredKey,
+    isUnlocked: env.isUnlocked,
     getIdentity: () => env.identity,
     requireIdentity: env.unlock,
   }),
@@ -63,6 +65,10 @@ vi.mock("@docspace/shared/api/rooms", async (io) => ({
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn(), info: vi.fn() },
 }));
+vi.mock("SRC_DIR/helpers/recoveryKeyPass", async (io) => {
+  const actual = (await io()) as typeof import("SRC_DIR/helpers/recoveryKeyPass");
+  return { runPassAsOperation: vi.fn(actual.runPassAsOperation) };
+});
 
 import { getOwnFileEncryptionKeysBatch } from "@docspace/shared/api/files";
 import {
@@ -72,6 +78,8 @@ import {
 import { getRooms } from "@docspace/shared/api/rooms";
 import { COVERAGE_LOCK_PREFIX } from "@docspace/shared/services/private-room/recovery-key-coverage";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+
+import { runPassAsOperation } from "SRC_DIR/helpers/recoveryKeyPass";
 
 import { OrganizationKeyCoverage } from "../OrganizationKeyCoverage";
 
@@ -152,6 +160,7 @@ beforeEach(() => {
   env.trust = { outcome: "none", key: null, recordRead: false, decision: "none" };
   env.identity = { publicKey: new Uint8Array(32), privateKey: new Uint8Array(32) };
   env.hasConfiguredKey = true;
+  env.isUnlocked = true;
   env.unlock.mockImplementation(async () => env.identity);
   env.decide.mockImplementation(async (_owner: unknown, _key: unknown, decision: "allowed") => {
     setTrust({ decision });
@@ -343,6 +352,43 @@ describe("A member covers all files of their rooms from the tab", () => {
 
     expect(await screen.findByText("Common:OrganizationKeyCoverRunning")).toBeInTheDocument();
     expect(reported()).toEqual([]);
+  });
+
+  it.each([
+    ["File left", "partly", "Common:OrganizationKeyCoverPartly"],
+    ["Key of the organization changed", "key-changed", "Common:OrganizationKeyCoverKeyChanged"],
+    ["Permission withdrawn", "not-allowed", "Common:OrganizationKeyCoverNotAllowed"],
+    ["Write refused", "write-refused", "Common:OrganizationKeyCoverNotStored"],
+    ["Browser without a lock shared by tabs", "no-lock", "Common:OrganizationKeyCoverNoBrowser"],
+    ["Personal key locked during the run", "locked", "Common:OrganizationKeyCoverLocked"],
+  ] as const)("%s", async (_name, outcome, text) => {
+    const user = userEvent.setup();
+    trusted("none");
+    env.isUnlocked = false;
+    vi.mocked(runPassAsOperation).mockResolvedValueOnce(outcome);
+    renderBlock();
+
+    await allow(user);
+
+    const status = screen.getByTestId("organization_key_cover_status");
+    await waitFor(() => expect(status).toHaveTextContent(text));
+    expect(toastr.error).not.toHaveBeenCalled();
+
+    // The next run starts with a clean line.
+    await user.click(screen.getByTestId("organization_key_cover_all"));
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  it("Personal key unlocked again", async () => {
+    const user = userEvent.setup();
+    trusted("none");
+    vi.mocked(runPassAsOperation).mockResolvedValueOnce("locked");
+    renderBlock();
+
+    await allow(user);
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.getByTestId("organization_key_cover_status")).toBeEmptyDOMElement();
   });
 
   it.each([

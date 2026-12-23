@@ -537,6 +537,19 @@ describe("The loop over rooms", () => {
       expect(env.requireUnlock).not.toHaveBeenCalled();
     });
 
+    // Spec: private-rooms/key-management, "Personal key locked during the run"
+    it("Trust ended by the lock: told as a lock, not as a change of the key", async () => {
+      reportNames([1]);
+      env.trusted = null;
+      env.getCached.mockReturnValue(null);
+      expect((await run()).stopped).toBe("locked");
+      expect(await runRecoveryKeyPass(ALICE)).toBe("locked");
+
+      env.getCached.mockReturnValue(alice);
+      expect((await run()).stopped).toBe("key-changed");
+      expect(env.write).not.toHaveBeenCalled();
+    });
+
     it("Auto-lock during a long pass", async () => {
       roomsWith({ 10: [1], 20: [2] });
 

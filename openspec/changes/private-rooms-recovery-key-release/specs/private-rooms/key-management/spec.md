@@ -133,6 +133,33 @@ When the words of a new key cannot be made or typed words cannot be checked, the
 - **WHEN** the profile of a listed administrator cannot be read
 - **THEN** the row shows Common:Unknown and keeps its menu
 
+### Requirement: The tab says why the preparation of files ended
+When a run started with Common:OrganizationKeyCoverAll ends before every file it could prepare is prepared, the system SHALL say next to the action why, in a status region, and what the caller can do. The line SHALL be gone when the action is pressed again. A run stopped by a lock of the personal key SHALL NOT be told as a change of the organization key.
+
+#### Scenario: File left
+- **WHEN** the run reached the end, but a room could not be read or the server refused or did not store a file
+- **THEN** Common:OrganizationKeyCoverPartly is shown
+
+#### Scenario: Key of the organization changed
+- **WHEN** the organization key changes during the run
+- **THEN** Common:OrganizationKeyCoverKeyChanged is shown
+
+#### Scenario: Permission withdrawn
+- **WHEN** existing files are not allowed, or the record of the decision is not read, at the start of the run or since
+- **THEN** Common:OrganizationKeyCoverNotAllowed is shown
+
+#### Scenario: Write refused
+- **WHEN** a batch write fails as a whole
+- **THEN** Common:OrganizationKeyCoverNotStored is shown
+
+#### Scenario: Browser without a lock shared by tabs
+- **WHEN** the browser offers no such lock
+- **THEN** Common:OrganizationKeyCoverNoBrowser is shown
+
+#### Scenario: Personal key locked during the run
+- **WHEN** the personal key is locked while the run goes on
+- **THEN** Common:OrganizationKeyCoverLocked is shown until the key is unlocked, when the pass starts again by itself
+
 ## MODIFIED Requirements
 
 ### Requirement: A user asks for access to a file again

@@ -53,6 +53,7 @@ import {
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import {
   listRoomsToCover,
+  type PassOutcome,
   type PassProgress,
 } from "@docspace/shared/services/private-room/recovery-key-coverage";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
@@ -86,7 +87,7 @@ async function readRoomsOfOthers(first: TRecoveryKeyCoverage) {
 const CoverAll = observer(() => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore, uploadDataStore, userStore } = useStores();
-  const { hasConfiguredKey, getIdentity, requireIdentity } = useEncryption();
+  const { hasConfiguredKey, isUnlocked, getIdentity, requireIdentity } = useEncryption();
   const trust = useRecoveryKeyTrustState();
   // Trust is decided after the unlock: the wish waits for it, then the question holds the key it shows.
   const [isWanted, setIsWanted] = useState(false);
@@ -94,7 +95,7 @@ const CoverAll = observer(() => {
   const [isSaving, setIsSaving] = useState(false);
   const [progress, setProgress] = useState<PassProgress | null>(null);
   const [isRunning, setIsRunning] = useState(false);
-  const [isElsewhere, setIsElsewhere] = useState(false);
+  const [ended, setEnded] = useState<PassOutcome | null>(null);
   const { outcome, recordRead, key } = trust;
 
   useEffect(() => {
@@ -112,7 +113,7 @@ const CoverAll = observer(() => {
   if (!published || !userId || !hasConfiguredKey) return null;
 
   const onStart = async () => {
-    setIsElsewhere(false);
+    setEnded(null);
     if (await requireIdentity()) setIsWanted(true);
   };
 
@@ -125,20 +126,42 @@ const CoverAll = observer(() => {
     setAsking(null);
     setIsRunning(true);
     try {
-      const ended = await runPassAsOperation(
-        userId,
-        uploadDataStore.secondaryProgressDataStore.setSecondaryProgressBarData,
-        setProgress,
+      setEnded(
+        await runPassAsOperation(
+          userId,
+          uploadDataStore.secondaryProgressDataStore.setSecondaryProgressBarData,
+          setProgress,
+        ),
       );
-      if (ended === "busy") setIsElsewhere(true);
-      else if (ended !== "done" && ended !== "locked") {
-        toastr.error(t("Common:SomethingWentWrong"));
-      }
     } catch (error) {
       toastr.error(error as Error);
     } finally {
       setIsRunning(false);
       setProgress(null);
+    }
+  };
+
+  // Spec: private-rooms/key-management, "The tab says why the preparation of files ended"
+  const endedText = () => {
+    const action = t("Common:OrganizationKeyCoverAll");
+    switch (ended) {
+      case "busy":
+        return t("Common:OrganizationKeyCoverRunning");
+      case "partly":
+        return t("Common:OrganizationKeyCoverPartly");
+      case "key-changed":
+        return t("Common:OrganizationKeyCoverKeyChanged", { action });
+      case "not-allowed":
+        return t("Common:OrganizationKeyCoverNotAllowed", { action });
+      case "write-refused":
+        return t("Common:OrganizationKeyCoverNotStored");
+      case "no-lock":
+        return t("Common:OrganizationKeyCoverNoBrowser");
+      case "locked":
+        // The pass starts again by itself after the unlock.
+        return isUnlocked ? null : t("Common:OrganizationKeyCoverLocked");
+      default:
+        return null;
     }
   };
 
@@ -159,7 +182,7 @@ const CoverAll = observer(() => {
           role="status"
           dataTestId="organization_key_cover_status"
         >
-          {isElsewhere ? t("Common:OrganizationKeyCoverRunning") : null}
+          {endedText()}
           {progress
             ? t("Common:OrganizationKeyCarryOverProgress", {
                 done: progress.roomsDone,

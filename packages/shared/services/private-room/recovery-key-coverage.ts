@@ -147,7 +147,8 @@ export async function coverRoomForRecoveryKey(
   // Spec: private-rooms/encryption-core, "The pass asks for the decision before every batch"
   const stillAllowed = () => {
     if (!sameKey(getTrustedRecoveryKey(), key)) {
-      result.stopped = "key-changed";
+      // A lock of the personal key ends the trust too, with the key unchanged.
+      result.stopped = SecretStorage.getCached(userId) ? "key-changed" : "locked";
       return false;
     }
     const { recordRead, decision } = getRecoveryKeyTrustState();
@@ -265,15 +266,13 @@ export type PassOutcome =
   | "done"
   /** The end was reached, but a room could not be read or a file was refused or not stored. */
   | "partly"
-  /** No trusted key, no record read, or existing files not allowed. */
-  | "not-allowed"
   /** Another tab of the user runs the pass. */
   | "busy"
   /** The browser has no lock shared by tabs: no pass runs. */
   | "no-lock"
   | "locked"
   | "key-changed"
-  /** The decision about existing files was withdrawn or the record is no longer read. */
+  /** No trusted key, no record read, or existing files not allowed, at the start or since. */
   | "not-allowed"
   /** The server refused a batch write as a whole. */
   | "write-refused";
@@ -314,7 +313,7 @@ export async function runRecoveryKeyPass(
   const key = getTrustedRecoveryKey();
   const state = getRecoveryKeyTrustState();
   if (!key || !state.recordRead || state.decision !== "allowed") {
-    return "not-allowed";
+    return SecretStorage.getCached(userId) ? "not-allowed" : "locked";
   }
   const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
   if (!locks) return "no-lock";

@@ -44,12 +44,14 @@ const encryption = vi.hoisted(() => ({
   isUnlocked: false,
   requireIdentity: (() => Promise.resolve(null)) as () => Promise<unknown>,
   providerProps: null as Record<string, unknown> | null,
+  recoveryKeyOpensFiles: null as boolean | null,
 }));
 
 vi.mock("@docspace/shared/context/encryption", () => ({
   useEncryption: () => encryption,
   EncryptionProvider: (props: Record<string, unknown>) => {
     encryption.providerProps = props;
+    encryption.recoveryKeyOpensFiles = useRecoveryKeyOpensFiles();
     return null;
   },
 }));
@@ -90,6 +92,7 @@ import { roomUnlockRequest } from "SRC_DIR/helpers/roomUnlockRequest";
 import {
   HasRecoveryKeyContext,
   hasActiveRecoveryKey,
+  useRecoveryKeyOpensFiles,
 } from "@docspace/shared/context/recovery-key";
 import { resetRecoveryKeyTrust } from "@docspace/shared/services/encryption/recovery-key-trust";
 
@@ -475,11 +478,11 @@ describe("Texts that say access cannot be restored have a wording for a portal w
 });
 
 describe("Texts about who can open the files have a wording for a portal with a recovery key: the flag the client gives its pages", () => {
-  const flagWith = (activeRecoveryKey: unknown) => {
+  const flagWith = (activeRecoveryKey: unknown, disabledRecoveryKey: unknown = null) => {
     render(
       <Provider
         userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
-        filesSettingsStore={{ activeRecoveryKey }}
+        filesSettingsStore={{ activeRecoveryKey, disabledRecoveryKey }}
       >
         <EncryptionProviderWrapper>
           <span />
@@ -492,12 +495,21 @@ describe("Texts about who can open the files have a wording for a portal with a 
   it("Link visitor", () => {
     // A visitor's files settings carry no recovery key.
     expect(flagWith(null)).toBe(false);
+    expect(encryption.recoveryKeyOpensFiles).toBe(false);
   });
 
   it("With a recovery key the text is the new one", () => {
     expect(
       flagWith({ id: "rk", publicKey: "pub", fingerprint: "ab" }),
     ).toBe(true);
+    expect(encryption.recoveryKeyOpensFiles).toBe(true);
+  });
+
+  it("Key disabled and not deleted yet", () => {
+    expect(
+      flagWith(null, { id: "rk", publicKey: "pub", fingerprint: "ab" }),
+    ).toBe(false);
+    expect(encryption.recoveryKeyOpensFiles).toBe(true);
   });
 });
 

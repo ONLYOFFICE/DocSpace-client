@@ -306,7 +306,7 @@ Who: portal owner or recovery administrator.
 2. Read the deletion date. The default delay is 7 days; your server administrator can set another one.
 3. Enter your password. Click **Disable key**.
 
-While the key is disabled, new files are not prepared and you cannot return access. Files returned earlier still open. Files somebody already opened with the key stay readable to them.
+While the key is disabled, new files are not prepared and you cannot return access. Files returned earlier still open. Files somebody already opened with the key stay readable to them. Until the key is deleted, its words still open the files prepared before, so the texts in encrypted rooms go on naming the key.
 
 The owner and the recovery administrators get an email (except the person who disabled it). The owner gets another about 24 hours before the deletion. With a delay shorter than a day, do not rely on it.
 

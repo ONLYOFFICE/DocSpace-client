@@ -163,7 +163,11 @@ import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils"
 import { deleteOwnFileEncryptionKey, getSettingsFiles } from "@docspace/shared/api/files";
 import type { TRecoveryKey } from "@docspace/shared/api/files/types";
 
-import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  HasRecoveryKeyContext,
+  useHasRecoveryKey,
+  useRecoveryKeyOpensFiles,
+} from "@docspace/shared/context/recovery-key";
 import {
   clearEncryptedFilenameCache,
   markClosedEntryFile,
@@ -374,6 +378,38 @@ describe("Other tabs read the key list again after a key change", () => {
     act(() => props.onKeysChanged());
 
     expect(order).toEqual(["set:unknown", "read"]);
+  });
+});
+
+describe("Texts about who can open the files have a wording for a portal with a recovery key: the flags the SDK gives its pages", () => {
+  let root: Root | null = null;
+
+  afterEach(() => {
+    act(() => root?.unmount());
+    root = null;
+    vi.mocked(EncryptionProvider).mockReset().mockImplementation(() => null);
+  });
+
+  it.each([
+    ["With a recovery key the text is the new one", { state: "active" }, true, true],
+    ["Key disabled and not deleted yet", { state: "disabled" }, false, true],
+    ["Without a recovery key", undefined, false, false],
+  ])("%s", (_name, recoveryKey, isActive, opensFiles) => {
+    let flags: boolean[] = [];
+    vi.mocked(EncryptionProvider).mockImplementation(() => {
+      flags = [useHasRecoveryKey(), useRecoveryKeyOpensFiles()];
+      return null;
+    });
+    root = createRoot(document.createElement("div"));
+    act(() =>
+      root?.render(
+        <FilesSettingsStoreContext.Provider value={{ filesSettings: { recoveryKey } } as never}>
+          <EncryptionShell>{null}</EncryptionShell>
+        </FilesSettingsStoreContext.Provider>,
+      ),
+    );
+
+    expect(flags).toEqual([isActive, opensFiles]);
   });
 });
 

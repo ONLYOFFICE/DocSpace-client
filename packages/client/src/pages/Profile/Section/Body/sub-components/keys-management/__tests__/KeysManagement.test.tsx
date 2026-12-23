@@ -110,7 +110,10 @@ import {
   removePasskeyUnlock,
 } from "@docspace/shared/services/encryption/passkey-unlock";
 
-import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  HasDisabledRecoveryKeyContext,
+  HasRecoveryKeyContext,
+} from "@docspace/shared/context/recovery-key";
 
 import KeysManagement from "../KeysManagement";
 
@@ -685,6 +688,30 @@ describe("Texts about who can open the files have a wording for a portal with a 
 
   it("With a recovery key the text is the new one", () => {
     expect(introWith(true)).toBe("Common:KeysManagementIntroWithRecoveryKey");
+  });
+
+  it("Key disabled and not deleted yet", () => {
+    mocks.reset.available = true;
+    render(
+      <HasDisabledRecoveryKeyContext.Provider value>
+        <Provider
+          userStore={{
+            encryptionKeys: [KEY],
+            setUserEncryptionKeys: vi.fn(),
+            user: { id: "user-1", email: "user@example.com" },
+          }}
+        >
+          <KeysManagement />
+        </Provider>
+      </HasDisabledRecoveryKeyContext.Provider>,
+    );
+    mocks.reset.available = false;
+
+    expect(screen.getByTestId("keys_management_intro")).toHaveTextContent(
+      "Common:KeysManagementIntroWithRecoveryKey",
+    );
+    // No access is returned with a disabled key.
+    expect(screen.getByText("Common:ResetEncryptionKeysHint")).toBeInTheDocument();
   });
 });
 

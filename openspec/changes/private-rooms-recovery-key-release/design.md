@@ -112,6 +112,14 @@ the paired branches; nothing new on a portal without a key.
    options and a recommendation. Their result is preparation and never counts as
    an approval: 2.3, 3.3 and 4.2 are ticked by an answer from a person.
 
+10. **A disabled key counts for the texts about who can open the files, and not
+   for the texts about restoring access** (the owner, 2026-12-23). Until it is
+   deleted, its words open the files prepared before, so a promise that only the
+   members can read them would not hold. The server returns no access while the
+   key is disabled, so a promise of that would not hold either. The two groups ask
+   two hooks, `useRecoveryKeyOpensFiles` and `useHasRecoveryKey`;
+   `hasActiveRecoveryKey`, which also decides about requests, is left as it was.
+
 ## Draft texts
 
 | Key | English |

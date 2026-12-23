@@ -19,6 +19,8 @@ merge. This is stage 5, the last one.
 - The accepted limits of the recovery key that the main specs do not state yet
   become requirements, and two that they state are made complete: a new device, and
   copies of the database after a change of the key.
+- While the key is disabled and not deleted yet, the texts about who can open the
+  files go on naming it: it still opens the files prepared before.
 - Twelve texts say more exactly what the product does (the list is in `texts.md`).
 - Every text about the recovery key is approved by lawyers, then translated. About
   120 keys of `Common.json` have no translation in any language today.
@@ -76,8 +78,9 @@ None.
 
 ## Breaks current behaviour
 
-None. The three modified requirements describe what the product does today more
-exactly; no behaviour changes with them. Everything new is
+None on a released client. Three of the four modified requirements describe what
+the product does today more exactly. The fourth changes which wording is shown
+while the key is disabled and not deleted yet. Everything new is
 shown on self-hosted portals with a recovery key, or in the tab where it is
 created, and no released client offers one. SaaS portals, portals without a key,
 hosts of the SDK and plugins see no difference. Wording that the lawyers change
@@ -85,9 +88,12 @@ keeps its key and its place. No row of `openspec/deviations.md` is touched.
 
 ## Impact
 
+- `packages/client`, `packages/sdk`: the condition of the texts about who can open
+  the files.
 - `packages/client`: the block of Keys management, the tab of the organization key
   and its dialog of disabling.
-- `packages/shared`: one address of the guide in the settings store, its type and
+- `packages/shared`: the flag of a disabled key beside the flag of an active one;
+  one address of the guide in the settings store, its type and
   the settings mock.
 - `public/locales`: two new keys, the wording after the approval, and the missing
   translations in 31 languages.

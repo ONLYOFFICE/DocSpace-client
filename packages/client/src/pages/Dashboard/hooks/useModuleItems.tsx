@@ -38,7 +38,7 @@ import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { Events, RoomsType } from "@docspace/shared/enums";
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "@docspace/shared/context/recovery-key";
 
 import CatalogRoomsIcon from "PUBLIC_DIR/images/icons/16/catalog.rooms.react.svg";
 import CatalogFolderIcon from "PUBLIC_DIR/images/icons/16/catalog.folder.react.svg";
@@ -140,7 +140,7 @@ export const useModuleItems = ({
 }: UseModuleItemsProps): ModuleItem[] => {
   const { t } = useTranslation(["Common"]);
   const navigate = useNavigate();
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
 
   // Read during render rather than inside the memo, so the observer around the
   // Dashboard tracks the apps list and the memo re-runs once it loads.

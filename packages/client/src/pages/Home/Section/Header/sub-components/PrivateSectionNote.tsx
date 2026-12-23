@@ -37,7 +37,7 @@ import classNames from "classnames";
 import { useTranslation } from "react-i18next";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "@docspace/shared/context/recovery-key";
 import SecurityPrivateIcon from "PUBLIC_DIR/images/icons/12/security.private.react.svg";
 
 import styles from "./PrivateSectionNote.module.scss";
@@ -57,7 +57,7 @@ const PrivateSectionNote = ({
   className,
 }: PrivateSectionNoteProps) => {
   const { t } = useTranslation(["Common"]);
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
 
   if (!isSectionRoot) return null;
 

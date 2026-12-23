@@ -59,3 +59,42 @@ The system SHALL ask in the first step of the change for the reason: an ordinary
 #### Scenario: Panel closed
 - **WHEN** the caller closes the panel at this step
 - **THEN** no request is sent and no words are made
+
+### Requirement: Texts about who can open the files have a wording for a portal with a recovery key
+The system SHALL show every text that names the type of encryption of private rooms or says who can read their files in a second wording while the files settings the page holds carry a recovery key, active or disabled: it calls the files encrypted on the device, not end-to-end encrypted, and says that the organization's recovery key can open them. Otherwise it SHALL show the former text. Each second wording SHALL have its own key, chosen by a literal call, with no request to learn of the key.
+
+#### Scenario: Room description with a recovery key
+- **WHEN** the tooltip of a private room's title is shown on a portal with an active recovery key
+- **THEN** it reads Common:PrivateRoomDescriptionWithRecoveryKey in the place of Common:PrivateRoomDescription
+
+#### Scenario: Disclosure with a recovery key
+- **WHEN** the disclosure of the private surface is shown on a portal with an active recovery key
+- **THEN** its body reads Common:PrivateRoomDisclosureBodyWithRecoveryKey in the place of Common:PrivateRoomDisclosureBody
+
+#### Scenario: Each affected text
+- **WHEN** one of Common:EncryptedRoomsNoKeyDescription, Common:DashboardE2eRoomsDescription, Common:PrivateRoomPanelDescription, Common:PrivateRoomsListEmptyDescription, Common:PrivateRoomsSectionNote, Common:PrivateRoomDisclosureTitle, Common:PrivateRoomEmptyTitle, Common:KeySetupIntro or Common:KeysManagementIntro would be shown on a portal with an active recovery key
+- **THEN** the key of the same name ending in WithRecoveryKey is shown in its place
+
+#### Scenario: Empty private room with a recovery key
+- **WHEN** an empty private room is shown on a portal with an active recovery key
+- **THEN** its title reads Common:PrivateRoomEmptyTitleWithRecoveryKey in the place of Common:PrivateRoomEmptyTitle
+
+#### Scenario: Second wording read
+- **WHEN** any second wording is shown
+- **THEN** it does not call the rooms or the files end-to-end encrypted, and it names the recovery key of the organization
+
+#### Scenario: Key disabled and not deleted yet
+- **WHEN** one of these texts is shown while the files settings carry a disabled recovery key
+- **THEN** the second wording is shown, while the texts that say access cannot be restored are the former ones
+
+#### Scenario: Link visitor
+- **WHEN** one of these texts is shown to a visitor of an external link, whose files settings carry no recovery key
+- **THEN** the former text is shown
+
+#### Scenario: Without a recovery key
+- **WHEN** the files settings carry no recovery key, or the page holds no files settings
+- **THEN** every one of these texts is the former one, byte for byte, and no request is made for the settings
+
+#### Scenario: Key appears while the page is open
+- **WHEN** the portal announces a recovery key to an open page of the client
+- **THEN** the texts follow the key the page holds after it read the settings again

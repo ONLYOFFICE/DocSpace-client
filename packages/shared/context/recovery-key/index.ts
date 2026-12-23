@@ -51,15 +51,30 @@ export const HasRecoveryKeyContext = createContext(false);
 
 export const useHasRecoveryKey = () => useContext(HasRecoveryKeyContext);
 
+/** Whether the files settings carry a disabled recovery key that is not deleted yet. */
+export const HasDisabledRecoveryKeyContext = createContext(false);
+
+/**
+ * For the texts about who can open the files. A disabled key opens them until
+ * it is deleted, though no access is returned with it: the texts about the
+ * return of access ask useHasRecoveryKey.
+ */
+export const useRecoveryKeyOpensFiles = () => {
+  const isDisabled = useContext(HasDisabledRecoveryKeyContext);
+  return useHasRecoveryKey() || isDisabled;
+};
+
 let active = false;
 
 export const hasActiveRecoveryKey = () => active;
 
 export const HasRecoveryKeyProvider = ({
   value,
+  isDisabled = false,
   children,
 }: {
   value: boolean;
+  isDisabled?: boolean;
   children?: ReactNode;
 }) => {
   active = value;
@@ -69,5 +84,9 @@ export const HasRecoveryKeyProvider = ({
     },
     [],
   );
-  return createElement(HasRecoveryKeyContext.Provider, { value }, children);
+  return createElement(
+    HasRecoveryKeyContext.Provider,
+    { value },
+    createElement(HasDisabledRecoveryKeyContext.Provider, { value: isDisabled }, children),
+  );
 };

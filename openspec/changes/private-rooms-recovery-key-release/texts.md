@@ -29,7 +29,8 @@ With a recovery key the product no longer calls the rooms "end-to-end encrypted"
   and what the texts do.
 - (b) Also state that this is not end-to-end encryption.
 
-The first text of each pair is shown without a recovery key, the second with one.
+The first text of each pair is shown without a recovery key, the second with one, and also while
+a disabled key is not deleted yet: until then its words still open the files prepared before.
 
 | Key | Place | Text |
 |---|---|---|

@@ -101,7 +101,10 @@ import {
   serializeIdentity,
 } from "@docspace/shared/services/encryption/identity";
 import { generateRecoveryMnemonic } from "@docspace/shared/services/encryption/recovery";
-import { HasRecoveryKeyContext } from "@docspace/shared/context/recovery-key";
+import {
+  HasDisabledRecoveryKeyContext,
+  HasRecoveryKeyContext,
+} from "@docspace/shared/context/recovery-key";
 import { applyNewIdentity } from "@docspace/shared/services/encryption/apply-new-identity";
 import { setEncryptionKeys } from "@docspace/shared/api/privacy";
 
@@ -744,6 +747,30 @@ describe("Texts about who can open the files have a wording for a portal with a 
 
     expect(screen.getByText("Common:KeySetupIntroWithRecoveryKey")).toBeVisible();
     expect(screen.queryByText("Common:KeySetupIntro")).toBeNull();
+  });
+
+  it("Key disabled and not deleted yet", async () => {
+    const { KeySetupDialog } = await vi.importActual<
+      typeof import("../KeySetupDialog")
+    >("../KeySetupDialog");
+    render(
+      <HasDisabledRecoveryKeyContext.Provider value>
+        <KeySetupDialog
+          step="explanation"
+          mnemonic="word"
+          isLoading={false}
+          onContinue={vi.fn()}
+          onPassphraseSubmit={vi.fn()}
+          onRecoveryConfirm={vi.fn()}
+          onBack={vi.fn()}
+          onCancel={vi.fn()}
+        />
+      </HasDisabledRecoveryKeyContext.Provider>,
+    );
+
+    expect(screen.getByText("Common:KeySetupIntroWithRecoveryKey")).toBeVisible();
+    // No access is returned with a disabled key.
+    expect(screen.getByText("Common:KeySetupNotStored")).toBeVisible();
   });
 });
 

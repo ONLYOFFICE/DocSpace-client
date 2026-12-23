@@ -38,7 +38,7 @@ import { useTranslation } from "react-i18next";
 
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
-import { useHasRecoveryKey } from "../../../context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "../../../context/recovery-key";
 
 import EmptyPrivateRoomLightIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.light.svg";
 import EmptyPrivateRoomDarkIcon from "PUBLIC_DIR/images/emptyview/empty.private.room.dark.svg";
@@ -81,7 +81,7 @@ export const EmptyPrivateRoomView: React.FC<EmptyPrivateRoomViewProps> = ({
   // namespace, so there's a single source of truth across both consumers.
   const { t } = useTranslation(["Common"]);
   const { isBase } = useTheme();
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
 
   const items = [
     { text: t("Common:PrivateRoomEmptyBenefitE2EE"), Icon: EncryptionIcon },

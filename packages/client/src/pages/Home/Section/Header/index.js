@@ -111,7 +111,7 @@ import KeyStateIndicator from "./sub-components/KeyStateIndicator";
 import PrivateSectionNote from "./sub-components/PrivateSectionNote";
 import { ChatToolbar } from "@onlyoffice/apps-ui-kit/ai-agent/chat-toolbar";
 import { getNewRoomLabel } from "SRC_DIR/helpers/newRoomLabel";
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "@docspace/shared/context/recovery-key";
 import { getAgentRights } from "SRC_DIR/helpers/agentRights";
 import { ProjectLogo } from "SRC_DIR/pages/AiProjects/sub-components/list/ProjectLogo";
 
@@ -269,7 +269,7 @@ const SectionHeaderContent = (props) => {
   const isFormsRoute = location.pathname.startsWith("/forms");
   const currentGroupName = currentGroup?.name;
 
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
 
   const { getContactsMenuItems, onContactsChange } = useContactsHeader({
     setUsersSelected,

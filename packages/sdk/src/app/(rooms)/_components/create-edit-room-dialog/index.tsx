@@ -107,7 +107,7 @@ import PrivateRoom32SvgUrl from "PUBLIC_DIR/images/icons/32/room/private.svg?url
 
 import { ReactSVG } from "react-svg";
 import { Link } from "@onlyoffice/apps-ui-kit/components/link";
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "@docspace/shared/context/recovery-key";
 
 import { RoomsRefreshContext } from "../../_contexts/RoomsRefreshContext";
 
@@ -150,7 +150,7 @@ const CreateEditRoomDialog = ({
   resolveEncryptionKeys,
 }: CreateEditRoomDialogProps) => {
   const { t } = useTranslation(["Common", "Files"]);
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
   const refreshRooms = React.useContext(RoomsRefreshContext);
   const dialogsStore = useDialogsStore();
 

@@ -44,7 +44,10 @@ import { ToggleButton } from "@onlyoffice/apps-ui-kit/components/toggle-button";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { useEncryption } from "@docspace/shared/context/encryption";
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import {
+  useHasRecoveryKey,
+  useRecoveryKeyOpensFiles,
+} from "@docspace/shared/context/recovery-key";
 import { activateAsButton } from "@docspace/shared/dialogs/key-dialog-keys";
 import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
 import {
@@ -104,6 +107,7 @@ const KeysManagement = ({
     publicKey,
   } = useEncryption();
   const hasRecoveryKey = useHasRecoveryKey();
+  const recoveryKeyOpensFiles = useRecoveryKeyOpensFiles();
   /** Formatted date the remembered-device record expires, or null. */
   const [rememberedUntil, setRememberedUntil] = useState<string | null>(null);
   const [passkeyPlatformOk, setPasskeyPlatformOk] = useState(false);
@@ -313,7 +317,7 @@ const KeysManagement = ({
     <div className={styles.sectionBody}>
       {/* Spec: private-rooms/key-management, "Keys management opens with an introduction" */}
       <Text as="p" className={styles.intro} dataTestId="keys_management_intro">
-        {hasRecoveryKey
+        {recoveryKeyOpensFiles
           ? t("Common:KeysManagementIntroWithRecoveryKey")
           : t("Common:KeysManagementIntro")}
       </Text>

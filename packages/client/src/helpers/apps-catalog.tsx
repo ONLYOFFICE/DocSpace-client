@@ -68,7 +68,7 @@ import CatalogDocumentsIcon from "PUBLIC_DIR/images/icons/16/catalog.documents.r
 import CatalogAiArbiterIcon from "PUBLIC_DIR/images/icons/16/catalog.ai-arbiter.react.svg";
 import CatalogPrivateIcon from "PUBLIC_DIR/images/icons/16/catalog.private.react.svg";
 
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "@docspace/shared/context/recovery-key";
 
 import { isAppTemporarilyDisabled } from "./disabled-apps";
 
@@ -95,7 +95,7 @@ export type AppCatalogItem = {
  */
 export const useAppsCatalog = (): AppCatalogItem[] => {
   const { t } = useTranslation(["Common"]);
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
 
   const catalog: AppCatalogItem[] = [
     {

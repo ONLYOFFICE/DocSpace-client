@@ -38,7 +38,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react";
-import { useHasRecoveryKey } from "@docspace/shared/context/recovery-key";
+import { useRecoveryKeyOpensFiles } from "@docspace/shared/context/recovery-key";
 
 import { useEncryptionIdentityStore } from "../../_store/EncryptionIdentityStore";
 
@@ -48,7 +48,7 @@ const STORAGE_PREFIX = "private-disclosure-dismissed:";
 
 const DisclosureBannerInner: React.FC = () => {
   const { t } = useTranslation(["Common"]);
-  const hasRecoveryKey = useHasRecoveryKey();
+  const hasRecoveryKey = useRecoveryKeyOpensFiles();
   const identityStore = useEncryptionIdentityStore();
   const userId = identityStore.userKeys?.userId ?? identityStore.ownerId;
 

@@ -138,8 +138,7 @@ type EncryptionShellProps = { children: React.ReactNode };
 const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
   const identityStore = useEncryptionIdentityStore();
   const userKeys = identityStore.userKeys;
-  const hasRecoveryKey =
-    useFilesSettingsStore()?.filesSettings?.recoveryKey?.state === "active";
+  const recoveryKeyState = useFilesSettingsStore()?.filesSettings?.recoveryKey?.state;
 
   useDeviceRecordPruning(identityStore.ownerId, identityStore.keys);
 
@@ -150,7 +149,10 @@ const EncryptionShellInner: React.FC<EncryptionShellProps> = ({ children }) => {
   }, [identityStore]);
 
   return (
-    <HasRecoveryKeyProvider value={hasRecoveryKey}>
+    <HasRecoveryKeyProvider
+      value={recoveryKeyState === "active"}
+      isDisabled={recoveryKeyState === "disabled"}
+    >
       <EncryptionProvider
         userKeys={userKeys}
         keysLoaded={identityStore.keys !== null}

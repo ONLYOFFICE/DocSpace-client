@@ -328,7 +328,10 @@ const EncryptionProviderWrapper = observer(
       : null;
 
   return (
-    <HasRecoveryKeyProvider value={!!filesSettingsStore?.activeRecoveryKey}>
+    <HasRecoveryKeyProvider
+      value={!!filesSettingsStore?.activeRecoveryKey}
+      isDisabled={!!filesSettingsStore?.disabledRecoveryKey}
+    >
       <EncryptionProvider
         userKeys={userKeys}
         keysLoaded={Array.isArray(keys)}

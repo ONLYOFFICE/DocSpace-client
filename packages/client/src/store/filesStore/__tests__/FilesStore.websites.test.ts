@@ -368,6 +368,43 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
     expect(getFolder).not.toHaveBeenCalled();
     expect(store.filter.total).toBe(1);
   });
+
+  it("takes the total from the server when a website that is not loaded is deleted", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([1, 2].map(website) as never);
+    const filter = store.filter.clone();
+    filter.total = 4;
+    store.setFilter(filter);
+    const getFolder = vi.spyOn(api.files, "getFolder").mockResolvedValue({
+      files: [],
+      folders: [],
+      websites: [website(3)],
+      total: 3,
+    } as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
+    await vi.waitFor(() => expect(store.filter.total).toBe(3));
+
+    const [, requestFilter] = getFolder.mock.calls[0];
+    expect(requestFilter.startIndex).toBe(2);
+    expect(requestFilter.pageCount).toBe(1);
+    expect(store.websites.map((w) => w.id)).toEqual([1, 2, 3]);
+    expect(store.hasMoreFiles).toBe(false);
+  });
+
+  it("reads nothing for a deleted website that is not listed when the list is loaded to its end", async () => {
+    const store = createTestFilesStore();
+    store.setWebsites([1, 2].map(website) as never);
+    const filter = store.filter.clone();
+    filter.total = 2;
+    store.setFilter(filter);
+    const getFolder = vi.spyOn(api.files, "getFolder");
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
+
+    expect(getFolder).not.toHaveBeenCalled();
+    expect(store.filter.total).toBe(2);
+  });
 });
 
 describe("FilesStore.addWebsite", () => {
@@ -415,6 +452,23 @@ describe("FilesStore.addWebsite", () => {
     store.setWebsites([website(1), website(2)] as never);
 
     store.addWebsite(website(3) as never);
+
+    expect(store.websites.map((w) => w.id)).toEqual([1, 2]);
+    expect(store.filter.total).toBe(11);
+  });
+
+  it("counts a website past the loaded ones once when the socket reports it too", async () => {
+    mockWebsites(3);
+    const store = createTestFilesStore();
+    const filter = store.filter.clone();
+    filter.sortBy = "DateAndTime";
+    filter.sortOrder = "ascending";
+    filter.total = 10;
+    store.setFilter(filter);
+    store.setWebsites([website(1), website(2)] as never);
+
+    store.addWebsite(website(3) as never);
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 3));
 
     expect(store.websites.map((w) => w.id)).toEqual([1, 2]);
     expect(store.filter.total).toBe(11);

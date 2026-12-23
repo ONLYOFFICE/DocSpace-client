@@ -49,7 +49,7 @@ export type CarryResult = {
   carried: number;
   /** Those of `carried` whose header holds no name to compare the key with. */
   unchecked: number;
-  bad: VerifyBadEntry[];
+  bad: Omit<VerifyBadEntry, "digest">[];
   /** The rooms with a refused request or a file the server did not store. */
   unfinished: Array<{ roomId: number; title: string }>;
   /** The session closed before the last room. */

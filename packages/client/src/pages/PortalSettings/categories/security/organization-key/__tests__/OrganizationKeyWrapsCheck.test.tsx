@@ -146,9 +146,9 @@ const outcome = (extra: Partial<VerifyResult> = {}): VerifyResult => ({
 
 const twoAuthors = outcome({
   bad: [
-    { roomId: 1, fileId: 101, makerId: "alice" },
-    { roomId: 1, fileId: 102, makerId: "alice" },
-    { roomId: 2, fileId: 201, makerId: "bob" },
+    { roomId: 1, fileId: 101, makerId: "alice", digest: "d" },
+    { roomId: 1, fileId: 102, makerId: "alice", digest: "d" },
+    { roomId: 2, fileId: 201, makerId: "bob", digest: "d" },
   ],
 });
 
@@ -243,7 +243,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
           const wait = setInterval(() => {
             if (!fake.session!.isOpen) {
               clearInterval(wait);
-              resolve(outcome({ complete: false, stopped: true, bad: [{ roomId: 1, fileId: 9, makerId: "m" }] }));
+              resolve(outcome({ complete: false, stopped: true, bad: [{ roomId: 1, fileId: 9, makerId: "m", digest: "d" }] }));
             }
           }, 5);
         }),

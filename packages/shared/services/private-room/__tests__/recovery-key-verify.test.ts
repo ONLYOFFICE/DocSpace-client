@@ -1,6 +1,8 @@
 // (c) Copyright Ascensio System SIA 2009-2026
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { createHash } from "node:crypto";
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type {
@@ -9,7 +11,7 @@ import type {
 } from "../../../api/privacy/types";
 
 type Outcome = "good" | "bad" | "unchecked" | "missing";
-type FakeRoom = { room: TRecoveryKeyRoom; files: { fileId: number; outcome: Outcome }[] };
+type FakeRoom = { room: TRecoveryKeyRoom; files: { fileId: number; outcome: Outcome; wrap?: string }[] };
 
 const server = vi.hoisted(() => ({
   rooms: [] as FakeRoom[],
@@ -47,7 +49,7 @@ vi.mock("../../../api/privacy", () => ({
     const page = files.slice(0, server.wrapsPage);
     const wraps: TRecoveryKeyRoomWrap[] = page.map((file) => ({
       fileId: file.fileId,
-      privateKeyEnc: `wrap-${file.fileId}`,
+      privateKeyEnc: file.wrap ?? `wrap-${file.fileId}`,
       makerId: `maker-${file.fileId}`,
     }));
     return { wraps, hasMore: files.length > page.length };
@@ -113,6 +115,23 @@ const room = (roomId: number, extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryK
 const files = (from: number, outcomes: Outcome[]) =>
   outcomes.map((outcome, i) => ({ fileId: from + i, outcome }));
 
+const badEntry = (roomId: number, fileId: number, makerId = "m"): VerifyBadEntry => ({
+  roomId,
+  fileId,
+  makerId,
+  digest: createHash("sha256").update(`wrap-${fileId}`).digest("hex"),
+});
+
+/** The server holds the entries as the check read them. */
+const store = (bad: VerifyBadEntry[]) => {
+  server.rooms = Array.from(new Set(bad.map((entry) => entry.roomId)), (roomId) => ({
+    room: room(roomId),
+    files: bad
+      .filter((entry) => entry.roomId === roomId)
+      .map(({ fileId }) => ({ fileId, outcome: "bad" as const })),
+  }));
+};
+
 const fakeSession = (keyId = KEY_ID) => {
   let open = true;
   const session = {
@@ -164,9 +183,9 @@ describe("The check deletes nothing on its own", () => {
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
     expect(result.bad).toEqual([
-      { roomId: 1, fileId: 11, makerId: "maker-11" },
-      { roomId: 1, fileId: 13, makerId: "maker-13" },
-      { roomId: 2, fileId: 20, makerId: "maker-20" },
+      badEntry(1, 11, "maker-11"),
+      badEntry(1, 13, "maker-13"),
+      badEntry(2, 20, "maker-20"),
     ]);
     expect(result).toMatchObject({ good: 1, unchecked: 1, complete: true });
     expect(deleteRecoveryKeyWraps).not.toHaveBeenCalled();
@@ -174,10 +193,11 @@ describe("The check deletes nothing on its own", () => {
 
   it("Deletion confirmed", async () => {
     const bad: VerifyBadEntry[] = [
-      { roomId: 2, fileId: 21, makerId: "m" },
-      { roomId: 1, fileId: 11, makerId: "m" },
-      { roomId: 1, fileId: 12, makerId: "m" },
+      badEntry(2, 21),
+      badEntry(1, 11),
+      badEntry(1, 12),
     ];
+    store(bad);
 
     const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
 
@@ -200,9 +220,10 @@ describe("The check deletes nothing on its own", () => {
   it("Password refused (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordRefusedException)", async () => {
     server.deleteStatus.set(1, { status: 403, type: PASSWORD_REFUSED_TYPE });
     const bad: VerifyBadEntry[] = [
-      { roomId: 1, fileId: 11, makerId: "m" },
-      { roomId: 2, fileId: 21, makerId: "m" },
+      badEntry(1, 11),
+      badEntry(2, 21),
     ];
+    store(bad);
 
     const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
 
@@ -214,9 +235,10 @@ describe("The check deletes nothing on its own", () => {
   it("Attempts blocked (RecoveryKeyManager.DemandPasswordAsync, RecoveryKeyPasswordBlockedException)", async () => {
     server.deleteStatus.set(1, { status: 403, type: PASSWORD_BLOCKED_TYPE });
     const bad: VerifyBadEntry[] = [
-      { roomId: 1, fileId: 11, makerId: "m" },
-      { roomId: 2, fileId: 21, makerId: "m" },
+      badEntry(1, 11),
+      badEntry(2, 21),
     ];
+    store(bad);
 
     const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
 
@@ -228,16 +250,17 @@ describe("The check deletes nothing on its own", () => {
   it("Deletion refused for a room (a 403 without a password type)", async () => {
     server.deleteStatus.set(1, { status: 403 });
     const bad: VerifyBadEntry[] = [
-      { roomId: 1, fileId: 11, makerId: "m" },
-      { roomId: 2, fileId: 21, makerId: "m" },
-      { roomId: 2, fileId: 22, makerId: "m" },
+      badEntry(1, 11),
+      badEntry(2, 21),
+      badEntry(2, 22),
     ];
+    store(bad);
 
     const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
 
     expect(result).toEqual({
       deleted: 2,
-      left: [{ roomId: 1, fileId: 11, makerId: "m" }],
+      left: [badEntry(1, 11)],
       passwordRefused: false,
       passwordBlocked: false,
     });
@@ -247,9 +270,10 @@ describe("The check deletes nothing on its own", () => {
   it("Deletion refused for a room: a failed request leaves its entries", async () => {
     vi.mocked(deleteRecoveryKeyWraps).mockRejectedValueOnce(new Error("offline"));
     const bad: VerifyBadEntry[] = [
-      { roomId: 1, fileId: 11, makerId: "m" },
-      { roomId: 2, fileId: 21, makerId: "m" },
+      badEntry(1, 11),
+      badEntry(2, 21),
     ];
+    store(bad);
 
     const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
 
@@ -257,12 +281,41 @@ describe("The check deletes nothing on its own", () => {
   });
 
   it("deletes 450 entries of one room in three requests", async () => {
-    const bad = Array.from({ length: 450 }, (_, i) => ({ roomId: 1, fileId: i + 1, makerId: "m" }));
+    const bad = Array.from({ length: 450 }, (_, i) => badEntry(1, i + 1));
+    store(bad);
 
     const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
 
     expect(result.deleted).toBe(450);
     expect(server.deleted.map((call) => call.fileIds.length)).toEqual([DELETE_BATCH, DELETE_BATCH, 50]);
+  });
+
+  // Spec: private-rooms/encryption-core, "Entry stored again since the check"
+  it("Entry stored again since the check", async () => {
+    server.wrapsPage = 2;
+    server.rooms = [
+      { room: room(1), files: files(10, ["bad", "bad", "bad", "bad"]) },
+      { room: room(2), files: files(20, ["bad"]) },
+    ];
+    const { bad } = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    server.rooms[0].files[1].wrap = "wrap stored again";
+    server.rooms[0].files.splice(2, 1);
+    server.rooms[1].files[0].wrap = "wrap stored again";
+
+    const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
+
+    expect(server.deleted.map(({ roomId, fileIds }) => [roomId, fileIds])).toEqual([[1, [10, 13]]]);
+    expect(result).toMatchObject({ deleted: 2, left: [] });
+  });
+
+  it("Entries that cannot be read again stay", async () => {
+    const bad = [badEntry(1, 11), badEntry(2, 21)];
+    store(bad);
+    server.refuseWraps.add(1);
+
+    const result = await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "hash" });
+
+    expect(result).toMatchObject({ deleted: 1, left: [bad[0]] });
   });
 
   it("never puts a good or an unchecked entry into a deletion", async () => {
@@ -278,7 +331,8 @@ describe("The check deletes nothing on its own", () => {
   });
 
   it("sends no deletion without a hash and keeps the hash nowhere after the last answer", async () => {
-    const bad = [{ roomId: 1, fileId: 11, makerId: "m" }];
+    const bad = [badEntry(1, 11)];
+    store(bad);
 
     expect(await deleteBadRecoveryWraps({ keyId: KEY_ID, bad, passwordHash: "" })).toEqual({
       deleted: 0,
@@ -367,7 +421,7 @@ describe("The time of the check is written only after a full pass", () => {
 
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
-    expect(result.bad).toEqual([{ roomId: 3, fileId: 30, makerId: "maker-30" }]);
+    expect(result.bad).toEqual([badEntry(3, 30, "maker-30")]);
     expect(result).toMatchObject({ complete: false, stopped: false });
     expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
   });
@@ -455,8 +509,8 @@ describe("An interrupted check goes on from where it stopped", () => {
     expect(requestedRooms()).not.toContain(1);
     expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([2, 21]);
     expect(result.bad).toEqual([
-      { roomId: 1, fileId: 10, makerId: "maker-10" },
-      { roomId: 2, fileId: 21, makerId: "maker-21" },
+      badEntry(1, 10, "maker-10"),
+      badEntry(2, 21, "maker-21"),
     ]);
     expect(result).toMatchObject({ good: 4, complete: true });
     expect(localStorage.getItem(POSITION)).toBeNull();
@@ -533,12 +587,34 @@ describe("An interrupted check goes on from where it stopped", () => {
       afterFileId: 10,
       good: 0,
       unchecked: 0,
-      bad: [{ roomId: 1, fileId: 10, makerId: "maker-10" }],
+      bad: [badEntry(1, 10, "maker-10")],
       incomplete: false,
       savedAt: expect.any(Number),
     });
     expect(seen.map((item) => item.value).join("")).not.toContain("wrap-");
     expect(namesIn(localStorage)).toEqual([]);
+  });
+
+  // Spec: private-rooms/encryption-core, "Check started in a second tab"
+  it("Check started in a second tab", async () => {
+    const position = JSON.stringify({ ...savedPosition, savedAt: Date.now() });
+    localStorage.setItem(POSITION, position);
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+    const request = vi.fn(
+      async (_name: string, _options: unknown, run: (lock: object | null) => unknown) => run(null),
+    );
+    Object.defineProperty(navigator, "locks", { value: { request }, configurable: true });
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    Reflect.deleteProperty(navigator, "locks");
+
+    expect(request.mock.calls[0].slice(0, 2)).toEqual([POSITION, { ifAvailable: true }]);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0]);
+    expect(result).toMatchObject({ good: 2, complete: true });
+    expect(localStorage.getItem(POSITION)).toBe(position);
   });
 
   it("goes on when the position cannot be kept", async () => {

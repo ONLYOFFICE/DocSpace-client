@@ -43,12 +43,25 @@ import type { TRecoveryKeyRoom } from "../../api/privacy/types";
 import type { RecoverySession } from "../encryption/recovery-session";
 import { answerOf, passwordRefusalOf } from "../encryption/recovery-key-errors";
 import { announceSettingsStale } from "../encryption/recovery-key-trust";
+import { getCrypto } from "../encryption/utils";
 import { readRecoveryHeaders } from "./recovery-key-headers";
 
 /** The server deletes the entries of at most this many files per call. */
 export const DELETE_BATCH = 200;
 
-export type VerifyBadEntry = { roomId: number; fileId: number; makerId: string };
+export type VerifyBadEntry = {
+  roomId: number;
+  fileId: number;
+  makerId: string;
+  /** SHA-256 of the entry as the check read it, in hex. */
+  digest: string;
+};
+
+const digestOf = async (wrapped: string) =>
+  Array.from(
+    new Uint8Array(await getCrypto().digest("SHA-256", new TextEncoder().encode(wrapped))),
+    (byte) => byte.toString(16).padStart(2, "0"),
+  ).join("");
 
 export type VerifyCounts = {
   good: number;
@@ -67,7 +80,7 @@ export type VerifyResult = VerifyCounts & {
   verifiedOn?: string;
 };
 
-/** What is kept in the browser between two pages of a check: ids and counts only. */
+/** What is kept in the browser between two pages of a check: ids, counts and digests of bad entries only. */
 type VerifyPosition = VerifyCounts & {
   keyId: string;
   roomId: number;
@@ -79,6 +92,22 @@ type VerifyPosition = VerifyCounts & {
 const POSITION_LIFETIME = 24 * 60 * 60 * 1000;
 
 export const verifyPositionName = (userId: string) => `recovery-key-verify-${userId}`;
+
+type VerifyParams = {
+  session: RecoverySession;
+  userId: string;
+  onProgress?: (progress: VerifyProgress) => void;
+};
+
+/** One tab of the user keeps the position; a check beside it starts over and leaves no trace. */
+// Spec: private-rooms/encryption-core, "Check started in a second tab"
+export async function verifyRecoveryWraps(params: VerifyParams): Promise<VerifyResult> {
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  if (!locks) return verify(params, true);
+  return locks.request(verifyPositionName(params.userId), { ifAvailable: true }, (lock) =>
+    verify(params, !!lock),
+  );
+}
 
 // Spec: private-rooms/encryption-core, "An interrupted check goes on from where it stopped"
 const peekPosition = (name: string, keyId: string): VerifyPosition | null => {
@@ -117,14 +146,12 @@ export const listRecoveryRooms = async () => {
 };
 
 // Spec: private-rooms/encryption-core, "The check deletes nothing on its own"
-export async function verifyRecoveryWraps(params: {
-  session: RecoverySession;
-  userId: string;
-  onProgress?: (progress: VerifyProgress) => void;
-}): Promise<VerifyResult> {
-  const { session, userId, onProgress } = params;
+async function verify(
+  { session, userId, onProgress }: VerifyParams,
+  keepsPosition: boolean,
+): Promise<VerifyResult> {
   const name = verifyPositionName(userId);
-  const saved = readPosition(name, session.keyId);
+  const saved = keepsPosition ? readPosition(name, session.keyId) : null;
   const counts: VerifyCounts = {
     good: saved?.good ?? 0,
     unchecked: saved?.unchecked ?? 0,
@@ -183,7 +210,12 @@ export async function verifyRecoveryWraps(params: {
         }
         if (outcome === "good") counts.good += 1;
         else if (outcome === "bad")
-          counts.bad.push({ roomId: room.roomId, fileId: wrap.fileId, makerId: wrap.makerId });
+          counts.bad.push({
+            roomId: room.roomId,
+            fileId: wrap.fileId,
+            makerId: wrap.makerId,
+            digest: await digestOf(wrap.privateKeyEnc),
+          });
         else counts.unchecked += 1;
       }
       hasMore = page.hasMore && page.wraps.length > 0;
@@ -197,7 +229,7 @@ export async function verifyRecoveryWraps(params: {
         savedAt: Date.now(),
       };
       try {
-        localStorage.setItem(name, JSON.stringify(position));
+        if (keepsPosition) localStorage.setItem(name, JSON.stringify(position));
       } catch {
         // A position that cannot be kept only means the next check starts over.
       }
@@ -208,7 +240,7 @@ export async function verifyRecoveryWraps(params: {
   }
 
   if (!session.isOpen) return stopped();
-  localStorage.removeItem(name);
+  if (keepsPosition) localStorage.removeItem(name);
   const result: VerifyResult = { ...counts, complete: !incomplete, stopped: false };
   if (!result.complete) return result;
 
@@ -223,13 +255,33 @@ export async function verifyRecoveryWraps(params: {
 
 export type DeleteBadResult = {
   deleted: number;
-  /** The bad entries no request deleted: those of a refused room or after a refused password. */
+  /** The bad entries still stored: those of a refused room or after a refused password. */
   left: VerifyBadEntry[];
   /** The server refused the password: the deletion stopped there. */
   passwordRefused: boolean;
   /** The server blocks the attempts of the caller's password: the deletion stopped there. */
   passwordBlocked: boolean;
 };
+
+/** The entries among `bad`, ascending by file, that are stored as the check read them. */
+// Spec: private-rooms/encryption-core, "Entry stored again since the check"
+async function stillStored(roomId: number, bad: VerifyBadEntry[]): Promise<VerifyBadEntry[]> {
+  const digests = new Map(bad.map((entry) => [entry.fileId, entry.digest]));
+  const lastFileId = bad[bad.length - 1].fileId;
+  const same = new Set<number>();
+  let afterFileId = bad[0].fileId - 1;
+  let hasMore = true;
+  while (hasMore && afterFileId < lastFileId) {
+    const page = await getRecoveryKeyRoomWraps(roomId, afterFileId);
+    for (const wrap of page.wraps) {
+      const digest = digests.get(wrap.fileId);
+      if (digest && digest === (await digestOf(wrap.privateKeyEnc))) same.add(wrap.fileId);
+    }
+    hasMore = page.hasMore && page.wraps.length > 0;
+    afterFileId = page.wraps[page.wraps.length - 1]?.fileId ?? afterFileId;
+  }
+  return bad.filter((entry) => same.has(entry.fileId));
+}
 
 // Spec: private-rooms/encryption-core, "The check deletes nothing on its own"
 export async function deleteBadRecoveryWraps(params: {
@@ -243,22 +295,26 @@ export async function deleteBadRecoveryWraps(params: {
     return { deleted: 0, left: [...bad], passwordRefused: false, passwordBlocked: false };
   }
 
-  const byRoom = new Map<number, number[]>();
+  const byRoom = new Map<number, VerifyBadEntry[]>();
   for (const entry of bad) {
-    const fileIds = byRoom.get(entry.roomId);
-    if (fileIds) fileIds.push(entry.fileId);
-    else byRoom.set(entry.roomId, [entry.fileId]);
+    const entries = byRoom.get(entry.roomId);
+    if (entries) entries.push(entry);
+    else byRoom.set(entry.roomId, [entry]);
   }
   let deleted = 0;
-  const sent = new Set<number>();
-  const leftOf = () => bad.filter((entry) => !sent.has(entry.fileId));
-  for (const [roomId, fileIds] of Array.from(byRoom).sort(([a], [b]) => a - b)) {
-    for (let i = 0; i < fileIds.length; i += DELETE_BATCH) {
+  const settled = new Set<number>();
+  const leftOf = () => bad.filter((entry) => !settled.has(entry.fileId));
+  for (const [roomId, entries] of Array.from(byRoom).sort(([a], [b]) => a - b)) {
+    entries.sort((a, b) => a.fileId - b.fileId);
+    for (let i = 0; i < entries.length; i += DELETE_BATCH) {
       try {
-        const batch = fileIds.slice(i, i + DELETE_BATCH);
-        const answer = await deleteRecoveryKeyWraps(roomId, keyId, batch, passwordHash);
-        deleted += answer.fileIds.length;
-        batch.forEach((fileId) => sent.add(fileId));
+        const batch = entries.slice(i, i + DELETE_BATCH);
+        const stored = (await stillStored(roomId, batch)).map((entry) => entry.fileId);
+        if (stored.length > 0) {
+          const answer = await deleteRecoveryKeyWraps(roomId, keyId, stored, passwordHash);
+          deleted += answer.fileIds.length;
+        }
+        batch.forEach((entry) => settled.add(entry.fileId));
       } catch (error) {
         const refusal = passwordRefusalOf(error);
         if (refusal) {

@@ -165,12 +165,6 @@
   color: var(--dev-tools-text-secondary);
 }
 
-.groupTitle {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
 .toggleGroup {
   display: flex;
   flex-direction: column;
@@ -332,13 +326,8 @@
   gap: 16px;
 }
 
-.limitField {
-  max-width: 320px;
+.limitsRow {
   margin-top: 10px;
-
-  @include mixins.mobile {
-    max-width: none;
-  }
 }
 
 .addRuleAction {

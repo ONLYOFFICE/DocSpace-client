@@ -110,6 +110,28 @@ Cancel, keep a rule that failed to delete, and show demo code to copy.
 - **WHEN** an administrator clears the secret key
 - **THEN** Save is disabled
 
+### Requirement: Converter limits of the instance
+
+The Settings tab SHALL show the limits the instance stores for the size of a downloaded file and for the unpacked size
+of documents, spreadsheets, presentations and diagrams, an unset limit as an empty field, and SHALL send all five on
+every save of the general settings, an empty field as no limit. A value below 1 or above the maximum SHALL be refused
+at its field; the maximum named in a refusal of the server SHALL replace the known one.
+
+#### Scenario: Changing one limit
+
+- **WHEN** an administrator changes one limit and saves
+- **THEN** the other four keep their stored values
+
+#### Scenario: Clearing a limit
+
+- **WHEN** an administrator clears a limit and saves
+- **THEN** that limit is unset and the others stay
+
+#### Scenario: Limit above the maximum
+
+- **WHEN** an administrator saves a limit above the maximum
+- **THEN** the field shows an error naming the maximum and nothing is sent
+
 ### Requirement: Preview of the editors
 
 The Preview tab SHALL open the instance's editors on a desktop, show a fallback when the instance cannot be reached,

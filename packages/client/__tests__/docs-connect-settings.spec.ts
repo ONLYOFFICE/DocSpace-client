@@ -38,14 +38,16 @@ import {
   colorThemeHandler,
   settingsHandler,
   TypeSettings,
+  docsConnectConfigRefusedHandler,
   docsConnectHandlers,
   docsConnectServerErrorHandler,
+  docsConnectStoredConfigHandlers,
   DOCS_CONNECT_FROZEN_NOW,
   DOCS_CONNECT_SECRET,
   DOCS_CONNECT_TENANT_ADDRESS,
   PATH_DOCS_CONNECT_CONFIG,
 } from "@docspace/shared/__mocks__/handlers";
-import type { BrowserContext } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 import { TEST_PORT } from "./fixtures/base";
 import { expect, test } from "./fixtures/shared-page";
 import type { WorkerFixture } from "@docspace/shared/__mocks__/e2e";
@@ -106,7 +108,7 @@ const usePaidPreset = (mockRequest: WorkerFixture) => {
   );
 };
 
-const waitForConfigUpdate = (page: import("@playwright/test").Page) =>
+const waitForConfigUpdate = (page: Page) =>
   page.waitForRequest(
     (request) =>
       request.method() === "PUT" &&
@@ -323,5 +325,248 @@ test.describe("Docs Connect preview tab", () => {
     ).toBeVisible({ timeout: FIRST_RENDER_TIMEOUT });
 
     await expect(page.getByText("Reload page")).toBeHidden();
+  });
+});
+
+const STORED_CONVERTER = {
+  maxDownloadBytes: 209715200,
+  inputLimits: {
+    document: 104857600,
+    spreadsheet: 314572800,
+    presentation: 104857600,
+    diagram: 104857600,
+  },
+};
+
+const LIMIT_ABOVE_MAX =
+  "The file size limit cannot exceed 524288000 bytes (500 MB). Enter a smaller value.";
+const LIMIT_BELOW_MIN =
+  "Enter 1 or more, or leave the field empty to use the editor's default limit.";
+
+const converterInput = (page: Page, field: string) =>
+  page.getByTestId(`docs_connect_converter_limit_${field}`);
+
+const openSettings = async (page: Page, baseUrl: string) => {
+  await page.goto(`${baseUrl}${SETTINGS_ROUTE}`);
+  await expect(converterInput(page, "maxDownloadBytes")).toBeVisible({
+    timeout: FIRST_RENDER_TIMEOUT,
+  });
+};
+
+const expectConverterValues = async (
+  page: Page,
+  [maxDownloadBytes, document, spreadsheet, presentation, diagram]: string[],
+) => {
+  await expect(converterInput(page, "maxDownloadBytes")).toHaveValue(
+    maxDownloadBytes,
+  );
+  await expect(converterInput(page, "document")).toHaveValue(document);
+  await expect(converterInput(page, "spreadsheet")).toHaveValue(spreadsheet);
+  await expect(converterInput(page, "presentation")).toHaveValue(presentation);
+  await expect(converterInput(page, "diagram")).toHaveValue(diagram);
+};
+
+test.describe("Docs Connect converter limits", () => {
+  for (const [name, converter] of [
+    ["the section was never set", null],
+    ["the limits are cleared", { maxDownloadBytes: null, inputLimits: null }],
+  ] as const) {
+    test(`shows empty limits when ${name}`, async ({
+      page,
+      baseUrl,
+      mockRequest,
+    }) => {
+      mockRequest.use(...docsConnectStoredConfigHandlers(TEST_PORT, converter));
+      await openSettings(page, baseUrl);
+
+      await expectConverterValues(page, ["", "", "", "", ""]);
+    });
+  }
+
+  test("changes and clears one limit without touching the others", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      ...docsConnectStoredConfigHandlers(TEST_PORT, STORED_CONVERTER),
+    );
+    await openSettings(page, baseUrl);
+
+    await converterInput(page, "document").fill("157286400");
+    await converterInput(page, "spreadsheet").fill("");
+
+    const configRequest = waitForConfigUpdate(page);
+    await page.getByTestId("save-button").click();
+
+    expect((await configRequest).postDataJSON()).toMatchObject({
+      converter: {
+        maxDownloadBytes: 209715200,
+        inputLimits: {
+          document: 157286400,
+          spreadsheet: null,
+          presentation: 104857600,
+          diagram: 104857600,
+        },
+      },
+    });
+    await expect(
+      page.getByText("Settings have been successfully updated"),
+    ).toBeVisible();
+
+    await openSettings(page, baseUrl);
+    await expectConverterValues(page, [
+      "209715200",
+      "157286400",
+      "",
+      "104857600",
+      "104857600",
+    ]);
+  });
+
+  test("keeps the limits when other settings are saved", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      ...docsConnectStoredConfigHandlers(TEST_PORT, STORED_CONVERTER),
+    );
+    await openSettings(page, baseUrl);
+
+    await page
+      .getByTestId("docs_connect_settings_header_input")
+      .fill("CustomAuthHeader");
+    await page.getByTestId("save-button").click();
+    await expect(
+      page.getByText("Settings have been successfully updated"),
+    ).toBeVisible();
+
+    await openSettings(page, baseUrl);
+    await expect(
+      page.getByTestId("docs_connect_settings_header_input"),
+    ).toHaveValue("CustomAuthHeader");
+    await expectConverterValues(page, [
+      "209715200",
+      "104857600",
+      "314572800",
+      "104857600",
+      "104857600",
+    ]);
+  });
+
+  test("refuses limits out of bounds at the field and sends nothing", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openSettings(page, baseUrl);
+
+    let updates = 0;
+    page.on("request", (request) => {
+      if (
+        request.method() === "PUT" &&
+        request.url().includes(PATH_DOCS_CONNECT_CONFIG)
+      )
+        updates += 1;
+    });
+
+    await converterInput(page, "maxDownloadBytes").fill("524288001");
+    await converterInput(page, "diagram").fill("0");
+    await page.getByTestId("save-button").click();
+
+    await expect(page.getByText(LIMIT_ABOVE_MAX)).toBeVisible();
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeVisible();
+    expect(updates).toBe(0);
+
+    await converterInput(page, "diagram").fill("");
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeHidden();
+
+    await page.getByTestId("cancel-button").click();
+    await expect(page.getByText(LIMIT_ABOVE_MAX)).toBeHidden();
+    await expect(converterInput(page, "maxDownloadBytes")).toHaveValue(
+      "209715200",
+    );
+  });
+
+  test("takes the maximum from the refusal of the server", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    await openSettings(page, baseUrl);
+    mockRequest.use(
+      docsConnectConfigRefusedHandler(TEST_PORT, {
+        error: {
+          message:
+            "Docs Connect refused the configuration: converter.inputLimits.spreadsheet must be between 1 and 262144000 bytes",
+        },
+        status: 1,
+        statusCode: 400,
+      }),
+    );
+
+    await converterInput(page, "spreadsheet").fill("300000000");
+    await page.getByTestId("save-button").click();
+
+    await expect(
+      page.getByText(
+        "The file size limit cannot exceed 262144000 bytes (250 MB). Enter a smaller value.",
+      ),
+    ).toBeVisible();
+    await expect(converterInput(page, "spreadsheet")).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+  });
+
+  test("shows a refusal without a reason as it is", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    await openSettings(page, baseUrl);
+    mockRequest.use(
+      docsConnectConfigRefusedHandler(TEST_PORT, {
+        error: { message: "Docs Connect refused the configuration" },
+        status: 1,
+        statusCode: 400,
+      }),
+    );
+
+    await converterInput(page, "document").fill("1024");
+    await page.getByTestId("save-button").click();
+
+    await expect(
+      page.getByText("Docs Connect refused the configuration"),
+    ).toBeVisible();
+  });
+
+  test("shows a validation error of the server at its field", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    await openSettings(page, baseUrl);
+    mockRequest.use(
+      docsConnectConfigRefusedHandler(TEST_PORT, {
+        response: {
+          title: "One or more validation errors occurred.",
+          status: 400,
+          errors: {
+            "Converter.InputLimits.Document": [
+              "The field Document must be between 1 and 9223372036854775807.",
+            ],
+          },
+        },
+        status: 0,
+        statusCode: 400,
+      }),
+    );
+
+    await converterInput(page, "document").fill("1024");
+    await page.getByTestId("save-button").click();
+
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeVisible();
+    await expect(page.getByText("9223372036854775807")).toBeHidden();
   });
 });

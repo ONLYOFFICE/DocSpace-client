@@ -44,7 +44,6 @@ import { getBrandName } from "@docspace/shared/constants/brands";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
-import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { TextInput, InputType } from "@onlyoffice/apps-ui-kit/components/text-input";
 import { FieldContainer } from "@onlyoffice/apps-ui-kit/components/field-container";
 import { ToggleButton } from "@onlyoffice/apps-ui-kit/components/toggle-button";
@@ -68,6 +67,22 @@ import type { TTranslation } from "@docspace/shared/types";
 import AddRuleDialog from "./sub-components/AddRuleDialog";
 import ApplyToPortalDialog from "./sub-components/ApplyToPortalDialog";
 import ResetRulesDialog from "./sub-components/ResetRulesDialog";
+import {
+  DEFAULT_MAX_CONVERTER_LIMIT,
+  INPUT_LIMIT_FIELDS,
+  getConverterLimits,
+  getConverterPayload,
+  hasConverterChanges,
+  parseConverterRefusal,
+  splitValidationErrors,
+  validateConverterLimits,
+} from "./converterLimits";
+import type {
+  TConverterErrors,
+  TConverterField,
+  TConverterLimits,
+  TValidationErrors,
+} from "./converterLimits";
 
 import styles from "./TenantPanel.module.scss";
 
@@ -107,12 +122,17 @@ const getValidationErrors = (error: unknown) => {
   const errors = error.response?.data?.response?.errors;
 
   return errors && typeof errors === "object"
-    ? (errors as Record<string, string[] | string>)
+    ? (errors as TValidationErrors)
     : undefined;
 };
 
+const getServerErrorMessage = (error: unknown) =>
+  axios.isAxiosError<{ error?: { message?: string } }>(error)
+    ? error.response?.data?.error?.message
+    : undefined;
+
 const getFieldErrorText = (
-  errors: Record<string, string[] | string> | undefined,
+  errors: TValidationErrors | undefined,
   field: string,
 ) => {
   const value = errors?.[field];
@@ -121,9 +141,7 @@ const getFieldErrorText = (
   return typeof text === "string" && text !== "" ? text : undefined;
 };
 
-const getValidationErrorText = (
-  errors: Record<string, string[] | string> | undefined,
-) => {
+const getValidationErrorText = (errors: TValidationErrors | undefined) => {
   if (!errors) return undefined;
 
   const text = Object.keys(errors)
@@ -134,9 +152,7 @@ const getValidationErrorText = (
   return text === "" ? undefined : text;
 };
 
-const getFileSizeLimitFromError = (
-  errors: Record<string, string[] | string> | undefined,
-) => {
+const getFileSizeLimitFromError = (errors: TValidationErrors | undefined) => {
   const text = getFieldErrorText(errors, FILE_SIZE_LIMIT_FIELD);
 
   if (!text) return undefined;
@@ -187,14 +203,24 @@ const Settings = ({
   const [resetRulesDialogVisible, setResetRulesDialogVisible] =
     useState(false);
 
-  const [savedMaxDownload, setSavedMaxDownload] = useState(() =>
+  const [savedFileSizeLimit, setSavedFileSizeLimit] = useState(() =>
     info?.config.server.fileSizeLimit != null
       ? String(info.config.server.fileSizeLimit)
       : "",
   );
-  const [maxDownloadBytes, setMaxDownloadBytes] = useState(savedMaxDownload);
+  const [fileSizeLimit, setFileSizeLimit] = useState(savedFileSizeLimit);
   const [maxFileSizeLimit, setMaxFileSizeLimit] = useState(
     DEFAULT_MAX_FILE_SIZE_LIMIT,
+  );
+  const [savedConverterLimits, setSavedConverterLimits] =
+    useState<TConverterLimits>(() =>
+      getConverterLimits(info?.config.converter),
+    );
+  const [converterLimits, setConverterLimits] =
+    useState<TConverterLimits>(savedConverterLimits);
+  const [converterErrors, setConverterErrors] = useState<TConverterErrors>({});
+  const [maxConverterLimit, setMaxConverterLimit] = useState(
+    DEFAULT_MAX_CONVERTER_LIMIT,
   );
   const [isSavingRules, setIsSavingRules] = useState(false);
 
@@ -245,16 +271,17 @@ const Settings = ({
     general.secret !== baseline.secret ||
     general.wopiEnabled !== baseline.wopiEnabled ||
     general.anonymous !== baseline.anonymous ||
-    maxDownloadBytes !== savedMaxDownload;
+    fileSizeLimit !== savedFileSizeLimit ||
+    hasConverterChanges(converterLimits, savedConverterLimits);
 
   const isHeaderEmpty = general.header.trim() === "";
   const isSecretEmpty = general.secret.trim() === "";
 
   const isGeneralValid = !isHeaderEmpty && !isSecretEmpty;
 
-  const serverPayload = (anonymous: boolean, maxDownload: string) => ({
+  const serverPayload = (anonymous: boolean, limit: string) => ({
     isAnonymousSupport: anonymous,
-    fileSizeLimit: Number(maxDownload) || 0,
+    fileSizeLimit: Number(limit) || 0,
   });
 
   const fileSizeLimitError = (limit: number) =>
@@ -263,33 +290,79 @@ const Settings = ({
       size: getConvertedSize(t, limit),
     });
 
-  const onSaveGeneral = async () => {
-    if (Number(maxDownloadBytes) > maxFileSizeLimit) {
-      toastr.error(fileSizeLimitError(maxFileSizeLimit));
+  const converterErrorText = (field: TConverterField) => {
+    switch (converterErrors[field]) {
+      case "belowMin":
+        return t("DocsConnect:LimitBelowMinimum");
+      case "aboveMax":
+        return fileSizeLimitError(maxConverterLimit);
+      default:
+        return undefined;
+    }
+  };
+
+  const onConverterLimitChange = (field: TConverterField, value: string) => {
+    setConverterLimits((prev) => ({ ...prev, [field]: onlyDigits(value) }));
+    setConverterErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  const showSaveError = (error: unknown) => {
+    const refusal = parseConverterRefusal(getServerErrorMessage(error));
+
+    if (refusal) {
+      setMaxConverterLimit(refusal.max);
+      setConverterErrors({ [refusal.field]: "aboveMax" });
       return;
     }
+
+    const { converterErrors: refusedLimits, otherErrors } =
+      splitValidationErrors(getValidationErrors(error));
+
+    setConverterErrors(refusedLimits);
+
+    const serverLimit = getFileSizeLimitFromError(otherErrors);
+
+    if (serverLimit !== undefined) {
+      setMaxFileSizeLimit(serverLimit);
+      toastr.error(fileSizeLimitError(serverLimit));
+      return;
+    }
+
+    const validationText = getValidationErrorText(otherErrors);
+
+    if (validationText) toastr.error(validationText);
+    else if (Object.keys(refusedLimits).length === 0)
+      toastr.error(error as Error);
+  };
+
+  const onSaveGeneral = async () => {
+    const limitErrors = validateConverterLimits(
+      converterLimits,
+      maxConverterLimit,
+    );
+    const isFileSizeLimitExceeded = Number(fileSizeLimit) > maxFileSizeLimit;
+
+    setConverterErrors(limitErrors);
+
+    if (isFileSizeLimitExceeded)
+      toastr.error(fileSizeLimitError(maxFileSizeLimit));
+
+    if (isFileSizeLimitExceeded || Object.keys(limitErrors).length > 0) return;
 
     setIsSavingGeneral(true);
     try {
       await updateConfig?.({
         security: { secret: general.secret, header: general.header },
         wopi: { enable: general.wopiEnabled },
-        server: serverPayload(general.anonymous, maxDownloadBytes),
+        server: serverPayload(general.anonymous, fileSizeLimit),
+        converter: getConverterPayload(converterLimits),
       });
       setBaseline(general);
-      setSavedMaxDownload(maxDownloadBytes);
+      setSavedFileSizeLimit(fileSizeLimit);
+      setSavedConverterLimits(converterLimits);
       toastr.success(t("Common:SuccessfullySaveSettingsMessage"));
     } catch (e) {
-      const errors = getValidationErrors(e);
-      const serverLimit = getFileSizeLimitFromError(errors);
-
-      if (serverLimit !== undefined) {
-        setMaxFileSizeLimit(serverLimit);
-        toastr.error(fileSizeLimitError(serverLimit));
-      } else {
-        const validationText = getValidationErrorText(errors);
-        toastr.error(validationText ?? (e as Error));
-      }
+      showSaveError(e);
     } finally {
       setIsSavingGeneral(false);
     }
@@ -297,7 +370,55 @@ const Settings = ({
 
   const onCancelGeneral = () => {
     setGeneral(baseline);
-    setMaxDownloadBytes(savedMaxDownload);
+    setFileSizeLimit(savedFileSizeLimit);
+    setConverterLimits(savedConverterLimits);
+    setConverterErrors({});
+  };
+
+  const inputLimitLabels = {
+    document: t("Common:Documents"),
+    spreadsheet: t("Common:Spreadsheets"),
+    presentation: t("Common:Presentations"),
+    diagram: t("Common:Diagrams"),
+  };
+
+  const renderConverterLimit = (
+    field: TConverterField,
+    label: string,
+    hint?: string,
+  ) => {
+    const id = `docs_connect_converter_limit_${field}`;
+    const errorText = converterErrorText(field);
+
+    return (
+      <FieldContainer
+        key={field}
+        isVertical
+        removeMargin
+        labelVisible
+        labelText={label}
+        labelFor={id}
+        hasError={!!errorText}
+        errorMessage={errorText}
+        errorMessageWidth="100%"
+      >
+        <TextInput
+          id={id}
+          type={InputType.text}
+          value={converterLimits[field]}
+          onChange={(e) => onConverterLimitChange(field, e.target.value)}
+          isDisabled={isBusy}
+          hasError={!!errorText}
+          scale
+          testId={id}
+        />
+        {hint ? (
+          <Text fontSize="12px" className={styles.settingsHint}>
+            {hint}
+          </Text>
+        ) : null}
+      </FieldContainer>
+    );
   };
 
   const persistRules = async (next: TAccessRule[]) => {
@@ -567,34 +688,55 @@ const Settings = ({
       </div>
 
       <div className={styles.settingsGroup}>
-        <div className={styles.groupTitle}>
-          <Text fontWeight={600}>{t("DocsConnect:FileSizeLimits")}</Text>
-          <HelpButton
-            size={12}
+        <Text fontWeight={600}>{t("DocsConnect:FileSizeLimits")}</Text>
+        <Text fontSize="13px" className={styles.settingsHint}>
+          {t("DocsConnect:FileSizeLimitsDescription")}
+        </Text>
+        <Text fontSize="13px" className={styles.settingsHint}>
+          {t("DocsConnect:LimitsDelayHint")}
+        </Text>
+        <div className={`${styles.settingsRow} ${styles.limitsRow}`}>
+          <FieldContainer
+            isVertical
+            removeMargin
+            labelVisible
+            labelText={t("DocsConnect:MaxFileSize")}
+            labelFor="docs_connect_settings_limit_input"
             tooltipContent={t("DocsConnect:FileSizeLimitsTooltip", {
               limit: maxFileSizeLimit,
               size: getConvertedSize(t, maxFileSizeLimit),
             })}
-            tooltipMaxWidth="320px"
-          />
-        </div>
-        <Text fontSize="13px" className={styles.settingsHint}>
-          {t("DocsConnect:FileSizeLimitsDescription")}
-        </Text>
-        <div className={styles.limitField}>
-          <FieldContainer isVertical removeMargin>
+          >
             <TextInput
+              id="docs_connect_settings_limit_input"
               type={InputType.text}
-              value={maxDownloadBytes}
-              onChange={(e) => setMaxDownloadBytes(onlyDigits(e.target.value))}
+              value={fileSizeLimit}
+              onChange={(e) => setFileSizeLimit(onlyDigits(e.target.value))}
               isDisabled={isBusy}
               scale
               testId="docs_connect_settings_limit_input"
             />
             <Text fontSize="12px" className={styles.settingsHint}>
-              {t("DocsConnect:MaxDownloadBytesDescription")}
+              {t("DocsConnect:MaxFileSizeDescription")}
             </Text>
           </FieldContainer>
+          {renderConverterLimit(
+            "maxDownloadBytes",
+            t("DocsConnect:MaxDownloadSize"),
+            t("DocsConnect:MaxDownloadSizeDescription"),
+          )}
+        </div>
+      </div>
+
+      <div className={styles.settingsGroup}>
+        <Text fontWeight={600}>{t("DocsConnect:UnpackedSizeLimits")}</Text>
+        <Text fontSize="13px" className={styles.settingsHint}>
+          {t("DocsConnect:UnpackedSizeLimitsDescription")}
+        </Text>
+        <div className={`${styles.settingsRow} ${styles.limitsRow}`}>
+          {INPUT_LIMIT_FIELDS.map((field) =>
+            renderConverterLimit(field, inputLimitLabels[field]),
+          )}
         </div>
       </div>
 

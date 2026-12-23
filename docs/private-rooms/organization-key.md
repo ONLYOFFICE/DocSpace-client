@@ -96,7 +96,7 @@ Give users the fingerprint and the date *outside the portal*: on paper, in perso
 
 - A one-time message with the fingerprint. Files they add from now on can also be opened by whoever holds the key.
 - The dialog **Allow recovery of your files?**, about files that already exist: **Allow recovery** or **Not now**.
-- In their profile, under **Encryption**, the block **Organization recovery key**. After **Not now**, they can click **Review key** there. Other members may still prepare files shared with them.
+- In their profile, under **Encryption**, the block **Organization recovery key**. After **Not now**, they can click **Review key** there once their own key is unlocked. Other members may still prepare files shared with them.
 
 A new file is prepared when the person who adds it has unlocked their personal key and their browser trusts the organization key. Existing files are prepared by the browser of a member who can add files to the room and allowed recovery.
 
@@ -111,7 +111,7 @@ The portal owner is always a recovery administrator. Up to 4 more people can be 
 To add people:
 
 1. Click **Add**.
-2. Choose the people.
+2. Choose the people. Click **Select**.
 3. In **Confirm with password**, enter your password. Click **Save**.
 
 To remove a person, open the menu next to their name, click **Remove**, and confirm with your password.
@@ -158,7 +158,9 @@ The user clicks **Reset key** and then **Create key** in their profile. Then you
 6. Enter the 24 words of the organization key.
 7. Wait for the result. Keep the page open. **Stop recovery** ends the run early.
 
-The user gets no email, so tell them. They see "Your organization returned your access to files: N". On a device that does not know the organization key yet, they see **Trust the organization key?**, compare the fingerprint and click **Trust key**. If a returned file does not open in the editor, open it from the file list first.
+The user gets no email, so tell them to open the room. When they open returned files on a device for the first time, they may see **Trust the organization key?**: they compare the fingerprint and click **Trust key**. If they can add files to the room, they also see "Your organization returned your access to files: N"; for other members the files just open. If a returned file does not open in the editor, open it from the file list first.
+
+Other members of the user's rooms see **Security key changed**, because the user has a new personal key. They compare its fingerprint with the user outside the portal and click **Trust new key**. Until then their browsers do not share new files with the user.
 
 The audit trail records the recovery. The record does not prevent it.
 
@@ -233,7 +235,7 @@ A replacement does not change the keys of the files, so whoever already opened a
 | Choice | What happens |
 |---|---|
 | **Ordinary change: nobody else knows the present words** | Files already returned to users keep opening on devices that trusted the former key, but not on new devices, until you return them again. |
-| **Someone else may know the present words** | Returned files that their users have not opened yet stay closed until you return them again. |
+| **Someone else may know the present words** | Returned files stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. |
 
 > Warning: the second choice cannot be taken back. Choose it unless you are sure that only trusted people know the words.
 
@@ -323,7 +325,7 @@ The key and all its stored keys are back. Files added while it was disabled are 
 
 Who: portal owner only.
 
-> Warning: this cannot be undone. All stored keys are deleted. Returned files that their users have not opened yet then open only on devices that already trust this key.
+> Warning: this cannot be undone. All stored keys are deleted. Returned files then open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room. The same happens when the portal deletes the key on the date shown.
 
 1. On a disabled key, click **Delete now**.
 2. Enter your password. Click **Delete now**.
@@ -334,13 +336,17 @@ Then you can create a new key. Older files are covered again only when members' 
 
 There are two kinds of backup, and only a full copy made by your server administrator keeps encrypted files readable. A portal backup, made in the portal, does not.
 
-> Warning: a portal backup does not contain the users' personal keys or the stored keys of files. After a restore from it, the encrypted files that existed before are there, but nobody can open them: not their members, and not the holder of the 24 words. Users create new personal keys. Only files added after the restore can be opened and recovered.
+> Warning: a portal backup does not contain the users' personal keys or the stored keys of files. After a restore from it, the encrypted files that existed before are there, but nobody can open them: not their members, and not the holder of the 24 words. Users create new personal keys. Only files added after the restore can be opened and recovered. The organization key and its words stay the same as in the backup.
+>
+> After such a restore nobody can sign in with their old password: every user gets an email with a link to set a new one.
 
 A full copy must contain all of this, taken at the same moment:
 
 - the whole database, including the users' personal keys and the stored keys of files;
 - the file storage;
 - the server configuration, including its machine key. The users' keys in the database are encrypted with it.
+
+> Warning: with another machine key, nobody can sign in with their password, and users who had a personal key see **No key**. Stop there and put the right machine key back. A user who creates a new personal key in this state replaces the old one for good.
 
 Protect a full copy like the portal itself. It holds what you later replaced or deleted, and the old words still work on it. If you restore an older copy, later changes are gone, including changes of the organization key. Users may see **Recovery key changed**; tell them which fingerprint is right.
 
@@ -358,7 +364,7 @@ The list marks them **Owner disabled or removed**. Add a successor and assign th
 
 ### Older versions of the app
 
-An app, or a page opened before the portal was updated, may not know about the organization key. Files added there are not prepared, and returned files may not open. Ask users to reload the page or use the up-to-date web portal.
+An app, or a page opened before the portal was updated, may not know about the organization key. Files added there are not prepared until a member's up-to-date browser prepares them, and returned files may not open: the list shows a code in place of their names. Ask users to reload the page or use the up-to-date web portal.
 
 ### Quick help
 

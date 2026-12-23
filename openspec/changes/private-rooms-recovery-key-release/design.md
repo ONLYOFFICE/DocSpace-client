@@ -32,7 +32,14 @@ See proposal.md for the reasons. State of the branch
 
 ### Server
 
-Read in `../server` at `f586d8a089`, still its last commit on 2026-12-23. The audit trail has its events of the
+Read in `../server` at `4de99bbe6c` on 2026-12-23. Two commits followed the stand
+acceptance of stage 4b (`f586d8a089`): `686d23adbd`, the findings of the server's
+hand-over check, and `4de99bbe6c`, fewer reads in a write of file keys and one log
+entry for an unreadable key set. They are why task 5.4 was run. A user who may not
+create files in a room keeps an issued entry, also after opening the file: the server
+refuses their own entry in its place.
+
+The audit trail has its events of the
 recovery key: `MessageAction` in `common/ASC.Core.Common/Messaging/MessageAction.cs`,
 from `RecoveryKeyCreated` on. Their English texts are in
 `common/services/ASC.AuditTrail/AuditReportResource.resx`; the Russian, German and
@@ -164,18 +171,22 @@ promises nothing on these points until they are answered.
 
 ## Runs of the guide
 
-To be tried by hand on a stand (task 3.2). The steps below were written from the code.
+Run by hand on 2026-12-23 (task 3.2) on one stand of its own: the server at
+`4de99bbe6c`, the client at `16817f86525`, a portal of ten users and five encrypted
+rooms. The guide was corrected by what happened. No defect of the server was found.
 
 | Section | What to try | Date, result |
 |---|---|---|
-| 9 | Restore of a portal backup; restore of a full copy with the machine key and without it | |
-| 5 | Return of access before the reset, the recovery phrase, reset and new key, return of access; files prepared later or with a damaged key | |
-| 5 | A room handed to a successor, then the leaver disabled | |
-| 7 | Exposed words in the order of the guide; lost words with an archived room; deletion of the former keys | |
-| 7 | Don't trust, then Review key | |
-| 8 | Disable, enable, delete at once; a new owner during the countdown; the e-mails | |
-| 6 | The number of files not prepared, before and after a member allows recovery | |
-| 10 | An older app or a page left open; the places in the menus | |
+| 3 | Creation with a wrong word and a wrong password; the message and the dialog of the users | As written. **Review key** in the profile needs the unlocked personal key: added |
+| 4 | Adding and removing people, the e-mails, the tab for an administrator off the list | As written. The choice of people ends with **Select**: added |
+| 9 | Restore of a portal backup; restore of a full copy with the machine key and without it | Portal backup: old encrypted files closed to everybody, a file added after the restore opened and was returned with the same 24 words; every user had to set a new password from an e-mail: added. Full copy with its machine key: sign-in, own keys and return of access work, a later file is gone, users who had seen a later key are asked about the change. With another machine key: nobody signs in with a password, and after a new password the user has no key: added as a warning |
+| 5 | Return of access before the reset, the recovery phrase, reset and new key, return of access; files prepared later or with a damaged key | As written, except who sees the message about returned files and when the question about the key comes; other members are asked about the user's new key: corrected |
+| 5 | A room handed to a successor, then the leaver disabled | As written. The portal refused to disable the owner until the room was handed over |
+| 7 | Exposed words in the order of the guide; lost words with an archived room; deletion of the former keys | As written. Nine files carried over, those of the archived room included; after lost words ten of ten were prepared again by the members |
+| 7 | Don't trust, then Review key | As written. A file added before the key was trusted was prepared afterwards |
+| 8 | Disable, enable, delete at once; the deletion on the date; a new owner during the countdown; the e-mails | As written. The deletion came within a minute after the date. Returned files of a user who can only view depend on a trusting device even when they were opened: corrected in the guide and in two texts (task 2.8) |
+| 6 | The number of files not prepared, before and after a member allows recovery | As written, a damaged entry with "0 not checked" included |
+| 10 | An older app or a page left open; the places in the menus; the audit trail; wrong passwords | As written. The audit trail held every event the guide names; the sixth wrong password in a row was refused as too many. A room of a removed owner carries the mark |
 
 ## The pass in Safari
 

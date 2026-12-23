@@ -33,7 +33,9 @@ watches. It does not claim to protect against a server that changes its answers.
 
 - **(a) Accept as it is.** Recommended. The public keys of the makers come from the
   same server, so authenticating them gains little against that server. A member who
-  may write a wrap may also write the file.
+  may write a wrap may also write the file. During a change of the key a recovery
+  administrator who holds both sets of words writes wraps too, and need not be a
+  member of the room.
 - **(b) A new version of the wrap that authenticates the maker.** Needs a rule for
   makers who have left or replaced their key.
 

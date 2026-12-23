@@ -190,37 +190,40 @@ export function checkChunkUploadImpl(
 
   if (!currentFile.fileId) return;
 
-  currentFile.path = path;
-
-  const { needConvert } = currentFile;
-
-  const isXML = currentFile.fileInfo?.fileExst?.includes(".xml");
-
-  if (isXML) return resolve();
-
-  if (needConvert) {
-    runInAction(() => {
-      currentFile.action = "convert";
-
-      if (fileIndex > -1) {
-        self.uploadedFilesHistory[fileIndex].action = "convert";
-      }
-    });
-
-    if (!self.filesToConversion.length || self.converted) {
-      self.filesToConversion.push(currentFile);
-      self.startConversion(t);
-    } else {
-      self.filesToConversion.push(currentFile);
-    }
-    return resolve();
-  }
-
-  if (currentFile.action === "uploaded") {
-    self.refreshFiles(currentFile);
-  }
+  convertOrRefresh(self, currentFile, path, t);
 
   return resolve();
+}
+
+function convertOrRefresh(
+  self: UploadDataStore,
+  row: TUploadFile,
+  path: number[],
+  t: TTranslation,
+) {
+  row.path = path;
+
+  if (row.fileInfo?.fileExst?.includes(".xml")) return;
+
+  if (row.needConvert) {
+    runInAction(() => {
+      row.action = "convert";
+
+      const history = self.uploadedFilesHistory.find(
+        (f) => f.uniqueId === row.uniqueId,
+      );
+      if (history) history.action = "convert";
+    });
+
+    if (self.converted) self.filesToConversion = [];
+
+    const shouldStart = !self.filesToConversion.length;
+    self.filesToConversion.push(row);
+    if (shouldStart) self.startConversion(t);
+    return;
+  }
+
+  if (row.action === "uploaded") self.refreshFiles(row);
 }
 
 /**
@@ -436,7 +439,9 @@ export async function retryFinalizeImpl(
         self.primaryProgressDataStore.setPrimaryProgressBarData({
           operation: OPERATIONS_NAME.upload,
           ...getUploadAlert(self.uploadedFilesHistory),
+          ...(self.uploaded && { completed: true }),
         });
+        convertOrRefresh(self, row, pendingFinalize.path, t);
       }
       return;
     }

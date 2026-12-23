@@ -35,23 +35,23 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Name clashes on upload** | | |
 | `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:276, 316`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
 | **Cancelling an upload** | | |
-| Queue stopped, parts aborted, rows pruned, bar then toast, panel hidden when empty | `upload/UploadDataStore.cancel.test.ts:57, 147, 458`; `upload/UploadDataStore.chunks.test.ts:316, 359` | UNIT-CONFIRMED |
+| Queue stopped, parts aborted, rows pruned, bar then toast, panel hidden when empty | `upload/UploadDataStore.cancel.test.ts:57, 147, 459`; `upload/UploadDataStore.chunks.test.ts:316, 359` | UNIT-CONFIRMED |
 | Finalize completing after cancel shows the file uploaded | `upload/UploadDataStore.chunks.test.ts:401, 545, 1363, 1373` | UNIT-CONFIRMED |
 | **Upload errors and retry** | | |
 | A failed file does not stop the rest; aggregate toast | `upload/UploadDataStore.chunks.test.ts:913, 992` | UNIT-CONFIRMED |
 | One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:338, 367, 392, 404` | UNIT-CONFIRMED |
-| Quota toast counts as the summary does, closes with the panel opened or cleared | `packages/client/src/components/panels/UploadPanel/__tests__/QuotaExceededToast.test.tsx:68, 115`, `upload/UploadDataStore.errorGroups.test.ts:465, 525` | UNIT-CONFIRMED |
-| Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 163, 212, 250`; `upload/UploadDataStore.chunks.test.ts:1227, 1265`; `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:574, 599, 618` | UNIT-CONFIRMED |
+| Quota toast counts as the summary does, closes with the panel opened or cleared | `packages/client/src/components/panels/UploadPanel/__tests__/QuotaExceededToast.test.tsx:68, 115`, `upload/UploadDataStore.errorGroups.test.ts:476, 536` | UNIT-CONFIRMED |
+| Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 163, 212, 250`; `upload/UploadDataStore.chunks.test.ts:1227, 1265`; `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:586, 611, 630, 644, 672` | UNIT-CONFIRMED |
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:462, 565` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
 | **Failed files in the upload panel** | | |
 | Groups, their order, a retried file kept in its group, summary counts | `packages/client/src/store/uploadDataStore/__tests__/errorGroups.helpers.test.ts:46, 56, 65, 75, 81, 103, 129, 152, 164, 174` | UNIT-CONFIRMED |
-| View on opening, group retry and skip, cancel during a retry, password check, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:94, 102, 110, 124, 146, 205, 234, 243, 255, 280, 307, 331, 344, 360, 372, 404, 419, 430, 453, 502` | UNIT-CONFIRMED |
+| View on opening, group retry and skip, cancel during a retry, password check, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:94, 102, 110, 124, 146, 205, 234, 243, 254, 266, 291, 318, 342, 355, 371, 383, 415, 430, 441, 464, 513` | UNIT-CONFIRMED |
 | Cards and the page of one group: up to three files, link to the rest, reason, actions, retry in progress, typed and wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:134, 142, 155, 163, 177, 209, 224, 241, 256, 280, 294, 305, 314, 331` | UNIT-CONFIRMED |
 | A file over the size limit: own group, limit, no retry, the queue goes on | `upload/UploadDataStore.chunks.test.ts:1073, 1291`, `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:191` | UNIT-CONFIRMED |
 | Row of an accepted password leaves in its place, a skipped one at once | `packages/client/src/components/panels/UploadPanel/__tests__/useLeavingRows.test.ts:75, 87, 101, 110, 122, 138` | UNIT-CONFIRMED |
 | Title of the panel during and after an upload | `packages/client/src/components/panels/UploadPanel/__tests__/UploadPanel.title.test.tsx:91` | UNIT-CONFIRMED |
-| Hint of the progress button counts the files failed at that moment, retried ones left out | `upload/UploadDataStore.errorGroups.test.ts:162, 182, 488`; `upload/UploadDataStore.conversionLoop.test.ts:205` | UNIT-CONFIRMED |
+| Hint of the progress button counts the files failed at that moment, retried ones left out | `upload/UploadDataStore.errorGroups.test.ts:162, 182, 499`; `upload/UploadDataStore.conversionLoop.test.ts:205` | UNIT-CONFIRMED |
 | No percent in the hint of the progress button once the upload is over | `packages/client/src/store/__tests__/PrimaryProgressDataStore.label.test.ts:70, 74, 81, 93, 104` | UNIT-CONFIRMED |
 | Back button and the counting toast over the open list | `packages/client/src/components/panels/UploadPanel/index.js` | CODE-ONLY |
 | **Conversion offered on upload** | | |

@@ -240,6 +240,17 @@ describe("UploadDataStore.cancelUpload during a retry", () => {
     expect(store.uploadedFilesHistory.map((f) => f.uniqueId)).toEqual(["f1"]);
   });
 
+  it("counts the restored errors again", async () => {
+    const { store, setProgress } = createStore([failed("f1"), failed("f2")]);
+
+    await store.retryUploadErrors(t, "failed");
+    store.cancelUpload();
+
+    expect(setProgress).toHaveBeenLastCalledWith(
+      expect.objectContaining({ canceled: true, errorCount: 2 }),
+    );
+  });
+
   it("uploads the files when they are retried after the cancel", async () => {
     const { store, parallelUploading } = createStore([failed("f1")]);
 
@@ -543,13 +554,14 @@ describe("UploadDataStore repeated finalize of the same session", () => {
     response: { status: 404 },
   });
 
-  const retryTwice = async () => {
-    const { store, parallelUploading, setProgress } = createStore([
-      {
-        ...failed("a"),
-        pendingFinalize: { sessionId: "session-a", path: [1] },
-      },
-    ]);
+  const retryTwice = async (needConvert = false, ids = ["a"]) => {
+    const { store, parallelUploading, setProgress } = createStore(
+      ids.map((id) => ({
+        ...failed(id),
+        needConvert,
+        pendingFinalize: { sessionId: `session-${id}`, path: [1] },
+      })),
+    );
     store.refreshFiles = vi.fn();
     const answers: {
       resolve: (value: unknown) => void;
@@ -626,6 +638,53 @@ describe("UploadDataStore repeated finalize of the same session", () => {
 
     expect(parallelUploading).toHaveBeenCalledTimes(1);
     expect(store.files[0]).toMatchObject({ action: "upload", fileId: null });
+    expect(store.currentUploadNumber).toBe(0);
+  });
+
+  it.each([
+    ["converts", true, "convert"],
+    ["refreshes the folder for", false, "uploaded"],
+  ] as const)(
+    "%s a file stored by the first answer after the second one failed",
+    async (_, needConvert, action) => {
+      const { store, answers, first, second } = await retryTwice(needConvert);
+      const startConversion = vi.fn();
+      const refreshFiles = vi.fn();
+      store.startConversion = startConversion;
+      store.refreshFiles = refreshFiles;
+      store.filesToConversion = [makeUploadFile({ uniqueId: "done" })];
+
+      answers[1].reject(new Error("Network Error"));
+      await second;
+      answers[0].resolve(stored);
+      await first;
+
+      expect(store.files[0]).toMatchObject({ action, fileId: 777, path: [1] });
+      expect(store.uploadedFilesHistory[0].action).toBe(action);
+      expect(startConversion).toHaveBeenCalledTimes(needConvert ? 1 : 0);
+      expect(store.filesToConversion.map((f) => f.uniqueId)).toEqual([
+        needConvert ? "a" : "done",
+      ]);
+      expect(refreshFiles).toHaveBeenCalledTimes(needConvert ? 0 : 1);
+    },
+  );
+
+  it("does not send again a file that the cancelled group retry has already stored", async () => {
+    const { store, parallelUploading, answers, first, second } =
+      await retryTwice(false, ["a", "b"]);
+
+    answers[0].resolve(stored);
+    await vi.waitFor(() => expect(answers).toHaveLength(3));
+    answers[2].resolve({ ...stored, id: 778, file: { id: 778, folderId: 1 } });
+    await first;
+    answers[1].reject(sessionGone);
+    await second;
+
+    expect(parallelUploading).not.toHaveBeenCalled();
+    expect(store.files.map((f) => [f.action, f.fileId])).toEqual([
+      ["uploaded", 777],
+      ["uploaded", 778],
+    ]);
     expect(store.currentUploadNumber).toBe(0);
   });
 });

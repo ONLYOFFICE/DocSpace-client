@@ -67,6 +67,7 @@ import { releaseUploadAutoLockSuspension, removeDuplicate } from "./helpers";
 import type { TUploadBrowserFile, TUploadFile, TUploadTarget } from "./helpers";
 import { withItemUploadContext } from "./target.helpers";
 import {
+  countUploadErrors,
   getUploadAlert,
   getUploadErrorGroup,
   isConversionFailure,
@@ -130,6 +131,7 @@ export function cancelUploadImpl(self: UploadDataStore) {
     completed: true,
     canceled: true,
     alert: true,
+    errorCount: countUploadErrors(newHistory),
     label: window.i18n!.t!("Common:CanceledOperation", {
       operationName: window.i18n!.t!("Common:Uploading"),
     }),
@@ -813,7 +815,7 @@ export async function retryUploadErrorsImpl(
   for (const { uniqueId } of toFinalize) {
     const row = self.files.find((f) => f.uniqueId === uniqueId);
 
-    if (row && !row.cancel) await self.retryUploadFiles(t, uniqueId);
+    if (row?.error && !row.cancel) await self.retryUploadFiles(t, uniqueId);
   }
 }
 

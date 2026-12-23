@@ -75,6 +75,7 @@ import {
   runRecoveryKeyPass,
 } from "../recovery-key-coverage";
 import { RoomSearchArea } from "../../../enums";
+import { onRecoveryKeySettingsStale } from "../../encryption/recovery-key-trust";
 
 const ALICE = "11111111-1111-4111-8111-111111111111";
 const ROOM_ID = 100;
@@ -200,7 +201,21 @@ describe("Existing files are covered by a pass in the background", () => {
     reportNames([1]);
     writeAnswers(() => ({ skippedUserIds: [KEY.id] }));
 
-    expect(await run()).toEqual({ covered: 0, refused: 0, failed: 0 });
+    expect(await run()).toEqual({ covered: 0, refused: 0, failed: 0, stopped: "key-changed" });
+  });
+
+  it("Key replaced during the write: the settings are asked for once and nothing more is written", async () => {
+    reportNames(Array.from({ length: 2 * COVERAGE_BATCH_SIZE }, (_, i) => i + 1));
+    const stale = vi.fn();
+    const unsubscribe = onRecoveryKeySettingsStale(stale);
+    const answer = { skippedUserIds: [KEY.id], alreadyWrittenUserIds: [] };
+    env.write.mockResolvedValue([1, 2, 3].map((fileId) => ({ fileId, ...answer })));
+
+    expect((await run()).stopped).toBe("key-changed");
+    unsubscribe();
+
+    expect(stale).toHaveBeenCalledTimes(1);
+    expect(env.write).toHaveBeenCalledTimes(1);
   });
 
   it("Entry already stored", async () => {
@@ -576,6 +591,29 @@ describe("The loop over rooms", () => {
       expect(await runRecoveryKeyPass(ALICE)).toBe("write-refused");
 
       expect(env.log.slice(env.log.indexOf("write") + 1)).toEqual([]);
+    });
+
+    it("Room that could not be read: the other rooms are covered and the pass is not told as done", async () => {
+      roomsWith({ 10: [1], 20: [2] });
+      env.roomKeys.mockRejectedValueOnce(new Error("offline"));
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("partly");
+
+      expect(writtenIds()).toEqual([[2]]);
+    });
+
+    it("File the server could not store: the pass is not told as done", async () => {
+      roomsWith({ 10: [1] });
+      env.write.mockImplementation(async (items: Array<{ fileId: number }>) =>
+        items.map(({ fileId }) => ({
+          fileId,
+          skippedUserIds: [],
+          alreadyWrittenUserIds: [],
+          error: { statusCode: 500, message: "Try again later." },
+        })),
+      );
+
+      expect(await runRecoveryKeyPass(ALICE)).toBe("partly");
     });
 
     it("Report that does not move on", async () => {

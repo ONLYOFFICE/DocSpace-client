@@ -206,9 +206,9 @@ export async function coverRoomForRecoveryKey(
       return false;
     }
     const coveredBefore = result.covered;
+    // A key replaced during the write is named among the skipped: not covered.
     for (const item of written) {
-      // A key replaced during the write is named among the skipped: not covered.
-      if (noteRecoveryKeySkipped(item.skippedUserIds, key.id)) continue;
+      if (item.skippedUserIds?.some((id) => sameKeyId(id, key.id))) continue;
       if (!item.error) result.covered += 1;
       else if (item.error.statusCode < 500) result.refused += 1;
       else if (lastTry) result.failed += 1;
@@ -216,6 +216,10 @@ export async function coverRoomForRecoveryKey(
     }
     if (result.covered > coveredBefore) {
       onCovered?.(result.covered - coveredBefore);
+    }
+    if (noteRecoveryKeySkipped(written.flatMap((item) => item.skippedUserIds ?? []), key.id)) {
+      result.stopped = "key-changed";
+      return false;
     }
     return true;
   };
@@ -261,6 +265,8 @@ export type PassProgress = {
 
 export type PassOutcome =
   | "done"
+  /** The end was reached, but a room could not be read or a file could not be stored. */
+  | "partly"
   /** No trusted key, no record read, or existing files not allowed. */
   | "not-allowed"
   /** Another tab of the user runs the pass. */
@@ -322,6 +328,7 @@ export async function runRecoveryKeyPass(
       if (!lock) return "busy";
       const rooms = roomIds ?? (await listRoomsToCover());
       let covered = 0;
+      let isPartly = false;
       for (let i = 0; i < rooms.length; i += 1) {
         let result: RoomCoverage | null = null;
         try {
@@ -332,10 +339,11 @@ export async function runRecoveryKeyPass(
         } catch {
           // A room that cannot be read waits for the next run.
         }
+        if (!result || result.failed > 0) isPartly = true;
         onProgress?.({ roomsDone: i + 1, roomsTotal: rooms.length, covered });
         if (result?.stopped) return result.stopped;
       }
-      return "done";
+      return isPartly ? "partly" : "done";
     },
   );
 }

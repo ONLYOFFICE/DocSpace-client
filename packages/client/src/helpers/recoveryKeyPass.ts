@@ -49,6 +49,7 @@ export type SetOperation = (data: {
   operationId: string;
   percent: number;
   completed?: boolean;
+  alert?: boolean;
 }) => void;
 
 let current: {
@@ -68,6 +69,7 @@ export const runPassAsOperation = (
     const operationId = uniqueid("operation_");
     const listeners = new Set<(progress: PassProgress) => void>();
     let shown = false;
+    let isDone = false;
     const ended = runRecoveryKeyPass(userId, (progress) => {
       listeners.forEach((listener) => listener(progress));
       if (progress.covered === 0) return;
@@ -77,10 +79,22 @@ export const runPassAsOperation = (
         operationId,
         percent: Math.floor((progress.roomsDone / progress.roomsTotal) * 100),
       });
-    }).finally(() => {
-      current = null;
-      if (shown) setOperation?.({ operation, operationId, percent: 100, completed: true });
-    });
+    })
+      .then((outcome) => {
+        isDone = outcome === "done";
+        return outcome;
+      })
+      .finally(() => {
+        current = null;
+        if (shown)
+          setOperation?.({
+            operation,
+            operationId,
+            percent: 100,
+            completed: true,
+            alert: !isDone,
+          });
+      });
     current = { ended, listeners };
   }
   if (onProgress) current.listeners.add(onProgress);

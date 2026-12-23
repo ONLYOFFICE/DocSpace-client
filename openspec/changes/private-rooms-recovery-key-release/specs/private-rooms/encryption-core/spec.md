@@ -212,3 +212,37 @@ The system SHALL NOT ask the server to delete an entry of the recovery key durin
 #### Scenario: Deletion names the key of the check
 - **WHEN** the client asks the server to delete entries a check found bad
 - **THEN** every request names the recovery key the check was made for
+
+### Requirement: The client shows a pass that writes as an operation
+The system SHALL show, in the client, a run of the pass that writes entries in the panel of operations with the text Common:ReEncryptingFiles, as the re-wrap for invited members is shown, and SHALL show nothing for a run with nothing to write.
+
+#### Scenario: Pass with files to write
+- **WHEN** a run of the pass writes its first batch
+- **THEN** the panel of operations shows Common:ReEncryptingFiles with the share of the rooms done, until the run ends
+
+#### Scenario: Nothing to write
+- **WHEN** the reports of every room name no file
+- **THEN** no operation is shown
+
+#### Scenario: Pass that did not reach every file
+- **WHEN** a run that wrote entries was stopped, by a lock of the personal key, a change of the recovery key or a refused write, or could not read a room or store a file
+- **THEN** the operation ends as one with an error, not as one done
+
+### Requirement: A replaced recovery key stops being active at once
+The system SHALL stop counting a recovery key as active as soon as the files settings carry another key, and SHALL count the new key as active only once its fingerprint is computed. When the server names the id of the recovery key among the recipients it skipped in a file-key write, the system SHALL read the files settings again. Ids of the recovery key SHALL be compared without regard to case.
+
+#### Scenario: Fingerprint of the new key not computed
+- **WHEN** the settings carry another key and its fingerprint cannot be computed
+- **THEN** no key is active, and the former key MUST NOT stay active
+
+#### Scenario: Key id among the skipped
+- **WHEN** a file-key write answers with the id of the recovery key among the skipped recipients
+- **THEN** the files settings are read again, and the file is not counted as covered
+
+#### Scenario: Id in another case
+- **WHEN** the server names the id of the key in another letter case than the settings
+- **THEN** it is the same key
+
+#### Scenario: Key id among the skipped in a batch of the pass
+- **WHEN** the answer to a batch of the pass names the id of the recovery key among the skipped recipients of its files
+- **THEN** the files settings are read again once for the batch, and the pass stops with no further write

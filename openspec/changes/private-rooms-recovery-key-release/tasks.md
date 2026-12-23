@@ -53,7 +53,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 6.7 The deletion of damaged entries names the recovery key the check was made for. Verify: `UT recovery-key-verify.test.ts`, `UT OrganizationKeyWrapsCheck.test.tsx`
 - [ ] 6.8 BLOCKED until the server's commit is named: the mocks and the contract tests follow the server for the removal of the own entry, the deletion of 6.7 and what else its corrections change; then 5.4 once more. Verify: `UT contract.test.ts`, `UT encrypted-files-contract.test.ts`; TSC in the packages the mocks reach
 - [x] 6.9 A recovery the administrator stops is told as interrupted, with the files returned so far. Verify: `UT RestoreAccessDialog.test.tsx`
-- [ ] 6.10 A pass over existing files that did not reach every file does not end as done, and one whose key was replaced stops at that batch. Verify: `UT recovery-key-coverage.test.ts`, `UT RecoveryKeyTrust.test.tsx`
+- [x] 6.10 A pass over existing files that did not reach every file does not end as done, and one whose key was replaced stops at that batch. Verify: `UT recovery-key-coverage.test.ts`, `UT RecoveryKeyTrust.test.tsx`
 - [ ] 6.11 `review-brief.md` also names the key pair as the sender of the entries a recovery issues, the construction of the trust record and what the library keeps of a private half; the refusal of public keys of low order has a unit test. Verify: `UT hpke.test.ts`
 - [ ] 6.12 The E2E specs of the recovery key once in Docker, then ask for the push
 

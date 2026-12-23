@@ -640,6 +640,18 @@ describe("The pass over existing files starts from the trust of the client", () 
       expect(new Set(calls.map((c) => c.operationId)).size).toBe(1);
     });
 
+    it.each(["partly", "locked"])("Pass that did not reach every file: %s", async (outcome) => {
+      pass.run.mockImplementation(async (_userId, onProgress) => {
+        (onProgress as (p: object) => void)({ roomsDone: 0, roomsTotal: 2, covered: 200 });
+        return outcome;
+      });
+      await recorded("allowed");
+      render(trust());
+
+      await waitFor(() => expect(progress).toHaveBeenCalledTimes(2));
+      expect(progress.mock.calls[1][0]).toMatchObject({ completed: true, alert: true });
+    });
+
     it("Nothing to write", async () => {
       pass.run.mockImplementation(async (_userId, onProgress) => {
         (onProgress as (p: object) => void)({

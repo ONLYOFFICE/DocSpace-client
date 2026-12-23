@@ -146,7 +146,9 @@ import {
   OrganizationKeyNotTrustedError,
 } from "@docspace/shared/services/encryption/recovery-key-sender";
 import {
+  getRecoveryKeyTrustState,
   getTrustedRecoveryKey,
+  noteRecoveryKeySkipped,
   RECOVERY_KEY_PIN_NAME,
   resetRecoveryKeyTrust,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
@@ -572,6 +574,34 @@ describe("SDK shows nothing about the recovery key", () => {
     expect(container.innerHTML).toBe("");
     noteRecoveryKeyOfSettings(null);
     vi.restoreAllMocks();
+  });
+
+  // Spec: private-rooms/sdk-surface, "Key id among the skipped in the SDK"
+  it("Key id among the skipped in the SDK", async () => {
+    const Settings = () => {
+      const store = useFilesSettingsStore()!;
+      React.useEffect(() => store.setFilesSettings({ recoveryKey: KEY_A } as never), [store]);
+      return <RecoveryKeyTrustEffect />;
+    };
+    container = document.createElement("div");
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(
+        <FilesSettingsStoreContextProvider>
+          <Settings />
+        </FilesSettingsStoreContextProvider>,
+      );
+    });
+    await vi.waitFor(() => expect(getTrustedRecoveryKey()).toMatchObject({ id: KEY_A.id }));
+    vi.mocked(getSettingsFiles).mockResolvedValueOnce({ recoveryKey: KEY_B } as never);
+
+    await act(async () => {
+      noteRecoveryKeySkipped([KEY_A.id], KEY_A.id);
+    });
+
+    await vi.waitFor(() => expect(getRecoveryKeyTrustState().key?.id).toBe(KEY_B.id));
+    expect(getTrustedRecoveryKey()).toBeNull();
+    expect(container.innerHTML).toBe("");
   });
 
   it("Key disabled while the SDK is open", async () => {

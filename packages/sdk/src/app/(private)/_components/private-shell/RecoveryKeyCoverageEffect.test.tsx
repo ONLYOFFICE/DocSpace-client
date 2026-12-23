@@ -20,7 +20,7 @@ const env = vi.hoisted(() => ({
     outcome: "trusted",
     recordRead: true,
     decision: "allowed",
-    key: null as null | { id: string; publicKey: string },
+    key: null as null | { id: string; publicKey: string; disabled?: boolean },
   },
   report: vi.fn(async (_roomId: number, _afterFileId: number, _count: number) => ({
     fileIds: [] as number[],
@@ -76,9 +76,12 @@ const setLocks = (locks: unknown) =>
 
 describe("SDK covers existing files of the open room only", () => {
   let root: Root | null = null;
+  let renders = 0;
   const render = async () => {
+    // A prop of its own: an observer renders again only for changed props.
+    const changed = { "data-render": ++renders } as object;
     await act(async () => {
-      root?.render(<RecoveryKeyCoverageEffect />);
+      root?.render(<RecoveryKeyCoverageEffect {...changed} />);
     });
     await act(async () => {
       await new Promise((done) => setTimeout(done, 10));
@@ -132,6 +135,22 @@ describe("SDK covers existing files of the open room only", () => {
 
     expect(env.report).not.toHaveBeenCalled();
     expect(env.rooms).not.toHaveBeenCalled();
+  });
+
+  // Spec: private-rooms/sdk-surface, "Key disabled and enabled again"
+  it("Key disabled and enabled again", async () => {
+    await render();
+    await render();
+    expect(env.report).toHaveBeenCalledTimes(1);
+
+    const enabled = env.state;
+    env.state = { ...enabled, key: { ...KEY, disabled: true } };
+    await render();
+    expect(env.report).toHaveBeenCalledTimes(1);
+
+    env.state = enabled;
+    await render();
+    expect(env.report).toHaveBeenCalledTimes(2);
   });
 
   it("Client tab runs the pass", async () => {

@@ -48,6 +48,7 @@ import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPr
 import { RequestAccessAgain } from "@docspace/shared/dialogs/request-access-again";
 import { getSettingsFiles } from "@docspace/shared/api/files";
 import { onRecoveryKeyAnnounced } from "@docspace/shared/services/encryption/recovery-key-announcement";
+import { onRecoveryKeySettingsStale } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { HasRecoveryKeyProvider } from "@docspace/shared/context/recovery-key";
 import {
   useRecoveryKeyOfSettings,
@@ -106,17 +107,24 @@ export const RecoveryKeyTrustEffect = observer(() => {
     identityStore.ownerId ?? undefined,
     !!settingsStore?.filesSettings,
   );
-  React.useEffect(
-    () =>
-      onRecoveryKeyAnnounced(getSettingsFiles, (read) => {
-        if (!settingsStore?.filesSettings) return;
-        settingsStore.setFilesSettings({
-          ...settingsStore.filesSettings,
-          recoveryKey: read.recoveryKey,
-        });
-      }),
-    [settingsStore],
-  );
+  React.useEffect(() => {
+    const take = (read: Awaited<ReturnType<typeof getSettingsFiles>>) => {
+      if (!settingsStore?.filesSettings) return;
+      settingsStore.setFilesSettings({
+        ...settingsStore.filesSettings,
+        recoveryKey: read.recoveryKey,
+      });
+    };
+    const stopAnnounced = onRecoveryKeyAnnounced(getSettingsFiles, take);
+    // Spec: private-rooms/sdk-surface, "The SDK follows the state of the recovery key while a room is open"
+    const stopStale = onRecoveryKeySettingsStale(
+      () => void getSettingsFiles().then(take, () => undefined),
+    );
+    return () => {
+      stopAnnounced();
+      stopStale();
+    };
+  }, [settingsStore]);
   const disabled = recoveryKey?.state === "disabled";
   const seen = disabled || recoveryKey?.state === "active" ? recoveryKey : undefined;
   useRecoveryKeyTrust(

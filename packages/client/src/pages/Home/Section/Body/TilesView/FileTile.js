@@ -345,7 +345,8 @@ const FileTile = (props) => {
       );
 
     // A website has no file type to take a picture from: its tile shows the
-    // globe its row and the Info panel show.
+    // globe its row and the Info panel show. The quick buttons hold the mark
+    // of an indexing that failed, as a file's tile does.
     if (item.isWebsite)
       return (
         <FileTileComponent
@@ -357,6 +358,7 @@ const FileTile = (props) => {
             </div>
           }
           thumbnail=""
+          contentElement={quickButtonsComponent}
           thumbnailClick={onFilesClick}
         />
       );

@@ -153,6 +153,15 @@ describe("<PluginItemBadges />", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("keeps a double click on a mark from the row", async () => {
+    setItems(itemOf("meet", {}));
+    const { user, onRowDoubleClick } = renderBadges();
+
+    await user.dblClick(screen.getByRole("img", { name: "meet" }));
+
+    expect(onRowDoubleClick).not.toHaveBeenCalled();
+  });
+
   it("tells about a failed action", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     setItems(

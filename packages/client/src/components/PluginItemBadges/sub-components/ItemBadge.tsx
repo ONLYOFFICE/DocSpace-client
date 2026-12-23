@@ -92,7 +92,6 @@ export const ItemBadge = ({ badge, withLabel }: ItemBadgeProps) => {
         e.stopPropagation();
         if (e.detail < 2) onClick();
       }}
-      onDoubleClick={(e: MouseEvent) => e.stopPropagation()}
     >
       {content}
     </TooltipContainer>

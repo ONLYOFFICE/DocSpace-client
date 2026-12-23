@@ -95,7 +95,6 @@ export const MoreItemBadges = ({ badges }: { badges: ItemBadgeView[] }) => {
         onClick={onClick}
         onMouseDown={onMouseDown}
         onKeyDown={onKeyDown}
-        onDoubleClick={(e) => e.stopPropagation()}
         data-testid="plugin_item_badges_more"
       >
         {counter}

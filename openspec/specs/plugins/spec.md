@@ -274,8 +274,8 @@ SHALL have none. When a room has several, the first by plugin name SHALL be show
 
 #### Scenario: Badge without an action
 
-- **WHEN** a user clicks a badge its plugin gave no action
-- **THEN** the badge's tooltip is shown, and the room is neither selected nor opened
+- **WHEN** a user clicks or double-clicks a badge its plugin gave no action
+- **THEN** the click shows the badge's tooltip, and the room is neither selected nor opened
 
 #### Scenario: Counter from the keyboard
 

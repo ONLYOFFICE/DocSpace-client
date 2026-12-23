@@ -219,10 +219,14 @@ test.describe("Plugin badges on the rooms", () => {
       "Waiting for approval",
     );
     await expect(checkbox).not.toBeChecked();
-    expect(page.url()).toBe(listUrl);
 
+    await badge.dblclick();
     await row.click();
     await expect(checkbox).toBeChecked();
+    expect(page.url()).toBe(listUrl);
+
+    await row.dblclick();
+    await expect(page).toHaveURL(new RegExp(`folder=${ROOM_ID}`));
   });
 
   test("On a phone a badge shows its icon only", async ({

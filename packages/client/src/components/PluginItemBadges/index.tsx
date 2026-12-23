@@ -59,7 +59,11 @@ const PluginItemBadges = observer(
     if (!badge) return null;
 
     return (
-      <div className={styles.badges} data-testid="plugin_item_badges">
+      <div
+        className={styles.badges}
+        onDoubleClick={(e) => e.stopPropagation()}
+        data-testid="plugin_item_badges"
+      >
         <ItemBadge
           badge={badge}
           withLabel={!isTile || badge.isNumericLabel}

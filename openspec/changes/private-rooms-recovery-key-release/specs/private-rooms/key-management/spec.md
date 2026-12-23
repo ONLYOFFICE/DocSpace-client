@@ -501,3 +501,34 @@ The system SHALL open with the action Common:OrganizationKeyCarryOver a dialog t
 #### Scenario: Result of a stopped run
 - **WHEN** the administrator stops the run and the dialog stays open
 - **THEN** Common:OrganizationKeyRunStopped is shown above the numbers
+
+### Requirement: Coverage of existing files is asked in one dialog
+The system SHALL ask the user once, in a dialog (Common:RecoveryKeyCoverageTitle, Common:RecoveryKeyCoverageDescription) that shows the fingerprint of the key and the advice Common:RecoveryKeyCoverageVerifyHint, whether the organization may open the files made earlier. It SHALL raise the dialog in the Private section only, while the key is unlocked and trusted and no decision is recorded, at most once per page. Closing it SHALL record nothing.
+
+#### Scenario: Asked in the Private section
+- **WHEN** a user with a trusted recovery key and no recorded decision opens the Private section with an unlocked key
+- **THEN** the dialog is shown with the fingerprint in groups
+
+#### Scenario: Allowed
+- **WHEN** the user presses Common:RecoveryKeyCoverageAccept
+- **THEN** the decision is recorded and the dialog is not raised again on any device of the user
+
+#### Scenario: Declined
+- **WHEN** the user presses Common:RecoveryKeyCoverageDecline
+- **THEN** the decision is recorded, Common:RecoveryKeyCoverageDeclinedHint says where it can be changed, and the dialog is not raised again on its own
+
+#### Scenario: Closed without an answer
+- **WHEN** the user closes the dialog with Escape or the close control
+- **THEN** no decision is recorded, no existing file is covered, and the dialog is not raised again on this page
+
+#### Scenario: Outside the Private section
+- **WHEN** the same user works in another section
+- **THEN** the dialog is not raised
+
+#### Scenario: Closed without an answer, then the key locked and unlocked
+- **WHEN** the user closed the dialog and locks and unlocks the personal key on the same page
+- **THEN** the dialog is not raised again on its own
+
+#### Scenario: Answered in another tab
+- **WHEN** a decision made in another tab or on another device arrives while the dialog this page raised is open
+- **THEN** the dialog closes; one the user opened to review the decision stays

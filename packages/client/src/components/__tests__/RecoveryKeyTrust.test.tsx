@@ -286,6 +286,53 @@ describe("Coverage of existing files is asked in one dialog", () => {
     expect(dialog()).toBeNull();
   });
 
+  it("Closed without an answer, then the key locked and unlocked", async () => {
+    await trustedWithoutDecision();
+    const props = { activeRecoveryKey: KEY, userId: USER_ID, isPrivateSection: true };
+    const view = render(<RecoveryKeyTrust {...props} />);
+    await waitFor(() => expect(dialog()).not.toBeNull());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(dialog()).toBeNull());
+
+    encryption.isUnlocked = false;
+    view.rerender(<RecoveryKeyTrust {...props} />);
+    await waitFor(() => expect(getTrustState().outcome).toBe("none"));
+    encryption.isUnlocked = true;
+    view.rerender(<RecoveryKeyTrust {...props} />);
+    await waitFor(() => expect(getTrustState().askDecision).toBe(true));
+    await act(async () => {});
+    expect(dialog()).toBeNull();
+
+    // Asked for again on purpose.
+    act(() => requestRecoveryKeyReview());
+    expect(dialog()).not.toBeNull();
+  });
+
+  it("Answered in another tab", async () => {
+    await trustedWithoutDecision();
+    renderIn(true);
+    await waitFor(() => expect(dialog()).not.toBeNull());
+
+    server.value = await sealRecoveryKeyPin(
+      {
+        decision: "declined",
+        noticeShown: true,
+        writtenAt: Date.now() + 5000,
+        keyId: KEY.id,
+        publicKey: KEY.publicKey,
+      },
+      owner(),
+    );
+    const stored = socket.on.mock.calls.findLast(
+      ([event]) => event === "s:change-recovery-key-pin",
+    );
+    act(() => stored![1]());
+
+    await waitFor(() => expect(dialog()).toBeNull());
+    act(() => requestRecoveryKeyReview());
+    expect(dialog()).not.toBeNull();
+  });
+
   it("Outside the Private section", async () => {
     await trustedWithoutDecision();
     renderIn(false);

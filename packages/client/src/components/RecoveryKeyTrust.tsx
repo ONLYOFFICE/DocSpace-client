@@ -137,12 +137,21 @@ export const RecoveryKeyTrust = ({
   const askedRef = useRef(false);
   // The dialogs hold the key they show: an answer counts for no other.
   const [asking, setAsking] = useState<SeenRecoveryKey | null>(null);
+  // Outlives a lock of the personal key: once per page and key.
+  const closedFor = useRef<string | null>(null);
+  const raisedByPage = useRef(false);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
     if (!state.askDecision || !isPrivateSection || askedRef.current) return;
+    if (closedFor.current === state.key?.id) return;
     askedRef.current = true;
+    raisedByPage.current = true;
     setAsking(state.key);
   }, [state.askDecision, state.key, isPrivateSection]);
+  // Answered in another tab: a dialog the user opened to review the answer stays.
+  useEffect(() => {
+    if (state.decision !== "none" && raisedByPage.current && !saving) setAsking(null);
+  }, [state.decision, saving]);
 
   const answer = async (shown: SeenRecoveryKey, decision: "allowed" | "declined") => {
     setSaving(true);
@@ -176,7 +185,10 @@ export const RecoveryKeyTrust = ({
       onRecoveryKeyReview(() => {
         const { outcome, key } = getRecoveryKeyTrustState();
         if (outcome === "changed") setReviewing(key);
-        else if (outcome === "trusted" && !key?.disabled) setAsking(key);
+        else if (outcome === "trusted" && !key?.disabled) {
+          raisedByPage.current = false;
+          setAsking(key);
+        }
       }),
     [],
   );
@@ -317,7 +329,10 @@ export const RecoveryKeyTrust = ({
       isLoading={saving}
       onAllow={() => answer(asking, "allowed")}
       onDecline={() => answer(asking, "declined")}
-      onClose={() => setAsking(null)}
+      onClose={() => {
+        closedFor.current = asking.id;
+        setAsking(null);
+      }}
     />
   ) : null;
 };

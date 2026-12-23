@@ -336,7 +336,7 @@ test.describe("Recovery of one user", () => {
     const before = await storages(page);
 
     const dialog = await startRecovery(page);
-    await expect(dialog.getByRole("status")).toHaveText("Files with access returned: 2", { timeout: 30000 });
+    await expect(dialog.getByTestId("restore_access_end")).toHaveText("Files with access returned: 2", { timeout: 30000 });
     expect(returned(portal.rooms[0])).toEqual([9641, 9642]);
 
     const after = await storages(page);
@@ -383,7 +383,7 @@ test.describe("Recovery of one user", () => {
 
     await page.goto(`${baseUrl}/accounts/people/filter`);
     const dialog = await startRecovery(page);
-    await expect(dialog.getByRole("status")).toHaveText("Files with access returned: 1", { timeout: 30000 });
+    await expect(dialog.getByTestId("restore_access_end")).toHaveText("Files with access returned: 1", { timeout: 30000 });
     expect(issuer()).toBe(RECOVERY_KEY.id.replaceAll("-", ""));
 
     portal.signInAsMember();
@@ -422,14 +422,14 @@ test.describe("Recovery of one user", () => {
     await dialog.getByTestId("restore_access_stop").click();
     await expect(dialog.getByTestId("restore_access_key_in_memory")).toHaveCount(0);
     release();
-    await expect(dialog.getByRole("status")).toHaveText("The recovery was interrupted. Returned files: 1.", { timeout: 15000 });
+    await expect(dialog.getByTestId("restore_access_end")).toHaveText("The recovery was interrupted. Returned files: 1.", { timeout: 15000 });
     await page.unroute(firstWrite);
     expect(returned(portal.rooms[0])).toEqual([9643]);
     expect(returned(portal.rooms[1])).toEqual([]);
     await dialog.getByTestId("restore_access_close").click();
 
     dialog = await startRecovery(page);
-    await expect(dialog.getByRole("status")).toHaveText("Files with access returned: 1", { timeout: 30000 });
+    await expect(dialog.getByTestId("restore_access_end")).toHaveText("Files with access returned: 1", { timeout: 30000 });
     expect(returned(portal.rooms[1])).toEqual([9651]);
   });
 
@@ -443,7 +443,7 @@ test.describe("Recovery of one user", () => {
     await page.goto(`${baseUrl}/accounts/people/filter`);
     const dialog = await startRecovery(page);
 
-    await expect(dialog.getByRole("status")).toHaveText("Files with access returned: 1", { timeout: 30000 });
+    await expect(dialog.getByTestId("restore_access_end")).toHaveText("Files with access returned: 1", { timeout: 30000 });
     expect(returned(portal.rooms[0])).toEqual([9645]);
   });
 
@@ -499,7 +499,7 @@ test.describe("Recovery of one user", () => {
     portal.signInAsCaller();
     await page.goto(`${baseUrl}/accounts/people/filter`);
     const restore = await startRecovery(page);
-    await expect(restore.getByRole("status")).toHaveText("Files with access returned: 1", { timeout: 30000 });
+    await expect(restore.getByTestId("restore_access_end")).toHaveText("Files with access returned: 1", { timeout: 30000 });
     expect(returned(room)).toEqual([9646]);
   });
 

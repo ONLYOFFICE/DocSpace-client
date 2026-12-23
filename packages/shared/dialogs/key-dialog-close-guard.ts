@@ -50,8 +50,8 @@ type Options = {
 
 /**
  * Close guard of a key dialog. The cross, Escape and a swipe go through
- * `requestClose`, which asks first while the dialog is dirty; the dialog's own
- * actions keep calling its cancel directly.
+ * `requestClose`, which asks first while the dialog is dirty; a button of the
+ * dialog calls its cancel directly unless more than typed words would be lost.
  * Spec: private-rooms/key-management, "Closing a key dialog with typed input asks for confirmation".
  */
 export const useKeyDialogCloseGuard = ({

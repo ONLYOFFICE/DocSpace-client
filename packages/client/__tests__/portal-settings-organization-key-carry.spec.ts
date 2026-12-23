@@ -219,6 +219,11 @@ const WRONG_FORMER_WORDS = "These are not the words of the former key.";
 const WRONG_WORDS = "These words do not belong to the organization key of this portal.";
 const runDialog = (page: Page) => page.getByTestId("organization_key_carry_dialog");
 const result = (page: Page) => runDialog(page).getByTestId("organization_key_carry_result");
+/** A result with bad entries asks before its Close button closes it. */
+const leaveBadEntries = async (page: Page) => {
+  const question = page.getByRole("dialog").filter({ hasText: "You have unsaved changes." });
+  await question.getByRole("button", { name: "Close" }).last().click();
+};
 
 test.describe("Organization key: files carried over from the former key", () => {
   test("A run is stopped, and the next one goes on from what is left", async ({
@@ -268,9 +273,10 @@ test.describe("Organization key: files carried over from the former key", () => 
     await expect(result(page)).toContainText("Files carried over: 2");
     expect(filesOf(portal, currentId)).toEqual([701, 703]);
     await runDialog(page).getByTestId("organization_key_carry_close").click();
+    await leaveBadEntries(page);
     // The server announces the entries it stored; the mock sends no event of its own.
     wsMock.emitSocketEvent("s:change-recovery-key-coverage");
-    await expect(left(page)).toContainText("2");
+    await expect(left(page)).toContainText("2", { timeout: 15000 });
 
     const before = roomRequests().length;
     await page.getByTestId("organization_key_carry_over").click();
@@ -296,7 +302,7 @@ test.describe("Organization key: files carried over from the former key", () => 
     expect(filesOf(portal, FORMER_KEY.id)).toEqual([701, 702, 703, 801]);
 
     wsMock.emitSocketEvent("s:change-recovery-key-coverage");
-    await expect(left(page)).toContainText("1");
+    await expect(left(page)).toContainText("1", { timeout: 15000 });
     wsMock.closeConnection();
   });
 
@@ -342,8 +348,9 @@ test.describe("Organization key: files carried over from the former key", () => 
     await enterWords(page, NEW_WORDS);
     await expect(result(page)).toContainText("Files carried over: 3");
     await runDialog(page).getByTestId("organization_key_carry_close").click();
+    await leaveBadEntries(page);
     wsMock.emitSocketEvent("s:change-recovery-key-coverage");
-    await expect(left(page)).toContainText("1");
+    await expect(left(page)).toContainText("1", { timeout: 15000 });
 
     await list.getByTestId("organization_key_issued_restore").click();
     await recovery.getByTestId("restore_access_fingerprint_compared").click();

@@ -209,6 +209,11 @@ const runCheck = async (page: Page) => {
   });
 };
 
+/** A result with bad entries asks before its Close button closes it. */
+const leaveBadEntries = async (page: Page) => {
+  const question = page.getByRole("dialog").filter({ hasText: "You have unsaved changes." });
+  await question.getByRole("button", { name: "Close" }).last().click();
+};
 const deleteDialog = (page: Page) => page.getByTestId("organization_key_wraps_delete_dialog");
 
 test.describe("Organization key: check of the files prepared for recovery", () => {
@@ -242,6 +247,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     expect(covered(portal)).toEqual([701, 702, 703, 801, 802]);
     expect(portal.recovery.getAudit().map((event) => event.action)).toContain("RecoveryKeyVerified");
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
+    await leaveBadEntries(page);
     await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
     await expect(unchecked).toHaveText("0 not checked");
   });
@@ -332,6 +338,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
       "Files whose stored key does not open them: 2",
     );
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
+    await leaveBadEntries(page);
     await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
     await expect(page.getByTestId("organization_key_wraps_interrupted")).toHaveCount(0);
   });

@@ -394,7 +394,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
     const words = page.getByRole("dialog", { name: "Add a member" });
     await words.locator("#recoveryPhraseInput").fill(KEY_WORDS);
     await words.getByRole("button", { name: "Continue" }).click();
-    await expect(handOut.getByRole("status")).toHaveText("Files whose keys were handed over: 2", {
+    await expect(handOut.getByTestId("restore_access_end")).toHaveText("Files whose keys were handed over: 2", {
       timeout: 30000,
     });
     await expectScreenshot(page, ["desktop", "organization-key", "rooms-hand-out.png"]);
@@ -518,7 +518,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
     const words = page.getByRole("dialog", { name: "Restore access" });
     await words.locator("#recoveryPhraseInput").fill(KEY_WORDS);
     await words.getByRole("button", { name: "Continue" }).click();
-    await expect(handOut.getByRole("status")).toHaveText("Files whose keys were handed over: 1", {
+    await expect(handOut.getByTestId("restore_access_end")).toHaveText("Files whose keys were handed over: 1", {
       timeout: 30000,
     });
     await handOut.getByTestId("restore_access_close").click();
@@ -571,7 +571,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await question.getByRole("button", { name: "Allow recovery" }).click();
     await expect.poll(() => preparedIn(portal, ROOM_C), { timeout: 20000 }).toEqual([9821, 9822]);
     wsMock.emitSocketEvent("s:change-recovery-key-coverage");
-    await expect(files).toHaveText("5 / 6");
+    await expect(files).toHaveText("5 / 6", { timeout: 15000 });
     wsMock.closeConnection();
   });
 

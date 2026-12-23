@@ -67,7 +67,7 @@ export const PluginNotificationCards = observer(() => {
 
   const cards = (
     <div ref={publishCardsHeight} className={styles.cards} aria-live="polite">
-      {notificationCardsArray.slice(0, MAX_VISIBLE_CARDS).map((card) => (
+      {notificationCardsArray.map((card, index) => (
         <PluginErrorBoundary
           key={`${card.pluginName}_${card.id}`}
           pluginName={card.pluginName}
@@ -75,6 +75,7 @@ export const PluginNotificationCards = observer(() => {
         >
           <NotificationCard
             card={card}
+            hidden={index >= MAX_VISIBLE_CARDS}
             icon={<img src={getIconUrl(card)} alt="" />}
             onClose={(callback) => closeCard(card, callback)}
           />

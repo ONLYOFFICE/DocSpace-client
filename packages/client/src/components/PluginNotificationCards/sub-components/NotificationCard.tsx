@@ -56,6 +56,7 @@ import styles from "../PluginNotificationCards.module.scss";
 
 export const NotificationCard = ({
   card,
+  hidden,
   icon,
   onClose,
 }: NotificationCardProps) => {
@@ -90,6 +91,7 @@ export const NotificationCard = ({
       aria-labelledby={titleId}
       aria-describedby={text ? textId : undefined}
       className={styles.card}
+      hidden={hidden}
       onKeyDown={(e) => e.stopPropagation()}
       onKeyUp={onKeyUp}
       data-testid={`plugin_notification_card_${pluginName}`}

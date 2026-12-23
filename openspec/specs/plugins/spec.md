@@ -359,6 +359,11 @@ the card; the cross, Escape and the end of its time also report that it got no a
 - **WHEN** a plugin shows a card with the same id, and then one with another id
 - **THEN** the first updates the card on the screen and starts its time over, the second replaces it
 
+#### Scenario: Time of a waiting card
+
+- **WHEN** the time of a card runs out while the card waits for a free place
+- **THEN** the card is reported as unanswered and never appears
+
 #### Scenario: Answered in another tab
 
 - **WHEN** the plugin closes its card by its id
@@ -369,6 +374,11 @@ the card; the cross, Escape and the end of its time also report that it got no a
 - **WHEN** a plugin shows a card while a dialog is open
 - **THEN** the card stands above the dialog, and an answer to it leaves the dialog open
 
+#### Scenario: Cards on a low screen
+
+- **WHEN** the cards do not fit the height of the window
+- **THEN** they scroll, and a toast under them stays in the window
+
 #### Scenario: Card that cannot be drawn
 
 - **WHEN** a plugin passes a card the client fails to draw
@@ -376,7 +386,7 @@ the card; the cross, Escape and the end of its time also report that it got no a
 
 #### Scenario: Plugin switched off
 
-- **WHEN** the plugin is switched off
+- **WHEN** the plugin is switched off or hides itself
 - **THEN** its card disappears, and it can show no more of them
 
 ### Requirement: Entries on the Home page

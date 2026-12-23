@@ -84,7 +84,17 @@ const APPROVALS = {
   }`,
 };
 
-const PLUGINS = [CALLS, APPROVALS];
+const INVITES = {
+  name: "invites",
+  card: `{
+    id: "invite",
+    title: "Kate Morgan invites you to a room",
+    text: "Marketing",
+    buttons: [{ label: "Join", primary: true, onClick: () => toast("Joined") }],
+  }`,
+};
+
+const PLUGINS = [CALLS, APPROVALS, INVITES];
 
 const ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M2 3h16v11H8l-4 4v-4H2z"/></svg>';
@@ -247,6 +257,35 @@ test.describe("Notification cards of plugins", () => {
         "plugins-notification-card",
         "notification-card_dark.png",
       ]);
+    });
+  });
+
+  test.describe("on a low screen", () => {
+    test.use({ viewport: { width: 780, height: 360 } });
+
+    test("The cards scroll to the last one and leave room for its toast", async ({
+      page,
+      wsMock,
+    }) => {
+      await ask(page, wsMock, CALLS);
+      await ask(page, wsMock, APPROVALS);
+      await ask(page, wsMock, INVITES);
+
+      const join = card(page, INVITES).getByRole("button", { name: "Join" });
+      await expect(join).not.toBeInViewport();
+
+      await expectScreenshot(page, [
+        "mobile",
+        "plugins-notification-card",
+        "notification-card_low-screen.png",
+      ]);
+
+      await card(page, CALLS).hover();
+      await page.mouse.wheel(0, 600);
+      await expect(join).toBeInViewport({ ratio: 1 });
+
+      await join.click();
+      await expect(toast(page, "Joined")).toBeInViewport({ ratio: 1 });
     });
   });
 

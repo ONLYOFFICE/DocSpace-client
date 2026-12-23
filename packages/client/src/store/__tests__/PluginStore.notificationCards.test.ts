@@ -45,6 +45,7 @@ import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 import type { CurrentTariffStatusStore } from "@docspace/shared/store/CurrentTariffStatusStore";
 
+import { PluginStatus } from "SRC_DIR/helpers/plugins/enums";
 import type { TPlugin } from "SRC_DIR/helpers/plugins/types";
 
 import PluginStore from "../PluginStore";
@@ -114,6 +115,20 @@ describe("PluginStore notification cards", () => {
 
     store.showNotificationCard(card("calls", "1"));
     await store.deactivatePlugin("calls");
+    expect(store.notificationCardsArray).toEqual([]);
+
+    store.showNotificationCard(card("calls", "2"));
+    expect(store.notificationCardsArray).toEqual([]);
+  });
+
+  it("shows none for a plugin that hides itself", () => {
+    const store = createStore("calls");
+
+    store.showNotificationCard(card("calls", "1"));
+    runInAction(() => {
+      store.plugins[0].getStatus = () => PluginStatus.hide;
+    });
+    store.updatePluginStatus("calls");
     expect(store.notificationCardsArray).toEqual([]);
 
     store.showNotificationCard(card("calls", "2"));

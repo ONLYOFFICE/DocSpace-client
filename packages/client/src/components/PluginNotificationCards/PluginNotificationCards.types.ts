@@ -43,6 +43,7 @@ export type CardCallback = NonNullable<INotificationCard["onClose"]>;
 
 export type NotificationCardProps = {
   card: INotificationCardClient;
+  hidden: boolean;
   icon: ReactNode;
   onClose: (callback?: CardCallback) => void;
 };

@@ -157,14 +157,15 @@ describe("PluginNotificationCards", () => {
   it("shows three cards at most and gives the freed place to the next one", async () => {
     renderCards(card("a"), card("b"), card("c"), card("d"));
 
-    expect(queryCard("d")).not.toBeInTheDocument();
+    expect(cardOf("c")).toBeVisible();
+    expect(cardOf("d")).not.toBeVisible();
 
     await userEvent.click(
       within(cardOf("a")).getByTestId("plugin_notification_card_close"),
     );
 
     expect(queryCard("a")).not.toBeInTheDocument();
-    expect(cardOf("d")).toBeInTheDocument();
+    expect(cardOf("d")).toBeVisible();
   });
 
   it("closes the card on an answer and handles what the answer returns", async () => {
@@ -262,6 +263,22 @@ describe("PluginNotificationCards", () => {
     act(() => vi.advanceTimersByTime(100));
 
     expect(queryCard("calls")).not.toBeInTheDocument();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts the timeout of a card that waits for a free place", () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+
+    renderCards(
+      card("a"),
+      card("b"),
+      card("c"),
+      card("d", { timeout: 1000, onClose }),
+    );
+    act(() => vi.advanceTimersByTime(1000));
+
+    expect(queryCard("d")).not.toBeInTheDocument();
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 

@@ -855,8 +855,9 @@ class PluginStore {
   };
 
   showNotificationCard = (card: INotificationCardClient) => {
-    if (!this.plugins.some((p) => p.name === card.pluginName && p.enabled))
-      return;
+    const plugin = this.plugins.find((p) => p.name === card.pluginName);
+
+    if (!plugin?.enabled || plugin.status === PluginStatus.hide) return;
 
     this.notificationCards.set(card.pluginName, card);
   };

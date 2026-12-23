@@ -39,6 +39,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
+import { getDocsConnectCurrency } from "@docspace/shared/api/docs-connect/currency";
 import type { TDocsConnectInfo } from "@docspace/shared/api/docs-connect/types";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -150,7 +151,7 @@ const ServicePage = (props: ServicePageProps) => {
       totalDays,
       spentPercent,
       endDate,
-      currency: docsConnectInfo.wallet?.currency ?? "USD",
+      currency: getDocsConnectCurrency(docsConnectInfo),
       credits: docsConnectInfo.wallet?.availableCredits ?? 0,
       planUsers,
       pricePerUser,

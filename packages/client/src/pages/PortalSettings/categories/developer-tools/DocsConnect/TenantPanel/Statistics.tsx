@@ -52,6 +52,7 @@ import AlertIcon from "PUBLIC_DIR/images/plugin.incompatible.react.svg";
 
 import { formatCurrencyValue } from "@docspace/shared/utils/common";
 import { getBrandName } from "@docspace/shared/constants/brands";
+import { getDocsConnectCurrency } from "@docspace/shared/api/docs-connect/currency";
 import type { TDocsConnectInfo } from "@docspace/shared/api/docs-connect/types";
 import type { TTranslation } from "@docspace/shared/types";
 
@@ -97,7 +98,7 @@ const Statistics = ({
 
   if (!info) return null;
 
-  const { tenant, config, tenantInfo, wallet } = info;
+  const { tenant, config, tenantInfo } = info;
   const {
     isTrial,
     startDate: trialStart,
@@ -109,7 +110,7 @@ const Statistics = ({
   } = getDocsConnectTrialState(info);
   const trialLow = !expired && totalDays > 0 && daysLeft / totalDays < 0.5;
 
-  const currency = wallet?.currency ?? "USD";
+  const currency = getDocsConnectCurrency(info);
   const devPackEnabled = getDocsConnectPlanDevPack(info);
   const pricePerUser = getDocsConnectPricePerUser(info);
   const planUsers = tenant.payment?.quantity ?? 0;

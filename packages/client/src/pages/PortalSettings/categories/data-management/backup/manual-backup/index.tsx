@@ -202,6 +202,7 @@ export default inject(
     const {
       isPayer,
       backupServicePrice,
+      isBackupPricedInWalletCurrency,
       walletBalance,
       walletCodeCurrency,
       isCardLinkedToPortal,
@@ -372,6 +373,7 @@ export default inject(
       isThirdPartyAvailable,
 
       backupServicePrice,
+      isBackupPricedInWalletCurrency,
       isFreeBackupsLimitReached,
 
       walletBalance,

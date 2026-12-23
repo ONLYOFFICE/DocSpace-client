@@ -79,6 +79,7 @@ export type TDocsConnectTenantInfo = {
 export type TDocsConnectPrices = {
   pricePerUser: number;
   devPackPrice: number;
+  currency?: string | null;
 };
 
 export type TDocsConnectWallet = {
@@ -128,6 +129,7 @@ export type TDocsConnectInfo = {
   tenantInfo: TDocsConnectTenantInfo;
   prices: TDocsConnectPrices | null;
   wallet: TDocsConnectWallet | null;
+  defaultCurrency?: string | null;
   devPackEnabled: boolean;
   scheduledChange: TDocsConnectScheduledChange | null;
   deactivated: boolean;

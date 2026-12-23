@@ -47,6 +47,7 @@ import {
   getLicenseQuota,
   setServiceState,
   getWalletBalance,
+  getDefaultWalletCurrency,
 } from "@docspace/shared/api/portal";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { authStore, settingsStore } from "@docspace/shared/store";
@@ -85,6 +86,8 @@ import {
   getIsStripePortalAvailable,
   getWalletBalanceAmount,
   getWalletBalanceCurrency,
+  getWalletServicesCurrency,
+  isPricedInOtherCurrency,
   formatPaymentDate,
 } from "@onlyoffice/apps-ui-kit/billing/utils/paymentSelectors";
 import type { DateTime } from "luxon";
@@ -119,13 +122,35 @@ class PaymentStore {
     return getWalletBalanceAmount(this.walletBalanceData);
   }
 
+  defaultWalletCurrency: string | null = null;
+
   get walletCodeCurrency(): string {
-    return getWalletBalanceCurrency(this.walletBalanceData);
+    return getWalletBalanceCurrency(
+      this.walletBalanceData,
+      getWalletServicesCurrency(this.servicesQuotasFeatures.values()) ||
+        this.defaultWalletCurrency ||
+        undefined,
+    );
+  }
+
+  get isBackupPricedInWalletCurrency() {
+    return !isPricedInOtherCurrency(
+      this.servicesQuotasFeatures.get(BACKUP_SERVICE),
+      this.walletCodeCurrency,
+    );
   }
 
   fetchWalletBalance = async (isRefresh?: boolean) => {
     const res = await getWalletBalance(isRefresh);
     if (res) this.walletBalanceData = res;
+
+    if (!res && !this.defaultWalletCurrency) {
+      const currency = await getDefaultWalletCurrency();
+      runInAction(() => {
+        this.defaultWalletCurrency = currency;
+      });
+    }
+
     return this.walletBalance;
   };
 

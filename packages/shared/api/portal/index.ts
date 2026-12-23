@@ -468,6 +468,19 @@ export async function getWalletBalance(
   }) as TBalance;
 }
 
+export async function getDefaultWalletCurrency() {
+  try {
+    const currencies = (await request({
+      method: "get",
+      url: "/portal/payment/accounting/currencies",
+    })) as { code?: string }[] | null;
+
+    return currencies?.[0]?.code ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getAiPrices(signal?: AbortSignal) {
   return request({
     method: "get",

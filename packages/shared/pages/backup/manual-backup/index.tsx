@@ -201,6 +201,7 @@ const ManualBackup = ({
   walletCustomerEmail,
   isThirdPartyAvailable,
   backupServicePrice,
+  isBackupPricedInWalletCurrency = true,
   isBackupPaid = false,
   isFreeBackupsLimitReached = false,
   disabledCreatePublicRoom = false,
@@ -231,6 +232,7 @@ const ManualBackup = ({
   const isBalanceInsufficient =
     isChargeableBackup &&
     !!backupServicePrice &&
+    isBackupPricedInWalletCurrency &&
     walletBalance < backupServicePrice;
 
   const isDelayedPaymentTopUp =

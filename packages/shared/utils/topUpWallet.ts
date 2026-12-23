@@ -55,11 +55,23 @@ export class TopUpError extends Error {
 /**
  * A request that got no answer, a failure of the billing service (402) and a
  * server error say nothing about the charge: it may have been made. The other
- * answers (400, 403, 404, 429) come before it.
+ * answers (400, 403, 404, 429) come before it. So does a 502 of the portal
+ * itself, which names the status and the error in the body; a 502 of a proxy
+ * does not.
  */
 const isChargeUnknown = (error: unknown) => {
-  const status = (error as { response?: { status?: number } } | null)?.response
-    ?.status;
+  const response = (
+    error as {
+      response?: {
+        status?: number;
+        data?: { statusCode?: number; error?: unknown } | null;
+      };
+    } | null
+  )?.response;
+  const status = response?.status;
+
+  if (status === 502 && typeof response?.data === "object")
+    return !(response.data?.statusCode === 502 && response.data.error);
 
   return status === undefined || status === 402 || status >= 500;
 };
@@ -98,7 +110,14 @@ export const readWalletCredits = async () => {
   try {
     const balance = await getWalletBalance(true);
 
-    return balance ? (balance.subAccounts?.[0]?.amount ?? null) : null;
+    if (!balance) return null;
+
+    const { accountCurrency, subAccounts } = balance;
+    if (!accountCurrency) return subAccounts?.[0]?.amount ?? null;
+
+    return (
+      subAccounts?.find((sub) => sub.currency === accountCurrency)?.amount ?? 0
+    );
   } catch {
     return null;
   }

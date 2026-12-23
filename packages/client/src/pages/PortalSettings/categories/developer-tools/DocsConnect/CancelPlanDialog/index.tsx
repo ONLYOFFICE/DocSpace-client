@@ -46,6 +46,7 @@ import StorageWarning from "@onlyoffice/apps-ui-kit/billing/services/panels/addi
 import { formatDateLocalized } from "@onlyoffice/apps-ui-kit/utils/date";
 
 import { formatCurrencyValue } from "@docspace/shared/utils/common";
+import { getDocsConnectCurrency } from "@docspace/shared/api/docs-connect/currency";
 import type { TDocsConnectInfo } from "@docspace/shared/api/docs-connect/types";
 
 import styles from "./CancelPlanDialog.module.scss";
@@ -68,7 +69,7 @@ const CancelPlanDialog = ({
 
   if (!info) return null;
 
-  const currency = info.wallet?.currency ?? "USD";
+  const currency = getDocsConnectCurrency(info);
   const planUsers = info.tenant.payment?.quantity ?? 0;
   const pricePerUser =
     (info.prices?.pricePerUser ?? 0) +

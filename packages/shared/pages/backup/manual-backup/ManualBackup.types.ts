@@ -182,6 +182,7 @@ export interface ManualBackupProps {
 
 	isThirdPartyAvailable?: boolean;
 	backupServicePrice?: number;
+	isBackupPricedInWalletCurrency?: boolean;
 	walletBalance?: number;
 	walletCodeCurrency?: string;
 	isCardLinked?: boolean;

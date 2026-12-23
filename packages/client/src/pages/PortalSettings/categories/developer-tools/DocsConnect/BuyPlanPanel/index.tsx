@@ -68,6 +68,10 @@ import { formatCurrencyValue } from "@docspace/shared/utils/common";
 import { formatCurrencyIsolated } from "@onlyoffice/apps-ui-kit/billing/utils/common";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import { LATIN_NUMBERING_SYSTEM } from "@docspace/shared/utils/latin-digits";
+import {
+  getDocsConnectCurrency,
+  isDocsConnectPricedInWalletCurrency,
+} from "@docspace/shared/api/docs-connect/currency";
 import type {
   TDocsConnectInfo,
   TDocsConnectDevPackCalculation,
@@ -280,7 +284,7 @@ const BuyPlanPanel = ({
 
   if (!info) return null;
 
-  const currency = info.wallet?.currency ?? "USD";
+  const currency = getDocsConnectCurrency(info);
   const availableCredits = info.wallet?.availableCredits ?? 0;
   const pricePerUser = info.prices?.pricePerUser ?? 0;
   const devPackPrice = info.prices?.devPackPrice ?? 0;
@@ -362,8 +366,13 @@ const BuyPlanPanel = ({
       : users * perUser;
 
   const remainingCredits = availableCredits - chargeNow;
-  const insufficientFunds = chargeNow > 0 && remainingCredits < 0;
-  const topUpRequired = Math.max(0, Math.ceil(chargeNow - availableCredits));
+  const insufficientFunds =
+    chargeNow > 0 &&
+    remainingCredits < 0 &&
+    isDocsConnectPricedInWalletCurrency(info);
+  const topUpRequired = insufficientFunds
+    ? Math.ceil(chargeNow - availableCredits)
+    : 0;
   const isTopUpUnavailable =
     insufficientFunds && !!isCardLinkedToPortal && !isPayer;
   const isDelayedPaymentTopUp =

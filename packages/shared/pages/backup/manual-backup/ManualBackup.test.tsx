@@ -485,6 +485,17 @@ describe("ManualBackup", () => {
       );
     });
 
+    it("does not top up for a price in another currency than the wallet", async () => {
+      const saveDeposite = vi.spyOn(portalApi, "saveDeposite");
+
+      render(
+        <ManualBackup {...paidProps} isBackupPricedInWalletCurrency={false} />,
+      );
+
+      expect(screen.queryByText("Common:TopUpAndMakeCopy")).toBeNull();
+      expect(saveDeposite).not.toHaveBeenCalled();
+    });
+
     it("does not create the copy when the top-up is refused before the charge", async () => {
       const refusal = Object.assign(new Error("Payment method is not set"), {
         response: { status: 403 },

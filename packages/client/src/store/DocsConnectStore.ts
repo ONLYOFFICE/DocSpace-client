@@ -58,6 +58,7 @@ import type {
   TDocsConnectConnection,
   TDocsConnectDeclinedAction,
 } from "@docspace/shared/api/docs-connect";
+import { getDocsConnectCurrency } from "@docspace/shared/api/docs-connect/currency";
 import {
   changeDocumentServiceLocation,
   getDocumentServiceLocation,
@@ -394,7 +395,7 @@ class DocsConnectStore {
     if (amount <= 0) return;
 
     try {
-      await topUpWallet(amount, this.info?.wallet?.currency ?? "USD");
+      await topUpWallet(amount, getDocsConnectCurrency(this.info));
     } catch (error) {
       if (isUnconfirmedTopUp(error))
         this.unconfirmedTopUpCredits =
@@ -479,7 +480,7 @@ class DocsConnectStore {
 
     await openStripeCheckout(
       {
-        walletCodeCurrency: this.info?.wallet?.currency ?? "USD",
+        walletCodeCurrency: getDocsConnectCurrency(this.info),
         language,
         fetchCardLinked,
       },

@@ -73,6 +73,8 @@ export const messageActions = ({
   addPluginFloatingOperations,
   removePluginFloatingOperations,
   updatePluginFloatingOperations,
+  showNotificationCard,
+  closeNotificationCard,
   updateContextMenuItems,
   updateInfoPanelItems,
   updateMainButtonItems,
@@ -195,6 +197,21 @@ export const messageActions = ({
             ...message.floatingOperationsButtonProps,
             pluginName,
           });
+        }
+        break;
+
+      case PluginActions.showNotificationCard:
+        if (message.notificationCardProps) {
+          showNotificationCard?.({
+            ...message.notificationCardProps,
+            pluginName,
+          });
+        }
+        break;
+
+      case PluginActions.closeNotificationCard:
+        if (message.notificationCardId) {
+          closeNotificationCard?.(pluginName, message.notificationCardId);
         }
         break;
 

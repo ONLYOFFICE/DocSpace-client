@@ -135,7 +135,18 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:94-170`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
-| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
+| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:130` | UNIT-CONFIRMED |
+| **Notification cards of plugins** | | |
+| Picture, title, text and up to two buttons over the page, without taking the focus | `notification-card.spec.ts:164, 219, 242, 256`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:129, 139, 170` | E2E-CONFIRMED |
+| Three cards at most, the next one waits for a free place | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:157` | UNIT-CONFIRMED |
+| Toasts under the cards | `notification-card.spec.ts:164`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:276` | E2E-CONFIRMED |
+| The cross, Escape and the end of the time close the card and report it unanswered; no time set means it waits | `notification-card.spec.ts:219`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:228, 249, 268` | E2E-CONFIRMED |
+| Answer runs the plugin's action, an error names the plugin (scenario) | `notification-card.spec.ts:164`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:170, 208` | E2E-CONFIRMED |
+| Same id updates and restarts the time, another id replaces (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:79`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:249` | UNIT-CONFIRMED |
+| Closed by the plugin by its id, not reported (scenario) | `notification-card.spec.ts:187`; `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:99`; `packages/client/src/helpers/plugins/__tests__/utils.test.ts:146, 174` | E2E-CONFIRMED |
+| Card above an open dialog, answered without closing it (scenario) | `notification-card.spec.ts:202` | E2E-CONFIRMED |
+| Card that cannot be drawn is left out, the others stay (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:197` | UNIT-CONFIRMED |
+| Card gone with the plugin that is switched off (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:112` | UNIT-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |

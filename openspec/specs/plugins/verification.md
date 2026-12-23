@@ -137,17 +137,18 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
 | Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:130` | UNIT-CONFIRMED |
 | **Notification cards of plugins** | | |
-| Picture, title, text and up to two buttons over the page, without taking the focus | `notification-card.spec.ts:174, 229, 269, 312`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:129, 139, 171` | E2E-CONFIRMED |
+| Picture, title, text and up to two buttons over the page, without taking the focus | `notification-card.spec.ts:197, 252, 312, 355`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:129, 139, 171` | E2E-CONFIRMED |
 | Three cards at most, the next one waits for a free place | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:157` | UNIT-CONFIRMED |
-| Toasts under the cards | `notification-card.spec.ts:174, 283`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:293` | E2E-CONFIRMED |
-| The cross, Escape and the end of the time close the card and report it unanswered; no time set means it waits | `notification-card.spec.ts:229`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:229, 250, 285` | E2E-CONFIRMED |
-| Answer runs the plugin's action, an error names the plugin (scenario) | `notification-card.spec.ts:174`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:171, 209` | E2E-CONFIRMED |
-| Double click answers one card, not the next one in its place (scenario) | `notification-card.spec.ts:249` | E2E-CONFIRMED |
+| Toasts under the cards | `notification-card.spec.ts:197, 326`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:293` | E2E-CONFIRMED |
+| The cross, Escape and the end of the time close the card and report it unanswered; no time set means it waits | `notification-card.spec.ts:252`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:229, 250, 285` | E2E-CONFIRMED |
+| Answer runs the plugin's action, an error names the plugin (scenario) | `notification-card.spec.ts:197`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:171, 209` | E2E-CONFIRMED |
+| Double click answers one card, not the next one in its place (scenario) | `notification-card.spec.ts:272` | E2E-CONFIRMED |
+| Enter on an answer does not confirm a dialog (scenario) | `notification-card.spec.ts:289` | E2E-CONFIRMED |
 | Same id updates and restarts the time, another id replaces (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:80`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:250` | UNIT-CONFIRMED |
 | Time runs out while the card waits for a place (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:269` | UNIT-CONFIRMED |
-| Closed by the plugin by its id, not reported (scenario) | `notification-card.spec.ts:197`; `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:100`; `packages/client/src/helpers/plugins/__tests__/utils.test.ts:146, 174` | E2E-CONFIRMED |
-| Card above an open dialog, answered without closing it (scenario) | `notification-card.spec.ts:212` | E2E-CONFIRMED |
-| Cards scroll on a low screen and leave room for a toast (scenario) | `notification-card.spec.ts:283` | E2E-CONFIRMED |
+| Closed by the plugin by its id, not reported (scenario) | `notification-card.spec.ts:220`; `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:100`; `packages/client/src/helpers/plugins/__tests__/utils.test.ts:146, 174` | E2E-CONFIRMED |
+| Card above an open dialog, answered without closing it (scenario) | `notification-card.spec.ts:235` | E2E-CONFIRMED |
+| Cards scroll on a low screen and leave room for a toast (scenario) | `notification-card.spec.ts:326` | E2E-CONFIRMED |
 | Card that cannot be drawn is left out, the others stay (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:198` | UNIT-CONFIRMED |
 | Card gone with the plugin that is switched off or hides itself (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:113, 124` | UNIT-CONFIRMED |
 | **Entries on the Home page** | | |

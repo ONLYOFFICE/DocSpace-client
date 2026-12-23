@@ -44,6 +44,7 @@ import {
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { consumeKey } from "@onlyoffice/apps-ui-kit/utils/consume-key";
 import { ButtonKeys } from "@docspace/shared/enums";
 import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
 
@@ -97,7 +98,9 @@ export const NotificationCard = ({
       className={styles.card}
       hidden={hidden}
       onClickCapture={skipDoubleClick}
-      onKeyDown={(e) => e.stopPropagation()}
+      onKeyDown={(e) =>
+        e.key === ButtonKeys.enter ? consumeKey(e) : e.stopPropagation()
+      }
       onKeyUp={onKeyUp}
       data-testid={`plugin_notification_card_${pluginName}`}
     >

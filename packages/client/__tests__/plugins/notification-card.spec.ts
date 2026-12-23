@@ -94,7 +94,30 @@ const INVITES = {
   }`,
 };
 
-const PLUGINS = [CALLS, APPROVALS, INVITES];
+const TASKS = {
+  name: "tasks",
+  card: `{
+    id: "task",
+    title: "Add the task to the list?",
+    buttons: [{
+      label: "Add",
+      primary: true,
+      onClick: () => ({
+        actions: ["show-create-dialog-modal"],
+        createDialogProps: {
+          title: "New task",
+          startValue: "Task",
+          visible: true,
+          isCreateDialog: true,
+          isCloseAfterCreate: true,
+          onSave: (e, value) => toast("Saved: " + value),
+        },
+      }),
+    }],
+  }`,
+};
+
+const PLUGINS = [CALLS, APPROVALS, INVITES, TASKS];
 
 const ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M2 3h16v11H8l-4 4v-4H2z"/></svg>';
@@ -261,6 +284,26 @@ test.describe("Notification cards of plugins", () => {
     await expect(card(page, APPROVALS)).toHaveCount(0);
     await expect(join.and(page.locator(":hover"))).toBeVisible();
     await expect(toast(page, "Joined")).toHaveCount(0);
+  });
+
+  test("Enter on an answer does not confirm the dialog that the answer opens", async ({
+    page,
+    wsMock,
+  }) => {
+    await ask(page, wsMock, TASKS);
+    await card(page, TASKS).getByRole("button", { name: "Add" }).focus();
+
+    const taskName = page.getByTestId("new_folder_text_input");
+
+    await page.keyboard.down("Enter");
+    await expect(taskName).toBeVisible();
+    await page.keyboard.up("Enter");
+
+    await taskName.fill("Report");
+    await page.keyboard.press("Enter");
+
+    await expect(toast(page, "Saved: Report")).toBeVisible();
+    await expect(toast(page, "Saved: Task")).toHaveCount(0);
   });
 
   test.describe("in the dark theme", () => {

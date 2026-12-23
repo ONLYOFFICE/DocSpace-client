@@ -359,6 +359,11 @@ the card; the cross, Escape and the end of its time also report that it got no a
 - **WHEN** the user double-clicks a button of a card and the next card takes its place
 - **THEN** only the first card is answered
 
+#### Scenario: Enter on an answer
+
+- **WHEN** the user answers a card with Enter while a dialog is open, or the answer opens one
+- **THEN** the dialog stays open and is not confirmed by that key press
+
 #### Scenario: Card shown again
 
 - **WHEN** a plugin shows a card with the same id, and then one with another id

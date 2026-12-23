@@ -52,10 +52,6 @@ vi.mock("@docspace/shared/context/encryption", () => ({
   }),
 }));
 
-vi.mock("@docspace/shared/services/encryption/select-user-key", () => ({
-  selectUserKey: () => ({ id: "key-1" }),
-}));
-
 vi.mock("@docspace/shared/services/private-room/encrypted-file-creation", () => ({
   createEncryptedFile: vi.fn(),
 }));
@@ -71,7 +67,11 @@ vi.mock("react-i18next", () => ({
 vi.mock("../_store/EncryptionIdentityStore", () => ({
   useEncryptionIdentityStore: () => ({
     userKeys: { userId: "user-1", publicKey: "user-pk" },
-    keys: [{ id: "key-1" }],
+    // The unlocked pair is not the newest one of the list.
+    keys: [
+      { id: "key-1", publicKey: btoa("\x01".repeat(32)), date: "2026-01-01T00:00:00Z" },
+      { id: "key-2", publicKey: "user-pk", date: "2026-02-01T00:00:00Z" },
+    ],
   }),
 }));
 
@@ -90,7 +90,7 @@ describe("useEncryptedFileCreation", () => {
   };
 
   beforeEach(() => {
-    env.identity = { publicKey: "pk" };
+    env.identity = { publicKey: new Uint8Array(32).fill(1) };
     env.release.mockClear();
     vi.mocked(createEncryptedFile).mockReset();
     vi.mocked(toastr.error).mockClear();
@@ -118,7 +118,7 @@ describe("useEncryptedFileCreation", () => {
       roomId: 42,
       identity: env.identity,
       userId: "user-1",
-      publicKey: "user-pk",
+      publicKey: btoa("\x01".repeat(32)),
       publicKeyId: "key-1",
     });
     expect(env.release).toHaveBeenCalledTimes(1);

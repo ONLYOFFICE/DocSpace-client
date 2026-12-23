@@ -243,6 +243,7 @@ const CreateEvent = ({
             userId: keys.userId,
             publicKey: keys.publicKey,
             publicKeyId: keys.publicKeyId,
+            ownKeyOf: getUserEncryptionKeys,
           });
 
           if (!created) {

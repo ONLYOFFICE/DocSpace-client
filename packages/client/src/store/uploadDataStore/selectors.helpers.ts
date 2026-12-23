@@ -38,9 +38,10 @@ import {
   resolveUploadGate,
   willEncryptUploadItem,
 } from "@docspace/shared/services/private-room/encrypted-upload";
-import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
-import { keysEqual } from "@docspace/shared/services/encryption/tofu-store";
-import { arrayBufferToBase64 } from "@docspace/shared/services/encryption/utils";
+import {
+  selectUnlockedKey,
+  selectUserKey,
+} from "@docspace/shared/services/encryption/select-user-key";
 import { countActiveUploadsForRoom } from "@docspace/shared/utils/uploadErrors";
 
 import type { TUploadFile } from "./helpers";
@@ -123,7 +124,7 @@ export function getUserEncryptionKeysImpl(
 
   const userIdStr = String(userId);
   const activeKey = unlocked
-    ? keys.find((key) => keysEqual(key.publicKey, arrayBufferToBase64(unlocked)))
+    ? selectUnlockedKey(keys, unlocked)
     : selectUserKey(keys);
   if (!activeKey) {
     return { publicKey: null, userId: null, publicKeyId: null };

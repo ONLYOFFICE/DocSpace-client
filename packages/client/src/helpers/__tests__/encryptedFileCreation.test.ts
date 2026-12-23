@@ -67,6 +67,10 @@ function baseParams() {
     userId: "user-1",
     publicKey: "base64pubkey==",
     publicKeyId: "key-1",
+    ownKeyOf: () => ({ publicKey: null, publicKeyId: null }) as {
+      publicKey: string | null;
+      publicKeyId: string | null;
+    },
   };
 }
 
@@ -90,6 +94,17 @@ describe("runEncryptedFileCreation", () => {
       publicKey: "base64pubkey==",
       publicKeyId: "key-1",
     });
+  });
+
+  it("List names another pair first", async () => {
+    await runEncryptedFileCreation({
+      ...baseParams(),
+      ownKeyOf: () => ({ publicKey: "unlocked==", publicKeyId: "key-2" }),
+    });
+
+    expect(createEncryptedFile).toHaveBeenCalledWith(
+      expect.objectContaining({ publicKey: "unlocked==", publicKeyId: "key-2" }),
+    );
   });
 
   it("returns null when the user dismisses the unlock dialog", async () => {

@@ -62,6 +62,7 @@ import {
   getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
 } from "../encryption/recovery-key-trust";
+import { selectUnlockedKey } from "../encryption/select-user-key";
 import { keysEqual } from "../encryption/tofu-store";
 import { arrayBufferToBase64, base64ToArrayBuffer } from "../encryption/utils";
 import { getEncryptionErrorMessage } from "../encryption/error-i18n";
@@ -188,6 +189,8 @@ export interface OrchestrateEncryptedUploadArgs
   userId?: string | null;
   publicKeyId?: string | null;
   publicKey?: string | null;
+  /** The user's key list: the pair that is unlocked is taken from it. */
+  ownKeys?: readonly { id: string; publicKey: string }[] | null;
   /**
    * The unlocked identity; when left out, the batch asks for it through
    * `requireIdentity` once the key check has passed.
@@ -340,16 +343,21 @@ export async function openEncryptedUploadBatch(params: {
   userId?: string | null;
   publicKeyId?: string | null;
   publicKey?: string | null;
+  ownKeys?: OrchestrateEncryptedUploadArgs["ownKeys"];
   requireIdentity: () => Promise<IdentityKeyPair | null>;
 }): Promise<EncryptedUploadGate> {
-  const { userId, publicKeyId, publicKey, requireIdentity } = params;
+  const { userId, publicKeyId, publicKey, ownKeys, requireIdentity } = params;
   if (!userId || !publicKeyId || !publicKey) {
     requestDeviceSetupHint();
     return { refused: "no-key" };
   }
   const identity = await requireIdentity();
   if (!identity) return { refused: "locked" };
-  return { identity, userId, publicKeyId, publicKey };
+  // Spec: private-rooms/encryption-core, "The user's own entry is wrapped for the unlocked personal key"
+  const own = selectUnlockedKey(ownKeys, identity.publicKey);
+  return own
+    ? { identity, userId, publicKeyId: own.id, publicKey: own.publicKey }
+    : { identity, userId, publicKeyId, publicKey };
 }
 
 /** The message a row refused by the batch gate fails with. */
@@ -1129,6 +1137,7 @@ async function runEncryptedUploadBatch(
     userId: options.userId,
     publicKeyId: options.publicKeyId,
     publicKey: options.publicKey,
+    ownKeys: options.ownKeys,
     requireIdentity: options.identity
       ? async () => options.identity ?? null
       : (options.requireIdentity ?? (async () => null)),

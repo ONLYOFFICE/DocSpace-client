@@ -84,20 +84,21 @@ vi.mock("../_store/EncryptionIdentityStore", async () => {
     "@docspace/shared/services/encryption/utils"
   );
   return {
-    useEncryptionIdentityStore: () => ({
-      ownerId: USER_ID,
-      userKeys: {
-        userId: USER_ID,
-        publicKey: arrayBufferToBase64(
-          (env.keyPair as { publicKey: Uint8Array }).publicKey
-            .buffer as ArrayBuffer,
-        ),
-      },
-      keys: [{ id: "key-1" }],
-    }),
+    useEncryptionIdentityStore: () => {
+      const publicKey = arrayBufferToBase64(
+        (env.keyPair as { publicKey: Uint8Array }).publicKey
+          .buffer as ArrayBuffer,
+      );
+      return {
+        ownerId: USER_ID,
+        userKeys: { userId: USER_ID, publicKey },
+        keys: [{ id: "key-1", publicKey }],
+      };
+    },
   };
 });
-vi.mock("@docspace/shared/services/encryption/select-user-key", () => ({
+vi.mock("@docspace/shared/services/encryption/select-user-key", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   selectUserKey: () => ({ id: "key-1" }),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({

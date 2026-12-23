@@ -2,7 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { describe, expect, it } from "vitest";
 
-import { mayHoldEncryptionKey, selectUserKey } from "../select-user-key";
+import {
+  mayHoldEncryptionKey,
+  selectUnlockedKey,
+  selectUserKey,
+} from "../select-user-key";
+import { arrayBufferToBase64 } from "../utils";
 
 const key = (id: string, date?: string | null) => ({ id, date });
 
@@ -66,5 +71,22 @@ describe("mayHoldEncryptionKey", () => {
     ["known list with a key", [{ id: "a" }], true],
   ])("%s", (_name, keys, expected) => {
     expect(mayHoldEncryptionKey(keys)).toBe(expected);
+  });
+});
+
+describe("The user's own entry is wrapped for the unlocked personal key", () => {
+  const unlocked = new Uint8Array(32).fill(1);
+  const pair = (id: string, byte: number) => ({
+    id,
+    publicKey: arrayBufferToBase64(new Uint8Array(32).fill(byte)),
+  });
+
+  it("List names another pair first", () => {
+    expect(selectUnlockedKey([pair("other", 2), pair("own", 1)], unlocked)?.id).toBe("own");
+  });
+
+  it("Unlocked pair not in the list", () => {
+    expect(selectUnlockedKey([pair("other", 2)], unlocked)).toBeUndefined();
+    expect(selectUnlockedKey(null, unlocked)).toBeUndefined();
   });
 });

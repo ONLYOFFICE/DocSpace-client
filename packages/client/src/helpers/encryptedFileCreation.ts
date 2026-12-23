@@ -47,6 +47,11 @@ export type RunEncryptedFileCreationParams = {
   userId: string | null;
   publicKey: string | null;
   publicKeyId: string | null;
+  /** The pair of the user's key list that holds the unlocked public key. */
+  ownKeyOf: (unlocked: Uint8Array) => {
+    publicKey: string | null;
+    publicKeyId: string | null;
+  };
 };
 
 export type RunEncryptedFileCreationResult = {
@@ -65,6 +70,7 @@ export async function runEncryptedFileCreation(
     userId,
     publicKey,
     publicKeyId,
+    ownKeyOf,
   } = params;
 
   if (!isEncryptedCreateExtension(extension)) {
@@ -77,6 +83,8 @@ export async function runEncryptedFileCreation(
 
   const identity = await requireUnlock(userId);
   if (!identity) return null;
+  // Spec: private-rooms/encryption-core, "The user's own entry is wrapped for the unlocked personal key"
+  const own = ownKeyOf(identity.publicKey);
 
   return createEncryptedFile({
     extension,
@@ -85,7 +93,7 @@ export async function runEncryptedFileCreation(
     roomId,
     identity,
     userId,
-    publicKey,
-    publicKeyId,
+    publicKey: own.publicKey ?? publicKey,
+    publicKeyId: own.publicKeyId ?? publicKeyId,
   });
 }

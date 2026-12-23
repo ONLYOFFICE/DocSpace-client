@@ -33,6 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { keysEqual } from "./tofu-store";
+import { arrayBufferToBase64 } from "./utils";
+
 /** Unparsable or missing dates rank below every real date. */
 const toTime = (date: string | null | undefined): number => {
   const time = date ? Date.parse(date) : Number.NaN;
@@ -66,4 +69,14 @@ export function selectUserKey<T extends { date?: string | null }>(
     }
   }
   return selected;
+}
+
+/** The pair of the list whose public half is the one the page unlocked. */
+// Spec: private-rooms/encryption-core, "The user's own entry is wrapped for the unlocked personal key"
+export function selectUnlockedKey<T extends { publicKey: string }>(
+  keys: readonly T[] | null | undefined,
+  unlocked: Uint8Array,
+): T | undefined {
+  const publicKey = arrayBufferToBase64(unlocked);
+  return keys?.find((key) => keysEqual(key.publicKey, publicKey));
 }

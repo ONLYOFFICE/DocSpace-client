@@ -40,7 +40,10 @@ import { useTranslation } from "react-i18next";
 
 import { useEncryption } from "@docspace/shared/context/encryption";
 import { getEncryptedOperationErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
-import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
+import {
+  selectUnlockedKey,
+  selectUserKey,
+} from "@docspace/shared/services/encryption/select-user-key";
 import { createEncryptedFile } from "@docspace/shared/services/private-room/encrypted-file-creation";
 import { isEncryptedCreateExtension } from "@docspace/shared/services/private-room/encrypted-create-rules";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -77,6 +80,7 @@ export const useEncryptedFileCreation = (roomId: number | string) => {
 
       const identity = await requireIdentity();
       if (!identity) return false;
+      const own = selectUnlockedKey(identityStore.keys, identity.publicKey);
 
       const releaseAutoLock = suspendAutoLock();
       try {
@@ -87,8 +91,8 @@ export const useEncryptedFileCreation = (roomId: number | string) => {
           roomId,
           identity,
           userId,
-          publicKey,
-          publicKeyId,
+          publicKey: own?.publicKey ?? publicKey,
+          publicKeyId: own?.id ?? publicKeyId,
         });
         return true;
       } catch (error) {

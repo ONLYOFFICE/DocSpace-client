@@ -163,6 +163,7 @@ export const useEncryptedUpload = (): UseEncryptedUploadReturn => {
           userId: identityStore.userKeys?.userId,
           publicKey: identityStore.userKeys?.publicKey,
           publicKeyId: selectUserKey(identityStore.keys)?.id ?? null,
+          ownKeys: identityStore.keys,
           requireIdentity,
           signal: controller.signal,
           fileSignal: (uploadId: string) => fileSignals.get(uploadId),

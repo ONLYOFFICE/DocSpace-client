@@ -243,7 +243,7 @@ test.describe("Plugin messages in the portal's sections", () => {
     ]);
   });
 
-  test("The panel opens inside a window with no room beside, above or below the badge", async ({
+  test("The panel opens inside a window with no room for the whole panel beside, above or below the badge", async ({
     mockRequest,
     page,
     baseUrl,

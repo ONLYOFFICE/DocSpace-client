@@ -102,7 +102,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Each section's badge, folded too, none on Private and none for a plugin that counts nothing | `article-badge.spec.ts:192`; `packages/client/src/components/ClientArticleSidebar/__tests__/ClientArticleSidebar.test.tsx:598, 621, 634, 651` | E2E-CONFIRMED |
 | One number for messages and new files; plugins by name above the files, with the default logo for one without an image; a failed one left out, the panel closed when nothing is left | `article-badge.spec.ts:222`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:149, 220, 239, 257, 332, 420` | E2E-CONFIRMED |
 | New files that fail to load: the messages stay and are the only ones marked; the panel closed without them, or with ones added after it opened | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:299, 318, 404` | UNIT-CONFIRMED |
-| Three newest, the rest behind the link, and as many placeholders while they load | `article-badge.spec.ts:192`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:172, 200` | E2E-CONFIRMED |
+| Three newest, the rest behind the link | `article-badge.spec.ts:192`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:200` | E2E-CONFIRMED |
+| A placeholder row per counted message while they load, three at most and a line for the rest (scenario) | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:172` | UNIT-CONFIRMED |
 | A click runs the message's action and closes the panel | `article-badge.spec.ts:266` | E2E-CONFIRMED |
 | Role, device and people filters; order by plugin; a new count and a removed item | `packages/client/src/store/__tests__/PluginStore.articleBadge.test.ts:105, 120, 137` | UNIT-CONFIRMED |
 | **Marking a section's plugin messages read** | | |

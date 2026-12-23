@@ -226,7 +226,9 @@ const FilesRowContent = ({
           className="row-content-link"
           containerWidth="55%"
           type="page"
-          title={title}
+          // A website is named by the title of its page, which pages may
+          // share: hovering the name tells its address.
+          title={item.isWebsite ? item.url : title}
           fontWeight="600"
           fontSize="15px"
           target="_blank"

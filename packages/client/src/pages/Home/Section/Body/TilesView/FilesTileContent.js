@@ -91,7 +91,9 @@ const FilesTileContent = ({
 				className="item-file-name"
 				containerWidth="100%"
 				type="page"
-				title={title}
+				// A website is named by the title of its page, which pages may
+				// share: hovering the name tells its address.
+				title={item.isWebsite ? item.url : title}
 				fontWeight={isTemplate ? 700 : 600}
 				target="_blank"
 				{...linkProps}

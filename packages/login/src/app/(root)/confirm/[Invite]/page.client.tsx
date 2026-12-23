@@ -173,10 +173,10 @@ const CreateUserForm = (props: CreateUserFormProps) => {
 
   const authCallback = useCallback(
     async (profile: string) => {
-      const signupAccount: { [key: string]: string | undefined } = {
-        EmployeeType: linkData.emplType,
-        Key: linkData.key,
-        SerializedProfile: profile,
+      const signupAccount = {
+        employeeType: linkData.emplType,
+        key: linkData.key,
+        serializedProfile: profile,
         culture: currentCultureName,
       };
 

@@ -33,129 +33,110 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  SecurityApi,
+  UserDataApi,
+  UserStatusApi,
+  UserTypeApi,
+} from "@onlyoffice/docspace-api-sdk";
 
-import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
-import type {
-  EmployeeActivationStatus,
-  EmployeeStatus,
-  EmployeeType,
-} from "../../enums";
-import { request } from "../client";
+import type { EmployeeActivationStatus, EmployeeStatus } from "../../enums";
+import { call, createSdkApi } from "../sdk";
+import { confirmOptions, decodeUser } from "./helpers";
+import { type TAssignableEmployeeType, toSdkEmployeeType } from "./sdkEnums";
 import type { TTaskProgress, TUser } from "./types";
+
+const securityApi = createSdkApi(SecurityApi);
+const userDataApi = createSdkApi(UserDataApi);
+const userStatusApi = createSdkApi(UserStatusApi);
+const userTypeApi = createSdkApi(UserTypeApi);
 
 export async function updateActivationStatus(
   activationStatus: EmployeeActivationStatus,
   userId: string,
   key: string,
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/people/activationstatus/${activationStatus}`,
-    data: { userIds: [userId] },
-    headers: { confirm: key },
-  })) as TUser[];
-
-  return res;
+  return call<TUser[]>(
+    userStatusApi.updateUserActivationStatus(
+      { activationStatus, updateMembersRequestDto: { userIds: [userId] } },
+      confirmOptions(key),
+    ),
+  );
 }
 
 export async function updateUserStatus(
   status: EmployeeStatus,
   userIds: string[],
 ) {
-  const users = (await request({
-    method: "put",
-    url: `/people/status/${status}`,
-    data: { userIds },
-  })) as TUser[];
+  const users = await call<TUser[]>(
+    userStatusApi.updateUserStatus({
+      status,
+      updateMembersRequestDto: { userIds },
+    }),
+  );
 
-  const res = users.map((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-
-    return user;
-  });
-
-  return res;
+  return users.map(decodeUser);
 }
 
-export async function updateUserType(type: EmployeeType, userIds: string[]) {
-  const users = (await request({
-    method: "put",
-    url: `/people/type/${type}`,
-    data: { userIds },
-  })) as TUser[];
+export async function updateUserType(
+  type: TAssignableEmployeeType,
+  userIds: string[],
+) {
+  const users = await call<TUser[]>(
+    userTypeApi.updateUserType({
+      type: toSdkEmployeeType(type),
+      updateMembersRequestDto: { userIds },
+    }),
+  );
 
-  const res = users.map((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-
-    return user;
-  });
-
-  return res;
+  return users.map(decodeUser);
 }
 
 export async function downgradeUserType(
-  type: EmployeeType,
-  userId: number | string,
-  reassignUserId?: number | string,
+  type: TAssignableEmployeeType,
+  userId: string,
+  reassignUserId?: string,
 ) {
-  return request({
-    method: "post",
-    url: "people/type",
-    data: { type, userId, reassignUserId },
-  });
+  return call<TTaskProgress>(
+    userTypeApi.startUserTypeUpdate({
+      startUpdateUserTypeDto: {
+        type: toSdkEmployeeType(type),
+        userId,
+        reassignUserId,
+      },
+    }),
+  );
 }
 
-export async function getReassignmentProgress(userId: number | string) {
-  return request({
-    method: "get",
-    url: `people/type/progress/${userId}`,
-  }) as Promise<TTaskProgress | null>;
+export async function getReassignmentProgress(userId: string) {
+  return call<TTaskProgress | null>(
+    userTypeApi.getUserTypeUpdateProgress({ userId }),
+  );
 }
 
-export async function terminateReassignment(userId: number | string) {
-  return request({
-    method: "put",
-    url: `people/type/terminate`,
-    data: { userId },
-  });
+export async function terminateReassignment(userId: string) {
+  return call(
+    userTypeApi.terminateUserTypeUpdate({ terminateRequestDto: { userId } }),
+  );
 }
 
 export async function reassignmentNecessary(
-  userId: number | string,
-  type: EmployeeType,
+  userId: string,
+  type: TAssignableEmployeeType,
 ) {
-  return request({
-    method: "get",
-    url: "people/reassign/necessary",
-    params: { userId, type },
-  });
+  return call<boolean>(
+    userDataApi.necessaryReassign({ userId, type: toSdkEmployeeType(type) }),
+  );
 }
 
-export function changeProductAdmin(userId, productId, administrator) {
-  return request({
-    method: "put",
-    url: "/settings/security/administrator",
-    data: {
-      productId,
-      userId,
-      administrator,
-    },
-  });
+export function changeProductAdmin(
+  userId: string,
+  productId: string,
+  administrator: boolean,
+) {
+  return call(
+    securityApi.setProductAdministrator({
+      securityRequestDto: { productId, userId, administrator },
+    }),
+  );
 }

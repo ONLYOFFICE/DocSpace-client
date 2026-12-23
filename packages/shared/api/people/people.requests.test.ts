@@ -105,26 +105,40 @@ const roles = () => {
 
 const FILTER_QUERY = [
   "accountLoginType=1",
-  "area=guests",
+  "area=2",
   "count=25",
-  "employeestatus=2",
-  "employeetype=3",
+  "employeeStatus=2",
+  "employeeType=DocSpaceAdmin",
   "filterSeparator=;",
-  "filtervalue=a&b",
+  "filterValue=a&b",
   "groupId=g1",
-  "includeShared=true",
-  "includeStrangers=true",
   "invitedByMe=true",
   "inviterId=u3",
   "payments=0",
   "quotaFilter=2",
-  "sortby=email",
-  "sortorder=descending",
-  "startindex=50",
+  "sortBy=email",
+  "sortOrder=1",
+  "startIndex=50",
   "withoutGroup=true",
 ];
 
-const DEFAULT_QUERY = ["count=100", "sortby=displayname", "sortorder=ascending"];
+const SHARE_QUERY = [
+  "area=2",
+  "count=25",
+  "employeeStatus=2",
+  "filterSeparator=;",
+  "filterValue=a&b",
+  "includeShared=true",
+  "invitedByMe=true",
+  "inviterId=u3",
+  "startIndex=50",
+];
+
+const GROUP_QUERY = ["count=25", "filterValue=a&b", "startIndex=50"];
+
+const DEFAULT_QUERY = ["count=100", "sortBy=displayname", "sortOrder=0"];
+
+const DEFAULT_SHARE_QUERY = ["count=100"];
 
 const confirm = { headers: { confirm: "key" } };
 
@@ -145,12 +159,12 @@ const cases: [string, () => unknown, object][] = [
     {
       route: "GET /people/filter",
       query: [
-        "area=people",
+        "area=1",
         "count=100",
-        "employeetypes=1",
-        "employeetypes=3",
-        "sortby=displayname",
-        "sortorder=ascending",
+        "employeeTypes=1",
+        "employeeTypes=3",
+        "sortBy=displayname",
+        "sortOrder=0",
       ],
     },
   ],
@@ -188,7 +202,7 @@ const cases: [string, () => unknown, object][] = [
     () => people.checkUserExists("a+b@c.d", "key", "de"),
     {
       route: "GET /people/exists",
-      query: ["culture=de", "email=a b@c.d"],
+      query: ["culture=de", "email=a+b@c.d"],
       ...confirm,
     },
   ],
@@ -252,7 +266,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "changeEmail by an encrypted address",
     () => people.changeEmail("u1", "a@b.c", "enc", "key"),
-    { route: "PUT /people/u1/email", body: { encemail: "enc" }, ...confirm },
+    { route: "PUT /people/u1/email", body: { encEmail: "enc" }, ...confirm },
   ],
   [
     "changeEmail by a plain address",
@@ -312,18 +326,23 @@ const cases: [string, () => unknown, object][] = [
     () => people.getListAdmins(),
     {
       route: "GET /people/filter",
-      query: ["count=100", "isadministrator=true", "sortby=displayname", "sortorder=ascending"],
+      query: [
+        "count=100",
+        "isAdministrator=true",
+        "sortBy=displayname",
+        "sortOrder=0",
+      ],
     },
   ],
   [
     "getAdmins",
     () => people.getAdmins(false),
-    { route: "GET /people/filter", query: ["fields=", "isadministrator=true"] },
+    { route: "GET /people/filter", query: ["isAdministrator=true"] },
   ],
   [
     "getAdmins with the listed fields",
     () => people.getAdmins(true),
-    { route: "GET /people/filter", query: [FIELDS, "isadministrator=true"] },
+    { route: "GET /people/filter", query: [FIELDS, "isAdministrator=true"] },
   ],
   [
     "changeProductAdmin",
@@ -379,13 +398,13 @@ const cases: [string, () => unknown, object][] = [
     () => people.downgradeUserType(EmployeeType.Guest, "u1", "u2"),
     {
       route: "POST /people/type",
-      body: { type: 2, userId: "u1", reassignUserId: "u2" },
+      body: { type: "Guest", userId: "u1", reassignUserId: "u2" },
     },
   ],
   [
     "downgradeUserType without a recipient",
     () => people.downgradeUserType(EmployeeType.User, "u1"),
-    { route: "POST /people/type", body: { type: 4, userId: "u1" } },
+    { route: "POST /people/type", body: { type: "User", userId: "u1" } },
   ],
   [
     "getReassignmentProgress",
@@ -402,7 +421,7 @@ const cases: [string, () => unknown, object][] = [
     () => people.reassignmentNecessary("u1", EmployeeType.Guest),
     {
       route: "GET /people/reassign/necessary",
-      query: ["type=2", "userId=u1"],
+      query: ["type=Guest", "userId=u1"],
     },
   ],
   [
@@ -425,7 +444,7 @@ const cases: [string, () => unknown, object][] = [
       body: {
         serializedProfile: "p",
         key: "k",
-        employeeType: "1",
+        employeeType: "RoomAdmin",
         culture: "de",
       },
       ...confirm,
@@ -494,13 +513,13 @@ const cases: [string, () => unknown, object][] = [
     () => people.changeTheme(ThemeKeys.DarkStr, "sepia"),
     {
       route: "PUT /people/theme",
-      body: { Theme: "Dark", PluginTheme: "sepia" },
+      body: { theme: "Dark", pluginTheme: "sepia" },
     },
   ],
   [
     "changeTheme without a plugin theme",
     () => people.changeTheme(ThemeKeys.SystemStr),
-    { route: "PUT /people/theme", body: { Theme: "System" } },
+    { route: "PUT /people/theme", body: { theme: "System" } },
   ],
   [
     "getUsersByQuery",
@@ -528,7 +547,7 @@ const listCases: [string, () => unknown, object][] = [
   [
     "updateUserType",
     () => people.updateUserType(EmployeeType.Admin, ["u1"]),
-    { route: "PUT /people/type/3", body: { userIds: ["u1"] } },
+    { route: "PUT /people/type/DocSpaceAdmin", body: { userIds: ["u1"] } },
   ],
 ];
 
@@ -536,7 +555,7 @@ const memberCases: [string, () => unknown, object][] = [
   [
     "people of a room",
     () => people.getMembersList(AccountsSearchArea.People, 7, filter(), signal),
-    { route: "GET /people/room/7", query: FILTER_QUERY, signal },
+    { route: "GET /people/room/7", query: SHARE_QUERY, signal },
   ],
   [
     "people of a file with several roles",
@@ -551,12 +570,10 @@ const memberCases: [string, () => unknown, object][] = [
     {
       route: "GET /people/file/f1",
       query: [
-        "area=people",
+        "area=1",
         "count=100",
-        "employeetypes=1",
-        "employeetypes=3",
-        "sortby=displayname",
-        "sortorder=ascending",
+        "employeeTypes=DocSpaceAdmin",
+        "employeeTypes=RoomAdmin",
       ],
     },
   ],
@@ -570,12 +587,12 @@ const memberCases: [string, () => unknown, object][] = [
         undefined,
         "folder",
       ),
-    { route: "GET /people/folder/8", query: DEFAULT_QUERY },
+    { route: "GET /people/folder/8", query: DEFAULT_SHARE_QUERY },
   ],
   [
     "groups of a room",
     () => people.getMembersList(AccountsSearchArea.Groups, 7, filter(), signal),
-    { route: "GET /group/room/7", query: FILTER_QUERY, signal },
+    { route: "GET /group/room/7", query: GROUP_QUERY, signal },
   ],
   [
     "groups of a file",
@@ -587,7 +604,7 @@ const memberCases: [string, () => unknown, object][] = [
         undefined,
         "file",
       ),
-    { route: "GET /group/file/9", query: DEFAULT_QUERY },
+    { route: "GET /group/file/9", query: DEFAULT_SHARE_QUERY },
   ],
   [
     "groups of a folder",
@@ -599,12 +616,12 @@ const memberCases: [string, () => unknown, object][] = [
         undefined,
         "folder",
       ),
-    { route: "GET /group/folder/8", query: DEFAULT_QUERY },
+    { route: "GET /group/folder/8", query: DEFAULT_SHARE_QUERY },
   ],
   [
     "everybody of a room",
     () => people.getMembersList(AccountsSearchArea.Any, 7, filter(), signal),
-    { route: "GET /accounts/room/7/search", query: FILTER_QUERY, signal },
+    { route: "GET /accounts/room/7/search", query: SHARE_QUERY, signal },
   ],
   [
     "everybody of a file",
@@ -616,7 +633,7 @@ const memberCases: [string, () => unknown, object][] = [
         undefined,
         "file",
       ),
-    { route: "GET /accounts/file/9/search", query: DEFAULT_QUERY },
+    { route: "GET /accounts/file/9/search", query: DEFAULT_SHARE_QUERY },
   ],
   [
     "everybody of a folder",
@@ -628,7 +645,7 @@ const memberCases: [string, () => unknown, object][] = [
         undefined,
         "folder",
       ),
-    { route: "GET /accounts/folder/8/search", query: DEFAULT_QUERY },
+    { route: "GET /accounts/folder/8/search", query: DEFAULT_SHARE_QUERY },
   ],
 ];
 
@@ -758,15 +775,15 @@ describe("people filter", () => {
 
     expect(describeRequest(request.mock.calls[0]).query).toEqual([
       "accountLoginType=2",
-      "area=people",
+      "area=1",
       "count=100",
-      "employeestatus=2",
-      "employeetype=3",
+      "employeeStatus=2",
+      "employeeType=DocSpaceAdmin",
       "payments=1",
       "quotaFilter=1",
-      "sortby=displayname",
-      "sortorder=ascending",
-      "startindex=200",
+      "sortBy=displayname",
+      "sortOrder=0",
+      "startIndex=200",
     ]);
   });
 
@@ -781,13 +798,13 @@ describe("people filter", () => {
 
     expect(describeRequest(request.mock.calls[0]).query).toEqual([
       "accountLoginType=0",
-      "area=all",
+      "area=0",
       "count=100",
-      "employeestatus=Active",
-      "employeetype=RoomAdmin",
+      "employeeStatus=1",
+      "employeeType=RoomAdmin",
       "payments=0",
-      "sortby=AZ",
-      "sortorder=ascending",
+      "sortBy=AZ",
+      "sortOrder=0",
     ]);
   });
 

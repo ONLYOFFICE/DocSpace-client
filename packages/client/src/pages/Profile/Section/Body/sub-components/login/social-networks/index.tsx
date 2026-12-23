@@ -110,7 +110,7 @@ const SocialNetworks = (props: SocialNetworksProps) => {
     });
   };
 
-  const loginCallback = (profile: unknown) => {
+  const loginCallback = (profile: string) => {
     linkOAuth(profile)
       ?.then(() => {
         getAuthProviders().then((providersAuth) => {

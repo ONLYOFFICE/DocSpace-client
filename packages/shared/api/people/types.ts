@@ -137,6 +137,22 @@ export type TUserExistsResponse = {
   status?: EmployeeStatus;
 };
 
+export type TSignupAccount = {
+  serializedProfile: string;
+  key?: string | null;
+  employeeType?: string;
+  culture?: string;
+};
+
+export type TUserPhoto = {
+  original: string;
+  retina: string;
+  max: string;
+  big: string;
+  medium: string;
+  small: string;
+};
+
 export type TPeopleListItem = {
   id: string;
   status: EmployeeStatus;

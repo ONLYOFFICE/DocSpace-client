@@ -33,23 +33,21 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { PhotosApi, type ThumbnailsRequest } from "@onlyoffice/docspace-api-sdk";
 
 import { request } from "../client";
+import { call, createSdkApi, sdkOptions } from "../sdk";
+import type { TUserPhoto } from "./types";
 
-export function getUserPhoto(userId) {
-  const skipRedirect = true;
+const photosApi = createSdkApi(PhotosApi);
 
-  return request(
-    {
-      method: "get",
-      url: `/people/${userId}/photo`,
-    },
-    skipRedirect,
+export function getUserPhoto(userId: string) {
+  return call<TUserPhoto | undefined>(
+    photosApi.getMemberPhoto({ userId }, sdkOptions({ skipRedirect: true })),
   );
 }
 
-export function loadAvatar(profileId, data) {
+export function loadAvatar(profileId: string, data: FormData) {
   return request({
     method: "post",
     url: `/people/${profileId}/photo`,
@@ -57,17 +55,18 @@ export function loadAvatar(profileId, data) {
   });
 }
 
-export function createThumbnailsAvatar(profileId, data) {
-  return request({
-    method: "post",
-    url: `/people/${profileId}/photo/thumbnails`,
-    data,
-  });
+export function createThumbnailsAvatar(
+  profileId: string,
+  data: ThumbnailsRequest,
+) {
+  return call<TUserPhoto>(
+    photosApi.createMemberPhotoThumbnails({
+      userId: profileId,
+      thumbnailsRequest: data,
+    }),
+  );
 }
 
-export function deleteAvatar(profileId) {
-  return request({
-    method: "delete",
-    url: `/people/${profileId}/photo`,
-  });
+export function deleteAvatar(profileId: string) {
+  return call<TUserPhoto>(photosApi.deleteMemberPhoto({ userId: profileId }));
 }

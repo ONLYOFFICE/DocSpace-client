@@ -130,13 +130,13 @@ const accountTheme = (stored: { theme: string; pluginTheme: string | null }) => 
   http.put(
     `${BASE_URL}:${TEST_PORT}/${API_PREFIX}/people/theme`,
     async ({ request }) => {
-      const { Theme, PluginTheme } = (await request.json()) as {
-        Theme: string;
-        PluginTheme?: string;
+      const { theme, pluginTheme } = (await request.json()) as {
+        theme: string;
+        pluginTheme?: string;
       };
 
-      stored.theme = Theme;
-      stored.pluginTheme = PluginTheme || null;
+      stored.theme = theme;
+      stored.pluginTheme = pluginTheme || null;
 
       return Response.json({ response: stored });
     },
@@ -210,8 +210,8 @@ test.describe("Theme plugin scope", () => {
     await page.getByTestId("theme_plugin_0_radio_button").click();
 
     expect((await saved).postDataJSON()).toEqual({
-      Theme: "Base",
-      PluginTheme: SEPIA_THEME,
+      theme: "Base",
+      pluginTheme: SEPIA_THEME,
     });
 
     await expect(page.locator("body")).toHaveCSS(

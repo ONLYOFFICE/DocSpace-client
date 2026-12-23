@@ -33,42 +33,35 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { GuestsApi, PortalGuestsApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { Nullable } from "../../types";
-import { request } from "../client";
+import { call, createSdkApi, sdkOptions } from "../sdk";
+import { confirmOptions } from "./helpers";
+import type { TUser } from "./types";
+
+const guestsApi = createSdkApi(GuestsApi);
+const portalGuestsApi = createSdkApi(PortalGuestsApi);
 
 export async function deleteGuests(userIds: string[]) {
-  return request({
-    method: "delete",
-    url: `/people/guests`,
-    data: { userIds },
-  });
+  return call<TUser[]>(
+    guestsApi.deleteGuests({ updateMembersRequestDto: { userIds } }),
+  );
 }
 
 export async function getLinkToShareGuest(userId: string) {
-  const link = (await request({
-    method: "get",
-    url: `people/guests/${userId}/share`,
-  })) as string;
-
-  return link;
+  return call<string>(portalGuestsApi.getGuestSharingLink({ userId }));
 }
 
 export async function addGuest(
   email: string,
-  confirmKey: Nullable<string> = null,
+  confirmKey?: Nullable<string>,
   skipLogout = false,
 ) {
-  const options = {
-    method: "post",
-    url: `/people/guests/share/approve`,
-    data: { email },
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  const res = await request({ ...options, skipLogout });
-
-  return res;
+  return call<TUser>(
+    guestsApi.approveGuestShareLink(
+      { emailMemberRequestDto: { email } },
+      sdkOptions({ ...confirmOptions(confirmKey), skipLogout }),
+    ),
+  );
 }

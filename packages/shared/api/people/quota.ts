@@ -33,42 +33,28 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { PeopleQuotaApi } from "@onlyoffice/docspace-api-sdk";
 
-import type { AxiosRequestConfig } from "axios";
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TUser } from "./types";
+
+const peopleQuotaApi = createSdkApi(PeopleQuotaApi);
 
 export async function setCustomUserQuota(
   userIds: string[],
   quota: string | number,
 ) {
-  const data = {
-    userIds,
-    quota: +quota,
-  };
-  const options: AxiosRequestConfig = {
-    method: "put",
-    url: "/people/userquota",
-    data,
-  };
-
-  const users = (await request(options)) as TUser[];
-
-  return users;
+  return call<TUser[]>(
+    peopleQuotaApi.updateUserQuota({
+      updateMembersQuotaRequestDto: { userIds, quota: +quota },
+    }),
+  );
 }
 
 export async function resetUserQuota(userIds: string[]) {
-  const data = {
-    userIds,
-  };
-  const options: AxiosRequestConfig = {
-    method: "put",
-    url: "/people/resetquota",
-    data,
-  };
-
-  const users = (await request(options)) as TUser[];
-
-  return users;
+  return call<TUser[]>(
+    peopleQuotaApi.resetUsersQuota({
+      updateMembersQuotaRequestDto: { userIds },
+    }),
+  );
 }

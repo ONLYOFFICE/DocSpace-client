@@ -33,112 +33,77 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { PeopleProfilesApi, ThemeApi } from "@onlyoffice/docspace-api-sdk";
 
-import type { AxiosRequestConfig } from "axios";
-import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
-import type { TReqOption } from "../../utils/axiosClient";
 import type { ThemeKeys } from "../../enums";
 import type { Nullable } from "../../types";
-import { request } from "../client";
+import type { TReqOption } from "../../utils/axiosClient";
+import { call, createSdkApi, sdkOptions } from "../sdk";
+import { confirmOptions, decodeUser } from "./helpers";
+import { toSdkTheme } from "./sdkEnums";
 import type { TChangeTheme, TUser, TUserExistsResponse } from "./types";
 
-export async function getUser(userName = null, headers = null) {
-  const options: AxiosRequestConfig & TReqOption = {
-    method: "get",
-    url: `/people/${userName || "@self"}`,
+const peopleProfilesApi = createSdkApi(PeopleProfilesApi);
+const themeApi = createSdkApi(ThemeApi);
+
+export async function getUser(
+  userName?: Nullable<string>,
+  headers?: Nullable<Record<string, string>>,
+) {
+  const options = sdkOptions({
     skipUnauthorized: true,
-  };
+    ...(headers && { headers }),
+  });
 
-  if (headers) options.headers = headers;
+  const user = await call<TUser>(
+    userName
+      ? peopleProfilesApi.getProfileByUserId({ userId: userName }, options)
+      : peopleProfilesApi.getSelfProfile(options),
+  );
 
-  const user = (await request(options)) as TUser;
-
-  if (user && user.displayName) {
-    user.displayName = Encoder.htmlDecode(user.displayName);
-
-    if ("createdBy" in user && user.createdBy?.displayName) {
-      user.createdBy = {
-        ...user.createdBy,
-        displayName: Encoder.htmlDecode(user.createdBy.displayName),
-      };
-    }
-  }
-
-  return user;
+  return decodeUser(user);
 }
 
 export async function getUserByEmail(
   userEmail: string,
-  confirmKey: Nullable<string> = null,
+  confirmKey?: Nullable<string>,
   culture?: string,
 ) {
-  const urlEmail = `/people/email?email=${userEmail}`;
+  const user = await call<TUser>(
+    peopleProfilesApi.getProfileByEmail(
+      { email: userEmail, culture: culture || undefined },
+      confirmOptions(confirmKey),
+    ),
+  );
 
-  const url = culture ? `${urlEmail}&culture=${culture}` : urlEmail;
-
-  const options = {
-    method: "get",
-    url,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  const user = (await request(options)) as TUser;
-
-  if (user && user.displayName) {
-    user.displayName = Encoder.htmlDecode(user.displayName);
-    if ("createdBy" in user && user.createdBy?.displayName) {
-      user.createdBy = {
-        ...user.createdBy,
-        displayName: Encoder.htmlDecode(user.createdBy.displayName),
-      };
-    }
-  }
-  return user;
+  return decodeUser(user);
 }
 
 export async function checkUserExists(
   userEmail: string,
-  confirmKey: Nullable<string> = null,
+  confirmKey?: Nullable<string>,
   culture?: string,
 ) {
-  const urlEmail = `/people/exists?email=${userEmail}`;
-
-  const url = culture ? `${urlEmail}&culture=${culture}` : urlEmail;
-
-  const options = {
-    method: "get",
-    url,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  const res = await request(options);
-
-  return res as TUserExistsResponse;
+  return call<TUserExistsResponse>(
+    peopleProfilesApi.checkUserExistsByEmail(
+      { email: userEmail, culture: culture || undefined },
+      confirmOptions(confirmKey),
+    ),
+  );
 }
 
-export function getUserFromConfirm(userId, confirmKey = null) {
-  const options = {
-    method: "get",
-    url: `/people/${userId}`,
-  };
+export async function getUserFromConfirm(
+  userId: string,
+  confirmKey?: Nullable<string>,
+) {
+  const user = await call<TUser>(
+    peopleProfilesApi.getProfileByUserId(
+      { userId },
+      confirmOptions(confirmKey),
+    ),
+  );
 
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options).then((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-    return user;
-  });
+  return decodeUser(user);
 }
 
 export async function getUserById(
@@ -146,145 +111,105 @@ export async function getUserById(
   signal?: AbortSignal,
   options?: Pick<TReqOption, "skipForbidden">,
 ) {
-  const res = (await request({
-    method: "get",
-    url: `/people/${userId}`,
-    signal,
-    ...options,
-  })) as TUser;
+  const user = await call<TUser>(
+    peopleProfilesApi.getProfileByUserId(
+      { userId },
+      sdkOptions({ signal, ...options }),
+    ),
+  );
 
-  res.displayName = Encoder.htmlDecode(res.displayName);
-
-  if (res.createdBy?.displayName) {
-    res.createdBy = {
-      ...res.createdBy,
-      displayName: Encoder.htmlDecode(res.createdBy.displayName),
-    };
-  }
-
-  return res;
+  return decodeUser(user);
 }
 
-export function createUser(data, confirmKey: Nullable<string> = null) {
-  const options = {
-    method: "post",
-    url: "/people",
-    data,
-  };
+export async function createUser(data: object, confirmKey?: Nullable<string>) {
+  const user = await call<TUser>(
+    peopleProfilesApi.addMember(
+      { memberRequestDto: { ...data } },
+      confirmOptions(confirmKey),
+    ),
+  );
 
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options).then((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-    return user;
-  });
+  return decodeUser(user);
 }
 
-export const inviteUsers = async (data) => {
-  const options = {
-    method: "post",
-    url: "/people/invite",
-    data,
-  };
-
-  const res = await request(options);
-
-  return res;
-};
+export async function inviteUsers({
+  invitations,
+  ...data
+}: {
+  invitations: object[];
+  culture?: string;
+}) {
+  return call<TUser[]>(
+    peopleProfilesApi.inviteUsers({
+      inviteUsersRequestDto: {
+        ...data,
+        invitations: invitations.map((invitation) => ({ ...invitation })),
+      },
+    }),
+  );
+}
 
 export async function resendUserInvites(userIds: string[]) {
-  await request({
-    method: "put",
-    url: "/people/invite",
-    data: { userIds },
-  });
+  await call(
+    peopleProfilesApi.resendUserInvites({
+      updateMembersRequestDto: { userIds },
+    }),
+  );
 }
 
 export async function resendInvitesAgain() {
-  await request({
-    method: "put",
-    url: "/people/invite",
-    data: { userIds: [], resendAll: true },
-  });
+  await call(
+    peopleProfilesApi.resendUserInvites({
+      updateMembersRequestDto: { userIds: [], resendAll: true },
+    }),
+  );
 }
 
-export function updateUser(data) {
-  return request({
-    method: "put",
-    url: `/people/${data.id}`,
-    data,
-  }).then((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-    return user;
-  });
+export async function updateUser<T extends { id: string }>(data: T) {
+  const body: object = data;
+
+  const user = await call<TUser>(
+    peopleProfilesApi.updateMember({
+      userId: data.id,
+      updateMemberRequestDto: { ...body },
+    }),
+  );
+
+  return decodeUser(user);
 }
 
-export function updateUserCulture(id, cultureName) {
-  return request({
-    method: "put",
-    url: `/people/${id}/culture`,
-    data: { cultureName },
-  }).then((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-    return user;
-  });
+export async function updateUserCulture(id: string, cultureName: string) {
+  const user = await call<TUser>(
+    peopleProfilesApi.updateMemberCulture({
+      userId: id,
+      updateMemberCultureRequest: { cultureName },
+    }),
+  );
+
+  return decodeUser(user);
 }
 
 export async function changeTheme(key: ThemeKeys, pluginTheme?: string) {
-  const data = { Theme: key, PluginTheme: pluginTheme };
-
-  const res = (await request({
-    method: "put",
-    url: `/people/theme`,
-    data,
-  })) as TChangeTheme;
-
-  return res;
+  return call<TChangeTheme>(
+    themeApi.changePortalTheme({
+      darkThemeSettingsRequestDto: {
+        theme: toSdkTheme(key),
+        ...{ pluginTheme },
+      },
+    }),
+  );
 }
 
-export function deleteSelf(key) {
-  return request({
-    method: "delete",
-    url: "/people/@self",
-    headers: { confirm: key },
-  });
+export function deleteSelf(key?: Nullable<string>) {
+  return call(peopleProfilesApi.deleteProfile(confirmOptions(key)));
 }
 
 export async function deleteUser(userId: string) {
-  await request({
-    method: "delete",
-    url: `/people/${userId}`,
-  });
+  await call(peopleProfilesApi.deleteMember({ userId }));
 }
 
 export function deleteUsers(userIds: string[]) {
-  return request({
-    method: "put",
-    url: "/people/delete",
-    data: { userIds },
-  });
+  return call<TUser[]>(
+    peopleProfilesApi.removeUsers({ updateMembersRequestDto: { userIds } }),
+  );
 }

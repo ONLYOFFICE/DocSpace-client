@@ -79,7 +79,7 @@ const PasswordChangeForm = ({
   const [isPasswordErrorShow, setIsPasswordErrorShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const { uid, confirmHeader } = linkData;
+  const { uid = "", confirmHeader } = linkData;
 
   const onChangePassword = (e: ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);

@@ -265,7 +265,7 @@ declare global {
       location: Location & { state: unknown };
       displayFileExtension?: boolean;
     };
-    loginCallback?: ((profile: unknown) => void) | null;
+    loginCallback?: ((profile: string) => void) | null;
     logs: {
       socket: string[];
     };

@@ -33,23 +33,36 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  EmailApi,
+  PasswordApi,
+  ThirdPartyAccountsApi,
+  UserDataApi,
+} from "@onlyoffice/docspace-api-sdk";
 
 import type { RecaptchaType } from "../../enums";
 import type { Nullable } from "../../types";
-import { request } from "../client";
-import type { TOperation } from "../files/filter";
-import type { TUser } from "./types";
+import { call, createSdkApi } from "../sdk";
+import { confirmOptions } from "./helpers";
+import { pickEmployeeType } from "./sdkEnums";
+import type { TSignupAccount, TTaskProgress, TUser } from "./types";
 
-export function changePassword(userId, passwordHash, key) {
-  const data = { passwordHash };
+const emailApi = createSdkApi(EmailApi);
+const passwordApi = createSdkApi(PasswordApi);
+const thirdPartyAccountsApi = createSdkApi(ThirdPartyAccountsApi);
+const userDataApi = createSdkApi(UserDataApi);
 
-  return request({
-    method: "put",
-    url: `/people/${userId}/password`,
-    data,
-    headers: { confirm: key },
-  });
+export function changePassword(
+  userId: string,
+  passwordHash: string | undefined,
+  key?: Nullable<string>,
+) {
+  return call<TUser>(
+    passwordApi.changeUserPassword(
+      { userId, changePasswordRequest: { passwordHash } },
+      confirmOptions(key),
+    ),
+  );
 }
 
 export function sendInstructionsToChangePassword(
@@ -57,17 +70,11 @@ export function sendInstructionsToChangePassword(
   recaptchaResponse: string | null | undefined = "",
   recaptchaType?: RecaptchaType,
 ) {
-  const data: Record<string, unknown> = { email, recaptchaResponse };
-
-  if (typeof recaptchaType !== "undefined") {
-    data.recaptchaType = recaptchaType;
-  }
-
-  return request({
-    method: "post",
-    url: "/people/password",
-    data,
-  });
+  return call<string>(
+    passwordApi.sendUserPassword({
+      emailMemberRequestDto: { email, recaptchaResponse, recaptchaType },
+    }),
+  );
 }
 
 export async function changeEmail(
@@ -76,75 +83,68 @@ export async function changeEmail(
   encemail: string,
   confirmKey: string,
 ) {
-  const data = encemail ? { encemail } : { email };
-
-  const res = (await request({
-    method: "put",
-    url: `/people/${userId}/email`,
-    data,
-    headers: { confirm: confirmKey },
-  })) as TUser;
-
-  return res;
+  return call<TUser>(
+    emailApi.changeUserEmail(
+      {
+        userId,
+        changeEmailRequest: encemail ? { encEmail: encemail } : { email },
+      },
+      confirmOptions(confirmKey),
+    ),
+  );
 }
 
-export function sendInstructionsToChangeEmail(userId, email) {
-  return request({
-    method: "post",
-    url: "/people/email",
-    data: { userId, email },
-  });
+export function sendInstructionsToChangeEmail(userId: string, email: string) {
+  return call<string>(
+    emailApi.sendEmailChangeInstructions({
+      updateMemberRequestDto: { userId, email },
+    }),
+  );
 }
 
 export function sendInstructionsToDelete() {
-  return request({
-    method: "put",
-    url: "/people/self/delete",
-  });
+  return call<string>(userDataApi.sendInstructionsToDelete());
 }
 
-export function linkOAuth(serializedProfile) {
-  return request({
-    method: "put",
-    url: "people/thirdparty/linkaccount",
-    data: { serializedProfile },
-  });
+export function linkOAuth(serializedProfile: string) {
+  return call(
+    thirdPartyAccountsApi.linkThirdPartyAccount({
+      linkAccountRequestDto: { serializedProfile },
+    }),
+  );
 }
 
 export function signupOAuth(
-  signupAccount,
-  confirmKey: Nullable<string> = null,
+  { serializedProfile, key = null, employeeType, culture }: TSignupAccount,
+  confirmKey?: Nullable<string>,
 ) {
-  const options = {
-    method: "post",
-    url: "people/thirdparty/signup",
-    data: signupAccount,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call<TUser | null>(
+    thirdPartyAccountsApi.signupThirdPartyAccount(
+      {
+        signupAccountRequestDto: {
+          serializedProfile,
+          key,
+          culture,
+          employeeType: pickEmployeeType(employeeType),
+        },
+      },
+      confirmOptions(confirmKey),
+    ),
+  );
 }
 
-export function unlinkOAuth(provider) {
-  return request({
-    method: "delete",
-    url: `people/thirdparty/unlinkaccount?provider=${provider}`,
-  });
+export function unlinkOAuth(provider: string) {
+  return call(thirdPartyAccountsApi.unlinkThirdPartyAccount({ provider }));
 }
 
 export async function startEmptyPersonal() {
-  const res = (await request({
-    method: "post",
-    url: "/people/delete/personal/start",
-  })) as TOperation[];
-  return res;
+  return call<TTaskProgress | undefined>(
+    userDataApi.startDeletePersonalFolder(),
+  );
 }
 
 export async function getEmptyPersonalProgress() {
-  const res = (await request({
-    method: "get",
-    url: "/people/delete/personal/progress",
-  })) as TOperation[];
-  return res;
+  return call<TTaskProgress | undefined>(
+    userDataApi.getDeletePersonalFolderProgress(),
+  );
 }

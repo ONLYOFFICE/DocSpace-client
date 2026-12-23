@@ -33,151 +33,165 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  PeopleProfilesApi,
+  PeopleSearchApi,
+  SearchApi,
+} from "@onlyoffice/docspace-api-sdk";
 
-import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
-import { checkFilterInstance } from "../../utils/common";
 import { AccountsSearchArea } from "../../enums";
-import { request } from "../client";
+import { checkFilterInstance } from "../../utils/common";
 import type { TGroup } from "../groups/types";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import Filter from "./filter";
+import { decodeUser } from "./helpers";
 import type { TGetUserList, TUser } from "./types";
 
+const peopleSearchApi = createSdkApi(PeopleSearchApi);
+const peopleProfilesApi = createSdkApi(PeopleProfilesApi);
+const groupSearchApi = createSdkApi(SearchApi);
+
+type TTargetEntity = "file" | "folder" | "room";
+
+const ADMIN_FIELDS =
+  "id,displayName,groups,name,avatar,avatarSmall,isOwner,isAdmin,profileUrl,listAdminModules";
+
 export async function getUserList(
-  filter = Filter.getDefault(),
+  filter: Filter | null = Filter.getDefault(),
   signal?: AbortSignal,
 ) {
-  let params = "";
+  if (filter) checkFilterInstance(filter, Filter);
 
-  if (filter) {
-    checkFilterInstance(filter, Filter);
+  const res = await call<TGetUserList>(
+    filter
+      ? peopleSearchApi.searchUsersByExtendedFilter(filter.toApiParams(), {
+          signal,
+        })
+      : peopleProfilesApi.getAllProfiles({}, { signal }),
+  );
 
-    const search = filter.toApiUrlParams();
-
-    params = `/filter?${search}`;
-  }
-
-  const url = `/people${params}`;
-
-  const res = (await request({
-    method: "get",
-    url,
-    signal,
-  })) as TGetUserList;
-
-  res.items = res.items.map((user) => {
-    if (user && user.displayName) {
-      user.displayName = Encoder.htmlDecode(user.displayName);
-
-      if ("createdBy" in user && user.createdBy?.displayName) {
-        user.createdBy = {
-          ...user.createdBy,
-          displayName: Encoder.htmlDecode(user.createdBy.displayName),
-        };
-      }
-    }
-    return user;
-  });
+  res.items = res.items.map(decodeUser);
 
   return res;
 }
 
+const findPeople = (
+  id: string | number,
+  filter: Filter | null,
+  signal: AbortSignal | undefined,
+  targetEntityType: TTargetEntity,
+) => {
+  const params = { id, ...filter?.toShareApiParams() };
+
+  switch (targetEntityType) {
+    case "file":
+      return peopleSearchApi.getUsersWithFilesShared(params, { signal });
+    case "folder":
+      return peopleSearchApi.getUsersWithFoldersShared(params, { signal });
+    default:
+      return peopleSearchApi.getUsersWithRoomShared(params, { signal });
+  }
+};
+
+const findGroups = (
+  id: string | number,
+  filter: Filter | null,
+  signal: AbortSignal | undefined,
+  targetEntityType: TTargetEntity,
+) => {
+  const params = { id, ...filter?.toGroupApiParams() };
+
+  switch (targetEntityType) {
+    case "file":
+      return groupSearchApi.getGroupsWithFilesShared(params, { signal });
+    case "folder":
+      return groupSearchApi.getGroupsWithFoldersShared(params, { signal });
+    default:
+      return groupSearchApi.getGroupsWithRoomsShared(params, { signal });
+  }
+};
+
+const findAccounts = (
+  id: string | number,
+  filter: Filter | null,
+  signal: AbortSignal | undefined,
+  targetEntityType: TTargetEntity,
+) => {
+  const params = { id, ...filter?.toShareApiParams() };
+
+  switch (targetEntityType) {
+    case "file":
+      return peopleSearchApi.getAccountsEntriesWithFilesShared(params, {
+        signal,
+      });
+    case "folder":
+      return peopleSearchApi.getAccountsEntriesWithFoldersShared(params, {
+        signal,
+      });
+    default:
+      return peopleSearchApi.getAccountsEntriesWithRoomsShared(params, {
+        signal,
+      });
+  }
+};
+
+const FIND_MEMBERS = {
+  [AccountsSearchArea.People]: findPeople,
+  [AccountsSearchArea.Groups]: findGroups,
+  [AccountsSearchArea.Any]: findAccounts,
+};
+
 export async function getMembersList(
   searchArea: AccountsSearchArea,
   roomId: string | number,
-  filter = Filter.getDefault(),
+  filter: Filter | null = Filter.getDefault(),
   signal?: AbortSignal,
-  targetEntityType: "file" | "folder" | "room" = "room",
+  targetEntityType: TTargetEntity = "room",
 ) {
-  let params = "";
+  if (filter) checkFilterInstance(filter, Filter);
 
-  if (filter) {
-    checkFilterInstance(filter, Filter);
+  const res = await call<{ items: (TUser | TGroup)[]; total: number }>(
+    FIND_MEMBERS[searchArea](roomId, filter, signal, targetEntityType),
+  );
 
-    params = `?${filter.toApiUrlParams()}`;
-  }
-
-  // const excludeShared = filter.excludeShared ? filter.excludeShared : false;
-
-  // if (params) {
-  //   params += `&excludeShared=${excludeShared}`;
-  // } else {
-  //   params = `excludeShared=${excludeShared}`;
-  // }
-
-  let url = "";
-
-  switch (searchArea) {
-    case AccountsSearchArea.People:
-      url = `people/${targetEntityType}/${roomId}${params}`;
-      break;
-    case AccountsSearchArea.Groups:
-      url = `group/${targetEntityType}/${roomId}${params}`;
-      break;
-    default:
-      url = `accounts/${targetEntityType}/${roomId}/search${params}`;
-  }
-
-  const res = (await request({
-    method: "get",
-    url,
-    signal,
-  })) as { items: (TUser | TGroup)[]; total: number };
-
-  res.items = res.items.map((member) => {
-    if (member && "displayName" in member && member.displayName) {
-      member.displayName = Encoder.htmlDecode(member.displayName);
-      if ("createdBy" in member && member.createdBy?.displayName) {
-        member.createdBy = {
-          ...member.createdBy,
-          displayName: Encoder.htmlDecode(member.createdBy.displayName),
-        };
-      }
-    }
-
-    if ("membersCount" in member) {
-      member.isGroup = true;
-    }
-
-    return member;
-  });
+  res.items = res.items.map((member) =>
+    "membersCount" in member
+      ? { ...member, isGroup: true }
+      : "displayName" in member
+        ? decodeUser(member)
+        : member,
+  );
 
   return res;
 }
 
 export function getListAdmins(filter = Filter.getDefault()) {
-  const filterParams = filter.toApiUrlParams(
-    "fields=id,displayName,groups,name,avatar,avatarSmall,isOwner,isAdmin,profileUrl,listAdminModules",
+  return call<TGetUserList>(
+    peopleSearchApi.searchUsersByExtendedFilter({
+      ...filter.toApiParams(),
+      isAdministrator: true,
+    }),
   );
-
-  return request({
-    method: "get",
-    url: `/people/filter?isadministrator=true&${filterParams}`,
-  });
 }
 
-export function getAdmins(isParams) {
-  let params = "&fields";
-  if (isParams) {
-    params =
-      "fields=id,displayName,groups,name,avatar,avatarSmall,isOwner,isAdmin,profileUrl,listAdminModules";
-  }
-  return request({
-    method: "get",
-    url: `/people/filter?isadministrator=true&${params}`,
-  });
+export function getAdmins(isParams?: boolean) {
+  return call<TGetUserList>(
+    peopleSearchApi.searchUsersByExtendedFilter(
+      { isAdministrator: true },
+      sdkOptions(isParams ? { params: { fields: ADMIN_FIELDS } } : {}),
+    ),
+  );
 }
 
 export function getSelectorUserList() {
-  return request({
-    method: "get",
-    url: "/people/filter?fields=id,displayName,groups",
-  });
+  return call<TGetUserList>(
+    peopleSearchApi.searchUsersByExtendedFilter(
+      {},
+      sdkOptions({ params: { fields: "id,displayName,groups" } }),
+    ),
+  );
 }
 
-export function getUsersByQuery(query) {
-  return request({
-    method: "get",
-    url: `/people/search?query=${query}`,
-  });
+export function getUsersByQuery(query: string) {
+  return call<TGetUserList>(peopleSearchApi.searchUsersByQuery({ query }));
 }

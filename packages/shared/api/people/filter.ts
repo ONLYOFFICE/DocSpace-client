@@ -33,7 +33,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  type PeopleSearchApiGetUsersWithRoomSharedRequest,
+  type PeopleSearchApiSearchUsersByExtendedFilterRequest,
+  type SearchApiGetGroupsWithRoomsSharedRequest,
+  SortOrder,
+} from "@onlyoffice/docspace-api-sdk";
 
 import type { Location } from "react-router";
 
@@ -48,6 +53,16 @@ import { Nullable } from "../../types";
 import { getObjectByLocation, toUrlParams } from "../../utils/common";
 import { TFilterArea, TFilterSortBy, TSortOrder } from "./types";
 import { validateAndFixObject } from "../../utils/filterValidator";
+import {
+  pickAccountLoginType,
+  pickArea,
+  pickEmployeeStatus,
+  pickEmployeeType,
+  pickEmployeeTypeNumbers,
+  pickEmployeeTypes,
+  pickPayments,
+  pickQuotaFilter,
+} from "./sdkEnums";
 
 const DEFAULT_PAGE = 0;
 const DEFAULT_PAGE_COUNT = 100;
@@ -113,6 +128,9 @@ export const typeDefinition = {
   accountLoginType: Object.values(AccountLoginType),
   area: ["all", "people", "guests"] as TFilterArea[],
 };
+
+const first = (value?: string | string[]) =>
+  Array.isArray(value) ? value[0] : value;
 
 class Filter {
   static getDefault(total = DEFAULT_TOTAL) {
@@ -201,11 +219,11 @@ class Filter {
         (+urlFilter[QUOTA_FILTER] as typeof defaultFilter.quotaFilter)) ||
       defaultFilter.quotaFilter;
     const filterSeparator =
-      urlFilter[FILTER_SEPARATOR] || defaultFilter.filterSeparator;
+      first(urlFilter[FILTER_SEPARATOR]) || defaultFilter.filterSeparator;
     const invitedByMe =
       (urlFilter[INVITED_BY_ME] && urlFilter[INVITED_BY_ME] === "true") ||
       defaultFilter.withoutGroup;
-    const inviterId = urlFilter[INVITER_ID] || defaultFilter.inviterId;
+    const inviterId = first(urlFilter[INVITER_ID]) || defaultFilter.inviterId;
     const area = (urlFilter[AREA] as TFilterArea) || defaultFilter.area;
     const includeStrangers =
       (urlFilter[INCLUDE_STRANGERS] &&
@@ -297,86 +315,119 @@ class Filter {
     return this.page > 0;
   };
 
-  toApiUrlParams = () => {
-    const fixedValidObject = validateAndFixObject(this, typeDefinition);
-
+  private getValidValues = (): Record<string, string> => {
     const {
-      pageCount,
       sortBy,
       sortOrder,
       employeeStatus,
+      payments,
+      accountLoginType,
+      area,
       role,
-      search,
-      group,
+    } = this;
+
+    const values = Object.entries({
+      sortBy,
+      sortOrder,
+      employeeStatus,
       payments,
       accountLoginType,
-      withoutGroup,
-      quotaFilter,
-      filterSeparator,
-      invitedByMe,
-      inviterId,
       area,
-      includeStrangers,
-      includeShared,
-    } = fixedValidObject;
+      role: Array.isArray(role) ? null : role,
+    }).flatMap(([key, value]) =>
+      value === null ? [] : [[key, String(value)]],
+    );
 
-    let employeetype = null;
+    return validateAndFixObject(Object.fromEntries(values), typeDefinition);
+  };
 
-    if (Array.isArray(role)) {
-      employeetype = { employeetypes: role };
-    } else {
-      employeetype = { employeetype: role };
-    }
+  toGroupApiParams = (): Omit<
+    SearchApiGetGroupsWithRoomsSharedRequest,
+    "id"
+  > => {
+    const startIndex = this.getStartIndex();
+    const filterValue = (this.search ?? "").trim();
 
-    let dtoFilter = {
-      startindex: this.getStartIndex(),
-      count: pageCount,
-      sortby: sortBy,
-      sortorder: sortOrder,
-      employeestatus: employeeStatus,
-      filtervalue: (search ?? "").trim(),
-      groupId: group,
-      payments,
-      accountLoginType,
-      withoutGroup,
-      quotaFilter,
-      filterSeparator,
-      invitedByMe,
-      inviterId,
-      area,
-      includeStrangers,
-      includeShared,
+    return {
+      count: this.pageCount,
+      ...(startIndex && { startIndex }),
+      ...(filterValue && { filterValue }),
     };
+  };
 
-    dtoFilter = { ...dtoFilter, ...employeetype };
+  private getAccountParams = () => {
+    const { employeeStatus, area } = this.getValidValues();
+    const { filterSeparator, invitedByMe, inviterId, includeShared } = this;
 
-    const str = toUrlParams(dtoFilter, true);
-    return str;
+    return {
+      ...this.toGroupApiParams(),
+      ...(employeeStatus && {
+        employeeStatus: pickEmployeeStatus(employeeStatus),
+      }),
+      ...(area && { area: pickArea(area) }),
+      ...(filterSeparator && { filterSeparator }),
+      ...(invitedByMe && { invitedByMe }),
+      ...(inviterId && { inviterId }),
+      ...(includeShared && { includeShared }),
+    };
+  };
+
+  toShareApiParams = (): Omit<
+    PeopleSearchApiGetUsersWithRoomSharedRequest,
+    "id"
+  > => {
+    return {
+      ...this.getAccountParams(),
+      ...(Array.isArray(this.role) && {
+        employeeTypes: pickEmployeeTypes(this.role),
+      }),
+    };
+  };
+
+  toApiParams = (): PeopleSearchApiSearchUsersByExtendedFilterRequest => {
+    const { sortBy, sortOrder, role, payments, accountLoginType } =
+      this.getValidValues();
+    const { group, withoutGroup, quotaFilter } = this;
+    const { includeShared: _, ...accountParams } = this.getAccountParams();
+
+    return {
+      ...accountParams,
+      sortBy,
+      sortOrder:
+        sortOrder === "descending" ? SortOrder.Descending : SortOrder.Ascending,
+      ...(Array.isArray(this.role)
+        ? { employeeTypes: pickEmployeeTypeNumbers(this.role) }
+        : role && { employeeType: pickEmployeeType(role) }),
+      ...(group && { groupId: group }),
+      ...(payments && { payments: pickPayments(payments) }),
+      ...(accountLoginType && {
+        accountLoginType: pickAccountLoginType(accountLoginType),
+      }),
+      ...(withoutGroup && { withoutGroup }),
+      ...(quotaFilter && { quotaFilter: pickQuotaFilter(quotaFilter) }),
+    };
   };
 
   toUrlParams = () => {
-    const fixedValidObject = validateAndFixObject(this, typeDefinition);
+    const valid = this.getValidValues();
+    const { sortBy, sortOrder, employeeStatus, payments, accountLoginType } =
+      valid;
+    const { area } = valid;
+    const role = Array.isArray(this.role) ? this.role : valid.role;
 
     const {
       pageCount,
-      sortBy,
-      sortOrder,
-      employeeStatus,
-      role,
       search,
       group,
       page,
-      payments,
-      accountLoginType,
       withoutGroup,
       quotaFilter,
       filterSeparator,
       invitedByMe,
       inviterId,
-      area,
       includeStrangers,
       includeShared,
-    } = fixedValidObject;
+    } = this;
 
     const dtoFilter: {
       [PAGE]: typeof page;

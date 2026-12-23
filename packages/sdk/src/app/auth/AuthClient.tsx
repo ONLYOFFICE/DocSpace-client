@@ -77,14 +77,14 @@ export default function AuthClient({
         } catch (loginError) {
           if (loginError instanceof TypeError) throw loginError;
 
-          const signupData: Record<string, string> = {
-            SerializedProfile: profile,
-          };
-
-          if (emplType) signupData.EmployeeType = emplType;
-          if (inviteKey) signupData.Key = inviteKey;
-
-          await signupOAuth(signupData, inviteKey ? confirmHeader : null);
+          await signupOAuth(
+            {
+              serializedProfile: profile,
+              employeeType: emplType ?? undefined,
+              key: inviteKey,
+            },
+            inviteKey ? confirmHeader : null,
+          );
 
           response = (await thirdPartyLogin(profile)) as {
             confirmUrl?: string;

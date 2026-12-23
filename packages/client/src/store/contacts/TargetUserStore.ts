@@ -150,15 +150,11 @@ class TargetUserStore {
   deleteProfileAvatar = async () => {
     if (!this.userStore?.user) return;
 
-    const res = (await api.people.deleteAvatar(this.userStore.user.id)) as {
-      big: string;
-      small: string;
-      medium: string;
-      max: string;
-      main: string;
-    };
+    const { original, ...avatar } = await api.people.deleteAvatar(
+      this.userStore.user.id,
+    );
 
-    this.updateCreatedAvatar(res);
+    this.updateCreatedAvatar({ ...avatar, main: original });
     this.setHasAvatar(false);
   };
 

@@ -19,11 +19,12 @@ describe("getUserById", () => {
   it("asks for the profile with the page's forbidden handling by default", async () => {
     await getUserById("user-1");
 
-    expect(request).toHaveBeenCalledWith({
-      method: "get",
-      url: "/people/user-1",
-      signal: undefined,
-    });
+    expect(request).toHaveBeenCalledWith(
+      expect.objectContaining({ method: "GET", url: "/people/user-1" }),
+    );
+    expect(request).not.toHaveBeenCalledWith(
+      expect.objectContaining({ skipForbidden: true }),
+    );
   });
 
   it("skips the forbidden handling when the caller asks for it", async () => {

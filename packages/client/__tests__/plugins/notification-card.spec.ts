@@ -173,6 +173,16 @@ const ask = (
     await expect(card(page, plugin)).toBeVisible({ timeout: 500 });
   }).toPass({ timeout: 15000 });
 
+const taskName = (page: Page) => page.getByTestId("new_folder_text_input");
+
+const expectTaskNotSaved = async (page: Page) => {
+  await taskName(page).fill("Report");
+  await page.keyboard.press("Enter");
+
+  await expect(toast(page, "Saved: Report")).toBeVisible();
+  await expect(toast(page, "Saved: Task")).toHaveCount(0);
+};
+
 test.describe("Notification cards of plugins", () => {
   test.beforeEach(async ({ mockRequest, wsMock, page, baseUrl }) => {
     mockRequest.use(
@@ -293,17 +303,52 @@ test.describe("Notification cards of plugins", () => {
     await ask(page, wsMock, TASKS);
     await card(page, TASKS).getByRole("button", { name: "Add" }).focus();
 
-    const taskName = page.getByTestId("new_folder_text_input");
-
     await page.keyboard.down("Enter");
-    await expect(taskName).toBeVisible();
+    await expect(taskName(page)).toBeVisible();
     await page.keyboard.up("Enter");
 
-    await taskName.fill("Report");
-    await page.keyboard.press("Enter");
+    await expectTaskNotSaved(page);
+  });
 
-    await expect(toast(page, "Saved: Report")).toBeVisible();
-    await expect(toast(page, "Saved: Task")).toHaveCount(0);
+  test("Enter on an answer does not confirm the dialog under the card", async ({
+    page,
+    wsMock,
+  }) => {
+    await ask(page, wsMock, TASKS);
+    await card(page, TASKS).getByRole("button", { name: "Add" }).click();
+    await expect(taskName(page)).toBeVisible();
+
+    await ask(page, wsMock, CALLS);
+    await card(page, CALLS).getByRole("button", { name: "Accept" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(toast(page, "Call accepted")).toBeVisible();
+
+    await expectTaskNotSaved(page);
+  });
+
+  test("Enter held on a card does not open the folder selected on the page", async ({
+    page,
+    wsMock,
+  }) => {
+    const url = page.url();
+    await page.keyboard.press("ArrowDown");
+
+    for (const [button, answer] of [
+      ["Accept", "Call accepted"],
+      ["Close", "Call missed"],
+    ]) {
+      await ask(page, wsMock, CALLS);
+      await card(page, CALLS).getByRole("button", { name: button }).focus();
+
+      for (let i = 0; i < 5; i++) await page.keyboard.down("Enter");
+      await expect(toast(page, answer)).toBeVisible();
+      await page.keyboard.up("Enter");
+
+      await expect(page).toHaveURL(url);
+    }
+
+    await page.keyboard.press("Enter");
+    await expect(page).not.toHaveURL(url);
   });
 
   test.describe("in the dark theme", () => {

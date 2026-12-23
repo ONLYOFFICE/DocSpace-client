@@ -361,8 +361,8 @@ the card; the cross, Escape and the end of its time also report that it got no a
 
 #### Scenario: Enter on an answer
 
-- **WHEN** the user answers a card with Enter while a dialog is open, or the answer opens one
-- **THEN** the dialog stays open and is not confirmed by that key press
+- **WHEN** the user answers a card with Enter, even if the key is held down
+- **THEN** a dialog that is open or that the answer opens is not confirmed, and the selected item is not opened
 
 #### Scenario: Card shown again
 

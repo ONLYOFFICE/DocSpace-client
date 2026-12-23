@@ -33,6 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { KeyboardEvent } from "react";
+
+import { ButtonKeys } from "@docspace/shared/enums";
+
 const MAX_TIMER_MS = 2 ** 31 - 1;
 const CARDS_HEIGHT = "--plugin-cards-height";
 
@@ -42,6 +46,28 @@ export const MAX_CARD_BUTTONS = 2;
 /** A timer of the browser fires at once for a longer delay, `Infinity` included. */
 export const getCardTimeout = (timeout = 0) =>
   timeout > 0 && timeout <= MAX_TIMER_MS ? timeout : undefined;
+
+/** Keeps the autorepeat of a held Enter from the page: the answered card is gone and no longer stops it. */
+export const stopEnterRepeat = (e: KeyboardEvent) => {
+  if (e.key !== ButtonKeys.enter) return;
+
+  const held = new AbortController();
+
+  const onKeyDown = (down: globalThis.KeyboardEvent) => {
+    if (!down.repeat) {
+      held.abort();
+      return;
+    }
+
+    down.preventDefault();
+    down.stopPropagation();
+  };
+
+  window.addEventListener("keydown", onKeyDown, {
+    capture: true,
+    signal: held.signal,
+  });
+};
 
 /** A ref that publishes the height of the cards, so that the toasts go under them. */
 export const publishCardsHeight = (element: HTMLElement | null) => {

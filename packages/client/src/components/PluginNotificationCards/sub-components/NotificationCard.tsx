@@ -51,7 +51,11 @@ import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
 import CrossReactSvgUrl from "PUBLIC_DIR/images/icons/16/cross.react.svg?url";
 
 import type { NotificationCardProps } from "../PluginNotificationCards.types";
-import { getCardTimeout, MAX_CARD_BUTTONS } from "../PluginNotificationCards.utils";
+import {
+  getCardTimeout,
+  MAX_CARD_BUTTONS,
+  stopEnterRepeat,
+} from "../PluginNotificationCards.utils";
 
 import styles from "../PluginNotificationCards.module.scss";
 
@@ -98,6 +102,7 @@ export const NotificationCard = ({
       className={styles.card}
       hidden={hidden}
       onClickCapture={skipDoubleClick}
+      onKeyDownCapture={stopEnterRepeat}
       onKeyDown={(e) =>
         e.key === ButtonKeys.enter ? consumeKey(e) : e.stopPropagation()
       }

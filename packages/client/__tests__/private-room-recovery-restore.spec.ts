@@ -422,7 +422,7 @@ test.describe("Recovery of one user", () => {
     await dialog.getByTestId("restore_access_stop").click();
     await expect(dialog.getByTestId("restore_access_key_in_memory")).toHaveCount(0);
     release();
-    await expect(dialog.getByRole("status")).toHaveText("Access returned to 1 files.", { timeout: 15000 });
+    await expect(dialog.getByRole("status")).toHaveText("The recovery was interrupted. Returned files: 1.", { timeout: 15000 });
     await page.unroute(firstWrite);
     expect(returned(portal.rooms[0])).toEqual([9643]);
     expect(returned(portal.rooms[1])).toEqual([]);

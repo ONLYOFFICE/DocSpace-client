@@ -762,19 +762,19 @@ test.describe("Organization key tab", () => {
     wsMock,
   }) => {
     const handle: Handle = { current: null };
-    let created: Awaited<ReturnType<typeof newRecoveryKey>> | null = null;
-    mockRequest.use(
-      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
-      peopleHandler(),
-      http.get(`${API}/files/settings`, () =>
-        filesSettingsResolver({ recoveryKey: created } as never),
-      ),
-      ...recoveryKeyHandlers(TEST_PORT, {
+    const portal = (existing?: Awaited<ReturnType<typeof newRecoveryKey>>) =>
+      recoveryKeyHandlers(TEST_PORT, {
+        existing: existing as never,
         userId: OWNER_ID,
         ownerId: OWNER_ID,
         ownerPasswordHash: PASSWORD_HASH,
         handle,
-      }),
+      });
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
+      peopleHandler(),
+      filesSettings(handle),
+      ...portal(),
     );
     await wsMock.setupWebSocketMock();
 
@@ -783,13 +783,14 @@ test.describe("Organization key tab", () => {
     const panel = page.getByTestId("organization_key_create_panel");
     await expect(panel.getByTestId("organization_key_words").locator("li")).toHaveCount(24);
 
-    created = await newRecoveryKey();
+    const created = await newRecoveryKey();
+    mockRequest.use(...portal(created));
     wsMock.emitSocketEvent("s:change-recovery-key", {
       id: created.id,
       state: created.state,
     } as never);
 
-    await expect(page.getByRole("alert")).toHaveCount(1);
+    await expect(page.getByRole("alert")).toHaveText(/Another administrator has already created a key\./);
     await expect(panel).toBeHidden();
     await expect(fingerprint(page)).toBeVisible();
 

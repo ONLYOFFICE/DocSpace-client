@@ -136,9 +136,38 @@ speaks of and says what the user sees meanwhile.
    known to others. A change protects the entries written after it. It does not
    reach copies of the database, and files keep their keys.
 8. Disabling, the days until the deletion, taking it back.
-9. Backups: what a portal backup restores and what a full copy of the database
-   and the storage does.
+9. Backups: what a portal backup restores and what a full copy of the database,
+   the storage and the server configuration with its machine key does.
 10. Archived rooms, users with an older client, files nobody holds a key for.
+
+## Questions to support and the owner of the plan
+
+Left after the draft was checked against the code and read by two readers who knew
+nothing else, one as an administrator and one as first-line support. The guide
+promises nothing on these points until they are answered.
+
+| Question | Recommended |
+|---|---|
+| What is the supported procedure for a full copy of the server, and for restoring it? The copy has to hold the database, the file storage and the server configuration with its machine key, because the personal keys in the database are encrypted with that key. | Publish the steps for the server and link them from section 9 |
+| Which versions of the desktop and mobile apps know the organization key? | List them in section 10 |
+| The key is disabled and the owner cannot be reached before the deletion. May support help to change the owner of the portal? | A described way of escalation; the guide names only what a new owner can do |
+| The fingerprint changed and the audit trail shows no change. Who takes the case? | Treat it as a security incident |
+| How long do blocked attempts of the password last? | Support names the setting of the server; the guide says to wait |
+
+## Runs of the guide
+
+To be tried by hand on a stand (task 3.2). The steps below were written from the code.
+
+| Section | What to try | Date, result |
+|---|---|---|
+| 9 | Restore of a portal backup; restore of a full copy with the machine key and without it | |
+| 5 | Return of access before the reset, the recovery phrase, reset and new key, return of access; files prepared later or with a damaged key | |
+| 5 | A room handed to a successor, then the leaver disabled | |
+| 7 | Exposed words in the order of the guide; lost words with an archived room; deletion of the former keys | |
+| 7 | Don't trust, then Review key | |
+| 8 | Disable, enable, delete at once; a new owner during the countdown; the e-mails | |
+| 6 | The number of files not prepared, before and after a member allows recovery | |
+| 10 | An older app or a page left open; the places in the menus | |
 
 ## Risks / Trade-offs
 

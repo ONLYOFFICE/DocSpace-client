@@ -90,7 +90,7 @@ const getGroupMemberId = (filterValues: TFilterValues, userId: string) => {
     return null;
   }
 
-  return filterMember === FilterKeys.me ? userId : filterMember;
+  return filterMember === FilterKeys.me ? userId : String(filterMember);
 };
 
 const getSearchByManager = (filterValues: TFilterValues) => {

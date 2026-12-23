@@ -33,20 +33,22 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import Filter from "./filter";
-
-import { request } from "../client";
-import { checkFilterInstance, toUrlParams } from "../../utils/common";
+import { GroupApi, SharingApi } from "@onlyoffice/docspace-api-sdk";
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
-import {
+import { checkFilterInstance } from "../../utils/common";
+import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
+import Filter from "./filter";
+import type {
   TGetGroupList,
   TGetGroupMembersInRoom,
   TGetGroupMembersInRoomFilter,
   TGroup,
 } from "./types";
+
+const groupApi = createSdkApi(GroupApi);
+const sharingApi = createSdkApi(SharingApi);
 
 const decodeGroup = (group: TGroup) => {
   const newGroup = { ...group };
@@ -76,15 +78,9 @@ export const createGroup = async (
   groupManager: string | undefined,
   members: string[],
 ) => {
-  const res = (await request({
-    method: "post",
-    url: "/group",
-    data: {
-      groupName,
-      groupManager,
-      members,
-    },
-  })) as TGroup;
+  const res = await call<TGroup>(
+    groupApi.addGroup({ groupRequestDto: { groupName, groupManager, members } }),
+  );
 
   return decodeGroup(res);
 };
@@ -95,19 +91,11 @@ export const getGroups = async (
   filter = Filter.getDefault(),
   signal?: AbortSignal,
 ) => {
-  let params = "";
+  if (filter) checkFilterInstance(filter, Filter);
 
-  if (filter) {
-    checkFilterInstance(filter, Filter);
-
-    params = `?${filter.toApiUrlParams()}`;
-  }
-
-  const res = (await request({
-    method: "get",
-    url: `/group${params}`,
-    signal,
-  })) as TGetGroupList;
+  const res = await call<TGetGroupList>(
+    groupApi.getGroups(filter?.toApiParams(), { signal }),
+  );
 
   res.items = decodeGroups(res.items);
 
@@ -119,25 +107,11 @@ export const getGroupById = async (
   includeMembers: boolean = false,
   signal?: AbortSignal,
 ) => {
-  const res = (await request({
-    method: "get",
-    url: `/group/${groupId}?includeMembers=${includeMembers}`,
-    signal,
-  })) as TGroup;
+  const res = await call<TGroup>(
+    groupApi.getGroup({ id: groupId, includeMembers }, { signal }),
+  );
 
-  if (res.manager)
-    res.manager = {
-      ...res.manager,
-      displayName: Encoder.htmlDecode(res.manager?.displayName ?? ""),
-    };
-
-  if (res.members)
-    res.members = res.members.map((m) => ({
-      ...m,
-      displayName: Encoder.htmlDecode(m.displayName),
-    }));
-
-  return res;
+  return decodeGroup(res);
 };
 
 export const getGroupsByName = async (
@@ -145,11 +119,9 @@ export const getGroupsByName = async (
   startIndex = 0,
   pageCount = 100,
 ) => {
-  const res = (await request({
-    method: "get",
-    url: `/group?filterValue=${groupName}&startIndex=${startIndex}&count=${pageCount}`,
-    data: { groupName },
-  })) as { items: TGroup[]; total: number };
+  const res = await call<TGetGroupList>(
+    groupApi.getGroups({ filterValue: groupName, startIndex, count: pageCount }),
+  );
 
   res.items = decodeGroups(res.items);
 
@@ -164,10 +136,7 @@ export const getGroupsFull = () => {
 };
 
 export const getGroupsByUserId = (userId: string) => {
-  return request({
-    method: "get",
-    url: `/group/user/${userId}`,
-  });
+  return call<TGroup[]>(groupApi.getGroupByUserId({ userId }));
 };
 
 export const getGroupMembersInRoom = async (
@@ -175,14 +144,13 @@ export const getGroupMembersInRoom = async (
   groupId: string,
   filter: TGetGroupMembersInRoomFilter,
 ) => {
-  const url = `/files/folder/${folderId}/group/${groupId}/share?${toUrlParams(filter, false)}`;
-
-  const res = (await request({
-    method: "get",
-    url,
-  })) as TGetGroupMembersInRoom;
-
-  return res;
+  return call<TGetGroupMembersInRoom>(
+    sharingApi.getGroupsMembersWithFolderSecurity({
+      folderId,
+      groupId,
+      ...filter,
+    }),
+  );
 };
 
 export const getGroupMembersShareFile = async (
@@ -190,14 +158,9 @@ export const getGroupMembersShareFile = async (
   groupId: string,
   filter: TGetGroupMembersInRoomFilter,
 ) => {
-  const url = `/files/file/${fileId}/group/${groupId}/share?${toUrlParams(filter, false)}`;
-
-  const res = (await request({
-    method: "get",
-    url,
-  })) as TGetGroupMembersInRoom;
-
-  return res;
+  return call<TGetGroupMembersInRoom>(
+    sharingApi.getGroupsMembersWithFileSecurity({ fileId, groupId, ...filter }),
+  );
 };
 
 // * Update
@@ -209,36 +172,38 @@ export const updateGroup = async (
   membersToAdd: string[],
   membersToRemove: string[],
 ) => {
-  const res = (await request({
-    method: "put",
-    url: `/group/${groupId}`,
-    data: { groupName, groupManager, membersToAdd, membersToRemove },
-  })) as TGroup;
+  const res = await call<TGroup>(
+    groupApi.updateGroup({
+      id: groupId,
+      updateGroupRequest: {
+        groupName,
+        groupManager,
+        membersToAdd,
+        membersToRemove,
+      },
+    }),
+  );
 
   return decodeGroup(res);
 };
 
-export const addGroupMembers = (groupId: string, members: string) => {
-  return request({
-    method: "put",
-    url: `/group/${groupId}/members`,
-    data: { members },
-  });
+export const addGroupMembers = (groupId: string, members: string[]) => {
+  return call<TGroup>(
+    groupApi.addMembersTo({ id: groupId, membersRequest: { members } }),
+  );
 };
 
 export const removeGroupMembers = (groupId: string, membersIds: string[]) => {
-  return request({
-    method: "delete",
-    url: `/group/${groupId}/members`,
-    data: { id: groupId, members: membersIds },
-  }) as Promise<TGroup>;
+  return call<TGroup>(
+    groupApi.removeMembersFrom({
+      id: groupId,
+      membersRequest: { members: membersIds },
+    }),
+  );
 };
 
 // * Delete
 
 export const deleteGroup = (groupId: string) => {
-  return request({
-    method: "delete",
-    url: `/group/${groupId}`,
-  });
+  return call<unknown>(groupApi.deleteGroup({ id: groupId }));
 };

@@ -367,12 +367,6 @@ const CreateUserForm = (props: CreateUserFormProps) => {
       ? `/${path}?folder=${roomData.roomId}`
       : "/";
 
-    const isConfirm = typeof res === "string" && res.includes("confirm");
-    if (isConfirm) {
-      sessionStorage.setItem("referenceUrl", finalUrl);
-      return window.location.replace(typeof res === "string" ? res : "/");
-    }
-
     window.location.replace(finalUrl);
   };
 

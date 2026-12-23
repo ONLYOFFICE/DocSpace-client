@@ -439,7 +439,7 @@ const LoginForm = ({
       : undefined;
 
     const pwd = isLdapLoginChecked ? pass : undefined;
-    let confirmData = "";
+    let confirmData: object | undefined;
 
     try {
       if (linkData) confirmData = JSON.parse(atob(linkData));

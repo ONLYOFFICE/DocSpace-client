@@ -485,17 +485,12 @@ class AuthStore {
     );
   }
 
-  login = async (user: TUser, hash: string, session = true) => {
+  login = async (user: string, hash: string, session = true) => {
     try {
-      const response = (await api.user.login(user, hash, "", session)) as {
-        token: string;
-        tfa: string;
-        error: { message: unknown };
-        confirmUrl: string;
-      };
+      const response = await api.user.login(user, hash, "", session);
 
       if (!response || (!response.token && !response.tfa))
-        throw response.error.message;
+        throw new Error(response?.error?.message || "Empty API response");
 
       if (response.tfa && response.confirmUrl) {
         const url = response.confirmUrl.replace(window.location.origin, "");

@@ -33,8 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  type GroupApiGetGroupsRequest,
+  SortOrder,
+} from "@onlyoffice/docspace-api-sdk";
 
+import type { Location } from "react-router";
+
+import type { Nullable } from "../../types";
 import { getObjectByLocation, toUrlParams } from "../../utils/common";
 import { validateAndFixObject } from "../../utils/filterValidator";
 
@@ -44,7 +50,7 @@ const DEFAULT_TOTAL = 0;
 const DEFAULT_SORT_BY = "title";
 const DEFAULT_SORT_ORDER = "ascending";
 const DEFAULT_SEARCH = "";
-const DEFAULT_USER_ID = null;
+const DEFAULT_USER_ID: Nullable<string> = null;
 const DEFAULT_SEARCH_BY_MANAGER = false;
 
 const PAGE = "page";
@@ -60,12 +66,31 @@ export const typeDefinition = {
   sortOrder: ["ascending", "descending"],
 };
 
+const first = (value?: string | string[]) =>
+  Array.isArray(value) ? value[0] : value;
+
 class Filter {
+  page: number;
+
+  pageCount: number;
+
+  total: number;
+
+  sortBy: string;
+
+  sortOrder: string;
+
+  search: string;
+
+  userId: Nullable<string>;
+
+  searchByManager: boolean;
+
   static getDefault(total = DEFAULT_TOTAL) {
     return new Filter(DEFAULT_PAGE, DEFAULT_PAGE_COUNT, total);
   }
 
-  static getFilter(location) {
+  static getFilter(location: Location) {
     if (!location) return this.getDefault();
 
     const urlFilter = getObjectByLocation(location);
@@ -74,11 +99,11 @@ class Filter {
 
     const defaultFilter = Filter.getDefault();
 
-    const search = urlFilter[SEARCH] || defaultFilter.search;
+    const search = first(urlFilter[SEARCH]) || defaultFilter.search;
 
-    const sortBy = urlFilter[SORT_BY] || defaultFilter.sortBy;
+    const sortBy = first(urlFilter[SORT_BY]) || defaultFilter.sortBy;
 
-    const sortOrder = urlFilter[SORT_ORDER] || defaultFilter.sortOrder;
+    const sortOrder = first(urlFilter[SORT_ORDER]) || defaultFilter.sortOrder;
 
     const page =
       (urlFilter[PAGE] && +urlFilter[PAGE] - 1) || defaultFilter.page;
@@ -87,11 +112,9 @@ class Filter {
       (urlFilter[PAGE_COUNT] && +urlFilter[PAGE_COUNT]) ||
       defaultFilter.pageCount;
 
-    const userId =
-      (urlFilter[USER_ID] && urlFilter[USER_ID]) || defaultFilter.userId;
+    const userId = first(urlFilter[USER_ID]) || defaultFilter.userId;
 
-    const searchByManager =
-      urlFilter[SEARCH_BY_MANAGER] || defaultFilter.searchByManager;
+    const searchByManager = first(urlFilter[SEARCH_BY_MANAGER]) === "true";
 
     return new Filter(
       page,
@@ -137,40 +160,34 @@ class Filter {
     return this.page > 0;
   };
 
-  toApiUrlParams = () => {
-    const fixedValidObject = validateAndFixObject(this, typeDefinition);
+  private getSorting = () => {
+    const { sortBy, sortOrder } = this;
 
-    const { pageCount, sortBy, sortOrder, search, userId, searchByManager } =
-      fixedValidObject;
+    return validateAndFixObject({ sortBy, sortOrder }, typeDefinition);
+  };
 
-    const dtoFilter = {
-      startIndex: this.getStartIndex(),
-      count: pageCount,
-      sortby: sortBy,
-      sortorder: sortOrder,
-      filtervalue: (search ?? "").trim(),
-      userId,
-      manager: searchByManager,
+  toApiParams = (): GroupApiGetGroupsRequest => {
+    const { sortBy, sortOrder } = this.getSorting();
+    const filterValue = (this.search ?? "").trim();
+    const startIndex = this.getStartIndex();
+
+    return {
+      count: this.pageCount,
+      sortBy,
+      sortOrder:
+        sortOrder === "descending" ? SortOrder.Descending : SortOrder.Ascending,
+      ...(startIndex && { startIndex }),
+      ...(filterValue && { filterValue }),
+      ...(this.userId && { userId: this.userId }),
+      ...(this.searchByManager && { manager: true }),
     };
-
-    const str = toUrlParams(dtoFilter, true);
-    return str;
   };
 
   toUrlParams = () => {
-    const fixedValidObject = validateAndFixObject(this, typeDefinition);
+    const { page, pageCount, search, userId, searchByManager } = this;
+    const { sortBy, sortOrder } = this.getSorting();
 
-    const {
-      page,
-      pageCount,
-      sortBy,
-      sortOrder,
-      search,
-      userId,
-      searchByManager,
-    } = fixedValidObject;
-
-    const dtoFilter = {};
+    const dtoFilter: Record<string, string | number | boolean> = {};
 
     if (pageCount !== DEFAULT_PAGE_COUNT) {
       dtoFilter[PAGE_COUNT] = pageCount;
@@ -197,7 +214,7 @@ class Filter {
     return str;
   };
 
-  clone(onlySorting) {
+  clone(onlySorting?: boolean) {
     return onlySorting
       ? new Filter(
           DEFAULT_PAGE,
@@ -218,7 +235,7 @@ class Filter {
         );
   }
 
-  equals(filter) {
+  equals(filter: Filter) {
     return (
       this.search === filter.search &&
       this.sortBy === filter.sortBy &&

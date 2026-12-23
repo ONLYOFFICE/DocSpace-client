@@ -33,73 +33,57 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { WebpluginsApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
-import { TAPIPlugin, TMemberPlugin } from "./types";
+import { call, createSdkApi, sdkOptions } from "../sdk";
+import type { TAPIPlugin, TMemberPlugin } from "./types";
 
-const personalQuery = (personal?: boolean) =>
-  personal ? "?personal=true" : "";
+const webpluginsApi = createSdkApi(WebpluginsApi);
 
-export const getPlugins = async (
-  enabled: null | boolean,
-) => {
-  const url = enabled
-    ? `/settings/webplugins?enabled=${enabled}`
-    : `/settings/webplugins`;
+const personalQuery = (personal?: boolean) => (personal ? { personal } : {});
 
-  const res = (await request({
-    method: "GET",
-    url,
-  })) as TAPIPlugin[];
-
-  return res;
+export const getPlugins = async (enabled: null | boolean) => {
+  return call<TAPIPlugin[]>(
+    webpluginsApi.getWebPlugins(enabled ? { enabled } : {}),
+  );
 };
 
 export const getPersonalPlugins = async () => {
-  const res = (await request({
-    method: "GET",
-    url: `/settings/webplugins${personalQuery(true)}`,
-  })) as TAPIPlugin[];
-
-  return res;
+  return call<TAPIPlugin[]>(webpluginsApi.getWebPlugins({ personal: true }));
 };
 
 export const addPlugin = async (data: FormData, personal?: boolean) => {
-  const res = (await request({
-    method: "POST",
-    url: `/settings/webplugins${personalQuery(personal)}`,
-    data,
-  })) as TAPIPlugin;
-
-  return res;
+  return call<TAPIPlugin>(
+    webpluginsApi.addWebPluginFromFile(
+      personalQuery(personal),
+      sdkOptions({ data }),
+    ),
+  );
 };
 
 export const getPlugin = async (name: string) => {
-  return (await request({
-    method: "GET",
-    url: `/settings/webplugins/${name}`,
-  })) as TAPIPlugin;
+  return call<TAPIPlugin>(webpluginsApi.getWebPlugin({ name }));
 };
 
 export const updatePlugin = async (
   name: string,
   enabled: boolean,
-  settings: unknown = "",
+  settings: string = "",
   personal?: boolean,
 ) => {
-  return request({
-    method: "PUT",
-    url: `/settings/webplugins/${name}${personalQuery(personal)}`,
-    data: { enabled, settings },
-  });
+  return call<unknown>(
+    webpluginsApi.updateWebPlugin({
+      name,
+      webPluginRequest: { enabled, settings },
+      ...personalQuery(personal),
+    }),
+  );
 };
 
 export const deletePlugin = async (name: string, personal?: boolean) => {
-  return request({
-    method: "DELETE",
-    url: `/settings/webplugins/${name}${personalQuery(personal)}`,
-  });
+  return call<unknown>(
+    webpluginsApi.deleteWebPlugin({ name, ...personalQuery(personal) }),
+  );
 };
 
 const MEMBERS_PLUGINS_PAGE_SIZE = 100;
@@ -116,11 +100,12 @@ export const getMembersPlugins = async () => {
     read < total && pages < MEMBERS_PLUGINS_MAX_PAGES;
     pages += 1
   ) {
-    const page = (await request({
-      method: "GET",
-      url: `/settings/personalwebplugins/plugins`,
-      params: { startIndex: read, count: MEMBERS_PLUGINS_PAGE_SIZE },
-    })) as { items: TMemberPlugin[]; total: number };
+    const page = await call<{ items: TMemberPlugin[]; total: number }>(
+      webpluginsApi.getMembersWebPlugins({
+        startIndex: read,
+        count: MEMBERS_PLUGINS_PAGE_SIZE,
+      }),
+    );
 
     if (!page.items.length) break;
 
@@ -131,7 +116,7 @@ export const getMembersPlugins = async () => {
     total = page.total;
   }
 
-  return [...plugins.values()];
+  return Array.from(plugins.values());
 };
 
 export const updateMemberPlugin = async (
@@ -139,16 +124,15 @@ export const updateMemberPlugin = async (
   name: string,
   enabled: boolean,
 ) => {
-  return request({
-    method: "PUT",
-    url: `/settings/personalwebplugins/plugins/${userId}/${name}`,
-    data: { enabled },
-  }) as Promise<TMemberPlugin>;
+  return call<TMemberPlugin>(
+    webpluginsApi.setMemberWebPlugin({
+      userId,
+      name,
+      setMemberWebPluginRequest: { enabled },
+    }),
+  );
 };
 
 export const deleteMemberPlugin = async (userId: string, name: string) => {
-  return request({
-    method: "DELETE",
-    url: `/settings/personalwebplugins/plugins/${userId}/${name}`,
-  });
+  return call<unknown>(webpluginsApi.deleteMemberWebPlugin({ userId, name }));
 };

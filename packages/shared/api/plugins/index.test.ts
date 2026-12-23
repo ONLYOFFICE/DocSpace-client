@@ -35,10 +35,13 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const request = vi.fn(async (_options: unknown) => ({}));
+import type { TSdkRequestOptions } from "../sdk";
+import { describeRequest } from "../__tests__/describeRequest";
+
+const request = vi.fn(async (_options: TSdkRequestOptions) => ({}));
 
 vi.mock("../client", () => ({
-  request: (options: unknown) => request(options),
+  request: (options: TSdkRequestOptions) => request(options),
 }));
 
 import {
@@ -47,14 +50,15 @@ import {
   deletePlugin,
   getMembersPlugins,
   getPersonalPlugins,
+  getPlugin,
   MEMBERS_PLUGINS_MAX_PAGES,
   getPlugins,
   updateMemberPlugin,
   updatePlugin,
 } from ".";
 
-const urlOf = () =>
-  (request.mock.calls.at(-1)?.[0] as { url: string } | undefined)?.url;
+const urlOf = () => request.mock.calls.at(-1)?.[0].url;
+const sent = () => request.mock.calls.map((args) => describeRequest(args));
 
 describe("plugins API", () => {
   beforeEach(() => {
@@ -65,8 +69,44 @@ describe("plugins API", () => {
     await getPlugins(null);
     expect(urlOf()).toBe("/settings/webplugins");
 
+    await getPlugins(true);
+    expect(urlOf()).toBe("/settings/webplugins?enabled=true");
+
     await getPersonalPlugins();
     expect(urlOf()).toBe("/settings/webplugins?personal=true");
+  });
+
+  it("asks for one plugin", async () => {
+    await getPlugin("hello");
+    expect(sent()).toEqual([{ route: "GET /settings/webplugins/hello" }]);
+  });
+
+  it("uploads the file as it was given", async () => {
+    const data = new FormData();
+    data.append("file", "content");
+
+    await addPlugin(data);
+    expect(request.mock.calls[0][0].data).toBe(data);
+    expect(sent()[0]).toEqual({
+      route: "POST /settings/webplugins",
+      body: ["file=content"],
+    });
+  });
+
+  it("sends the state and the settings of a plugin together", async () => {
+    await updatePlugin("hello", true, '{"a":1}');
+    await updatePlugin("hello", false);
+
+    expect(sent()).toEqual([
+      {
+        route: "PUT /settings/webplugins/hello",
+        body: { enabled: true, settings: '{"a":1}' },
+      },
+      {
+        route: "PUT /settings/webplugins/hello",
+        body: { enabled: false, settings: "" },
+      },
+    ]);
   });
 
   it("uploads for the workspace or for the caller alone", async () => {
@@ -101,12 +141,15 @@ describe("plugins API", () => {
     const plugins = await getMembersPlugins();
 
     expect(plugins.map((p) => p.name)).toEqual(["a", "b", "c"]);
-    expect(request.mock.calls.map(([options]) => options)).toEqual([
-      expect.objectContaining({
-        url: "/settings/personalwebplugins/plugins",
-        params: { startIndex: 0, count: 100 },
-      }),
-      expect.objectContaining({ params: { startIndex: 2, count: 100 } }),
+    expect(sent()).toEqual([
+      {
+        route: "GET /settings/personalwebplugins/plugins",
+        query: ["count=100", "startIndex=0"],
+      },
+      {
+        route: "GET /settings/personalwebplugins/plugins",
+        query: ["count=100", "startIndex=2"],
+      },
     ]);
   });
 
@@ -160,17 +203,15 @@ describe("plugins API", () => {
 
   it("switches and deletes the plugins of members", async () => {
     await updateMemberPlugin("u1", "hello", false);
-    expect(request).toHaveBeenLastCalledWith({
-      method: "PUT",
-      url: "/settings/personalwebplugins/plugins/u1/hello",
-      data: { enabled: false },
-    });
-
     await deleteMemberPlugin("u1", "hello");
-    expect(request).toHaveBeenLastCalledWith({
-      method: "DELETE",
-      url: "/settings/personalwebplugins/plugins/u1/hello",
-    });
+
+    expect(sent()).toEqual([
+      {
+        route: "PUT /settings/personalwebplugins/plugins/u1/hello",
+        body: { enabled: false },
+      },
+      { route: "DELETE /settings/personalwebplugins/plugins/u1/hello" },
+    ]);
   });
 
   it("reports a refused delete to the caller", async () => {

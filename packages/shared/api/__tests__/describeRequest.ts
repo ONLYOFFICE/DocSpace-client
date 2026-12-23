@@ -33,93 +33,40 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import type { TSdkRequestOptions } from "../sdk";
 
-import { request, setWithCredentialsStatus } from "../client";
+const parse = (data: unknown): unknown => {
+  if (data instanceof FormData || data instanceof URLSearchParams)
+    return [...data].map(([key, value]) => `${key}=${value}`);
 
-export function login(
-  userName,
-  passwordHash,
-  password,
-  session,
-  recaptchaResponse,
-  recaptchaType,
-  culture,
-) {
-  const data = {
-    userName,
-    passwordHash,
-    password,
-    session,
-    recaptchaResponse,
-    recaptchaType,
-    culture,
+  return typeof data === "string"
+    ? JSON.parse(data)
+    : data && JSON.parse(JSON.stringify(data));
+};
+
+export const describeRequest = ([options, skipRedirect, isOAuth]: [
+  options: TSdkRequestOptions,
+  skipRedirect?: boolean,
+  isOAuth?: boolean,
+]) => {
+  const url = new URL(options.url ?? "", "http://portal/");
+  Object.entries(options.params ?? {}).forEach(([key, value]) =>
+    url.searchParams.append(key, String(value)),
+  );
+  const query = [...url.searchParams].map(([key, value]) => `${key}=${value}`);
+  const body = parse(options.data);
+  const { "Content-Type": _, ...headers } = options.headers ?? {};
+
+  return {
+    route: `${options.method?.toUpperCase()} ${decodeURIComponent(url.pathname)}`,
+    ...(query.length && { query: query.sort() }),
+    ...(body !== undefined && { body }),
+    ...(Object.keys(headers).length && { headers }),
+    ...(skipRedirect && { skipRedirect }),
+    ...(isOAuth && { isOAuth }),
+    ...(options.skipLogout && { skipLogout: true }),
+    ...(options.withRedirect && { withRedirect: true }),
+    ...(options.withCredentials && { withCredentials: true }),
+    ...(options.signal && { signal: options.signal }),
   };
-
-  return request({
-    method: "post",
-    url: "/authentication",
-    skipLogout: true,
-    data,
-  });
-}
-
-export function thirdPartyLogin(SerializedProfile, culture) {
-  return request({
-    method: "post",
-    url: "authentication",
-    skipLogout: true,
-    data: { SerializedProfile, culture },
-  });
-}
-
-export function logout() {
-  return request({
-    method: "post",
-    url: "/authentication/logout",
-  });
-}
-
-export function checkConfirmLink(data) {
-  return request({
-    method: "post",
-    url: "/authentication/confirm",
-    data,
-  });
-}
-
-export function checkIsAuthenticated() {
-  return request({
-    method: "get",
-    url: "/authentication",
-    withCredentials: true,
-  }).then((state) => {
-    setWithCredentialsStatus(state);
-    return state;
-  });
-}
-
-export function loginWithTfaCode(userName, passwordHash, code) {
-  const data = {
-    userName,
-    passwordHash,
-    code,
-  };
-
-  return request({
-    method: "post",
-    url: `/authentication/${code}`,
-    skipLogout: true,
-    data,
-  });
-}
-
-export function loginWithConfirmKey(data) {
-  return request({
-    method: "post",
-    url: `/authentication`,
-    skipLogout: true,
-    data,
-  });
-}
-
+};

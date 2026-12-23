@@ -105,7 +105,7 @@ const TfaActivationForm = ({ secretKey, qrCode }: TfaActivationFormProps) => {
 
       await validateTfaCode(code, confirmHeader, session);
 
-      let confirmData = "";
+      let confirmData: object | undefined;
       try {
         if (linkUrlData) confirmData = JSON.parse(atob(linkUrlData));
       } catch (e) {

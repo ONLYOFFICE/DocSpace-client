@@ -33,14 +33,25 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  ClientManagementApi,
+  ClientQueryingApi,
+  OAuth2Api,
+  ScopeManagementApi,
+} from "@onlyoffice/docspace-api-sdk";
 
 import { request } from "../client";
+import {
+  call,
+  createSdkApi,
+  sdkOptions,
+  type TSdkRequestOptions,
+} from "../sdk";
 
 import { transformToClientProps } from "../../utils/oauth";
 import { getCookie, setCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 
-import {
+import type {
   IClientProps,
   IClientResDTO,
   IClientListProps,
@@ -55,31 +66,35 @@ import {
 
 const STORAGE_KEY = "x-signature";
 
-const getOAuth2Headers = () => {
-  let token = getCookie(STORAGE_KEY);
+const clientManagementApi = createSdkApi(ClientManagementApi);
+const clientQueryingApi = createSdkApi(ClientQueryingApi);
+const scopeManagementApi = createSdkApi(ScopeManagementApi);
+const oauth2Api = createSdkApi(OAuth2Api);
 
-  if (!token) {
-    token = localStorage.getItem(STORAGE_KEY);
+const getOAuth2Headers = (): Record<string, string> => {
+  const token = getCookie(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
 
-    if (!token) return {};
-  }
+  if (!token) return {};
 
   return {
     [STORAGE_KEY]: token,
   };
 };
 
+const oauthOptions = (options: TSdkRequestOptions = {}) =>
+  sdkOptions({ ...options, headers: getOAuth2Headers(), isOAuth: true });
+
+const toClientRequest = (data: IClientReqDTO) => ({
+  ...data,
+  scopes: new Set(data.scopes),
+  redirect_uris: new Set(data.redirect_uris),
+  allowed_origins: new Set(data.allowed_origins),
+});
+
 export const getClient = async (clientId: string): Promise<IClientProps> => {
-  const hdrs = getOAuth2Headers();
-  const client = (await request(
-    {
-      method: "get",
-      url: `/oauth2/clients/${clientId}`,
-      headers: hdrs,
-    },
-    false,
-    true,
-  )) as IClientResDTO;
+  const client = await call<IClientResDTO>(
+    clientQueryingApi.getClient({ clientId }, oauthOptions()),
+  );
 
   return transformToClientProps(client);
 };
@@ -89,62 +104,40 @@ export const getClientList = async (
   limit: number,
   signal?: AbortSignal,
 ): Promise<IClientListProps> => {
-  const hdrs = getOAuth2Headers();
-  const data = (await request(
-    {
-      method: "get",
-      url: `/oauth2/clients?page=${page}&limit=${limit}`,
-      headers: hdrs,
-      signal,
-    },
-    false,
-    true,
-  )) as IClientListDTO;
+  const data = await call<IClientListDTO>(
+    clientQueryingApi.getClients(
+      { limit },
+      oauthOptions({ params: { page }, signal }),
+    ),
+  );
 
-  const clients: IClientListProps = { ...data, data: [] };
-
-  data.data.forEach((item) => {
-    const client = transformToClientProps(item);
-
-    clients.data.push({ ...client });
-  });
-
-  return clients;
+  return { ...data, data: data.data.map(transformToClientProps) };
 };
 
 export const addClient = async (
   dataParam: IClientReqDTO,
 ): Promise<IClientProps> => {
-  const hdrs = getOAuth2Headers();
-  const data = { ...dataParam };
-  data.logout_redirect_uri = data.website_url;
-
-  const client = (await request(
-    {
-      method: "post",
-      url: `/oauth2/clients`,
-      data,
-      headers: hdrs,
-    },
-    false,
-    true,
-  )) as IClientResDTO;
+  const client = await call<IClientResDTO>(
+    clientManagementApi.createClient(
+      {
+        createClientRequest: toClientRequest({
+          ...dataParam,
+          logout_redirect_uri: dataParam.website_url,
+        }),
+      },
+      oauthOptions(),
+    ),
+  );
 
   return transformToClientProps(client);
 };
 
 export const updateClient = async (clientId: string, data: IClientReqDTO) => {
-  const hdrs = getOAuth2Headers();
-
-  await request(
-    {
-      method: "put",
-      url: `/oauth2/clients/${clientId}`,
-      data,
-      headers: hdrs,
-    },
-    false,
-    true,
+  await call(
+    clientManagementApi.updateClient(
+      { clientId, updateClientRequest: toClientRequest(data) },
+      oauthOptions(),
+    ),
   );
 };
 
@@ -152,50 +145,24 @@ export const changeClientStatus = async (
   clientId: string,
   status: boolean,
 ): Promise<void> => {
-  const hdrs = getOAuth2Headers();
-
-  await request(
-    {
-      method: "patch",
-      url: `/oauth2/clients/${clientId}/activation`,
-      data: { status },
-      headers: hdrs,
-    },
-    false,
-    true,
+  await call(
+    clientManagementApi.changeActivation(
+      { clientId, changeClientActivationRequest: { status } },
+      oauthOptions(),
+    ),
   );
 };
 
 export const regenerateSecret = async (
   clientId: string,
 ): Promise<{ client_secret: string }> => {
-  const hdrs = getOAuth2Headers();
-
-  const clientSecret = (await request(
-    {
-      method: "patch",
-      url: `/oauth2/clients/${clientId}/regenerate`,
-      headers: hdrs,
-    },
-    false,
-    true,
-  )) as { client_secret: string };
-
-  return clientSecret;
+  return call(
+    clientManagementApi.regenerateSecret({ clientId }, oauthOptions()),
+  );
 };
 
 export const deleteClient = async (clientId: string): Promise<void> => {
-  const hdrs = getOAuth2Headers();
-
-  await request(
-    {
-      method: "delete",
-      url: `/oauth2/clients/${clientId}`,
-      headers: hdrs,
-    },
-    false,
-    true,
-  );
+  await call(clientManagementApi.deleteClient({ clientId }, oauthOptions()));
 };
 
 export const getScope = async (name: string): Promise<TScope> => {
@@ -215,40 +182,22 @@ export const getScope = async (name: string): Promise<TScope> => {
 };
 
 export const getScopeList = async (signal?: AbortSignal): Promise<TScope[]> => {
-  const hdrs = getOAuth2Headers();
-
-  const scopeList = (await request(
-    {
-      method: "get",
-      url: `/oauth2/scopes`,
-      headers: hdrs,
-      signal,
-    },
-    false,
-    true,
-  )) as TScope[];
-
-  return scopeList;
+  return call(scopeManagementApi.getScopes(oauthOptions({ signal })));
 };
 
 export const getJWTToken = () => {
-  return request<string>({
-    method: "get",
-    url: "/security/oauth2/token",
-  });
+  return call<string>(oauth2Api.generateJwtToken());
 };
 
 export function getOAuthJWTSignature(userId: string) {
-  let token = getCookie(`${STORAGE_KEY}-${userId}`);
+  const token =
+    getCookie(`${STORAGE_KEY}-${userId}`) ||
+    localStorage.getItem(`${STORAGE_KEY}-${userId}`);
 
-  if (!token) {
-    token = localStorage.getItem(`${STORAGE_KEY}-${userId}`);
-
-    if (!token) return;
-  }
+  if (!token) return;
 
   const tokenPayload = JSON.parse(
-    window.atob(token!.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+    window.atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
   );
 
   // Get the token's original expiration time
@@ -264,11 +213,11 @@ export function getOAuthJWTSignature(userId: string) {
 }
 
 export async function setOAuthJWTSignature(userId: string) {
-  const token = await getJWTToken()!;
+  const token = await getJWTToken();
 
   // Parse the token payload to extract information
   const tokenPayload = JSON.parse(
-    window.atob(token!.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+    window.atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
   );
 
   // Get the token's original expiration time
@@ -287,17 +236,9 @@ export const getConsentList = async (
   page: number = 0,
   limit: number = 50,
 ): Promise<TConsentList & { consents: IClientProps[] }> => {
-  const hdrs = getOAuth2Headers();
-
-  const consentList = (await request(
-    {
-      method: "get",
-      url: `/oauth2/clients/consents?page=${page}&limit=${limit}`,
-      headers: hdrs,
-    },
-    false,
-    true,
-  )) as TConsentList;
+  const consentList = await call<TConsentList>(
+    clientQueryingApi.getConsents({ limit }, oauthOptions({ params: { page } })),
+  );
 
   const consents: IClientProps[] = [];
 
@@ -320,17 +261,7 @@ export const getConsentList = async (
 };
 
 export const revokeUserClient = async (clientId: string): Promise<void> => {
-  const hdrs = getOAuth2Headers();
-
-  await request(
-    {
-      method: "delete",
-      url: `/oauth2/clients/${clientId}/revoke`,
-      headers: hdrs,
-    },
-    false,
-    true,
-  );
+  await call(clientManagementApi.revokeUserClient({ clientId }, oauthOptions()));
 };
 
 export const onOAuthSubmit = async (

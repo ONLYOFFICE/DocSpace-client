@@ -80,7 +80,7 @@ export async function login(
   }
 }
 
-export async function thirdPartyLogin(SerializedProfile: unknown) {
+export async function thirdPartyLogin(SerializedProfile: string) {
   try {
     const response = (await api.user.thirdPartyLogin(SerializedProfile)) as {
       token?: string;

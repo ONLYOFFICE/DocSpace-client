@@ -41,7 +41,7 @@ describe("SkillIcon", () => {
     expect(isSkillSetIconRoom({ roomType: RoomsType.InstructionsRoom })).toBe(false);
   });
 
-  it("draws a knowledge base as a rounded square with the page at half of it", () => {
+  it("draws a knowledge base as a rounded square with the database at half of it", () => {
     render(<SkillIcon kind="knowledge" size={32} />);
     const icon = screen.getByTestId("skill-icon-knowledge");
     expect(icon.style.borderRadius).toBe("5px");

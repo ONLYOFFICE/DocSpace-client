@@ -62,7 +62,7 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import i18n from "../../i18n";
 
-import { countUploadErrors } from "./errorGroups.helpers";
+import { countUploadErrors, getUploadAlert } from "./errorGroups.helpers";
 import { acquireUploadAutoLockSuspension } from "./helpers";
 import type {
   TPendingFinalize,
@@ -223,11 +223,30 @@ export function checkChunkUploadImpl(
   return resolve();
 }
 
-const isAttemptReplaced = (
+/**
+ * The row an answer belongs to, or -1 when there is nothing left to apply.
+ * The row is found by its file: a cancelled batch drops its rows on the next
+ * drop, so an index taken before the request may belong to a new file.
+ */
+const findAnsweredRow = (
   self: UploadDataStore,
   file: TUploadBrowserFile,
-  attempt?: number,
-) => self.files.find((f) => f.file === file)?.attempt !== attempt;
+  attempt: number | undefined,
+  res?: TChunkUploadResponse,
+) => {
+  const rowIndex = self.files.findIndex((f) => f.file === file);
+  const row = self.files[rowIndex];
+  if (!row || row.attempt !== attempt) return -1;
+  if (!row.cancel) return rowIndex;
+
+  if (res?.uploaded) {
+    restoreRowCancelledLate(self, row.uniqueId, {
+      fileId: res.id,
+      file: res.file,
+    });
+  }
+  return -1;
+};
 
 const isAttemptStopped = (
   self: UploadDataStore,
@@ -321,22 +340,8 @@ export async function asyncUploadImpl(
             operationId
           ].chunksArray[finalizeChunkIndex].onUpload()) as TChunkUploadResponse;
 
-          // The row is found by its file: a batch cancelled during finalize
-          // drops its rows on the next drop, so `indexOfFile` may already
-          // belong to a new file that has not been sent yet.
-          const rowIndex = self.files.findIndex((f) => f.file === file);
-          const row = self.files[rowIndex];
-          if (!row || row.attempt !== attempt) return resolve();
-
-          if (row.cancel) {
-            if (finalizeRes?.uploaded) {
-              restoreRowCancelledLate(self, row.uniqueId, {
-                fileId: finalizeRes.id,
-                file: finalizeRes.file,
-              });
-            }
-            return resolve();
-          }
+          const rowIndex = findAnsweredRow(self, file, attempt, finalizeRes);
+          if (rowIndex === -1) return resolve();
 
           self.checkChunkUpload({
             t,
@@ -420,6 +425,24 @@ export async function retryFinalizeImpl(
       return;
     }
 
+    if (row.action !== "upload") return;
+
+    if (row.error) {
+      if (res.uploaded) {
+        restoreRowCancelledLate(self, uniqueId, {
+          fileId: res.id,
+          file: res.file,
+        });
+        self.primaryProgressDataStore.setPrimaryProgressBarData({
+          operation: OPERATIONS_NAME.upload,
+          ...getUploadAlert(self.uploadedFilesHistory),
+        });
+      }
+      return;
+    }
+
+    if (row.pendingFinalize?.sessionId !== pendingFinalize.sessionId) return;
+
     runInAction(() => {
       row.pendingFinalize = null;
     });
@@ -436,6 +459,7 @@ export async function retryFinalizeImpl(
     const indexOfFile = findRowIndex();
     const row = self.files[indexOfFile];
     if (!row || row.cancel || row.attempt !== attempt) return;
+    if (row.action !== "upload") return;
 
     if (isUploadSessionGone(error)) {
       runInAction(() => {
@@ -538,20 +562,21 @@ export async function uploadFileChunksImpl(
     for (let index = 0; index < length; index++) {
       if (isAttemptStopped(self, file, attempt)) return Promise.resolve();
 
-      const res = await uploadChunkSequential(
+      const res = (await uploadChunkSequential(
         folderId,
         sessionId,
         requestsDataArray[index],
-      );
-      if (isAttemptReplaced(self, file, attempt)) return Promise.resolve();
+      )) as TChunkUploadResponse;
+      const rowIndex = findAnsweredRow(self, file, attempt, res);
+      if (rowIndex === -1) return Promise.resolve();
 
       const resolve = (r?: unknown) => Promise.resolve(r);
 
       self.checkChunkUpload({
         t,
-        res: res as TChunkUploadResponse,
+        res,
         index,
-        indexOfFile,
+        indexOfFile: rowIndex,
         path,
         chunksLength: length,
         resolve,

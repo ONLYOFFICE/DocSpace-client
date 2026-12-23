@@ -134,6 +134,11 @@ the groups and one toast.
 - **WHEN** some files of an upload failed and the user opens the panel
 - **THEN** it shows how many files were uploaded and the failed ones by reason, not mixed into the list
 
+#### Scenario: Stored file whose conversion failed
+
+- **WHEN** a file is stored on the portal and only its conversion failed, for a password or for another reason
+- **THEN** it is counted in its group only, and neither among the uploaded files of the summary nor among the not uploaded
+
 #### Scenario: File over the size limit
 
 - **WHEN** the server refuses a file for quota and the file is larger than the `file_size` limit in the portal quota that

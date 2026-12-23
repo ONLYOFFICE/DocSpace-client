@@ -535,3 +535,97 @@ describe("UploadDataStore retry of a finished upload", () => {
     expect(asMock(toastr.dismiss).mock.calls).toEqual([["first-toast"]]);
   });
 });
+
+describe("UploadDataStore repeated finalize of the same session", () => {
+  const stored = { uploaded: true, id: 777, file: { id: 777, folderId: 1 } };
+  const sessionGone = Object.assign(new Error("Not found"), {
+    isAxiosError: true,
+    response: { status: 404 },
+  });
+
+  const retryTwice = async () => {
+    const { store, parallelUploading, setProgress } = createStore([
+      {
+        ...failed("a"),
+        pendingFinalize: { sessionId: "session-a", path: [1] },
+      },
+    ]);
+    store.refreshFiles = vi.fn();
+    const answers: {
+      resolve: (value: unknown) => void;
+      reject: (error: unknown) => void;
+    }[] = [];
+    asMock(finalizeUploadSession).mockImplementation(
+      () =>
+        new Promise((resolve, reject) => {
+          answers.push({ resolve, reject });
+        }),
+    );
+
+    const first = store.retryUploadErrors(t, "failed");
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    store.cancelUpload();
+    const second = store.retryUploadErrors(t, "failed");
+    await vi.waitFor(() => expect(answers).toHaveLength(2));
+
+    return { store, parallelUploading, setProgress, answers, first, second };
+  };
+
+  it.each([
+    ["is gone", sessionGone],
+    ["is stored again", null],
+  ])(
+    "keeps the file uploaded when the first answer stores it and the session %s",
+    async (_, error) => {
+      const { store, parallelUploading, answers, first, second } =
+        await retryTwice();
+
+      answers[0].resolve(stored);
+      await first;
+      if (error) answers[1].reject(error);
+      else answers[1].resolve(stored);
+      await second;
+
+      expect(parallelUploading).not.toHaveBeenCalled();
+      expect(store.files[0]).toMatchObject({
+        action: "uploaded",
+        fileId: 777,
+        error: "",
+      });
+      expect(store.currentUploadNumber).toBe(0);
+    },
+  );
+
+  it("shows the file as uploaded when the first answer comes after the second one failed", async () => {
+    const { store, setProgress, answers, first, second } = await retryTwice();
+
+    answers[1].reject(new Error("Network Error"));
+    await second;
+    answers[0].resolve(stored);
+    await first;
+
+    expect(store.uploadErrorGroups).toEqual([]);
+    expect(store.uploadedFilesHistory[0]).toMatchObject({
+      action: "uploaded",
+      fileId: 777,
+    });
+    expect(store.currentUploadNumber).toBe(0);
+    expect(setProgress).toHaveBeenLastCalledWith(
+      expect.objectContaining({ alert: false, errorCount: 0 }),
+    );
+  });
+
+  it("leaves the new upload alone when the first answer comes after its session was gone", async () => {
+    const { store, parallelUploading, answers, first, second } =
+      await retryTwice();
+
+    answers[1].reject(sessionGone);
+    await second;
+    answers[0].resolve(stored);
+    await first;
+
+    expect(parallelUploading).toHaveBeenCalledTimes(1);
+    expect(store.files[0]).toMatchObject({ action: "upload", fileId: null });
+    expect(store.currentUploadNumber).toBe(0);
+  });
+});

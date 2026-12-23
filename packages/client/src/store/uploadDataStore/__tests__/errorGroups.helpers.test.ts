@@ -170,4 +170,23 @@ describe("getUploadSummary", () => {
         .percent).toBe(99);
     expect(getUploadSummary(splitUploadHistory(done), []).percent).toBe(100);
   });
+
+  it("counts a stored file whose conversion failed only in its group", () => {
+    const split = splitUploadHistory([
+      makeUploadFile({ uniqueId: "a", action: "uploaded" }),
+      makeUploadFile({
+        uniqueId: "c",
+        action: "converted",
+        fileId: 7,
+        error: "Failed to convert",
+      }),
+    ]);
+
+    expect(split.groups.map(({ group }) => group)).toEqual(["failed"]);
+    expect(getUploadSummary(split, [])).toMatchObject({
+      total: 1,
+      uploaded: 1,
+      notUploaded: 0,
+    });
+  });
 });

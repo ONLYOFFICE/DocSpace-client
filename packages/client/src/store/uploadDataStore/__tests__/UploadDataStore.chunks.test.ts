@@ -1324,3 +1324,61 @@ describe("UploadDataStore queue after a cancel and a retry", () => {
     );
   });
 });
+
+describe("UploadDataStore late answer of a third-party folder after a cancel and a new drop", () => {
+  const sendAndDrop = async (cancelled: boolean) => {
+    const { store } = createTestUploadDataStore();
+    replaceAction(store, "refreshFiles");
+    replaceAction(store, "startSessionFunc");
+    const file = makeBrowserFile("old.docx", 100);
+    const old = makeUploadFile({ uniqueId: "old", file });
+    store.files = [makeUploadFile({ uniqueId: "before" }), old];
+    store.uploadedFilesHistory = store.files.map((f) => ({ ...f }));
+    store.uploaded = false;
+    store.currentUploadNumber = 1;
+
+    let answer: ((value: unknown) => void) | undefined;
+    vi.mocked(filesApi.uploadChunkSequential).mockImplementation(
+      () => new Promise((resolve) => (answer = resolve)) as never,
+    );
+    const upload = store.uploadFileChunks(
+      "s", "sbox-1", [new FormData()], 100, 1, file, [1], t, "s", "sbox-1",
+      true,
+    );
+    await vi.waitFor(() => expect(answer).toBeDefined());
+
+    const fresh = ["new-0", "new-1"].map((uniqueId) =>
+      makeUploadFile({ uniqueId, file: makeBrowserFile(uniqueId, 10) }),
+    );
+    store.files = cancelled
+      ? [{ ...old, cancel: true, error: "Server error" }, ...fresh]
+      : fresh;
+    store.uploadedFilesHistory = store.files.map((f) => ({ ...f }));
+    answer?.({ uploaded: true, id: 501, file: { id: 501, folderId: 1 } });
+    await upload;
+
+    return store;
+  };
+
+  it("does not touch the new files when the row is gone", async () => {
+    const store = await sendAndDrop(false);
+
+    expect(store.files.map((f) => [f.action, f.fileId])).toEqual([
+      ["upload", null],
+      ["upload", null],
+    ]);
+    expect(store.currentUploadNumber).toBe(1);
+  });
+
+  it("marks the cancelled row itself as uploaded when it has moved", async () => {
+    const store = await sendAndDrop(true);
+
+    expect(store.files.map((f) => [f.uniqueId, f.action, f.error])).toEqual([
+      ["old", "uploaded", null],
+      ["new-0", "upload", store.files[1].error],
+      ["new-1", "upload", store.files[2].error],
+    ]);
+    expect(store.files[0].fileId).toBe(501);
+    expect(store.currentUploadNumber).toBe(1);
+  });
+});

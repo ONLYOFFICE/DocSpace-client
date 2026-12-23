@@ -103,10 +103,19 @@ and no photo requested for one. On a phone a tap SHALL open the list in a modal 
 Applying a filter SHALL reset the list to its first page. The sort a user picks SHALL be saved for that user and used
 next time. The Rooms list SHALL be loaded 100 rooms per page.
 
+A room opened in the AI section SHALL NOT save its sort. A knowledge base SHALL open sorted by the date its files and
+websites were added, newest first, and SHALL offer the sorts its columns show: name, who added, date added and size.
+
 #### Scenario: Sort kept
 
 - **WHEN** a user sorts My documents by size and reloads the page
 - **THEN** the list is sorted by size again
+
+#### Scenario: Knowledge base opened
+
+- **WHEN** a user who keeps the rooms sorted by size opens a knowledge base
+- **THEN** its list is sorted by the date added, newest first
+- **AND** the sort of My documents and of the rooms stays as it was
 
 ### Requirement: Loading a list in pages
 

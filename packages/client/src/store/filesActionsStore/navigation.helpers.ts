@@ -38,6 +38,7 @@ import {
   FolderType,
   RoomsType,
   RoomSearchArea,
+  SortByFieldName,
 } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getEncryptedOperationErrorMessage } from "@docspace/shared/services/encryption/error-i18n";
@@ -255,6 +256,12 @@ self: FilesActionStore,item: {
       filter.sortBy = filterSharedRoomObj.sortBy;
       filter.sortOrder = filterSharedRoomObj.sortOrder;
     }
+  }
+
+  // A knowledge base opens by when its files and websites were added.
+  if (roomType === RoomsType.KnowledgeRoom) {
+    filter.sortBy = SortByFieldName.CreationDate;
+    filter.sortOrder = FilesFilter.getDefault().sortOrder;
   }
 
   const url = getCategoryUrl(categoryType, id);

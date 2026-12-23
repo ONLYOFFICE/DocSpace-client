@@ -168,7 +168,7 @@ The audit trail records the recovery. The record does not prevent it.
 
 - Not prepared: ask a member who can open them and add files to the room to allow recovery and unlock their key. Then run **Restore access** again. It takes the files not yet returned.
 - Damaged stored key: delete it (section 6), let such a member prepare the file again, then run **Restore access** again.
-- One file does not open: the user clicks **Request access again** on it, which removes their stored key for that file. Then return access again. It is not offered in archived rooms.
+- One file does not open: the user first checks whether another of their devices opens it, then clicks **Request access again** on it, which removes their stored key for that file on all their devices. Then return access again. If nobody could give the key again, the portal refuses and the key stays. It is not offered in archived rooms.
 
 ### Hand a room to a successor
 

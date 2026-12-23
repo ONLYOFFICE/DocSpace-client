@@ -53,6 +53,7 @@ import {
   isClosedEntryFile,
   subscribeFilenameCache,
 } from "../../services/encryption/filename-cache";
+import { answerOf } from "../../services/encryption/recovery-key-errors";
 import { KEY_DIALOG_DISPLAY_TYPE } from "../key-dialog-display";
 
 import styles from "./RequestAccessAgain.module.scss";
@@ -75,6 +76,7 @@ export const RequestAccessAgain = ({
   const id = useId();
   const [askedId, setAskedId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isRefused, setIsRefused] = useState(false);
   useSyncExternalStore(
     subscribeFilenameCache,
     getFilenameCacheVersion,
@@ -91,7 +93,9 @@ export const RequestAccessAgain = ({
   const asked = files.find((file) => Number(file.id) === askedId);
 
   const onClose = () => {
-    if (!isLoading) setAskedId(null);
+    if (isLoading) return;
+    setAskedId(null);
+    setIsRefused(false);
   };
 
   const onConfirm = async () => {
@@ -100,11 +104,17 @@ export const RequestAccessAgain = ({
     try {
       await deleteOwnFileEncryptionKey(askedId);
       forgetClosedEntryFile(askedId);
+      setAskedId(null);
     } catch (error) {
-      toastr.error(error as Error);
+      // 409 has one meaning on this route: nothing is left to give the file key again from.
+      if (answerOf(error)?.status === 409) {
+        setIsRefused(true);
+      } else {
+        toastr.error(error as Error);
+        setAskedId(null);
+      }
     } finally {
       setIsLoading(false);
-      setAskedId(null);
     }
   };
 
@@ -140,22 +150,28 @@ export const RequestAccessAgain = ({
               <Text fontWeight={600} truncate>
                 {asked.title}
               </Text>
-              <Text>{t("Common:RequestAccessAgainText")}</Text>
+              <Text role={isRefused ? "alert" : undefined}>
+                {isRefused
+                  ? t("Common:RequestAccessAgainRefused")
+                  : t("Common:RequestAccessAgainText")}
+              </Text>
             </div>
           </ModalDialog.Body>
           <ModalDialog.Footer>
+            {isRefused ? null : (
+              <Button
+                scale
+                primary
+                size={ButtonSize.normal}
+                label={t("Common:RequestAccessAgain")}
+                isLoading={isLoading}
+                onClick={onConfirm}
+              />
+            )}
             <Button
               scale
-              primary
               size={ButtonSize.normal}
-              label={t("Common:RequestAccessAgain")}
-              isLoading={isLoading}
-              onClick={onConfirm}
-            />
-            <Button
-              scale
-              size={ButtonSize.normal}
-              label={t("Common:CancelButton")}
+              label={isRefused ? t("Common:CloseButton") : t("Common:CancelButton")}
               isDisabled={isLoading}
               onClick={onClose}
             />

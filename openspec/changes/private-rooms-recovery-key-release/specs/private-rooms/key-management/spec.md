@@ -71,6 +71,38 @@ The system SHALL apply the one addition or removal the caller asked for to the l
 
 ## MODIFIED Requirements
 
+### Requirement: A user asks for access to a file again
+
+The system SHALL offer, for a file whose own entry does not open with the user's unlocked key, the action Common:RequestAccessAgain. Its dialog SHALL ask the user to check the other devices first and say that after the removal the file opens on none of them until access is given again. Only after the confirmation SHALL one request per file remove the user's own entry. It SHALL NOT be offered in an archived room or without an active recovery key.
+
+#### Scenario: Confirmed
+- **WHEN** the user confirms the dialog
+- **THEN** the entry is removed, and the file is among those a recovery administrator can return to the user
+
+#### Scenario: Not confirmed
+- **WHEN** the user closes the dialog
+- **THEN** no request is sent and the entry stays
+
+#### Scenario: Personal key locked
+- **WHEN** the personal key is locked
+- **THEN** the action is not offered
+
+#### Scenario: Archived room
+- **WHEN** the file is in an archived room
+- **THEN** the action is not offered
+
+#### Scenario: Refused
+- **WHEN** the server refuses the removal
+- **THEN** the file stays as it was and the refusal is shown
+
+#### Scenario: Entry issued with a former key
+- **WHEN** the own entry was issued with a former key, and the device holds no confirmed pin of that key or the words of that key may be known to others
+- **THEN** the action is offered as for any own entry that does not open
+
+#### Scenario: Nobody could give the key again
+- **WHEN** the server refuses the removal with 409, because no other user and no recovery key holds the key of the file
+- **THEN** the dialog says so with Common:RequestAccessAgainRefused and offers only to close it, and the file stays as it was
+
 ### Requirement: The recovery dialog shows the fingerprint of the user's active key before the words
 
 The system SHALL open a recovery with a step that shows the fingerprint of the user's active key only, the text Common:RestoreAccessKeyText and the box Common:RestoreAccessFingerprintCompared, not ticked. The step of the words SHALL be unavailable until the administrator ticked the box. The step SHALL also name the files that can be returned and those that cannot. A user who has no key, and one with no file to return, SHALL end the dialog there, each with a text of its own.

@@ -226,6 +226,24 @@ describe("A user asks for access to a file again", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("Nobody could give the key again", async () => {
+    api.remove.mockRejectedValue(Object.assign(new Error("409"), { response: { status: 409 } }));
+    renderFiles();
+    const dialog = await openDialog();
+    await confirm(dialog);
+
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(
+      "Common:RequestAccessAgainRefused",
+    );
+    expect(within(dialog).queryByRole("button", ACTION)).toBeNull();
+    expect(api.error).not.toHaveBeenCalled();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Common:CloseButton" }));
+
+    expect(screen.getByText("one.docx")).toBeInTheDocument();
+    expect(await openDialog()).toHaveTextContent("Common:RequestAccessAgainText");
+    expect(api.remove).toHaveBeenCalledTimes(1);
+  });
+
   it("Refused", async () => {
     const refusal = new Error("Access denied");
     api.remove.mockRejectedValue(refusal);

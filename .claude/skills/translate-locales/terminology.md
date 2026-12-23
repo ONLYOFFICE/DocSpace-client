@@ -27,7 +27,7 @@ the service. Never translate it back to "AI features", "AI functions" or similar
 | it | Agenti e strumenti IA | sq-AL | Agjentët dhe mjetet e AI |
 | ja-JP | AIエージェントとツール | sr-Cyrl-RS | АИ агенти и алати |
 | ko-KR | AI 에이전트 및 도구 | sr-Latn-RS | AI agenti i alati |
-| lo-LA | AI ຕົວແທນ ແລະ ເຄື່ອງມື | tr | AI aracıları ve araçları |
+| lo-LA | AI ຕົວແທນ ແລະ ເຄື່ອງມື | tr | AI ajanları ve araçları |
 | uk-UA | Агенти та інструменти AI | vi | Tác nhân và công cụ AI |
 | zh-CN | AI 智能体和工具 | | |
 

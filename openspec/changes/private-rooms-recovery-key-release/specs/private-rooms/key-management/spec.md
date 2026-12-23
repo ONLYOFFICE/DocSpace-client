@@ -42,11 +42,15 @@ The system SHALL show in the tab of the organization key a link (Common:LearnMor
 ## MODIFIED Requirements
 
 ### Requirement: The change asks whether the words may be known to others
-The system SHALL ask in the first step of the change for the reason: an ordinary change (Common:OrganizationKeyReplaceOrdinary) or words that may be known to others (Common:OrganizationKeyReplaceExposed), with neither chosen beforehand. The second SHALL say (Common:OrganizationKeyReplaceExposedText) that returned files their users have not opened yet stay closed until they are returned again, that the files keep their keys and that the choice cannot be taken back.
+The system SHALL ask in the first step of the change for the reason: an ordinary change (Common:OrganizationKeyReplaceOrdinary) or words that may be known to others (Common:OrganizationKeyReplaceExposed), with neither chosen beforehand. The second SHALL say what it closes and what it does not change (Common:OrganizationKeyReplaceExposedText).
 
 #### Scenario: Nothing chosen
 - **WHEN** the step is opened
 - **THEN** neither answer is chosen, and the step of the words is unavailable
+
+#### Scenario: What the second answer says
+- **WHEN** the step is opened
+- **THEN** Common:OrganizationKeyReplaceExposedText says that returned files stay closed until they are returned again if their users have not opened them yet or cannot add files to the room, that the files keep their keys, and that the choice cannot be taken back
 
 #### Scenario: Ordinary change
 - **WHEN** the caller chooses the ordinary change

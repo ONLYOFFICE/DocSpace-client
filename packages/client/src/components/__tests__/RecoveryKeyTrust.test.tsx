@@ -837,6 +837,37 @@ describe("An issued file on a device without a confirmed pin is settled in one d
     expect(await origin()).toBe("first-seen");
   });
 
+  it("Key changed while the shown notice is being written", async () => {
+    let written = () => {};
+    const store = getTofuStore(USER_ID);
+    const setExtras = store.setExtras.bind(store);
+    const view = render(<RecoveryKeyTrust userId={USER_ID} />);
+    vi.spyOn(store, "setExtras").mockImplementation(async (...args) => {
+      // The write that follows the notice waits; the ones before it do not.
+      if (args[1].noticeShown) await new Promise<void>((resolve) => (written = resolve));
+      return setExtras(...args);
+    });
+    view.rerender(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} />);
+    await waitFor(() => expect(notices()).toHaveLength(1));
+
+    view.rerender(
+      <RecoveryKeyTrust
+        activeRecoveryKey={{ ...OTHER, fingerprint: "ffffffffffffffffffffffffffffffff" }}
+        userId={USER_ID}
+      />,
+    );
+
+    await waitFor(() => expect(getTrustState().outcome).toBe("changed"));
+    expect(getTrustState().key?.id).toBe(OTHER.id);
+    expect(notices()).toHaveLength(1);
+    written();
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(getTrustState().outcome).toBe("changed");
+    vi.mocked(store.setExtras).mockRestore();
+  });
+
   it("Device that saw the key before", async () => {
     await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
     await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {

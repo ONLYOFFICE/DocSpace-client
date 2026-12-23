@@ -864,6 +864,47 @@ describe("An earlier trust decision does not replace a later state", () => {
     expect(setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
     expect((await recordOnServer())?.decision).toBe("declined");
   });
+
+  it.each([
+    ["the notice shown", () => markRecoveryKeyNoticeShown(owner)],
+    ["a decision", () => setRecoveryKeyDecision(owner, KEY_A, "allowed")],
+  ])("Another key in the settings while the page answers for the one before it: %s", async (_name, act) => {
+    await resolveFor(KEY_A);
+
+    const release = holdNextRead();
+    const later = resolveFor(KEY_B);
+    await tick();
+    await act();
+    release();
+    await later;
+
+    expect(getRecoveryKeyTrustState()).toMatchObject({ outcome: "changed", key: KEY_B });
+    expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
+  it("Another key in the settings while the page answers for the one before it: a changed key", async () => {
+    const KEY_C = keyOf("cccccccc-cccc-4ccc-8ccc-cccccccccccc", 3);
+    for (const answer of [
+      () => acceptChangedRecoveryKey(owner, KEY_B),
+      async () => refuseChangedRecoveryKey(KEY_B),
+    ]) {
+      await pinOnDevice(KEY_A, { noticeShown: true });
+      await resolveFor(KEY_B);
+      const release = holdNextRead();
+      const later = resolveFor(KEY_C);
+      await tick();
+      await answer();
+      release();
+      await later;
+
+      expect(getRecoveryKeyTrustState()).toMatchObject({
+        outcome: "changed",
+        key: KEY_C,
+        raiseChangeDialog: true,
+      });
+      expect((await lastPin())?.publicKey).toBe(KEY_A.publicKey);
+    }
+  });
 });
 
 describe("An issued file key waits for a confirmed pin of the recovery key", () => {

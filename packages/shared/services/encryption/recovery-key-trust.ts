@@ -259,6 +259,11 @@ let openedForChange: RecoveryKeyPin | null = null;
 let refusedKeyId: string | null = null;
 // Only the latest decision sets the state: an earlier one still running is dropped.
 let latest = 0;
+// The key of the latest decision: until it settles, the state may still hold the key before it.
+let deciding: SeenRecoveryKey | null = null;
+/** The key of the state, or null when a decision about another one is running: no action may drop that one. */
+// Spec: encryption-core, "An earlier trust decision does not replace a later state"
+const settledKey = () => (state.key && sameKey(deciding, state.key) ? state.key : null);
 let running: Promise<unknown> = Promise.resolve();
 // Counts the ends of trust, so that a question asked before one is not answered after it.
 let endings = 0;
@@ -293,7 +298,7 @@ export function trustIssuedRecoveryKey(
     const askedAt = endings;
     const trusted = await confirm(key);
     if (trusted === null || endings !== askedAt) return false;
-    if (state.outcome !== "trusted" || !sameKey(state.key, key)) return false;
+    if (state.outcome !== "trusted" || !sameKey(settledKey(), key)) return false;
     answered = !trusted;
     if (!trusted) return false;
     latest += 1;
@@ -483,6 +488,7 @@ export async function resolveRecoveryKeyTrust(
   // Spec: encryption-core, "Trust in the recovery key ends with its conditions"
   if (!!state.key?.disabled !== !!key?.disabled) endRecoveryKeyTrust();
   latest += 1;
+  deciding = key;
   const run = latest;
   const pending = decide(key, owner, silent, () => run !== latest);
   running = pending.catch(() => undefined);
@@ -613,10 +619,11 @@ async function decide(
 
 /** The client showed the first-sight notice. */
 export async function markRecoveryKeyNoticeShown(owner: PinOwner) {
-  if (state.outcome !== "trusted" || !state.key) return;
+  const key = settledKey();
+  if (state.outcome !== "trusted" || !key) return;
   latest += 1;
   const startedAt = endings;
-  const { key, decision, recordRead } = state;
+  const { decision, recordRead } = state;
   await remember(owner, key, decision, true);
   publishFor(startedAt, key, settle("trusted", key, decision, true, recordRead, false));
 }
@@ -628,20 +635,21 @@ export async function setRecoveryKeyDecision(
   shown: SeenRecoveryKey,
   decision: Exclude<RecoveryKeyDecision, "none">,
 ) {
-  if (state.outcome !== "trusted" || !state.key || !sameKey(state.key, shown)) return;
+  const key = settledKey();
+  if (state.outcome !== "trusted" || !key || !sameKey(key, shown)) return;
   latest += 1;
   const startedAt = endings;
-  const { key, noticeShown, recordRead } = state;
+  const { noticeShown, recordRead } = state;
   await remember(owner, key, decision, noticeShown, { asked: true });
   publishFor(startedAt, key, settle("trusted", key, decision, noticeShown, recordRead, false));
 }
 
 /** The user trusts the changed key `shown`: it is pinned, and the decision carries over. */
 export async function acceptChangedRecoveryKey(owner: PinOwner, shown: SeenRecoveryKey) {
-  if (state.outcome !== "changed" || !state.key || !sameKey(state.key, shown)) return state;
+  const key = settledKey();
+  if (state.outcome !== "changed" || !key || !sameKey(key, shown)) return state;
   latest += 1;
   const startedAt = endings;
-  const key = state.key;
   const decision = openedForChange?.decision ?? state.decision;
   if (!(await pinKey(owner, key, "confirmed"))) {
     publishFor(startedAt, key, settle("unavailable", key, "none", false, false, false));
@@ -655,11 +663,12 @@ export async function acceptChangedRecoveryKey(owner: PinOwner, shown: SeenRecov
 
 /** The user refuses the changed key `shown`: nothing is written, and the page does not ask again. */
 export function refuseChangedRecoveryKey(shown: SeenRecoveryKey) {
-  if (state.outcome !== "changed" || !state.key || !sameKey(state.key, shown)) return state;
+  const key = settledKey();
+  if (state.outcome !== "changed" || !key || !sameKey(key, shown)) return state;
   latest += 1;
-  refusedKeyId = state.key.id;
+  refusedKeyId = key.id;
   publish(
-    settle("changed", state.key, state.decision, true, state.recordRead, false, state.formerKey),
+    settle("changed", key, state.decision, true, state.recordRead, false, state.formerKey),
   );
   return state;
 }

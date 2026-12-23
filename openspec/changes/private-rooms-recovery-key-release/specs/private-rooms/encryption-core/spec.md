@@ -246,3 +246,18 @@ The system SHALL stop counting a recovery key as active as soon as the files set
 #### Scenario: Key id among the skipped in a batch of the pass
 - **WHEN** the answer to a batch of the pass names the id of the recovery key among the skipped recipients of its files
 - **THEN** the files settings are read again once for the batch, and the pass stops with no further write
+
+### Requirement: An earlier trust decision does not replace a later state
+The system SHALL NOT publish the outcome of a trust decision that started before the user answered a dialog, saw the notice or gave the decision about existing files on that page, and SHALL NOT write a pin record from it. Once the files settings name another recovery key, an answer, a notice or a decision about the key before it SHALL NOT end the trust decision about the new key, and the first-sight notice SHALL name only the key the trust decision was made for.
+
+#### Scenario: Change refused while a read is running
+- **WHEN** the user refuses a changed key while an earlier read of the record is still running
+- **THEN** the refusal stands for the page, and the dialog is not raised again by that read
+
+#### Scenario: Decision given while a read is running
+- **WHEN** the user declines existing files while an earlier read is still running and returns the decision allowed
+- **THEN** the page holds the decision declined, and no pass starts
+
+#### Scenario: Another key in the settings while the page answers for the one before it
+- **WHEN** the files settings name another recovery key while the shown notice, a decision or an answer about the key before it is being recorded
+- **THEN** the page comes to the trust state of the new key, and no notice names the new key as seen for the first time

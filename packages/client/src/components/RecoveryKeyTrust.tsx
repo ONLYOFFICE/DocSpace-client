@@ -110,7 +110,12 @@ export const RecoveryKeyTrust = ({
       false,
       !activeRecoveryKey && !!disabledRecoveryKey,
     );
-  const fingerprint = recoveryKey?.fingerprint;
+  // None for a key the settings no longer name.
+  const fingerprintOf = (key: SeenRecoveryKey | null) =>
+    key && key.id === recoveryKey?.id && key.publicKey === recoveryKey.publicKey
+      ? recoveryKey.fingerprint
+      : undefined;
+  const fingerprint = fingerprintOf(state.key);
 
   // Spec: private-rooms/encryption-core, "A replaced recovery key stops being active at once"
   useEffect(
@@ -270,10 +275,6 @@ export const RecoveryKeyTrust = ({
     void runPassAsOperation(userId, setSecondaryProgressBarData).catch(() => undefined);
   }, [isUnlocked, hasRecoveryKey, passKeyId, userId, setSecondaryProgressBarData]);
 
-  const fingerprintOf = (key: SeenRecoveryKey | null) =>
-    key && key.id === recoveryKey?.id && key.publicKey === recoveryKey.publicKey
-      ? fingerprint
-      : undefined;
   const createdOnOf = (key: SeenRecoveryKey) =>
     key.id === settingsKey?.id ? settingsKey.createdOn : undefined;
   const issuedFingerprint = fingerprintOf(issued?.key ?? null);

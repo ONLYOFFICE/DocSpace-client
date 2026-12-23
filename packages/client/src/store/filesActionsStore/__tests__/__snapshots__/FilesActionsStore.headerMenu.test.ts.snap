@@ -4,7 +4,7 @@ exports[`FilesActionsStore.getHeaderMenu — dispatch by folder type > another (
 [
   {
     "id": "menu-vectorization",
-    "label": "Common:Vectorization",
+    "label": "Common:IndexAgain",
   },
   {
     "id": "menu-create-room",

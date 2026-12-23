@@ -303,7 +303,7 @@ const Badges = ({
     return (
       <div>
         <Text fontWeight={600} fontSize="12px" lineHeight="16px">
-          {t("Common:PreparingForAI")}
+          {t("Common:Indexing")}
         </Text>
         <Text fontSize="12px" lineHeight="16px">
           {isWebsite

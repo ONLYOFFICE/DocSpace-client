@@ -1,37 +1,223 @@
 {
   "key_path": "WebsitePreparationForAIFailedInfo",
-  "content": "Couldn’t prepare the website for AI — run preparation again.",
-  "content_en_sha1_hash": "52cfce680c6d0040c5468ab943a7632f9e1df6e2",
-  "created_at": "2026-12-21T12:00:00.000Z",
-  "updated_at": "2026-12-21T12:00:00.000Z",
+  "content": "The website could not be indexed. Check that its address opens, then try indexing it again.",
+  "content_en_sha1_hash": "064c1b48cdc3ce133982475f193a56dda23e0f19",
+  "created_at": "2026-12-23T13:21:37.034Z",
+  "updated_at": "2026-12-23T13:22:09.658Z",
   "comment": {
-    "text": "Explanation shown when the AI preparation (indexing) of a public website added to a knowledge base failed: in the tooltip of the red Error badge next to the website's name in the list, above a Try again link for who may run it again, and as a notice in the Info panel of the website. Website-specific counterpart of PreparationForAIFailedInfo, which is about a file. Full sentence with a closing period.",
+    "text": "Text telling that a website of a knowledge base could not be indexed for AI search, usually because its page did not open: body of the tooltip on its Error mark (a Try again link follows it) and a note in the Info panel of the website. Use the same word for indexing as the Indexing badge. Full sentences ending with a period.",
     "is_auto": true,
-    "updated_at": "2026-12-21T12:00:00.000Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-23T13:22:09.658Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Website/index.tsx",
+      "line_number": 131,
+      "context": "fontSize=\"13px\"\n lineHeight=\"20px\"\n className={commonStyles.indexingError}\n dataTestId=\"info_panel_website_indexing_error\"\n >\n {t(\"Common:WebsitePreparationForAIFailedInfo\")}\n </Text>\n ) : null}\n \n {vectorizationStatus === VectorizationStatus.InProgress ? (\n <Text",
+      "module": "/packages/client"
+    },
+    {
       "file_path": "/packages/shared/components/badges/index.tsx",
-      "line_number": 567,
-      "context": "\"badge-version badge-version-current tablet-badge icons-group\",\n)}\nlabel={t(\"Common:Error\")}\ninfo={\nisWebsite\n? t(\"Common:WebsitePreparationForAIFailedInfo\")\n: undefined\n}\nthemeIsBase={themeIsBase}\nonRetryVectorization={onRetryVectorization}\nwithRetryVectorization={hasRetryVectorizationAccess}",
+      "line_number": 569,
+      "context": "\"badge-version badge-version-current tablet-badge icons-group\",\n )}\n label={t(\"Common:Error\")}\n info={\n isWebsite\n ? t(\"Common:WebsitePreparationForAIFailedInfo\")\n : undefined\n }\n themeIsBase={themeIsBase}\n onRetryVectorization={onRetryVectorization}\n withRetryVectorization={hasRetryVectorizationAccess}",
       "module": "/packages/shared"
     },
     {
       "file_path": "/packages/shared/components/quick-buttons/index.tsx",
       "line_number": 450,
-      "context": "<FailedVectorizationBadge\nclassName={classNames(\"badge icons-group\")}\nsize=\"medium\"\ninfo={\n\"isWebsite\" in item && item.isWebsite\n? t(\"Common:WebsitePreparationForAIFailedInfo\")\n: undefined\n}\nonRetryVectorization={onRetryVectorization}\nwithRetryVectorization={hasRetryVectorizationAccess}\n/>",
+      "context": "<FailedVectorizationBadge\n className={classNames(\"badge icons-group\")}\n size=\"medium\"\n info={\n \"isWebsite\" in item && item.isWebsite\n ? t(\"Common:WebsitePreparationForAIFailedInfo\")\n : undefined\n }\n onRetryVectorization={onRetryVectorization}\n withRetryVectorization={hasRetryVectorizationAccess}\n />",
       "module": "/packages/shared"
-    },
-    {
-      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Website/index.tsx",
-      "line_number": 131,
-      "context": "fontSize=\"13px\"\nlineHeight=\"20px\"\nclassName={commonStyles.indexingError}\ndataTestId=\"info_panel_website_indexing_error\"\n>\n{t(\"Common:WebsitePreparationForAIFailedInfo\")}\n</Text>\n) : null}\n\n<div className={commonStyles.subtitle}>\n<Text fontWeight=\"600\" fontSize=\"14px\">",
-      "module": "/packages/client"
     }
   ],
   "languages": {
     "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],

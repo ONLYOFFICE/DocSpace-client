@@ -86,7 +86,7 @@ export const FailedVectorizationBadge = ({
 		return (
 			<div>
 				<Text fontWeight={600} fontSize="12px" lineHeight="16px">
-					{title ?? t("Common:PreparationForAIFailed")}
+					{title ?? t("Common:KnowledgeBaseIndexingFailed")}
 				</Text>
 				<Text fontSize="12px" lineHeight="16px">
 					{info ?? t("Common:PreparationForAIFailedInfo")}

@@ -279,7 +279,7 @@ self: ContextOptionsStore,t: TTranslation
     },
     {
       key: "vectorization",
-      label: t("Common:Vectorization"),
+      label: t("Common:IndexAgain"),
       icon: RefreshReactSvgUrl,
       onClick: () => self.filesActionsStore.retryVectorization(selection),
       disabled: !canRetryVectorization,

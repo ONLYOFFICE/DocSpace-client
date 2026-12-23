@@ -434,7 +434,7 @@ export const getFilesContextOptionsImpl = (
     {
       id: "option_vectorization",
       key: "vectorization",
-      label: t("Common:Vectorization"),
+      label: t("Common:IndexAgain"),
       icon: RefreshReactSvgUrl,
       onClick: () => self.filesActionsStore.retryVectorization([item]),
       disabled: !item.security?.Vectorization,

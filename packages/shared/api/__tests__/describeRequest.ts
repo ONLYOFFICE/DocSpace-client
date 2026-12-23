@@ -65,6 +65,8 @@ export const describeRequest = ([options, skipRedirect, isOAuth]: [
     ...(skipRedirect && { skipRedirect }),
     ...(isOAuth && { isOAuth }),
     ...(options.skipLogout && { skipLogout: true }),
+    ...(options.skipForbidden && { skipForbidden: true }),
+    ...(options.skipUnauthorized && { skipUnauthorized: true }),
     ...(options.withRedirect && { withRedirect: true }),
     ...(options.withCredentials && { withCredentials: true }),
     ...(options.signal && { signal: options.signal }),

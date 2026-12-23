@@ -67,6 +67,19 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 7.5 The E2E specs of the recovery key once in Docker, then ask for the push. Run on 2026-12-23: client 51 passed without the comparison of screenshots (2.5 renews them), SDK 5 passed
 - [x] 7.6 A pass with a file the server refused does not end as done, a refusal is not carried to the next file in the dialog that asks for access again, and the requirement about the open tab names who keeps it. Verify: `UT recovery-key-coverage.test.ts`, `UT PrivateRoomReplacedKeyNotice.test.tsx`, `UT OrganizationKeyRoute.test.tsx`
 
+## 8. Findings of the review of the whole branch
+
+- [ ] 8.1 A registration or a change of the key answered with a status of 5xx is settled like a lost answer, and a repeated press recognizes the key the caller created. Verify: `UT recovery-key.test.ts`, `UT OrganizationKeyCreatePanel.test.tsx`
+- [ ] 8.2 The toast about the user's own keys is not shown for an entry of an organization key that is not trusted. Verify: `UT ghost-state-notifier.test.ts`
+- [ ] 8.3 The hand-out to a member counts the files that member still lacks. Verify: `UT OrganizationKeyAddMember.test.tsx`, `UT OrganizationKeyAssignOwner.test.tsx`, `UT RestoreAccessDialog.test.tsx`
+- [ ] 8.4 The dialogs of the tab stay until the server has answered, tie their errors to the fields, and say that a run was stopped; one unreadable profile does not hide the other names. Verify: UT of the folder `organization-key`
+- [ ] 8.5 The coverage dialog is raised once per page and key, and closes when the decision was made elsewhere. Verify: `UT RecoveryKeyTrust.test.tsx`
+- [ ] 8.6 Creating a file, and an upload in the SDK, take the id of the pair that is unlocked. Verify: `UT select-user-key.test.ts`, `UT encryptedFileCreation.test.ts`, `UT useEncryptedFileCreation.test.tsx`, `UT encrypted-upload-orchestrator.test.ts`
+- [ ] 8.7 The entry that returns access follows the switch of the private rooms app. Verify: `UT UsersStore.contextOptions.test.ts`
+- [ ] 8.8 Texts with a number read well for one file; the metadata of the new texts is renewed. Verify: `texts.mjs`; locales
+- [ ] 8.9 Unit tests for a stop just before a write and for a pin that cannot be read or stored. Verify: `UT recovery-key-restore.test.ts`, `UT recovery-key-carry.test.ts`, `UT recovery-key-trust.test.ts`, `UT recovery-key-pin.test.ts`, `UT room-file-access-tofu.test.ts` (proven red)
+- [ ] 8.10 The E2E specs of the recovery key once in Docker, then ask for the push
+
 ## Workflow follow-up
 
 - Archive this change, together with the server's part if it opens one.

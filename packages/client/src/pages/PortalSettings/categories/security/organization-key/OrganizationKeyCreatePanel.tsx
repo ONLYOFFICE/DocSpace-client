@@ -112,8 +112,13 @@ export const OrganizationKeyCreatePanel = observer(({
 
   useEffect(() => {
     alive.current = true;
-    if (mode === "create") makeWords();
-    else filesSettingsStore.refreshRecoveryKey().then(() => setIsSettingsRead(true));
+    filesSettingsStore.refreshRecoveryKey().then(() => {
+      if (!alive.current) return;
+      setIsSettingsRead(true);
+      if (mode !== "create") return;
+      if (filesSettingsStore.recoveryKey) onCreatedByOther();
+      else makeWords();
+    });
     return () => {
       alive.current = false;
       draft.current = null;

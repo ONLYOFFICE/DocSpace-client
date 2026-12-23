@@ -74,16 +74,17 @@ import { OrganizationKeyCreatePanel } from "../OrganizationKeyCreatePanel";
 const hashSettings = { salt: "salt", size: 256, iterations: 1 };
 
 const PRESENT = { fingerprint: "present" };
-const OPEN_CHANGE = { formerKey: { id: "former" } };
+type ReadKey = { id?: string; formerKey?: { id: string } };
+const OPEN_CHANGE: ReadKey = { formerKey: { id: "former" } };
 
 /** The panel over settings without an unfinished change; `readAgain` is what reading them again brings. */
-const renderPanel = (mode: "create" | "replace" = "create", readAgain?: typeof OPEN_CHANGE) => {
+const renderPanel = (mode: "create" | "replace" = "create", readAgain?: ReadKey) => {
   const onClose = vi.fn();
   const refreshRecoveryKey = vi.fn(async () => {});
   const filesSettingsStore = observable(
     {
       activeRecoveryKey: (mode === "replace" ? PRESENT : null) as { fingerprint: string } | null,
-      recoveryKey: undefined as typeof OPEN_CHANGE | undefined,
+      recoveryKey: undefined as ReadKey | undefined,
       refreshRecoveryKey,
     },
     { refreshRecoveryKey: false },
@@ -434,6 +435,15 @@ describe("The organization key is created in three steps with the caller's passw
     expect(refreshRecoveryKey).toHaveBeenCalledTimes(1);
     expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyStateChanged");
     expect(screen.getByTestId("organization_key_reason_next")).toBeDisabled();
+    expect(generateRecoveryKey).not.toHaveBeenCalled();
+  });
+
+  it("Key created before the panel opened", async () => {
+    const { onClose, refreshRecoveryKey } = renderPanel("create", { id: "another" });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(refreshRecoveryKey).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyCreatedByOther");
     expect(generateRecoveryKey).not.toHaveBeenCalled();
   });
 

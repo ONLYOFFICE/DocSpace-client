@@ -56,6 +56,62 @@ The system SHALL keep an open tab of the organization key, with its open panel, 
 
 ## MODIFIED Requirements
 
+### Requirement: The organization key is created in three steps with the caller's password
+
+The system SHALL let the portal owner and every recovery administrator create the recovery key, in three steps: the 24 words with the fingerprint (Common:OrganizationKeyWordsTitle), some of the words typed back (Common:OrganizationKeyConfirmTitle), and the password of the caller's account (Common:OrganizationKeyPasswordTitle), sent hashed as the sign-in form sends it. The panel SHALL keep the words through a refused password and drop them and the password after the registration.
+
+#### Scenario: Key created
+- **WHEN** the owner passes the three steps
+- **THEN** Common:OrganizationKeyCreated is shown, and the tab shows the fingerprint of the new key
+
+#### Scenario: Key created by a recovery administrator
+- **WHEN** a recovery administrator who is not the owner passes the three steps with the password of the own account
+- **THEN** Common:OrganizationKeyCreated is shown, and the tab shows the fingerprint of the new key
+
+#### Scenario: Wrong word typed back
+- **WHEN** a word typed back differs from the word shown
+- **THEN** the third step is not offered
+
+#### Scenario: Wrong password
+- **WHEN** the server refuses the password as wrong
+- **THEN** no key is registered, Common:OrganizationKeyPasswordWrong is shown at the field, and the same words can be registered with another password
+
+#### Scenario: Attempts blocked at the creation or the replacement
+- **WHEN** the server answers that further attempts are blocked
+- **THEN** no key is registered or replaced, Common:OrganizationKeyPasswordBlocked is shown, and the answer is told by the type of the error, not by its text
+
+#### Scenario: Page reloaded before the last step
+- **WHEN** the page is reloaded before the registration
+- **THEN** no key is registered and the creation starts with new words
+
+#### Scenario: Step back
+- **WHEN** the caller goes back from the second step
+- **THEN** the same words are shown again
+
+#### Scenario: Password not kept
+- **WHEN** the registration has ended, or the panel is closed
+- **THEN** the page holds neither the password nor its hash, and no storage of the browser ever held them
+
+#### Scenario: Administrator outside the list
+- **WHEN** a DocSpace administrator the list does not name opens the tab
+- **THEN** no action that creates a key is shown
+
+#### Scenario: Replacement impossible
+- **WHEN** the panel of the change is opened while an earlier change has not ended
+- **THEN** Common:OrganizationKeyStateChanged is shown, the settings are read again, and no words are made or shown
+
+#### Scenario: Files prepared after the panel opened
+- **WHEN** a file is prepared with the current key while the panel of the change is open
+- **THEN** the change is accepted, and that file is counted among those that rest on the former key
+
+#### Scenario: Key created by somebody else
+- **WHEN** another administrator creates a key while the panel is open, or the server answers that one exists
+- **THEN** Common:OrganizationKeyCreatedByOther is shown, the panel closes, and the tab shows that key
+
+#### Scenario: Key created before the panel opened
+- **WHEN** the panel of the creation is opened on a page that does not know yet of a key another administrator created
+- **THEN** the settings are read again before any words are made, Common:OrganizationKeyCreatedByOther is shown, and the panel closes with no words made
+
 ### Requirement: The change asks whether the words may be known to others
 The system SHALL ask in the first step of the change for the reason: an ordinary change (Common:OrganizationKeyReplaceOrdinary) or words that may be known to others (Common:OrganizationKeyReplaceExposed), with neither chosen beforehand. The second SHALL say what it closes and what it does not change (Common:OrganizationKeyReplaceExposedText).
 

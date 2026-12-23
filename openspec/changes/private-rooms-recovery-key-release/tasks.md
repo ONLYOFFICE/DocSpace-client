@@ -89,7 +89,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [ ] 9.5 Dialogs, menus, the role and the progress of the tab have names for a screen reader. Verify: UT of the folder `organization-key`, `UT RestoreAccessDialog.test.tsx`
 - [x] 9.6 The editor says what to do with an issued file whose key this device did not confirm. Verify: `UT useFileEncryptionKeys.test.tsx`, `UT Editor.test.tsx`; `texts.mjs`; locales
 - [x] 9.7 The tab reads its lists again at most every five seconds while entries are stored; the pass and the registration compare public keys by their bytes; the test that names who removes an own entry looks at every package. Verify: `UT OrganizationKeyRooms.test.tsx`, `UT recovery-key-coverage.test.ts`, `UT recovery-key.test.ts`, `UT room-file-access-tofu.test.ts`
-- [ ] 9.8 The mocks name the server commit they were last compared with, and the closing runs compare it with the server branch. Verify: the command of 5.3 prints nothing
+- [x] 9.8 The mocks name the server commit they were last compared with, and the closing runs compare it with the server branch. Verify: the command of 5.3 prints nothing
 - [ ] 9.9 The E2E specs of the recovery key once in Docker, then ask for the push
 
 ## Workflow follow-up

@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { observable, runInAction } from "mobx";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -52,6 +52,7 @@ vi.mock("SRC_DIR/store/useStore", () => ({ useStores: () => stores }));
 
 import ErrorGroupFooter from "../ErrorGroupFooter";
 import ErrorGroups from "../ErrorGroups";
+import { LEAVE_DURATION } from "../useLeavingRows";
 
 const file = (name: string, overrides: Partial<TUploadFile> = {}) =>
   ({
@@ -306,5 +307,59 @@ describe("ErrorGroupFooter", () => {
 
     expect(screen.queryByTestId("upload_error_retry_password")).toBeNull();
     expect(screen.getByTestId("upload_error_skip_password")).toBeEnabled();
+  });
+});
+
+describe("ErrorGroups after a password that did not help", () => {
+  it("shows the reason of the failure instead of a wrong password", () => {
+    renderGroups(
+      protectedFiles(1, {
+        error: "Network Error",
+        passwordInputVisible: true,
+        passwordTried: true,
+        passwordDraft: "secret",
+      }),
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Network Error");
+    expect(screen.queryByText("Common:IncorrectPassword")).toBeNull();
+    expect(screen.getByTestId("upload_error_password_submit")).toBeEnabled();
+  });
+});
+
+describe("ErrorGroups after one of four protected files is unlocked", () => {
+  it("collapses the link to the rest together with the unlocked file", () => {
+    vi.useFakeTimers();
+
+    try {
+      const [{ group, files }] = setStore(protectedFiles(4));
+      stores.uploadDataStore = observable(stores.uploadDataStore, undefined, {
+        deep: false,
+      });
+      render(<ErrorGroups />);
+
+      act(() =>
+        runInAction(() => {
+          files[0].error = undefined;
+          files[0].needPassword = false;
+          stores.uploadDataStore.uploadErrorGroups = [
+            { group, files: files.slice(1) },
+          ];
+        }),
+      );
+
+      const link = screen.getByTestId("upload_error_show_password");
+      expect(link.closest("[aria-hidden]")).not.toBeNull();
+      expect(screen.getAllByTestId("upload_error_file")).toHaveLength(4);
+
+      act(() => {
+        vi.advanceTimersByTime(LEAVE_DURATION);
+      });
+
+      expect(screen.queryByTestId("upload_error_show_password")).toBeNull();
+      expect(screen.getAllByTestId("upload_error_file")).toHaveLength(3);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

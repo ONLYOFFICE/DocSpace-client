@@ -40,22 +40,23 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Upload errors and retry** | | |
 | A failed file does not stop the rest; aggregate toast | `upload/UploadDataStore.chunks.test.ts:913, 992` | UNIT-CONFIRMED |
 | One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:338, 367, 392, 404` | UNIT-CONFIRMED |
-| Quota toast counts as the summary does, closes with the panel opened or cleared | `packages/client/src/components/panels/UploadPanel/__tests__/QuotaExceededToast.test.tsx:68`, `upload/UploadDataStore.errorGroups.test.ts:464` | UNIT-CONFIRMED |
-| Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 162, 211, 249` | UNIT-CONFIRMED |
-| Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:461, 563` | UNIT-CONFIRMED |
+| Quota toast counts as the summary does, closes with the panel opened or cleared | `packages/client/src/components/panels/UploadPanel/__tests__/QuotaExceededToast.test.tsx:68, 115`, `upload/UploadDataStore.errorGroups.test.ts:465, 525` | UNIT-CONFIRMED |
+| Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 163, 212, 250`; `upload/UploadDataStore.chunks.test.ts:1227, 1265` | UNIT-CONFIRMED |
+| Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:462, 565` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
 | **Failed files in the upload panel** | | |
 | Groups, their order, a retried file kept in its group, summary counts | `packages/client/src/store/uploadDataStore/__tests__/errorGroups.helpers.test.ts:46, 56, 65, 75, 81, 103, 129, 152, 164` | UNIT-CONFIRMED |
-| View on opening, group retry and skip, cancel during a retry, password check, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:93, 101, 109, 123, 145, 204, 233, 242, 254, 279, 306, 330, 343, 359, 371, 403, 418, 429, 452` | UNIT-CONFIRMED |
-| Cards and the page of one group: up to three files, link to the rest, reason, actions, retry in progress, typed and wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:133, 141, 154, 162, 176, 208, 223, 240, 255, 279, 293, 304` | UNIT-CONFIRMED |
-| A file over the size limit: own group, limit, no retry, the queue goes on | `upload/UploadDataStore.chunks.test.ts:1073`, `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:190` | UNIT-CONFIRMED |
-| Row of an accepted password leaves in its place, a skipped one at once | `packages/client/src/components/panels/UploadPanel/__tests__/useLeavingRows.test.ts:75, 87, 101, 110` | UNIT-CONFIRMED |
+| View on opening, group retry and skip, cancel during a retry, password check, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:94, 102, 110, 124, 146, 205, 234, 243, 255, 280, 307, 331, 344, 360, 372, 404, 419, 430, 453, 502` | UNIT-CONFIRMED |
+| Cards and the page of one group: up to three files, link to the rest, reason, actions, retry in progress, typed and wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:134, 142, 155, 163, 177, 209, 224, 241, 256, 280, 294, 305, 314, 331` | UNIT-CONFIRMED |
+| A file over the size limit: own group, limit, no retry, the queue goes on | `upload/UploadDataStore.chunks.test.ts:1073, 1291`, `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:191` | UNIT-CONFIRMED |
+| Row of an accepted password leaves in its place, a skipped one at once | `packages/client/src/components/panels/UploadPanel/__tests__/useLeavingRows.test.ts:75, 87, 101, 110, 122, 138` | UNIT-CONFIRMED |
 | Title of the panel during and after an upload | `packages/client/src/components/panels/UploadPanel/__tests__/UploadPanel.title.test.tsx:91` | UNIT-CONFIRMED |
-| Hint of the progress button counts the files failed at that moment, retried ones left out | `upload/UploadDataStore.errorGroups.test.ts:161, 181`; `upload/UploadDataStore.conversionLoop.test.ts:205` | UNIT-CONFIRMED | the upload is over | `packages/client/src/store/__tests__/PrimaryProgressDataStore.label.test.ts:70, 74, 81, 93, 104` | UNIT-CONFIRMED |
+| Hint of the progress button counts the files failed at that moment, retried ones left out | `upload/UploadDataStore.errorGroups.test.ts:162, 182, 488`; `upload/UploadDataStore.conversionLoop.test.ts:205` | UNIT-CONFIRMED |
+| No percent in the hint of the progress button once the upload is over | `packages/client/src/store/__tests__/PrimaryProgressDataStore.label.test.ts:70, 74, 81, 93, 104` | UNIT-CONFIRMED |
 | Back button and the counting toast over the open list | `packages/client/src/components/panels/UploadPanel/index.js` | CODE-ONLY |
 | **Conversion offered on upload** | | |
 | Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 214, 240` | UNIT-CONFIRMED |
-| Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:378-586`; `upload/UploadDataStore.retry.test.ts:368, 633` | UNIT-CONFIRMED |
+| Progress shown, retry of a failed or protected conversion | `upload/UploadDataStore.conversion.test.ts:378-587`; `upload/UploadDataStore.retry.test.ts:369, 635` | UNIT-CONFIRMED |
 | **What the conversion question names** | | |
 | The files to convert listed by type with the format each becomes, a type of several folded; the other files keep their formats | `packages/client/src/components/dialogs/ConvertDialog/__tests__/ConversionFileList.test.tsx:62, 84, 92, 105`; `upload/UploadDataStore.conversion.test.ts:192`; `packages/client/src/components/dialogs/ConvertDialog/index.js` (the panel and its texts) | UNIT-CONFIRMED |
 | **What the conversion question offers** | | |

@@ -148,12 +148,18 @@ the groups and one toast.
 #### Scenario: Upload cancelled during a retry
 
 - **WHEN** the user cancels the upload while failed files are being retried
-- **THEN** the retry stops and those files return to their groups with the errors they had before it
+- **THEN** the retry stops, also for the files that only wait to be finalized, and those files return to their groups with
+  the errors they had before it
 
 #### Scenario: Password being checked
 
 - **WHEN** the user sends the password of a protected file
 - **THEN** the summary and the header stay as they are, and only a right password adds the file to the uploaded ones
+
+#### Scenario: Conversion failed for another reason
+
+- **WHEN** the check of a password ends with an error that is not about the password
+- **THEN** the file stays in its group with the typed password and that error, not with "Incorrect password"
 
 #### Scenario: Password accepted
 

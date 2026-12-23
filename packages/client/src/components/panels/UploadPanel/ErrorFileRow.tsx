@@ -49,6 +49,7 @@ import { getConvertedQuota } from "@docspace/shared/utils/common";
 import CloseSvgUrl from "PUBLIC_DIR/images/icons/16/cross.react.svg?url";
 
 import type { TUploadFile } from "SRC_DIR/store/UploadDataStore";
+import { isPasswordError } from "SRC_DIR/store/uploadDataStore/errorGroups.helpers";
 import type { TUploadErrorGroup } from "SRC_DIR/store/uploadDataStore/errorGroups.helpers";
 import { useStores } from "SRC_DIR/store/useStore";
 
@@ -68,7 +69,9 @@ const PasswordForm = observer(({ item }: { item: TUploadFile }) => {
 
   const password = item.passwordDraft ?? "";
   const isChecking = !item.error;
-  const isWrong = !isChecking && !!item.passwordTried;
+  const isWrong = !!item.passwordTried && isPasswordError(item.error);
+  const failure = item.passwordTried && !isWrong ? item.error : "";
+  const message = isWrong ? t("Common:IncorrectPassword") : failure;
 
   useEffect(() => {
     if (isWrong) inputRef.current?.focus({ preventScroll: true });
@@ -104,14 +107,16 @@ const PasswordForm = observer(({ item }: { item: TUploadFile }) => {
           testId="upload_error_password_submit"
         />
       </div>
-      {isWrong ? (
+      {message ? (
         <Text
           className={styles.passwordError}
           fontSize="12px"
           lineHeight="16px"
           role="alert"
+          title={message}
+          truncate
         >
-          {t("Common:IncorrectPassword")}
+          {message}
         </Text>
       ) : null}
     </div>

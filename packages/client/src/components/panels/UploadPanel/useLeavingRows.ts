@@ -42,6 +42,7 @@ import type { TUploadErrorGroupFiles } from "SRC_DIR/store/uploadDataStore/error
 export type TErrorRow = {
   file: TUploadFile;
   isLeaving: boolean;
+  isEntering: boolean;
 };
 
 type TLeavingFile = {
@@ -54,15 +55,27 @@ export const LEAVE_DURATION = 200;
 const getKey = (files: TUploadFile[]) =>
   files.map(({ uniqueId }) => uniqueId).join();
 
-const getRows = (files: TUploadFile[], leaving: TLeavingFile[]) => {
-  const rows: TErrorRow[] = files.map((file) => ({ file, isLeaving: false }));
+const getRows = (
+  files: TUploadFile[],
+  leaving: TLeavingFile[],
+  entering: string[],
+) => {
+  const rows: TErrorRow[] = files.map((file) => ({
+    file,
+    isLeaving: false,
+    isEntering: entering.includes(file.uniqueId),
+  }));
 
   leaving.forEach(({ file, previousId }) => {
     const previousIndex = rows.findIndex(
       (row) => row.file.uniqueId === previousId,
     );
 
-    rows.splice(previousIndex + 1, 0, { file, isLeaving: true });
+    rows.splice(previousIndex + 1, 0, {
+      file,
+      isLeaving: true,
+      isEntering: false,
+    });
   });
 
   return rows;
@@ -78,34 +91,47 @@ const getLeaving = (rows: TErrorRow[], files: TUploadFile[]) => {
   );
 };
 
+const getEntering = (files: TUploadFile[], previous: TErrorRow[]) => {
+  const settled = new Set(
+    previous
+      .filter(({ isEntering }) => !isEntering)
+      .map(({ file }) => file.uniqueId),
+  );
+
+  return files
+    .map(({ uniqueId }) => uniqueId)
+    .filter((uniqueId) => !settled.has(uniqueId));
+};
+
 export const useLeavingRows = ({ group, files }: TUploadErrorGroupFiles) => {
   const key = getKey(files);
   const [state, setState] = useState({
     key,
     files,
     leaving: new Array<TLeavingFile>(),
+    entering: new Array<string>(),
   });
 
-  let { leaving } = state;
+  let { leaving, entering } = state;
 
   if (state.key !== key) {
-    leaving =
-      group === "password"
-        ? getLeaving(getRows(state.files, leaving), files)
-        : [];
-    setState({ key, files, leaving });
+    const previous = getRows(state.files, leaving, entering);
+
+    leaving = group === "password" ? getLeaving(previous, files) : [];
+    entering = leaving.length > 0 ? getEntering(files, previous) : [];
+    setState({ key, files, leaving, entering });
   }
 
   useEffect(() => {
     if (leaving.length === 0) return;
 
     const timer = setTimeout(
-      () => setState((current) => ({ ...current, leaving: [] })),
+      () => setState((current) => ({ ...current, leaving: [], entering: [] })),
       LEAVE_DURATION,
     );
 
     return () => clearTimeout(timer);
   }, [leaving]);
 
-  return getRows(files, leaving);
+  return getRows(files, leaving, entering);
 };

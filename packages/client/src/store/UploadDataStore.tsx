@@ -204,6 +204,7 @@ export type TUploadChunk = {
 export type TChunkData = {
   operationId: string;
   file: TUploadBrowserFile;
+  attempt?: number;
   fileSize?: number;
   indexOfFile: number;
   path: number[];

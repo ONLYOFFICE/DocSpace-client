@@ -46,6 +46,7 @@ import {
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
   convertFile,
+  finalizeUploadSession,
   getFileConversationProgress,
   startUploadSession,
 } from "@docspace/shared/api/files";
@@ -475,5 +476,62 @@ describe("UploadDataStore finish toast", () => {
     else store.clearUploadData();
 
     expect(asMock(toastr.dismiss).mock.calls).toEqual([["quota-toast"]]);
+  });
+});
+
+describe("UploadDataStore retry of a finished upload", () => {
+  const unfinalized = (uniqueId: string) => ({
+    ...failed(uniqueId),
+    pendingFinalize: { sessionId: `session-${uniqueId}`, path: [1] },
+  });
+
+  it("keeps counting the failed files that are not retried", async () => {
+    const { store, setProgress } = createStore([
+      quota("q1"),
+      failed("f1"),
+      failed("f2"),
+    ]);
+
+    await store.retryUploadErrors(t, "failed");
+
+    expect(setProgress).toHaveBeenLastCalledWith(
+      expect.objectContaining({ completed: false, alert: true, errorCount: 1 }),
+    );
+  });
+
+  it("finalizes no more files once everything is cancelled", async () => {
+    const { store } = createStore([
+      { ...unfinalized("a"), cancel: true },
+      { ...unfinalized("b"), cancel: true },
+    ]);
+    let answer: ((value: unknown) => void) | undefined;
+    asMock(finalizeUploadSession).mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+
+    const retry = store.retryUploadErrors(t, "failed");
+    await vi.waitFor(() => expect(answer).toBeDefined());
+    store.cancelUpload();
+    answer?.({ uploaded: false });
+    await retry;
+
+    expect(asMock(finalizeUploadSession).mock.calls).toHaveLength(1);
+    expect(store.files[1]).toMatchObject({ error: "Server error", cancel: true });
+  });
+
+  it("closes the previous quota toast before it shows a new one", () => {
+    asMock(toastr.error)
+      .mockReturnValueOnce("first-toast")
+      .mockReturnValueOnce("second-toast");
+    const { store } = createStore([quota("q1")]);
+
+    store.finishUploadFiles(t);
+    store.uploadedFilesHistory[0].errorShown = false;
+    store.finishUploadFiles(t);
+
+    expect(asMock(toastr.dismiss).mock.calls).toEqual([["first-toast"]]);
   });
 });

@@ -110,3 +110,27 @@ describe("QuotaExceededToast", () => {
     expect(lastValues()).toEqual({ uploaded: 2, total: 3 });
   });
 });
+
+describe("QuotaExceededToast link", () => {
+  it("opens the panel from the second tag of the text, view details", () => {
+    const setUploadPanelVisible = vi.fn();
+    render(
+      <QuotaExceededToast
+        t={t}
+        uploadDataStore={
+          {
+            uploadedFilesHistory: [],
+            uploadSummary: { uploaded: 0 },
+            setUploadPanelVisible,
+          } as unknown as UploadDataStore
+        }
+      />,
+    );
+
+    const [count, details] = trans.mock.lastCall?.[0].components ?? [];
+    expect(count.props.onClick).toBeUndefined();
+    details.props.onClick();
+
+    expect(setUploadPanelVisible).toHaveBeenCalledWith(true);
+  });
+});

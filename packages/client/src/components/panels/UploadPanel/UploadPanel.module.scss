@@ -131,10 +131,25 @@
     grid-template-rows 180ms ease,
     margin-bottom 180ms ease,
     opacity 180ms ease;
+}
 
+.enteringCardRow {
+  animation: entering-card-row 180ms ease;
+}
+
+.leavingCardRow,
+.enteringCardRow {
   > * {
     min-height: 0;
     overflow: hidden;
+  }
+}
+
+@keyframes entering-card-row {
+  from {
+    grid-template-rows: 0fr;
+    margin-bottom: -4px;
+    opacity: 0;
   }
 }
 
@@ -146,7 +161,8 @@
 }
 
 .more {
-  align-self: flex-start;
+  display: block;
+  width: fit-content;
   padding-block: 8px 4px;
 }
 
@@ -183,6 +199,10 @@
   .leavingCardRow,
   .movingRow {
     transition: none;
+  }
+
+  .enteringCardRow {
+    animation: none;
   }
 }
 

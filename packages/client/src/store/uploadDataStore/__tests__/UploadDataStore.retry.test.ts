@@ -151,6 +151,7 @@ describe("UploadDataStore.retryUploadFiles", () => {
       percent: 0,
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      errorCount: 0,
       canceled: false,
       showPanel: store.setUploadPanelVisible,
     });
@@ -549,6 +550,7 @@ describe("UploadDataStore.retryQuotaFailedFiles", () => {
       percent: expect.closeTo(100 / 3),
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      errorCount: 0,
       canceled: false,
       showPanel: store.setUploadPanelVisible,
     });

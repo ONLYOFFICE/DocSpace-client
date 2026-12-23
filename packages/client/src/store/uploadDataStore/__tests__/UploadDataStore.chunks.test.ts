@@ -753,7 +753,7 @@ describe("UploadDataStore.uploadFileChunks — failed chunk", () => {
       42,
       true,
     );
-    const settled = expect(done).rejects.toThrow("timeout of 30000ms exceeded");
+    const settled = expect(done).resolves.toBeUndefined();
 
     await vi.waitFor(() => expect(failFinalize).toBeDefined());
 
@@ -1218,5 +1218,109 @@ describe("UploadDataStore.parallelUploading — semaphore", () => {
     ]);
 
     expect(store.currentUploadNumber).toBe(-2);
+  });
+});
+
+describe("UploadDataStore queue after a cancel and a retry", () => {
+  const stored = { uploaded: true, id: 501, file: { id: 501, folderId: 1 } };
+
+  it.each([
+    ["a finalize", 1, "finalizeUploadSession"],
+    ["a chunk of a third-party folder", "sbox-1", "uploadChunkSequential"],
+  ] as const)(
+    "ignores the answer to %s of the attempt before the retry",
+    async (_, folderId, request) => {
+      const { store } = createTestUploadDataStore();
+      const checkChunkUpload = vi.fn();
+      store.checkChunkUpload = checkChunkUpload;
+      const browserFile = makeBrowserFile("a.docx", 100);
+      const row = makeUploadFile({ uniqueId: "a", file: browserFile });
+      store.files = [row];
+      store.uploadedFilesHistory = [{ ...row }];
+      store.uploaded = false;
+
+      vi.mocked(filesApi.uploadChunkParallel).mockResolvedValue(
+        { uploaded: false } as never,
+      );
+      let answer: ((value: unknown) => void) | undefined;
+      vi.mocked(filesApi[request]).mockImplementation(
+        () => new Promise((resolve) => (answer = resolve)) as never,
+      );
+
+      const upload = store.uploadFileChunks(
+        "old", folderId, [new FormData()], 100, 0, browserFile, [1], t, "old",
+        folderId, true,
+      );
+      await vi.waitFor(() => expect(answer).toBeDefined());
+      checkChunkUpload.mockClear();
+
+      store.files = [{ ...store.files[0], cancel: false, attempt: 1 }];
+      answer?.(stored);
+      await Promise.race([upload, new Promise((r) => setTimeout(r, 20))]);
+
+      expect(checkChunkUpload).not.toHaveBeenCalled();
+    },
+  );
+
+  it("starts the next retried file, not a cancelled one before it", async () => {
+    const { store } = createTestUploadDataStore();
+    const files = [
+      { uniqueId: "failing" },
+      { uniqueId: "cancelled", cancel: true },
+      { uniqueId: "waiting" },
+    ].map((f) =>
+      makeUploadFile({ ...f, file: makeBrowserFile(`${f.uniqueId}.docx`, 10) }),
+    );
+    store.files = files;
+    store.uploadedFilesHistory = files.map((f) => ({ ...f }));
+    store.uploaded = false;
+    vi.mocked(filesApi.startUploadSession)
+      .mockRejectedValueOnce(new Error("boom"))
+      .mockReturnValue(new Promise(() => {}));
+
+    void store.startSessionFunc(0, t);
+
+    await vi.waitFor(() =>
+      expect(filesApi.startUploadSession).toHaveBeenCalledTimes(2),
+    );
+    expect(vi.mocked(filesApi.startUploadSession).mock.calls[1][1]).toBe(
+      "waiting.docx",
+    );
+  });
+
+  it("sorts the queued files by the size limit when the storage is full", async () => {
+    const { store } = createTestUploadDataStore({
+      currentQuotaStore: { maxFileSizeByQuota: 2048 },
+    });
+    const files = [1024, 4096, 512].map((size, i) =>
+      makeUploadFile({
+        uniqueId: `s-${i}`,
+        file: makeBrowserFile(`s-${i}.docx`, size),
+      }),
+    );
+    store.files = files;
+    store.uploadedFilesHistory = files.map((f) => ({ ...f }));
+    store.uploaded = false;
+    vi.mocked(filesApi.startUploadSession).mockRejectedValue({
+      response: {
+        status: 402,
+        data: {
+          error: {
+            message: "The maximum file size is exceeded.",
+            type: "ASC.Core.Tenants.TenantQuotaException",
+          },
+        },
+      },
+    });
+
+    await store.startSessionFunc(0, t);
+
+    [store.files, store.uploadedFilesHistory].forEach((list) =>
+      expect(list.map((f) => [!!f.isQuotaError, !!f.isTooLarge])).toEqual([
+        [true, false],
+        [false, true],
+        [true, false],
+      ]),
+    );
   });
 });

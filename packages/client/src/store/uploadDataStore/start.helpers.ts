@@ -67,7 +67,7 @@ import { releaseUploadAutoLockSuspension, removeDuplicate } from "./helpers";
 import type { TUploadBrowserFile, TUploadFile, TUploadTarget } from "./helpers";
 import { withItemUploadContext } from "./target.helpers";
 import {
-  countUploadErrors,
+  getUploadAlert,
   getUploadErrorGroup,
   isConversionFailure,
   rememberFailure,
@@ -75,6 +75,7 @@ import {
 } from "./errorGroups.helpers";
 import type { TUploadErrorGroup } from "./errorGroups.helpers";
 import {
+  findNextFileIndex,
   finishUploadIfSettled,
   retryFinalizeImpl,
 } from "./chunkUpload.helpers";
@@ -156,7 +157,7 @@ export function cancelCurrentUploadImpl(
     self.currentUploadNumber -= 1;
     self.uploadedFilesHistory = uploadedFilesHistory;
     self.percent = newPercent;
-    const nextFileIndex = self.files.findIndex((f) => !f.inAction);
+    const nextFileIndex = findNextFileIndex(self);
 
     if (nextFileIndex !== -1) {
       self.startSessionFunc(nextFileIndex, t);
@@ -692,15 +693,11 @@ const resetFailedFile = (file: TUploadFile) => {
   file.attempt = (file.attempt ?? 0) + 1;
 };
 
-const reportRemainingErrors = (self: UploadDataStore) => {
-  const errorCount = countUploadErrors(self.uploadedFilesHistory);
-
+const reportRemainingErrors = (self: UploadDataStore) =>
   self.primaryProgressDataStore.setPrimaryProgressBarData({
     operation: OPERATIONS_NAME.upload,
-    alert: errorCount > 0,
-    errorCount,
+    ...getUploadAlert(self.uploadedFilesHistory),
   });
-};
 
 export async function retryUploadFilesImpl(
   self: UploadDataStore,
@@ -748,7 +745,7 @@ export async function retryUploadFilesImpl(
       completed: false,
       percent: self.percent,
       operation: OPERATIONS_NAME.upload,
-      alert: false,
+      ...getUploadAlert(self.uploadedFilesHistory),
       canceled: false,
       showPanel: self.setUploadPanelVisible,
     };
@@ -799,6 +796,13 @@ export async function retryUploadErrorsImpl(
   });
 
   const toUpload = self.files.filter((f) => ids.has(f.uniqueId));
+  const toFinalize = toUpload.filter((f) => f.pendingFinalize);
+
+  runInAction(() => {
+    toFinalize.forEach((f) => {
+      f.cancel = false;
+    });
+  });
 
   await retryFilesTogether(
     self,
@@ -806,8 +810,10 @@ export async function retryUploadErrorsImpl(
     t,
   );
 
-  for (const { uniqueId } of toUpload.filter((f) => f.pendingFinalize)) {
-    await self.retryUploadFiles(t, uniqueId);
+  for (const { uniqueId } of toFinalize) {
+    const row = self.files.find((f) => f.uniqueId === uniqueId);
+
+    if (row && !row.cancel) await self.retryUploadFiles(t, uniqueId);
   }
 }
 
@@ -845,12 +851,9 @@ export function skipUploadErrorsImpl(
     return;
   }
 
-  const errorCount = countUploadErrors(self.uploadedFilesHistory);
-
   self.primaryProgressDataStore.setPrimaryProgressBarData({
     operation: OPERATIONS_NAME.upload,
-    alert: errorCount > 0,
-    errorCount,
+    ...getUploadAlert(self.uploadedFilesHistory),
     ...(isFinished && { completed: true }),
   });
 }
@@ -892,7 +895,7 @@ async function retryFilesTogether(
       completed: false,
       percent: self.percent,
       operation: OPERATIONS_NAME.upload,
-      alert: false,
+      ...getUploadAlert(self.uploadedFilesHistory),
       canceled: false,
       showPanel: self.setUploadPanelVisible,
     });

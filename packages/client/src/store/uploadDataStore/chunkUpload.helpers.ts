@@ -79,6 +79,9 @@ import type {
   TUploadChunk,
 } from "../UploadDataStore";
 
+export const findNextFileIndex = (self: UploadDataStore) =>
+  self.files.findIndex((f) => !f.inAction && !f.cancel);
+
 export function parallelUploadingImpl(
   self: UploadDataStore,
   notUploadedFiles: TUploadFile[],
@@ -155,7 +158,7 @@ export function checkChunkUploadImpl(
 
       self.currentUploadNumber -= 1;
 
-      const nextFileIndex = self.files.findIndex((f) => !f.inAction);
+      const nextFileIndex = findNextFileIndex(self);
 
       if (nextFileIndex !== -1) {
         self.startSessionFunc(nextFileIndex, t, createNewIfExist);
@@ -220,6 +223,22 @@ export function checkChunkUploadImpl(
   return resolve();
 }
 
+const isAttemptReplaced = (
+  self: UploadDataStore,
+  file: TUploadBrowserFile,
+  attempt?: number,
+) => self.files.find((f) => f.file === file)?.attempt !== attempt;
+
+const isAttemptStopped = (
+  self: UploadDataStore,
+  file: TUploadBrowserFile,
+  attempt?: number,
+) => {
+  const row = self.files.find((f) => f.file === file);
+
+  return self.uploaded || !row || !!row.cancel || row.attempt !== attempt;
+};
+
 export async function asyncUploadImpl(
   self: UploadDataStore,
   t: TTranslation,
@@ -228,12 +247,9 @@ export async function asyncUploadImpl(
   reject: (reason?: unknown) => void,
   createNewIfExist?: boolean,
 ) {
-  const { operationId, file, indexOfFile, path, length } = chunkData;
+  const { operationId, file, attempt, indexOfFile, path, length } = chunkData;
 
-  const isUploadStopped = () =>
-    self.uploaded ||
-    !self.files.some((f) => f.file === file) ||
-    self.files[indexOfFile]?.cancel;
+  const isUploadStopped = () => isAttemptStopped(self, file, attempt);
 
   if (isUploadStopped()) {
     return resolve();
@@ -310,7 +326,7 @@ export async function asyncUploadImpl(
           // belong to a new file that has not been sent yet.
           const rowIndex = self.files.findIndex((f) => f.file === file);
           const row = self.files[rowIndex];
-          if (!row) return resolve();
+          if (!row || row.attempt !== attempt) return resolve();
 
           if (row.cancel) {
             if (finalizeRes?.uploaded) {
@@ -347,11 +363,13 @@ export async function asyncUploadImpl(
 function markPendingFinalize(
   self: UploadDataStore,
   file: TUploadBrowserFile,
+  attempt: number | undefined,
   pendingFinalize: TPendingFinalize,
 ) {
   runInAction(() => {
     const row = self.files.find((f) => f.file === file);
-    if (row && !row.cancel) row.pendingFinalize = pendingFinalize;
+    if (row && !row.cancel && row.attempt === attempt)
+      row.pendingFinalize = pendingFinalize;
   });
 }
 
@@ -372,6 +390,7 @@ export async function retryFinalizeImpl(
 
   const startedRow = self.files[findRowIndex()];
   if (!startedRow) return;
+  const { attempt } = startedRow;
 
   runInAction(() => {
     startedRow.inAction = true;
@@ -416,7 +435,7 @@ export async function retryFinalizeImpl(
   } catch (error) {
     const indexOfFile = findRowIndex();
     const row = self.files[indexOfFile];
-    if (!row || row.cancel) return;
+    if (!row || row.cancel || row.attempt !== attempt) return;
 
     if (isUploadSessionGone(error)) {
       runInAction(() => {
@@ -450,6 +469,7 @@ export async function uploadFileChunksImpl(
 ) {
   const { uploadThreadCount } = self.filesSettingsStore;
   const length = requestsDataArray.length;
+  const { attempt } = self.files[indexOfFile];
 
   const isThirdPartyFolder = typeof toFolderId === "string";
   if (!isThirdPartyFolder) {
@@ -493,7 +513,7 @@ export async function uploadFileChunksImpl(
       while (i !== 0) {
         self.asyncUpload(
           t,
-          { operationId, file, fileSize, indexOfFile, path, length },
+          { operationId, file, attempt, fileSize, indexOfFile, path, length },
           resolve,
           reject,
           createNewIfExist,
@@ -508,7 +528,7 @@ export async function uploadFileChunksImpl(
       controller.abort();
       const sentChunks = self.asyncUploadObj[operationId]?.chunksArray;
       if (sentChunks?.every((x) => x.isFinalize || x.isFinished)) {
-        markPendingFinalize(self, file, { sessionId, path });
+        markPendingFinalize(self, file, attempt, { sessionId, path });
       }
       throw error;
     } finally {
@@ -516,19 +536,15 @@ export async function uploadFileChunksImpl(
     }
   } else {
     for (let index = 0; index < length; index++) {
-      if (
-        self.uploaded ||
-        !self.files.some((f) => f.file === file) ||
-        self.files[indexOfFile].cancel
-      ) {
-        return Promise.resolve();
-      }
+      if (isAttemptStopped(self, file, attempt)) return Promise.resolve();
 
       const res = await uploadChunkSequential(
         folderId,
         sessionId,
         requestsDataArray[index],
       );
+      if (isAttemptReplaced(self, file, attempt)) return Promise.resolve();
+
       const resolve = (r?: unknown) => Promise.resolve(r);
 
       self.checkChunkUpload({
@@ -632,7 +648,7 @@ export function failUploadItem(
     errorCount: countUploadErrors(self.uploadedFilesHistory),
   });
   self.currentUploadNumber -= 1;
-  const nextFileIndex = self.files.findIndex((f) => !f.inAction);
+  const nextFileIndex = findNextFileIndex(self);
   if (nextFileIndex !== -1) {
     self.startSessionFunc(nextFileIndex, t, createNewIfExist);
   } else {
@@ -892,15 +908,20 @@ function failUploadSession(
         )
           return;
 
+        const isQueuedTooLarge = isOverFileSizeLimit(self, queued.file.size);
+
         self.files[idx].error = errorMessage;
-        self.files[idx].isQuotaError = true;
+        self.files[idx].isQuotaError = !isQueuedTooLarge;
+        self.files[idx].isTooLarge = isQueuedTooLarge;
         self.files[idx].inAction = true;
         const historyIndex = self.uploadedFilesHistory.findIndex(
           (h) => h.uniqueId === queued.uniqueId,
         );
         if (historyIndex > -1) {
           self.uploadedFilesHistory[historyIndex].error = errorMessage;
-          self.uploadedFilesHistory[historyIndex].isQuotaError = true;
+          self.uploadedFilesHistory[historyIndex].isQuotaError =
+            !isQueuedTooLarge;
+          self.uploadedFilesHistory[historyIndex].isTooLarge = isQueuedTooLarge;
         }
       });
     }
@@ -930,7 +951,7 @@ function failUploadSession(
   self.currentUploadNumber -= 1;
 
   if (!self.quotaErrorRaised) {
-    const nextFileIndex = self.files.findIndex((f) => !f.inAction);
+    const nextFileIndex = findNextFileIndex(self);
 
     if (nextFileIndex !== -1) {
       self.startSessionFunc(nextFileIndex, t, createNewIfExist);

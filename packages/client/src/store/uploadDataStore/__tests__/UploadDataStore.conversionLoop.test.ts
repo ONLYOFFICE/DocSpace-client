@@ -239,7 +239,7 @@ describe("UploadDataStore.startConversion — entry/exit branches", () => {
   });
 
   it("a poller rejection stamps the message on the file and stops polling that file", async () => {
-    const { store } = createTestUploadDataStore();
+    const { store, fakes } = createTestUploadDataStore();
     replaceAction(store, "finishUploadFiles");
 
     const entry = makeUploadFile({
@@ -266,6 +266,9 @@ describe("UploadDataStore.startConversion — entry/exit branches", () => {
     expect(store.files[0].error).toBe("poller down");
     expect(store.files[0].inConversion).toBe(false);
     expect(store.uploadedFilesHistory[0].error).toBe("poller down");
+    expect(progressCalls(fakes)).toContainEqual([
+      { operation: OPERATIONS_NAME.upload, alert: true, errorCount: 1 },
+    ]);
     expect(filesApi.getFileConversationProgress).toHaveBeenCalledTimes(1);
   });
 

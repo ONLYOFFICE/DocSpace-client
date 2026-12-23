@@ -117,3 +117,30 @@ describe("useLeavingRows", () => {
     expect(view(result.current)).toEqual(["b"]);
   });
 });
+
+describe("useLeavingRows with a file that takes the free place", () => {
+  it("marks the new file as entering until the accepted one has left", () => {
+    const [a, b, c, d] = ["a", "b", "c", "d"].map(file);
+    const { result, rerender } = renderRows([a, b, c]);
+    const entering = () =>
+      result.current
+        .filter(({ isEntering }) => isEntering)
+        .map((row) => row.file.uniqueId);
+
+    accept(a);
+    rerender([b, c, d]);
+    expect(entering()).toEqual(["d"]);
+
+    act(() => vi.advanceTimersByTime(LEAVE_DURATION));
+    expect(entering()).toEqual([]);
+  });
+
+  it("does not animate a file that takes the place of a skipped one", () => {
+    const [a, b, c] = ["a", "b", "c"].map(file);
+    const { result, rerender } = renderRows([a, b]);
+
+    rerender([b, c]);
+
+    expect(result.current.some(({ isEntering }) => isEntering)).toBe(false);
+  });
+});

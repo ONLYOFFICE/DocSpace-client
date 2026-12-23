@@ -180,6 +180,7 @@ export function showFinishUploadToastrImpl(
   const hasQuotaError = filesWithErrors.some((f) => f.isQuotaError);
 
   if (hasQuotaError) {
+    self.closeQuotaToast();
     self.quotaToastId = toastr.error(
       <QuotaExceededToast t={t} uploadDataStore={self} />,
       null,

@@ -93,6 +93,15 @@ export const getUploadErrorGroup = (
 export const countUploadErrors = (history: TUploadFile[]) =>
   history.filter((file) => file.error).length;
 
+export const getUploadAlert = (history: TUploadFile[]) => {
+  const errorCount = countUploadErrors(history);
+
+  return { alert: errorCount > 0, errorCount };
+};
+
+export const isPasswordError = (error?: string | null) =>
+  !!error && error.indexOf("password") !== -1;
+
 export const isConversionFailure = (file: TUploadFile) =>
   file.action === "convert" || file.action === "converted";
 

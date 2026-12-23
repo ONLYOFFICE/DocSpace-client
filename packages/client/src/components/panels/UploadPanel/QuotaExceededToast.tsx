@@ -62,6 +62,7 @@ const QuotaExceededToast = observer(
           total: uploadedFilesHistory.length,
         }}
         components={[
+          <span key="count" />,
           <Link
             key="a"
             tag="a"

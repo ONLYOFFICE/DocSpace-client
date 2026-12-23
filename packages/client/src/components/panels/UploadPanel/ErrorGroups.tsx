@@ -136,6 +136,9 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
   const visibleFiles =
     isLong && !isPassword ? [] : files.slice(0, VISIBLE_FILES_COUNT);
   const rows = useLeavingRows({ group, files: visibleFiles });
+  const hiddenCount = files.length - VISIBLE_FILES_COUNT;
+  const withMoreLink =
+    isPassword && (isLong || (hiddenCount === 0 && rows.some((r) => r.isLeaving)));
   const withDescription =
     description && !(group === "failed" && visibleFiles.length > 0);
 
@@ -179,11 +182,12 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
         </Text>
       ) : null}
 
-      {rows.map(({ file, isLeaving }) => (
+      {rows.map(({ file, isLeaving, isEntering }) => (
         <div
           key={file.uniqueId}
           className={classNames(styles.cardRow, {
             [styles.leavingCardRow]: isLeaving,
+            [styles.enteringCardRow]: isEntering,
           })}
           aria-hidden={isLeaving || undefined}
         >
@@ -191,18 +195,27 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
         </div>
       ))}
 
-      {isLong && isPassword ? (
-        <Link
-          type={LinkType.action}
-          color="accent"
-          fontSize="13px"
-          fontWeight={600}
-          className={styles.more}
-          dataTestId={`upload_error_show_${group}`}
-          onClick={() => setUploadPanelView(group)}
+      {withMoreLink ? (
+        <div
+          className={classNames(styles.cardRow, {
+            [styles.leavingCardRow]: !isLong,
+          })}
+          aria-hidden={!isLong || undefined}
         >
-          {t("AndMoreFiles", { count: files.length - VISIBLE_FILES_COUNT })}
-        </Link>
+          <div>
+            <Link
+              type={LinkType.action}
+              color="accent"
+              fontSize="13px"
+              fontWeight={600}
+              className={styles.more}
+              dataTestId={`upload_error_show_${group}`}
+              onClick={() => setUploadPanelView(group)}
+            >
+              {t("AndMoreFiles", { count: Math.max(hiddenCount, 1) })}
+            </Link>
+          </div>
+        </div>
       ) : null}
 
       <div className={styles.groupActions}>

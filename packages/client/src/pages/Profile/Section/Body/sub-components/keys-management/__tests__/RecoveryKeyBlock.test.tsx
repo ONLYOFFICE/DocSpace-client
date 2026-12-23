@@ -165,6 +165,7 @@ describe("Keys management shows the recovery key of the organization", () => {
 
     expect(screen.getByText("Common:RecoveryKeyBlockTitle")).toBeVisible();
     expect(screen.getByText("Common:RecoveryKeyBlockText")).toBeVisible();
+    expect(screen.getByText("Common:RecoveryKeyBlockLimits")).toBeVisible();
     const groups = screen
       .getAllByTestId("key_fingerprint_group")
       .map((group) => group.textContent);

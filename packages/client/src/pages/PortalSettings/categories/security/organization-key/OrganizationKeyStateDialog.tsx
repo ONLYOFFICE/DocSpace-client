@@ -141,6 +141,9 @@ export const OrganizationKeyStateDialog = ({
       }}
       onClose={onClose}
     >
+      {action === "disable" ? (
+        <Text as="p">{t("Common:OrganizationKeyDisableLimits")}</Text>
+      ) : null}
       {action === "deleteFormer" && formerKeyFiles ? (
         <Text as="p" dataTestId="organization_key_former_delete_left">
           {t("Common:OrganizationKeyFormerDeleteLeft", { count: formerKeyFiles })}

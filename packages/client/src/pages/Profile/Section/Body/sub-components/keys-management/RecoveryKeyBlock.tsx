@@ -80,6 +80,9 @@ export const RecoveryKeyBlock = ({ fingerprint, createdOn }: RecoveryKeyBlockPro
         <Text as="p" className={styles.recoveryText}>
           {t("Common:RecoveryKeyBlockText")}
         </Text>
+        <Text as="p" className={styles.recoveryText}>
+          {t("Common:RecoveryKeyBlockLimits")}
+        </Text>
       </div>
       <Text fontSize="13px" lineHeight="20px" className={styles.detailsLabel}>
         {t("Common:RecoveryKeyFingerprint")}

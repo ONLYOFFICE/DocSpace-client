@@ -149,6 +149,23 @@ describe("A recovery administrator disables the organization key", () => {
     ).toBeInTheDocument();
   });
 
+  it("Dialog opened", async () => {
+    renderTab(ACTIVE);
+    await userEvent.click(screen.getByTestId("organization_key_disable"));
+
+    const limits = screen.getByText("Common:OrganizationKeyDisableLimits");
+    const password = screen.getByLabelText("Common:Password");
+    expect(limits.compareDocumentPosition(password)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it("Other dialogs of the key", async () => {
+    renderTab(DISABLED);
+    await userEvent.click(screen.getByTestId("organization_key_enable"));
+
+    expect(dialog()).toBeInTheDocument();
+    expect(screen.queryByText("Common:OrganizationKeyDisableLimits")).toBeNull();
+  });
+
   it("Not offered while the key is disabled", () => {
     renderTab(DISABLED);
     expect(button("OrganizationKeyDisable")).toBeNull();

@@ -41,6 +41,8 @@ animate, so the accusative is «Активировать ИИ-агентов и 
 - `zh-CN`: "AI agent" is «AI 智能体», never «AI 代理».
 - `ru`: "AI agent" is «ИИ-агент» and "AI Search" is «ИИ-поиск». Use the prefix form,
   never «агент ИИ» or «поиск с ИИ».
+- `tr`: "agent" is «ajan» and "AI agent" is «AI ajanı», never «aracı», «temsilci» or
+  «acente».
 
 ## Full admin
 

@@ -196,6 +196,7 @@ const optionsWithFilesSettings = (
   viewer: TViewer,
   filesSettingsStore: unknown,
   isMySelf = false,
+  isPrivateRoomsSectionAvailable = true,
 ) => {
   const userStore = { user: { id: "me", ...viewer } };
   const store = new UsersStore(
@@ -214,7 +215,7 @@ const optionsWithFilesSettings = (
       {},
       {},
       {},
-      { filesSettingsStore },
+      { filesSettingsStore, isPrivateRoomsSectionAvailable },
       {},
       {},
     ] as unknown as TStoreArgs),
@@ -254,6 +255,12 @@ describe("A recovery administrator starts a recovery from the accounts list", ()
 
   it("Administrator outside the list", () => {
     expect(optionsWithFilesSettings(admin, withKey(false))).not.toContain(
+      "restore-access",
+    );
+  });
+
+  it("Private rooms app switched off", () => {
+    expect(optionsWithFilesSettings(admin, withKey(true), false, false)).not.toContain(
       "restore-access",
     );
   });

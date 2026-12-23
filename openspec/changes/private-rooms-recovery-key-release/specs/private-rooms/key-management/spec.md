@@ -532,3 +532,27 @@ The system SHALL ask the user once, in a dialog (Common:RecoveryKeyCoverageTitle
 #### Scenario: Answered in another tab
 - **WHEN** a decision made in another tab or on another device arrives while the dialog this page raised is open
 - **THEN** the dialog closes; one the user opened to review the decision stays
+
+### Requirement: A recovery administrator starts a recovery from the accounts list
+
+The system SHALL add the entry Common:RestoreAccess to the menu of an active user in the accounts list only when the recovery key of the files settings is active and says that the caller is a recovery administrator, the caller's own row included, and the private rooms app is on. It SHALL NOT send a request to learn whether the caller is one.
+
+#### Scenario: Recovery administrator
+- **WHEN** a caller whom the files settings name a recovery administrator opens the menu of another active user
+- **THEN** the entry is shown
+
+#### Scenario: Administrator outside the list
+- **WHEN** a DocSpace administrator whom the files settings do not name a recovery administrator opens the same menu
+- **THEN** the entry is not shown
+
+#### Scenario: No request
+- **WHEN** any caller opens the accounts list, with or without a recovery key
+- **THEN** no request names a recovery administrator
+
+#### Scenario: Own row
+- **WHEN** a recovery administrator opens the menu of their own row
+- **THEN** the entry is shown, and the recovery runs as for any other user
+
+#### Scenario: Private rooms app switched off
+- **WHEN** a recovery administrator opens the menu of a user on a portal whose private rooms app is off
+- **THEN** the entry is not shown

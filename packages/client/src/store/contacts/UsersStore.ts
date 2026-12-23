@@ -720,6 +720,7 @@ class UsersStore {
     // Spec: private-rooms/key-management, "Nothing of the organization key is offered in an OAuth frame"
     return (
       !isOAuthFrame() &&
+      !!this.filesStore?.isPrivateRoomsSectionAvailable &&
       !!filesSettings?.activeRecoveryKey &&
       !!filesSettings.recoveryKey?.isRecoveryAdmin
     );

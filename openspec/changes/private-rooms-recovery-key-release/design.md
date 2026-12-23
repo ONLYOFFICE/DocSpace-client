@@ -3,9 +3,9 @@
 ## Context
 
 See proposal.md for the reasons. State of the branch
-`feature/private-rooms-organization-key` on 2026-12-23, at `ba6c5e11ec`:
+`feature/private-rooms-organization-key` on 2026-12-23, at `8935197691`:
 
-- It holds everything of `release/v4.1.0` and is 287 commits ahead of it.
+- It holds everything of `release/v4.1.0`, which had no new commit on that day.
 - The texts that name the type of encryption, or say that access cannot be
   restored, have their second wording (keys ending in `WithRecoveryKey`). A
   search of the English locales of all packages found no claim of end-to-end
@@ -30,7 +30,7 @@ See proposal.md for the reasons. State of the branch
 
 ### Server
 
-Read in `../server` at `f586d8a089`. The audit trail has its events of the
+Read in `../server` at `f586d8a089`, still its last commit on 2026-12-23. The audit trail has its events of the
 recovery key: `MessageAction` in `common/ASC.Core.Common/Messaging/MessageAction.cs`,
 from `RecoveryKeyCreated` on. Their English texts are in
 `common/services/ASC.AuditTrail/AuditReportResource.resx`; the Russian, German and
@@ -98,6 +98,14 @@ the paired branches; nothing new on a portal without a key.
    release branch gets the finished specs with the code. The server goes first: a
    client of `release/v4.1.0` was run against the server branch in stage 4b.
 
+9. **A preliminary review narrows what people are asked.** Agents that did not take
+   part in the work check the texts against the specs and the code, the
+   cryptography against the code and the published standards, and the guide as a
+   reader who knows nothing else. What they settle is handed over with its
+   evidence, what they cannot settle as a short list of questions, each with
+   options and a recommendation. Their result is preparation and never counts as
+   an approval: 2.3, 3.3 and 4.2 are ticked by an answer from a person.
+
 ## Draft texts
 
 | Key | English |
@@ -143,8 +151,9 @@ speaks of and says what the user sees meanwhile.
 ## Migration Plan
 
 1. Close the tasks, archive the change here and its part in `../server`.
-2. Add the address of the guide in `../buildtools` and publish the page.
-3. Merge the server branch into its `release/v4.1.0`, then the client branch.
+2. Merge the server branch into its `release/v4.1.0`, then the client branch.
+3. Add the address of the guide in `../buildtools` once the page is published; this
+   can be before or after the merge.
 4. Until the first portal creates a key, rolling back is a revert of the merge.
    Afterwards the entries of the recovery key stay in the database unused, and
    files open with the users' own entries.

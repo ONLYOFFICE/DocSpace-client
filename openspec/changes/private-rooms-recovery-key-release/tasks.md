@@ -6,13 +6,13 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 ## 1. The base
 
-- [ ] 1.1 Read the new commits of `../server` since `f586d8a089` and of `release/v4.1.0`; merge the release into the branch if it moved; correct "Context" of design.md. Verify: `npx -y @fission-ai/openspec@2.3.0 validate private-rooms-recovery-key-release --strict`; after a merge TSC in shared, client, sdk, doceditor, login and management
+- [x] 1.1 Read the new commits of `../server` since `f586d8a089` and of `release/v4.1.0`; merge the release into the branch if it moved; correct "Context" of design.md. Verify: `npx -y @fission-ai/openspec@2.3.0 validate private-rooms-recovery-key-release --strict`; after a merge TSC in shared, client, sdk, doceditor, login and management
 
 ## 2. Texts
 
 - [ ] 2.1 The two new texts (design.md, "Draft texts") in the block of Keys management and in the dialog of disabling, with translator comments. Verify: `UT RecoveryKeyBlock.test.tsx` with and without an active key, `UT OrganizationKeyStateDialog.test.tsx` for disabling and enabling; TSC client
-- [ ] 2.2 `texts.md` for the lawyers, generated from `Common.json` (design decision 2): every key ending in `WithRecoveryKey` beside its former text, then the keys of the notices, the dialogs, the recovery and the tab, each with its place on the screen. Verify: the number of keys in the file equals the number the script finds in `Common.json`
-- [ ] 2.3 WAITS for the lawyers. Put the approved wording into `Common.json`, renew the translator comments of changed keys, record the date of the approval in design.md. A demand that changes a requirement goes to the owner first. Verify: a second run of 2.2 shows the approved texts; the unit tests of the touched components; `UT wordings.test.ts`
+- [ ] 2.2 `texts.md` for the lawyers, generated from `Common.json` (design decision 2): every key ending in `WithRecoveryKey` beside its former text, then the keys of the notices, the dialogs, the recovery and the tab, each with its place on the screen and its class: a plain label, a statement checked against the specs, or a statement that needs a legal judgement. The questions to the lawyers stand at the top. Verify: the number of keys in the file equals the number the script finds in `Common.json`
+- [ ] 2.3 WAITS for the lawyers, who get `texts.md` with the open questions first (design decision 9). Put the approved wording into `Common.json`, renew the translator comments of changed keys, record the date of the approval in design.md. A demand that changes a requirement goes to the owner first. Verify: a second run of 2.2 shows the approved texts; the unit tests of the touched components; `UT wordings.test.ts`
 - [ ] 2.4 Translate every key of the recovery key into all languages (`translate-comments` where a comment is missing, then `translate-locales`; `translate-stale` for the keys 2.3 reworded). Look at the tab and at Keys management in the language with the longest labels at a width of 320. Verify: locales reports no missing key of the recovery key, and `translate-stale` none of the reworded ones
 - [ ] 2.5 E2E of the group: `keys-management.spec.ts` and the four specs `portal-settings-organization-key*.spec.ts`, screenshots renewed where the text changed. Verify: Docker; then ask for the push
 
@@ -20,14 +20,13 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 - [ ] 3.1 Write `docs/private-rooms/organization-key.md` by "Contents of the guide" of design.md, in the words of the interface. Verify: every label it quotes exists in `Common.json`; every limit of the recovery key in `private-rooms/encryption-core` is in it
 - [ ] 3.2 Go through each section by hand on a stand and correct the guide by what happened, both kinds of backup included. Verify: a table in design.md, "Runs of the guide": section, date, result
-- [ ] 3.3 WAITS for support and the owner of the plan. Settle their remarks. Verify: the date of the approval in design.md
+- [ ] 3.3 WAITS for support and the owner of the plan, who get the guide after a reader who knows nothing else has gone through it, with the questions that are left. Settle their remarks. Verify: the date of the approval in design.md
 - [ ] 3.4 The link of the tab: the address in the settings store without a fallback (design decision 5), its type, the settings mock, Common:LearnMore as in the neighbouring tabs. Verify: `UT organizationKeyTab.test.tsx` for the three scenarios of the requirement; TSC in shared, client, sdk, doceditor, login and management; one case in `portal-settings-organization-key.spec.ts` in Docker
-- [ ] 3.5 The entry of the address in `../buildtools`, `config/externalresources.json`, committed there on its own branch once the Help Center has named the address. Verify: on a stand with this configuration the link opens the guide. Then ask for the push of both repositories
 
 ## 4. Outside review
 
-- [ ] 4.1 `review-brief.md` for the cryptographer (design decision 6): the design, its limits, the four questions, test vectors. Verify: every vector is copied from a unit test that passes, and the brief names that test; the brief holds nothing that `openspec/config.yaml`, "Security defects", keeps out
-- [ ] 4.2 WAITS for the cryptographer. Settle the answers: a changed limit goes into the deltas, a change of the format becomes a change of its own before the merge. Record the date and the outcome in design.md, and link the evidence from README.md of `private-rooms-release-gate` for its 1.8. Verify: each of the four questions has an outcome
+- [ ] 4.1 `review-brief.md` for the cryptographer (design decision 6): the design, its limits, what the preliminary review settled and by which evidence, the questions that are left, test vectors. Verify: every vector is copied from a unit test that passes, and the brief names that test; the brief holds nothing that `openspec/config.yaml`, "Security defects", keeps out
+- [ ] 4.2 WAITS for the cryptographer. Settle the answers: a changed limit goes into the deltas, a change of the format becomes a change of its own before the merge. Record the date and the outcome in design.md, and link the evidence from README.md of `private-rooms-release-gate` for its 1.8. Verify: each of the four subjects of design decision 6 has an outcome
 
 ## 5. Integration and closing
 
@@ -42,5 +41,6 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 ## Workflow follow-up
 
 - Archive this change, together with the server's part if it opens one.
+- The entry of the address in `../buildtools`, `config/externalresources.json`, committed there on its own branch, once the Help Center has named the address, before or after the merge: on a stand with this configuration the link opens the guide.
 - Merge the server branch into its `release/v4.1.0`, then the client branch, once, on the developer's word.
 - On `release/v4.1.0` after the merge: `.claude/rules/private-rooms.md` and `openspec/config.yaml` no longer name a feature branch for this work.

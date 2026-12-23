@@ -31,22 +31,20 @@ own); the penetration test, the general-availability release notes and the rest
 of the compliance pack, which stay in `private-rooms-release-gate` (1.8, 3.1,
 3.2); texts shown on a portal without a recovery key.
 
-Decisions that need a human. The plan is built on the recommended answer, and
-another answer changes only the tasks named:
+Decided by the owner on 2026-12-23:
 
-1. **Does the merge into `release/v4.1.0` wait for the cryptographer?** Recommended:
-   yes, for the derivation of the key pair and the version 3 wrap. Both are fixed
-   the day the first portal creates a key. `private-rooms-release-gate` 1.8 asks
-   for this review only before general availability, which may come after the
-   release that carries the key. Otherwise 4.2 leaves this change and stays with
-   1.8.
-2. **Where is the guide published?** Recommended: the source in
-   `docs/private-rooms/organization-key.md`, published in the Help Center, with
-   the link of the tab leading there. Without a public address 3.4 falls away,
-   together with its requirement.
-3. **Who approves?** The lawyers for the texts, the cryptographer, and the person
-   of support who accepts the guide are to be named by the owner of the plan
-   before 2.3, 3.3 and 4.2.
+1. The merge into `release/v4.1.0` comes at the very end, after everything else in
+   this change, the answer of the cryptographer included. The derivation of the key
+   pair and the version 3 wrap are fixed the day the first portal creates a key.
+2. The guide is published in the Help Center from the source in
+   `docs/private-rooms/organization-key.md`. The address is given later: the link of
+   the tab is built without it and stays hidden until it is configured.
+3. The session prepares the texts, the guide and the review as far as the code, the
+   specs and published standards settle them. People are asked only about what is
+   left. The approvals stay theirs.
+
+Still open: who approves the texts, the cryptography and the guide. The owner
+names them before 2.3, 3.3 and 4.2.
 
 Depends on:
 

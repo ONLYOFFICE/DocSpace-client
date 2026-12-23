@@ -34,18 +34,13 @@
  */
 import React from "react";
 import { inject, observer } from "mobx-react";
-import classNames from "classnames";
 
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import { MEDIA_VIEW_URL } from "@docspace/shared/constants";
 import { DeviceType } from "@docspace/shared/enums";
 
-import { RoomIcon } from "@onlyoffice/apps-ui-kit/components/room-icon";
-import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
 import { useResolvedFileTitle } from "@docspace/shared/hooks/useResolvedFileTitle";
 
-import FolderLocationIconSvgUrl from "PUBLIC_DIR/images/folder.location.react.svg?url";
 import config from "PACKAGE_FILE";
 
 import {
@@ -53,7 +48,7 @@ import {
   NewFilesPanelItemFileProps,
 } from "../NewFilesBadge.types";
 
-import styles from "../new-files-panel.module.scss";
+import { FileChip } from "./FileChip";
 
 const NewFilesPanelItemFileComponent = ({
   item,
@@ -117,34 +112,18 @@ const NewFilesPanelItemFileComponent = ({
   };
 
   return (
-    <div className={classNames(styles.fileItem, { [styles.isRooms]: isRooms })}>
-      <div className="info-container" onClick={onClick}>
-        <RoomIcon
-          className="file-icon"
-          logo={icon!}
-          showDefault={false}
-          title={resolvedTitle}
-        />
-        <Text
-          noSelect
-          truncate
-          fontSize="12px"
-          fontWeight={600}
-          lineHeight="16px"
-        >
-          {resolvedTitle.replace(item.fileExst, "")}
-          {displayFileExtension ? (
-            <span className="file-exst">{item.fileExst}</span>
-          ) : null}
-        </Text>
-      </div>
-      <IconButton
-        className="open-location-button"
-        iconName={FolderLocationIconSvgUrl}
-        size={16}
-        onClick={onOpenFileLocation}
-      />
-    </div>
+    <FileChip
+      icon={icon}
+      title={resolvedTitle}
+      isIndented={isRooms}
+      onClick={onClick}
+      onOpenLocation={onOpenFileLocation}
+    >
+      {resolvedTitle.replace(item.fileExst, "")}
+      {displayFileExtension ? (
+        <span className="file-exst">{item.fileExst}</span>
+      ) : null}
+    </FileChip>
   );
 };
 

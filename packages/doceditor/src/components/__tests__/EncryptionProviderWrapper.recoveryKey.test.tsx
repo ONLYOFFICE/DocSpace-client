@@ -141,7 +141,7 @@ describe("The editor and the link visitor page take no part in recovery-key trus
     // The key flow knows the error of a refused entry, and nothing else of the key.
     expect(
       readFileSync(resolve(__dirname, "../../hooks/useFileEncryptionKeys.ts"), "utf8")
-        .split("\n")
+        .split(/\r?\n/)
         .filter((line) => /recoveryKey|RecoveryKey|recovery-key/.test(line)),
     ).toEqual([
       'import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";',

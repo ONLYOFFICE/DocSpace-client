@@ -1,12 +1,6 @@
 {
-  "Categories": "Categorieën",
-  "EmptyFormGalleryScreenDescription": "Er zijn geen resultaten gevonden die aan uw zoekopdracht voldoen",
   "ErrorViewDescription": "Probeer het later opnieuw",
   "ErrorViewDescriptionNetworkError": "Het lijkt erop dat er geen internetverbinding is.",
   "ErrorViewHeader": "Galerij is tijdelijk niet beschikbaar",
-  "Purpose": "Doel",
-  "SelectTemplate": "Selecteer sjabloon",
-  "SubmitToGalleryDialogMainInfo": "Dien uw sjabloon in bij de openbare galerij zodat anderen het in hun werk kunnen gebruiken. Nadat het sjabloon de moderatie heeft doorlopen, worden wij u op de hoogte gebracht en beloond voor uw bijdrage.",
-  "SuggestChanges": "Wijzigingen voorstellen",
-  "TemplateInfo": "Sjabloon info"
+  "OnlyPdfFormTemplates": "Hier kunnen alleen PDF-formuliersjablonen worden gebruikt"
 }

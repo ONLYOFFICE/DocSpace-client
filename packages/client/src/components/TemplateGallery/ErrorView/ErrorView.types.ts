@@ -33,10 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { TFunction } from "i18next";
-
 export interface ErrorViewProps {
-  t: TFunction;
   onCloseClick: () => void;
   descriptionText: string;
 }

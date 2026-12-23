@@ -365,6 +365,58 @@ describe("The list of recovery administrators is changed with the caller's passw
   });
 });
 
+describe("The list of recovery administrators is changed as it is when it is saved", () => {
+  /** Somebody else saves the list while the password is asked. */
+  const savedElsewhere = async (userIds: string[], shown: string) => {
+    await passwordDialog();
+    stored(userIds);
+    announce();
+    await screen.findByText(shown);
+  };
+  beforeEach(() => {
+    vi.mocked(setRecoveryKeyAdmins).mockImplementation(async (userIds) => ({
+      ownerId: "owner",
+      userIds,
+    }));
+  });
+
+  it("Colleague added while somebody else changes the list", async () => {
+    const user = userEvent.setup();
+    renderTab({ isOwner: true });
+
+    await addPeople(user, ["admin-2"]);
+    await savedElsewhere(["admin-3"], "Name of admin-3");
+    await confirmWith(user, "secret");
+
+    expect(setRecoveryKeyAdmins).toHaveBeenCalledWith(["admin-3", "admin-2"], "hash-of-secret");
+  });
+
+  it("Colleague removed while somebody else changes the list", async () => {
+    const user = userEvent.setup();
+    renderTab({ isOwner: true });
+    await screen.findByText("Name of admin-1");
+
+    await user.click(removeOf("Name of admin-1"));
+    await savedElsewhere(["admin-1", "admin-3"], "Name of admin-3");
+    await confirmWith(user, "secret");
+
+    expect(setRecoveryKeyAdmins).toHaveBeenCalledWith(["admin-3"], "hash-of-secret");
+  });
+
+  it("No room left meanwhile", async () => {
+    const user = userEvent.setup();
+    renderTab({ isOwner: true });
+
+    await addPeople(user, ["admin-2"]);
+    await savedElsewhere(["admin-1", "admin-3", "admin-4", "admin-5"], "Name of admin-5");
+    await confirmWith(user, "secret");
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(setRecoveryKeyAdmins).not.toHaveBeenCalled();
+    expect(screen.getByTestId("organization_key_admins_limit")).toBeInTheDocument();
+  });
+});
+
 describe("The list of recovery administrators holds four people besides the owner", () => {
   it("Fourth person added", async () => {
     const user = userEvent.setup();

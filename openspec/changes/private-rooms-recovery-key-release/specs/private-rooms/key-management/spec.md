@@ -54,6 +54,21 @@ The system SHALL keep an open tab of the organization key, with its open panel, 
 - **WHEN** the key is changed while a DocSpace administrator the list does not name has the tab open
 - **THEN** the tab stays open and shows the new fingerprint
 
+### Requirement: The list of recovery administrators is changed as it is when it is saved
+The system SHALL apply the one addition or removal the caller asked for to the list the tab holds at the moment the password is sent, not to the list at the moment of the choice, so that a change somebody else saved meanwhile stays. An addition the list has no room for any more SHALL NOT be sent, and Common:OrganizationKeyAdminsLimitReached SHALL say so.
+
+#### Scenario: Colleague added while somebody else changes the list
+- **WHEN** another administrator saves the list while the caller types the password for an addition
+- **THEN** the request names the people of the saved list and the added colleague
+
+#### Scenario: Colleague removed while somebody else changes the list
+- **WHEN** another administrator adds a person while the caller types the password for a removal
+- **THEN** the request names the added person and does not name the removed one
+
+#### Scenario: No room left meanwhile
+- **WHEN** the list has been filled while the caller types the password for an addition
+- **THEN** no request is sent, the dialog closes, and Common:OrganizationKeyAdminsLimitReached is shown
+
 ## MODIFIED Requirements
 
 ### Requirement: The organization key is created in three steps with the caller's password

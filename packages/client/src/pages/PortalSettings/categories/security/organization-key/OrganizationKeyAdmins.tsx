@@ -66,12 +66,19 @@ const ADMINS = [EmployeeType.Admin];
 /** People the list holds besides the owner. */
 export const RECOVERY_ADMINS_LIMIT = 4;
 
+/** What the caller asked for; the list may be saved elsewhere before the password is typed. */
+type TListChange = { add: string[] } | { remove: string };
+const applyTo = (userIds: string[], change: TListChange) =>
+  "add" in change
+    ? Array.from(new Set([...userIds, ...change.add]))
+    : userIds.filter((id) => id !== change.remove);
+
 export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
   const { t } = useTranslation(["Common"]);
   const [admins, setAdmins] = useState<TRecoveryKeyAdmins | null>(null);
   const [users, setUsers] = useState<Record<string, TUser>>({});
   const [isSelectorVisible, setIsSelectorVisible] = useState(false);
-  const [change, setChange] = useState<string[] | null>(null);
+  const [change, setChange] = useState<TListChange | null>(null);
   const [isOverLimit, setIsOverLimit] = useState(false);
 
   const show = useCallback((list: TRecoveryKeyAdmins) => {
@@ -105,20 +112,20 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
 
   const isFull = admins.userIds.length >= RECOVERY_ADMINS_LIMIT;
 
-  const ask = (userIds: string[]) => {
+  const ask = (asked: TListChange) => {
     setIsOverLimit(false);
-    setChange(userIds);
+    setChange(asked);
   };
 
   // Spec: private-rooms/key-management, "The list of recovery administrators holds four people besides the owner"
   const onAdd = (items: TSelectorItem[]) => {
     setIsSelectorVisible(false);
-    const userIds = [...admins.userIds, ...items.map((item) => String(item.id))];
-    if (userIds.length > RECOVERY_ADMINS_LIMIT) {
+    const asked = { add: items.map((item) => String(item.id)) };
+    if (applyTo(admins.userIds, asked).length > RECOVERY_ADMINS_LIMIT) {
       setIsOverLimit(true);
       return;
     }
-    ask(userIds);
+    ask(asked);
   };
 
   return (
@@ -166,7 +173,7 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
                   key: "remove",
                   label: t("Common:Remove"),
                   dataTestId: "organization_key_admin_remove",
-                  onClick: () => ask(admins.userIds.filter((item) => item !== id)),
+                  onClick: () => ask({ remove: id }),
                 },
               ]}
             />
@@ -212,8 +219,15 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
             cancel: "organization_key_admins_password_cancel",
           }}
           onSubmit={async (passwordHash) => {
+            // Spec: private-rooms/key-management, "The list of recovery administrators is changed as it is when it is saved"
+            const userIds = applyTo(admins.userIds, change);
+            if ("add" in change && userIds.length > RECOVERY_ADMINS_LIMIT) {
+              setIsOverLimit(true);
+              setChange(null);
+              return null;
+            }
             try {
-              const list = await setRecoveryKeyAdmins(change, passwordHash);
+              const list = await setRecoveryKeyAdmins(userIds, passwordHash);
               setChange(null);
               show(list);
             } catch (error) {

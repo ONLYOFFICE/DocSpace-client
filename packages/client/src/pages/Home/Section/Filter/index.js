@@ -1027,7 +1027,11 @@ const SectionFilterContent = ({
       {
         key: FilterGroups.filterAuthor,
         group: FilterGroups.filterAuthor,
-        label: t("Common:ByAuthor"),
+        // A knowledge base names who added an item as its column does.
+        label:
+          selectedFolderRoomType === RoomsType.KnowledgeRoom
+            ? t("Common:AddedBy")
+            : t("Common:ByAuthor"),
         isHeader: true,
       },
       {
@@ -1053,7 +1057,14 @@ const SectionFilterContent = ({
             },
           ]),
     ];
-  }, [t, getSelectedFolder, isSharedWithMeFolder, isCollaborator, isVisitor]);
+  }, [
+    t,
+    getSelectedFolder,
+    isSharedWithMeFolder,
+    isCollaborator,
+    isVisitor,
+    selectedFolderRoomType,
+  ]);
 
   const getFilterData = React.useCallback(async () => {
     const quotaFilter = [

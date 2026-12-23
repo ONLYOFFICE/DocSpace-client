@@ -46,6 +46,7 @@ import { useTranslation } from "react-i18next";
 
 import { Context } from "@onlyoffice/apps-ui-kit/utils/context";
 import { TileContainer } from "@onlyoffice/apps-ui-kit/components/tiles/tile-container";
+import { RoomsType } from "@docspace/shared/enums";
 
 import FileTile from "./FileTile";
 import { FileTileProvider } from "./FileTile.provider";
@@ -61,6 +62,7 @@ const FilesTileContainer = ({
   disableDrag,
   canCreateSecurity,
   withContentSelection,
+  isKnowledgeBase,
 }) => {
   const tileRef = useRef(null);
   const timerRef = useRef(null);
@@ -166,7 +168,10 @@ const FilesTileContainer = ({
         useReactWindow
         infiniteGrid={InfiniteGrid}
         headingFolders={t("Common:Folders")}
-        headingFiles={t("Common:Files")}
+        // A knowledge base holds websites next to its files.
+        headingFiles={
+          isKnowledgeBase ? t("Common:Content") : t("Common:Files")
+        }
         noSelect={!withContentSelection}
       >
         {filesListNode}
@@ -196,6 +201,8 @@ export default inject(
       selectedFolderTitle,
       disableDrag,
       canCreateSecurity,
+      isKnowledgeBase:
+        selectedFolderStore.roomType === RoomsType.KnowledgeRoom,
     };
   },
 )(observer(FilesTileContainer));

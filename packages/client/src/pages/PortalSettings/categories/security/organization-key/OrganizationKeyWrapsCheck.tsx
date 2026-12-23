@@ -70,10 +70,12 @@ import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialo
 
 // Spec: private-rooms/key-management, "Bad entries are deleted from the tab only after a separate confirmation"
 const DeleteBadDialog = ({
+  keyId,
   bad,
   onDeleted,
   onClose,
 }: {
+  keyId: string;
   bad: VerifyBadEntry[];
   onDeleted: (count: number, left: VerifyBadEntry[]) => void;
   onClose: () => void;
@@ -93,7 +95,7 @@ const DeleteBadDialog = ({
         cancel: "organization_key_wraps_delete_cancel",
       }}
       onSubmit={async (passwordHash) => {
-        const result = await deleteBadRecoveryWraps({ bad, passwordHash });
+        const result = await deleteBadRecoveryWraps({ keyId, bad, passwordHash });
         if (result.passwordBlocked) return "blocked";
         if (result.passwordRefused) return "refused";
         onDeleted(result.deleted, result.left);
@@ -292,6 +294,7 @@ export const WrapsCheckDialog = ({
       </ModalDialog>
       {isDeleting && result ? (
         <DeleteBadDialog
+          keyId={published.id}
           bad={result.bad}
           onDeleted={(count, left) => {
             setIsDeleting(false);

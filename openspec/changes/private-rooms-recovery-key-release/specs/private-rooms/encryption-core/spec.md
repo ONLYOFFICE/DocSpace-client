@@ -185,3 +185,30 @@ The system SHALL NOT give a file a new key when the recovery key is changed, and
 #### Scenario: Copy of the database made before the deletion
 - **WHEN** somebody has the former words and a copy of the database and the storage from before the entries of the former key were deleted
 - **THEN** they open the files that had an entry for the former key in that copy
+
+### Requirement: The check deletes nothing on its own
+The system SHALL NOT ask the server to delete an entry of the recovery key during the check. It SHALL delete the entries it found bad only after the recovery administrator confirmed the deletion in a separate step that names their number and takes the password of the administrator's own account, and SHALL NOT delete a good entry or one it did not check.
+
+#### Scenario: Check ended with bad entries
+- **WHEN** a check ends and found bad entries
+- **THEN** no request has deleted anything
+
+#### Scenario: Deletion confirmed
+- **WHEN** the administrator confirms the deletion with the password of the own account
+- **THEN** the bad entries are deleted room by room, at most 200 of a room in one request, and their files are reported as files without an entry for the recovery key again
+
+#### Scenario: Deletion not confirmed
+- **WHEN** the administrator closes the result without confirming
+- **THEN** every entry stays as it was
+
+#### Scenario: Password refused
+- **WHEN** the server refuses the password sent with the deletion, or answers that further attempts are blocked, each told by the type of the error and not by its text
+- **THEN** the whole deletion stops, no further request is sent, and every entry not deleted yet stays as it was
+
+#### Scenario: Room refused in a deletion
+- **WHEN** the server refuses the deletion for one room for another reason than the password
+- **THEN** the entries of that room stay, and the deletion goes on with the next room
+
+#### Scenario: Deletion names the key of the check
+- **WHEN** the client asks the server to delete entries a check found bad
+- **THEN** every request names the recovery key the check was made for

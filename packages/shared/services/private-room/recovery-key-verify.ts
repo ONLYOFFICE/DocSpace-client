@@ -233,10 +233,12 @@ export type DeleteBadResult = {
 
 // Spec: private-rooms/encryption-core, "The check deletes nothing on its own"
 export async function deleteBadRecoveryWraps(params: {
+  /** The recovery key the check was made for. */
+  keyId: string;
   bad: ReadonlyArray<VerifyBadEntry>;
   passwordHash: string;
 }): Promise<DeleteBadResult> {
-  const { bad, passwordHash } = params;
+  const { keyId, bad, passwordHash } = params;
   if (!passwordHash) {
     return { deleted: 0, left: [...bad], passwordRefused: false, passwordBlocked: false };
   }
@@ -254,7 +256,7 @@ export async function deleteBadRecoveryWraps(params: {
     for (let i = 0; i < fileIds.length; i += DELETE_BATCH) {
       try {
         const batch = fileIds.slice(i, i + DELETE_BATCH);
-        const answer = await deleteRecoveryKeyWraps(roomId, batch, passwordHash);
+        const answer = await deleteRecoveryKeyWraps(roomId, keyId, batch, passwordHash);
         deleted += answer.fileIds.length;
         batch.forEach((fileId) => sent.add(fileId));
       } catch (error) {

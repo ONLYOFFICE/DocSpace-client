@@ -50,7 +50,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 6.4 The list of recovery administrators is saved as it is at the moment of saving, with the one addition or removal the caller asked for. Verify: UT of the list, with a change announced while the password is asked
 - [x] 6.5 The dialog of returning access names the user whose key set cannot be read, and the return goes on when single files are refused. Verify: UT of the dialog and of the return; `contract.test.ts`; TSC in the packages the mocks reach
 - [x] 6.6 The dialog that asks for access again asks to check the other devices first, says what the removal of the own entry means, and names the refusal of the server. Verify: `UT PrivateRoomReplacedKeyNotice.test.tsx`; `UT EncryptionShell.test.tsx`; locales; `texts.mjs`
-- [ ] 6.7 The deletion of damaged entries names the recovery key the check was made for. Verify: `UT recovery-key-verify.test.ts`, `UT OrganizationKeyWrapsCheck.test.tsx`
+- [x] 6.7 The deletion of damaged entries names the recovery key the check was made for. Verify: `UT recovery-key-verify.test.ts`, `UT OrganizationKeyWrapsCheck.test.tsx`
 - [ ] 6.8 BLOCKED until the server's commit is named: the mocks and the contract tests follow the server for the removal of the own entry, the deletion of 6.7 and what else its corrections change; then 5.4 once more. Verify: `UT contract.test.ts`, `UT encrypted-files-contract.test.ts`; TSC in the packages the mocks reach
 - [ ] 6.9 The E2E specs of the recovery key once in Docker, then ask for the push
 

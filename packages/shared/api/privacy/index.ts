@@ -312,16 +312,17 @@ export async function setRecoveryKeyRoomWraps(
   })) ?? []) as TRecoveryAccessWritten[];
 }
 
-/** Deletes the entries of the recovery key of at most 200 files of a room, with the caller's password hash (deleteRecoveryKeyWraps). */
+/** Deletes the entries of the recovery key `keyId` of at most 200 files of a room, with the caller's password hash (deleteRecoveryKeyWraps). */
 export async function deleteRecoveryKeyWraps(
   roomId: number,
+  keyId: string,
   fileIds: number[],
   passwordHash: string,
 ) {
   return (await request({
     method: "delete",
     url: `${recoveryRoomUrl(roomId)}/wraps`,
-    data: { fileIds, passwordHash },
+    data: { id: keyId, fileIds, passwordHash },
   })) as TRecoveryKeyWrapsDeleted;
 }
 

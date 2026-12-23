@@ -469,6 +469,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
       'Common:OrganizationKeyCheckWrapsDeleted {"count":3}',
     );
     expect(deleteBadRecoveryWraps).toHaveBeenCalledWith({
+      keyId: published.id,
       bad: twoAuthors.bad,
       passwordHash: vi.mocked(createPasswordHash).mock.results[0].value,
     });

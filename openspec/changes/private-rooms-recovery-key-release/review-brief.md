@@ -73,11 +73,52 @@ One context seals one DEK. The version of the file is not bound: a file keeps it
 through its versions. The wraps of members have version 2, mode auth and another label;
 a parser accepts exactly the version it expects.
 
+### Entry issued by the organization, version 2, 102 bytes
+
+A recovery opens the version 3 wrap and wraps the DEK for the user. The same key pair
+from the words is then the **sender**:
+
+```
+"HPKE" | 0x02 | 0x01 | enc (32) | recovery key id (16) | ciphertext and tag (48)
+
+mode  = auth, skS = sk of the recovery key;  suite and aad as above
+info  = "docspace-dek-wrap-v2" | 0x01 | recovery key id (16) | user id (16) | file id (u64, big endian)
+```
+
+So one X25519 key pair is the recipient in base mode and the sender in auth mode. The
+two uses differ in the mode, the label and the version byte. The user opens such an
+entry only with the public key pinned and confirmed on the device. Please say so if one
+key pair must not serve both uses: a second pair, derived from the same words under
+another label, would have to be on the server and in the pin before the first portal
+creates a key.
+
+### Trust record, 191 bytes
+
+What a user knows of the recovery key, stored on the server for the user's other
+devices and sealed to the user's own key pair:
+
+```
+wrap (102) | iv (12) | AES-256-GCM(key, iv, record (61), aad = wrap) with tag (16)
+
+key     = 32 random bytes, new for every write
+wrap    = version 2, mode auth, sender and recipient both the user
+info    = "docspace-recovery-pin-v1" | 0x01 | user id (16) | user id (16) | user id (16)
+record  = version 0x02 | decision | notice shown | origin | 0x00 |
+          time of writing (u64) | recovery key id (16) | public key of the recovery key (32)
+```
+
+The server cannot read or make a record. It can withhold one or give back an earlier
+one: the devices compare the time of writing, and a device with no pin of its own has
+nothing to compare with.
+
 ### Implementation
 
 `@hpke/core` 1.9.0 and `@hpke/dhkem-x25519` 1.8.0. X25519 runs in JavaScript with
-BigInt in every browser, so its timing is not constant and copies of the scalar cannot
-be erased for certain. The byte arrays the code holds are zeroed after one operation.
+BigInt in every browser, so its timing is not constant. The code zeroes the byte arrays
+it holds itself: those of the derivation at once, the private half when the recovery
+ends, is stopped or the page is left. It is not all: every wrap and unwrap hands the
+library a copy of the private half, and these copies, like the BigInt values made of
+them, are left to the garbage collector.
 
 ## 4. Checked in the preliminary review
 
@@ -87,7 +128,7 @@ be erased for certain. The byte arrays the code holds are zeroed after one opera
 | Derivation | The published key of the test is reproduced | A second implementation in Python, its X25519 checked with RFC 7748 6.1 |
 | Entropy of `ikm` | Meets RFC 9180 7.1.3 | Text of the RFC |
 | Version 3 wrap | The fixed sample opens to the expected DEK | Key schedule of RFC 9180 written out in Python |
-| Public keys of low order | An all-zero shared secret is refused, RFC 9180 7.1.4; the server refuses such a recovery key too | Code |
+| Public keys of low order | An all-zero shared secret is refused, RFC 9180 7.1.4; the server refuses such a recovery key too | Code; `hpke.test.ts`, "Public key of low order" for the refusal in the browser |
 | Mixing versions 2 and 3 | Fails: version byte, mode and label differ | Code and tests |
 | A device that sees the key for the first time | Cannot tell the latest key; an accepted limit | Main spec, section 5 |
 | Two keys during a change | New wraps go to the current key only; an accepted limit for the rest | Main spec, section 5 |

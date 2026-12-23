@@ -563,6 +563,29 @@ describe("File key wrapped for the recovery key without a sender", () => {
     expect(await openAs(wrapped)).toEqual(dek);
   });
 
+  // The points of order 1, 2, 4 and 8 of Curve25519 and the values that reduce to them, little endian.
+  it.each([
+    ["0", "00".repeat(32)],
+    ["1", `01${"00".repeat(31)}`],
+    ["order 8", "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800"],
+    ["order 8, the other", "5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157"],
+    ["p - 1", `ec${"ff".repeat(30)}7f`],
+    ["p", `ed${"ff".repeat(30)}7f`],
+    ["p + 1", `ee${"ff".repeat(30)}7f`],
+  ])("Public key of low order: %s", async (_name, hex) => {
+    const recoveryPublicKey = Uint8Array.from(hex.match(/../g)!, (byte) => parseInt(byte, 16));
+
+    await expect(
+      wrapDekForRecoveryKey({
+        dek: generateDEK(),
+        makerUserId: ALICE_ID,
+        recoveryPublicKey,
+        recoveryKeyId: RECOVERY_KEY_ID,
+        fileId: 42,
+      }),
+    ).rejects.toThrow();
+  });
+
   it("Wrap offered for another file", async () => {
     const wrapped = await wrapFor(generateDEK(), 42);
     await expect(openAs(wrapped, { fileId: 43 })).rejects.toBeInstanceOf(

@@ -1,0 +1,29 @@
+{
+  "key_path": "RecoveryKeyChangedReturned",
+  "content": "Your organization already replaced this key before. This device last saw it: {{date}}",
+  "content_en_sha1_hash": "a73d52971555a93e9684336977650d5b6dc5a60d",
+  "created_at": "2026-12-23T12:00:00.000Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
+  "comment": {
+    "text": "In the dialog about a changed recovery key, under the warning. The key the portal offers now is not new: this device knew it before the present one, so the organization had already replaced it once. {{date}} is the date and time this device last saw that key.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T12:00:00.000Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/shared/dialogs/key-change-dialog/RecoveryKeyChangeDialog.tsx",
+      "line_number": 150,
+      "context": "<Text fontSize=\"13px\" fontWeight={600}>\n {t(\"Common:RecoveryKeyChangedWarning\")}\n </Text>\n {returnedLastSeenAt !== undefined ? (\n <Text fontSize=\"13px\" dataTestId=\"recovery_key_returned\">\n {t(\"Common:RecoveryKeyChangedReturned\", {\n date: dateOf(returnedLastSeenAt, i18n.language),\n })}\n </Text>\n ) : null}\n </div>",
+      "module": "/packages/shared"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

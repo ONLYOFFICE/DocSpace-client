@@ -301,6 +301,7 @@ export const RecoveryKeyTrust = ({
         knownLastSeenAt={state.formerKey?.lastSeenAt}
         newPublicKey={reviewing.publicKey}
         newCreatedOn={createdOnOf(reviewing)}
+        returnedLastSeenAt={state.returnedLastSeenAt}
         coversExisting={state.decision === "allowed"}
         isLoading={saving}
         onAccept={() => settleChange(reviewing, true)}

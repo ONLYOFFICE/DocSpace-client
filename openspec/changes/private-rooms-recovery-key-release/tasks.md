@@ -61,7 +61,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 ## 7. Decisions of the plan owner after the review
 
 - [x] 7.1 A former key whose words may be known is not accepted again, and the user reads what to do. Verify: `UT recovery-key-trust.test.ts` (proven red), `UT PrivateRoomRecoveryKeyBlock.test.tsx`, `UT RecoveryKeyBlock.test.tsx`, `UT OrganizationKeyCoverage.test.tsx`; `texts.mjs`; TSC in shared, client, sdk and doceditor
-- [ ] 7.2 The change dialog says that a key that comes back was replaced before, and when this device saw it. Verify: `UT recovery-key-trust.test.ts`, `UT RecoveryKeyTrust.test.tsx`; `texts.mjs`
+- [x] 7.2 The change dialog says that a key that comes back was replaced before, and when this device saw it. Verify: `UT recovery-key-trust.test.ts`, `UT RecoveryKeyTrust.test.tsx`; `texts.mjs`
 - [ ] 7.3 The dialog that deletes the former entries names the number of files not checked and advises the check first. Verify: `UT OrganizationKeyFormerDelete.test.tsx`, `UT OrganizationKeyCoverage.test.tsx`; `texts.mjs`
 - [ ] 7.4 The guide says when the audit trail is written and how to check that it is. Verify: the setting read in `../server`, the labels against `en/Common.json`
 - [ ] 7.5 The E2E specs of the recovery key once in Docker, then ask for the push

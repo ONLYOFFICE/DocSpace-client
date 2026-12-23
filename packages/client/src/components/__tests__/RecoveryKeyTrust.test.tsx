@@ -1,6 +1,6 @@
 // (c) Copyright Ascensio System SIA 2009-2026
 // SPDX-License-Identifier: AGPL-3.0-only
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -389,6 +389,28 @@ describe("Recovery-key change dialog", () => {
     expect(screen.getByTestId("recovery_key_known_dates")).toHaveTextContent(
       "Common:KeyChangedFirstSeen",
     );
+  });
+
+  it("Key replaced before", async () => {
+    const lastSeen = "Common:RecoveryKeyChangedReturned";
+    await pinnedBefore("none");
+    renderChanged();
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+    expect(screen.queryByText(lastSeen)).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedAccept" }));
+    await waitFor(() => expect(changeDialog()).toBeNull());
+    cleanup();
+    resetRecoveryKeyTrust();
+
+    // The former key is back in the settings.
+    render(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} isPrivateSection />);
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+    expect(screen.getByTestId("recovery_key_returned")).toHaveTextContent(lastSeen);
+
+    await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedRefuse" }));
+    await waitFor(() => expect(changeDialog()).toBeNull());
+    act(() => requestRecoveryKeyReview());
+    expect(await screen.findByTestId("recovery_key_returned")).toBeVisible();
   });
 
   it("New key only seen elsewhere", async () => {

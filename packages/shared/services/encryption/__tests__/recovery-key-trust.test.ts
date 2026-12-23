@@ -495,6 +495,34 @@ describe("A former key whose words may be known is not accepted again", () => {
   });
 });
 
+describe("Recovery-key change dialog", () => {
+  it("Key replaced before", async () => {
+    await pinOnDevice(KEY_A);
+    const seen = (await lastPin())?.lastSeenAt;
+    await store().acceptKey(RECOVERY_KEY_PIN_NAME, KEY_B.publicKey, {
+      keyId: KEY_B.id,
+      origin: "confirmed",
+    });
+    await resolveFor(KEY_A);
+    expect(getRecoveryKeyTrustState()).toMatchObject({
+      outcome: "changed",
+      returnedLastSeenAt: seen,
+      formerKey: { publicKey: KEY_B.publicKey },
+    });
+
+    refuseChangedRecoveryKey(KEY_A);
+    expect(getRecoveryKeyTrustState().returnedLastSeenAt).toBe(seen);
+  });
+
+  it("New key", async () => {
+    await pinOnDevice(KEY_A);
+    await resolveFor(KEY_B);
+
+    expect(getRecoveryKeyTrustState().outcome).toBe("changed");
+    expect(getRecoveryKeyTrustState().returnedLastSeenAt).toBeUndefined();
+  });
+});
+
 describe("Existing files are covered only after one confirmation", () => {
   it("Not asked yet", async () => {
     const state = await resolveFor(KEY_A);

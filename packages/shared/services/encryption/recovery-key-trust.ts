@@ -176,6 +176,8 @@ export type RecoveryKeyTrustState = {
   raiseChangeDialog: boolean;
   /** For a changed key: the key known before, with its dates when the device pinned it. */
   formerKey: { publicKey: string; firstSeenAt?: number; lastSeenAt?: number } | null;
+  /** For a changed key the device knew before the present one: when it was last seen. */
+  returnedLastSeenAt?: number;
 };
 
 const EMPTY: RecoveryKeyTrustState = {
@@ -461,6 +463,7 @@ function settle(
   recordRead: boolean,
   silent: boolean,
   formerKey: RecoveryKeyTrustState["formerKey"] = null,
+  returnedLastSeenAt?: number,
 ): RecoveryKeyTrustState {
   const asks = !silent && outcome === "trusted" && !key?.disabled;
   return {
@@ -474,6 +477,7 @@ function settle(
     raiseChangeDialog:
       !silent && outcome === "changed" && key !== null && !sameKeyId(key.id, refusedKeyId),
     formerKey,
+    returnedLastSeenAt,
   };
 }
 
@@ -551,6 +555,10 @@ async function decide(
       : opened
         ? { publicKey: opened.publicKey }
         : null;
+    // Spec: private-rooms/key-management, "Recovery-key change dialog"
+    const returned = stored?.keys.find(
+      (k) => keysEqual(k.publicKey, key.publicKey) && k.publicKey !== pinned?.publicKey,
+    );
     return [
       settle(
         "changed",
@@ -560,6 +568,7 @@ async function decide(
         record !== "unreadable",
         silent,
         formerKey,
+        returned?.lastSeenAt,
       ),
       opened,
       false,
@@ -680,7 +689,16 @@ export function refuseChangedRecoveryKey(shown: SeenRecoveryKey) {
   latest += 1;
   refusedKeyId = key.id;
   publish(
-    settle("changed", key, state.decision, true, state.recordRead, false, state.formerKey),
+    settle(
+      "changed",
+      key,
+      state.decision,
+      true,
+      state.recordRead,
+      false,
+      state.formerKey,
+      state.returnedLastSeenAt,
+    ),
   );
   return state;
 }

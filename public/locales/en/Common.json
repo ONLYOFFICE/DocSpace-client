@@ -2280,6 +2280,7 @@
   "RecoveryKeyChangedTitle": "Recovery key changed",
   "RecoveryKeyChangedDescription": "The recovery key of your organization is not the one you saw before. This happens when the key is replaced, but it can also mean that someone else is trying to get access to your files.",
   "RecoveryKeyChangedWarning": "Until you trust the new key, your browser does not prepare files for recovery with it.",
+  "RecoveryKeyChangedReturned": "Your organization already replaced this key before. This device last saw it: {{date}}",
   "RecoveryKeyChangedCoversExisting": "You allowed recovery of your existing files earlier. If you trust the new key, the files created before today will be prepared for recovery with it as well.",
   "RecoveryKeyChangedVerify": "Compare the new fingerprint with the one your administrator gave you outside this site before you trust it.",
   "RecoveryKeyChangedBarText": "The recovery key of your organization has changed. Your browser does not prepare new files for recovery until you review the change.",

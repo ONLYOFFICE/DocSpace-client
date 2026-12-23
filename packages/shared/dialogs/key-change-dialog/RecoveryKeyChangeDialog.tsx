@@ -62,6 +62,8 @@ export type RecoveryKeyChangeDialogProps = {
   newPublicKey: string;
   /** When that key was created; absent when the portal does not say. */
   newCreatedOn?: string;
+  /** When the device last saw the new key, if the organization used it before the known one. */
+  returnedLastSeenAt?: number;
   /** The user allowed recovery of the files made before. */
   coversExisting: boolean;
   isLoading?: boolean;
@@ -107,6 +109,7 @@ const RecoveryKeyChangeDialog = ({
   knownLastSeenAt,
   newPublicKey,
   newCreatedOn,
+  returnedLastSeenAt,
   coversExisting,
   isLoading = false,
   onAccept,
@@ -142,6 +145,13 @@ const RecoveryKeyChangeDialog = ({
             <Text fontSize="13px" fontWeight={600}>
               {t("Common:RecoveryKeyChangedWarning")}
             </Text>
+            {returnedLastSeenAt !== undefined ? (
+              <Text fontSize="13px" dataTestId="recovery_key_returned">
+                {t("Common:RecoveryKeyChangedReturned", {
+                  date: dateOf(returnedLastSeenAt, i18n.language),
+                })}
+              </Text>
+            ) : null}
           </div>
 
           <div className={styles.fingerprintsTable}>

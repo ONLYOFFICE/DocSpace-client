@@ -47,6 +47,14 @@ The system SHALL title the E2E rooms app Common:Private in the apps catalog, the
 - **WHEN** an administrator of a standalone portal opens the apps settings
 - **THEN** the E2E rooms app is listed as Common:Private with its description, and can be switched off and on
 
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry an active recovery key
+- **THEN** Common:DashboardE2eRoomsDescriptionWithRecoveryKey is shown in the place of Common:DashboardE2eRoomsDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no active recovery key
+- **THEN** Common:DashboardE2eRoomsDescription is shown, word for word as before this change
+
 ## REMOVED Requirements
 
 ### Requirement: Section availability

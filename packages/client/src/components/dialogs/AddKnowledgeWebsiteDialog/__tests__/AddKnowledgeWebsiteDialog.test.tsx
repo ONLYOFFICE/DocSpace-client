@@ -76,20 +76,12 @@ describe("AddKnowledgeWebsiteDialog: an address the server refuses", () => {
     vi.clearAllMocks();
   });
 
-  it("tells the reason the server gives for a host it does not allow", async () => {
+  it("tells that the host does not exist or is not allowed, in its own words: the server's message has no translations", async () => {
     api.addKnowledgeWebsite.mockRejectedValue(
       refusal(400, "The host of the website does not exist or is not allowed"),
     );
 
-    expect(await submit("http://localhost/")).toBe(
-      "The host of the website does not exist or is not allowed",
-    );
-  });
-
-  it("falls back to Invalid link when the server gives no reason", async () => {
-    api.addKnowledgeWebsite.mockRejectedValue(refusal(400));
-
-    expect(await submit("https://example.com/")).toBe("Common:InvalidLink");
+    expect(await submit("http://localhost/")).toBe("Common:WebsiteHostRefused");
   });
 
   it("tells that the website is already added", async () => {

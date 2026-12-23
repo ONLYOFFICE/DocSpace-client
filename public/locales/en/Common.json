@@ -2920,6 +2920,7 @@
   "Website": "Website",
   "WebsiteAdded": "The website has been added to the knowledge base",
   "WebsiteAlreadyAdded": "This website is already in the knowledge base",
+  "WebsiteHostRefused": "This address cannot be added: its host was not found or is not allowed.",
   "WebsitePreparationForAIFailedInfo": "The website could not be indexed. Check that its address opens, then try indexing it again.",
   "WebsitePreparingForAIInfo": "We’re analyzing and processing this website so that it can be used by AI as part of the knowledge base. Once preparation is complete, the website will be available for search and other AI-powered features.",
   "WebsiteRemoved": "The website has been deleted",

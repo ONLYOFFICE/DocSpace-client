@@ -66,19 +66,6 @@ const URL_PLACEHOLDER = "https://";
 type TError = "invalid" | "tooLong" | "exists" | "refused" | null;
 
 /**
- * The reason the server gives for refusing an address, in the language of
- * the portal: the host does not exist or is not allowed, or could not be
- * checked.
- */
-const getRefusalReason = (err: unknown): string => {
-  const message = (
-    err as { response?: { data?: { error?: { message?: unknown } } } }
-  )?.response?.data?.error?.message;
-
-  return typeof message === "string" ? message.trim() : "";
-};
-
-/**
  * Adds a public website to the open knowledge base: one address, which the
  * AI chats that use the knowledge base can then open. The server stores the
  * address only and never requests it.
@@ -92,7 +79,6 @@ const AddKnowledgeWebsiteDialog = () => {
 
   const [value, setValue] = useState("");
   const [error, setError] = useState<TError>(null);
-  const [refusalReason, setRefusalReason] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   const roomId = selectedFolderStore.id;
@@ -140,14 +126,10 @@ const AddKnowledgeWebsiteDialog = () => {
         ?.status;
 
       // The address passed the checks of the form, so a 400 is about its
-      // host: the server tells which, and "Invalid link" would not.
-      const reason = status === 400 ? getRefusalReason(err) : "";
-
+      // host: it does not exist or is not allowed. The server's own message
+      // has no translations, so the dialog tells it in its own words.
       if (status === 409) setError("exists");
-      else if (reason) {
-        setRefusalReason(reason);
-        setError("refused");
-      } else if (status === 400) setError("invalid");
+      else if (status === 400) setError("refused");
       else toastr.error(err as Error);
     } finally {
       setIsSaving(false);
@@ -164,6 +146,8 @@ const AddKnowledgeWebsiteDialog = () => {
       visible
       onClose={onClose}
       displayType={ModalDialogType.modal}
+      // An error of two lines makes the body taller than it opened.
+      autoMaxHeight
       dataTestId="add_knowledge_website_dialog"
     >
       <ModalDialog.Header>{t("Common:AddPublicWebsite")}</ModalDialog.Header>
@@ -180,7 +164,7 @@ const AddKnowledgeWebsiteDialog = () => {
               error === "exists"
                 ? t("Common:WebsiteAlreadyAdded")
                 : error === "refused"
-                  ? refusalReason
+                  ? t("Common:WebsiteHostRefused")
                   : error === "tooLong"
                   ? t("Common:WebsiteUrlTooLong", {
                       maxLength: MAX_WEBSITE_URL_LENGTH,

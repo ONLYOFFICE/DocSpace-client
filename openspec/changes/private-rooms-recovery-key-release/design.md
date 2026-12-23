@@ -1,0 +1,150 @@
+# Design
+
+## Context
+
+See proposal.md for the reasons. State of the branch
+`feature/private-rooms-organization-key` on 2026-12-23, at `ba6c5e11ec`:
+
+- It holds everything of `release/v4.1.0` and is 287 commits ahead of it.
+- The texts that name the type of encryption, or say that access cannot be
+  restored, have their second wording (keys ending in `WithRecoveryKey`). A
+  search of the English locales of all packages found no claim of end-to-end
+  encryption without one. `KeySetupPassphraseDescription` ("Only you know it")
+  speaks of the passphrase and stays true.
+- Of what a user has to be told, two things have no text in Keys management: that
+  a record in the audit trail does not prevent a recovery, and that disabling
+  takes nothing back. The tab tells administrators about the audit trail, and
+  the change for known words says that the files keep their keys.
+- `Common.json` holds 182 keys of the recovery key, its tab and the recovery of
+  access. 120 of them exist in English only, and so does
+  `RoomUserAddedByOrganization`. The tests of `common/tests` that
+  find this run in the manual CI and are skipped by the pre-push gate.
+- The other tabs of the Security category link to the Help Center through
+  Common:LearnMore. The addresses come with the portal settings
+  (`externalResources`), whose source is `../buildtools`,
+  `config/externalresources.json`; the settings store has one getter for each.
+- The pass over existing files was measured in Chromium, in Firefox and in a
+  WebKit build for Windows without X25519 of its own, which was 40 to 60
+  times slower than Chromium. Safari on macOS was not measured (design.md of
+  `private-rooms-recovery-key-coverage`).
+
+### Server
+
+Read in `../server` at `f586d8a089`. The audit trail has its events of the
+recovery key: `MessageAction` in `common/ASC.Core.Common/Messaging/MessageAction.cs`,
+from `RecoveryKeyCreated` on. Their English texts are in
+`common/services/ASC.AuditTrail/AuditReportResource.resx`; the Russian, German and
+French files beside it, which were looked at, hold none of them. This change asks
+the server for translations only.
+
+No stashed design document covers the recovery key.
+
+## Goals / Non-Goals
+
+**Goals:** texts, guide and outside review that say the same thing; one merge of
+the paired branches; nothing new on a portal without a key.
+
+**Non-Goals:** new behaviour of the key itself; a second source of texts beside
+`Common.json`; a copy of the guide in the interface.
+
+## Decisions
+
+1. **Approval first, translation second.** The lawyers get every text at once and
+   the translators only the approved ones. The other order translates into 31
+   languages twice. The two new texts below are written before the approval, so
+   that it covers them.
+
+2. **The pack for the lawyers is generated from `Common.json`**, as `texts.md` in
+   this folder: key, place on the screen, the text without a key, the text with
+   it. A list typed by hand would miss keys. `Common.json` stays the source, and
+   answers are applied there. The pack asks one question of its own: may the
+   second wording leave out the words "end-to-end encrypted" and say nothing
+   more, or does it have to deny them?
+
+3. **The facts for the user go into the block of Keys management**, not into the
+   first notice or the consent dialog. The block is there at any time, to users
+   who never got a dialog too. The notice is read once and would grow past what
+   is read at all.
+
+4. **One guide, in the repository, published by the Help Center.** The source
+   beside the code is reviewed with it and gives `private-rooms-release-gate` 3.1
+   its recovery procedure. Kept only in the Help Center, it would drift from the
+   interface unseen.
+
+5. **The link of the tab has no fallback.** The neighbours lead to the front page
+   of the Help Center when their entry is missing. For the holder of the 24 words
+   a page that says nothing about them is worse than no link, and an installation
+   with an older `externalresources.json` has no entry.
+
+6. **The outside review has a brief of its own**, `review-brief.md` in this folder,
+   and does not wait for the penetration test. It asks about:
+   - the derivation of the key pair from the 24 words;
+   - the version 3 wrap: layout, binding, no sender;
+   - the limit of a new device ("A new device cannot prove that the key it is
+     shown is the latest");
+   - the time with two keys, from a change until the former entries are deleted.
+
+   The first two cannot be altered after a portal has created a key without a new
+   format and a second pass over its files. The brief states the design and its
+   limits as the main specs do, with test vectors from the unit tests. A finding
+   that is a defect is told to the owner and is not written into this repository;
+   here only the date and the outcome are recorded.
+
+7. **The full runs are repeated on the final state.** The wide private-room suites
+   last ran before task 8.8 of stage 4b, and the texts of nearly every screen
+   change here. Screenshots are renewed once, after 2.3.
+
+8. **The merge is not a task of this change.** It follows the archive, so that the
+   release branch gets the finished specs with the code. The server goes first: a
+   client of `release/v4.1.0` was run against the server branch in stage 4b.
+
+## Draft texts
+
+| Key | English |
+|---|---|
+| RecoveryKeyBlockLimits | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you allowed it. When an administrator returns access, the audit trail records it, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it. |
+| OrganizationKeyDisableLimits | Files that somebody has already opened with this key stay readable to them: disabling the key does not change the keys of the files. |
+
+## Contents of the guide
+
+For administrators of a self-hosted portal. Each section names the screen it
+speaks of and says what the user sees meanwhile.
+
+1. What the key is for, who can open what, and the limits in plain words.
+2. The 24 words: where to keep them, whom to give them to, a workplace to enter
+   them on (no browser extensions).
+3. Creating the key; giving its fingerprint to users outside the portal.
+4. Recovery administrators; what to do when one leaves.
+5. Returning access to a user, and handing rooms to a successor, with the
+   comparison of the fingerprint.
+6. Checking the words and the prepared files; the reminder.
+7. Changing the key: with the former words, without them, and when they may be
+   known to others. A change protects the entries written after it. It does not
+   reach copies of the database, and files keep their keys.
+8. Disabling, the days until the deletion, taking it back.
+9. Backups: what a portal backup restores and what a full copy of the database
+   and the storage does.
+10. Archived rooms, users with an older client, files nobody holds a key for.
+
+## Risks / Trade-offs
+
+- [The lawyers ask for another promise, not another wording] → That changes
+  requirements: it goes back to the owner before anything is translated.
+- [The cryptographer asks for another derivation or layout] → No released portal
+  has a key yet, so the format can still change; a change of its own then comes
+  before the merge. This is why 4.1 starts first and does not wait for the texts.
+- [The outside answers take long and `release/v4.1.0` moves on] → The release is
+  merged into the branch again before the closing runs (5.1).
+- [Longer translations break the layout of the tab] → 2.4 looks at the longest
+  language at the width of a phone.
+- [Safari turns out slow] → The number is put before the owner. The page answers
+  while a batch is wrapped, so a slow pass is long and does not block.
+
+## Migration Plan
+
+1. Close the tasks, archive the change here and its part in `../server`.
+2. Add the address of the guide in `../buildtools` and publish the page.
+3. Merge the server branch into its `release/v4.1.0`, then the client branch.
+4. Until the first portal creates a key, rolling back is a revert of the merge.
+   Afterwards the entries of the recovery key stay in the database unused, and
+   files open with the users' own entries.

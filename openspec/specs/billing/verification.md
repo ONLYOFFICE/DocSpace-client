@@ -119,7 +119,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Docs Connect card in Add-ons: get started, trial, expired trial, cancel dialog, paid page, canceled page, promo | `docs-connect-billing.spec.ts:110, 135, 151, 168, 189, 209, 228` | E2E-CONFIRMED |
 | **Usage and invoices** | | |
 | Spend by service, empty period, periods, reload, by month, report, single service, rows to pages | `billing-usage.spec.ts:141, 163, 180, 210, 229, 248, 276, 297, 311` | E2E-CONFIRMED |
-| Top-ups of six months, type filter, nothing matches, View invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 286, 308` | E2E-CONFIRMED |
+| Top-ups of six months, type filter, nothing matches, View invoice, top-up without an invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 301, 319, 341` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
 | Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 574, 605, 631, 662, 685, 701, 716` | E2E-CONFIRMED |

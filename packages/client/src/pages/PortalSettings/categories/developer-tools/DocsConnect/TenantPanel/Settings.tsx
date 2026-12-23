@@ -74,14 +74,12 @@ import {
   getConverterPayload,
   hasConverterChanges,
   parseConverterRefusal,
-  splitValidationErrors,
   validateConverterLimits,
 } from "./converterLimits";
 import type {
   TConverterErrors,
   TConverterField,
   TConverterLimits,
-  TValidationErrors,
 } from "./converterLimits";
 
 import styles from "./TenantPanel.module.scss";
@@ -98,6 +96,8 @@ type TGeneralState = {
   wopiEnabled: boolean;
   anonymous: boolean;
 };
+
+type TValidationErrors = Record<string, string[] | string>;
 
 interface SettingsProps {
   info?: TDocsConnectInfo;
@@ -266,13 +266,18 @@ const Settings = ({
     }
   };
 
+  const hasLimitChanges = hasConverterChanges(
+    converterLimits,
+    savedConverterLimits,
+  );
+
   const hasChangesGeneral =
     general.header !== baseline.header ||
     general.secret !== baseline.secret ||
     general.wopiEnabled !== baseline.wopiEnabled ||
     general.anonymous !== baseline.anonymous ||
     fileSizeLimit !== savedFileSizeLimit ||
-    hasConverterChanges(converterLimits, savedConverterLimits);
+    hasLimitChanges;
 
   const isHeaderEmpty = general.header.trim() === "";
   const isSecretEmpty = general.secret.trim() === "";
@@ -315,12 +320,8 @@ const Settings = ({
       return;
     }
 
-    const { converterErrors: refusedLimits, otherErrors } =
-      splitValidationErrors(getValidationErrors(error));
-
-    setConverterErrors(refusedLimits);
-
-    const serverLimit = getFileSizeLimitFromError(otherErrors);
+    const errors = getValidationErrors(error);
+    const serverLimit = getFileSizeLimitFromError(errors);
 
     if (serverLimit !== undefined) {
       setMaxFileSizeLimit(serverLimit);
@@ -328,16 +329,13 @@ const Settings = ({
       return;
     }
 
-    const validationText = getValidationErrorText(otherErrors);
-
-    if (validationText) toastr.error(validationText);
-    else if (Object.keys(refusedLimits).length === 0)
-      toastr.error(error as Error);
+    toastr.error(getValidationErrorText(errors) ?? (error as Error));
   };
 
   const onSaveGeneral = async () => {
     const limitErrors = validateConverterLimits(
       converterLimits,
+      savedConverterLimits,
       maxConverterLimit,
     );
     const isFileSizeLimitExceeded = Number(fileSizeLimit) > maxFileSizeLimit;
@@ -355,7 +353,9 @@ const Settings = ({
         security: { secret: general.secret, header: general.header },
         wopi: { enable: general.wopiEnabled },
         server: serverPayload(general.anonymous, fileSizeLimit),
-        converter: getConverterPayload(converterLimits),
+        converter: hasLimitChanges
+          ? getConverterPayload(converterLimits)
+          : undefined,
       });
       setBaseline(general);
       setSavedFileSizeLimit(fileSizeLimit);

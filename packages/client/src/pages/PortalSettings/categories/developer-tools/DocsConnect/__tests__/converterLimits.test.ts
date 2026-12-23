@@ -41,7 +41,6 @@ import {
   getConverterPayload,
   hasConverterChanges,
   parseConverterRefusal,
-  splitValidationErrors,
   validateConverterLimits,
 } from "../TenantPanel/converterLimits";
 
@@ -123,6 +122,7 @@ describe("validateConverterLimits", () => {
     expect(
       validateConverterLimits(
         { ...EMPTY, document: "1", diagram: "524288000" },
+        EMPTY,
         DEFAULT_MAX_CONVERTER_LIMIT,
       ),
     ).toEqual({});
@@ -132,33 +132,22 @@ describe("validateConverterLimits", () => {
     expect(
       validateConverterLimits(
         { ...EMPTY, maxDownloadBytes: "524288001", spreadsheet: "0" },
+        EMPTY,
         DEFAULT_MAX_CONVERTER_LIMIT,
       ),
     ).toEqual({ maxDownloadBytes: "aboveMax", spreadsheet: "belowMin" });
   });
-});
 
-describe("splitValidationErrors", () => {
-  it("separates converter fields from the rest", () => {
-    const secret = ["The field Secret must be a string."];
+  it("leaves an unchanged value outside the bounds to the server", () => {
+    const saved = { ...FILLED, maxDownloadBytes: "629145600" };
 
     expect(
-      splitValidationErrors({
-        "Converter.MaxDownloadBytes": ["out of range"],
-        "converter.inputLimits.document": "out of range",
-        "Security.Secret": secret,
-      }),
-    ).toEqual({
-      converterErrors: { maxDownloadBytes: "belowMin", document: "belowMin" },
-      otherErrors: { "Security.Secret": secret },
-    });
-  });
-
-  it("returns nothing without errors", () => {
-    expect(splitValidationErrors(undefined)).toEqual({
-      converterErrors: {},
-      otherErrors: {},
-    });
+      validateConverterLimits(
+        { ...saved, document: "1024" },
+        saved,
+        DEFAULT_MAX_CONVERTER_LIMIT,
+      ),
+    ).toEqual({});
   });
 });
 

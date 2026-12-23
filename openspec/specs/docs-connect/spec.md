@@ -113,9 +113,9 @@ Cancel, keep a rule that failed to delete, and show demo code to copy.
 ### Requirement: Converter limits of the instance
 
 The Settings tab SHALL show the limits the instance stores for the size of a downloaded file and for the unpacked size
-of documents, spreadsheets, presentations and diagrams, an unset limit as an empty field, and SHALL send all five on
-every save of the general settings, an empty field as no limit. A value below 1 or above the maximum SHALL be refused
-at its field; the maximum named in a refusal of the server SHALL replace the known one.
+of documents, spreadsheets, presentations and diagrams, an unset limit as an empty field. A save that changes a limit
+SHALL send all five, an empty field as no limit; any other save SHALL send none. A changed value below 1 or above the
+maximum SHALL be refused at its field; the maximum named in a refusal of the server SHALL replace the known one.
 
 #### Scenario: Changing one limit
 
@@ -127,9 +127,14 @@ at its field; the maximum named in a refusal of the server SHALL replace the kno
 - **WHEN** an administrator clears a limit and saves
 - **THEN** that limit is unset and the others stay
 
+#### Scenario: Saving other settings
+
+- **WHEN** an administrator saves other general settings without changing a limit
+- **THEN** the stored limits stay as they are, even one above the known maximum
+
 #### Scenario: Limit above the maximum
 
-- **WHEN** an administrator saves a limit above the maximum
+- **WHEN** an administrator changes a limit to a value above the maximum and saves
 - **THEN** the field shows an error naming the maximum and nothing is sent
 
 ### Requirement: Preview of the editors

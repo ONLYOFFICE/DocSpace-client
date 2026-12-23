@@ -460,20 +460,29 @@ test.describe("Docs Connect converter limits", () => {
     ]);
   });
 
-  test("keeps the limits when other settings are saved", async ({
+  test("leaves the limits alone when other settings are saved", async ({
     page,
     baseUrl,
     mockRequest,
   }) => {
     mockRequest.use(
-      ...docsConnectStoredConfigHandlers(TEST_PORT, STORED_CONVERTER),
+      ...docsConnectStoredConfigHandlers(TEST_PORT, {
+        ...STORED_CONVERTER,
+        maxDownloadBytes: 629145600,
+      }),
     );
     await openSettings(page, baseUrl);
 
     await page
       .getByTestId("docs_connect_settings_header_input")
       .fill("CustomAuthHeader");
+
+    const configRequest = waitForConfigUpdate(page);
     await page.getByTestId("save-button").click();
+
+    expect((await configRequest).postDataJSON()).not.toHaveProperty(
+      "converter",
+    );
     await expect(
       page.getByText("Settings have been successfully updated"),
     ).toBeVisible();
@@ -483,7 +492,7 @@ test.describe("Docs Connect converter limits", () => {
       page.getByTestId("docs_connect_settings_header_input"),
     ).toHaveValue("CustomAuthHeader");
     await expectConverterValues(page, [
-      "209715200",
+      "629145600",
       "104857600",
       "314572800",
       "104857600",
@@ -577,7 +586,7 @@ test.describe("Docs Connect converter limits", () => {
     ).toBeVisible();
   });
 
-  test("shows a validation error of the server at its field", async ({
+  test("shows a validation error of the server as it is", async ({
     page,
     baseUrl,
     mockRequest,
@@ -606,7 +615,11 @@ test.describe("Docs Connect converter limits", () => {
     await converterInput(page, "document").fill("1024");
     await page.getByTestId("save-button").click();
 
-    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeVisible();
-    await expect(page.getByText("9223372036854775807")).toBeHidden();
+    await expect(
+      page.getByText(
+        "The field Document must be between 1 and 9223372036854775807.",
+      ),
+    ).toBeVisible();
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeHidden();
   });
 });

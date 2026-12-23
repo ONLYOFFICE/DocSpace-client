@@ -49,8 +49,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | JWT header, WOPI, anonymous access, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |
 | Configuration on the server: tenant name, secret and header, anonymous access, file size limit, WOPI and the address rules | `server`, "Updating the Docs Connect configuration"; `../server/web/ASC.Web.Api/ApiModels/RequestsDto/DocsCloudConfigRequestDto.cs` | SERVER-SPEC |
 | **Converter limits of the instance** | | |
-| Stored limits shown, unset ones empty; one limit changed and one cleared without touching the others; kept when other settings are saved; out of bounds refused at the field with nothing sent; maximum taken from the refusal; refusal without a reason; validation error at its field | `dcs:410, 422, 463, 494, 527, 558, 580` | E2E-CONFIRMED |
-| All five sent, an empty one as null; bounds; reading the refusal and the validation errors | `page/__tests__/converterLimits.test.ts:64, 88, 114, 121, 141, 165` | UNIT-CONFIRMED |
+| Stored limits shown, unset ones empty; one limit changed and one cleared without touching the others; not sent and kept when other settings are saved, even above the known maximum; out of bounds refused at the field with nothing sent; maximum taken from the refusal; refusal without a reason and validation error shown as they are | `dcs:410, 422, 463, 503, 536, 567, 589` | E2E-CONFIRMED |
+| All five sent, an empty one as null; bounds of the changed values; reading the refusal | `page/__tests__/converterLimits.test.ts:63, 87, 113, 120, 154` | UNIT-CONFIRMED |
 | Limits below 1 refused, the maximum decided by Docs Connect | `server`, "Updating the Docs Connect configuration" | SERVER-SPEC |
 | **Preview of the editors** | | |
 | Fallback when unreachable; hint about the size limits; hint when the token cannot be signed | `dcs:288, 307, 343` | E2E-CONFIRMED |

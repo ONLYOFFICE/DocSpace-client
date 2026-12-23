@@ -49,8 +49,6 @@ export type TConverterErrors = Partial<
   Record<TConverterField, "belowMin" | "aboveMax">
 >;
 
-export type TValidationErrors = Record<string, string[] | string>;
-
 export const DEFAULT_MAX_CONVERTER_LIMIT = 524288000;
 
 export const INPUT_LIMIT_FIELDS: TInputLimitField[] = [
@@ -106,11 +104,14 @@ export const hasConverterChanges = (
 
 export const validateConverterLimits = (
   limits: TConverterLimits,
+  saved: TConverterLimits,
   max: number,
 ): TConverterErrors => {
   const errors: TConverterErrors = {};
 
   CONVERTER_FIELDS.forEach((field) => {
+    if (limits[field] === saved[field]) return;
+
     const limit = toLimit(limits[field]);
 
     if (limit === null) return;
@@ -119,20 +120,6 @@ export const validateConverterLimits = (
   });
 
   return errors;
-};
-
-export const splitValidationErrors = (errors?: TValidationErrors) => {
-  const converterErrors: TConverterErrors = {};
-  const otherErrors: TValidationErrors = {};
-
-  Object.entries(errors ?? {}).forEach(([path, text]) => {
-    const field = findConverterField(path);
-
-    if (field) converterErrors[field] = "belowMin";
-    else otherErrors[path] = text;
-  });
-
-  return { converterErrors, otherErrors };
 };
 
 export const parseConverterRefusal = (message?: string) => {

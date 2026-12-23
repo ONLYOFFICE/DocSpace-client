@@ -369,7 +369,7 @@ describe("Pages of the rooms", () => {
     await waitFor(
       () =>
         expect(screen.getByTestId("organization_key_room_files")).toHaveTextContent('"covered":2'),
-      { timeout: 3000 },
+      { timeout: 8000 },
     );
     expect(vi.mocked(getRecoveryKeyRooms).mock.calls).toEqual([[0], [0]]);
   });

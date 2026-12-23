@@ -97,7 +97,7 @@ export type TrustDecision = {
   rereadSettings?: boolean;
 };
 
-const sameKey = (a: SeenRecoveryKey | null, b: SeenRecoveryKey) =>
+export const sameKey = (a: SeenRecoveryKey | null, b: SeenRecoveryKey) =>
   !!a && sameKeyId(a.id, b.id) && keysEqual(a.publicKey, b.publicKey);
 
 const pinMatches = (pin: DevicePin, key: SeenRecoveryKey) =>

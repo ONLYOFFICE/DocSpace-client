@@ -167,7 +167,7 @@ describe("The tab shows an unfinished change and what is left", () => {
     act(() => (listener as () => void)());
 
     expect(
-      await screen.findByText("Common:OrganizationKeyChangeLeft 1", {}, { timeout: 3000 }),
+      await screen.findByText("Common:OrganizationKeyChangeLeft 1", {}, { timeout: 8000 }),
     ).toBeInTheDocument();
   });
 

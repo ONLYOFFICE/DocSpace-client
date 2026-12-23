@@ -1111,10 +1111,12 @@ describe("An own entry that does not open stays until the user decides", () => {
     await expect(read(OLD_KEY_ID)).rejects.toBeInstanceOf(KeyReplacedError);
   });
 
-  it("Editor, link visitor and SDK: no reader names the request that removes an entry", () => {
+  it("Only the dialog that asks for access again names the request that removes an entry", () => {
     const root = resolve(__dirname, "../../../..");
-    const readers = ["shared/services", "shared/hooks", "shared/components", "doceditor/src"];
-    const named = readers
+    const folders = ["api", "components", "context", "dialogs", "hooks", "services", "store", "utils"]
+      .map((folder) => `shared/${folder}`)
+      .concat(["client/src", "doceditor/src", "login/src", "sdk/src"]);
+    const named = folders
       .flatMap((folder) =>
         (readdirSync(resolve(root, folder), { recursive: true }) as string[]).map(
           (name) => `${folder}/${name}`,
@@ -1127,6 +1129,9 @@ describe("An own entry that does not open stays until the user decides", () => {
         readFileSync(resolve(root, name), "utf8").includes("deleteOwnFileEncryptionKey"),
       );
 
-    expect(named).toEqual([]);
+    expect(named).toEqual([
+      "shared/api/files/index.ts",
+      "shared/dialogs/request-access-again/RequestAccessAgain.tsx",
+    ]);
   });
 });

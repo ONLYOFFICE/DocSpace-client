@@ -57,7 +57,7 @@ import { OrganizationKeyCoverage } from "./OrganizationKeyCoverage";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
 
 /** Announcements that come within this time lead to one read. */
-const REREAD_DELAY_MS = 1000;
+const REREAD_DELAY_MS = 5000;
 
 const StatusBadge = ({ label, testId }: { label: string; testId: string }) => (
   <Badge

@@ -56,6 +56,7 @@ import {
   RecoveryKeyPasswordRefusedError,
 } from "./recovery-key-errors";
 import { deriveRecoveryPublicKey } from "./recovery-session";
+import { keysEqual } from "./tofu-store";
 import {
   arrayBufferToBase64,
   base64ToUint8Array,
@@ -153,7 +154,7 @@ const SETTINGS_REREAD_FOR = 300000;
 async function idInSettings(publicKey: string): Promise<string | null> {
   const held = (await getSettingsFiles())?.recoveryKey;
   if (!held) return null;
-  if (held.publicKey !== publicKey) throw new PortalHasAnotherRecoveryKeyError();
+  if (!keysEqual(held.publicKey, publicKey)) throw new PortalHasAnotherRecoveryKeyError();
   return held.id;
 }
 

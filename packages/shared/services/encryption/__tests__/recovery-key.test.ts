@@ -580,6 +580,18 @@ describe("A registration whose answer is lost is settled from the files settings
     expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
   });
 
+  it("Settings carry the same public key written another way", async () => {
+    sendRecoveryKey.mockRejectedValueOnce(lostAnswer());
+    getSettingsFiles.mockImplementationOnce(async () =>
+      settingsWith({
+        id: "77777777-7777-4777-8777-777777777777",
+        publicKey: sendRecoveryKey.mock.calls[0][0].replace(/=+$/, ""),
+      }),
+    );
+
+    expect((await createKey()).id).toBe("77777777-7777-4777-8777-777777777777");
+  });
+
   const refusedWith = (status: number) =>
     Object.assign(new Error(String(status)), { response: { status, data: {} } });
 

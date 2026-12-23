@@ -53,6 +53,7 @@ import {
   getRecoveryKeyTrustState,
   getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
+  sameKey,
   sameKeyId,
   type SeenRecoveryKey,
 } from "../encryption/recovery-key-trust";
@@ -80,9 +81,6 @@ export type RoomCoverage = {
 
 // The pass asks nothing: a changed key of a member leaves the file as it is.
 const refuseKeyChange = async () => "refuse" as const;
-
-const sameKey = (a: SeenRecoveryKey | null, b: SeenRecoveryKey) =>
-  !!a && sameKeyId(a.id, b.id) && a.publicKey === b.publicKey;
 
 /** Opens the caller's own entry of a file, or gives null and leaves the file. */
 async function openOwnEntry(

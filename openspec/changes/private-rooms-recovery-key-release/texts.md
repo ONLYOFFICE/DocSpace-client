@@ -1,7 +1,7 @@
 # Interface texts about the organization recovery key: for legal approval
 
 What is asked: answers to the **seven questions** below, and approval of the texts under
-each. They are the 53 texts that need a legal judgement. The other 165 are at
+each. They are the 53 texts that need a legal judgement. The other 166 are at
 the end for completeness: statements of fact and plain labels.
 
 Every statement was checked on 2026-12-23 against the specification of the product by an AI
@@ -184,12 +184,13 @@ These texts were not exact about what the product does.
 | OrganizationKeyReplaceText | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Every user will be asked to review the new key. | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Users who have already seen the present key will be asked to review the new one. |
 | OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files added after the restore. | After a restore from a portal backup, access can be returned only for files added after the restore. |
 
-## Statements of fact (81)
+## Statements of fact (82)
 
 Checked against the specification. Reading them is optional.
 
 | Key | Place | Text |
 |---|---|---|
+| `EncryptedFileIssuedUnconfirmedHint` | editor page of an encrypted file | Your organization returned your access to it with its recovery key, which you have not confirmed on this device yet. Open the room of this file, confirm the key when you are asked, then open the file again. |
 | `OrganizationKeyRunStopped` | Org key tab: prepared files check, carrying files over | Stopped before the last room. The numbers cover only what was done before that. |
 | `OrganizationKeyFormerDeleteUncheckedFiles` | Org key tab: delete former keys dialog | Prepared files not checked yet: {{count}}. Check the prepared files before you delete the former stored keys. |
 | `RecoveryKeyChangedReturned` | Dialog/block: recovery key changed | Your organization already replaced this key before. This device last saw it: {{date}} |

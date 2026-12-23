@@ -420,13 +420,13 @@ describe("useFileEncryptionKeys", () => {
     expect(await settledAt("issued-closed")).toBe("issued-closed");
   });
 
-  it("Issued with the current key that is not confirmed", async () => {
+  it("Present key not confirmed on this device", async () => {
     vi.mocked(unwrapDekForCurrentUser).mockRejectedValueOnce(
       new OrganizationKeyNotTrustedError(),
     );
     render(config([{ userId: USER_ID }]));
 
-    expect(await settledAt("error")).toBe("error");
+    expect(await settledAt("issued-unconfirmed")).toBe("issued-unconfirmed");
   });
 
   it("Key imported again", async () => {

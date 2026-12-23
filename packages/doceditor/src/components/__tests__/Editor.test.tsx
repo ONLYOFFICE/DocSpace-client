@@ -65,6 +65,7 @@ const env = vi.hoisted(() => {
         | "no-access"
         | "key-replaced"
         | "issued-closed"
+        | "issued-unconfirmed"
         | "no-key"
         | "load-failed"
         | "error"
@@ -579,6 +580,12 @@ describe("Editor", () => {
         "issued-closed",
         "Common:EncryptedFileCannotOpenHeader",
         "Common:EncryptedFileIssuedClosedHint",
+      ],
+      [
+        "Present key not confirmed on this device",
+        "issued-unconfirmed",
+        "Common:EncryptedFileCannotOpenHeader",
+        "Common:EncryptedFileIssuedUnconfirmedHint",
       ],
       [
         "No key",

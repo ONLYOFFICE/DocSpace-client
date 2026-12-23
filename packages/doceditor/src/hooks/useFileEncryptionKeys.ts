@@ -77,11 +77,12 @@ export type TEditorEncryptionKeys = NonNullable<
 >;
 
 /**
- * Where the key flow of an encrypted file stands. The last seven are its ends
+ * Where the key flow of an encrypted file stands. The last eight are its ends
  * without a key: the unlock dialog was dismissed, the file holds no wrap for
  * the user, its wrap names a key the user no longer holds, its wrap was issued
- * with a former organization key this device does not accept, the user holds no
- * key, a request failed, or anything else.
+ * with a former organization key this device does not accept or with the present
+ * one it did not confirm yet, the user holds no key, a request failed, or
+ * anything else.
  * Spec: private-rooms/editor-integration, "Editor not mounted until keys are ready"
  */
 export type TFileEncryptionStatus =
@@ -93,6 +94,7 @@ export type TFileEncryptionStatus =
   | "no-access"
   | "key-replaced"
   | "issued-closed"
+  | "issued-unconfirmed"
   | "no-key"
   | "load-failed"
   | "error"
@@ -416,8 +418,9 @@ const useFileEncryptionKeys = (
           if (!cancelled) setState({ status: "key-replaced" });
           return;
         }
-        if (error instanceof OrganizationKeyNotTrustedError && error.entryClosed) {
-          if (!cancelled) setState({ status: "issued-closed" });
+        if (error instanceof OrganizationKeyNotTrustedError) {
+          if (!cancelled)
+            setState({ status: error.entryClosed ? "issued-closed" : "issued-unconfirmed" });
           return;
         }
         console.error("[ENCRYPTION] editor key acquisition failed:", error);

@@ -1021,6 +1021,7 @@
   "EncryptedFile": "Encrypted file",
   "EncryptedFileCannotOpenHeader": "This file cannot be opened",
   "EncryptedFileIssuedClosedHint": "Ask an administrator of your organization to return your access to it.",
+  "EncryptedFileIssuedUnconfirmedHint": "Your organization returned your access to it with its recovery key, which you have not confirmed on this device yet. Open the room of this file, confirm the key when you are asked, then open the file again.",
   "EncryptedFileKeyReplaced": "This file was encrypted for an encryption key you no longer have. Your current key cannot open it.",
   "EncryptedFileKeyReplacedWithRecoveryKey": "This file was encrypted for an encryption key you no longer have. An administrator of your organization may be able to return your access to it.",
   "EncryptedFileKeyReplacedHint": "It was encrypted for an encryption key you no longer have. Your current key cannot open it.",

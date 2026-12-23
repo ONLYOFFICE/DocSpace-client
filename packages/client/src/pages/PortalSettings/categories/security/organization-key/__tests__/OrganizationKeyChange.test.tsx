@@ -122,7 +122,10 @@ describe("The tab shows an unfinished change and what is left", () => {
     expect(screen.getByText("Common:OrganizationKeyChangeText 2026-12-20")).toBeInTheDocument();
     const fingerprint = await getPublicKeyFingerprint(FORMER_PUBLIC_KEY);
     expect(
-      screen.getByTestId("organization_key_former_fingerprint").textContent?.replaceAll(" ", ""),
+      (await screen.findByTestId("organization_key_former_fingerprint")).textContent?.replaceAll(
+        " ",
+        "",
+      ),
     ).toBe(fingerprint);
     expect(screen.getByText("Common:OrganizationKeyChangeBlocks")).toBeInTheDocument();
     expect(screen.queryByText("Common:OrganizationKeyChangeDeleteAdvice")).toBeNull();

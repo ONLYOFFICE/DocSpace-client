@@ -411,6 +411,11 @@ export const useOptions = (
     onShowTemplateGallery,
   ]);
 
+  const onOpenFormGallery = useCallback(
+    () => onShowTemplateGallery(),
+    [onShowTemplateGallery],
+  );
+
   const openInfoPanel = useCallback(() => {
     if (!isVisibleInfoPanel) setVisibleInfoPanel?.(true);
 
@@ -524,6 +529,7 @@ export const useOptions = (
           onCreateRoom,
           onCreateRoomFromTemplate,
           onOpenTemplateGallery,
+          onOpenFormGallery,
           inviteRootUser,
           navigate,
           onGoToPersonal,
@@ -574,6 +580,7 @@ export const useOptions = (
       onCreateRoom,
       onCreateRoomFromTemplate,
       onOpenTemplateGallery,
+      onOpenFormGallery,
       inviteRootUser,
       navigate,
       onGoToPersonal,

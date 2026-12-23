@@ -146,4 +146,32 @@ describe("useQuickActions — template gallery tiles", () => {
     expect(onShowTemplateGallery).toHaveBeenCalledTimes(1);
     expect(onShowTemplateGallery).toHaveBeenCalledWith();
   });
+
+  it("No gallery configured", () => {
+    const formsRoot = renderHook(() =>
+      useQuickActions({
+        currentFolderId: 36,
+        isFormsSection: true,
+        canCreateRooms: true,
+        templateGalleryAvailable: false,
+      }),
+    );
+    const formRoom = renderHook(() =>
+      useQuickActions({
+        currentFolderId: 70,
+        isRoom: true,
+        isFormRoom: true,
+        canCreateFiles: true,
+        templateGalleryAvailable: false,
+      }),
+    );
+
+    const ids = [
+      ...formsRoot.result.current.items,
+      ...formRoom.result.current.items,
+    ].map((item) => item.dataTestId);
+
+    expect(ids).not.toContain("quick-form-gallery");
+    expect(ids).not.toContain("quick-form-template");
+  });
 });

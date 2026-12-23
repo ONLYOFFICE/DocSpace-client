@@ -62,7 +62,6 @@ import LogoutAllSessionDialog from "./LogoutAllSessionDialog";
 import CreateRoomConfirmDialog from "./CreateRoomConfirmDialog";
 import PortalRenamingDialog from "./PortalRenamingDialog";
 import DataReassignmentDialog from "./DataReassignmentDialog";
-import SubmitToFormGallery from "./SubmitToFormGallery";
 import DeleteLinkDialog from "./DeleteLinkDialog";
 import MoveToPublicRoom from "./MoveToPublicRoom";
 import SettingsPluginDialog from "./SettingsPluginDialog";
@@ -116,7 +115,6 @@ export {
   LogoutAllSessionDialog,
   PortalRenamingDialog,
   DataReassignmentDialog,
-  SubmitToFormGallery,
   DeleteLinkDialog,
   MoveToPublicRoom,
   SettingsPluginDialog,

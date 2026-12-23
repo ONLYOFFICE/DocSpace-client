@@ -58,19 +58,19 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
     expect(updateRoomGroup).not.toHaveBeenCalled();
   });
 
-  it("onCreateTemplate hides the gallery info panel and dispatches create", () => {
-    const setIsVisibleInfoPanelTemplateGallery = vi.fn();
+  it("onCreateTemplate dispatches create with the picked template's extension", () => {
     const dispatchEvent = vi.spyOn(window, "dispatchEvent");
     const store = createTestContextOptionsStore({
       oformsStore: {
-        setIsVisibleInfoPanelTemplateGallery,
-        currentExtensionGallery: ".docx",
-        gallerySelected: { title: "Form" },
+        gallerySelected: { url: "https://static-oforms.onlyoffice.com/files/en/docx/7.docx", title: "Form", ext: "docx" },
       },
     });
     store.onCreateTemplate();
-    expect(setIsVisibleInfoPanelTemplateGallery).toHaveBeenCalledWith(false);
     expect(dispatchEvent).toHaveBeenCalledTimes(1);
+    expect(dispatchEvent.mock.calls[0][0]).toMatchObject({
+      type: Events.CREATE,
+      payload: { extension: "docx", title: "Form" },
+    });
     dispatchEvent.mockRestore();
   });
 
@@ -82,13 +82,11 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
 
     const store = createTestContextOptionsStore({
       oformsStore: {
-        setIsVisibleInfoPanelTemplateGallery: vi.fn(),
         setTemplateGalleryVisible,
         setFormTemplateForNewRoom,
         setGallerySelected,
         createRoomFromTemplate: true,
-        currentExtensionGallery: ".pdf",
-        gallerySelected: { id: 7, title: "Form" },
+        gallerySelected: { url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf", title: "Form", ext: "pdf" },
       },
     });
 
@@ -99,7 +97,7 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
 
     // The pick is recorded for CreateEditRoomStore to create inside the room.
     expect(setFormTemplateForNewRoom).toHaveBeenCalledWith({
-      id: 7,
+      url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf",
       title: "Form",
       extension: "pdf",
     });
@@ -122,9 +120,7 @@ describe("ContextOptionsStore — action handler delegation (batch 8)", () => {
     const dispatchEvent = vi.spyOn(window, "dispatchEvent");
     const store = createTestContextOptionsStore({
       oformsStore: {
-        setIsVisibleInfoPanelTemplateGallery: vi.fn(),
         createRoomFromTemplate: false,
-        currentExtensionGallery: ".pdf",
         gallerySelected: null,
       },
     });

@@ -132,6 +132,18 @@ const Website = ({ selection }: WebsiteProps) => {
         </Text>
       ) : null}
 
+      {vectorizationStatus === VectorizationStatus.InProgress ? (
+        <Text
+          as="div"
+          fontSize="13px"
+          lineHeight="20px"
+          className={styles.indexing}
+          dataTestId="info_panel_website_indexing"
+        >
+          {t("Common:WebsitePreparingForAIInfo")}
+        </Text>
+      ) : null}
+
       <div className={commonStyles.subtitle}>
         <Text fontWeight="600" fontSize="14px">
           {t("Common:Properties")}
@@ -185,7 +197,7 @@ const Website = ({ selection }: WebsiteProps) => {
             className="property"
             data-testid="info_panel_website_property_created"
           >
-            <Text className="property-title">{t("Common:CreationDate")}</Text>
+            <Text className="property-title">{t("Common:Added")}</Text>
             <Text truncate className="property-content">
               {getCorrectDate(locale, created)}
             </Text>

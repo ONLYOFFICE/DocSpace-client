@@ -66,3 +66,12 @@
     word-break: break-all;
   }
 }
+
+// The website is being indexed: the note takes the place the error of a
+// failed indexing takes, without its alarm.
+.indexing {
+  margin-top: 24px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--info-panel-tag-bg);
+}

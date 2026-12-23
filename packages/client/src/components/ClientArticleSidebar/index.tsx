@@ -97,7 +97,12 @@ import {
   type TTreeFolder,
   type FolderIds,
 } from "SRC_DIR/helpers/articleNavigation";
+import {
+  getSectionBadgeItems,
+  type ArticleBadgeSection,
+} from "SRC_DIR/helpers/plugins/articleBadges";
 import { Section } from "SRC_DIR/helpers/plugins/enums";
+import type { IArticleBadgeItemClient } from "SRC_DIR/helpers/plugins/types";
 import type { TAiChatRecentThread } from "SRC_DIR/store/DialogsStore";
 import type { TAiHubRootProject } from "SRC_DIR/store/TreeFoldersStore";
 import { ProjectLogo } from "SRC_DIR/pages/AiProjects/sub-components/list/ProjectLogo";
@@ -151,6 +156,7 @@ type ClientArticleSidebarProps = FolderIds & {
   trashIsEmpty?: boolean;
   emptyTrashInProgress?: boolean;
   setEmptyTrashDialogVisible?: (visible: boolean) => void;
+  articleBadgeItems?: IArticleBadgeItemClient[];
   onFolderNavigate: () => void;
 };
 
@@ -235,6 +241,7 @@ const ClientArticleSidebar = ({
   trashIsEmpty = true,
   emptyTrashInProgress,
   setEmptyTrashDialogVisible,
+  articleBadgeItems = EMPTY_LIST,
   onFolderNavigate,
   ...folderIds
 }: ClientArticleSidebarProps) => {
@@ -507,22 +514,34 @@ const ClientArticleSidebar = ({
       return folder.id;
     };
 
+    const pluginItemsOf = (section?: ArticleBadgeSection) =>
+      section ? getSectionBadgeItems(articleBadgeItems, section) : EMPTY_LIST;
+
     const sectionBadge = (
       folderId: string | number,
       count: number,
-    ): Pick<NavSubItem, "showBadge" | "badgeComponent"> =>
-      count > 0
+      section?: ArticleBadgeSection,
+    ): Pick<NavSubItem, "showBadge" | "badgeComponent"> => {
+      const pluginItems = pluginItemsOf(section);
+
+      return count > 0 || pluginItems.length > 0
         ? {
             showBadge: true,
             badgeComponent: (
-              <NewFilesBadge newFilesCount={count} folderId={folderId} />
+              <NewFilesBadge
+                newFilesCount={count}
+                folderId={folderId}
+                pluginItems={pluginItems}
+              />
             ),
           }
         : {};
+    };
 
     const collapsedBadge = (
       parent: TTreeFolder | undefined,
       children: (TTreeFolder | undefined)[],
+      section: ArticleBadgeSection,
     ): Pick<NavMenuItem, "collapsedBadgeComponent"> => {
       if (!parent) return {};
 
@@ -530,7 +549,8 @@ const ClientArticleSidebar = ({
         (folder): folder is TTreeFolder => newCount(folder) > 0,
       );
       const total = counted.reduce((sum, folder) => sum + newCount(folder), 0);
-      if (total <= 0) return {};
+      const pluginItems = pluginItemsOf(section);
+      if (total + pluginItems.length <= 0) return {};
 
       const folderId = panelFolderId(parent);
       const folderIds =
@@ -544,6 +564,7 @@ const ClientArticleSidebar = ({
             newFilesCount={total}
             folderId={folderId}
             folderIds={folderIds}
+            pluginItems={pluginItems}
           />
         ),
       };
@@ -634,8 +655,9 @@ const ClientArticleSidebar = ({
         ...sectionBadge(
           myDocsFolder ? myDocsFolder.id : (primaryFolder?.id ?? ""),
           newCount(myDocsFolder),
+          "files",
         ),
-        ...collapsedBadge(myDocsFolder ?? primaryFolder, childFolders),
+        ...collapsedBadge(myDocsFolder ?? primaryFolder, childFolders, "files"),
         children,
       });
     }
@@ -643,8 +665,12 @@ const ClientArticleSidebar = ({
     if (roomsFolder && roomsInstalled) {
       mainItems.push({
         ...navItem(roomsFolder),
-        ...sectionBadge(panelFolderId(roomsFolder), newCount(roomsFolder)),
-        ...collapsedBadge(roomsFolder, [archiveFolder]),
+        ...sectionBadge(
+          panelFolderId(roomsFolder),
+          newCount(roomsFolder),
+          "rooms",
+        ),
+        ...collapsedBadge(roomsFolder, [archiveFolder], "rooms"),
         children: [
           // Recent/Favorites under Rooms reuse the @recent/@favorites files
           // view, scoped to room content via the room folder types.
@@ -724,9 +750,7 @@ const ClientArticleSidebar = ({
         label: t("Common:Forms"),
         icon: getCatalogIconUrlByType(FolderType.FormRoom),
         ...nav(searchAreaUrl("/forms/filter", RoomSearchArea.Forms)),
-        ...(formsFolder
-          ? sectionBadge(panelFolderId(formsFolder), newCount(formsFolder))
-          : {}),
+        ...sectionBadge("forms", newCount(formsFolder), "forms"),
         children: [
           {
             id: "forms-recent",
@@ -791,12 +815,7 @@ const ClientArticleSidebar = ({
         label: t("Common:Private"),
         icon: CatalogPrivateReactSvgUrl,
         ...nav(searchAreaUrl("/encrypted/filter", RoomSearchArea.PrivateRooms)),
-        ...(privateRoomsFolder
-          ? sectionBadge(
-              panelFolderId(privateRoomsFolder),
-              newCount(privateRoomsFolder),
-            )
-          : {}),
+        ...sectionBadge("private", newCount(privateRoomsFolder)),
         children: [
           {
             id: "private-rooms-archive",
@@ -827,7 +846,7 @@ const ClientArticleSidebar = ({
         label: t("Common:AIChat"),
         icon: CatalogAiChatReactSvgUrl,
         onClick: openAiChatPage("chat"),
-        ...sectionBadge(aiHubFolder.id, newCount(aiHubFolder)),
+        ...sectionBadge(aiHubFolder.id, newCount(aiHubFolder), "ai-hub"),
         children: [
           // The conversations have no icon: their titles start under the
           // section's own name.
@@ -937,6 +956,7 @@ const ClientArticleSidebar = ({
     trashIsEmpty,
     emptyTrashInProgress,
     setEmptyTrashDialogVisible,
+    articleBadgeItems,
   ]);
 
   // The projects and conversations are cut to the menu's width; hovering
@@ -986,6 +1006,7 @@ const ClientArticleSidebarConnected = inject<TStore>(
     settingsStore,
     appsStore,
     selectedFolderStore,
+    pluginStore,
   }) => ({
     userId: userStore.user?.id,
     treeFolders: treeFoldersStore.treeFolders,
@@ -1027,6 +1048,7 @@ const ClientArticleSidebarConnected = inject<TStore>(
     trashIsEmpty: filesStore.trashIsEmpty,
     emptyTrashInProgress: filesActionsStore.emptyTrashInProgress,
     setEmptyTrashDialogVisible: dialogsStore.setEmptyTrashDialogVisible,
+    articleBadgeItems: pluginStore.articleBadgeItemsList,
     // Same signal the old article used to show <ArticleFolderLoader />.
     isNavLoading: clientLoadingStore.showArticleLoader,
     onFolderNavigate: () => {

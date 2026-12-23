@@ -35,12 +35,10 @@
 
 import React from "react";
 import { inject, observer } from "mobx-react";
-import { useTranslation, Trans } from "react-i18next";
 
-import { Link, LinkType } from "@onlyoffice/apps-ui-kit/components/link";
-import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { useEncryptedFilenameRecovery } from "@docspace/shared/hooks/useResolvedFileTitle";
 
+import { MoreItemsLink } from "./MoreItemsLink";
 import { NewFilesPanelItemFile } from "./NewFilesPanelItemFile";
 import {
   NewFilesPanelFileListInjectStore,
@@ -54,8 +52,6 @@ const NewFilesPanelFileListComponent = ({
   roomId,
   userId,
 }: NewFilesPanelFileListProps) => {
-  const { t } = useTranslation(["Common"]);
-
   const [showMore, setShowMore] = React.useState(false);
 
   useEncryptedFilenameRecovery(showMore ? items : items.slice(0, 3), {
@@ -70,32 +66,11 @@ const NewFilesPanelFileListComponent = ({
 
         if (index === 3 && !showMore) {
           return (
-            <Text
+            <MoreItemsLink
               key="more-items"
-              className="more-items"
-              lineHeight="20px"
-              fontSize="13px"
-              fontWeight={400}
-              noSelect
-            >
-              <Trans
-                t={t}
-                ns="Common"
-                i18nKey="AndMore"
-                values={{ count: items.length - 3 }}
-                components={{
-                  1: (
-                    <Link
-                      key="more-items-link"
-                      className="more-items__link"
-                      type={LinkType.action}
-                      isBold
-                      onClick={() => setShowMore(true)}
-                    />
-                  ),
-                }}
-              />
-            </Text>
+              count={items.length - 3}
+              onClick={() => setShowMore(true)}
+            />
           );
         }
 

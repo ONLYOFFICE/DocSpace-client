@@ -33,8 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { createElement } from "react";
+
 import type { NavMenuItem } from "@onlyoffice/apps-ui-kit/components/nav-menu";
 
+import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
 import type { Section } from "SRC_DIR/helpers/plugins/enums";
 import {
   appearsInSection,
@@ -73,16 +76,28 @@ export const buildPluginNavItems = (
     }));
 
   const toEntry = ({ key, value }: PluginNavigationEntry) => {
-    const { label, icon, badge } = value;
-    const showBadge = badge !== undefined && badge !== 0 && badge !== "";
+    const { label, icon, badge, notifications, pluginName } = value;
+    const id = getNavItemId(key);
+    const showBadge = !!badge && badge !== "0";
 
     return {
-      id: getNavItemId(key),
+      id,
       label,
       icon,
       onClick: () => navigate(getPluginSectionPath(section, key)),
       showBadge,
       labelBadge: showBadge ? badge : undefined,
+      badgeComponent:
+        showBadge && notifications
+          ? createElement(NewFilesBadge, {
+              folderId: id,
+              pluginBadge: {
+                label: badge,
+                source: { key, pluginName, label, notifications },
+                icon,
+              },
+            })
+          : undefined,
     };
   };
 

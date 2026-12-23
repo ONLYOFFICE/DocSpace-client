@@ -78,7 +78,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 8.7 The entry that returns access follows the switch of the private rooms app. Verify: `UT UsersStore.contextOptions.test.ts`
 - [x] 8.8 Texts with a number read well for one file; the metadata of the new texts is renewed. Verify: `texts.mjs`; locales
 - [x] 8.9 Unit tests for a stop just before a write and for a pin that cannot be read or stored. Verify: `UT recovery-key-restore.test.ts`, `UT recovery-key-carry.test.ts`, `UT recovery-key-trust.test.ts`, `UT recovery-key-pin.test.ts`, `UT room-file-access-tofu.test.ts` (proven red)
-- [ ] 8.10 The E2E specs of the recovery key once in Docker, then ask for the push
+- [x] 8.10 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-23: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
 
 ## Workflow follow-up
 

@@ -246,6 +246,23 @@ test.describe("Notification cards of plugins", () => {
     await expect(toast(page, "Call missed")).toBeVisible();
   });
 
+  test("A double click answers one card, not the next one that takes its place", async ({
+    page,
+    wsMock,
+  }) => {
+    await ask(page, wsMock, APPROVALS);
+    await ask(page, wsMock, INVITES);
+
+    const join = card(page, INVITES).getByRole("button", { name: "Join" });
+
+    await card(page, APPROVALS).getByRole("button", { name: "Open" }).dblclick();
+
+    await expect(toast(page, "Contract opened")).toBeVisible();
+    await expect(card(page, APPROVALS)).toHaveCount(0);
+    await expect(join.and(page.locator(":hover"))).toBeVisible();
+    await expect(toast(page, "Joined")).toHaveCount(0);
+  });
+
   test.describe("in the dark theme", () => {
     test.use({ colorScheme: "dark" });
 

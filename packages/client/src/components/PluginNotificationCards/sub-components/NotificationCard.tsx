@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useId, type KeyboardEvent } from "react";
+import { useEffect, useId, type KeyboardEvent, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -78,6 +78,10 @@ export const NotificationCard = ({
     return () => clearTimeout(timer);
   }, [card, timeout, dismiss]);
 
+  const skipDoubleClick = (e: MouseEvent) => {
+    if (e.detail > 1) e.stopPropagation();
+  };
+
   const onKeyUp = (e: KeyboardEvent) => {
     if (e.key !== ButtonKeys.esc) return;
 
@@ -92,6 +96,7 @@ export const NotificationCard = ({
       aria-describedby={text ? textId : undefined}
       className={styles.card}
       hidden={hidden}
+      onClickCapture={skipDoubleClick}
       onKeyDown={(e) => e.stopPropagation()}
       onKeyUp={onKeyUp}
       data-testid={`plugin_notification_card_${pluginName}`}

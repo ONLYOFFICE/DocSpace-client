@@ -354,6 +354,11 @@ the card; the cross, Escape and the end of its time also report that it got no a
 - **WHEN** the user presses a button of the card
 - **THEN** the card closes and the plugin's action for that button runs, or an error names the plugin if it fails
 
+#### Scenario: Double click on an answer
+
+- **WHEN** the user double-clicks a button of a card and the next card takes its place
+- **THEN** only the first card is answered
+
 #### Scenario: Card shown again
 
 - **WHEN** a plugin shows a card with the same id, and then one with another id

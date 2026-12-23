@@ -238,6 +238,19 @@ and wrap together agree with the time of the whole round. The batches of 200
 files, the absence of pauses and the start without a button stand for Safari too.
 An older Mac, an iPhone and an iPad were not measured.
 
+## Preliminary closing runs
+
+Run on 2026-12-23 on the code of `561cdfd25e6`, before the answers of the lawyers,
+to find trouble early. They do not close 5.3 and 5.6: both are repeated after the
+approved texts, the translations and the last merge of the release.
+
+| Run | Result |
+|---|---|
+| E2E of private rooms, keys management and the organization key, client, Docker, 325 tests | 308 passed; 17 differ in a screenshot of the organization key tab only and pass without the comparison. 2.5 renews them |
+| `__tests__/e2e/private`, SDK, Docker, 66 tests | 59 passed, 7 skipped, as in the closing run of `private-rooms-recovery-key-rotation` |
+| `pnpm test:pre-push:no-cache` | green, 243 s |
+| The manual CI | not run: it waits for the translations (2.4) |
+
 ## Risks / Trade-offs
 
 - [The lawyers ask for another promise, not another wording] → That changes

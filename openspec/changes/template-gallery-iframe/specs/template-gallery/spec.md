@@ -6,13 +6,13 @@
 
 The Template gallery SHALL open from the main button and the create menu of a folder where it is available, and
 SHALL show the catalog page of the gallery address the portal settings give, in the user's interface language or in
-English where the catalog has no such language. Opened from the Forms section or inside a form room it SHALL open
-the catalog on its PDF templates. Without a gallery address in the portal settings, no entry SHALL offer it.
+English where the catalog has no such language. Opened from the Forms section or inside a form room it SHALL ask
+the catalog for PDF templates alone. Without a gallery address in the portal settings, no entry SHALL offer it.
 
 #### Scenario: Forms section
 
 - **WHEN** a user opens the Template gallery from the Forms section
-- **THEN** the catalog opens on its PDF templates
+- **THEN** the catalog shows PDF templates only and offers no other file type
 
 #### Scenario: No gallery configured
 
@@ -86,7 +86,7 @@ for that folder, so that a picked PDF template is created there.
 
 - **WHEN** a room administrator opens an empty form room on a portal with a gallery address
 - **THEN** the empty view offers `Common:FromTemplateGallery` after the uploads, and choosing it opens the gallery
-  on its PDF templates
+  with PDF templates only
 
 #### Scenario: No gallery configured in a form room
 

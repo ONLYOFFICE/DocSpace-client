@@ -63,7 +63,7 @@ longer ships that library build, so this design does not follow them.
 ### 1. An iframe of `formGallery.domain`, not a new setting and not a script embed
 
 The frame's `src` is `formGallery.domain` with `?locale=<i18n language>` and, where the gallery serves forms,
-`&type=pdf`. The same host already answers the server's template downloads, test stands configure their own, and
+`&only=pdf`. The same host already answers the server's template downloads, test stands configure their own, and
 an empty value already switches the gallery off. A hard-coded address (what Desktop does: it has no server
 configuration) would break test stands and installations without a gallery; a new `files:oform:embed` setting
 would need a server change for no gain. The script embed of the stashes is gone from the catalog's build.
@@ -104,9 +104,10 @@ opening rules (form rooms, new tab) and the analytics the `CREATE` path already 
 
 ### 4. PDF-only where the gallery serves forms
 
-`isFormsOnlyGallery` (Forms section root or a form room) adds `&type=pdf`. Since the frame keeps its other tabs, an
-`openTemplate` with another `ext` there shows a toast with the new key `FormGallery:OnlyPdfFormTemplates` and keeps
-the gallery open. Asking the catalog to hide the other tabs is out of scope (Non-Goals).
+`isFormsOnlyGallery` (Forms section root or a form room) adds `&only=pdf`, which fixes the catalog's file
+type and removes its type tabs (oforms `develop` `5c28eb11`, checked on `templates.teamlab.info` 2026-12-23). An
+`openTemplate` with another format, which that catalog does not send, is still refused: a toast with the new key
+`FormGallery:OnlyPdfFormTemplates`, and the gallery stays open.
 
 ### 5. Availability check first, then a ready timeout
 

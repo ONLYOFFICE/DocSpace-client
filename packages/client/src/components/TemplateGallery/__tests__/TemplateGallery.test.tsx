@@ -149,7 +149,7 @@ describe("TemplateGallery", () => {
 
     expect(getFrame()).toHaveAttribute(
       "src",
-      `${DOMAIN}/?locale=de&type=pdf&host=docspace`,
+      `${DOMAIN}/?locale=de&only=pdf&host=docspace`,
     );
   });
 

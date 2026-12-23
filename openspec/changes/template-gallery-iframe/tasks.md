@@ -151,8 +151,15 @@
   opens the gallery for the current folder; verify with
   `cd packages/client && pnpm exec vitest run src/components/EmptyContainer`.
 
+## 13. PDF templates alone in the catalog
+
+- [x] 13.1 Replace `&type=pdf` with `&only=pdf` when `isFormsOnlyGallery`, so the catalog shows no other file type;
+  verify with `TemplateGallery.test.tsx` "Forms section" and
+  `cd packages/client && pnpm exec playwright test __tests__/template-gallery.spec.ts`.
+
 ## Workflow follow-up
 
+- Release the catalog's `only` parameter (oforms `develop`) to `templates.onlyoffice.com` before this change ships.
 - Deliver the catalog patch (no Desktop mode under `?host=`) to the templates team; the `id` and `ext` of the first
   patch are no longer needed.
 - Ship with the server change `template-gallery-file-url` and the buildtools `files:oform:trustedUrl`; rename the

@@ -132,7 +132,7 @@ test.describe("Template gallery in a folder", () => {
     const src = new URL((await frameElement(page).getAttribute("src")) ?? "");
     expect(src.origin).toBe(TEMPLATE_CATALOG_ORIGIN);
     expect(src.searchParams.get("locale")).toMatch(/^en/);
-    expect(src.searchParams.get("type")).toBeNull();
+    expect(src.searchParams.get("only")).toBeNull();
     expect(src.searchParams.get("host")).toBe("docspace");
   });
 
@@ -204,7 +204,7 @@ test.describe("Template gallery in the Forms section", () => {
 
     await expect(frameElement(page)).toBeVisible();
     const src = new URL((await frameElement(page).getAttribute("src")) ?? "");
-    expect(src.searchParams.get("type")).toBe("pdf");
+    expect(src.searchParams.get("only")).toBe("pdf");
   });
 
   test("Template in the Forms section", async ({ page, baseUrl }) => {

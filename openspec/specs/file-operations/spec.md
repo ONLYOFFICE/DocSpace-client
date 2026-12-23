@@ -165,6 +165,17 @@ the groups and one toast.
 - **WHEN** the upload is over and no failed file is left
 - **THEN** the title of the panel no longer says that files are being uploaded
 
+#### Scenario: Hint of the progress button during the upload
+
+- **WHEN** files have failed while others are still being uploaded or retried
+- **THEN** the hint shows the percent and, on its own line, how many files are failed at that moment, retried files left
+  out
+
+#### Scenario: Hint of the progress button after the upload
+
+- **WHEN** the upload is over, with or without failed files, and the user points at the progress button
+- **THEN** the hint has no upload percent, also after the failed files are skipped
+
 #### Scenario: Last error skipped
 
 - **WHEN** the user skips or successfully retries the last failed files

@@ -967,6 +967,7 @@ describe("UploadDataStore.startSessionFunc — session error", () => {
           percent: 0,
           completed: false,
           alert: true,
+          errorCount: 1,
         },
       ],
       [
@@ -975,6 +976,7 @@ describe("UploadDataStore.startSessionFunc — session error", () => {
           percent: 0,
           completed: true,
           alert: true,
+          errorCount: 2,
         },
       ],
       [{ operation: OPERATIONS_NAME.upload, alert: true, errorCount: 2 }],
@@ -1059,6 +1061,7 @@ describe("UploadDataStore.startSessionFunc — quota cascade", () => {
           percent: 0,
           completed: true,
           alert: true,
+          errorCount: 3,
         },
       ],
       [{ operation: OPERATIONS_NAME.upload, alert: true, errorCount: 3 }],

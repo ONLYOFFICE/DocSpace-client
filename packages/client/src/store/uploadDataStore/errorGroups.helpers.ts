@@ -90,6 +90,9 @@ export const getUploadErrorGroup = (
   return file.retryGroup ?? null;
 };
 
+export const countUploadErrors = (history: TUploadFile[]) =>
+  history.filter((file) => file.error).length;
+
 export const isConversionFailure = (file: TUploadFile) =>
   file.action === "convert" || file.action === "converted";
 

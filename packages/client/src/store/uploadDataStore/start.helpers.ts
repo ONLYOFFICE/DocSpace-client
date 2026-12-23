@@ -67,6 +67,7 @@ import { releaseUploadAutoLockSuspension, removeDuplicate } from "./helpers";
 import type { TUploadBrowserFile, TUploadFile, TUploadTarget } from "./helpers";
 import { withItemUploadContext } from "./target.helpers";
 import {
+  countUploadErrors,
   getUploadErrorGroup,
   isConversionFailure,
   rememberFailure,
@@ -691,6 +692,16 @@ const resetFailedFile = (file: TUploadFile) => {
   file.attempt = (file.attempt ?? 0) + 1;
 };
 
+const reportRemainingErrors = (self: UploadDataStore) => {
+  const errorCount = countUploadErrors(self.uploadedFilesHistory);
+
+  self.primaryProgressDataStore.setPrimaryProgressBarData({
+    operation: OPERATIONS_NAME.upload,
+    alert: errorCount > 0,
+    errorCount,
+  });
+};
+
 export async function retryUploadFilesImpl(
   self: UploadDataStore,
   t: TTranslation,
@@ -743,7 +754,7 @@ export async function retryUploadFilesImpl(
     };
 
     self.primaryProgressDataStore.setPrimaryProgressBarData(progressData);
-  }
+  } else reportRemainingErrors(self);
 
   const { pendingFinalize } = retryFile;
   if (pendingFinalize) {
@@ -834,7 +845,7 @@ export function skipUploadErrorsImpl(
     return;
   }
 
-  const errorCount = self.uploadedFilesHistory.filter((f) => f.error).length;
+  const errorCount = countUploadErrors(self.uploadedFilesHistory);
 
   self.primaryProgressDataStore.setPrimaryProgressBarData({
     operation: OPERATIONS_NAME.upload,
@@ -885,7 +896,7 @@ async function retryFilesTogether(
       canceled: false,
       showPanel: self.setUploadPanelVisible,
     });
-  }
+  } else if (resetFiles.length > 0) reportRemainingErrors(self);
 
   sendRetriedFiles(self, retryFiles, t);
 }

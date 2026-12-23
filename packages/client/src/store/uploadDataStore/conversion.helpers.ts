@@ -45,7 +45,7 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import { getConversationProgress, removeDuplicate } from "./helpers";
 import type { TConversionProgress, TUploadFile } from "./helpers";
-import { rememberFailure } from "./errorGroups.helpers";
+import { countUploadErrors, rememberFailure } from "./errorGroups.helpers";
 import type {
   default as UploadDataStore,
   TConversionFile,
@@ -128,7 +128,13 @@ export function setConversionPercentImpl(
 
   if (self.uploaded) {
     self.primaryProgressDataStore.setPrimaryProgressBarData(
-      alert ? { ...data, ...{ alert } } : data,
+      alert
+        ? {
+            ...data,
+            alert,
+            errorCount: countUploadErrors(self.uploadedFilesHistory),
+          }
+        : data,
     );
   }
 }
@@ -473,6 +479,7 @@ export async function startConversionImpl(
         const primaryProgressData = {
           operation: OPERATIONS_NAME.upload,
           alert: true,
+          errorCount: countUploadErrors(self.uploadedFilesHistory),
         };
 
         self.primaryProgressDataStore.setPrimaryProgressBarData(
@@ -533,9 +540,6 @@ export async function startConversionImpl(
         error = response && response[0] && response[0].error;
 
         if (error?.length) {
-          const percent = self.getConversationPercent(index + 1);
-          self.setConversionPercent(percent, !!error);
-
           runInAction(() => {
             const newFile = self.files.find((f) => f.fileId === fileId);
             if (newFile) {
@@ -543,11 +547,6 @@ export async function startConversionImpl(
               newFile.inConversion = false;
               if (fileInfo === "password") {
                 newFile.needPassword = true;
-
-                self.primaryProgressDataStore.setPrimaryProgressBarData({
-                  operation: OPERATIONS_NAME.upload,
-                  alert: true,
-                });
               }
             }
 
@@ -567,6 +566,19 @@ export async function startConversionImpl(
               Object.assign(operationObject, hFile);
             }
           });
+
+          self.setConversionPercent(
+            self.getConversationPercent(index + 1),
+            true,
+          );
+
+          if (fileInfo === "password") {
+            self.primaryProgressDataStore.setPrimaryProgressBarData({
+              operation: OPERATIONS_NAME.upload,
+              alert: true,
+              errorCount: countUploadErrors(self.uploadedFilesHistory),
+            });
+          }
 
           break;
         }
@@ -614,6 +626,7 @@ export async function startConversionImpl(
               self.primaryProgressDataStore.setPrimaryProgressBarData({
                 operation: OPERATIONS_NAME.upload,
                 alert: true,
+                errorCount: countUploadErrors(self.uploadedFilesHistory),
               });
             } else hFile.action = "converted";
           }

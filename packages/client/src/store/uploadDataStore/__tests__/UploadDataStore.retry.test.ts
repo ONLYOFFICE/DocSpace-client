@@ -444,9 +444,13 @@ describe("UploadDataStore.retryUploadFiles", () => {
     });
     expect(store.filesSize).toBe(111);
     expect(store.uploaded).toBe(false);
-    expect(
-      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
-    ).not.toHaveBeenCalled();
+    const setProgress = fakes.primaryProgressDataStore.setPrimaryProgressBarData;
+    expect(setProgress).toHaveBeenCalledTimes(1);
+    expect(setProgress).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      alert: false,
+      errorCount: 0,
+    });
 
     expect(parallelSpy).toHaveBeenCalledTimes(1);
     expect(parallelSpy).toHaveBeenCalledWith([store.files[0]], t);
@@ -612,9 +616,13 @@ describe("UploadDataStore.retryQuotaFailedFiles", () => {
     });
     expect(store.quotaErrorRaised).toBe(false);
     expect(store.filesSize).toBe(123);
-    expect(
-      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
-    ).not.toHaveBeenCalled();
+    const setProgress = fakes.primaryProgressDataStore.setPrimaryProgressBarData;
+    expect(setProgress).toHaveBeenCalledTimes(1);
+    expect(setProgress).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      alert: false,
+      errorCount: 0,
+    });
 
     expect(parallelSpy).toHaveBeenCalledTimes(1);
     expect(parallelSpy).toHaveBeenCalledWith([store.files[0]], t);

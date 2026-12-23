@@ -193,13 +193,49 @@ describe("UploadDataStore.startConversion — entry/exit branches", () => {
     expect(store.uploadedFilesHistory[0].needPassword).toBe(true);
 
     expect(progressCalls(fakes)).toEqual([
-      [{ operation: OPERATIONS_NAME.upload, alert: true }],
+      [{ operation: OPERATIONS_NAME.upload, alert: true, errorCount: 1 }],
     ]);
 
     expect(finishUploadFiles).not.toHaveBeenCalled();
     expect(store.converted).toBe(true);
     expect(store.filesToConversion).toEqual([]);
     expect(store.conversionPercent).toBe(0);
+  });
+
+  it("counts the file whose conversion has just failed", async () => {
+    const { store, fakes } = createTestUploadDataStore();
+    replaceAction(store, "finishUploadFiles");
+
+    const entry = makeUploadFile({
+      fileId: 42,
+      action: "uploaded",
+      needConvert: true,
+    });
+    store.files = [entry];
+    store.uploadedFilesHistory = [{ ...entry }];
+    store.filesToConversion = [conversionItem(42)];
+    store.uploaded = true;
+
+    vi.mocked(filesApi.convertFile).mockResolvedValue([
+      { progress: 0, result: null, error: "" },
+    ] as never);
+    vi.mocked(filesApi.getFileConversationProgress).mockResolvedValue([
+      { progress: 30, result: null, error: "Broken document" },
+    ] as never);
+
+    const run = store.startConversion(t);
+    await vi.advanceTimersByTimeAsync(1000);
+    await run;
+
+    expect(progressCalls(fakes)).toContainEqual([
+      {
+        operation: OPERATIONS_NAME.upload,
+        percent: 100,
+        completed: false,
+        alert: true,
+        errorCount: 1,
+      },
+    ]);
   });
 
   it("a poller rejection stamps the message on the file and stops polling that file", async () => {
@@ -262,6 +298,7 @@ describe("UploadDataStore.startConversion — entry/exit branches", () => {
         {
           operation: OPERATIONS_NAME.upload,
           alert: true,
+          errorCount: 1,
           percent: 100,
           completed: true,
         },

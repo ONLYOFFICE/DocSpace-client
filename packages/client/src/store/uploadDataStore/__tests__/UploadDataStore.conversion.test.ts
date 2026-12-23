@@ -579,6 +579,7 @@ describe("UploadDataStore.setConversionPercent — characterization", () => {
       percent: 80,
       completed: false,
       alert: true,
+      errorCount: 0,
     });
   });
 

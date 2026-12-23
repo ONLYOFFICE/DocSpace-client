@@ -157,6 +157,49 @@ describe("UploadDataStore.retryUploadErrors", () => {
   });
 });
 
+describe("UploadDataStore error count of the progress button", () => {
+  it("leaves out the retried files while other uploads still run", async () => {
+    const { store, setProgress } = createStore([
+      quota("q1"),
+      failed("f1"),
+      failed("f2"),
+      { uniqueId: "running" },
+    ]);
+    store.uploaded = false;
+
+    await store.retryUploadErrors(t, "failed");
+    expect(setProgress).toHaveBeenLastCalledWith(
+      expect.objectContaining({ alert: true, errorCount: 1 }),
+    );
+
+    await store.retryUploadErrors(t, "storage");
+    expect(setProgress).toHaveBeenLastCalledWith(
+      expect.objectContaining({ alert: false, errorCount: 0 }),
+    );
+  });
+
+  it("starts from one when the first retried file fails again", async () => {
+    const { store, setProgress } = createStore([
+      failed("f1"),
+      failed("f2"),
+      failed("f3"),
+    ]);
+    asMock(startUploadSession).mockRejectedValueOnce(new Error("boom"));
+    asMock(startUploadSession).mockImplementation(() => new Promise(() => {}));
+
+    await store.retryUploadErrors(t, "failed");
+    await store.startSessionFunc(0, t);
+
+    expect(setProgress).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        completed: false,
+        alert: true,
+        errorCount: 1,
+      }),
+    );
+  });
+});
+
 describe("UploadDataStore.cancelUpload during a retry", () => {
   it("returns the retried files to their groups as they were", async () => {
     const { store } = createStore([

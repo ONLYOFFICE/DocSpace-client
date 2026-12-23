@@ -62,6 +62,7 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import i18n from "../../i18n";
 
+import { countUploadErrors } from "./errorGroups.helpers";
 import { acquireUploadAutoLockSuspension } from "./helpers";
 import type {
   TPendingFinalize,
@@ -628,6 +629,7 @@ export function failUploadItem(
     operation: OPERATIONS_NAME.upload,
     percent: newPercent,
     alert: true,
+    errorCount: countUploadErrors(self.uploadedFilesHistory),
   });
   self.currentUploadNumber -= 1;
   const nextFileIndex = self.files.findIndex((f) => !f.inAction);
@@ -922,6 +924,7 @@ function failUploadSession(
     percent: newPercent,
     completed: allFilesIsUploaded,
     alert: true,
+    errorCount: countUploadErrors(self.uploadedFilesHistory),
   });
 
   self.currentUploadNumber -= 1;

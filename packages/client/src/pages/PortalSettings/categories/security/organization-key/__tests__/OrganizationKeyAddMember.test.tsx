@@ -349,6 +349,26 @@ describe("A recovery administrator adds a member to a private room from the tab"
     expect(screen.queryByTestId("restore_access_continue")).toBeNull();
   });
 
+  it("Stays until the server has answered", async () => {
+    let answer = () => {};
+    vi.mocked(addRecoveryRoomMember).mockReturnValue(
+      new Promise((resolve) => {
+        answer = () => resolve({ roomId: 7, userId: "bob", access: ShareAccessRights.ReadOnly });
+      }),
+    );
+    const actor = userEvent.setup();
+    renderDialog();
+    await choose(actor);
+    await actor.click(screen.getByTestId("organization_key_room_add_confirm"));
+
+    await actor.keyboard("{Escape}");
+    expect(screen.getByTestId("organization_key_room_add_cancel")).toBeDisabled();
+    expect(onClose).not.toHaveBeenCalled();
+
+    await act(async () => answer());
+    expect(await screen.findByTestId("restore_access_key")).toBeInTheDocument();
+  });
+
   it("Not confirmed", async () => {
     const actor = userEvent.setup();
     renderDialog();

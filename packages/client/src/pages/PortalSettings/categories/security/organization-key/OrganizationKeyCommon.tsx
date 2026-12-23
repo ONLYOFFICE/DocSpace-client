@@ -57,7 +57,10 @@ import type { PeopleFilter } from "@onlyoffice/apps-ui-kit/selectors/People/Peop
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
+import { KeyDialogAnnouncement } from "@docspace/shared/dialogs/key-dialog-announcement";
+import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
+import { useRefocusAfterFailure } from "@docspace/shared/dialogs/key-dialog-refocus";
 
 /** Profiles by id, each asked for once; a removed person has none to read. */
 export const usePeople = () => {
@@ -190,6 +193,18 @@ export const CallerPasswordDialog = ({
   const titleId = useId();
   const fieldId = useId();
   const refused = refusal !== null;
+  const refusalText =
+    refusal === "blocked"
+      ? t("Common:OrganizationKeyPasswordBlocked")
+      : t("Common:OrganizationKeyPasswordRefused");
+  useRefocusAfterFailure(fieldId, refused && !isLoading);
+  // Spec: private-rooms/key-management, "A dialog that sends the password stays until the answer"
+  const { requestClose } = useKeyDialogCloseGuard({
+    visible: true,
+    dirty: false,
+    onCancel: onClose,
+    busy: isLoading,
+  });
 
   const submit = async () => {
     if (!password || isLoading) return;
@@ -207,7 +222,7 @@ export const CallerPasswordDialog = ({
   return (
     <ModalDialog
       visible
-      onClose={onClose}
+      onClose={requestClose}
       displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
       autoMaxHeight
       aria-labelledby={titleId}
@@ -226,11 +241,8 @@ export const CallerPasswordDialog = ({
             labelFor={fieldId}
             isVertical
             hasError={refused}
-            errorMessage={
-              refusal === "blocked"
-                ? t("Common:OrganizationKeyPasswordBlocked")
-                : t("Common:OrganizationKeyPasswordRefused")
-            }
+            errorMessage={refusalText}
+            errorMessageWidth="100%"
           >
             <PasswordInput
               id={fieldId}
@@ -242,7 +254,10 @@ export const CallerPasswordDialog = ({
               isDisabled={isLoading}
               isAutoFocussed
               testId={testIds.field}
-              onChange={(_event, value) => setPassword(value ?? "")}
+              onChange={(_event, value) => {
+                setPassword(value ?? "");
+                setRefusal(null);
+              }}
               onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -251,6 +266,7 @@ export const CallerPasswordDialog = ({
               }}
             />
           </FieldContainer>
+          <KeyDialogAnnouncement text={refused ? refusalText : ""} />
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
@@ -268,6 +284,7 @@ export const CallerPasswordDialog = ({
           size={ButtonSize.normal}
           label={t("Common:CancelButton")}
           scale
+          isDisabled={isLoading}
           testId={testIds.cancel}
           onClick={onClose}
         />

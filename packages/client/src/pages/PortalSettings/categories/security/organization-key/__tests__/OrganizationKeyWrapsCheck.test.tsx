@@ -257,6 +257,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
     await screen.findByTestId("organization_key_wraps_result");
     expect(screen.queryByTestId("organization_key_wraps_key_in_memory")).toBeNull();
     expect(screen.queryByTestId("organization_key_wraps_delete")).toBeNull();
+    expect(screen.getByTestId("organization_key_wraps_stopped")).toBeVisible();
   });
 
   it("Interrupted check offered again", async () => {
@@ -494,7 +495,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
 
     await user.type(within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword"), "wrong{Enter}");
 
-    expect(await within(dialog).findByText("Common:OrganizationKeyPasswordRefused")).toBeInTheDocument();
+    expect(await within(dialog).findByText("Common:OrganizationKeyPasswordRefused", { ignore: "[role=status]" })).toBeInTheDocument();
     expect(
       screen.getByRole("dialog", { name: "Common:OrganizationKeyCheckWrapsDelete" }),
     ).toBeInTheDocument();
@@ -508,7 +509,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
 
     await user.type(within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword"), "right{Enter}");
 
-    expect(await within(dialog).findByText("Common:OrganizationKeyPasswordBlocked")).toBeInTheDocument();
+    expect(await within(dialog).findByText("Common:OrganizationKeyPasswordBlocked", { ignore: "[role=status]" })).toBeInTheDocument();
     expect(within(dialog).queryByText("Common:OrganizationKeyPasswordRefused")).toBeNull();
     expect(within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword")).toHaveAttribute("aria-invalid", "true");
     expect(screen.queryByTestId("organization_key_wraps_deleted")).toBeNull();
@@ -521,7 +522,7 @@ describe("Bad entries are deleted from the tab only after a separate confirmatio
     const field = within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword");
 
     await user.type(field, "zq-typed-pw{Enter}");
-    await within(dialog).findByText("Common:OrganizationKeyPasswordRefused");
+    await within(dialog).findByText("Common:OrganizationKeyPasswordRefused", { ignore: "[role=status]" });
 
     expect(field).toHaveValue("");
     expect(document.body.innerHTML).not.toContain("zq-typed-pw");
@@ -577,6 +578,50 @@ describe("The dialog of the deletion is usable from the keyboard", () => {
     const field = within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword");
 
     await waitFor(() => expect(field).toHaveFocus());
+  });
+
+  it("Password dialog while the answer is awaited", async () => {
+    let answer = () => {};
+    vi.mocked(deleteBadRecoveryWraps).mockReturnValue(
+      new Promise((resolve) => {
+        answer = () =>
+          resolve({ deleted: 3, left: [], passwordRefused: false, passwordBlocked: false });
+      }),
+    );
+    const { user } = await runWith(twoAuthors);
+    const dialog = await openDeletion(user);
+    await user.type(
+      within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword"),
+      "pw{Enter}",
+    );
+
+    await user.keyboard("{Escape}");
+    expect(screen.getByTestId("organization_key_wraps_delete_cancel")).toBeDisabled();
+    expect(
+      screen.getByRole("dialog", { name: "Common:OrganizationKeyCheckWrapsDelete" }),
+    ).toBeInTheDocument();
+
+    await act(async () => answer());
+    expect(await screen.findByTestId("organization_key_wraps_deleted")).toBeVisible();
+  });
+
+  it("announces a refusal, returns the focus and clears it on typing", async () => {
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 0, left: twoAuthors.bad, passwordRefused: true, passwordBlocked: false });
+    const { user } = await runWith(twoAuthors);
+    const dialog = await openDeletion(user);
+    const field = within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword");
+
+    await user.type(field, "pw{Enter}");
+
+    await waitFor(() =>
+      expect(within(dialog).getByTestId("key-dialog-announcement")).toHaveTextContent(
+        "Common:OrganizationKeyPasswordRefused",
+      ),
+    );
+    expect(field).toHaveFocus();
+    await user.type(field, "x");
+    expect(within(dialog).queryByText("Common:OrganizationKeyPasswordRefused")).toBeNull();
+    expect(field).not.toHaveAttribute("aria-invalid", "true");
   });
 
   it("marks the field invalid after a refusal", async () => {

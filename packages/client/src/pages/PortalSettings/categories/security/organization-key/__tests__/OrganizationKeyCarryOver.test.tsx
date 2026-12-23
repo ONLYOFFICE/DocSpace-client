@@ -85,7 +85,7 @@ vi.mock("@docspace/shared/services/private-room/recovery-key-carry", () => ({
   carryOverFiles: vi.fn(),
 }));
 vi.mock("@docspace/shared/api/people", () => ({
-  getUserById: vi.fn(async (id: string) => ({ id, displayName: `Name of ${id}` })),
+  getUserById: vi.fn(async (id: string) => ({ id, displayName: `Name of ${id}`.replace("bob", "bob &amp; co") })),
 }));
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: { error: vi.fn(), success: vi.fn() },
@@ -211,9 +211,19 @@ describe("Files are carried over from the tab", () => {
 
     expect(fake.sessions[0].isOpen).toBe(false);
     expect(await screen.findByTestId("organization_key_carry_result")).toBeInTheDocument();
+    expect(screen.getByTestId("organization_key_carry_stopped")).toBeVisible();
     expect(inMemory()).toBeNull();
     fireEvent.click(screen.getByTestId("organization_key_carry_close"));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("The dialog closed while the former words are read closes the session", async () => {
+    const { unmount } = renderDialog();
+    submitWords();
+    unmount();
+
+    await waitFor(() => expect(fake.sessions).toHaveLength(1));
+    await waitFor(() => expect(fake.sessions[0].isOpen).toBe(false));
   });
 
   it.each(["second step", "run"])("The dialog closed at the %s closes the session", async (at) => {
@@ -257,7 +267,7 @@ describe("Files are carried over from the tab", () => {
         screen.getAllByTestId("organization_key_carry_author").map((line) => line.textContent),
       ).toEqual([
         "Common:OrganizationKeyCheckWrapsAuthor Name of alice | 2",
-        "Common:OrganizationKeyCheckWrapsAuthor Name of bob | 1",
+        "Common:OrganizationKeyCheckWrapsAuthor Name of bob & co | 1",
       ]),
     );
   });

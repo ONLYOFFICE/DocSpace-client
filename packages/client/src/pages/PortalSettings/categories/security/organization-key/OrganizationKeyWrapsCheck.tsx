@@ -58,6 +58,7 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { useStores } from "SRC_DIR/store/useStore";
@@ -173,7 +174,7 @@ export const WrapsCheckDialog = ({
     if (ended.verifiedOn) onVerified(ended.verifiedOn);
     Array.from(new Set(ended.bad.map((entry) => entry.makerId))).forEach((id) => {
       getUserById(id)
-        .then((user: TUser) => setAuthors((known) => ({ ...known, [id]: user.displayName })))
+        .then((user: TUser) => setAuthors((known) => ({ ...known, [id]: Encoder.htmlDecode(user.displayName) })))
         .catch(() => {});
     });
   };
@@ -231,6 +232,11 @@ export const WrapsCheckDialog = ({
             ) : null}
             {result && shown ? (
               <div className={styles.summary} data-testid="organization_key_wraps_result">
+                {result.stopped ? (
+                  <Text as="p" dataTestId="organization_key_wraps_stopped">
+                    {t("Common:OrganizationKeyRunStopped")}
+                  </Text>
+                ) : null}
                 <Text>{t("Common:OrganizationKeyCheckWrapsGood", { count: shown.good })}</Text>
                 <Text className={shown.bad.length ? styles.warning : undefined}>
                   {t("Common:OrganizationKeyCheckWrapsBad", { count: shown.bad.length })}

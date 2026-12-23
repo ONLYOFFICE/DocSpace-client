@@ -82,6 +82,8 @@ import {
   getRecoveryKeyAdmins,
   setRecoveryKeyAdmins,
 } from "@docspace/shared/api/privacy";
+import { getUserById } from "@docspace/shared/api/people";
+import type { TUser } from "@docspace/shared/api/people/types";
 import { createPasswordHash } from "@docspace/shared/utils/common";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
@@ -167,6 +169,19 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
     expect(setRecoveryKeyAdmins).toHaveBeenCalledWith(["admin-1", "admin-2"], "hash-of-secret");
     expect(createPasswordHash).toHaveBeenCalledWith("secret", hashSettings);
     expect(await screen.findByText("Name of admin-2")).toBeInTheDocument();
+  });
+
+  it("Profile that cannot be read", async () => {
+    stored(["gone", "admin-1"]);
+    vi.mocked(getUserById).mockImplementation(async (id) => {
+      if (id === "gone") throw new Error("404");
+      return { id, displayName: `Name of ${id}` } as TUser;
+    });
+    renderTab({ isOwner: true });
+
+    expect(await screen.findByText("Name of owner")).toBeInTheDocument();
+    expect(await screen.findByText("Name of admin-1")).toBeInTheDocument();
+    expect(screen.getAllByTestId("organization_key_admin")).toHaveLength(2);
   });
 
   it("Owner cannot be removed", async () => {
@@ -289,7 +304,7 @@ describe("The list of recovery administrators is changed with the caller's passw
     const field = screen.getByLabelText("Common:Password");
     await waitFor(() => expect(field).toHaveAttribute("aria-invalid", "true"));
     expect(
-      within(await passwordDialog()).getByText("Common:OrganizationKeyPasswordRefused"),
+      within(await passwordDialog()).getByText("Common:OrganizationKeyPasswordRefused", { ignore: "[role=status]" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Name of admin-2")).toBeNull();
     expect(screen.getAllByTestId("organization_key_admin")).toHaveLength(1);
@@ -306,7 +321,7 @@ describe("The list of recovery administrators is changed with the caller's passw
     const field = screen.getByLabelText("Common:Password");
     await waitFor(() => expect(field).toHaveAttribute("aria-invalid", "true"));
     const dialog = await passwordDialog();
-    expect(within(dialog).getByText("Common:OrganizationKeyPasswordBlocked")).toBeInTheDocument();
+    expect(within(dialog).getByText("Common:OrganizationKeyPasswordBlocked", { ignore: "[role=status]" })).toBeInTheDocument();
     expect(within(dialog).queryByText("Common:OrganizationKeyPasswordRefused")).toBeNull();
     expect(screen.queryByText("Name of admin-2")).toBeNull();
   });

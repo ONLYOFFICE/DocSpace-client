@@ -177,6 +177,16 @@ describe("The organization key is created in three steps with the owner's passwo
 
     expect(screen.queryByTestId("organization_key_password")).toBeNull();
     expect(wordInputs()).toHaveLength(4);
+    expect(screen.getAllByText("Common:OrganizationKeyConfirmWrong").length).toBeGreaterThan(0);
+    await waitFor(() =>
+      expect(screen.getByTestId("key-dialog-announcement")).toHaveTextContent(
+        "Common:OrganizationKeyConfirmWrong",
+      ),
+    );
+    expect(wordInputs()[0]).toHaveFocus();
+
+    await user.type(wordInputs()[0], "x");
+    expect(screen.queryByText("Common:OrganizationKeyConfirmWrong")).toBeNull();
   });
 
   it("Another key found after a lost answer", async () => {
@@ -203,7 +213,7 @@ describe("The organization key is created in three steps with the owner's passwo
     await typePassword(user, "wrong");
 
     expect(
-      await screen.findByText("Common:OrganizationKeyPasswordWrong"),
+      await screen.findByText("Common:OrganizationKeyPasswordWrong", { ignore: "[role=status]" }),
     ).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
 
@@ -227,7 +237,7 @@ describe("The organization key is created in three steps with the owner's passwo
     await typePassword(user, "pw");
 
     expect(
-      await screen.findByText("Common:OrganizationKeyPasswordBlocked"),
+      await screen.findByText("Common:OrganizationKeyPasswordBlocked", { ignore: "[role=status]" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Common:OrganizationKeyPasswordWrong")).toBeNull();
     expect(onClose).not.toHaveBeenCalled();
@@ -268,7 +278,7 @@ describe("The organization key is created in three steps with the owner's passwo
 
     await typePassword(user, "secret");
 
-    await screen.findByText("Common:OrganizationKeyPasswordWrong");
+    await screen.findByText("Common:OrganizationKeyPasswordWrong", { ignore: "[role=status]" });
     expect(screen.getByLabelText("Common:Password")).toHaveValue("");
     for (const [, value] of setItem.mock.calls) {
       expect(value).not.toContain("secret");
@@ -416,7 +426,7 @@ describe("The organization key is changed from the tab", () => {
     await typePassword(user, "wrong");
 
     expect(
-      await screen.findByText("Common:OrganizationKeyPasswordWrong"),
+      await screen.findByText("Common:OrganizationKeyPasswordWrong", { ignore: "[role=status]" }),
     ).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
   });

@@ -263,7 +263,7 @@ describe.each(["disable", "enable", "delete"] as Action[])("Refusals of the dial
     const refresh = renderTab(now);
     await confirm(action);
 
-    expect(await screen.findByText(text)).toBeInTheDocument();
+    expect(await screen.findByText(text, { ignore: "[role=status]" })).toBeInTheDocument();
     expect(dialog()).toBeInTheDocument();
     expect(refresh).not.toHaveBeenCalled();
   });

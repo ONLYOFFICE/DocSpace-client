@@ -83,13 +83,11 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
 
   const show = useCallback((list: TRecoveryKeyAdmins) => {
     setAdmins(list);
-    Promise.all(
-      [list.ownerId, ...list.userIds].map((id) =>
-        getUserById(id).then((user: TUser) => [id, user] as const),
-      ),
-    )
-      .then((pairs) => setUsers(Object.fromEntries(pairs)))
-      .catch(() => {});
+    [list.ownerId, ...list.userIds].forEach((id) => {
+      getUserById(id)
+        .then((user: TUser) => setUsers((known) => ({ ...known, [id]: user })))
+        .catch(() => {});
+    });
   }, []);
 
   useEffect(() => {

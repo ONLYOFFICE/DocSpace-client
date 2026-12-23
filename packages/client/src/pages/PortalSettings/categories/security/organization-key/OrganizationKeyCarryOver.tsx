@@ -57,6 +57,7 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
 
@@ -225,6 +226,11 @@ export const OrganizationKeyCarryOver = ({
                 {result.keyChanged ? (
                   <Text className={styles.warning}>{t("Common:OrganizationKeyStateChanged")}</Text>
                 ) : null}
+                {result.stopped ? (
+                  <Text as="p" dataTestId="organization_key_carry_stopped">
+                    {t("Common:OrganizationKeyRunStopped")}
+                  </Text>
+                ) : null}
                 <Text>{t("Common:OrganizationKeyCarryOverDone", { count: result.carried })}</Text>
                 <Text className={result.bad.length ? styles.warning : undefined}>
                   {t("Common:OrganizationKeyCheckWrapsBad", { count: result.bad.length })}
@@ -235,7 +241,9 @@ export const OrganizationKeyCarryOver = ({
                 {Array.from(byAuthor).map(([id, count]) => (
                   <Text as="p" key={id} dataTestId="organization_key_carry_author">
                     {t("Common:OrganizationKeyCheckWrapsAuthor", {
-                      userName: authors[id]?.displayName ?? t("Common:Unknown"),
+                      userName: authors[id]
+                        ? Encoder.htmlDecode(authors[id].displayName)
+                        : t("Common:Unknown"),
                       count,
                     })}
                   </Text>

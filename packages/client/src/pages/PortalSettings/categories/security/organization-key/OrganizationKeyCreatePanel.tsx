@@ -68,7 +68,9 @@ import phraseStyles from "@docspace/shared/dialogs/key-generation/RecoveryPhrase
 
 import styles from "./OrganizationKey.module.scss";
 import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
+import { KeyDialogAnnouncement } from "@docspace/shared/dialogs/key-dialog-announcement";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
+import { useRefocusAfterFailure } from "@docspace/shared/dialogs/key-dialog-refocus";
 import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
 
 type Step = "reason" | "words" | "confirm" | "password";
@@ -93,12 +95,19 @@ export const OrganizationKeyCreatePanel = observer(({
   const [words, setWords] = useState<string[]>([]);
   const [step, setStep] = useState<Step>(STEPS[mode][0]);
   const passwordId = useId();
+  const wordId = useId();
   const [typed, setTyped] = useState<string[]>([]);
   const [typedWrong, setTypedWrong] = useState(false);
   const [password, setPassword] = useState("");
   const [refusal, setRefusal] = useState<"refused" | "blocked" | null>(null);
   const passwordRefused = refusal !== null;
   const [isLoading, setIsLoading] = useState(false);
+  const refusalText =
+    refusal === "blocked"
+      ? t("Common:OrganizationKeyPasswordBlocked")
+      : t("Common:OrganizationKeyPasswordWrong");
+  useRefocusAfterFailure(passwordId, passwordRefused && !isLoading);
+  useRefocusAfterFailure(`${wordId}-0`, typedWrong);
   const [reason, setReason] = useState<Reason | null>(null);
   const [isSettingsRead, setIsSettingsRead] = useState(false);
 
@@ -300,10 +309,20 @@ export const OrganizationKeyCreatePanel = observer(({
                   key={position}
                   labelVisible
                   labelText={t("Common:OrganizationKeyConfirmWord", { position: position + 1 })}
+                  labelFor={`${wordId}-${index}`}
                   isVertical
                   hasError={typedWrong}
+                  errorMessage={
+                    index === positions.length - 1
+                      ? t("Common:OrganizationKeyConfirmWrong")
+                      : undefined
+                  }
+                  errorMessageWidth="100%"
                 >
                   <TextInput
+                    id={`${wordId}-${index}`}
+                    autoComplete="off"
+                    spellCheck={false}
                     type={InputType.text}
                     value={typed[index] ?? ""}
                     hasError={typedWrong}
@@ -312,10 +331,14 @@ export const OrganizationKeyCreatePanel = observer(({
                       const next = typed.slice();
                       next[index] = e.target.value;
                       setTyped(next);
+                      setTypedWrong(false);
                     }}
                   />
                 </FieldContainer>
               ))}
+              <KeyDialogAnnouncement
+                text={typedWrong ? t("Common:OrganizationKeyConfirmWrong") : ""}
+              />
             </div>
           ) : (
             <div className={styles.dialogBody}>
@@ -326,11 +349,8 @@ export const OrganizationKeyCreatePanel = observer(({
                 labelFor={passwordId}
                 isVertical
                 hasError={passwordRefused}
-                errorMessage={
-                  refusal === "blocked"
-                    ? t("Common:OrganizationKeyPasswordBlocked")
-                    : t("Common:OrganizationKeyPasswordWrong")
-                }
+                errorMessage={refusalText}
+                errorMessageWidth="100%"
               >
                 <PasswordInput
                   id={passwordId}
@@ -341,9 +361,13 @@ export const OrganizationKeyCreatePanel = observer(({
                   hasError={passwordRefused}
                   isDisabled={isLoading}
                   testId="organization_key_password"
-                  onChange={(_event, value) => setPassword(value ?? "")}
+                  onChange={(_event, value) => {
+                    setPassword(value ?? "");
+                    setRefusal(null);
+                  }}
                 />
               </FieldContainer>
+              <KeyDialogAnnouncement text={passwordRefused ? refusalText : ""} />
             </div>
           )}
         </ModalDialog.Body>
@@ -416,6 +440,7 @@ export const OrganizationKeyCreatePanel = observer(({
             size={ButtonSize.normal}
             scale
             label={t("Common:CancelButton")}
+            isDisabled={isLoading}
             testId="organization_key_cancel"
             onClick={onClose}
           />

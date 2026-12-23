@@ -640,7 +640,7 @@ test.describe("Organization key tab", () => {
       mask: [fingerprint(page), dialog.locator("p").first()],
     });
     await answerStateDialog(page, "wrong");
-    await expect(page.getByText("The password was not accepted, and nothing was changed.")).toBeVisible();
+    await expect(page.getByText("The password was not accepted, and nothing was changed.").first()).toBeVisible();
     expect(handle.current?.getRecoveryKey()?.state).toBe("active");
 
     await answerStateDialog(page, ADMIN_PASSWORD);

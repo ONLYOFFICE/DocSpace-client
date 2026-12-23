@@ -141,7 +141,12 @@ export const AssignOwnerDialog = ({
   };
 
   return (
-    <ModalDialog visible onClose={onClose} displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE} autoMaxHeight>
+    <ModalDialog
+      visible
+      onClose={() => !isSending && onClose()}
+      displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
+      autoMaxHeight
+    >
       <ModalDialog.Header>{t("Common:OrganizationKeyRoomAssignOwner")}</ModalDialog.Header>
       <ModalDialog.Body>
         <div className={styles.dialogBody}>
@@ -199,6 +204,7 @@ export const AssignOwnerDialog = ({
           label={t("Common:CancelButton")}
           size={ButtonSize.normal}
           scale
+          isDisabled={isSending}
           testId="organization_key_room_owner_cancel"
           onClick={onClose}
         />

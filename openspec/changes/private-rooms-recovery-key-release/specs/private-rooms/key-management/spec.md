@@ -92,6 +92,17 @@ While the active recovery key is one the browser does not accept again (encrypti
 - **WHEN** the key is disabled
 - **THEN** the block is not shown
 
+### Requirement: A dialog that sends the password stays until the answer
+The system SHALL keep a dialog of the organization key that sent the password of the caller's account, or added a member or an owner to a room, open until the server has answered: the cross, Escape and the cancel action do nothing meanwhile. A refused password SHALL be announced, SHALL return the focus to its field, and SHALL be cleared once the user types again.
+
+#### Scenario: Password dialog while the answer is awaited
+- **WHEN** the administrator presses Escape, the cross or the cancel action before the server has answered
+- **THEN** the dialog stays, and the answer is shown in it or closes it
+
+#### Scenario: Refusal cleared
+- **WHEN** the password was refused and the administrator types again
+- **THEN** the text of the refusal and the mark of the field are gone
+
 ## MODIFIED Requirements
 
 ### Requirement: A user asks for access to a file again
@@ -184,7 +195,7 @@ The system SHALL let the portal owner and every recovery administrator create th
 
 #### Scenario: Wrong word typed back
 - **WHEN** a word typed back differs from the word shown
-- **THEN** the third step is not offered
+- **THEN** the third step is not offered, Common:OrganizationKeyConfirmWrong is shown at the fields and announced, and it is gone once a word is changed
 
 #### Scenario: Wrong password
 - **WHEN** the server refuses the password as wrong
@@ -427,3 +438,66 @@ The system SHALL hand the file keys to the added member in the steps of a recove
 #### Scenario: Files the member still lacks
 - **WHEN** the hand-out starts for a person who already holds the keys of some files of the room
 - **THEN** the numbers name only the files that person still lacks, and with none of them Common:RestoreAccessNothing is shown and the words are not asked for
+
+### Requirement: The files prepared for recovery are checked from the tab
+
+The system SHALL offer to the portal owner and to recovery administrators of a portal with an active key the action Common:OrganizationKeyCheckWraps: the 24 words typed once, then a run over the rooms with the progress Common:OrganizationKeyCheckWrapsProgress, the block Common:RestoreAccessKeyInMemory and the action to stop. The tab SHALL show the time of the last full check (Common:OrganizationKeyCheckWrapsVerified) when the server names one.
+
+#### Scenario: Check started
+- **WHEN** the words of the organization key are entered
+- **THEN** the progress, the block and the stop action are shown
+
+#### Scenario: Words of another key
+- **WHEN** a valid phrase of another key is entered
+- **THEN** Common:RestoreAccessWrongWords is shown and no room is requested
+
+#### Scenario: Stopped
+- **WHEN** the administrator stops the check or closes its dialog
+- **THEN** no further request is sent and the block is gone
+
+#### Scenario: Interrupted check offered again
+- **WHEN** the tab is opened after an interrupted check
+- **THEN** Common:OrganizationKeyCheckWrapsInterrupted is shown, and the check goes on after the words are entered
+
+#### Scenario: Full check ended
+- **WHEN** a check read every room
+- **THEN** the tab shows the new time of the last full check
+
+#### Scenario: Check that left rooms unread
+- **WHEN** a check ended without reading every room
+- **THEN** Common:OrganizationKeyCheckWrapsIncomplete is shown with the result, and the time of the last full check is unchanged
+
+#### Scenario: What the action says
+- **WHEN** the action is shown
+- **THEN** Common:OrganizationKeyCheckWrapsText says that reading the entries and the headers of the files is recorded in the audit trail
+
+#### Scenario: Result of a stopped check
+- **WHEN** the administrator stops the check and the dialog stays open
+- **THEN** Common:OrganizationKeyRunStopped is shown above the numbers
+
+### Requirement: Files are carried over from the tab
+The system SHALL open with the action Common:OrganizationKeyCarryOver a dialog that asks for the 24 words of the former key and then for those of the current key, each with the fingerprint of its key, and runs with the progress Common:OrganizationKeyCarryOverProgress, the block Common:RestoreAccessKeyInMemory and the action to stop. The first step SHALL say what to do when the former words are lost (Common:OrganizationKeyCarryOverLost).
+
+#### Scenario: Both phrases entered
+- **WHEN** the words of both keys are entered
+- **THEN** the run starts and the words are not asked for again until it ends
+
+#### Scenario: Words of another key
+- **WHEN** a phrase belongs to another key than the one it is asked for
+- **THEN** Common:OrganizationKeyCarryOverWrongFormerWords is shown at the step of the former words, Common:RestoreAccessWrongWords at that of the current ones, and no entry is requested
+
+#### Scenario: Stopped
+- **WHEN** the administrator stops the run or closes the dialog
+- **THEN** no further request is sent, the block is gone, and the tab shows the number of files left
+
+#### Scenario: Result
+- **WHEN** a run ends
+- **THEN** the numbers of files carried over, bad and not checked are shown, bad ones by their author, and the rooms not finished by their names
+
+#### Scenario: Former words lost
+- **WHEN** the administrator reads the first step
+- **THEN** it says that members have to open the portal and trust the new key, and that archived rooms have to be restored first
+
+#### Scenario: Result of a stopped run
+- **WHEN** the administrator stops the run and the dialog stays open
+- **THEN** Common:OrganizationKeyRunStopped is shown above the numbers

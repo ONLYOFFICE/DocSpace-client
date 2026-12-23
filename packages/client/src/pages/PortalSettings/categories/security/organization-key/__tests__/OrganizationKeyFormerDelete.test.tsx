@@ -235,7 +235,7 @@ describe("The portal owner deletes the entries of the former key", () => {
     const refresh = renderTab();
     await confirm();
 
-    expect(await screen.findByText(text)).toBeInTheDocument();
+    expect(await screen.findByText(text, { ignore: "[role=status]" })).toBeInTheDocument();
     expect(dialog()).toBeInTheDocument();
     expect(refresh).not.toHaveBeenCalled();
   });

@@ -38,6 +38,7 @@ import type { SkippedMemberKey } from "@docspace/shared/services/private-room/me
 import { ConflictResolveType } from "@docspace/shared/enums";
 import type { MoveSourceRef } from "@docspace/shared/services/private-room/encrypted-upload";
 import { getFileInfo } from "@docspace/shared/api/files";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
 
@@ -49,6 +50,7 @@ import type {
 import type FilesFilter from "@docspace/shared/api/files/filter";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
+import type { CurrentQuotasStore } from "@docspace/shared/store/CurrentQuotaStore";
 import type { Nullable, TTranslation } from "@docspace/shared/types";
 import type { TConflictResolveDialogData } from "SRC_DIR/components/dialogs/ConflictResolveDialog/ConflictResolveDialog.types";
 
@@ -88,7 +90,16 @@ import {
   setConversionPercentImpl,
   startConversionFromFilesImpl,
   startConversionImpl,
+  submitUploadPasswordImpl,
 } from "./uploadDataStore/conversion.helpers";
+import {
+  getUploadSummary,
+  splitUploadHistory,
+} from "./uploadDataStore/errorGroups.helpers";
+import type {
+  TUploadErrorGroup,
+  TUploadPanelView,
+} from "./uploadDataStore/errorGroups.helpers";
 import {
   cancelEncryptedBatchUploadImpl,
   deleteMovedEncryptedSourceImpl,
@@ -104,6 +115,8 @@ import {
   handleUploadConflictsImpl,
   keepBothPrivateNamesImpl,
   retryQuotaFailedFilesImpl,
+  retryUploadErrorsImpl,
+  skipUploadErrorsImpl,
   retryUploadFilesImpl,
   setConflictDialogDataImpl,
   startUploadImpl,
@@ -191,6 +204,7 @@ export type TUploadChunk = {
 export type TChunkData = {
   operationId: string;
   file: TUploadBrowserFile;
+  attempt?: number;
   fileSize?: number;
   indexOfFile: number;
   path: number[];
@@ -258,6 +272,8 @@ class UploadDataStore {
 
   userStore: UserStore;
 
+  currentQuotaStore: CurrentQuotasStore;
+
   files: TUploadFile[] = [];
 
   /** Member key changes refused during this session (`userId:publicKey`). */
@@ -297,6 +313,8 @@ class UploadDataStore {
 
   uploadPanelVisible = false;
 
+  uploadPanelView: TUploadPanelView = "list";
+
   selectedUploadFile: TUploadFile[] = [];
 
   errors = 0;
@@ -319,6 +337,8 @@ class UploadDataStore {
 
   quotaErrorRaised = false;
 
+  quotaToastId: Nullable<ReturnType<typeof toastr.error>> = null;
+
   constructor(
     settingsStore: SettingsStore,
     treeFoldersStore: TreeFoldersStore,
@@ -329,6 +349,7 @@ class UploadDataStore {
     dialogsStore: DialogsStore,
     filesSettingsStore: FilesSettingsStore,
     userStore: UserStore,
+    currentQuotaStore: CurrentQuotasStore,
   ) {
     makeAutoObservable(this, { memberFanOutChain: false });
     this.settingsStore = settingsStore;
@@ -340,6 +361,7 @@ class UploadDataStore {
     this.dialogsStore = dialogsStore;
     this.filesSettingsStore = filesSettingsStore;
     this.userStore = userStore;
+    this.currentQuotaStore = currentQuotaStore;
   }
 
   deleteMovedEncryptedSource = (moveSource: MoveSourceRef) =>
@@ -403,8 +425,70 @@ class UploadDataStore {
   };
 
   setUploadPanelVisible = (uploadPanelVisible: boolean) => {
+    if (uploadPanelVisible && !this.uploadPanelVisible)
+      this.uploadPanelView = this.uploadErrorsCount > 0 ? "errors" : "list";
+
+    if (uploadPanelVisible) this.closeQuotaToast();
+
     this.uploadPanelVisible = uploadPanelVisible;
   };
+
+  closeQuotaToast = () => {
+    if (!this.quotaToastId) return;
+
+    toastr.dismiss(this.quotaToastId);
+    this.quotaToastId = null;
+  };
+
+  setUploadPanelView = (view: TUploadPanelView) => {
+    this.uploadPanelView = view;
+  };
+
+  get uploadHistorySplit() {
+    return splitUploadHistory(this.uploadedFilesHistory);
+  }
+
+  get uploadErrorGroups() {
+    return this.uploadHistorySplit.groups;
+  }
+
+  get uploadErrorsCount() {
+    return this.uploadHistorySplit.errorsCount;
+  }
+
+  get uploadListFiles() {
+    return this.uploadHistorySplit.listFiles;
+  }
+
+  get uploadSummary() {
+    return getUploadSummary(this.uploadHistorySplit, this.files);
+  }
+
+  get isUploadFinished() {
+    const { total, uploaded } = this.uploadHistorySplit;
+
+    return this.uploaded && (this.converted || uploaded === total);
+  }
+
+  setPasswordDraft = (uniqueId: string, password: string) => {
+    const file = this.uploadedFilesHistory.find((f) => f.uniqueId === uniqueId);
+    if (!file) return;
+
+    file.passwordDraft = password;
+    file.passwordTried = false;
+  };
+
+  setPasswordInputVisible = (uniqueId: string, visible: boolean) => {
+    const file = this.uploadedFilesHistory.find((f) => f.uniqueId === uniqueId);
+
+    if (file) file.passwordInputVisible = visible;
+  };
+
+  submitUploadPassword = (
+    t: TTranslation,
+    uniqueId: string,
+    password: string,
+  ) => submitUploadPasswordImpl(this, t, uniqueId, password);
 
   setConversionPanelVisible = (conversionVisible: boolean) => {
     this.conversionVisible = conversionVisible;
@@ -434,6 +518,7 @@ class UploadDataStore {
   };
 
   clearUploadData = () => {
+    this.closeQuotaToast();
     this.files = [];
     this.filesToConversion = [];
     this.uploadedFilesHistory = [];
@@ -626,6 +711,12 @@ class UploadDataStore {
 
   retryQuotaFailedFiles = (t: TTranslation) =>
     retryQuotaFailedFilesImpl(this, t);
+
+  retryUploadErrors = (t: TTranslation, group: TUploadErrorGroup) =>
+    retryUploadErrorsImpl(this, t, group);
+
+  skipUploadErrors = (group: TUploadErrorGroup) =>
+    skipUploadErrorsImpl(this, group);
 
   startUploadFiles = (t: TTranslation, createNewIfExist = true) =>
     startUploadFilesImpl(this, t, createNewIfExist);

@@ -666,6 +666,7 @@ describe("UploadDataStore.startSessionFunc — encrypted upload through the shar
       operation: OPERATIONS_NAME.upload,
       percent: 0,
       alert: true,
+      errorCount: 1,
     });
 
     expect(store.currentUploadNumber).toBe(0);
@@ -715,6 +716,7 @@ describe("UploadDataStore.startSessionFunc — uploader without a key", () => {
       operation: OPERATIONS_NAME.upload,
       percent: 0,
       alert: true,
+      errorCount: 1,
     });
     expect(store.currentUploadNumber).toBe(0);
     expect(store.finishUploadFilesCalled).toBe(true);

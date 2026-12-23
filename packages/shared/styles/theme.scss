@@ -1729,6 +1729,9 @@
   --files-panels-upload-icon-color: #{$light-error-status};
   --files-panels-upload-positive-status-color: #{$light-status-positive};
   --files-panels-upload-progress-color: #{$light-gray-dark};
+  --upload-panel-secondary-color: #{$gray-text};
+  --upload-panel-border-color: #{$gray-light-mid};
+  --upload-panel-summary-background: #{$gray-light};
 }
 
 .dark {
@@ -1736,6 +1739,9 @@
   --files-panels-upload-icon-color: #{$dark-error-status};
   --files-panels-upload-positive-status-color: #{$dark-status-positive};
   --files-panels-upload-progress-color: #{$gray-dark};
+  --upload-panel-secondary-color: #{$dark-gray-dark};
+  --upload-panel-border-color: #{$gray-dark-strong};
+  --upload-panel-summary-background: #{$dark-gray-light};
 }
 
 .light {

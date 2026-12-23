@@ -652,7 +652,8 @@ export default inject(
       aiProjectRoomsDialogVisible: aiProjectsStore.roomsSelector !== null,
       editSkillDialogVisible:
         dialogsStore.editSkillFile !== null ||
-        dialogsStore.newSkillFolderId !== null,
+        dialogsStore.newSkillFolderId !== null ||
+        dialogsStore.fixSkillFile !== null,
       preparationPortalDialogVisible,
       uploadPanelVisible,
       copyPanelVisible,

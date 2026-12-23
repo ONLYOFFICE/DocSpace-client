@@ -273,6 +273,12 @@ class DialogsStore {
   /** The dialog only shows the skill's instructions: "View instructions". */
   editSkillReadOnly = false;
 
+  /**
+   * A Markdown file a skill set refused to take by copy or move, and that
+   * set: the skill dialog opens on the file's text, to create the skill there.
+   */
+  fixSkillFile: Nullable<{ file: TFile; folderId: number | string }> = null;
+
   convertPasswordDialogVisible = false;
 
   inviteQuotaWarningDialogVisible = false;
@@ -1068,6 +1074,11 @@ class DialogsStore {
   setEditSkillFile = (file: Nullable<TFile>, readOnly = false) => {
     this.editSkillFile = file;
     this.editSkillReadOnly = !!file && readOnly;
+  };
+
+  /** Opens the skill dialog on a file a skill set refused, to fix it into a skill of that set. */
+  setFixSkillFile = (file: Nullable<TFile>, folderId?: number | string) => {
+    this.fixSkillFile = file && folderId !== undefined ? { file, folderId } : null;
   };
 
   createMasterForm = async (

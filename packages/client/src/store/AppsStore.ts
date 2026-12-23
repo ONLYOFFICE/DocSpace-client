@@ -294,13 +294,13 @@ class AppsStore {
     return updated;
   };
 
-  installAiForms = async (roomId: number, libraryId?: number) => {
-    await this.saveSettings("ai-forms", { roomId, libraryId });
+  installAiForms = async (roomId: number) => {
+    await this.saveSettings("ai-forms", { roomId });
     await this.enable("ai-forms", true);
   };
 
   // Disable ai-forms and wipe its stored settings so a subsequent re-enable
-  // goes through the full install flow (new room + library) rather than
+  // goes through the full install flow (new room) rather than
   // silently re-pointing at the orphaned rooms.
   uninstallAiForms = async () => {
     await this.enable("ai-forms", false);

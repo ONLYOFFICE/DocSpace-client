@@ -108,6 +108,7 @@ import type {
   IInfoPanelWidgetItemClient,
   IThemeItemClient,
   ISettingsTabItemClient,
+  IArticleBadgeItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -126,6 +127,7 @@ import {
 } from "../helpers/plugins/utils";
 import { PluginLoadError, toPluginError } from "../helpers/plugins/errors";
 import { matchesUserAccess, matchesUserRole } from "../helpers/plugins/roles";
+import { appearsInSection } from "../helpers/plugins/navigation";
 import {
   clashesWith,
   getPluginLoadKey,
@@ -237,6 +239,8 @@ class PluginStore {
   themeItems: Map<string, IThemeItemClient> = new Map();
 
   settingsTabItems: Map<string, ISettingsTabItemClient> = new Map();
+
+  articleBadgeItems: Map<string, IArticleBadgeItemClient> = new Map();
 
   pluginFrame: HTMLIFrameElement | null = null;
 
@@ -357,6 +361,7 @@ class PluginStore {
       infoPanelWidgetItems: observable.shallow,
       themeItems: observable.shallow,
       settingsTabItems: observable.shallow,
+      articleBadgeItems: observable.shallow,
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
@@ -745,6 +750,7 @@ class PluginStore {
       updateProfileFieldItems: this.updateProfileFieldItems,
       updateInfoPanelWidgetItems: this.updateInfoPanelWidgetItems,
       updateSettingsTabItems: this.updateSettingsTabItems,
+      updateArticleBadgeItems: this.updateArticleBadgeItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -1451,6 +1457,10 @@ class PluginStore {
     if (scopes.includes(PluginScopes.SettingsTab)) {
       this.updateSettingsTabItems(name);
     }
+
+    if (scopes.includes(PluginScopes.ArticleBadge)) {
+      this.updateArticleBadgeItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -1519,6 +1529,10 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.SettingsTab)) {
       this.removeMissingItems(this.settingsTabItems, plugin.name, new Set());
+    }
+
+    if (scopes.includes(PluginScopes.ArticleBadge)) {
+      this.removeMissingItems(this.articleBadgeItems, plugin.name, new Set());
     }
   };
 
@@ -2065,6 +2079,12 @@ class PluginStore {
     return `${plugin.iconUrl}/assets/${icon}?hash=${getPluginHash(plugin)}`;
   };
 
+  getPluginImageUrl = (pluginName: string) => {
+    const image = this.plugins.find((p) => p.name === pluginName)?.image;
+
+    return image ? this.getPluginIconUrl(pluginName, image) : undefined;
+  };
+
   /** Drops this plugin's items that the finished `update*Items` pass did not produce. */
   private removeMissingItems = <T extends { pluginName: string }>(
     items: Map<string, T>,
@@ -2539,41 +2559,61 @@ class PluginStore {
 
     const actualItems = new Map<string, IArticleNavigationItemClient>();
 
+    const isShown = (value: IArticleNavigationItem) =>
+      matchesUserRole(value.usersTypes, userRole) &&
+      (value.devices ? value.devices.includes(device) : true) &&
+      matchesUserAccess(value, user);
+
+    const toClientItem = (
+      { items: _subItems, ...value }: IArticleNavigationItem,
+      parentKey?: string,
+    ): IArticleNavigationItemClient => ({
+      ...value,
+      icon: `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`,
+      pluginName: plugin.name,
+      parentKey,
+      dashboardCard: value.dashboardCard && {
+        ...value.dashboardCard,
+        description: value.dashboardCard.description ?? plugin.descriptionLocale,
+      },
+      developerToolsCard: value.developerToolsCard && {
+        ...value.developerToolsCard,
+        description:
+          value.developerToolsCard.description ?? plugin.descriptionLocale,
+      },
+    });
+
     for (const [key, value] of Array.from(items)) {
-      const correctUserType = matchesUserRole(value.usersTypes, userRole);
+      if (!isShown(value)) continue;
 
-      const correctDevice = value.devices
-        ? value.devices.includes(device)
-        : true;
+      actualItems.set(key, toClientItem(value));
 
-      const correctAccess = matchesUserAccess(value, user);
+      for (const subItem of Array.isArray(value.items) ? value.items : []) {
+        if (
+          typeof subItem?.key !== "string" ||
+          items.has(subItem.key) ||
+          actualItems.has(subItem.key) ||
+          !isShown(subItem)
+        )
+          continue;
 
-      if (!correctUserType || !correctDevice || !correctAccess) continue;
-
-      const icon = `${plugin.iconUrl}/assets/${value.icon}?hash=${getPluginHash(plugin)}`;
-
-      actualItems.set(key, {
-        ...value,
-        icon,
-        pluginName: plugin.name,
-        dashboardCard: value.dashboardCard && {
-          ...value.dashboardCard,
-          description:
-            value.dashboardCard.description ?? plugin.descriptionLocale,
-        },
-        developerToolsCard: value.developerToolsCard && {
-          ...value.developerToolsCard,
-          description:
-            value.developerToolsCard.description ?? plugin.descriptionLocale,
-        },
-      });
+        actualItems.set(
+          subItem.key,
+          toClientItem(
+            {
+              ...subItem,
+              appears:
+                subItem.appears?.filter((section) =>
+                  appearsInSection(value.appears, section),
+                ) ?? value.appears,
+            },
+            key,
+          ),
+        );
+      }
     }
 
-    this.removeMissingItems(
-      this.articleNavigationItems,
-      plugin.name,
-      new Set(actualItems.keys()),
-    );
+    this.removeMissingItems(this.articleNavigationItems, plugin.name, new Set());
 
     actualItems.forEach((value, key) => {
       this.articleNavigationItems.set(key, value);
@@ -2685,12 +2725,19 @@ class PluginStore {
     );
   };
 
+  updateArticleBadgeItems = (name: string) => {
+    this.syncAccessFilteredItems(this.articleBadgeItems, name, (plugin) =>
+      plugin.getArticleBadgeItems?.(),
+    );
+  };
+
   private syncAccessFilteredItems = <
     T extends
       | IProfileTabItemClient
       | IProfileFieldItemClient
       | IInfoPanelWidgetItemClient
-      | ISettingsTabItemClient,
+      | ISettingsTabItemClient
+      | IArticleBadgeItemClient,
   >(
     target: Map<string, T>,
     name: string,
@@ -3037,6 +3084,7 @@ class PluginStore {
         updateProfileFieldItems: redraw(Actions.updateProfileFieldItems),
         updateInfoPanelWidgetItems: redraw(Actions.updateInfoPanelWidgetItems),
         updateSettingsTabItems: redraw(Actions.updateSettingsTabItems),
+        updateArticleBadgeItems: redraw(Actions.updateArticleBadgeItems),
       },
       api: pluginApi,
       settings: {
@@ -3221,6 +3269,10 @@ class PluginStore {
 
   get settingsTabItemsList() {
     return listByPluginName(this.settingsTabItems);
+  }
+
+  get articleBadgeItemsList() {
+    return listByPluginName(this.articleBadgeItems).map(({ value }) => value);
   }
 }
 

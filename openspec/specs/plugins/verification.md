@@ -108,6 +108,15 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Marking a section's plugin messages read** | | |
 | Messages marked and the badge cleared | `article-badge.spec.ts:192` | E2E-CONFIRMED |
 | Files and loaded plugins together, not before the rooms' files are listed; no button with nothing to mark; a failed plugin | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:237, 313, 322, 346` | UNIT-CONFIRMED |
+| **Plugin badges on the rooms** | | |
+| A click runs the action once, redraws the badge and leaves the room closed (scenario) | `item-badge.spec.ts:187`; `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:133` | E2E-CONFIRMED |
+| Several plugins: the first by plugin name and a counter that opens and closes the rest (scenario) | `item-badge.spec.ts:271`; `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:174`; `packages/client/src/helpers/plugins/__tests__/itemBadges.test.ts:57` | E2E-CONFIRMED |
+| A badge without an action shows its tooltip and leaves the room alone (scenario) | `item-badge.spec.ts:205` | E2E-CONFIRMED |
+| No label on phones and no text label in tiles, a number kept there, beside the room's own badges | `item-badge.spec.ts:228, 248`; `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:118` | E2E-CONFIRMED |
+| Enter on the counter opens the rest and runs nothing (scenario); a failed action (scenario) | `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:156, 196` | UNIT-CONFIRMED |
+| Nothing for a room without badges, a badge without an icon or a tooltip, or a label that is not a text or a number | `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:106`; `packages/client/src/helpers/plugins/__tests__/itemBadges.test.ts:71, 108` | UNIT-CONFIRMED |
+| None on private rooms, room templates, archived rooms and AI Chat's items | `packages/client/src/helpers/plugins/__tests__/itemBadges.test.ts:117, 124` | UNIT-CONFIRMED |
+| Role, device and people filters; order by plugin; new rooms and a removed item; a plugin switched off | `packages/client/src/store/__tests__/PluginStore.itemBadge.test.ts:104, 119, 136, 156` | UNIT-CONFIRMED |
 | **Profile entries** | | |
 | Menu entries | `profile-menu.spec.ts:101, 147, 165, 194, 282` | E2E-CONFIRMED |
 | Tab after the portal's own, by address, unknown tab to Login, filters | `profile-tab.spec.ts:106, 143, 157, 171` | E2E-CONFIRMED |

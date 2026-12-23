@@ -46,6 +46,7 @@ import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery"
 import { forgetReplacedKeyFiles } from "@docspace/shared/services/encryption/filename-cache";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   openRecoverySession,
@@ -105,6 +106,7 @@ const RestoreAccessDialog = ({
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore } = useStores();
   const [keys, setKeys] = useState<UserKey[] | null>(null);
+  const [isKeySetUnreadable, setIsKeySetUnreadable] = useState(false);
   const [files, setFiles] = useState<FileCounts>({ recoverable: 0, notPrepared: 0 });
   const [step, setStep] = useState<"keys" | "words" | "run">("keys");
   const [wordsError, setWordsError] = useState<string | null>(null);
@@ -139,7 +141,14 @@ const RestoreAccessDialog = ({
         setFiles(counts);
       })
       .catch((error) => {
-        if (live) toastr.error(error);
+        if (!live) return;
+        // On the routes read here 409 has one meaning: the stored key set of the user cannot be read.
+        if (answerOf(error)?.status === 409) {
+          setIsKeySetUnreadable(true);
+          return;
+        }
+        toastr.error(error);
+        onClose();
       });
     return () => {
       live = false;
@@ -236,6 +245,9 @@ const RestoreAccessDialog = ({
       >
         <ModalDialog.Header>{title}</ModalDialog.Header>
         <ModalDialog.Body>
+          {isKeySetUnreadable ? (
+            <Text as="p">{t("Common:RestoreAccessKeySetUnreadable", { userName: user.displayName })}</Text>
+          ) : null}
           {step === "keys" && keys ? (
             canStart ? (
               <>

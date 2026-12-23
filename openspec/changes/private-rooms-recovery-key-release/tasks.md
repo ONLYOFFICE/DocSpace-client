@@ -48,7 +48,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 6.2 An open tab of the organization key stays open when the key is changed, created or deleted elsewhere, and its panels say what happened. Verify: UT of the route and its panel with the real `FilesSettingsStore`; one case in `portal-settings-organization-key.spec.ts`
 - [x] 6.3 The panel that creates the key reads the settings before it makes the words. Verify: `UT OrganizationKeyCreatePanel.test.tsx`, no words are made on a portal that has a key
 - [x] 6.4 The list of recovery administrators is saved as it is at the moment of saving, with the one addition or removal the caller asked for. Verify: UT of the list, with a change announced while the password is asked
-- [ ] 6.5 The dialog of returning access names the user whose key set cannot be read, and the return goes on when single files are refused. Verify: UT of the dialog and of the return; `contract.test.ts`; TSC in the packages the mocks reach
+- [x] 6.5 The dialog of returning access names the user whose key set cannot be read, and the return goes on when single files are refused. Verify: UT of the dialog and of the return; `contract.test.ts`; TSC in the packages the mocks reach
 - [ ] 6.6 The dialog that asks for access again says what the removal of the own entry means and names the refusal of the server. BLOCKED for the refusal until the server's commit is named. Verify: UT of the dialog; `UT contract.test.ts`; locales
 - [ ] 6.7 The E2E specs of the recovery key once in Docker, then ask for the push
 

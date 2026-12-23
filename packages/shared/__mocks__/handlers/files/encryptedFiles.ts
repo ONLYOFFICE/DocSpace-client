@@ -1591,6 +1591,8 @@ export const encryptedFilesHandlers = (
         if (!Array.isArray(body)) {
           return errorResponse(400, "The keys must be sent as an array");
         }
+        // An empty entry (../server at 686d23adbd).
+        if (body.some((k) => k == null)) return errorResponse(400, BATCH_REFUSAL("Keys"));
         const written = access.write(fileId, body as EncryptedFileKey[]);
         return written.ok
           ? okResponse(written.value)
@@ -1602,7 +1604,8 @@ export const encryptedFilesHandlers = (
      * Mirrors FilesControllerCommon.SetEncryptionInfoBatch (HttpPut
      * "access", ../server at fd6d3371a8): 403 "Access denied" on SaaS
      * (DemandStandalone, a SecurityException); 400 for the whole call when the
-     * body is no list, has more than 200 items, an empty item, a file named
+     * body is no list, has more than 200 items, an empty item, an item with
+     * an empty entry in `keys` (../server at 686d23adbd), a file named
      * twice or a file id that is no integer; an item without `fileId` names
      * file 0 and is refused as a missing file; an item with more than 500
      * entries (BatchItemKeysLimit) is refused with 400 in its `error`; then
@@ -1631,7 +1634,8 @@ export const encryptedFilesHandlers = (
           (item) =>
             !item ||
             !Number.isInteger(fileIdOf(item)) ||
-            !(item.keys == null || Array.isArray(item.keys)),
+            !(item.keys == null || Array.isArray(item.keys)) ||
+            item.keys?.some((k) => k == null),
         ) ||
         new Set(fileIds).size !== items.length
       ) {

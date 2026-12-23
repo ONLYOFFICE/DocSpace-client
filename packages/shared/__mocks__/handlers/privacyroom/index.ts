@@ -512,6 +512,10 @@ export type RecoveryKeyHandlerHandle = {
   setUserKeys: (userId: string, keys: Array<{ id: string; publicKey: string; date?: string }>) => void;
   /** Users who are not active (disabled or deleted); the recovery routes answer 404 for them, and they leave the list of recovery administrators. */
   setInactiveUsers: (userIds: string[]) => void;
+  /** Users whose stored key set cannot be read. */
+  setUnreadableKeySets: (userIds: string[]) => void;
+  /** Users who stop reading their rooms, or are disabled, while a write of the recovery runs. */
+  setLostDuringWrite: (userIds: string[]) => void;
   /** The private rooms app; on until set. */
   setPrivateRoomsApp: (on: boolean) => void;
   /**
@@ -676,11 +680,15 @@ export const recoveryKeyHandlers = (
   resetAdmins();
   const userKeys = new Map<string, Array<{ id: string; publicKey: string; date?: string }>>();
   const inactiveUsers = new Set<string>();
+  const unreadableKeySets = new Set<string>();
+  const lostDuringWrite = new Set<string>();
   let privateRoomsApp = true;
   const audit: Array<{ action: string; userId: string; roomId: number; fileIds: number[] }> = [];
   const resetUsers = () => {
     userKeys.clear();
     inactiveUsers.clear();
+    unreadableKeySets.clear();
+    lostDuringWrite.clear();
     privateRoomsApp = true;
     audit.length = 0;
   };
@@ -764,6 +772,14 @@ export const recoveryKeyHandlers = (
         recoveryAdmins.length = 0;
         recoveryAdmins.push(...kept);
         if (kept.length !== former.length) announceAdmins(former);
+      },
+      setUnreadableKeySets: (userIds) => {
+        unreadableKeySets.clear();
+        for (const id of userIds) unreadableKeySets.add(id.toLowerCase());
+      },
+      setLostDuringWrite: (userIds) => {
+        lostDuringWrite.clear();
+        for (const id of userIds) lostDuringWrite.add(id.toLowerCase());
       },
       setPrivateRoomsApp: (on) => {
         privateRoomsApp = on;
@@ -894,6 +910,11 @@ export const recoveryKeyHandlers = (
     ...(k.createdOn ? { createdOn: k.createdOn } : {}),
     ...formerKeysOfAnswer(),
   });
+  /** RecoveryKeyMapper.MapKeyWithoutChange (../server at 4de99bbe6c): the answer of the creation, the disabling and the enabling. */
+  const answerWithoutChange = (k: TRecoveryKey): TRecoveryKey => {
+    const { formerKey: _change, ...rest } = adminsAnswer(k);
+    return rest;
+  };
   const adminsAnswer = (k: TRecoveryKey): TRecoveryKey => {
     const former = openChange();
     return {
@@ -932,6 +953,20 @@ export const recoveryKeyHandlers = (
   };
   const keyIdsOf = (userId: string) =>
     (userKeys.get(userId.toLowerCase()) ?? []).map((pair) => pair.id);
+  /**
+   * RecoveryKeyManager.ReadKeySetAsync and HeldKeyIdsAsync (../server at
+   * 4de99bbe6c), which the routes under `recoveryKey/users` ask after their
+   * other refusals: 409 for a key set that cannot be read, and on the wraps
+   * and the write (`mustHold`) also for a user who holds no key pair.
+   */
+  const keySetRefusal = (userId: string, mustHold = false) => {
+    if (unreadableKeySets.has(userId.toLowerCase())) {
+      return errorResponse(409, "The key set of the user cannot be read");
+    }
+    return mustHold && keyIdsOf(userId).length === 0
+      ? errorResponse(409, "The user holds no readable key pair")
+      : null;
+  };
   /**
    * The room checks of DemandRecoveryAsync with a room, which the files, the
    * wraps and the write share:
@@ -1456,7 +1491,7 @@ export const recoveryKeyHandlers = (
         deletesOn: new Date(now + DELETION_DELAY * 1000).toISOString(),
       };
       announceKey("RecoveryKeyDisabled");
-      return okResponse(adminsAnswer(key));
+      return okResponse(answerWithoutChange(key));
     }),
 
     /**
@@ -1479,7 +1514,7 @@ export const recoveryKeyHandlers = (
       const { disabledBy: _by, disabledOn: _on, deletesOn: _deletes, ...kept } = key!;
       key = { ...kept, state: "active" };
       announceKey("RecoveryKeyEnabled");
-      return okResponse(adminsAnswer(key));
+      return okResponse(answerWithoutChange(key));
     }),
 
     /**
@@ -1621,7 +1656,7 @@ export const recoveryKeyHandlers = (
       if (key) {
         return errorResponse(409, "The portal already has a recovery key");
       }
-      return okResponse(adminsAnswer(issue(body!.publicKey as string)), 201);
+      return okResponse(answerWithoutChange(issue(body!.publicKey as string)), 201);
     }),
 
     /**
@@ -1818,7 +1853,7 @@ export const recoveryKeyHandlers = (
       if ("error" in count) invalid.count = [count.error];
       if (Object.keys(invalid).length > 0) return validationProblem(invalid);
       const userId = String(params.userId);
-      const refused = usersRefusal(userId);
+      const refused = usersRefusal(userId) ?? keySetRefusal(userId);
       if (refused) return refused;
       const from = (start as { value: number }).value;
       const rooms = roomsOfPort(port)
@@ -1859,6 +1894,8 @@ export const recoveryKeyHandlers = (
       if (refused) return refused;
       const found = roomOf(userId, Number(params.roomId));
       if (found.refusal) return found.refusal;
+      const unreadable = keySetRefusal(userId);
+      if (unreadable) return unreadable;
       const size = (count as { value: number }).value;
       const left = found.recovery.files
         .filter((f) => f.wrap !== null && f.fileId > (after as { value: number }).value)
@@ -1899,6 +1936,8 @@ export const recoveryKeyHandlers = (
       if (!named || named.length > 200) {
         return errorResponse(400, "At most 200 files are taken in one call");
       }
+      const noKeys = keySetRefusal(userId, true);
+      if (noKeys) return noKeys;
       const wraps = found.recovery.files
         .filter((f): f is { fileId: number; wrap: string } => f.wrap !== null && named.indexOf(f.fileId) !== -1)
         .map((f) => ({ fileId: f.fileId, privateKeyEnc: f.wrap }));
@@ -1925,7 +1964,7 @@ export const recoveryKeyHandlers = (
     http.get(`${usersUrl}/keys`, ({ request, params }) => {
       requests.push({ method: "GET", url: new URL(request.url).pathname });
       const userId = String(params.userId);
-      const refused = usersRefusal(userId);
+      const refused = usersRefusal(userId) ?? keySetRefusal(userId);
       if (refused) return refused;
       return okResponse(
         (userKeys.get(userId.toLowerCase()) ?? []).map((pair) => ({
@@ -1955,9 +1994,10 @@ export const recoveryKeyHandlers = (
      * user's entries. A request that stores one is kept in `getAudit` as
      * RecoveryKeyAccessRestored with the ids stored (RecordRecovery, ../server
      * at ff460a46cc); no socket event is sent. The messages are
-     * the mock's. Not modelled: 403 for the items stored when the user
-     * stopped reading the room during the write (DropUnlessReadAsync,
-     * ../server at 69b55f9ef7).
+     * the mock's. For a user who was disabled or stopped reading the room
+     * during the write (`setLostDuringWrite`) the keys the request stored are
+     * deleted, their items are 403 and no audit event is kept
+     * (DropUnlessReadAsync, ../server at 4de99bbe6c).
      */
     http.put(`${usersUrl}/rooms/:roomId/access`, async ({ request, params }) => {
       const body = (await readBody(request)) as unknown;
@@ -1996,6 +2036,8 @@ export const recoveryKeyHandlers = (
       ) {
         return errorResponse(400, "Value does not fall within the expected range. (Parameter 'items')");
       }
+      const noKeys = keySetRefusal(userId, true);
+      if (noKeys) return noKeys;
       const current = keyIdsOf(userId).map((id) => id.toLowerCase());
       const itemError = (statusCode: number, message: string) => ({
         error: { statusCode, message },
@@ -2042,6 +2084,14 @@ export const recoveryKeyHandlers = (
         stored.push(fileId);
         return { fileId };
       });
+      if (lostDuringWrite.has(userId.toLowerCase())) {
+        for (const fileId of stored) found.room.deleteRecoveryEntry(fileId, userId);
+        return okResponse(
+          answer.map((item) =>
+            "error" in item ? item : { fileId: item.fileId, ...itemError(403, "Access denied") },
+          ),
+        );
+      }
       if (stored.length > 0) {
         audit.push({ action: "RecoveryKeyAccessRestored", userId, roomId, fileIds: stored });
       }

@@ -2393,6 +2393,7 @@
   "RestoreAccessFormerKey": "Some of them may be prepared with the former organization key only. Carry the files over in the settings of the organization key first.",
   "RestoreAccessInterrupted": "The recovery was interrupted. Returned files: {{count}}.",
   "RestoreAccessKeyInMemory": "The organization key is in memory on this page.",
+  "RestoreAccessKeySetUnreadable": "The encryption keys of {{userName}} cannot be read, so access cannot be returned now.",
   "RestoreAccessKeyText": "The files will be encrypted for this key of the user. Ask the user for the fingerprint shown in their profile, outside this site, and compare it with this one.",
   "RestoreAccessLeft": "{{count}} files could not be returned.",
   "RestoreAccessNothing": "This user has no files to return.",

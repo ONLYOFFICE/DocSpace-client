@@ -71,6 +71,46 @@ The system SHALL apply the one addition or removal the caller asked for to the l
 
 ## MODIFIED Requirements
 
+### Requirement: The recovery dialog shows the fingerprint of the user's active key before the words
+
+The system SHALL open a recovery with a step that shows the fingerprint of the user's active key only, the text Common:RestoreAccessKeyText and the box Common:RestoreAccessFingerprintCompared, not ticked. The step of the words SHALL be unavailable until the administrator ticked the box. The step SHALL also name the files that can be returned and those that cannot. A user who has no key, and one with no file to return, SHALL end the dialog there, each with a text of its own.
+
+#### Scenario: User with a new key
+- **WHEN** the dialog opens for a user who has set up a new key
+- **THEN** the fingerprint of that key is shown in the groups Keys management uses
+
+#### Scenario: User with several keys
+- **WHEN** the user holds more than one key pair
+- **THEN** one fingerprint is shown, of the pair the files will be wrapped for
+
+#### Scenario: Box not ticked
+- **WHEN** the administrator has not ticked Common:RestoreAccessFingerprintCompared
+- **THEN** the action that leads to the words is disabled, and no words can be entered
+
+#### Scenario: Box ticked
+- **WHEN** the administrator ticks the box
+- **THEN** the step of the words can be opened
+
+#### Scenario: Nothing to return
+- **WHEN** the user has no file that needs access and has an entry for the recovery key
+- **THEN** Common:RestoreAccessNothing is shown and the words are not asked for
+
+#### Scenario: User without a key
+- **WHEN** the user holds no personal key
+- **THEN** Common:RestoreAccessNoUserKey is shown and the words are not asked for
+
+#### Scenario: Files that cannot be returned
+- **WHEN** some files of the user have no entry for the recovery key
+- **THEN** Common:RestoreAccessNotPrepared names their number before the words are asked for
+
+#### Scenario: Key set that cannot be read
+- **WHEN** the server answers that the stored key set of the user cannot be read
+- **THEN** Common:RestoreAccessKeySetUnreadable names the user, the words are not asked for, and nothing is written
+
+#### Scenario: Recovery that cannot be prepared
+- **WHEN** the keys or the rooms of the user cannot be read for another reason
+- **THEN** the error is shown and the dialog closes
+
 ### Requirement: The organization key is created in three steps with the caller's password
 
 The system SHALL let the portal owner and every recovery administrator create the recovery key, in three steps: the 24 words with the fingerprint (Common:OrganizationKeyWordsTitle), some of the words typed back (Common:OrganizationKeyConfirmTitle), and the password of the caller's account (Common:OrganizationKeyPasswordTitle), sent hashed as the sign-in form sends it. The panel SHALL keep the words through a refused password and drop them and the password after the registration.

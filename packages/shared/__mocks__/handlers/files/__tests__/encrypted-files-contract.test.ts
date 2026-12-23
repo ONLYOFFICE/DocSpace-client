@@ -748,6 +748,17 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     }
   });
 
+  it("Empty entry among the keys (../server at 686d23adbd)", async () => {
+    const batch = await send(BATCH_URL, "PUT", [
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+      { fileId: 51, keys: [entry(ALICE_ID), null] },
+    ]);
+    const single = await send(BATCH_URL.replace("/access", "/50/access"), "PUT", [null]);
+
+    expect([batch.status, single.status]).toEqual([400, 400]);
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+  });
+
   it("One file refused", async () => {
     movingHandle.current!.setCallerMayCreate(false);
 

@@ -1943,6 +1943,42 @@ describe("privacyroom mock - recoveryKey/users (GetRecoveryRooms, GetRecoveryFil
     expect(ofFile(4)).toEqual([entry(BOB, NEW_KEY, "enc-4")]);
   });
 
+  it("Key set that cannot be read (RecoveryKeyManager.ReadKeySetAsync, ../server at 4de99bbe6c)", async () => {
+    await withUser();
+    recoveryHandle.current!.setUnreadableKeySets([BOB]);
+
+    for (const { status } of await Promise.all(everyRoute())) expect(status).toBe(409);
+    expect(ofFile(1)).toEqual([entry(BOB, OLD_KEY, "enc-old")]);
+  });
+
+  it("User without a key pair (RecoveryKeyManager.HeldKeyIdsAsync, ../server at 4de99bbe6c)", async () => {
+    await withUser();
+    recoveryHandle.current!.setUserKeys(BOB, []);
+
+    const answers = await Promise.all(everyRoute());
+    expect(answers.map(({ status }) => status)).toEqual([200, 200, 409, 200, 409]);
+  });
+
+  it("User lost during the write (RecoveryKeyManager.DropUnlessReadAsync, ../server at 4de99bbe6c)", async () => {
+    await withUser();
+    recoveryHandle.current!.setLostDuringWrite([BOB]);
+    const events = recoveryHandle.current!.getAudit().length;
+
+    const { status, body } = await call<Array<{ fileId: number; error?: { statusCode: number } }>>(
+      `${ROOM_URL}/access`,
+      "PUT",
+      [
+        { fileId: 999, publicKeyId: NEW_KEY, privateKeyEnc: "enc" },
+        { fileId: 5, publicKeyId: NEW_KEY, privateKeyEnc: "enc-5" },
+      ],
+    );
+
+    expect(status).toBe(200);
+    expect(body.response!.map((item) => item.error?.statusCode)).toEqual([404, 403]);
+    expect(ofFile(5)).toEqual([]);
+    expect(recoveryHandle.current!.getAudit()).toHaveLength(events);
+  });
+
   it("No announcement", async () => {
     await withUser();
     const before = recoveryHandle.current!.getAnnouncements().length;

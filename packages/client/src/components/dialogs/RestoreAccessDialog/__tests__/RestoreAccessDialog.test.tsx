@@ -10,6 +10,9 @@ vi.mock("react-i18next", () => ({
     ready: true,
   }),
 }));
+vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
+  toastr: { error: vi.fn(), success: vi.fn() },
+}));
 vi.mock("@docspace/shared/api/privacy", () => ({
   getRecoveryUserKeys: vi.fn(),
   getRecoveryRooms: vi.fn(),
@@ -45,6 +48,7 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
 }));
 
 import { getRecoveryRooms, getRecoveryUserKeys } from "@docspace/shared/api/privacy";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
   isReplacedKeyFile,
   markReplacedKeyFile,
@@ -239,6 +243,29 @@ describe("The recovery dialog shows the fingerprint of the user's active key bef
     expect(await screen.findByText("Common:RestoreAccessNoUserKey")).toBeInTheDocument();
     expect(screen.queryByText("Common:RestoreAccessNothing")).not.toBeInTheDocument();
     expect(screen.queryByTestId("restore_access_continue")).not.toBeInTheDocument();
+  });
+
+  it("Key set that cannot be read", async () => {
+    const conflict = Object.assign(new Error("409"), { response: { status: 409 } });
+    vi.mocked(getRecoveryUserKeys).mockRejectedValue(conflict);
+    vi.mocked(getRecoveryRooms).mockRejectedValue(conflict);
+    const onClose = vi.fn();
+    renderDialog(true, onClose);
+
+    expect(await screen.findByText(/Common:RestoreAccessKeySetUnreadable .*Jane/)).toBeInTheDocument();
+    expect(screen.queryByTestId("restore_access_continue")).not.toBeInTheDocument();
+    expect(toastr.error).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Recovery that cannot be prepared", async () => {
+    const failure = Object.assign(new Error("404"), { response: { status: 404 } });
+    vi.mocked(getRecoveryUserKeys).mockRejectedValue(failure);
+    const onClose = vi.fn();
+    renderDialog(true, onClose);
+
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(toastr.error).toHaveBeenCalledWith(failure);
   });
 
   it("Files that cannot be returned", async () => {

@@ -347,6 +347,7 @@ No approval needed.
 | `RestoreAccessDone` | Accounts: restore access dialog | Access returned to {{count}} files. |
 | `RestoreAccessInterrupted` | Accounts: restore access dialog | The recovery was interrupted. Returned files: {{count}}. |
 | `RestoreAccessLeft` | Accounts: restore access dialog | {{count}} files could not be returned. |
+| `RestoreAccessKeySetUnreadable` | Accounts: restore access dialog | The encryption keys of {{userName}} cannot be read, so access cannot be returned now. |
 | `RestoreAccessNoUserKey` | Accounts: restore access dialog | This user has not set up a new encryption key yet. |
 | `RestoreAccessNothing` | Accounts: restore access dialog | This user has no files to return. |
 | `RestoreAccessProgress` | Accounts: restore access dialog | Files returned: {{done}} of {{total}} |

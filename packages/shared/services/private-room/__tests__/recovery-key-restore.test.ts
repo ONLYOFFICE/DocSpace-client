@@ -23,6 +23,7 @@ const server = vi.hoisted(() => ({
   rooms: new Map<number, Map<number, string>>(),
   stored: new Map<number, string>(),
   answer409: false,
+  refused: new Set<number>(),
   keyId: "44444444-4444-4444-8444-444444444444",
   requests: [] as string[],
   /** The key a file is encrypted with; a file without one has no name in its header. */
@@ -99,6 +100,8 @@ vi.mock("../../../api/privacy", () => ({
   ) => {
     server.requests.push(`access ${roomId} ${items.length}`);
     return items.map((item) => {
+      if (server.refused.has(item.fileId))
+        return { fileId: item.fileId, error: { statusCode: 403, message: "" } };
       if (server.answer409)
         return { fileId: item.fileId, error: { statusCode: 409, message: "" } };
       server.rooms.get(roomId)!.delete(item.fileId);
@@ -176,6 +179,7 @@ beforeEach(async () => {
   server.rooms.clear();
   server.stored.clear();
   server.answer409 = false;
+  server.refused.clear();
   server.keyId = KEY_ID;
   server.requests.length = 0;
   server.contentKeys.clear();
@@ -236,6 +240,21 @@ describe("Access is returned to a user from the organization's entries", () => {
       });
       expect(dek).toEqual(deks.get(fileId));
     }
+  });
+
+  it("User who lost one of the rooms during the write", async () => {
+    await addFiles(1, [1, 2]);
+    await addFiles(2, [500]);
+    server.refused.add(1).add(2);
+
+    const rooms = await restore();
+
+    expect(
+      rooms.map(({ roomId, returned, notReturned, unfinished }) => [roomId, returned, notReturned, unfinished]),
+    ).toEqual([
+      [1, 0, 2, false],
+      [2, 1, 0, false],
+    ]);
   });
 
   it("User with several keys", async () => {

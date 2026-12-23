@@ -159,6 +159,7 @@ describe("UploadDataStore.cancelUpload", () => {
       completed: true,
       canceled: true,
       alert: true,
+      errorCount: 0,
       label: "Common:CanceledOperation",
     });
 

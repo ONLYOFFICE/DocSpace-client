@@ -398,6 +398,7 @@ describe("UploadDataStore.convertFile — characterization", () => {
     ).toHaveBeenCalledWith({
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      errorCount: 0,
     });
 
     expect(store.uploadedFilesHistory[0].action).toBe("convert");
@@ -579,6 +580,7 @@ describe("UploadDataStore.setConversionPercent — characterization", () => {
       percent: 80,
       completed: false,
       alert: true,
+      errorCount: 0,
     });
   });
 

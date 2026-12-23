@@ -191,7 +191,7 @@ test.describe("AI Chat: Knowledge bases", () => {
       await expect(page.getByText("Indexing failed")).toBeVisible();
       await expect(
         page.getByText(
-          "Some files of this knowledge base could not be indexed. Open it to see which ones.",
+          "Some items of this knowledge base could not be indexed. Open it to see which ones.",
         ),
       ).toBeVisible();
     });
@@ -395,7 +395,7 @@ test.describe("AI Chat: Knowledge bases", () => {
 
       // The owner may index it again: the hint offers Try again.
       await error.hover();
-      await expect(page.getByText("Preparation failed")).toBeVisible();
+      await expect(page.getByText("Indexing failed")).toBeVisible();
       await expect(page.getByText("Try again", { exact: true })).toBeVisible();
     });
 
@@ -412,7 +412,7 @@ test.describe("AI Chat: Knowledge bases", () => {
 
       const note = page.getByTestId("info_panel_details_indexing_error");
       await expect(note).toHaveText(
-        "Couldn’t prepare the file for AI — run preparation again.",
+        "The file could not be indexed. Try indexing it again.",
       );
       const status = property(page, "Status");
       await expect(status).toContainText("Error");

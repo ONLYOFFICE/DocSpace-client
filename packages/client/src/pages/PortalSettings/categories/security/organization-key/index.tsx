@@ -63,6 +63,7 @@ const OrganizationKey = () => {
   const { filesSettingsStore, settingsStore, userStore } = useStores();
   const { activeRecoveryKey, disabledRecoveryKey, recoveryKey } = filesSettingsStore;
   const fingerprint = (activeRecoveryKey ?? disabledRecoveryKey)?.fingerprint;
+  const hasKey = !!fingerprint || filesSettingsStore.isRecoveryKeyPending;
   const isRecoveryAdmin = isRecoveryAdminOf(filesSettingsStore);
   const isOwner = !!userStore.user?.isOwner;
   // Spec: private-rooms/key-management, "The organization key is created in three steps with the caller's password"
@@ -129,7 +130,7 @@ const OrganizationKey = () => {
             onDelete={() => setChange({ action: "deleteFormer", keyId: formerKey.id })}
           />
         ) : null}
-        {!fingerprint && canManage ? (
+        {!hasKey && canManage ? (
           <Button
             primary
             size={ButtonSize.small}
@@ -179,7 +180,7 @@ const OrganizationKey = () => {
       {canManage ? (
         <>
           <StyledSettingsSeparator />
-          <OrganizationKeyAdmins hasKey={!!fingerprint} />
+          <OrganizationKeyAdmins hasKey={hasKey} />
         </>
       ) : null}
       {activeRecoveryKey && canManage ? (

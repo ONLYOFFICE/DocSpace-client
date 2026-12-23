@@ -52,7 +52,10 @@ export const useOrganizationKeyTab = () => {
   const { standalone } = settingsStore;
   const isOwner = !!userStore.user?.isOwner;
   const isAdmin = !!userStore.user?.isAdmin;
-  const hasRecoveryKey = !!filesSettingsStore.activeRecoveryKey;
+  const hasRecoveryKey =
+    !!filesSettingsStore.activeRecoveryKey ||
+    (filesSettingsStore.isRecoveryKeyPending &&
+      filesSettingsStore.recoveryKey?.state === "active");
   const isRecoveryAdmin = isRecoveryAdminOf(filesSettingsStore);
   const inOAuthFrame = isOAuthFrame();
 

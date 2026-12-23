@@ -39,6 +39,21 @@ The system SHALL show in the tab of the organization key a link (Common:LearnMor
 - **WHEN** the external resources name no address of the guide
 - **THEN** no link is shown
 
+### Requirement: The tab of the organization key stays open while the key changes elsewhere
+The system SHALL keep an open tab of the organization key, with its open panel, while another administrator creates, changes, disables or deletes the key, also until the fingerprint of the new key is ready. The panel then closes with its own message, once, and the tab shows the key of the settings. Until that fingerprint is ready the tab SHALL offer no action to create a key.
+
+#### Scenario: Panel of the creation open
+- **WHEN** another administrator creates a key while the words are shown in the panel
+- **THEN** Common:OrganizationKeyCreatedByOther is shown once, the panel closes, and the tab shows the fingerprint of that key
+
+#### Scenario: Panel of the change open
+- **WHEN** another administrator changes the key while the panel of the change is open
+- **THEN** Common:OrganizationKeyStateChanged is shown once, the panel closes, and the tab shows the fingerprint of the new key
+
+#### Scenario: Administrator outside the list with the tab open
+- **WHEN** the key is changed while a DocSpace administrator the list does not name has the tab open
+- **THEN** the tab stays open and shows the new fingerprint
+
 ## MODIFIED Requirements
 
 ### Requirement: The change asks whether the words may be known to others

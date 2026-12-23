@@ -120,14 +120,16 @@ export const OrganizationKeyCreatePanel = observer(({
     };
   }, []);
 
-  const onCreatedByOther = () => {
-    toastr.error(t("Common:OrganizationKeyCreatedByOther"));
+  // One refusal closes the panel, whichever way it was learned.
+  const isRefused = useRef(false);
+  const refuse = (text: string) => {
+    if (isRefused.current) return;
+    isRefused.current = true;
+    toastr.error(text);
     onClose();
   };
-  const onStateChanged = () => {
-    toastr.error(t("Common:OrganizationKeyStateChanged"));
-    onClose();
-  };
+  const onCreatedByOther = () => refuse(t("Common:OrganizationKeyCreatedByOther"));
+  const onStateChanged = () => refuse(t("Common:OrganizationKeyStateChanged"));
 
   // The own key may be announced before its registration is answered.
   const activeFingerprint = filesSettingsStore.activeRecoveryKey?.fingerprint;

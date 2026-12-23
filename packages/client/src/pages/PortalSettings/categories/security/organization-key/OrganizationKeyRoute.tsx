@@ -34,7 +34,7 @@
  */
 
 import { observer } from "mobx-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Navigate } from "react-router";
 
 import { useStores } from "SRC_DIR/store/useStore";
@@ -56,8 +56,15 @@ export const OrganizationKeyRoute = observer(() => {
     if (isWaitingForSettings) filesSettingsStore.getFilesSettings();
   }, [isWaitingForSettings, filesSettingsStore]);
 
-  if (isPending || isWaitingForSettings || filesSettingsStore.isRecoveryKeyPending)
+  // Spec: private-rooms/key-management, "The tab of the organization key stays open while the key changes elsewhere"
+  const isShown = useRef(false);
+  if (
+    isPending ||
+    isWaitingForSettings ||
+    (filesSettingsStore.isRecoveryKeyPending && !isShown.current)
+  )
     return null;
+  isShown.current = isAvailable;
   if (isAvailable) return <View />;
   return <Navigate to="/portal-settings/security/access-portal" replace />;
 });

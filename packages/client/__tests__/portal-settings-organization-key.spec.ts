@@ -755,6 +755,47 @@ test.describe("Organization key tab", () => {
     await expect(page.getByTestId("organization_key_tab")).toHaveCount(0);
   });
 
+  test("Key created by somebody else while the panel is open", async ({
+    page,
+    mockRequest,
+    baseUrl,
+    wsMock,
+  }) => {
+    const handle: Handle = { current: null };
+    let created: Awaited<ReturnType<typeof newRecoveryKey>> | null = null;
+    mockRequest.use(
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithSocket),
+      peopleHandler(),
+      http.get(`${API}/files/settings`, () =>
+        filesSettingsResolver({ recoveryKey: created } as never),
+      ),
+      ...recoveryKeyHandlers(TEST_PORT, {
+        userId: OWNER_ID,
+        ownerId: OWNER_ID,
+        ownerPasswordHash: PASSWORD_HASH,
+        handle,
+      }),
+    );
+    await wsMock.setupWebSocketMock();
+
+    await page.goto(`${baseUrl}${URL}`);
+    await page.getByTestId("organization_key_create").click();
+    const panel = page.getByTestId("organization_key_create_panel");
+    await expect(panel.getByTestId("organization_key_words").locator("li")).toHaveCount(24);
+
+    created = await newRecoveryKey();
+    wsMock.emitSocketEvent("s:change-recovery-key", {
+      id: created.id,
+      state: created.state,
+    } as never);
+
+    await expect(page.getByRole("alert")).toHaveCount(1);
+    await expect(panel).toBeHidden();
+    await expect(fingerprint(page)).toBeVisible();
+
+    wsMock.closeConnection();
+  });
+
   test("Removed while the tab is open", async ({
     page,
     mockRequest,

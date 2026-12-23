@@ -64,7 +64,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 7.2 The change dialog says that a key that comes back was replaced before, and when this device saw it. Verify: `UT recovery-key-trust.test.ts`, `UT RecoveryKeyTrust.test.tsx`; `texts.mjs`
 - [x] 7.3 The dialog that deletes the former entries names the number of files not checked and advises the check first. Verify: `UT OrganizationKeyFormerDelete.test.tsx`, `UT OrganizationKeyCoverage.test.tsx`; `texts.mjs`
 - [x] 7.4 The guide says when the audit trail is written and how to check that it is. Verify: the setting read in `../server`, the labels against `en/Common.json`
-- [ ] 7.5 The E2E specs of the recovery key once in Docker, then ask for the push
+- [x] 7.5 The E2E specs of the recovery key once in Docker, then ask for the push. Run on 2026-12-23: client 51 passed without the comparison of screenshots (2.5 renews them), SDK 5 passed
 
 ## Workflow follow-up
 

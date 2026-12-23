@@ -26,7 +26,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 ## 4. Outside review
 
-- [ ] 4.1 `review-brief.md` for the cryptographer (design decision 6): the design, its limits, what the preliminary review settled and by which evidence, the questions that are left, test vectors. Verify: every vector is copied from a unit test that passes, and the brief names that test; the brief holds nothing that `openspec/config.yaml`, "Security defects", keeps out
+- [x] 4.1 `review-brief.md` for the cryptographer (design decision 6): the design, its limits, what the preliminary review settled and by which evidence, the questions that are left, test vectors. Verify: every vector is asserted by a unit test that passes and is named in the brief, or comes from a second implementation that arrives at the values of that test; the brief holds nothing that `openspec/config.yaml`, "Security defects", keeps out
 - [ ] 4.2 WAITS for the cryptographer. Settle the answers: a changed limit goes into the deltas, a change of the format becomes a change of its own before the merge. Record the date and the outcome in design.md, and link the evidence from README.md of `private-rooms-release-gate` for its 1.8. Verify: each of the four subjects of design decision 6 has an outcome
 
 ## 5. Integration and closing

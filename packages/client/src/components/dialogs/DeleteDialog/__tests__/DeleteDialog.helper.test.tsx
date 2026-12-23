@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 
 
-import { getDialogContent } from "../DeleteDialog.helper";
+import { getDeletableSelection, getDialogContent } from "../DeleteDialog.helper";
 
 // Bug 82886: a private room bypasses the recycle bin on purpose
 // (delete.helpers.ts: immediately = !!(isRecycleBinFolder || isPrivacyFolder)),
@@ -204,5 +204,31 @@ describe("getDialogContent - deleting knowledge bases and skill sets", () => {
 
   it("keeps the room note without a kind", () => {
     expect(roomNoteKeys([room], null)).toContain("DeleteRoomConfirm");
+  });
+});
+
+describe("getDeletableSelection - what the dialog counts", () => {
+  const own = { ...file, security: { Delete: true } };
+  const foreign = { ...file, id: 5, security: { Delete: false } };
+
+  it("drops the items the user has no right to delete", () => {
+    expect(getDeletableSelection([own, foreign, foreign])).toEqual([own]);
+  });
+
+  it("drops a file that is being edited and an item without rights data", () => {
+    expect(
+      getDeletableSelection([{ ...own, isEditing: true }, file, null, own]),
+    ).toEqual([own]);
+  });
+
+  it("makes the note count only the deletable files", () => {
+    const selection = getDeletableSelection([
+      own,
+      { ...own, id: 6 },
+      foreign,
+    ]);
+
+    expect(selection).toHaveLength(2);
+    expect(noteKeys({ selection })).toContain("MoveFilesToTrash");
   });
 });

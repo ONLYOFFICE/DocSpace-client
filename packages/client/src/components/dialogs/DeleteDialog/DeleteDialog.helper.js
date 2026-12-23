@@ -44,6 +44,12 @@ const separateItems = (selection) => {
   return { files, folders };
 };
 
+// What the dialog counts and names is what will really be deleted: the delete
+// actions drop a file that is being edited and every item the user has no
+// right to delete, so the dialog drops them too.
+export const getDeletableSelection = (selection) =>
+  selection.filter((item) => !item?.isEditing && !!item?.security?.Delete);
+
 export const getDialogContent = (
   t,
   selection,

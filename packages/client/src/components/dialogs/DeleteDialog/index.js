@@ -45,7 +45,7 @@ import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { RoomsType } from "@docspace/shared/enums";
 import { isAgent } from "SRC_DIR/helpers/aiWorkspace";
 
-import { getDialogContent } from "./DeleteDialog.helper";
+import { getDeletableSelection, getDialogContent } from "./DeleteDialog.helper";
 import styles from "./DeleteDialog.module.scss";
 
 const DeleteDialogComponent = (props) => {
@@ -84,7 +84,7 @@ const DeleteDialogComponent = (props) => {
     () =>
       unsubscribe
         ? selectionProps
-        : selectionProps.filter((item) => !item?.isEditing),
+        : getDeletableSelection(selectionProps),
     [selectionProps, unsubscribe],
   );
 

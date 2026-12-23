@@ -218,6 +218,16 @@ confirmation off, Delete SHALL run at once.
 - **WHEN** the user ticks "Don't ask again" and cancels
 - **THEN** the setting is not changed and the next Delete asks again
 
+### Requirement: The delete dialog counts what is deleted
+
+The delete dialog SHALL name and count only the items the user has the right to delete, whether they are files,
+folders, websites of a knowledge base or rooms: the others are left in place.
+
+#### Scenario: Selection with items the user cannot delete
+
+- **WHEN** a user deletes ten selected files and has the right to delete three of them
+- **THEN** the dialog says that three files will be moved to Trash
+
 ### Requirement: Deleting for good
 
 Deleting in the Trash, or where entries do not go to the Trash, SHALL warn that the deletion is permanent and name the

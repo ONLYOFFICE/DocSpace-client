@@ -67,6 +67,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Cancel with the box: nothing written, asks again | `delete-dialog.spec.ts:201-215` | E2E-CONFIRMED |
 | Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:217-235`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:269-298` | E2E-CONFIRMED |
 | Item moved to the Trash | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:227, 234` | UNIT-CONFIRMED |
+| **The delete dialog counts what is deleted** | | |
+| Items without the right to delete, and files being edited, are left out of the count | `packages/client/src/components/dialogs/DeleteDialog/__tests__/DeleteDialog.helper.test.tsx:214, 218, 224` | UNIT-CONFIRMED |
 | **Deleting for good** | | |
 | Permanent wording, item named, plural for several; Trash wording kept where it applies | `packages/client/src/components/dialogs/DeleteDialog/__tests__/DeleteDialog.helper.test.tsx:72-113` | UNIT-CONFIRMED |
 | Empty Trash of the viewed section, whole Trash without one | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.empty.test.ts:29, 55, 79` | UNIT-CONFIRMED |

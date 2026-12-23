@@ -38,6 +38,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Filter resets paging; sort saved per user; Rooms loaded 100 per page | `packages/client/src/store/filesStore/__tests__/FilesStore.filter.test.ts:63, 76, 95` | UNIT-CONFIRMED |
 | A room of the AI section saves no sort; a knowledge base opens by the date added, newest first | `packages/client/src/store/filesStore/__tests__/FilesStore.filter.test.ts:135`, `packages/client/src/helpers/__tests__/createFolderNavigation.knowledgeBase.test.ts:31` | UNIT-CONFIRMED |
 | A knowledge base offers the sorts of its columns: name, who added, date added, size | `packages/client/src/pages/Home/Section/Filter/index.js` (`getSortData`) | CODE-ONLY |
+| Clearing the filter of a knowledge base returns to the sort by the date added | `packages/client/src/pages/Home/Section/Filter/index.js` (`clearAll`), `packages/client/src/components/EmptyContainer/EmptyFilterContainer.js` (`onResetFilter`) | CODE-ONLY |
 | **Loading a list in pages** | | |
 | Next page on scroll until no more | `packages/client/src/store/filesStore/__tests__/FilesStore.filesList.test.ts`; `packages/client/src/store/filesStore/__tests__/FilesStore.fetchFiles.test.ts` | CODE-ONLY |
 | **Search in a list** | | |

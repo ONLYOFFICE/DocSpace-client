@@ -104,7 +104,8 @@ Applying a filter SHALL reset the list to its first page. The sort a user picks 
 next time. The Rooms list SHALL be loaded 100 rooms per page.
 
 A room opened in the AI section SHALL NOT save its sort. A knowledge base SHALL open sorted by the date its files and
-websites were added, newest first, and SHALL offer the sorts its columns show: name, who added, date added and size.
+websites were added, newest first, SHALL return to that sort when its filter is cleared, and SHALL offer the sorts its
+columns show: name, who added, date added and size.
 
 #### Scenario: Sort kept
 

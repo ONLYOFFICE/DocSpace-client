@@ -78,6 +78,8 @@ The portal cannot show the words again. If all copies are lost, you cannot retur
 
 You need the password of your own portal account. If you sign in through your organization (SSO or LDAP), first set a password in your profile.
 
+Before you create the key, make sure that the audit trail is on (section 10). Without it, nobody can see later who used the key.
+
 1. Click **Create organization key**.
 2. **Write down the 24 words**, in order. They are shown only now. If you reload or close the page before the last step, you must start again with new words.
 3. Also write down the fingerprint shown under the words. Click **Next**.
@@ -86,7 +88,7 @@ You need the password of your own portal account. If you sign in through your or
 
 You see "The organization key is registered." The portal owner gets an email if somebody else created the key.
 
-The tab now shows **Recovery key fingerprint** and the date the key was created.
+The tab now shows **Recovery key fingerprint** and the date the key was created. Open the **Audit Trail**: it must have a new record about the key. If it does not, the audit trail is off.
 
 ### Give the fingerprint to users
 
@@ -162,7 +164,7 @@ The user gets no email, so tell them to open the room. When they open returned f
 
 Other members of the user's rooms see **Security key changed**, because the user has a new personal key. They compare its fingerprint with the user outside the portal and click **Trust new key**. Until then their browsers do not share new files with the user.
 
-The audit trail records the recovery. The record does not prevent it.
+The audit trail, while it is on, records the recovery. The record does not prevent it.
 
 ### Files still closed
 
@@ -285,7 +287,8 @@ Do not delete the former stored keys while the former words may still be found: 
 
 1. Check that the tab shows **Files prepared with the former key only: 0**, or accept the loss.
 2. Run **Check prepared files** with the new words.
-3. The portal owner clicks **Delete former stored keys** and enters their password.
+3. The portal owner clicks **Delete former stored keys**. If the dialog says "Prepared files not checked yet: N", close it and run the check first: a damaged stored key found later can no longer be made again from the former one.
+4. The owner enters their password and clicks **Delete**.
 
 ### When users see Recovery key changed
 
@@ -293,6 +296,9 @@ The dialog has **Trust new key** and **Don't trust**. Until a user trusts the ne
 
 - The user compares the new fingerprint with the one you gave them outside the portal. If it does not match, they click **Don't trust** and tell you. They can change the answer later with **Review key**, in their profile or in an encrypted room.
 - You compare it with your own record and with the **Organization key** tab. If nobody you know made a change, look in the **Audit Trail** and ask the owner and your server administrator. Tell users not to trust the key until you know why it changed.
+- If the dialog says "Your organization already replaced this key before", the key is an old one that came back, for example after a restore from an older copy. Tell users not to trust it, unless you restored the copy yourself and know that the words of that key are safe.
+
+If the old key was replaced with the reason **Someone else may know the present words**, browsers that know this do not ask at all. They refuse the key, do not prepare files with it, and show **Recovery key not accepted** in encrypted rooms. Replace the key.
 
 ## 8. Disable and delete the key
 
@@ -348,7 +354,7 @@ A full copy must contain all of this, taken at the same moment:
 
 > Warning: with another machine key, nobody can sign in with their password, and users who had a personal key see **No key**. Stop there and put the right machine key back. A user who creates a new personal key in this state replaces the old one for good.
 
-Protect a full copy like the portal itself. It holds what you later replaced or deleted, and the old words still work on it. If you restore an older copy, later changes are gone, including changes of the organization key. Users may see **Recovery key changed**; tell them which fingerprint is right.
+Protect a full copy like the portal itself. It holds what you later replaced or deleted, and the old words still work on it. If you restore an older copy, later changes are gone, including changes of the organization key. Users may see **Recovery key changed**; tell them which fingerprint is right. If the copy brings back a key whose words others may know, replace it at once (section 7).
 
 Test your restore before you need it.
 
@@ -383,3 +389,12 @@ An app, or a page opened before the portal was updated, may not know about the o
 *Screen: **Settings**, **Security**, **Audit Trail**.*
 
 It records, among other things: creating, replacing, disabling, enabling and deleting the key; changes of the list; returning access; adding members and assigning owners with the key; checks and reads of stored keys; deleting stored keys; and wrong passwords. It shows what happened through the portal, not what somebody does with the words and a copy of the data.
+
+Records are made only while the audit trail is on. This is a setting of the server, not of the portal: `messaging:enabled`, that is `enabled` in the section `messaging` of `appsettings.json`. It is on when the value is `"true"`, as in the configuration that comes with the server. With any other value, or without the setting, nothing is recorded, the portal does not warn you, and the missing records cannot be added later.
+
+To check it:
+
+1. Ask your server administrator for the value of the setting.
+2. Do something the audit trail records, for example add a person to the list of recovery administrators, and look for the new record in the **Audit Trail**.
+
+Repeat the check after an update of the server or a change of its configuration.

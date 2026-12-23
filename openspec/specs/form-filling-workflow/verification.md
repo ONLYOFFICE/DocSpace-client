@@ -72,7 +72,6 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | Results spreadsheet and database export settings | Owned by `room-types` | `packages/client/src/components/dialogs/CreateEditRoomDialog/sub-components/FormRoomBlock/` |
 | Filling access of form links | Owned by `shared-links` | `openspec/specs/shared-links/spec.md`, "Filling access for a form outside the rooms" |
-| Submitting a form to the template gallery | Owned by `template-gallery` | `packages/client/src/components/dialogs/SubmitToFormGallery/` |
 | Encrypted forms and the share-to-fill-out dialog in a private room | Owned by `private-rooms/editor-integration` | `doc/src/hooks/__tests__/useShareDialog.test.tsx:72`; `doc/src/components/__tests__/Editor.test.tsx:414, 426` |
 | The Forms section and form rooms kept under it | Owned by `files-navigation` | `packages/client/src/helpers/__tests__/formsSectionNavigation.test.ts` |
 | Starting filling from the SDK | Owned by `sdk-embedding` | `packages/sdk/src/app/(forms)/_hooks/useFormsContextMenu.ts:243` |

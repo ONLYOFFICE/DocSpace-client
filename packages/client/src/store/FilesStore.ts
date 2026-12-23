@@ -327,6 +327,8 @@ class FilesStore {
   /** The websites of the open knowledge base, listed before its files. */
   websites: TKnowledgeWebsite[] = EMPTY_ARRAY;
 
+  _countedWebsiteIds = new Set<number>();
+
   _selection: TItem[] = [];
 
   bufferSelection: Nullable<TItem> = null;
@@ -1167,6 +1169,9 @@ class FilesStore {
    */
   addWebsite = (website: TKnowledgeWebsite) => {
     if (this.websites.some((w) => w.id === website.id)) return;
+    if (this._countedWebsiteIds.has(website.id)) return;
+
+    this._countedWebsiteIds.add(website.id);
 
     const newFilter = this.filter.clone();
     newFilter.total += 1;

@@ -320,7 +320,9 @@ export async function wsModifyKnowledgeWebsiteImpl(
   if (!isOpen() || self.clientLoadingStore.isLoading) return;
 
   if (opt.cmd === "delete") {
-    self.removeWebsites([websiteId]);
+    if (isListed()) self.removeWebsites([websiteId]);
+    else if (self.hasMoreFiles)
+      fetchShiftedItems(self, self.filesList.length, 1);
     return;
   }
 

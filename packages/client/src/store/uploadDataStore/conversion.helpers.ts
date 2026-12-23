@@ -45,6 +45,12 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import { getConversationProgress, removeDuplicate } from "./helpers";
 import type { TConversionProgress, TUploadFile } from "./helpers";
+import {
+  countUploadErrors,
+  getUploadAlert,
+  isPasswordError,
+  rememberFailure,
+} from "./errorGroups.helpers";
 import type {
   default as UploadDataStore,
   TConversionFile,
@@ -114,6 +120,13 @@ export function convertFileFromFilesImpl(
   }
 }
 
+const reportConversionError = (self: UploadDataStore) =>
+  self.primaryProgressDataStore.setPrimaryProgressBarData({
+    operation: OPERATIONS_NAME.upload,
+    alert: true,
+    errorCount: countUploadErrors(self.uploadedFilesHistory),
+  });
+
 export function setConversionPercentImpl(
   self: UploadDataStore,
   percent: number,
@@ -127,7 +140,13 @@ export function setConversionPercentImpl(
 
   if (self.uploaded) {
     self.primaryProgressDataStore.setPrimaryProgressBarData(
-      alert ? { ...data, ...{ alert } } : data,
+      alert
+        ? {
+            ...data,
+            alert,
+            errorCount: countUploadErrors(self.uploadedFilesHistory),
+          }
+        : data,
     );
   }
 }
@@ -372,15 +391,16 @@ export function convertFileImpl(
     self.convertFilesSize = 0;
   }
 
-  const operationName = OPERATIONS_NAME.upload;
-  self.primaryProgressDataStore.setPrimaryProgressBarData({
-    operation: operationName,
-    alert: false,
-  });
 
+  rememberFailure(self.uploadedFilesHistory[fileHistoryIndex]);
   self.uploadedFilesHistory[fileHistoryIndex].action = "convert";
   self.uploadedFilesHistory[fileHistoryIndex].error = null;
   self.uploadedFilesHistory[fileHistoryIndex].errorShown = false;
+
+  self.primaryProgressDataStore.setPrimaryProgressBarData({
+    operation: OPERATIONS_NAME.upload,
+    ...getUploadAlert(self.uploadedFilesHistory),
+  });
 
   if (!self.filesToConversion.length) {
     self.filesToConversion.push(file);
@@ -389,6 +409,23 @@ export function convertFileImpl(
   } else {
     self.filesToConversion.push(file);
   }
+}
+
+export function submitUploadPasswordImpl(
+  self: UploadDataStore,
+  t: TTranslation,
+  uniqueId: string,
+  password: string,
+) {
+  const index = self.uploadedFilesHistory.findIndex(
+    (f) => f.uniqueId === uniqueId,
+  );
+  if (index === -1) return;
+
+  const file = self.uploadedFilesHistory[index];
+
+  self.convertFile({ ...file, action: "convert", password, index }, t);
+  file.passwordTried = true;
 }
 
 export async function startConversionImpl(
@@ -429,8 +466,14 @@ export async function startConversionImpl(
     if (historyFile) runInAction(() => (historyFile.inConversion = true));
 
     const numberFiles = self.files.filter((f) => f.needConvert).length;
+    const isCleared = () =>
+      ![...self.files, ...self.uploadedFilesHistory].some(
+        (f) => f.fileId === fileId,
+      );
 
     const res = convertFile(fileId, format, itemPassword).catch(() => {
+      if (isCleared()) return null;
+
       const error = t("Common:FailedToConvert");
 
       runInAction(() => {
@@ -448,6 +491,7 @@ export async function startConversionImpl(
         const primaryProgressData = {
           operation: OPERATIONS_NAME.upload,
           alert: true,
+          errorCount: countUploadErrors(self.uploadedFilesHistory),
         };
 
         self.primaryProgressDataStore.setPrimaryProgressBarData(
@@ -455,12 +499,14 @@ export async function startConversionImpl(
             ? { ...primaryProgressData, ...{ percent: 100, completed: true } }
             : primaryProgressData,
         );
-      }
+      } else reportConversionError(self);
 
       return null;
     });
 
     const data = await res;
+
+    if (isCleared()) return;
 
     if (data && data[0]) {
       let progress: number | undefined = data[0].progress;
@@ -488,8 +534,12 @@ export async function startConversionImpl(
             }
           });
 
+          reportConversionError(self);
+
           break;
         }
+
+        if (isCleared()) return;
 
         runInAction(() => {
           const currentFile = self.files.find((f) => f.fileId === fileId);
@@ -504,9 +554,6 @@ export async function startConversionImpl(
         error = response && response[0] && response[0].error;
 
         if (error?.length) {
-          const percent = self.getConversationPercent(index + 1);
-          self.setConversionPercent(percent, !!error);
-
           runInAction(() => {
             const newFile = self.files.find((f) => f.fileId === fileId);
             if (newFile) {
@@ -514,11 +561,6 @@ export async function startConversionImpl(
               newFile.inConversion = false;
               if (fileInfo === "password") {
                 newFile.needPassword = true;
-
-                self.primaryProgressDataStore.setPrimaryProgressBarData({
-                  operation: OPERATIONS_NAME.upload,
-                  alert: true,
-                });
               }
             }
 
@@ -539,6 +581,13 @@ export async function startConversionImpl(
             }
           });
 
+          self.setConversionPercent(
+            self.getConversationPercent(index + 1),
+            true,
+          );
+
+          reportConversionError(self);
+
           break;
         }
 
@@ -546,6 +595,8 @@ export async function startConversionImpl(
 
         self.setConversionPercent(percent, false);
       }
+
+      if (isCleared()) return;
 
       if (progress === 100) {
         if (!error) error = data[0].error;
@@ -563,7 +614,7 @@ export async function startConversionImpl(
             currentFile.inConversion = false;
             if (fileInfo) currentFile.fileInfo = fileInfo as TFile;
 
-            if (error!.indexOf("password") !== -1) {
+            if (isPasswordError(error)) {
               currentFile.needPassword = true;
             } else currentFile.action = "converted";
           }
@@ -577,16 +628,13 @@ export async function startConversionImpl(
             hFile.convertProgress = progress;
             hFile.inConversion = false;
 
-            if (error!.indexOf("password") !== -1) {
+            if (isPasswordError(error)) {
               hFile.needPassword = true;
-
-              self.primaryProgressDataStore.setPrimaryProgressBarData({
-                operation: OPERATIONS_NAME.upload,
-                alert: true,
-              });
             } else hFile.action = "converted";
           }
         });
+
+        if (error) reportConversionError(self);
 
         storeOriginalFiles &&
           fileInfo &&

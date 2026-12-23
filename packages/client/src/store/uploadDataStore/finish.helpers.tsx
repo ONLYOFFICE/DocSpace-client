@@ -44,6 +44,8 @@ import type { TFunction } from "i18next";
 import type { TFolder } from "@docspace/shared/api/files/types";
 import type { TTranslation } from "@docspace/shared/types";
 
+import QuotaExceededToast from "SRC_DIR/components/panels/UploadPanel/QuotaExceededToast";
+
 import { releaseUploadAutoLockSuspension } from "./helpers";
 import type { TUploadFile } from "./helpers";
 import type {
@@ -173,32 +175,14 @@ export function showFinishUploadToastrImpl(
     f.errorShown = true;
   });
 
-  if (totalErrorsCount === 0) return;
+  if (totalErrorsCount === 0 || self.uploadPanelVisible) return;
 
   const hasQuotaError = filesWithErrors.some((f) => f.isQuotaError);
 
   if (hasQuotaError) {
-    toastr.error(
-      <Trans
-        i18nKey="UploadPanel:QuotaExceededDuringUpload"
-        t={t as TTranslation & TFunction}
-        values={{
-          uploaded: filesWithoutErrors.length,
-          total: filesWithoutErrors.length + filesWithAllErrors,
-        }}
-        components={[
-          <Link
-            key="a"
-            tag="a"
-            isHovered
-            color="accent"
-            onClick={() => {
-              toastr.clear();
-              self.setUploadPanelVisible(true);
-            }}
-          />,
-        ]}
-      />,
+    self.closeQuotaToast();
+    self.quotaToastId = toastr.error(
+      <QuotaExceededToast t={t} uploadDataStore={self} />,
       null,
       60000,
       true,

@@ -286,6 +286,7 @@ const uploadDataStore = new UploadDataStore(
   dialogsStore,
   filesSettingsStore,
   userStore,
+  currentQuotaStore,
 );
 
 // FilesActionsStore/ContextOptionsStore/HotkeyStore still

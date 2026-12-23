@@ -26,9 +26,9 @@ See proposal.md for the reasons. State of the branch
 - The pass over existing files was measured in Chromium, in Firefox and in a
   WebKit build for Windows, which was 40 to 60 times slower than Chromium. The
   library computes X25519 in JavaScript in every browser, so that build differs in
-  the speed of its JavaScript, and nothing follows from it for Safari on macOS,
-  which was not measured (design.md of
-  `private-rooms-recovery-key-coverage`).
+  the speed of its JavaScript, and nothing follows from it for Safari on macOS
+  (design.md of `private-rooms-recovery-key-coverage`), which is measured below,
+  "The pass in Safari".
 
 ### Server
 
@@ -177,6 +177,26 @@ To be tried by hand on a stand (task 3.2). The steps below were written from the
 | 6 | The number of files not prepared, before and after a member allows recovery | |
 | 10 | An older app or a page left open; the places in the menus | |
 
+## The pass in Safari
+
+Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.
+The functions of `packages/shared/services/private-room/__bench__` (`measurePage`,
+`measureStall`) were bundled for production and run in a visible tab of the
+installed browser, as in `private-rooms-recovery-key-coverage`: 200 files, one own
+entry opened and one version 3 wrap made per file. The requests were answered from
+memory, so the table holds the work in the browser only.
+
+| Browser | Rounds after a warm-up | Open, median | Wrap, median | Longest stall |
+|---|---|---|---|---|
+| Safari 27.4 | 10, in two runs | 0.26 s (0.25 to 0.41) | 0.12 s (0.11 to 0.23) | 9 ms |
+| Chrome 159, headless, the same machine | 5 | 0.17 s (0.17 to 0.18) | 0.07 s | 5 ms |
+
+Another process held about one of the eight cores during the runs, so an idle
+machine is not slower than this. The clock of Safari moves in steps of 1 ms; open
+and wrap together agree with the time of the whole round. The batches of 200
+files, the absence of pauses and the start without a button stand for Safari too.
+An older Mac, an iPhone and an iPad were not measured.
+
 ## Risks / Trade-offs
 
 - [The lawyers ask for another promise, not another wording] → That changes
@@ -188,8 +208,8 @@ To be tried by hand on a stand (task 3.2). The steps below were written from the
   merged into the branch again before the closing runs (5.1).
 - [Longer translations break the layout of the tab] → 2.4 looks at the longest
   language at the width of a phone.
-- [Safari turns out slow] → The number is put before the owner. The page answers
-  while a batch is wrapped, so a slow pass is long and does not block.
+- [Safari turns out slow] → Measured on 2026-12-23, it does not: see "The pass in
+  Safari".
 
 ## Migration Plan
 

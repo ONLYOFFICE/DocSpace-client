@@ -73,7 +73,8 @@ vi.mock("@docspace/shared/api", () => {
             }
           : (...args: unknown[]) => {
               apiCalls.push([`${name}.${fn}`, args]);
-              return Promise.resolve(undefined);
+              // Read by its fields right after the settings.
+              return Promise.resolve(fn === "getDocumentServiceLocation" ? {} : undefined);
             },
     });
   const files = area("files");

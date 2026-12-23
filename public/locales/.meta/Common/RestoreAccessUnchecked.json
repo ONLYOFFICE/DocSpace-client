@@ -1,9 +1,9 @@
 {
   "key_path": "RestoreAccessUnchecked",
-  "content": "{{count}} files were returned without a check.",
-  "content_en_sha1_hash": "ad324e2225b3c449976c708446bf132e3db6750a",
+  "content": "Files returned without a check: {{count}}",
+  "content_en_sha1_hash": "92244b996bfd080e9ec1c26b3e1bb600168b7298",
   "created_at": "2026-12-22T10:13:01.826Z",
-  "updated_at": "2026-12-22T10:13:03.001Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Result line at the end of the Restore access dialog, shown only when there are such files; {{count}} is the number of files whose access was returned to the user although the stored key could not be compared with the file first. Informative, not an error.",
     "is_auto": true,

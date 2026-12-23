@@ -1,9 +1,9 @@
 {
   "key_path": "RecoveryPhraseWarningWithRecoveryKey",
-  "content": "Anyone with this phrase can decrypt your files. Never share it. We cannot recover it for you; without it, ask an administrator of your organization to return your access.",
-  "content_en_sha1_hash": "36b26f2d8e629588f3f320036a0310c74ffbbbfd",
+  "content": "Anyone with this phrase can decrypt your files. Never share it. We cannot recover it for you; without it, an administrator of your organization may be able to return your access.",
+  "content_en_sha1_hash": "ba8053943f0464d37699abe1dbb314277a766b65",
   "created_at": "2026-12-15T13:57:50.511Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Warning printed in the downloadable or printed recovery kit page, used instead of RecoveryPhraseWarning when the organization has a recovery key: never share the phrase; without it, ask an administrator of the organization to return access.",
     "is_auto": true,

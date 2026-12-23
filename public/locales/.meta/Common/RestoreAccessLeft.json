@@ -1,9 +1,9 @@
 {
   "key_path": "RestoreAccessLeft",
-  "content": "{{count}} files could not be returned.",
-  "content_en_sha1_hash": "41af6c8138c6801afbe775359c3eef723d2d90ce",
+  "content": "Files that could not be returned: {{count}}",
+  "content_en_sha1_hash": "9862a0eaeab35a90a78cd933bad28cbf91bb1232",
   "created_at": "2026-12-15T14:56:55.197Z",
-  "updated_at": "2026-12-15T14:57:37.921Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Result line at the end of a recovery in the Restore access dialog, shown after the count of returned files; {{count}} is the number of files whose access could not be returned.",
     "is_auto": true,

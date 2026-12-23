@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyRoomAddMemberText",
-  "content": "{{userName}} will be added to the room {{roomTitle}}. The acting owner of the room gets an email about it, unless that is you, and the room history gets an entry.",
-  "content_en_sha1_hash": "9625d7839f153f2da4c1fd2d8fb128b4b2579aea",
+  "content": "{{userName}} joins the room {{roomTitle}}. The acting owner of the room gets an email unless that is you, and the room history gets an entry.",
+  "content_en_sha1_hash": "588c26846972bf24cd739748fd5bf2b5b3430630",
   "created_at": "2026-12-21T06:48:32.897Z",
-  "updated_at": "2026-12-21T06:48:32.897Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Confirmation in the Add a member dialog of the Organization key tab; {{userName}} is the person chosen, {{roomTitle}} the encrypted room.",
     "is_auto": false,

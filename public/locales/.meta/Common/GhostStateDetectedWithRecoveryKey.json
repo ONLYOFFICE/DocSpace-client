@@ -1,9 +1,9 @@
 {
   "key_path": "GhostStateDetectedWithRecoveryKey",
-  "content": "Your encryption key on this device cannot open some files. Other members may have changed their keys, or your key may be out of sync. <0>Open encryption settings</0> to re-verify, or ask an administrator of your organization to return your access.",
-  "content_en_sha1_hash": "c2b90dd168f6c4d1be72da6165b36ff2d2c84ddf",
+  "content": "Your encryption key on this device cannot open some files. Other members may have changed their keys, or your key may be out of sync. <0>Open encryption settings</0> to re-verify. An administrator of your organization may also be able to return your access.",
+  "content_en_sha1_hash": "e48bba39ba977454692bafb27b7e015e2ab59f3d",
   "created_at": "2026-12-15T13:57:10.831Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Warning toast shown when the encryption key on this device cannot open some files; used instead of GhostStateDetected when the organization has a recovery key. <0>…</0> wraps a link that opens the encryption settings of the profile; keep the tags around the link text.",
     "is_auto": true,

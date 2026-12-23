@@ -332,7 +332,7 @@ test.describe("Organization key: files carried over from the former key", () => 
     await expect(list.getByTestId("organization_key_issued_user")).toContainText(["Bob StoneFiles: 1"]);
     await expectElementScreenshot(list, ["desktop", "organization-key", "issued-list.png"]);
     await list.getByTestId("organization_key_issued_restore").click();
-    await expect(recovery).toContainText("4 files are not prepared for recovery and cannot be returned.");
+    await expect(recovery).toContainText("Files not prepared for recovery, which cannot be returned: 4");
     await expect(formerNote).toBeVisible();
     await recovery.getByTestId("restore_access_close").click();
 
@@ -350,7 +350,7 @@ test.describe("Organization key: files carried over from the former key", () => 
     await recovery.getByTestId("restore_access_continue").click();
     await recovery.locator("#recoveryPhraseInput").fill(NEW_WORDS);
     await recovery.getByRole("button", { name: "Continue" }).click();
-    await expect(recovery.getByTestId("restore_access_end")).toContainText("Access returned to 3 files.");
+    await expect(recovery.getByTestId("restore_access_end")).toContainText("Files with access returned: 3");
     await recovery.getByTestId("restore_access_close").click();
     await expect(list).toHaveCount(0);
 

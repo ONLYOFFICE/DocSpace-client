@@ -161,7 +161,10 @@ const CoverAll = observer(() => {
         >
           {isElsewhere ? t("Common:OrganizationKeyCoverRunning") : null}
           {progress
-            ? `${t("Common:ReEncryptingFiles")}: ${progress.roomsDone} / ${progress.roomsTotal}`
+            ? t("Common:OrganizationKeyCarryOverProgress", {
+                done: progress.roomsDone,
+                total: progress.roomsTotal,
+              })
             : null}
         </Text>
       </div>

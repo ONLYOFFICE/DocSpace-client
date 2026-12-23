@@ -1,9 +1,9 @@
 {
   "key_path": "EncryptedFileKeyReplacedWithRecoveryKey",
-  "content": "This file was encrypted for an encryption key you no longer have. Ask an administrator of your organization to return your access to it.",
-  "content_en_sha1_hash": "4d7e2ba27d8a821492a0ce244c94dbfc9f097f80",
+  "content": "This file was encrypted for an encryption key you no longer have. An administrator of your organization may be able to return your access to it.",
+  "content_en_sha1_hash": "02d73e44273a7e74b609a691577402f7c80c2d78",
   "created_at": "2026-12-15T13:56:51.303Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Error toast shown when a file of an encrypted room cannot be opened, downloaded, copied or moved because it was encrypted for a key the user no longer has; used instead of EncryptedFileKeyReplaced when the organization has a recovery key.",
     "is_auto": true,

@@ -1,9 +1,9 @@
 {
   "key_path": "RestoreAccessNotPrepared",
-  "content": "{{count}} files are not prepared for recovery and cannot be returned.",
-  "content_en_sha1_hash": "30155b7cbbcf204514960676f035fb982e93fcda",
+  "content": "Files not prepared for recovery, which cannot be returned: {{count}}",
+  "content_en_sha1_hash": "d230e28e9576183e5142da1966bd2d092c94c23c",
   "created_at": "2026-12-22T10:23:47.763Z",
-  "updated_at": "2026-12-22T10:23:48.609Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Line in the first step of the Restore access dialog, shown only when there are such files; {{count}} is the number of files for which the organization holds no stored key, so an administrator cannot return the access to them. Prepared means that a key was stored for the organization beforehand.",
     "is_auto": true,

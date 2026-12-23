@@ -134,7 +134,7 @@ them.
 | `OrganizationKeyDeleteNowText` | Org key tab (portal settings, Security) | The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room. |
 | `OrganizationKeyFormerDeleteText` | Org key tab: delete former keys dialog | The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone. |
 | `OrganizationKeyFormerDeleteLeft` | Org key tab: delete former keys dialog | Files prepared with the former key only: {{count}}. They will no longer be prepared for recovery. |
-| `OrganizationKeyCheckWrapsDeleteText` | Org key tab: prepared files check | The stored keys of {{count}} files will be deleted. These files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the portal and unlocks their key. This cannot be undone. |
+| `OrganizationKeyCheckWrapsDeleteText` | Org key tab: prepared files check | Stored keys to delete: {{count}}. Their files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the portal and unlocks their key. This cannot be undone. |
 | `OrganizationKeyReplaceText` | Org key tab: replace key panel | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Users who have already seen the present key will be asked to review the new one. |
 | `OrganizationKeyReplaceExposedText` | Org key tab: replace key panel | Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back. |
 
@@ -234,7 +234,7 @@ Checked against the specification. Reading them is optional.
 | `OrganizationKeyRoomAssignOwnerFormerKey` | Org key tab: private rooms list and dialogs | {{userName}} does not yet hold the keys of every file of this room. Some of its files are prepared with the former key only: carry the files over first, then hand over the keys. |
 | `OrganizationKeyRoomAssignOwnerNeedsKeys` | Org key tab: private rooms list and dialogs | {{userName}} does not yet hold the keys of every file of this room prepared for recovery. Hand over the keys first. |
 | `OrganizationKeyRoomAssignOwnerText` | Org key tab: private rooms list and dialogs | {{userName}} will become the owner of the room {{roomTitle}}. The room history gets an entry. |
-| `OrganizationKeyRoomHandOutLeft` | Org key tab: private rooms list and dialogs | {{count}} files were not prepared for recovery and stay closed to this member. |
+| `OrganizationKeyRoomHandOutLeft` | Org key tab: private rooms list and dialogs | Files not prepared for recovery, which stay closed to this member: {{count}} |
 | `OrganizationKeyRoomHandOutText` | Org key tab: private rooms list and dialogs | Hand {{userName}} the keys of the files of {{roomTitle}} that were prepared for recovery. |
 | `OrganizationKeyRoomsText` | Org key tab: private rooms list and dialogs | Encrypted rooms of this portal and how many of their files can be recovered. You can add a member to a room and hand them the keys of those files. |
 | `OrganizationKeyWordsText` | Org key tab (portal settings, Security) | These words are the organization key. They are shown only now and are not stored anywhere. If you reload or close this page before the last step, a new key has to be created. |
@@ -265,8 +265,8 @@ Checked against the specification. Reading them is optional.
 | `RestoreAccessFormerKey` | Accounts: restore access dialog | Some of them may be prepared with the former organization key only. Carry the files over in the settings of the organization key first. |
 | `RestoreAccessKeyInMemory` | Accounts: restore access dialog | The organization key is in memory on this page. |
 | `RestoreAccessKeyText` | Accounts: restore access dialog | The files will be encrypted for this key of the user. Ask the user for the fingerprint shown in their profile, outside this site, and compare it with this one. |
-| `RestoreAccessNotPrepared` | Accounts: restore access dialog | {{count}} files are not prepared for recovery and cannot be returned. |
-| `RestoreAccessUnchecked` | Accounts: restore access dialog | {{count}} files were returned without a check. |
+| `RestoreAccessNotPrepared` | Accounts: restore access dialog | Files not prepared for recovery, which cannot be returned: {{count}} |
+| `RestoreAccessUnchecked` | Accounts: restore access dialog | Files returned without a check: {{count}} |
 | `RestoreAccessWordsText` | Accounts: restore access dialog | Enter the 24 words of the organization key. They stay on this page until the recovery ends or you stop it. |
 | `RoomUserAddedByOrganization` | Room history entry | Users added by a recovery administrator. |
 | `UnusedEncryptionKeysNotice` | Keys management: unused keys | {{count}} more encryption key(s) are stored for your account but not used. Files shared only with them cannot be opened. |
@@ -336,8 +336,8 @@ No approval needed.
 | `OrganizationKeyRoomAssignOwnerNoKey` | Org key tab: private rooms list and dialogs | {{userName}} has not set up an encryption key and cannot own this room. |
 | `OrganizationKeyRoomAssignOwnerNotMember` | Org key tab: private rooms list and dialogs | {{userName}} is not a member of this room. Add them as a member and hand over the keys first. |
 | `OrganizationKeyRoomFiles` | Org key tab: private rooms list and dialogs | Files prepared for recovery: {{covered}} of {{total}} |
-| `OrganizationKeyRoomHandOutDone` | Org key tab: private rooms list and dialogs | Keys handed over for {{count}} files. |
-| `OrganizationKeyRoomHandOutFailed` | Org key tab: private rooms list and dialogs | The keys of {{count}} files could not be handed over. Try again. |
+| `OrganizationKeyRoomHandOutDone` | Org key tab: private rooms list and dialogs | Files whose keys were handed over: {{count}} |
+| `OrganizationKeyRoomHandOutFailed` | Org key tab: private rooms list and dialogs | Files whose keys could not be handed over: {{count}}. Try again. |
 | `OrganizationKeyRoomOwnerGone` | Org key tab: private rooms list and dialogs | Owner disabled or removed |
 | `OrganizationKeyRoomsEmpty` | Org key tab: private rooms list and dialogs | This portal has no encrypted rooms. |
 | `OrganizationKeyStateChanged` | Org key tab (portal settings, Security) | The key was changed by someone else. The page shows its current state. |
@@ -350,15 +350,15 @@ No approval needed.
 | `RecoveryKeyReview` | Recovery key notices, dates, fingerprint | Review key |
 | `RequestAccessAgain` | File menu/dialog: request access again | Request access again |
 | `RestoreAccess` | Accounts: restore access dialog | Restore access |
-| `RestoreAccessBadEntries` | Accounts: restore access dialog | {{count}} files have a damaged stored key. |
-| `RestoreAccessDone` | Accounts: restore access dialog | Access returned to {{count}} files. |
+| `RestoreAccessBadEntries` | Accounts: restore access dialog | Files with a damaged stored key: {{count}} |
+| `RestoreAccessDone` | Accounts: restore access dialog | Files with access returned: {{count}} |
 | `RestoreAccessInterrupted` | Accounts: restore access dialog | The recovery was interrupted. Returned files: {{count}}. |
-| `RestoreAccessLeft` | Accounts: restore access dialog | {{count}} files could not be returned. |
+| `RestoreAccessLeft` | Accounts: restore access dialog | Files that could not be returned: {{count}} |
 | `RestoreAccessKeySetUnreadable` | Accounts: restore access dialog | The encryption keys of {{userName}} cannot be read, so access cannot be returned now. |
 | `RestoreAccessNoUserKey` | Accounts: restore access dialog | This user has not set up a new encryption key yet. |
 | `RestoreAccessNothing` | Accounts: restore access dialog | This user has no files to return. |
 | `RestoreAccessProgress` | Accounts: restore access dialog | Files returned: {{done}} of {{total}} |
-| `RestoreAccessRecoverable` | Accounts: restore access dialog | {{count}} files can be returned. |
+| `RestoreAccessRecoverable` | Accounts: restore access dialog | Files that can be returned: {{count}} |
 | `RestoreAccessRoomsLeft` | Accounts: restore access dialog | Some rooms were not finished: {{rooms}}. |
 | `RestoreAccessStop` | Accounts: restore access dialog | Stop recovery |
 | `RestoreAccessWrongWords` | Accounts: restore access dialog | These words do not belong to the organization key of this portal. |

@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyCheckWraps",
-  "content": "Check the files prepared for recovery",
-  "content_en_sha1_hash": "817aea3d42a302a9c9d821bb848dc480159a4415",
+  "content": "Check prepared files",
+  "content_en_sha1_hash": "b9108a0244f5e4995e26902c9098144041ea7472",
   "created_at": "2026-12-18T16:00:00.000Z",
-  "updated_at": "2026-12-18T16:00:00.000Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Button on the organization key tab and title of the dialog that checks that every file prepared for recovery can be opened with the organization key.",
     "is_auto": true,

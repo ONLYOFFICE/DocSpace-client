@@ -1,9 +1,9 @@
 {
   "key_path": "RecoveryKeyCoverageTitle",
-  "content": "Allow recovery of your existing files?",
-  "content_en_sha1_hash": "6123cc67d994e0a95cc59d335a599e95beabf661",
+  "content": "Allow recovery of your files?",
+  "content_en_sha1_hash": "d87d6203fde4d13049d767c0478338f32f1e1f93",
   "created_at": "2026-12-14T07:27:49.000Z",
-  "updated_at": "2026-12-14T07:27:49.000Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Title of the dialog in the encrypted rooms section that asks the user once whether files already in their encrypted rooms may also be opened with the organization's recovery key. A question.",
     "is_auto": true,

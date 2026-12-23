@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyRoomHandOutDone",
-  "content": "Keys handed over for {{count}} files.",
-  "content_en_sha1_hash": "cae2833549b988549f56ea683a83af74488cf351",
+  "content": "Files whose keys were handed over: {{count}}",
+  "content_en_sha1_hash": "9469147ac4a03127290427f02d8fa13f3279057b",
   "created_at": "2026-12-21T06:48:32.897Z",
-  "updated_at": "2026-12-21T06:48:32.897Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Result at the end of the key hand-out to an added member; {{count}} is the number of files whose keys the member got.",
     "is_auto": false,

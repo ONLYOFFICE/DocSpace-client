@@ -1,9 +1,9 @@
 {
   "key_path": "RestoreAccessBadEntries",
-  "content": "{{count}} files have a damaged stored key.",
-  "content_en_sha1_hash": "ec6901c3186be4146fc679863f81adc14bbbc529",
+  "content": "Files with a damaged stored key: {{count}}",
+  "content_en_sha1_hash": "e93e69dce1c479c4a717b60c145748ab04308f30",
   "created_at": "2026-12-22T10:13:00.305Z",
-  "updated_at": "2026-12-22T10:13:03.001Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Result line at the end of the Restore access dialog, shown only when there are such files; {{count}} is the number of files for which nothing was returned because the encryption key stored for them on the server does not fit the file. A line of its own next to the lines with the returned and the not returned files.",
     "is_auto": true,

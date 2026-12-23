@@ -1,9 +1,9 @@
 {
   "key_path": "ResetEncryptionKeysHintWithRecoveryKey",
-  "content": "Use this only if you've lost both your passphrase and your recovery phrase. You'll lose access to all files encrypted with this key, on all devices, until an administrator of your organization returns it.",
-  "content_en_sha1_hash": "608eba06a7e3b930b8e754593bc8e55a68141a98",
+  "content": "Use this only if you've lost both your passphrase and your recovery phrase. You'll lose access to all files encrypted with this key, on all devices. An administrator of your organization may be able to return it.",
+  "content_en_sha1_hash": "c8f97f479bb4a6eaf5c8572037510539d44525e3",
   "created_at": "2026-12-15T13:57:52.802Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Description of the reset block on the Encryption keys page of the profile, next to the Reset button; shown instead of ResetEncryptionKeysHint when the organization has a recovery key. Says access is lost until an administrator of the organization returns it.",
     "is_auto": true,

@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyRoomHandOutLeft",
-  "content": "{{count}} files were not prepared for recovery and stay closed to this member.",
-  "content_en_sha1_hash": "48cdae1a7f5af1d825580cde679fdc93537a87eb",
+  "content": "Files not prepared for recovery, which stay closed to this member: {{count}}",
+  "content_en_sha1_hash": "c8d8198b190550f6ef239a4c29b955f04ed6def8",
   "created_at": "2026-12-21T06:48:32.897Z",
-  "updated_at": "2026-12-21T06:48:32.897Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Second part of the result of the key hand-out; {{count}} is the number of files of the room without a recovery entry, whose keys the member did not get.",
     "is_auto": false,

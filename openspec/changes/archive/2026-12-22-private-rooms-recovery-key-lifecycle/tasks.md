@@ -65,7 +65,7 @@ How the work is checked in this stage:
 - [x] 8.1 Bring every mock and contract test to the final server code and drop the notes of 2.3. Verify: `UT contract.test.ts`; TSC in the six packages
 - [x] 8.2 Once: the full private-room E2E suites of the client and the SDK in Docker. Verify: the totals and the date in "Closing runs"
 - [x] 8.3 With the server team: the client of `release/v4.1.0` against the server branch, on a portal without a key and on one with a disabled key. Verify: the result in "Closing runs"
-- [x] 8.4 The acceptance on the joint stand by "Приёмка этапа" of the contract page, the backup included. Verify: the result in "Closing runs"
+- [x] 8.4 The acceptance on the joint stand by the acceptance section of the contract page, the backup included. Verify: the result in "Closing runs"
 - [x] 8.5 The pre-push gate without the cache: `pnpm test:pre-push:no-cache`. Verify: it is green
 - [x] 8.6 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Every task above is ticked or moved below with its reason
 - [x] 8.7 The text about a backup says what the acceptance showed: access can be returned only for files added after the restore. Verify: locales; the screenshots of the tab in Docker

@@ -191,7 +191,7 @@ describe("A member covers all files of their rooms from the tab", () => {
     );
     await waitFor(() =>
       expect(screen.getByTestId("organization_key_cover_status")).toHaveTextContent(
-        "Common:ReEncryptingFiles: 1 / 2",
+        "Common:OrganizationKeyCarryOverProgress",
       ),
     );
     await act(async () => answerSecond());

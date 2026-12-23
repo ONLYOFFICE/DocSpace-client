@@ -1,9 +1,9 @@
 {
   "key_path": "KeySetupPassphraseWarningTextWithRecoveryKey",
-  "content": "We can't restore your passphrase. Without it, you'll need your recovery phrase or the help of an administrator of your organization.",
-  "content_en_sha1_hash": "8732bca001ca3204cde61a7bea0e89efd7c18578",
+  "content": "We can't restore your passphrase. Without it, you'll need your recovery phrase. If you lose both, an administrator of your organization may be able to return your access.",
+  "content_en_sha1_hash": "a10f5c1aae40ff2e46c8a865773d0f5b2dfa6de9",
   "created_at": "2026-12-15T13:57:16.137Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Warning text under the passphrase fields of the encryption key setup dialog, shown instead of KeySetupPassphraseWarningText when the organization has a recovery key. Says that without the passphrase the user needs the recovery phrase or help from an administrator of the organization.",
     "is_auto": true,

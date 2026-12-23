@@ -1,9 +1,9 @@
 {
   "key_path": "RecoveryPhraseHintWithRecoveryKey",
-  "content": "If you forget your passphrase, these 24 words get you back into your encrypted files on your own. Write them down in order, or download them, and keep them somewhere safe and offline. Without them you depend on an administrator of your organization.",
-  "content_en_sha1_hash": "f82869acd5ee36943b1f26a90c7116c4757abe84",
+  "content": "If you forget your passphrase, these 24 words get you back into your encrypted files on your own. Write them down in order, or download them, and keep them somewhere safe and offline. Without them, only an administrator of your organization may be able to return your access.",
+  "content_en_sha1_hash": "56174f6df587ad0a796c8c07f9aca7fbfba0732e",
   "created_at": "2026-12-15T13:57:50.181Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Description above the 24 words of the recovery phrase in the key setup and recovery phrase dialogs, shown instead of RecoveryPhraseHint when the organization has a recovery key. The last sentence says that without the words the user depends on an administrator of the organization.",
     "is_auto": true,

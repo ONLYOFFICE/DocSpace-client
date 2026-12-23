@@ -1,9 +1,9 @@
 {
   "key_path": "RestoreAccessDone",
-  "content": "Access returned to {{count}} files.",
-  "content_en_sha1_hash": "89983ae624e750ea5466c7812f145287b919d1d6",
+  "content": "Files with access returned: {{count}}",
+  "content_en_sha1_hash": "bbe86bbb2fd1193a5fc770c54da5bbd113ab55fd",
   "created_at": "2026-12-15T14:56:55.119Z",
-  "updated_at": "2026-12-15T14:57:37.921Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Result line at the end of a recovery in the Restore access dialog; {{count}} is the number of files the user got access to again.",
     "is_auto": true,

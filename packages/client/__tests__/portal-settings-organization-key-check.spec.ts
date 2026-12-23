@@ -256,7 +256,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     await runCheck(page);
 
     await checkDialog(page).getByTestId("organization_key_wraps_delete").click();
-    await expect(deleteDialog(page)).toContainText("The stored keys of 2 files will be deleted.");
+    await expect(deleteDialog(page)).toContainText("Stored keys to delete: 2.");
     await expect(deleteDialog(page).getByTestId("organization_key_wraps_delete_confirm")).toBeDisabled();
     await expectScreenshot(page, ["desktop", "organization-key", "check-delete.png"], {
       mask: [page.getByTestId("organization_key_wraps_verified")],

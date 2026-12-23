@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyRoomsText",
-  "content": "Every encrypted room of this portal. You can add a member to a room and hand them the keys of its files prepared for recovery. The acting owner of the room gets an email about it, unless that is you, and the room history gets an entry.",
-  "content_en_sha1_hash": "093dcef3f7fc1c8a18b940ac1f5e6d19fe10c99d",
+  "content": "Encrypted rooms of this portal and how many of their files can be recovered. You can add a member to a room and hand them the keys of those files.",
+  "content_en_sha1_hash": "a711cef8c82574ac966587901459fda92c2334e8",
   "created_at": "2026-12-18T15:00:00.000Z",
-  "updated_at": "2026-12-18T15:00:00.000Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Explanation under the heading of the list of encrypted rooms on the organization key tab, shown to the portal owner and recovery administrators.",
     "is_auto": true,

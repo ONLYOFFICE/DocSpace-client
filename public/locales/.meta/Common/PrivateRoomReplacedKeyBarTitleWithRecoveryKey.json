@@ -1,9 +1,9 @@
 {
   "key_path": "PrivateRoomReplacedKeyBarTitleWithRecoveryKey",
-  "content": "Some files need an administrator to return your access",
-  "content_en_sha1_hash": "3fa5acc7cb910f3cb9e8fa8d180fa73f554425b5",
+  "content": "An administrator may be able to return your access to some files",
+  "content_en_sha1_hash": "2852b30c26d60bcbb89c6837fedae4c280f29f7c",
   "created_at": "2026-12-15T13:57:45.983Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Title of the notice bar at the top of an encrypted room listing files encrypted for a key the user no longer has; shown instead of PrivateRoomReplacedKeyBarTitle when the organization has a recovery key. Short heading.",
     "is_auto": true,

@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyCheckWrapsText",
-  "content": "Enter the 24 words to check, room by room, that every file prepared for recovery can be opened with the organization key. Nothing is deleted without your confirmation and your password. Reading the headers of the files is written to the audit trail.",
-  "content_en_sha1_hash": "1774a2737e7450580f35b6296d4208687cbdcff9",
+  "content": "Enter the 24 words to check, room by room, that the prepared files open with the organization key. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail.",
+  "content_en_sha1_hash": "4cc87dacc2428f9a2a4a111be21f48e1840abe43",
   "created_at": "2026-12-18T16:00:00.000Z",
-  "updated_at": "2026-12-18T16:00:00.000Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Hint above the field of the 24 words of the organization key when a recovery administrator starts the check of the files prepared for recovery.",
     "is_auto": true,

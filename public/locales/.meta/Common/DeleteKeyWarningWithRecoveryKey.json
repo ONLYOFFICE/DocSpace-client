@@ -1,9 +1,9 @@
 {
   "key_path": "DeleteKeyWarningWithRecoveryKey",
-  "content": "Warning: Deleting this encryption key will make files encrypted with this key inaccessible to you until an administrator of your organization returns your access. Are you sure you want to continue?",
-  "content_en_sha1_hash": "31bd956cd63bfbdd3e4ee9e4a750444cce5e4717",
+  "content": "Warning: Deleting this encryption key will make files encrypted with this key inaccessible to you. An administrator of your organization may be able to return your access. Are you sure you want to continue?",
+  "content_en_sha1_hash": "594e1e98e2fbf0aa88db77476f7aaaabd64d5375",
   "created_at": "2026-12-15T13:56:18.017Z",
-  "updated_at": "2026-12-15T13:58:49.101Z",
+  "updated_at": "2026-12-23T12:00:00.000Z",
   "comment": {
     "text": "Main message of the dialog that confirms deleting one encryption key on the Encryption keys page, shown instead of DeleteKeyWarning when the organization has a recovery key; ends with a yes/no question answered by the dialog buttons.",
     "is_auto": true,

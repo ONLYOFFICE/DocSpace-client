@@ -70,14 +70,20 @@ that unmutes on click, and each change SHALL be confirmed by `Common:RoomNotific
 
 ### Requirement: New files badge
 
-A section, room or folder with new files SHALL show their count, capped at `999+`. Its panel SHALL list the new files
-by day, open a file or its location and mark it read, and mark all read with Mark read, or with Enter unless a button
-or a link has the focus; Esc SHALL close it. The Rooms panel SHALL leave form rooms to the Forms panel.
+A section, room or folder with new files SHALL show their count, capped at `999+`. Its panel SHALL open inside the
+window, list the new files by day, open a file or its location and mark it read, and mark all read with Mark read, or
+with Enter unless a button or a link has the focus; Esc SHALL close it. The Rooms panel SHALL leave form rooms to the
+Forms panel.
 
 #### Scenario: Marking all read
 
 - **WHEN** a user presses Enter in the new files panel of a room
 - **THEN** the room's new files are marked read and the panel closes
+
+#### Scenario: Narrow window
+
+- **WHEN** a user opens the panel in a window with no room for it beside the badge
+- **THEN** it opens above or below the badge, on the larger side, as high as the space there
 
 ### Requirement: SMTP settings
 

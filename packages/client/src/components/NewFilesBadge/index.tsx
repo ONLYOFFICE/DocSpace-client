@@ -50,13 +50,9 @@ import type {
   TPanelDirection,
   TPanelPosition,
 } from "./NewFilesBadge.types";
+import { getPanelPlacement, PANEL_WIDTH } from "./panelPosition.helpers";
 import { NewFilesPanel } from "./sub-components/NewFilesPanel";
 import { NotificationPanel } from "./sub-components/PluginNotifications/NotificationPanel";
-
-const MARGIN_BADGE = 4;
-const MARGIN_WINDOW = 42;
-const PANEL_WIDTH = 400;
-const PANEL_HEIGHT = 500;
 
 const NewFilesBadge = ({
   newFilesCount = 0,
@@ -84,7 +80,7 @@ const NewFilesBadge = ({
     left: 0,
     top: 0,
 
-    maxHeight: PANEL_HEIGHT,
+    maxHeight: 0,
   });
 
   const badgeRef = React.useRef<Nullable<HTMLDivElement>>(null);
@@ -96,9 +92,6 @@ const NewFilesBadge = ({
 
     let badgeRects = badgeRef.current.getClientRects()[0];
 
-    const winodwHeight = window.innerHeight;
-    const windowWidth = window.innerWidth;
-
     if (parentDOMId) {
       const parentElement = document.getElementById(parentDOMId);
 
@@ -107,59 +100,13 @@ const NewFilesBadge = ({
       }
     }
 
-    const leftSpace = badgeRects.left;
-    const rightSpace = windowWidth - badgeRects.right;
-    const topSpace = badgeRects.top;
-    const bottomSpace = winodwHeight - badgeRects.top;
+    const { position, direction } = getPanelPlacement(
+      badgeRects,
+      window.innerWidth,
+      window.innerHeight,
+    );
 
-    const pos: TPanelPosition = {
-      top: 0,
-      left: 0,
-
-      maxHeight: PANEL_HEIGHT,
-    };
-
-    let direction: TPanelDirection = "right";
-
-    const panelWidth = PANEL_WIDTH + MARGIN_WINDOW + MARGIN_BADGE;
-
-    if (rightSpace >= panelWidth) {
-      pos.left = badgeRects.right + MARGIN_BADGE;
-    } else if (leftSpace >= panelWidth) {
-      pos.left = badgeRects.left - PANEL_WIDTH - MARGIN_BADGE;
-      direction = "left";
-    } else if (
-      topSpace >= PANEL_HEIGHT + MARGIN_WINDOW + MARGIN_BADGE ||
-      bottomSpace >= PANEL_HEIGHT + MARGIN_WINDOW + MARGIN_BADGE
-    ) {
-      pos.left = badgeRects.left + badgeRects.width / 2;
-      direction = "center";
-    } else {
-      pos.left = windowWidth - MARGIN_WINDOW;
-      direction = "custom";
-    }
-
-    let panelHeight = pos.maxHeight;
-
-    if (winodwHeight < PANEL_HEIGHT + 2 * MARGIN_WINDOW) {
-      pos.maxHeight = winodwHeight - 2 * MARGIN_WINDOW;
-      panelHeight = pos.maxHeight;
-      if (direction === "center") panelHeight += MARGIN_BADGE;
-    }
-
-    if (direction === "center") {
-      if (topSpace >= panelHeight) {
-        pos.top = badgeRects.top - panelHeight - MARGIN_BADGE;
-      } else {
-        pos.top = badgeRects.bottom + MARGIN_BADGE;
-      }
-    } else if (bottomSpace >= panelHeight - MARGIN_BADGE) {
-      pos.top = badgeRects.top;
-    } else {
-      pos.top = winodwHeight - MARGIN_WINDOW - panelHeight;
-    }
-
-    setPanelPosition(pos);
+    setPanelPosition(position);
     setPanelDirection(direction);
   }, [parentDOMId]);
 
@@ -261,21 +208,11 @@ const NewFilesBadge = ({
         return;
       }
 
-      if (panelDirection === "custom") {
-        if (
-          leftPos >= panelLeftPos &&
-          leftPos <= panelRightPos &&
-          topPos <= panelTopPos &&
-          topPos >= panelBottomPos
-        ) {
-          return;
-        }
-
-        return onPanelHide();
-      }
-
       if (panelDirection === "center") {
-        if (leftPos < panelLeftPos || leftPos > panelRightPos) {
+        if (
+          leftPos < Math.min(panelLeftPos, badgeLeftPos) ||
+          leftPos > panelRightPos
+        ) {
           return onPanelHide();
         }
 

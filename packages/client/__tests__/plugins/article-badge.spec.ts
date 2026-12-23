@@ -243,6 +243,26 @@ test.describe("Plugin messages in the portal's sections", () => {
     ]);
   });
 
+  test("The panel opens inside a window with no room beside, above or below the badge", async ({
+    mockRequest,
+    page,
+    baseUrl,
+  }) => {
+    const window = { width: 630, height: 700 };
+    await page.setViewportSize(window);
+    await openPortal({ mockRequest, page, baseUrl }, [MESSENGER]);
+
+    await page.getByRole("button", { name: "Show menu" }).click();
+    await badge(page, ROOMS_ID).click();
+    await expect(group(page, "Messenger")).toContainText("Design team");
+
+    const { x, y, width, height } = (await panel(page).boundingBox())!;
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(y).toBeGreaterThanOrEqual(0);
+    expect(x + width).toBeLessThanOrEqual(window.width);
+    expect(y + height).toBeLessThanOrEqual(window.height);
+  });
+
   test("A message runs its plugin's action and closes the panel", async ({
     mockRequest,
     page,

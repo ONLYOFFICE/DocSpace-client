@@ -43,6 +43,20 @@ animate, so the accusative is «Активировать ИИ-агентов и 
   never «агент ИИ» or «поиск с ИИ».
 - `tr`: "agent" is «ajan» and "AI agent" is «AI ajanı», never «aracı», «temsilci» or
   «acente».
+- The other languages with a settled word for "agent". Never leave the English "agent"
+  in the text, and never use the words in the last column:
+
+  | Lang | "agent" | Not |
+  |------|---------|-----|
+  | ar-SA | وكيل | عميل (client) |
+  | el-GR | πράκτορας | |
+  | fi | agentti | välittäjä (broker) |
+  | hy-AM | գործակալ | ագենտ, գործակից |
+  | lo-LA | ຕົວແທນ | |
+  | lv | aģents | agents, pārvaldnieks (manager) |
+  | si | නියෝජිතයා | |
+  | sq-AL | agjent | agent |
+  | vi | tác nhân | đại lý (dealer), nhân viên (employee) |
 
 ## Full admin
 

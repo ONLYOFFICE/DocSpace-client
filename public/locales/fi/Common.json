@@ -1771,7 +1771,7 @@
   "NoAIAgents": "Ei AI-agentteja saatavilla",
   "NoAIAgentsDescription": "Näyttää siltä, ettei ole valmiita agentteja tämän keskustelun jatkamiseen. Luo uusi agentti jatkamaan keskustelua siitä kohdasta, missä se jäi.",
   "NoAIAgentsSearch": "AI-agentteja ei löytynyt",
-  "NoAIAgentsSearchDescription": "Ei löytynyt vastaavia välittäjiä nykyisten suodattimiesi perusteella. Säädä suodatinta tai tyhjennä se nähdäksesi kaikki saatavilla olevat välittäjät.",
+  "NoAIAgentsSearchDescription": "Yksikään agentti ei vastaa nykyistä suodatinta. Säädä suodatinta tai tyhjennä se nähdäksesi kaikki saatavilla olevat agentit.",
   "NoAISearchTransactions": "Ei vielä AI-hakutapahtumia",
   "NoAISearchTransactionsDescription": "Kun AI-hakua käytetään, tapahtumahistoria ja veloitukset näkyvät tässä.",
   "NoBackupsUsedInMonth": "Ei varmuuskopioita käytetty kuukautena {{month}}",

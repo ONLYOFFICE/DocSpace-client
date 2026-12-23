@@ -232,6 +232,10 @@ The system SHALL NOT ask the server to delete an entry of the recovery key durin
 - **WHEN** the client asks the server to delete entries a check found bad
 - **THEN** every request names the recovery key the check was made for
 
+#### Scenario: Entry stored again since the check
+- **WHEN** an entry the check found bad was stored again or removed before the deletion is confirmed
+- **THEN** no request names its file, and it is no longer listed as bad
+
 ### Requirement: The client shows a pass that writes as an operation
 The system SHALL show, in the client, a run of the pass that writes entries in the panel of operations with the text Common:ReEncryptingFiles, as the re-wrap for invited members is shown, and SHALL show nothing for a run with nothing to write.
 
@@ -303,3 +307,34 @@ The system SHALL, when the answer to the registration of a recovery key does not
 #### Scenario: Pressed again after the key was stored
 - **WHEN** the first request of a registration is answered 409 and the settings carry the public key that was sent
 - **THEN** the creation ends as a success, and nobody else is named as the creator of the key
+
+### Requirement: An interrupted check goes on from where it stopped
+The system SHALL keep in the browser, per user and recovery key, the position of a running check: the room, the last file, the counts, and the bad entries with their authors and digests. A check started again SHALL ask for the words and go on from the first listed room whose id is not below the saved one. The position SHALL be dropped when the check ends, and ignored when it belongs to another recovery key or is over 24 hours old. It SHALL hold no word, no key and no name of a file.
+
+#### Scenario: Page reloaded during a check
+- **WHEN** the page is reloaded in the middle of a check and the check is started again
+- **THEN** the words are asked for again, the rooms already read are not read again, and the saved room is read after the saved file
+
+#### Scenario: Saved room no longer listed
+- **WHEN** the room of the kept position was removed meanwhile
+- **THEN** the check goes on with the next listed room of a higher id
+
+#### Scenario: Recovery key replaced meanwhile
+- **WHEN** the kept position belongs to another recovery key than the settings carry
+- **THEN** it is dropped and the check starts from the first room
+
+#### Scenario: What the position holds
+- **WHEN** the storage of the browser is inspected during a check
+- **THEN** it holds ids, counts and digests of the stored bad entries only, and nothing derived from the recovery secret
+
+#### Scenario: Position older than a day
+- **WHEN** a check is started more than 24 hours after the last position was saved
+- **THEN** the position is dropped and the check starts from the first room
+
+#### Scenario: Position without a time
+- **WHEN** the kept position names no time
+- **THEN** it is dropped like an old one
+
+#### Scenario: Check started in a second tab
+- **WHEN** a check is started while another tab of the user runs one
+- **THEN** it starts from the first room, and neither reads nor writes the kept position

@@ -36,7 +36,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 - [ ] 5.1 After groups 2 to 4: merge a fresh `release/v4.1.0` into the branch. Verify: TSC in the six packages
 - [x] 5.2 Measure the pass over existing files in Safari on macOS, 200 files as in `private-rooms-recovery-key-coverage`. Verify: open, wrap and the longest stall in design.md, with the version of Safari
-- [ ] 5.3 Once: the full private-room E2E suites of the client and the SDK in Docker. Verify: the totals and the date in design.md
+- [ ] 5.3 Once: the full private-room E2E suites of the client and the SDK in Docker, after the mocks were compared with the server: `git -C ../server log --oneline <commit named in __mocks__/handlers/privacyroom/index.ts>..origin/feature/private-rooms-organization-key -- products web common` prints nothing, or what it prints is read and mirrored. Verify: the totals and the date in design.md
 - [x] 5.4 The new server commits, if 1.1 or a later reading found any that touch private rooms: the client of `release/v4.1.0` against the server branch, on a portal without a key and on one with a key. Without such commits the run of stage 4b stands. Verify: the result, or the reason for leaving it out, in design.md
 - [x] 5.5 Bring `private-rooms-release-gate` up to date: 1.7 (the recovery is archived), 1.8 (the part of the cryptographer), 3.1 (the guide is its recovery procedure), 3.2 (the limits of the recovery key belong to the release notes). Verify: the validation of 5.7
 - [ ] 5.6 The pre-push gate without the cache, `pnpm test:pre-push:no-cache`, and the manual CI on the pushed branch, which also checks the completeness of the locales. Verify: both are green, or a red check that was red on `release/v4.1.0` before is named in design.md
@@ -79,6 +79,18 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 8.8 Texts with a number read well for one file; the metadata of the new texts is renewed. Verify: `texts.mjs`; locales
 - [x] 8.9 Unit tests for a stop just before a write and for a pin that cannot be read or stored. Verify: `UT recovery-key-restore.test.ts`, `UT recovery-key-carry.test.ts`, `UT recovery-key-trust.test.ts`, `UT recovery-key-pin.test.ts`, `UT room-file-access-tofu.test.ts` (proven red)
 - [x] 8.10 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-23: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
+
+## 9. Remaining findings of the first review
+
+- [ ] 9.1 The SDK reads the files settings again when the server skipped an entry for the key, and starts its pass anew after the key was disabled and enabled. Verify: `UT EncryptionShell.test.tsx`, `UT RecoveryKeyCoverageEffect.test.tsx`
+- [ ] 9.2 The check of the prepared files keeps its position in one tab at a time, and the deletion leaves an entry that was stored again since it was found bad. Verify: `UT recovery-key-verify.test.ts` (proven red)
+- [ ] 9.3 The words of the key are taken once per press, and the buttons that close a dialog of the key ask like Escape does. Verify: `UT RecoveryPhraseInputModal.test.tsx`, UT of the folder `organization-key`
+- [ ] 9.4 A dialog of the key says what failed: the words that could not be made or checked, a person whose profile cannot be read. Verify: `UT OrganizationKeyCreatePanel.test.tsx`, `UT organizationKeyCheck.test.tsx`, `UT organizationKeyAdmins.test.tsx`
+- [ ] 9.5 Dialogs, menus, the role and the progress of the tab have names for a screen reader. Verify: UT of the folder `organization-key`, `UT RestoreAccessDialog.test.tsx`
+- [ ] 9.6 The editor says what to do with an issued file whose key this device did not confirm. Verify: `UT useFileEncryptionKeys.test.tsx`, `UT Editor.test.tsx`; `texts.mjs`; locales
+- [ ] 9.7 The tab reads its lists again at most every five seconds while entries are stored; the pass and the registration compare public keys by their bytes; the test that names who removes an own entry looks at every package. Verify: `UT OrganizationKeyRooms.test.tsx`, `UT recovery-key-coverage.test.ts`, `UT recovery-key.test.ts`, `UT room-file-access-tofu.test.ts`
+- [ ] 9.8 The mocks name the server commit they were last compared with, and the closing runs compare it with the server branch. Verify: the command of 5.3 prints nothing
+- [ ] 9.9 The E2E specs of the recovery key once in Docker, then ask for the push
 
 ## Workflow follow-up
 

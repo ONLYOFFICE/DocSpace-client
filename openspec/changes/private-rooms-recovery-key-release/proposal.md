@@ -75,6 +75,10 @@ None.
   (`Common:OrganizationKeyDisableText`).
 - `private-rooms/encryption-core`: the limits of the recovery key, next to "No
   protection against a recovery key substituted at first sight".
+- `private-rooms/sdk-surface`: the SDK follows a key that is replaced, disabled or
+  enabled while a room is open.
+- `private-rooms/editor-integration`: the text for a file issued with a key this
+  device did not confirm.
 
 ## Breaks current behaviour
 

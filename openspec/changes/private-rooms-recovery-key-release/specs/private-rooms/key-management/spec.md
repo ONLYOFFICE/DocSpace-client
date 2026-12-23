@@ -103,6 +103,36 @@ The system SHALL keep a dialog of the organization key that sent the password of
 - **WHEN** the password was refused and the administrator types again
 - **THEN** the text of the refusal and the mark of the field are gone
 
+### Requirement: The dialogs of the organization key are named for a screen reader
+Every dialog of the organization key SHALL be named by its title, the choice of a role by its label, and the menu of a row by the room or the person of that row. The progress of a check, of a carrying over and of a recovery SHALL be announced as it changes.
+
+#### Scenario: Dialog opened
+- **WHEN** a dialog of the organization key is opened
+- **THEN** its accessible name is the title it shows
+
+#### Scenario: Menus of two rows
+- **WHEN** the tab lists two rooms or two recovery administrators
+- **THEN** the buttons of their menus have different accessible names
+
+#### Scenario: Room done
+- **WHEN** a check, a carrying over or a recovery moves on
+- **THEN** the changed progress is in a status region
+
+### Requirement: The tab of the organization key says what failed
+When the words of a new key cannot be made or typed words cannot be checked, the system SHALL show the error and SHALL NOT leave a dialog that cannot go on. A recovery administrator whose profile cannot be read SHALL be listed as Common:Unknown.
+
+#### Scenario: Words not made
+- **WHEN** the browser fails to make the words of a new key
+- **THEN** an error is shown and the dialog closes
+
+#### Scenario: Words not checked
+- **WHEN** the check of typed words fails for another reason than the words
+- **THEN** an error is shown, and the words are not called wrong
+
+#### Scenario: Profile not read
+- **WHEN** the profile of a listed administrator cannot be read
+- **THEN** the row shows Common:Unknown and keeps its menu
+
 ## MODIFIED Requirements
 
 ### Requirement: A user asks for access to a file again
@@ -556,3 +586,45 @@ The system SHALL add the entry Common:RestoreAccess to the menu of an active use
 #### Scenario: Private rooms app switched off
 - **WHEN** a recovery administrator opens the menu of a user on a portal whose private rooms app is off
 - **THEN** the entry is not shown
+
+### Requirement: A dialog of the organization key with something to lose asks before it closes
+The system SHALL ask for a confirmation, as the other key dialogs do, before Escape, the cross, a swipe or its own button closes a dialog of the organization key that shows words not registered yet, holds words typed, runs with a key in memory or shows bad entries that were not deleted. Without any of these it SHALL close at once, and so SHALL the Cancel button of an input with nothing but typed words.
+
+#### Scenario: Words shown
+- **WHEN** the caller presses Escape while the words of a new key are shown
+- **THEN** the confirmation is shown, and the words stay when it is declined
+
+#### Scenario: Run in progress
+- **WHEN** the caller presses Escape during a check or while files are carried over
+- **THEN** the run goes on until the confirmation is given
+
+#### Scenario: Bad entries shown
+- **WHEN** the caller closes a result that holds bad entries
+- **THEN** the confirmation is shown
+
+#### Scenario: Nothing to lose
+- **WHEN** the caller closes the dialog before anything was typed or shown
+- **THEN** it closes without a question
+
+#### Scenario: Close button of a result with bad entries
+- **WHEN** the caller presses Common:CloseButton under a result that holds bad entries
+- **THEN** the confirmation is shown
+
+#### Scenario: Cancel after the words of the former key
+- **WHEN** the words of the former key were accepted and the caller presses Common:CancelButton while the current words are asked for
+- **THEN** the confirmation is shown once, and the words of the former key stay accepted when it is declined
+
+### Requirement: The words of the organization key are typed once per recovery
+The system SHALL ask for the 24 words once per recovery, in an input that counts the words and names a word that is no recovery word, as the input of the personal recovery phrase. Words that do not belong to the published key SHALL be answered with Common:RestoreAccessWrongWords and SHALL start nothing.
+
+#### Scenario: Words of the key
+- **WHEN** the words of the organization key are entered
+- **THEN** the recovery starts and the words are not asked for again until it ends
+
+#### Scenario: Words of another key
+- **WHEN** a valid phrase of another key is entered
+- **THEN** Common:RestoreAccessWrongWords is shown and no file is requested
+
+#### Scenario: Confirmed twice
+- **WHEN** the words are confirmed again before the answer to the first confirmation
+- **THEN** one recovery is started

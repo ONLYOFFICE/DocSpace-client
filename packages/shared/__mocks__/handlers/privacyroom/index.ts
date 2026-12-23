@@ -1371,13 +1371,14 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.DeleteRecoveryKeyWraps (HttpDelete
      * "recoveryKey/rooms/{roomId}/wraps", RecoveryKeyWrapsDeletedDto, shape at
-     * RecoveryKeyManager.DeleteRoomWrapsAsync, ../server at 80684e659d), in
+     * RecoveryKeyManager.DeleteRoomWrapsAsync, ../server at 190c03090d), in
      * the server's order: the key checks and the room, whose refusals carry
-     * no error type; 400 when `fileIds` is missing, holds an id that is no
-     * integer or more than 200 different ids (RecoveryKeyManager.MaxWraps),
+     * no error type; 400 without `id` or for the empty id, and when `fileIds`
+     * is missing, holds an id that is no integer or more than 200 different ids (RecoveryKeyManager.MaxWraps),
      * and for a missing or empty `passwordHash`; 403 for blocked attempts and
      * for another hash than the caller's own, each with its own error type;
-     * otherwise the entries of
+     * an empty list is answered whatever the `id`; 409 for an `id` that is not
+     * the current key's; otherwise the entries of
      * the recovery key of the named files are deleted, nobody else's, the
      * files that lost one are answered ascending by id, and one audit event
      * is written when any did.
@@ -1385,17 +1386,21 @@ export const recoveryKeyHandlers = (
     http.delete(`${url}/rooms/:roomId(\\d+)/wraps`, async ({ request, params }) => {
       const roomId = Number(params.roomId);
       const body = (await request.json().catch(() => null)) as
-        | { fileIds?: unknown; passwordHash?: unknown }
+        | { id?: unknown; fileIds?: unknown; passwordHash?: unknown }
         | null;
       requests.push({ method: "DELETE", url: `${url}/rooms/${roomId}/wraps`, body });
       const refused = successionRefusal();
       if (refused) return refused;
       const found = successionRoom(roomId, true);
       if (found.refusal) return found.refusal;
-      const ids = fileIdsOf(body?.fileIds, 200);
+      if (!isKeyId(body?.id)) return missingId();
+      const ids = fileIdsOf(body.fileIds, 200);
       if (!ids) return errorResponse(400, "Value does not fall within the expected range. (Parameter 'fileIds')");
       const refusedPassword = passwordRefusal(body);
       if (refusedPassword) return refusedPassword;
+      if (ids.length > 0 && body.id.toLowerCase() !== key!.id.toLowerCase()) {
+        return errorResponse(409, "The id is not the id of the current recovery key");
+      }
       const deleted = ids
         .filter((fileId) => found.room.deleteRecoveryEntry(fileId, key!.id))
         .sort((a, b) => a - b);

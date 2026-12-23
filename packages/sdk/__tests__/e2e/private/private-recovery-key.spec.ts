@@ -147,8 +147,12 @@ const servePortal = async (
   };
   const alice = await generateIdentityKeyPair();
   const aliceKey = {
+    id: "alice-1",
     userId: ALICE_ID,
     publicKey: arrayBufferToBase64(alice.publicKey.buffer as ArrayBuffer),
+    privateKeyEnc: "",
+    date: FIXTURE_IDENTITY.date as string,
+    cryptoEngineId: FIXTURE_IDENTITY.cryptoEngineId as string,
   };
   const seed = async (id: number): Promise<EncryptedFileSeed> => {
     const bytes = new TextEncoder().encode(`file ${id}`);
@@ -167,7 +171,7 @@ const servePortal = async (
           formerSenderKey || issuedByMarkedKey ? await generateIdentityKeyPair() : alice,
         senderUserId: issuedByMarkedKey ? FORMER_KEY_ID : ALICE_ID,
         recipients: [
-          aliceKey,
+          { ...aliceKey, publicKeyId: aliceKey.id },
           { userId: FIXTURE_USER_ID, publicKey: FIXTURE_IDENTITY.publicKey },
         ],
         fileId: id,
@@ -193,7 +197,7 @@ const servePortal = async (
       title: ROOM_TITLE,
       ownerId: FIXTURE_USER_ID,
       roomSecurity: OWNER_ROOM_SECURITY,
-      roomUserKeys: [MY_KEY],
+      roomUserKeys: [aliceKey, MY_KEY],
       initialFiles: [await seed(FILE_ID)],
       withOtherRooms: true,
       handle: room,
@@ -203,15 +207,15 @@ const servePortal = async (
       title: SECOND_ROOM_TITLE,
       ownerId: FIXTURE_USER_ID,
       roomSecurity: OWNER_ROOM_SECURITY,
-      roomUserKeys: [MY_KEY],
+      roomUserKeys: [aliceKey, MY_KEY],
       initialFiles: [await seed(SECOND_FILE_ID)],
       withOtherRooms: true,
       handle: secondRoom,
     }),
     ...privacyroomAccessHandlers(port, {
       roomKeys: {
-        [ROOM_ID]: [{ id: "alice-1", privateKeyEnc: "", ...aliceKey }, MY_KEY],
-        [SECOND_ROOM_ID]: [{ id: "alice-1", privateKeyEnc: "", ...aliceKey }, MY_KEY],
+        [ROOM_ID]: [aliceKey, MY_KEY],
+        [SECOND_ROOM_ID]: [aliceKey, MY_KEY],
       },
     }),
     privateRoomListHandler(port, {

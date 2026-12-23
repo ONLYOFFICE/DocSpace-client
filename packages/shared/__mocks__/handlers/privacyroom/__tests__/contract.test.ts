@@ -2668,8 +2668,12 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
   };
   const wraps = (query = "") => call("GET", `${ROOM_URL}/wraps${query}`);
   const headers = (fileIds: unknown) => call("POST", `${ROOM_URL}/headers`, { fileIds });
-  const deleteWraps = (fileIds: unknown, passwordHash?: string) =>
-    call("DELETE", `${ROOM_URL}/wraps`, passwordHash === undefined ? { fileIds } : { fileIds, passwordHash });
+  const deleteWraps = (fileIds: unknown, passwordHash?: string, id: string | null = KEY_ID()) =>
+    call("DELETE", `${ROOM_URL}/wraps`, {
+      ...(id === null ? {} : { id }),
+      fileIds,
+      ...(passwordHash === undefined ? {} : { passwordHash }),
+    });
   const verified = (id?: string) => call("PUT", `${KEY_URL}/verified`, id === undefined ? {} : { id });
   const entryOf = (fileId: number) =>
     filesHandle.current!.getFiles().find((f) => f.id === fileId)!.fileKeys.map((k) => String(k.userId));
@@ -2798,6 +2802,23 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
     expect((await deleteWraps([731], "wrong")).status).toBe(403);
 
     for (const id of [731, 733]) expect(entryOf(id)).toContain(KEY_ID());
+  });
+
+  it("Key named in the deletion (RecoveryKeyManager.DeleteRoomWrapsAsync, ../server at 190c03090d)", async () => {
+    const hash = RECOVERY_KEY_OWNER_PASSWORD_HASH;
+    const other = "99999999-9999-4999-8999-999999999999";
+
+    // Without the id before the password, for another key after it.
+    expect((await deleteWraps([731], "wrong", null)).status).toBe(400);
+    expect((await deleteWraps([731], hash, "00000000-0000-0000-0000-000000000000")).status).toBe(400);
+    expect((await deleteWraps([731], "wrong", other)).status).toBe(403);
+    const refused = await deleteWraps([731], hash, other);
+    expect(refused.status).toBe(409);
+    expect(refused.body.error?.type).toBeUndefined();
+    expect((await deleteWraps([], hash, other)).body.response).toEqual({ fileIds: [] });
+
+    expect(entryOf(731)).toContain(KEY_ID());
+    expect((await deleteWraps([731], hash, KEY_ID().toUpperCase())).status).toBe(200);
   });
 
   it("Refusals told apart", async () => {

@@ -173,7 +173,7 @@ const servePortal = async (
       dek,
       senderIdentity: alice,
       senderUserId: ALICE_ID,
-      recipients: [{ userId: ALICE_ID, publicKey: pub(alice) }],
+      recipients: [{ userId: ALICE_ID, publicKey: pub(alice), publicKeyId: "alice-1" }],
       fileId: id,
     });
     const [memberEntry] = await wrapDekForRecipients({
@@ -207,6 +207,14 @@ const servePortal = async (
       ownerId: ALICE_ID,
       currentUserId: TEST_USER_ID,
       roomUserKeys: [
+        {
+          id: "alice-1",
+          userId: ALICE_ID,
+          publicKey: pub(alice),
+          privateKeyEnc: "",
+          date: "2026-01-01T00:00:00.000Z",
+          cryptoEngineId: "",
+        },
         {
           id: "member-1",
           userId: TEST_USER_ID,

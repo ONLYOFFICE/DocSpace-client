@@ -477,10 +477,23 @@ test.describe("Recovery of one user", () => {
     await expect(dialog).toHaveCount(0);
     expect(removals()).toEqual([]);
 
+    // Nobody could give the key again: the server refuses and the entry stays.
+    const keys = room.getFile(9646).fileKeys;
+    const ownKeys = keys.filter((k) => String(k.userId) === USER_ID);
+    room.setFileKeys(9646, ownKeys);
+    await action.click();
+    await dialog.getByRole("button", { name: "Request access again" }).click();
+    await expect(dialog.getByRole("alert")).toContainText("Your stored key for this file was not removed");
+    await dialog.getByRole("button", { name: "Close" }).last().click();
+    await expect(dialog).toHaveCount(0);
+    expect(room.getFile(9646).fileKeys).toEqual(ownKeys);
+    room.setFileKeys(9646, keys);
+
     await action.click();
     await dialog.getByRole("button", { name: "Request access again" }).click();
     await expect(action).toHaveCount(0);
-    expect(removals()).toEqual([`/${API_PREFIX}/files/9646/access/own`]);
+    const removal = `/${API_PREFIX}/files/9646/access/own`;
+    expect(removals()).toEqual([removal, removal]);
     expect(room.getFile(9646).fileKeys.map((k) => String(k.userId))).toEqual([RECOVERY_KEY.id]);
 
     portal.signInAsCaller();

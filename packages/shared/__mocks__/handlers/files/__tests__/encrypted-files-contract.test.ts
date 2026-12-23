@@ -2903,7 +2903,7 @@ describe("encryptedFiles mock — GET /files/file/{fileId} (mirrors FilesControl
   });
 });
 
-describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at a522610f57)", () => {
+describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at 190c03090d)", () => {
   const KEY_ID = "44444444-4444-4444-8444-444444444444";
   const removeOwn = (fileId: number) =>
     fetch(`${FILE_ACCESS_URL(fileId)}/own`, { method: "DELETE" });
@@ -3007,5 +3007,43 @@ describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors Fil
     await removeOwn(1);
 
     expect(keysOf(handle.current!, 1)).toEqual([BOB_ID, KEY_ID]);
+  });
+
+  describe("Entry nobody else could issue again (RecoveryKeyManager.CanBeIssuedAgainAsync)", () => {
+    const own = { userId: ALICE_ID, publicKeyId: "alice-pk", privateKeyEnc: "wrapA" };
+    const LINK_ID = "77777777-7777-4777-8777-777777777777";
+    const NEXT_KEY_ID = "55555555-5555-4555-8555-555555555555";
+    const entryFor = (userId: string, publicKeyId = userId) => ({ userId, publicKeyId, privateKeyEnc: "wrap" });
+
+    it.each([
+      ["the caller alone", [], 409],
+      ["a link", [entryFor(LINK_ID)], 409],
+      ["a user with another key pair now", [entryFor(BOB_ID, "bob-former-pk")], 409],
+      ["a user with this key pair", [entryFor(BOB_ID, "bob-pk")], 204],
+      ["the active recovery key", [entryFor(KEY_ID)], 204],
+    ])("Held by %s", async (_name, others, status) => {
+      handle.current!.setFileKeys(1, [own, ...others]);
+
+      const res = await removeOwn(1);
+
+      expect(res.status).toBe(status);
+      expect(keysOf(handle.current!, 1).includes(ALICE_ID)).toBe(status === 409);
+      if (status === 409) expect((await res.json()).error.type).toBeUndefined();
+    });
+
+    it("Recovery key that is disabled, and the former key of a change", async () => {
+      handle.current!.setFileKeys(1, [own, entryFor(KEY_ID)]);
+      handle.current!.setRecoveryKey({ id: KEY_ID, state: "disabled" });
+      expect((await removeOwn(1)).status).toBe(409);
+
+      handle.current!.setRecoveryKey({ id: NEXT_KEY_ID, state: "active" });
+      expect((await removeOwn(1)).status).toBe(204);
+    });
+
+    it("No entry of the caller", async () => {
+      handle.current!.setFileKeys(1, []);
+
+      expect((await removeOwn(1)).status).toBe(204);
+    });
   });
 });

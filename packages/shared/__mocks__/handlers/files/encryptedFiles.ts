@@ -1503,12 +1503,16 @@ export const encryptedFilesHandlers = (
     /**
      * Mirrors FilesController.DeleteOwnEncryptionInfo (HttpDelete
      * "{fileId:int}/access/own" -> FileStorageService.DeleteOwnFileKeyAsync,
-     * ../server at a522610f57), in the server's order: 403 on SaaS, 404 for a
+     * ../server at 190c03090d), in the server's order: 403 on SaaS, 404 for a
      * missing file, 403 for a caller who cannot read the file
      * (`setUnreadableUsers`), 400 for a file stored in the clear or outside a
-     * private room, 403 for an archived room; otherwise every entry of the
-     * caller is removed, nobody else's and not the entry of the recovery key,
-     * and 204 is answered.
+     * private room, 403 for an archived room. Then, as
+     * RecoveryKeyManager.DeleteOwnFileKeyAsync: 204 when the caller has no
+     * entry; 409 without an error type, and the entry stays, when nobody else
+     * could issue it again: no entry of the active recovery key or of the one
+     * before it, and none of another user for a key pair they have now
+     * (`roomUserKeys`), a link counting for nobody; otherwise every entry of
+     * the caller is removed, nobody else's, and 204 is answered.
      */
     http.delete(
       `${apiBase}/files/:fileId(\\d+)/access/own`,
@@ -1524,7 +1528,21 @@ export const encryptedFilesHandlers = (
           return errorResponse(400, "This action is only available in a private room");
         }
         if (archived) return errorResponse(403, ACCESS_DENIED_MESSAGE);
-        f.fileKeys = f.fileKeys.filter((k) => String(k.userId) !== currentUserId);
+        const others = f.fileKeys.filter((k) => String(k.userId) !== currentUserId);
+        if (others.length === f.fileKeys.length) return new Response(null, { status: 204 });
+        const recoveryIds =
+          recoveryKey?.state === "active"
+            ? [recoveryKey.id.toLowerCase(), Array.from(formerRecoveryKeyIds).pop()]
+            : [];
+        const canBeIssuedAgain = others.some(
+          (k) =>
+            recoveryIds.includes(String(k.userId).toLowerCase()) ||
+            roomUserKeys.some((r) => String(r.userId) === String(k.userId) && r.id === k.publicKeyId),
+        );
+        if (!canBeIssuedAgain) {
+          return errorResponse(409, "Nobody else could issue this file key again");
+        }
+        f.fileKeys = others;
         return new Response(null, { status: 204 });
       },
     ),

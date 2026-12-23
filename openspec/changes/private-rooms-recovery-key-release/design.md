@@ -194,11 +194,29 @@ Task 5.4, the same day and stand: the client of `release/v4.1.0` at `a58a675957a
 first on the portal without a recovery key, then with an active one. Both times a room,
 uploads, an invitation, a password link opened by a visitor, a new room owner, reading
 and downloading by a member, and a document edited and saved worked. The client sent no
-request of the recovery key, and no request failed but the visitor's usual 401 on
-`files/settings`. With a key, files returned by the organization stay closed in that
+request of the recovery key. Two requests failed: the visitor's usual 401 on
+`files/settings`, and a 404 on `finalize` after the creation of a document, which was
+there all the same. With a key, files returned by the organization stay closed in that
 client, and files it adds get no entry for the key; both are as designed. A page left
 open while the portal was updated went on uploading. The current client then opened the
 returned files and prepared the files the released one had added.
+
+Repeated the same day for task 6.8, with the server at `190c03090d` and the client of
+this branch at `53d7f1ada94`, on a new portal, with the same result. The released client
+was again the build of `a58a675957a`: the one later commit of its branch only updates two
+packages, ai-chat and ui-kit. A new owner who had not opened the files yet read those of
+the former owner, who had left with the hand-over, only after that user was invited
+again; the files of an owner who left have a task of their own. The current client then
+prepared all files, 8 of 8.
+
+Checked in the same run with the client of this branch:
+
+| What | Result |
+|---|---|
+| Check with the 24 words, one damaged entry, **Delete damaged keys** | The request named the current key; only that entry was deleted, and the file was prepared again when a member opened the room |
+| The same request without `id`, with another `id`, with another `id` and no files | 400, 409, 200 with an empty list |
+| **Request access again** for a file with no entry but the user's own and a link's | 409, the entry stayed, the dialog said that the stored key was not removed |
+| The same with the entries of the others back | 204; the owner then returned the access with the 24 words and the file opened |
 
 ## The pass in Safari
 

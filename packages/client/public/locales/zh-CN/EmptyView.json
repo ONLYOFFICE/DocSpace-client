@@ -41,6 +41,7 @@
   "FormFolderDefaultTitle": "此处尚无表单",
   "FormFolderDefaultUserDescription": "管理员上传的表单将显示在此处。",
   "FormFolderDefaultUserTitle": "此文件夹中尚无表单",
+  "FormFromGalleryOptionDescription": "从模板库中选择现成的 PDF 表单并将其添加到该空间。",
   "FormRoomEmptyTitle": "欢迎来到表单填写空间",
   "InviteNewUsers": "邀请新用户",
   "InviteRootRoomDescription": "发送邀请以添加新成员到工作区",

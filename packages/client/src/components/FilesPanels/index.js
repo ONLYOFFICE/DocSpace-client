@@ -67,7 +67,6 @@ import {
   ConvertDialog,
   InviteQuotaWarningDialog,
   CreateRoomConfirmDialog,
-  SubmitToFormGallery,
   EditGroupMembersDialog,
   ChangeQuotaDialog,
   DeleteLinkDialog,
@@ -108,7 +107,6 @@ import EncryptedTransferConfirmDialog from "../dialogs/EncryptedTransferConfirmD
 import ShareSelector from "../ShareSelector";
 
 import TemplateGallery from "../TemplateGallery";
-import InfoPanelTemplateGallery from "../TemplateGallery/InfoPanel";
 import PluginSelector from "../PluginSelector";
 import AiProjectDialog from "../dialogs/AiProjectDialog";
 import CreateKnowledgeBaseFromRoomDialog from "../dialogs/CreateKnowledgeBaseFromRoomDialog";
@@ -157,7 +155,6 @@ const Panels = (props) => {
     inviteQuotaWarningDialogVisible,
     preparationPortalDialogVisible,
     restoreRoomDialogVisible,
-    submitToGalleryDialogVisible,
     editGroupMembersDialogVisible,
     changeQuotaDialogVisible,
     editLinkPanelIsVisible,
@@ -198,7 +195,6 @@ const Panels = (props) => {
     removeUserConfirmation,
     assignRolesDialogVisible,
     templateGalleryVisible,
-    isVisibleInfoPanelTemplateGallery,
     editRoomGroupsDialogVisible,
     getCovers,
     currentColorScheme,
@@ -401,9 +397,6 @@ const Panels = (props) => {
     preparationPortalDialogVisible && (
       <PreparationPortalDialog key="preparation-portal-dialog" />
     ),
-    submitToGalleryDialogVisible && (
-      <SubmitToFormGallery key="submit-to-form-gallery-dialog" />
-    ),
     editGroupMembersDialogVisible && (
       <EditGroupMembersDialog key="edit-group-members-dialog" />
     ),
@@ -477,9 +470,6 @@ const Panels = (props) => {
     assignRolesDialogVisible && <AssignRoles key="assign-roles-dialog" />,
     <ShareSelector key="share-selector" />,
     templateGalleryVisible && <TemplateGallery key="template-gallery" />,
-    isVisibleInfoPanelTemplateGallery && (
-      <InfoPanelTemplateGallery key="template-gallery-info-panel" />
-    ),
     editRoomGroupsDialogVisible && (
       <EditRoomGroupsDialog
         key="edit-room-groups-dialog"
@@ -560,7 +550,6 @@ export default inject(
       invitePanelOptions,
       inviteQuotaWarningDialogVisible,
       changeQuotaDialogVisible,
-      submitToGalleryDialogVisible,
       editGroupMembersDialogVisible,
       editLinkPanelIsVisible,
       deleteLinkDialogVisible,
@@ -634,8 +623,7 @@ export default inject(
       reactPluginModalState,
     } = pluginStore;
 
-    const { templateGalleryVisible, isVisibleInfoPanelTemplateGallery } =
-      oformsStore;
+    const { templateGalleryVisible } = oformsStore;
 
     const isAccounts = window.location.href.indexOf("accounts/people") !== -1;
     const resetQuotaItem = () => {
@@ -709,7 +697,6 @@ export default inject(
       inviteQuotaWarningDialogVisible,
       confirmDialogIsLoading,
       restoreRoomDialogVisible,
-      submitToGalleryDialogVisible,
       editGroupMembersDialogVisible,
       changeQuotaDialogVisible,
       editLinkPanelIsVisible,
@@ -751,7 +738,6 @@ export default inject(
       assignRolesDialogVisible: assignRolesDialogData.visible,
 
       templateGalleryVisible,
-      isVisibleInfoPanelTemplateGallery,
       editRoomGroupsDialogVisible,
       currentColorScheme,
       getCovers,

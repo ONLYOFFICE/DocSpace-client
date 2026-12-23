@@ -506,9 +506,10 @@ export async function createFile(
   folderId: number | string,
   title: string,
   templateId?: number,
+  formUrl?: string,
   formId?: number,
 ) {
-  const data = { title, templateId, formId };
+  const data = { title, templateId, formUrl, formId };
   const options: AxiosRequestConfig = {
     method: "post",
     url: `/files/${folderId}/file`,

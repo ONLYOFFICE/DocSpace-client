@@ -67,6 +67,16 @@ import { releaseUploadAutoLockSuspension, removeDuplicate } from "./helpers";
 import type { TUploadBrowserFile, TUploadFile, TUploadTarget } from "./helpers";
 import { withItemUploadContext } from "./target.helpers";
 import {
+  countUploadErrors,
+  getUploadAlert,
+  getUploadErrorGroup,
+  isConversionFailure,
+  rememberFailure,
+  restoreFailure,
+} from "./errorGroups.helpers";
+import type { TUploadErrorGroup } from "./errorGroups.helpers";
+import {
+  findNextFileIndex,
   finishUploadIfSettled,
   retryFinalizeImpl,
 } from "./chunkUpload.helpers";
@@ -89,7 +99,7 @@ export function cancelUploadImpl(self: UploadDataStore) {
     currentUploadNumber: 0,
   };
 
-  const newHistory = self.uploadedFilesHistory.filter(
+  const newHistory = self.uploadedFilesHistory.map(restoreFailure).filter(
     (el) =>
       el.action === "uploaded" ||
       el.action === "converted" ||
@@ -109,7 +119,7 @@ export function cancelUploadImpl(self: UploadDataStore) {
   };
 
   self.files = self.files.map((file) =>
-    shouldCancelFile(file) ? { ...file, cancel: true } : file,
+    shouldCancelFile(file) ? { ...restoreFailure(file), cancel: true } : file,
   );
 
   self.setUploadData(newUploadData);
@@ -121,6 +131,7 @@ export function cancelUploadImpl(self: UploadDataStore) {
     completed: true,
     canceled: true,
     alert: true,
+    errorCount: countUploadErrors(newHistory),
     label: window.i18n!.t!("Common:CanceledOperation", {
       operationName: window.i18n!.t!("Common:Uploading"),
     }),
@@ -148,7 +159,7 @@ export function cancelCurrentUploadImpl(
     self.currentUploadNumber -= 1;
     self.uploadedFilesHistory = uploadedFilesHistory;
     self.percent = newPercent;
-    const nextFileIndex = self.files.findIndex((f) => !f.inAction);
+    const nextFileIndex = findNextFileIndex(self);
 
     if (nextFileIndex !== -1) {
       self.startSessionFunc(nextFileIndex, t);
@@ -673,6 +684,23 @@ function sendRetriedFiles(
   self.parallelUploading(filesToSend, t);
 }
 
+const resetFailedFile = (file: TUploadFile) => {
+  rememberFailure(file);
+  file.action = "upload";
+  file.error = "";
+  file.isQuotaError = false;
+  file.inAction = false;
+  file.cancel = false;
+  file.percent = 0;
+  file.attempt = (file.attempt ?? 0) + 1;
+};
+
+const reportRemainingErrors = (self: UploadDataStore) =>
+  self.primaryProgressDataStore.setPrimaryProgressBarData({
+    operation: OPERATIONS_NAME.upload,
+    ...getUploadAlert(self.uploadedFilesHistory),
+  });
+
 export async function retryUploadFilesImpl(
   self: UploadDataStore,
   t: TTranslation,
@@ -685,7 +713,7 @@ export async function retryUploadFilesImpl(
   const retryFile = self.files[fileIndex];
   const retryFileUploaded = self.uploadedFilesHistory[fileUploadedIndex];
 
-  if (retryFileUploaded.action === "convert") {
+  if (isConversionFailure(retryFileUploaded)) {
     retryFileUploaded.inConversion = false;
     retryFile.inConversion = false;
     self.convertFile(retryFileUploaded, t);
@@ -702,24 +730,15 @@ export async function retryUploadFilesImpl(
     return;
   }
 
-  retryFile.action = "upload";
-  retryFile.error = "";
-  retryFile.isQuotaError = false;
-  retryFile.inAction = false;
-  retryFile.percent = 0;
-
-  retryFileUploaded.action = "upload";
-  retryFileUploaded.error = "";
-  retryFileUploaded.isQuotaError = false;
-  retryFileUploaded.inAction = false;
+  resetFailedFile(retryFile);
+  resetFailedFile(retryFileUploaded);
   retryFileUploaded.errorShown = false;
-  retryFileUploaded.percent = 0;
 
   if (self.uploaded) {
     const newUploadData = {
       filesSize: self.convertFilesSize,
       uploadedFiles: self.uploadedFiles,
-      percent: self.percent,
+      percent: self.getFilesPercent(),
       uploaded: false,
     };
 
@@ -728,12 +747,13 @@ export async function retryUploadFilesImpl(
       completed: false,
       percent: self.percent,
       operation: OPERATIONS_NAME.upload,
-      alert: false,
+      ...getUploadAlert(self.uploadedFilesHistory),
+      canceled: false,
       showPanel: self.setUploadPanelVisible,
     };
 
     self.primaryProgressDataStore.setPrimaryProgressBarData(progressData);
-  }
+  } else reportRemainingErrors(self);
 
   const { pendingFinalize } = retryFile;
   if (pendingFinalize) {
@@ -748,41 +768,128 @@ export async function retryQuotaFailedFilesImpl(
   self: UploadDataStore,
   t: TTranslation,
 ) {
-  const failed = self.files.filter((f) => f.isQuotaError);
+  await retryFilesTogether(
+    self,
+    self.files.filter((f) => f.isQuotaError),
+    t,
+  );
+}
+
+export async function retryUploadErrorsImpl(
+  self: UploadDataStore,
+  t: TTranslation,
+  group: TUploadErrorGroup,
+) {
+  const failed = self.uploadedFilesHistory.filter(
+    (f) => f.error && getUploadErrorGroup(f) === group,
+  );
+  const ids = new Set(failed.map((f) => f.uniqueId));
+
+  runInAction(() => {
+    failed.forEach((f) => {
+      f.retryGroup = group;
+    });
+  });
+
+  const toConvert = failed.filter(isConversionFailure);
+  toConvert.forEach((f) => {
+    ids.delete(f.uniqueId);
+    void self.retryUploadFiles(t, f.uniqueId);
+  });
+
+  const toUpload = self.files.filter((f) => ids.has(f.uniqueId));
+  const toFinalize = toUpload.filter((f) => f.pendingFinalize);
+
+  runInAction(() => {
+    toFinalize.forEach((f) => {
+      f.cancel = false;
+    });
+  });
+
+  await retryFilesTogether(
+    self,
+    toUpload.filter((f) => !f.pendingFinalize),
+    t,
+  );
+
+  for (const { uniqueId } of toFinalize) {
+    const row = self.files.find((f) => f.uniqueId === uniqueId);
+
+    if (row?.error && !row.cancel) await self.retryUploadFiles(t, uniqueId);
+  }
+}
+
+export function skipUploadErrorsImpl(
+  self: UploadDataStore,
+  group: TUploadErrorGroup,
+) {
+  const ids = new Set(
+    self.uploadedFilesHistory
+      .filter((f) => f.error && getUploadErrorGroup(f) === group)
+      .map((f) => f.uniqueId),
+  );
+
+  self.files.forEach((f) => {
+    if (!ids.has(f.uniqueId)) return;
+
+    f.cancel = true;
+    f.action = "uploaded";
+    f.inAction = true;
+    f.error = null;
+    f.isQuotaError = false;
+  });
+  self.uploadedFilesHistory = self.uploadedFilesHistory.filter(
+    (f) => !ids.has(f.uniqueId),
+  );
+
+  const isFinished = self.uploaded && self.converted;
+
+  if (isFinished && self.uploadedFilesHistory.length === 0) {
+    self.clearUploadData();
+    self.primaryProgressDataStore.clearPrimaryProgressData(
+      OPERATIONS_NAME.upload,
+    );
+    self.setUploadPanelVisible(false);
+    return;
+  }
+
+  self.primaryProgressDataStore.setPrimaryProgressBarData({
+    operation: OPERATIONS_NAME.upload,
+    ...getUploadAlert(self.uploadedFilesHistory),
+    ...(isFinished && { completed: true }),
+  });
+}
+
+async function retryFilesTogether(
+  self: UploadDataStore,
+  failed: TUploadFile[],
+  t: TTranslation,
+) {
   if (failed.length === 0) return;
 
   const resetFiles = await unlockRetriedFiles(self, failed);
 
   self.quotaErrorRaised = false;
   self.finishUploadFilesCalled = false;
-  resetFiles.forEach((retryFile) => {
-    const fileIndex = self.files.findIndex(
-      (f) => f.uniqueId === retryFile.uniqueId,
-    );
-    const historyIndex = self.uploadedFilesHistory.findIndex(
-      (f) => f.uniqueId === retryFile.uniqueId,
-    );
-    if (fileIndex === -1) return;
-    self.files[fileIndex].action = "upload";
-    self.files[fileIndex].error = "";
-    self.files[fileIndex].isQuotaError = false;
-    self.files[fileIndex].inAction = false;
-    self.files[fileIndex].percent = 0;
-    if (historyIndex > -1) {
-      self.uploadedFilesHistory[historyIndex].action = "upload";
-      self.uploadedFilesHistory[historyIndex].error = "";
-      self.uploadedFilesHistory[historyIndex].isQuotaError = false;
-      self.uploadedFilesHistory[historyIndex].inAction = false;
-      self.uploadedFilesHistory[historyIndex].errorShown = false;
-      self.uploadedFilesHistory[historyIndex].percent = 0;
-    }
+
+  const resetIds = new Set(resetFiles.map((f) => f.uniqueId));
+  const retryFiles = self.files.filter((f) => resetIds.has(f.uniqueId));
+
+  runInAction(() => {
+    retryFiles.forEach(resetFailedFile);
+    self.uploadedFilesHistory.forEach((f) => {
+      if (!resetIds.has(f.uniqueId)) return;
+
+      resetFailedFile(f);
+      f.errorShown = false;
+    });
   });
 
   if (self.uploaded && resetFiles.length > 0) {
     const newUploadData = {
       filesSize: self.convertFilesSize,
       uploadedFiles: self.uploadedFiles,
-      percent: self.percent,
+      percent: self.getFilesPercent(),
       uploaded: false,
     };
     self.setUploadData(newUploadData);
@@ -790,13 +897,11 @@ export async function retryQuotaFailedFilesImpl(
       completed: false,
       percent: self.percent,
       operation: OPERATIONS_NAME.upload,
-      alert: false,
+      ...getUploadAlert(self.uploadedFilesHistory),
+      canceled: false,
       showPanel: self.setUploadPanelVisible,
     });
-  }
+  } else if (resetFiles.length > 0) reportRemainingErrors(self);
 
-  const retryFiles = self.files.filter((f) =>
-    resetFiles.some((rf) => rf.uniqueId === f.uniqueId),
-  );
   sendRetriedFiles(self, retryFiles, t);
 }

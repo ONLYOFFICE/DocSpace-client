@@ -38,16 +38,16 @@ import { EmptyScreenContainer } from "@onlyoffice/apps-ui-kit/components/empty-s
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import ErrorImageSvgUrl from "PUBLIC_DIR/images/errors/error500.svg?url";
 import { isMobile as isMobileUtils } from "@docspace/shared/utils";
-import { withTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
 import styles from "./ErrorView.module.scss";
 import type { ErrorViewProps } from "./ErrorView.types";
 
 const ErrorView: React.FC<ErrorViewProps> = ({
-  t,
   onCloseClick,
   descriptionText,
 }) => {
+  const { t } = useTranslation(["Common", "FormGallery"]);
   const isMobile = isMobileUtils();
 
   return (
@@ -73,4 +73,4 @@ const ErrorView: React.FC<ErrorViewProps> = ({
   );
 };
 
-export default withTranslation(["Common", "FormGallery"])(ErrorView);
+export default ErrorView;

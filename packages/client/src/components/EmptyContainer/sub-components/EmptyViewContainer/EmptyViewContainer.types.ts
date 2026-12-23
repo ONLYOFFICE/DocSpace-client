@@ -169,6 +169,7 @@ export type OptionActions = {
   onCreateRoom: VoidFunction;
   onCreateRoomFromTemplate: VoidFunction;
   onOpenTemplateGallery: VoidFunction;
+  onOpenFormGallery: VoidFunction;
   inviteRootUser: ContactsConextOptionsStore["inviteUser"];
   onGoToPersonal: () => LinkProps;
   onGoToShared: () => LinkProps;

@@ -370,6 +370,19 @@ export const getOptions = (
     ? [createFormSpaceFromGallery]
     : [];
 
+  const createFormFromGallery = {
+    title: t("Common:FromTemplateGallery"),
+    description: t("EmptyView:FormFromGalleryOptionDescription"),
+    icon: <CreateFromGalleryIcon />,
+    key: "create-form-from-gallery",
+    onClick: actions.onOpenFormGallery,
+    disabled: !security?.Create,
+  };
+
+  const formGalleryOption = isTemplateGalleryAvailable
+    ? [createFormFromGallery]
+    : [];
+
   // Opens the AI chat panel — the same action the quick-action tiles and the
   // dashboard use. Only offered where the chat is actually reachable
   // (`isAiChatAvailable` already covers guests and portals without AI).
@@ -672,6 +685,7 @@ export const getOptions = (
       .with([FolderType.FormRoom, DefaultFolderType, P.when(isAdmin)], () => [
         uploadPDFFromDocSpace,
         uploadFromDevicePDF,
+        ...formGalleryOption,
       ])
       .with([P._, DefaultFolderType, P.when(isAdmin)], () => [
         createDoc,
@@ -689,7 +703,12 @@ export const getOptions = (
       if (isTemplateFolder)
         return [templateAccess, uploadPDFFromDocSpace, uploadFromDevicePDF];
 
-      return [uploadPDFFromDocSpace, uploadFromDevicePDF, shareFillingRoom];
+      return [
+        uploadPDFFromDocSpace,
+        uploadFromDevicePDF,
+        ...formGalleryOption,
+        shareFillingRoom,
+      ];
     case RoomsType.EditingRoom:
       if (isNotAdmin) return [];
 

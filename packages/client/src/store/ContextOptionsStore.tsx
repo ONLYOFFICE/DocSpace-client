@@ -47,7 +47,6 @@ import type {
 import type { TTranslation } from "@docspace/shared/types";
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
-import type { TOformFile } from "@docspace/shared/api/oforms/types";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type {
   CurrentQuotasStore,
@@ -81,7 +80,6 @@ import {
 import {
   openShareTab,
   setInfoPanelMobileHidden,
-  showInfoPanel,
 } from "SRC_DIR/helpers/info-panel";
 import {
   getAiWorkspaceCreatePayload,
@@ -108,7 +106,6 @@ import {
   getGroupContextOptionsImpl,
 } from "./contextOptionsStore/groupContextOptions.helpers";
 import {
-  getFormGalleryContextOptionsImpl,
   getRoomsRootContextOptionsImpl,
   getContextOptionsPlusFormRoomImpl,
   getFolderModelImpl,
@@ -310,17 +307,6 @@ class ContextOptionsStore {
   onClickReconnectStorage = async (item: TContextItem, t: TTranslation)=> onClickReconnectStorageImpl(this, item, t);
 
   onClickMakeForm = (item: TContextItem, t: TTranslation)=> onClickMakeFormImpl(this, item, t);
-
-  onClickSubmitToFormGallery = (item: TContextItem) => {
-    if (item && !item.exst) {
-      const splitTitle = item.title.split(".");
-      item.title = splitTitle.slice(0, -1).join(".");
-      item.exst = splitTitle.length !== 1 ? `.${splitTitle.at(-1)}` : null;
-    }
-
-    this.dialogsStore.setFormItem(item);
-    this.dialogsStore.setSubmitToGalleryDialogVisible(true);
-  };
 
   onOpenLocation = (item: TContextItem) => {
     this.filesActionsStore.checkAndOpenLocationAction(item);
@@ -920,17 +906,6 @@ class ContextOptionsStore {
   // without changing runtime behavior.
   onCreateTemplate = async (_navigate?: unknown)=> onCreateTemplateImpl(this, _navigate);
 
-  onShowOformTemplateInfo = (item: TOformFile) => {
-    showInfoPanel();
-    this.oformsStore.setGallerySelected(item);
-  };
-
-  getFormGalleryContextOptions = (
-    item: TOformFile | null,
-    t: TTranslation,
-    navigate?: unknown,
-  ): ContextMenuModel[]=> getFormGalleryContextOptionsImpl(this, item, t, navigate);
-
   getRoomsRootContextOptions = (
     item: TContextItem,
     t: TTranslation,
@@ -1147,9 +1122,6 @@ class ContextOptionsStore {
 
     this.oformsStore.setCreateRoomFromTemplate(fromFormsRoot);
     this.oformsStore.setTemplateGalleryVisible(true);
-    // the original .js passed a possibly-null selected folder
-    // id through unchecked — the non-null assertion keeps that behavior.
-    this.oformsStore.setOformFromFolderId(this.selectedFolderStore.id!);
   };
 
   // TODO: add privacy room check for files

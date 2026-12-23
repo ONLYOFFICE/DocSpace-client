@@ -33,84 +33,42 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useState, useCallback, useRef } from "react";
-import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
+import React from "react";
 import AutoSizer from "react-virtualized-auto-sizer";
-import { VariableSizeList as List } from "react-window";
+import { FixedSizeList as List } from "react-window";
 import { inject, observer } from "mobx-react";
-import { ASIDE_PADDING_AFTER_LAST_ITEM } from "@docspace/shared/constants";
 import FileRow from "./FileRow";
+import { VirtualScroll } from "./VirtualScroll";
 
 const rowHeight = 52;
-const rowIncreasedHeight = 88;
 
-const VirtualScroll = (props) => (
-	<Scrollbar
-		{...props}
-		paddingAfterLastItem={ASIDE_PADDING_AFTER_LAST_ITEM}
-		autoFocus
-	/>
+const getItemKey = (index, data) => data[index].uniqueId;
+
+const Row = ({ data, index, style }) => (
+	<div style={style}>
+		<FileRow item={data[index]} />
+	</div>
 );
 
-const FileList = ({ uploadDataFiles }) => {
-	const [rowSizes, setRowSizes] = useState({});
-	const listRef = useRef(null);
-
-	const onUpdateHeight = (i, showInput) => {
-		const updatedHiaght = showInput ? rowIncreasedHeight : rowHeight;
-
-		if (listRef.current) {
-			listRef.current.resetAfterIndex(i, false);
-		}
-
-		const updatedValues = {
-			[i]: updatedHiaght,
-		};
-
-		setRowSizes((prevState) => ({
-			...prevState,
-			...updatedValues,
-		}));
-	};
-
-	const getSize = (i) => {
-		return rowSizes[i] ? rowSizes[i] : rowHeight;
-	};
-
-	const renderRow = useCallback(({ data, index, style }) => {
-		const item = data[index];
-
-		return (
-			<div style={style}>
-				<FileRow item={item} updateRowsHeight={onUpdateHeight} index={index} />
-			</div>
-		);
-	}, []);
-
-	const renderList = ({ height, width }) => {
-		return (
+const FileList = ({ uploadListFiles }) => (
+	<AutoSizer>
+		{({ height, width }) => (
 			<List
-				ref={listRef}
 				className="List"
 				height={height}
 				width={width}
-				itemSize={getSize}
-				itemCount={uploadDataFiles.length}
-				itemData={uploadDataFiles}
+				itemSize={rowHeight}
+				itemCount={uploadListFiles.length}
+				itemData={uploadListFiles}
+				itemKey={getItemKey}
 				outerElementType={VirtualScroll}
 			>
-				{renderRow}
+				{Row}
 			</List>
-		);
-	};
+		)}
+	</AutoSizer>
+);
 
-	return <AutoSizer>{renderList}</AutoSizer>;
-};
-
-export default inject(({ uploadDataStore }) => {
-	const { uploadedFilesHistory } = uploadDataStore;
-
-	return {
-		uploadDataFiles: uploadedFilesHistory,
-	};
-})(observer(FileList));
+export default inject(({ uploadDataStore }) => ({
+	uploadListFiles: uploadDataStore.uploadListFiles,
+}))(observer(FileList));

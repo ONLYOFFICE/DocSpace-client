@@ -188,6 +188,18 @@ rooms. The guide was corrected by what happened. No defect of the server was fou
 | 6 | The number of files not prepared, before and after a member allows recovery | As written, a damaged entry with "0 not checked" included |
 | 10 | An older app or a page left open; the places in the menus; the audit trail; wrong passwords | As written. The audit trail held every event the guide names; the sixth wrong password in a row was refused as too many. A room of a removed owner carries the mark |
 
+### The released client against this server
+
+Task 5.4, the same day and stand: the client of `release/v4.1.0` at `a58a675957a`,
+first on the portal without a recovery key, then with an active one. Both times a room,
+uploads, an invitation, a password link opened by a visitor, a new room owner, reading
+and downloading by a member, and a document edited and saved worked. The client sent no
+request of the recovery key, and no request failed but the visitor's usual 401 on
+`files/settings`. With a key, files returned by the organization stay closed in that
+client, and files it adds get no entry for the key; both are as designed. A page left
+open while the portal was updated went on uploading. The current client then opened the
+returned files and prepared the files the released one had added.
+
 ## The pass in Safari
 
 Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.

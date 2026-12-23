@@ -30,7 +30,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Uploading files and folders** | | |
 | Session in parts, finalize once, slot freed and next file chained | `upload/UploadDataStore.chunks.test.ts:94, 141, 212, 780` | UNIT-CONFIRMED |
 | At most the allowed number of sessions in flight | `upload/UploadDataStore.chunks.test.ts:1126` | UNIT-CONFIRMED |
-| Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:62, 117, 304` | UNIT-CONFIRMED |
+| Folder refreshed once; one success toast without errors | `upload/UploadDataStore.finish.test.ts:64, 119, 306` | UNIT-CONFIRMED |
 | Chunk size comes from the server (`chunkUploadSize`); the limit of sessions in flight is not in the server specs | `../server/openspec/specs/file-operations/spec.md`, "Chunked upload session" | SERVER-SPEC |
 | **Name clashes on upload** | | |
 | `checkUpload` first; conflict dialog when names exist, direct start otherwise | `upload/UploadDataStore.conversion.test.ts:276, 316`; `upload/start.helpers.test.ts:133, 214, 362` | UNIT-CONFIRMED |
@@ -39,7 +39,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Finalize completing after cancel shows the file uploaded | `upload/UploadDataStore.chunks.test.ts:401, 545` | UNIT-CONFIRMED |
 | **Upload errors and retry** | | |
 | A failed file does not stop the rest; aggregate toast | `upload/UploadDataStore.chunks.test.ts:913, 990` | UNIT-CONFIRMED |
-| One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:336, 365, 392, 404` | UNIT-CONFIRMED |
+| One error verbatim, several summed, quota wins with counters, password warning | `upload/UploadDataStore.finish.test.ts:338, 367, 392, 404` | UNIT-CONFIRMED |
+| Quota toast counts as the summary does, closes with the panel opened or cleared | `packages/client/src/components/panels/UploadPanel/__tests__/QuotaExceededToast.test.tsx:68`, `upload/UploadDataStore.errorGroups.test.ts:421` | UNIT-CONFIRMED |
 | Retry re-uploads; only finalize again when parts were stored | `upload/UploadDataStore.retry.test.ts:90, 162, 211, 249` | UNIT-CONFIRMED |
 | Quota retry re-uploads exactly the quota failures | `upload/UploadDataStore.retry.test.ts:457, 559` | UNIT-CONFIRMED |
 | Quota error recognised from status 507, the exception or its text | `packages/shared/utils/uploadErrors.test.ts:41-141` | UNIT-CONFIRMED |
@@ -48,6 +49,8 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | View on opening, group retry and skip, cancel during a retry, password check, no second toast while the panel is open | `packages/client/src/store/uploadDataStore/__tests__/UploadDataStore.errorGroups.test.ts:93, 101, 109, 123, 145, 161, 190, 199, 211, 236, 263, 287, 300, 316, 328, 360, 375, 386, 409` | UNIT-CONFIRMED |
 | Cards and the page of one group: up to three files, link to the rest, reason, actions, retry in progress, typed and wrong password | `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:133, 141, 154, 162, 176, 208, 223, 240, 255, 279, 293, 304` | UNIT-CONFIRMED |
 | A file over the size limit: own group, limit, no retry, the queue goes on | `upload/UploadDataStore.chunks.test.ts:1070`, `packages/client/src/components/panels/UploadPanel/__tests__/ErrorGroups.test.tsx:190` | UNIT-CONFIRMED |
+| Row of an accepted password leaves in its place, a skipped one at once | `packages/client/src/components/panels/UploadPanel/__tests__/useLeavingRows.test.ts:75, 87, 101, 110` | UNIT-CONFIRMED |
+| Title of the panel during and after an upload | `packages/client/src/components/panels/UploadPanel/__tests__/UploadPanel.title.test.tsx:91` | UNIT-CONFIRMED |
 | Back button and the counting toast over the open list | `packages/client/src/components/panels/UploadPanel/index.js` | CODE-ONLY |
 | **Conversion offered on upload** | | |
 | Ask first, convert at once when the question is off | `upload/UploadDataStore.conversion.test.ts:158, 214, 240` | UNIT-CONFIRMED |
@@ -102,5 +105,5 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | What | Why | Where |
 |---|---|---|
 | Moving, copying, uploading and downloading encrypted files | Owned by `private-rooms/file-operations` | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.copyDelete.test.ts:74-569`; `upload/start.helpers.test.ts:335-467` |
-| A deferred counter reset that can clear an upload started inside its timeout | Pinned as a known race by a unit test; see `openspec/deviations.md` C3 | `upload/UploadDataStore.finish.test.ts:229` |
+| A deferred counter reset that can clear an upload started inside its timeout | Pinned as a known race by a unit test; see `openspec/deviations.md` C3 | `upload/UploadDataStore.finish.test.ts:231` |
 | The context menu of each file type in My documents | Owned by `room-role-permissions` and `user-type-permissions` | `files-context-menu.spec.ts` |

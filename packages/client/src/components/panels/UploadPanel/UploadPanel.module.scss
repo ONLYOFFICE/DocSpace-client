@@ -116,6 +116,28 @@
   border-radius: 6px;
 }
 
+.cardRow {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leavingCardRow {
+  grid-template-rows: 0fr;
+  margin-bottom: -4px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 180ms ease,
+    margin-bottom 180ms ease,
+    opacity 180ms ease;
+
+  > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 .groupActions {
   display: flex;
   align-items: center;
@@ -142,6 +164,26 @@
 .virtualRow {
   box-sizing: border-box;
   padding-inline-end: 16px;
+}
+
+.movingRow {
+  transition:
+    top 180ms ease,
+    height 180ms ease,
+    opacity 180ms ease;
+}
+
+.leavingVirtualRow {
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leavingCardRow,
+  .movingRow {
+    transition: none;
+  }
 }
 
 .errorFile {

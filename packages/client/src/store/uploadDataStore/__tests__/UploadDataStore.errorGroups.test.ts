@@ -417,4 +417,20 @@ describe("UploadDataStore finish toast", () => {
 
     expect(toastr.error).toHaveBeenCalledTimes(count);
   });
+
+  it.each([
+    ["the panel is opened", "open"],
+    ["the uploads are cleared", "clear"],
+  ])("closes the quota toast once %s", (_, action) => {
+    asMock(toastr.error).mockReturnValueOnce("quota-toast");
+    const { store } = createStore([quota("q1")]);
+
+    store.finishUploadFiles(t);
+    expect(toastr.dismiss).not.toHaveBeenCalled();
+
+    if (action === "open") store.setUploadPanelVisible(true);
+    else store.clearUploadData();
+
+    expect(asMock(toastr.dismiss).mock.calls).toEqual([["quota-toast"]]);
+  });
 });

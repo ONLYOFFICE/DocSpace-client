@@ -149,6 +149,8 @@ class UploadPanelComponent extends React.Component {
       if (isUploadFinished) return t("Uploaded");
     }
 
+    if (isUploadFinished) return t("Uploads");
+
     if (isUploading) return t("Common:Uploading");
 
     return isUploadingAndConversion

@@ -38,6 +38,7 @@ import type { SkippedMemberKey } from "@docspace/shared/services/private-room/me
 import { ConflictResolveType } from "@docspace/shared/enums";
 import type { MoveSourceRef } from "@docspace/shared/services/private-room/encrypted-upload";
 import { getFileInfo } from "@docspace/shared/api/files";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
 
@@ -335,6 +336,8 @@ class UploadDataStore {
 
   quotaErrorRaised = false;
 
+  quotaToastId: Nullable<ReturnType<typeof toastr.error>> = null;
+
   constructor(
     settingsStore: SettingsStore,
     treeFoldersStore: TreeFoldersStore,
@@ -424,7 +427,16 @@ class UploadDataStore {
     if (uploadPanelVisible && !this.uploadPanelVisible)
       this.uploadPanelView = this.uploadErrorsCount > 0 ? "errors" : "list";
 
+    if (uploadPanelVisible) this.closeQuotaToast();
+
     this.uploadPanelVisible = uploadPanelVisible;
+  };
+
+  closeQuotaToast = () => {
+    if (!this.quotaToastId) return;
+
+    toastr.dismiss(this.quotaToastId);
+    this.quotaToastId = null;
   };
 
   setUploadPanelView = (view: TUploadPanelView) => {
@@ -505,6 +517,7 @@ class UploadDataStore {
   };
 
   clearUploadData = () => {
+    this.closeQuotaToast();
     this.files = [];
     this.filesToConversion = [];
     this.uploadedFilesHistory = [];

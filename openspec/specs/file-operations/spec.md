@@ -118,7 +118,8 @@ retry SHALL re-upload exactly the files that failed for quota.
 #### Scenario: Quota exceeded
 
 - **WHEN** some files fail because the storage quota is exceeded
-- **THEN** the toast reports the quota with how many files were uploaded of the total
+- **THEN** the toast reports the quota with how many files were uploaded of the total, as the summary of the upload
+  panel counts them, and closes once the panel is opened
 
 ### Requirement: Failed files in the upload panel
 
@@ -153,6 +154,16 @@ the groups and one toast.
 
 - **WHEN** the user sends the password of a protected file
 - **THEN** the summary and the header stay as they are, and only a right password adds the file to the uploaded ones
+
+#### Scenario: Password accepted
+
+- **WHEN** the password of a protected file is accepted and other files of the group remain
+- **THEN** its row collapses smoothly instead of vanishing at once, so the rows below do not jump
+
+#### Scenario: Upload finished without errors left
+
+- **WHEN** the upload is over and no failed file is left
+- **THEN** the title of the panel no longer says that files are being uploaded
 
 #### Scenario: Last error skipped
 

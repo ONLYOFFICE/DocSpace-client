@@ -34,6 +34,7 @@
  */
 
 import { useLayoutEffect, useRef } from "react";
+import classNames from "classnames";
 import { observer } from "mobx-react";
 import AutoSizer from "react-virtualized-auto-sizer";
 import {
@@ -51,6 +52,7 @@ import type {
 
 import ErrorFileRow from "./ErrorFileRow";
 import { useErrorGroupTexts } from "./useErrorGroupTexts";
+import { useLeavingRows, type TErrorRow } from "./useLeavingRows";
 import { VirtualScroll } from "./VirtualScroll";
 import styles from "./UploadPanel.module.scss";
 
@@ -58,6 +60,12 @@ const ROW_HEIGHT = 40;
 const TALL_ROW_HEIGHT = 48;
 const PASSWORD_ROW_HEIGHT = 80;
 const WRONG_PASSWORD_ROW_HEIGHT = 100;
+
+type TRowsData = {
+  group: TUploadErrorGroup;
+  rows: TErrorRow[];
+  isMoving: boolean;
+};
 
 const getRowHeight = (item: TUploadFile, group: TUploadErrorGroup) => {
   if (group === "password") {
@@ -75,21 +83,36 @@ const Row = ({
   data,
   index,
   style,
-}: ListChildComponentProps<TUploadErrorGroupFiles>) => (
-  <div style={style} className={styles.virtualRow}>
-    <ErrorFileRow
-      item={data.files[index]}
-      group={data.group}
-      withSize={data.group === "storage" || data.group === "size"}
-    />
-  </div>
-);
+}: ListChildComponentProps<TRowsData>) => {
+  const { file, isLeaving } = data.rows[index];
+
+  return (
+    <div
+      style={style}
+      className={classNames(styles.virtualRow, {
+        [styles.movingRow]: data.isMoving,
+        [styles.leavingVirtualRow]: isLeaving,
+      })}
+      aria-hidden={isLeaving || undefined}
+    >
+      <ErrorFileRow
+        item={file}
+        group={data.group}
+        withSize={data.group === "storage" || data.group === "size"}
+      />
+    </div>
+  );
+};
 
 const ErrorGroupFiles = observer(({ group, files }: TUploadErrorGroupFiles) => {
-  const listRef = useRef<List<TUploadErrorGroupFiles>>(null);
+  const listRef = useRef<List<TRowsData>>(null);
   const { description } = useErrorGroupTexts(group);
 
-  const heights = files.map((item) => getRowHeight(item, group));
+  const rows = useLeavingRows({ group, files });
+  const isMoving = rows.some(({ isLeaving }) => isLeaving);
+  const heights = rows.map(({ file, isLeaving }) =>
+    isLeaving ? 0 : getRowHeight(file, group),
+  );
   const heightsKey = heights.join();
 
   useLayoutEffect(() => {
@@ -115,9 +138,9 @@ const ErrorGroupFiles = observer(({ group, files }: TUploadErrorGroupFiles) => {
               height={height ?? 0}
               width={width ?? 0}
               itemSize={(index) => heights[index]}
-              itemCount={files.length}
-              itemData={{ group, files }}
-              itemKey={(index, data) => data.files[index].uniqueId}
+              itemCount={rows.length}
+              itemData={{ group, rows, isMoving }}
+              itemKey={(index, data) => data.rows[index].file.uniqueId}
               outerElementType={VirtualScroll}
             >
               {Row}

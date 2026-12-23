@@ -97,6 +97,7 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
     error: vi.fn(),
     info: vi.fn(),
     warning: vi.fn(),
+    dismiss: vi.fn(),
   },
 }));
 

@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import classNames from "classnames";
 import { observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 
@@ -49,6 +50,7 @@ import { useStores } from "SRC_DIR/store/useStore";
 import ErrorFileRow from "./ErrorFileRow";
 import { useErrorGroupActions } from "./useErrorGroupActions";
 import { useErrorGroupTexts } from "./useErrorGroupTexts";
+import { useLeavingRows } from "./useLeavingRows";
 import styles from "./UploadPanel.module.scss";
 
 const VISIBLE_FILES_COUNT = 3;
@@ -133,6 +135,7 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
   const isPassword = group === "password";
   const visibleFiles =
     isLong && !isPassword ? [] : files.slice(0, VISIBLE_FILES_COUNT);
+  const rows = useLeavingRows({ group, files: visibleFiles });
   const withDescription =
     description && !(group === "failed" && visibleFiles.length > 0);
 
@@ -176,13 +179,16 @@ const ErrorGroup = observer(({ group, files }: TUploadErrorGroupFiles) => {
         </Text>
       ) : null}
 
-      {visibleFiles.map((item) => (
-        <ErrorFileRow
-          key={item.uniqueId}
-          item={item}
-          group={group}
-          withSize={group === "size"}
-        />
+      {rows.map(({ file, isLeaving }) => (
+        <div
+          key={file.uniqueId}
+          className={classNames(styles.cardRow, {
+            [styles.leavingCardRow]: isLeaving,
+          })}
+          aria-hidden={isLeaving || undefined}
+        >
+          <ErrorFileRow item={file} group={group} withSize={group === "size"} />
+        </div>
       ))}
 
       {isLong && isPassword ? (

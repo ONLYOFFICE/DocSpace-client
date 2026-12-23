@@ -558,7 +558,11 @@ test.describe("Docs Connect converter limits", () => {
             ],
           },
         },
-        status: 0,
+        error: {
+          message:
+            "The field Document must be between 1 and 9223372036854775807. (Parameter 'Converter.InputLimits.Document')",
+        },
+        status: 1,
         statusCode: 400,
       }),
     );

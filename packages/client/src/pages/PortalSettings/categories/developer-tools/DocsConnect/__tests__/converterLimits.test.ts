@@ -176,6 +176,14 @@ describe("parseConverterRefusal", () => {
     ).toEqual({ field: "spreadsheet", max: 1000 });
   });
 
+  it("ignores the bound of the type in a validation message", () => {
+    expect(
+      parseConverterRefusal(
+        "The field MaxDownloadBytes must be between 1 and 9223372036854775807. (Parameter 'Converter.MaxDownloadBytes')",
+      ),
+    ).toBeUndefined();
+  });
+
   it("ignores a refusal without a reason or about another field", () => {
     expect(parseConverterRefusal(undefined)).toBeUndefined();
     expect(

@@ -260,3 +260,31 @@ The system SHALL show every text that names the type of encryption of private ro
 #### Scenario: Key appears while the page is open
 - **WHEN** the portal announces a recovery key to an open page of the client
 - **THEN** the texts follow the key the page holds after it read the settings again
+
+### Requirement: A running recovery shows that the key is in memory and can be stopped
+
+The system SHALL show, for as long as the page holds the private half of the organization key, the block Common:RestoreAccessKeyInMemory, the progress Common:RestoreAccessProgress and the action Common:RestoreAccessStop. Stopping or closing the dialog SHALL end the recovery and remove the block.
+
+#### Scenario: Recovery running
+- **WHEN** files are being returned
+- **THEN** the block, the progress and the stop action are shown
+
+#### Scenario: Stopped
+- **WHEN** the administrator presses Common:RestoreAccessStop
+- **THEN** no further request is sent, the block is gone, the files returned so far stay returned, and Common:RestoreAccessInterrupted names their number in the place of Common:RestoreAccessDone
+
+#### Scenario: Ended
+- **WHEN** the recovery ends
+- **THEN** Common:RestoreAccessDone names the files returned, Common:RestoreAccessLeft those that could not be, Common:RestoreAccessBadEntries those with a bad entry, Common:RestoreAccessUnchecked those that could not be checked, and the block is gone
+
+#### Scenario: Started again
+- **WHEN** the administrator opens the recovery of the same user after an interruption
+- **THEN** the words are asked for again and the progress starts from the files still to return
+
+#### Scenario: Ended with rooms left
+- **WHEN** some rooms could not be finished
+- **THEN** Common:RestoreAccessRoomsLeft names them, and the end is not shown as complete
+
+#### Scenario: Broken off
+- **WHEN** the key was disabled or the connection was lost during a recovery
+- **THEN** Common:RestoreAccessInterrupted is shown with the files returned so far

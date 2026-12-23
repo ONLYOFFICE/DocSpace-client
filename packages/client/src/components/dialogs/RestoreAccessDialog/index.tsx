@@ -184,7 +184,8 @@ const RestoreAccessDialog = ({
         room,
         onProgress: setRooms,
       });
-      setOutcome("ended");
+      // A session closed by now was stopped before the end.
+      setOutcome(opened.isOpen ? "ended" : "interrupted");
     } catch {
       setOutcome("interrupted");
     } finally {

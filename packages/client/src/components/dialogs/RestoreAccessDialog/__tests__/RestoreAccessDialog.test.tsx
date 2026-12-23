@@ -364,6 +364,18 @@ describe("A running recovery shows that the key is in memory and can be stopped"
     expect(screen.queryByTestId("restore_access_key_in_memory")).not.toBeInTheDocument();
   });
 
+  it("Stopped: the end is told as interrupted", async () => {
+    const { actor } = await startRecovery();
+    act(() => progress([room(2)]));
+
+    await actor.click(screen.getByTestId("restore_access_stop"));
+    await act(async () => finish());
+
+    const end = screen.getByTestId("restore_access_end");
+    expect(end).toHaveTextContent('Common:RestoreAccessInterrupted {"count":2}');
+    expect(end).not.toHaveTextContent("Common:RestoreAccessDone");
+  });
+
   it("Ended", async () => {
     await startRecovery();
     act(() => progress([room(2, 1)]));

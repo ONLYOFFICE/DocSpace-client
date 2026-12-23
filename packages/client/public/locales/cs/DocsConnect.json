@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API a WOPI, více než 40 hotových konektorů a ukázky pro každý programovací jazyk.",
   "DropInIntegrationTitle": "Snadná integrace",
   "EditorPreviewFailed": "Nepodařilo se načíst náhled editoru. Zkontrolujte adresu instance a tajný klíč.",
+  "EditorPreviewSizeLimit": "Ukázkový dokument překračuje omezení velikosti souborů této instance. Zvyšte limity v nastavení.",
   "Editors": "Editoři",
   "EditorsSubtitleStat": "Editoři dokumentů s plnými oprávněními",
   "EditorUsage": "Využití editorů",

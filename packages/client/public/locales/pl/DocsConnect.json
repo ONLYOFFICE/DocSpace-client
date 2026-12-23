@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "API Docs i WOPI, ponad 40 gotowych konektorów oraz przykłady dla każdego języka programowania.",
   "DropInIntegrationTitle": "Integracja plug-and-play",
   "EditorPreviewFailed": "Nie udało się załadować podglądu edytora. Sprawdź adres instancji i klucz tajny.",
+  "EditorPreviewSizeLimit": "Przykładowy dokument przekracza limity rozmiaru plików instancji. Zwiększ limity w ustawieniach.",
   "Editors": "Edytorzy",
   "EditorsSubtitleStat": "Edytorzy dokumentów z pełnymi uprawnieniami",
   "EditorUsage": "Wykorzystanie edytorów",

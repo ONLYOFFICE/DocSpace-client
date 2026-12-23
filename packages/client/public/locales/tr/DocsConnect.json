@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API ve WOPI, 40'tan fazla hazır bağlayıcı ve her dil için örnekler.",
   "DropInIntegrationTitle": "Anında entegrasyon",
   "EditorPreviewFailed": "Düzenleyici önizlemesi yüklenemedi. Örnek adresini ve gizli anahtarı kontrol edin.",
+  "EditorPreviewSizeLimit": "Örnek belge, sunucu örneğinin dosya boyutu sınırlarını aşıyor. Ayarlardan sınırları artırın.",
   "Editors": "Düzenleyiciler",
   "EditorsSubtitleStat": "Tam izinlere sahip belge düzenleyicileri",
   "EditorUsage": "Düzenleyici kullanımı",

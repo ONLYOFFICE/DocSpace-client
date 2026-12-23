@@ -39,6 +39,8 @@ import type { TDocsConnectInfo } from "@docspace/shared/api/docs-connect/types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+const FILE_SIZE_LIMIT_ERROR_CODE = -84;
+
 const startOfDay = (ms: number): number => {
   const date = new Date(ms);
   date.setHours(0, 0, 0, 0);
@@ -137,6 +139,19 @@ export const signDocsConnectToken = async (
     encoder.encode(`${header}.${body}`),
   );
   return `${header}.${body}.${base64UrlEncode(new Uint8Array(signature))}`;
+};
+
+export const isDocsConnectSizeLimitError = (event: object): boolean => {
+  if (!("data" in event)) return false;
+
+  const { data } = event;
+
+  return (
+    typeof data === "object" &&
+    data !== null &&
+    "errorCode" in data &&
+    Number(data.errorCode) === FILE_SIZE_LIMIT_ERROR_CODE
+  );
 };
 
 export const formatDocsConnectDate = (

@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API i WOPI, 40+ gotovih konektora i primeri za svaki jezik.",
   "DropInIntegrationTitle": "Integracija spremna za upotrebu",
   "EditorPreviewFailed": "Učitavanje pregleda uređivača nije uspelo. Proverite adresu instance i tajni ključ.",
+  "EditorPreviewSizeLimit": "Primer dokumenta premašuje ograničenja veličine datoteke ove instance. Povećajte ograničenja u podešavanjima.",
   "Editors": "Uređivači",
   "EditorsSubtitleStat": "Uređivači dokumenata sa punim ovlašćenjima",
   "EditorUsage": "Korišćenje uređivača",

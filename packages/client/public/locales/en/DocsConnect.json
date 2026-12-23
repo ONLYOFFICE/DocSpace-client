@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API and WOPI, 40+ ready connectors, and samples for every language.",
   "DropInIntegrationTitle": "Drop-in integration",
   "EditorPreviewFailed": "Failed to load the editor preview. Check the instance address and secret key.",
+  "EditorPreviewSizeLimit": "The sample document exceeds the file size limits of the instance. Increase the limits in the settings.",
   "Editors": "Editors",
   "EditorsSubtitleStat": "Document editors with full permissions",
   "EditorUsage": "Editor usage",

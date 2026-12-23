@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API et WOPI, plus de 40 connecteurs prêts à l'emploi, et des exemples pour chaque langage.",
   "DropInIntegrationTitle": "Intégration clé en main",
   "EditorPreviewFailed": "Échec du chargement de l'aperçu de l'éditeur. Vérifiez l'adresse de l'instance et la clé secrète.",
+  "EditorPreviewSizeLimit": "Le document d'exemple dépasse les limites de taille de fichier de l'instance. Augmentez les limites dans les paramètres.",
   "Editors": "Éditeurs",
   "EditorsSubtitleStat": "Éditeurs de documents avec toutes les autorisations",
   "EditorUsage": "Utilisation des éditeurs",

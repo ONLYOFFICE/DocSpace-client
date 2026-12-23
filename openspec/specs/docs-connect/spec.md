@@ -135,12 +135,18 @@ at its field; the maximum named in a refusal of the server SHALL replace the kno
 ### Requirement: Preview of the editors
 
 The Preview tab SHALL open the instance's editors on a desktop, show a fallback when the instance cannot be reached,
-and a configuration hint when the preview cannot be signed.
+a configuration hint when the preview cannot be signed, and a hint to raise the size limits when the instance refuses
+the sample document as too large.
 
 #### Scenario: Instance unreachable
 
 - **WHEN** the instance does not answer while the Preview tab opens
 - **THEN** the fallback is shown instead of the editors
+
+#### Scenario: Sample document above the size limits
+
+- **WHEN** the instance refuses the sample document because of its size limits
+- **THEN** the administrator is told to increase the limits in the settings, not to check the address and the secret key
 
 ### Requirement: Using the instance for the portal
 

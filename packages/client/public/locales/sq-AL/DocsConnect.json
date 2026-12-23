@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API dhe WOPI, 40+ konektorë të gatshëm, dhe shembuj për çdo gjuhë.",
   "DropInIntegrationTitle": "Integrim i gatshëm",
   "EditorPreviewFailed": "Dështoi ngarkimi i parapamjes së redaktuesit. Kontrolloni adresën e instancës dhe çelësin sekret.",
+  "EditorPreviewSizeLimit": "Dokumenti shembull i tejkalon kufizimet e madhësisë së skedarëve të instancës. Rritni kufizimet te cilësimet.",
   "Editors": "Redaktues",
   "EditorsSubtitleStat": "Redaktues dokumentesh me leje të plota",
   "EditorUsage": "Përdorimi i redaktuesve",

@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "Docs API ja WOPI, yli 40 valmista liitintä sekä esimerkkejä jokaiselle kielelle.",
   "DropInIntegrationTitle": "Valmis integraatio",
   "EditorPreviewFailed": "Editorin esikatselun lataaminen epäonnistui. Tarkista ilmentymän osoite ja salainen avain.",
+  "EditorPreviewSizeLimit": "Esimerkkiasiakirja ylittää ilmentymän tiedostokoon rajat. Suurenna rajoja asetuksissa.",
   "Editors": "Editorit",
   "EditorsSubtitleStat": "Asiakirjaeditorit täysillä oikeuksilla",
   "EditorUsage": "Editorien käyttö",

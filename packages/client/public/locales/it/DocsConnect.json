@@ -46,6 +46,7 @@
   "DropInIntegrationDescription": "API Docs e WOPI, oltre 40 connettori pronti all'uso ed esempi per ogni linguaggio.",
   "DropInIntegrationTitle": "Integrazione pronta all'uso",
   "EditorPreviewFailed": "Impossibile caricare l'anteprima dell'editor. Controlla l'indirizzo dell'istanza e la chiave segreta.",
+  "EditorPreviewSizeLimit": "Il documento di esempio supera i limiti di dimensione del file dell'istanza. Aumenta i limiti nelle impostazioni.",
   "Editors": "Editor",
   "EditorsSubtitleStat": "Editor di documenti con autorizzazioni complete",
   "EditorUsage": "Utilizzo editor",

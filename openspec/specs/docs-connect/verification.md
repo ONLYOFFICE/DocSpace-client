@@ -49,11 +49,12 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | JWT header, WOPI, anonymous access, file size limits, repeated rule, reset | `page/TenantPanel/Settings.tsx`; `page/TenantPanel/sub-components/AddRuleDialog.tsx`; `page/TenantPanel/sub-components/ResetRulesDialog.tsx` | CODE-ONLY |
 | Configuration on the server: tenant name, secret and header, anonymous access, file size limit, WOPI and the address rules | `server`, "Updating the Docs Connect configuration"; `../server/web/ASC.Web.Api/ApiModels/RequestsDto/DocsCloudConfigRequestDto.cs` | SERVER-SPEC |
 | **Converter limits of the instance** | | |
-| Stored limits shown, unset ones empty; one limit changed and one cleared without touching the others; kept when other settings are saved; out of bounds refused at the field with nothing sent; maximum taken from the refusal; refusal without a reason; validation error at its field | `dcs:374, 386, 427, 458, 491, 522, 544` | E2E-CONFIRMED |
+| Stored limits shown, unset ones empty; one limit changed and one cleared without touching the others; kept when other settings are saved; out of bounds refused at the field with nothing sent; maximum taken from the refusal; refusal without a reason; validation error at its field | `dcs:410, 422, 463, 494, 527, 558, 580` | E2E-CONFIRMED |
 | All five sent, an empty one as null; bounds; reading the refusal and the validation errors | `page/__tests__/converterLimits.test.ts:64, 88, 114, 121, 141, 165` | UNIT-CONFIRMED |
 | Limits below 1 refused, the maximum decided by Docs Connect | `server`, "Updating the Docs Connect configuration" | SERVER-SPEC |
 | **Preview of the editors** | | |
-| Fallback when unreachable; hint when the token cannot be signed | `dcs:288, 307` | E2E-CONFIRMED |
+| Fallback when unreachable; hint about the size limits; hint when the token cannot be signed | `dcs:288, 307, 343` | E2E-CONFIRMED |
+| Which editor error means a size limit | `page/__tests__/utils.sizeLimit.test.ts:41, 56` | UNIT-CONFIRMED |
 | Desktop only | `page/TenantPanel/Preview.tsx` | CODE-ONLY |
 | **Using the instance for the portal** | | |
 | Ready banner with Connect editors, confirmation, promo otherwise | `packages/client/src/pages/PortalSettings/categories/integration/DocumentService/index.js:254-410`; `page/TenantPanel/sub-components/ApplyToPortalDialog.tsx` | CODE-ONLY |

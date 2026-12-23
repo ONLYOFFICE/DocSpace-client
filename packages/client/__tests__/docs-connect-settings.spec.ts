@@ -304,6 +304,42 @@ test.describe("Docs Connect preview tab", () => {
     await expect(page.getByText("Reload page").first()).toBeVisible();
   });
 
+  test("explains that the sample document exceeds the size limits", async ({
+    page,
+    baseUrl,
+  }) => {
+    await page.route(
+      "**/web-apps/apps/api/documents/api.js*",
+      (route) =>
+        route.fulfill({
+          contentType: "application/javascript",
+          body: `window.DocsAPI = {
+            DocEditor: (id, config) => {
+              setTimeout(() => config.events.onError({
+                data: {
+                  errorCode: -84,
+                  errorDescription: "The file size exceeds the limitation set for your server.",
+                },
+              }));
+              return { destroyEditor: () => {} };
+            },
+          };`,
+        }),
+      { times: 1 },
+    );
+
+    await page.goto(`${baseUrl}${PREVIEW_ROUTE}`);
+
+    await expect(
+      page.getByText(
+        "The sample document exceeds the file size limits of the instance. Increase the limits in the settings.",
+      ),
+    ).toBeVisible({ timeout: FIRST_RENDER_TIMEOUT });
+
+    await expect(page.getByText("Check the instance address")).toBeHidden();
+    await expect(page.getByText("Reload page")).toBeHidden();
+  });
+
   test("shows a configuration hint when the preview token cannot be signed", async ({
     page,
     baseUrl,

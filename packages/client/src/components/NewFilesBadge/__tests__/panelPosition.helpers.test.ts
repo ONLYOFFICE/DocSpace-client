@@ -68,6 +68,11 @@ describe("getPanelPlacement", () => {
       { direction: "right", left: 219, top: 42, maxHeight: 316 },
     ],
     [
+      "beside the badge, lifted off the window's bottom edge",
+      { badge: badgeAt(191, 416), width: 1400, height: 912 },
+      { direction: "right", left: 219, top: 370, maxHeight: 500 },
+    ],
+    [
       "under the badge of a narrow window",
       { badge: badgeAt(191, 187), width: 623, height: 855 },
       { direction: "center", left: 203, top: 209, maxHeight: 500 },
@@ -86,6 +91,11 @@ describe("getPanelPlacement", () => {
       "above the badge, shortened to the larger space",
       { badge: badgeAt(191, 500), width: 630, height: 912 },
       { direction: "center", left: 203, top: 42, maxHeight: 454 },
+    ],
+    [
+      "over the badge of a window too low for either side",
+      { badge: badgeAt(380, 140), width: 800, height: 390 },
+      { direction: "center", left: 392, top: 42, maxHeight: 306 },
     ],
     [
       "under the badge, moved back from the right edge",

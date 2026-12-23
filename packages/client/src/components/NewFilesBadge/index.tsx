@@ -253,7 +253,10 @@ const NewFilesBadge = ({
         return;
       }
 
-      if (topPos < panelTopPos || topPos > panelBottomPos) {
+      if (
+        topPos < Math.min(panelTopPos, badgeTopPos) ||
+        topPos > Math.max(panelBottomPos, badgeBottomPos)
+      ) {
         return onPanelHide();
       }
 

@@ -74,16 +74,20 @@ describe("NewFilesBadge: the number on the badge", () => {
   });
 });
 
-describe("NewFilesBadge: a window with no room beside the badge", () => {
+describe("NewFilesBadge: where the panel opens and when hovering keeps it", () => {
   const badgeRects = { left: 191, right: 215, top: 410, bottom: 428, width: 24 };
+
+  const stubWindow = (width: number, badge = badgeRects) => {
+    vi.stubGlobal("innerWidth", width);
+    vi.stubGlobal("innerHeight", 912);
+    vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([
+      badge,
+    ] as unknown as DOMRectList);
+  };
 
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.stubGlobal("innerWidth", 630);
-    vi.stubGlobal("innerHeight", 912);
-    vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([
-      badgeRects,
-    ] as unknown as DOMRectList);
+    stubWindow(630);
   });
 
   afterEach(() => {
@@ -119,6 +123,15 @@ describe("NewFilesBadge: a window with no room beside the badge", () => {
     openByHover();
 
     fireEvent.mouseMove(document, { clientX: x, clientY: y });
+
+    expect(screen.getByTestId("panel")).toBeTruthy();
+  });
+
+  it("keeps a panel beside a low badge while the mouse is over the badge", () => {
+    stubWindow(1400, { ...badgeRects, top: 880, bottom: 898 });
+    openByHover();
+
+    fireEvent.mouseMove(document, { clientX: 200, clientY: 889 });
 
     expect(screen.getByTestId("panel")).toBeTruthy();
   });

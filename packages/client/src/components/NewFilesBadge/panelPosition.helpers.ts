@@ -38,6 +38,7 @@ import type { TPanelDirection, TPanelPosition } from "./NewFilesBadge.types";
 export const PANEL_WIDTH = 400;
 
 const PANEL_HEIGHT = 500;
+const MIN_PANEL_HEIGHT = 200;
 const MARGIN_BADGE = 4;
 const MARGIN_WINDOW = 42;
 const MARGIN_WINDOW_SIDE = 8;
@@ -49,14 +50,16 @@ type PanelPlacement = {
   direction: TPanelDirection;
 };
 
+const getTallestHeight = (windowHeight: number) =>
+  Math.min(PANEL_HEIGHT, windowHeight - 2 * MARGIN_WINDOW);
+
 const placeBeside = (
   badge: BadgeRect,
   direction: "left" | "right",
   windowHeight: number,
 ): PanelPlacement => {
-  const maxHeight = Math.min(PANEL_HEIGHT, windowHeight - 2 * MARGIN_WINDOW);
-  const isLevelWithBadge =
-    windowHeight - badge.top >= maxHeight - MARGIN_BADGE;
+  const maxHeight = getTallestHeight(windowHeight);
+  const isLevelWithBadge = windowHeight - badge.top >= maxHeight;
 
   return {
     direction,
@@ -83,14 +86,22 @@ const placeAboveOrBelow = (
   const spaceBelow = windowHeight - badge.bottom - margins;
   const isAbove = spaceAbove >= Math.min(PANEL_HEIGHT, spaceBelow);
   const maxHeight = Math.min(PANEL_HEIGHT, isAbove ? spaceAbove : spaceBelow);
+  const tallestHeight = getTallestHeight(windowHeight);
+  const left = Math.min(
+    badge.left + badge.width / 2,
+    windowWidth - PANEL_WIDTH - MARGIN_WINDOW_SIDE,
+  );
+
+  if (maxHeight < Math.min(MIN_PANEL_HEIGHT, tallestHeight))
+    return {
+      direction: "center",
+      position: { left, top: MARGIN_WINDOW, maxHeight: tallestHeight },
+    };
 
   return {
     direction: "center",
     position: {
-      left: Math.min(
-        badge.left + badge.width / 2,
-        windowWidth - PANEL_WIDTH - MARGIN_WINDOW_SIDE,
-      ),
+      left,
       top: isAbove
         ? badge.top - MARGIN_BADGE - maxHeight
         : badge.bottom + MARGIN_BADGE,

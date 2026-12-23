@@ -42,8 +42,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Today, Yesterday and the date of an older day | `nfb/__tests__/NewFilesPanelItemDate.test.tsx:50` | UNIT-CONFIRMED |
 | Form rooms left to the Forms panel | `nfb/__tests__/NewFilesPanel.sections.test.tsx:126, 132` | UNIT-CONFIRMED |
 | Count capped at 999+, no number for a file that is new by its status only | `nfb/__tests__/NewFilesBadge.test.tsx:66` | UNIT-CONFIRMED |
-| Opens inside the window: beside the badge, or above or below it on the larger side | `plugins/article-badge.spec.ts:246`; `nfb/__tests__/panelPosition.helpers.test.ts:49` | E2E-CONFIRMED |
-| Opened by hovering, stays until the mouse leaves it and its badge | `nfb/__tests__/NewFilesBadge.test.tsx:115, 126` | UNIT-CONFIRMED |
+| Opens inside the window: beside the badge, above or below it, or over it | `plugins/article-badge.spec.ts:246`; `nfb/__tests__/panelPosition.helpers.test.ts:49` | E2E-CONFIRMED |
+| Opened by hovering, stays until the mouse leaves it and its badge | `nfb/__tests__/NewFilesBadge.test.tsx:119, 130, 139` | UNIT-CONFIRMED |
 | Open and mark read; Mark read | `nfb/sub-components/NewFilesPanel.tsx:163-188`; `nfb/sub-components/NewFilesPanelItemFile.tsx:77-112` | CODE-ONLY |
 | Enter marks all read unless a button has the focus; Esc closes | `nfb/__tests__/PanelFrame.test.tsx:65, 73, 83, 91` | UNIT-CONFIRMED |
 | New items on the server | `server`, "New items of a room", "New items across all rooms" | SERVER-SPEC |

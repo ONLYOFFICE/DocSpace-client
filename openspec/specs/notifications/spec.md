@@ -83,7 +83,8 @@ Forms panel.
 #### Scenario: Narrow window
 
 - **WHEN** a user opens the panel in a window with no room for it beside the badge
-- **THEN** it opens above or below the badge, on the larger side, as high as the space there
+- **THEN** it opens above or below the badge, no higher than the space there, or over the badge when
+  both sides are too low
 
 ### Requirement: SMTP settings
 

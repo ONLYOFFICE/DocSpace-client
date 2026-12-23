@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Keys management says what the recovery key means for the user
-The system SHALL show in the block of the recovery key in Keys management (Common:RecoveryKeyBlockLimits) that whoever holds the words of the key can open every file prepared for recovery, earlier files included where the user allowed it, that access returned by an administrator is recorded in the audit trail and the record does not prevent it, and that disabling the key takes nothing back from those who opened a file with it.
+The system SHALL show in the block of the recovery key in Keys management (Common:RecoveryKeyBlockLimits) that whoever holds the words of the key can open every file prepared for recovery, earlier files included where the user or another member allowed it, that access returned through the portal is recorded in the audit trail and the record does not prevent it, and that disabling the key takes nothing back from those who opened a file with it.
 
 #### Scenario: Portal with a recovery key
 - **WHEN** a user opens Keys management on a portal with an active recovery key
@@ -38,3 +38,24 @@ The system SHALL show in the tab of the organization key a link (Common:LearnMor
 #### Scenario: Address not configured
 - **WHEN** the external resources name no address of the guide
 - **THEN** no link is shown
+
+## MODIFIED Requirements
+
+### Requirement: The change asks whether the words may be known to others
+The system SHALL ask in the first step of the change for the reason: an ordinary change (Common:OrganizationKeyReplaceOrdinary) or words that may be known to others (Common:OrganizationKeyReplaceExposed), with neither chosen beforehand. The second SHALL say (Common:OrganizationKeyReplaceExposedText) that returned files their users have not opened yet stay closed until they are returned again, that the files keep their keys and that the choice cannot be taken back.
+
+#### Scenario: Nothing chosen
+- **WHEN** the step is opened
+- **THEN** neither answer is chosen, and the step of the words is unavailable
+
+#### Scenario: Ordinary change
+- **WHEN** the caller chooses the ordinary change
+- **THEN** the request carries no mark
+
+#### Scenario: Words may be known
+- **WHEN** the caller chooses the second answer and passes the steps
+- **THEN** the request carries the mark, and the tab shows the people whose returned files are closed
+
+#### Scenario: Panel closed
+- **WHEN** the caller closes the panel at this step
+- **THEN** no request is sent and no words are made

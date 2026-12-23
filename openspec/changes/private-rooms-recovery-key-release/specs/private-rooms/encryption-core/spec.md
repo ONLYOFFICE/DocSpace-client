@@ -29,3 +29,35 @@ The system SHALL NOT protect the 24 words against the code of the page they are 
 #### Scenario: Words entered for an operation
 - **WHEN** a recovery administrator enters the 24 words
 - **THEN** no request carries them, and nothing derived from them is left in the storage of the browser
+
+## MODIFIED Requirements
+
+### Requirement: A new device cannot prove that the key it is shown is the latest
+The system SHALL NOT claim to a user on a device without a pin that the recovery key it is shown is the latest one of the organization: a server that returns earlier settings together with an earlier record of the user is not told apart from one that is up to date. The same holds for the mark of a former key whose words may be known. The fingerprint, compared outside the portal, is the only means; the date shown with it comes from the server and proves nothing.
+
+#### Scenario: Earlier settings and record
+- **WHEN** a device without a pin is given an earlier recovery key and an earlier record that names it
+- **THEN** the key is pinned as the record says, and Keys management shows its fingerprint and its date
+
+#### Scenario: Device that knows a later record
+- **WHEN** a device that opened a later record is given the earlier ones
+- **THEN** the earlier record is ignored, and the pin MUST NOT be replaced without the user
+
+#### Scenario: Earlier settings without a record
+- **WHEN** a device without a pin is given an earlier recovery key and no record of the user
+- **THEN** the key is pinned as first seen, and the notice shows its fingerprint
+
+### Requirement: A change of the recovery key does not change the keys of the files
+The system SHALL NOT give a file a new key when the recovery key is changed, and SHALL NOT claim that it does: whoever read the key of a file with the former words keeps it. The change protects the entries written after it. The deletion of the entries of the former key ends their use on the portal and does not reach copies of its database made earlier, which the former words still open.
+
+#### Scenario: File after a change
+- **WHEN** the recovery key is changed and the file is carried over
+- **THEN** the content of the file and the entries of its members are unchanged
+
+#### Scenario: What the dialog says
+- **WHEN** the caller says that the former words may be known to others
+- **THEN** the dialog says that the files keep their keys and that the entries of the former key should be deleted soon
+
+#### Scenario: Copy of the database made before the deletion
+- **WHEN** somebody has the former words and a copy of the database and the storage from before the entries of the former key were deleted
+- **THEN** they open the files that had an entry for the former key in that copy

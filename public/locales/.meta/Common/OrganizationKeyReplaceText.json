@@ -1,19 +1,19 @@
 {
   "key_path": "OrganizationKeyReplaceText",
-  "content": "You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Every user will be asked to review the new key.",
-  "content_en_sha1_hash": "ed6738df226dea0afc851145913c477ca14b11a2",
-  "created_at": "2026-12-22T19:22:05.790Z",
-  "updated_at": "2026-12-22T19:22:44.484Z",
+  "content": "You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Users who have already seen the present key will be asked to review the new one.",
+  "content_en_sha1_hash": "41c3f64ef24daec8579d43832a5d18804741ed30",
+  "created_at": "2026-12-23T06:57:08.203Z",
+  "updated_at": "2026-12-23T06:58:34.135Z",
   "comment": {
     "text": "Text of the first step of the dialog that changes the organization's recovery key, and the tooltip beside the button that opens it, in the portal settings. \"24 new words\" are the recovery phrase of the new key. \"Prepared\" files are encrypted files that hold a stored copy of their file key for the recovery key; \"stored keys\" are those copies on the server. \"Carry over\" means to make such a copy for the new key from the one of the former key. The owner is the owner of the portal.",
     "is_auto": true,
-    "updated_at": "2026-12-22T19:22:44.484Z",
+    "updated_at": "2026-12-23T06:58:34.135Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/index.tsx",
-      "line_number": 131,
+      "line_number": 152,
       "context": "onClick={() => setPanel(\"replace\")}\n />\n <HelpButton\n id=\"organization_key_replace_help\"\n tooltipContent={\n <Text fontSize=\"12px\">{t(\"Common:OrganizationKeyReplaceText\")}</Text>\n }\n />\n <Button\n size={ButtonSize.small}\n label={t(\"Common:OrganizationKeyDisable\")}",
       "module": "/packages/client"
     },

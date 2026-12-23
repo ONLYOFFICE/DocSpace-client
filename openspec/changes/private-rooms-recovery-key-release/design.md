@@ -24,8 +24,10 @@ See proposal.md for the reasons. State of the branch
   (`externalResources`), whose source is `../buildtools`,
   `config/externalresources.json`; the settings store has one getter for each.
 - The pass over existing files was measured in Chromium, in Firefox and in a
-  WebKit build for Windows without X25519 of its own, which was 40 to 60
-  times slower than Chromium. Safari on macOS was not measured (design.md of
+  WebKit build for Windows, which was 40 to 60 times slower than Chromium. The
+  library computes X25519 in JavaScript in every browser, so that build differs in
+  the speed of its JavaScript, and nothing follows from it for Safari on macOS,
+  which was not measured (design.md of
   `private-rooms-recovery-key-coverage`).
 
 ### Server
@@ -55,11 +57,12 @@ the paired branches; nothing new on a portal without a key.
    that it covers them.
 
 2. **The pack for the lawyers is generated from `Common.json`**, as `texts.md` in
-   this folder: key, place on the screen, the text without a key, the text with
-   it. A list typed by hand would miss keys. `Common.json` stays the source, and
-   answers are applied there. The pack asks one question of its own: may the
-   second wording leave out the words "end-to-end encrypted" and say nothing
-   more, or does it have to deny them?
+   this folder: key, place on the screen, text, the pairs with and without a key
+   beside each other, under the questions they belong to. `texts.mjs` puts the
+   present texts in and fails when a key is missing. A list typed by hand would miss
+   keys. `Common.json` stays the source, and
+   answers are applied there. Texts that were not exact are corrected before the
+   pack goes out: the lawyers approve what is true.
 
 3. **The facts for the user go into the block of Keys management**, not into the
    first notice or the consent dialog. The block is there at any time, to users
@@ -88,7 +91,10 @@ the paired branches; nothing new on a portal without a key.
    format and a second pass over its files. The brief states the design and its
    limits as the main specs do, with test vectors from the unit tests. A finding
    that is a defect is told to the owner and is not written into this repository;
-   here only the date and the outcome are recorded.
+   here only the date and the outcome are recorded. The preliminary review of
+   2026-12-23 settled all but one question, whether base mode without an
+   authenticated maker is acceptable for a format that stays; the last two subjects
+   are accepted limits, stated in full by the deltas of this change.
 
 7. **The full runs are repeated on the final state.** The wide private-room suites
    last ran before task 8.8 of stage 4b, and the texts of nearly every screen
@@ -110,7 +116,7 @@ the paired branches; nothing new on a portal without a key.
 
 | Key | English |
 |---|---|
-| RecoveryKeyBlockLimits | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you allowed it. When an administrator returns access, the audit trail records it, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it. |
+| RecoveryKeyBlockLimits | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it. |
 | OrganizationKeyDisableLimits | Files that somebody has already opened with this key stay readable to them: disabling the key does not change the keys of the files. |
 
 ## Contents of the guide

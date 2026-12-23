@@ -318,11 +318,11 @@ test.describe("Recovery key of the organization in the client", () => {
     await dialog.getByRole("button", { name: "Not now" }).click();
 
     await expect(
-      page.getByText(/Your existing files stay as they are/),
+      page.getByText(/Your browser will not prepare your existing files for recovery/),
     ).toBeVisible();
     await navigateInApp(page, "/profile/encryption");
     await expect(page.getByTestId("recovery_key_block_decision")).toHaveText(
-      "Existing files: recovery not allowed",
+      "Existing files: you have not allowed recovery",
       { timeout: 15000 },
     );
     expect(coveredFiles(portal)).toEqual([]);

@@ -1,19 +1,19 @@
 {
   "key_path": "OrganizationKeyCarryOverLost",
-  "content": "If the former words are lost, members have to open the portal and trust the new key: their browsers prepare the files again. Archived rooms have to be restored first.",
-  "content_en_sha1_hash": "d2a4261821e075446e147853810654a8e198fff3",
-  "created_at": "2026-12-22T19:57:08.714Z",
-  "updated_at": "2026-12-22T19:58:45.976Z",
+  "content": "If the former words are lost, members have to open the portal, unlock their key and trust the new organization key: the browsers of those who allowed recovery of existing files prepare the files again. Archived rooms have to be restored first.",
+  "content_en_sha1_hash": "75282be81503ba1499f1d1de47b47c81faba0bcf",
+  "created_at": "2026-12-23T06:57:06.155Z",
+  "updated_at": "2026-12-23T06:58:34.135Z",
   "comment": {
     "text": "Note in the first step for an administrator who no longer has the former 24 words. Members are the members of encrypted rooms; to trust the new key is their action in a dialog of the portal.",
     "is_auto": true,
-    "updated_at": "2026-12-22T19:58:45.976Z",
+    "updated_at": "2026-12-23T06:58:34.135Z",
     "model": "claude-opus-5-6"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyCarryOver.tsx",
-      "line_number": 182,
+      "line_number": 186,
       "context": "<FingerprintGroups fingerprint={fingerprint} />\n </Text>\n ) : null}\n {isFormer ? (\n <Text className={styles.secondary} dataTestId=\"organization_key_carry_lost\">\n {t(\"Common:OrganizationKeyCarryOverLost\")}\n </Text>\n ) : null}\n </RecoveryPhraseInputModal>\n );\n }",
       "module": "/packages/client"
     }

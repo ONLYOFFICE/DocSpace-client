@@ -17,7 +17,9 @@ merge. This is stage 5, the last one.
 - The tab of the organization key links to the administrator guide, as the other
   tabs of the Security category link to theirs.
 - The accepted limits of the recovery key that the main specs do not state yet
-  become requirements.
+  become requirements, and two that they state are made complete: a new device, and
+  copies of the database after a change of the key.
+- Twelve texts say more exactly what the product does (the list is in `texts.md`).
 - Every text about the recovery key is approved by lawyers, then translated. About
   120 keys of `Common.json` have no translation in any language today.
 - An administrator guide in `docs/private-rooms/`, each section tried by hand on
@@ -74,7 +76,8 @@ None.
 
 ## Breaks current behaviour
 
-None. All requirements are added, none is modified or removed. Everything new is
+None. The three modified requirements describe what the product does today more
+exactly; no behaviour changes with them. Everything new is
 shown on self-hosted portals with a recovery key, or in the tab where it is
 created, and no released client offers one. SaaS portals, portals without a key,
 hosts of the SDK and plugins see no difference. Wording that the lawyers change

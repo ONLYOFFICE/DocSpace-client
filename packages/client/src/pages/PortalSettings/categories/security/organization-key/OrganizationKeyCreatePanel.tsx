@@ -47,6 +47,7 @@ import {
 } from "@docspace/shared/services/encryption/recovery-key";
 import {
   answerOf,
+  PortalHasAnotherRecoveryKeyError,
   RecoveryKeyPasswordBlockedError,
   RecoveryKeyPasswordRefusedError,
 } from "@docspace/shared/services/encryption/recovery-key-errors";
@@ -186,7 +187,10 @@ export const OrganizationKeyCreatePanel = observer(({
         setRefusal("blocked");
       } else if (error instanceof RecoveryKeyPasswordRefusedError) {
         setRefusal("refused");
-      } else if (answerOf(error)?.status === 409) {
+      } else if (
+        error instanceof PortalHasAnotherRecoveryKeyError ||
+        answerOf(error)?.status === 409
+      ) {
         await filesSettingsStore.refreshRecoveryKey();
         if (mode === "create") onCreatedByOther();
         else onStateChanged();

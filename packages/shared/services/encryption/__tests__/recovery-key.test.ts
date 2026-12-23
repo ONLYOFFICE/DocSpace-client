@@ -456,6 +456,19 @@ describe("The recovery key is changed through the steps of the creation", () => 
     expect(getSettingsFiles).not.toHaveBeenCalled();
   });
 
+  it("Replacement answered with 5xx", async () => {
+    const draft = await confirmed();
+    sendReplacement.mockRejectedValueOnce(
+      Object.assign(new Error("504"), { response: { status: 504, data: {} } }),
+    );
+
+    expect((await replaceRecoveryKey(draft, PASSWORD_HASH, false)).id).toBe(
+      "88888888-8888-4888-8888-888888888888",
+    );
+    expect(sendReplacement).toHaveBeenCalledTimes(2);
+    expect(sendReplacement.mock.calls[1]).toEqual(sendReplacement.mock.calls[0]);
+  });
+
   it("Replacement before confirmation", async () => {
     const draft = await generateRecoveryKey();
 
@@ -564,6 +577,47 @@ describe("A registration whose answer is lost is settled from the files settings
 
     const { id } = await createKey();
     expect(id).toBe("77777777-7777-4777-8777-777777777777");
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+  });
+
+  const refusedWith = (status: number) =>
+    Object.assign(new Error(String(status)), { response: { status, data: {} } });
+
+  it("Answer of 5xx", async () => {
+    sendRecoveryKey.mockRejectedValueOnce(refusedWith(504));
+    getSettingsFiles.mockImplementationOnce(async () =>
+      settingsWith({
+        id: "77777777-7777-4777-8777-777777777777",
+        publicKey: sendRecoveryKey.mock.calls[0][0],
+      }),
+    );
+
+    expect((await createKey()).id).toBe("77777777-7777-4777-8777-777777777777");
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+  });
+
+  it("Pressed again after the key was stored", async () => {
+    sendRecoveryKey.mockRejectedValueOnce(refusedWith(409));
+    getSettingsFiles.mockImplementationOnce(async () =>
+      settingsWith({
+        id: "77777777-7777-4777-8777-777777777777",
+        publicKey: sendRecoveryKey.mock.calls[0][0],
+      }),
+    );
+
+    expect((await createKey()).id).toBe("77777777-7777-4777-8777-777777777777");
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["another key", async () => settingsWith(KNOWN_KEY)],
+    ["settings not read", async () => Promise.reject(refusedWith(500))],
+  ])("The first request answered 409 stays refused: %s", async (_name, read) => {
+    const refusal = refusedWith(409);
+    sendRecoveryKey.mockRejectedValueOnce(refusal);
+    getSettingsFiles.mockImplementationOnce(read);
+
+    await expect(createKey()).rejects.toBe(refusal);
     expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
   });
 
@@ -681,7 +735,6 @@ describe("Only the public half of the recovery key leaves the browser", () => {
 
     await expect(createKey()).rejects.toBe(refusal);
     expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
-    expect(getSettingsFiles).not.toHaveBeenCalled();
     expect(pairs).toHaveLength(1);
     expect(
       (pairs[0].privateKey as unknown as { key: Uint8Array }).key.every(

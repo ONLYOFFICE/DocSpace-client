@@ -63,6 +63,7 @@ import {
   replaceRecoveryKey,
 } from "@docspace/shared/services/encryption/recovery-key";
 import {
+  PortalHasAnotherRecoveryKeyError,
   RecoveryKeyPasswordBlockedError,
   RecoveryKeyPasswordRefusedError,
 } from "@docspace/shared/services/encryption/recovery-key-errors";
@@ -176,6 +177,19 @@ describe("The organization key is created in three steps with the owner's passwo
 
     expect(screen.queryByTestId("organization_key_password")).toBeNull();
     expect(wordInputs()).toHaveLength(4);
+  });
+
+  it("Another key found after a lost answer", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registerRecoveryKey).mockRejectedValue(new PortalHasAnotherRecoveryKeyError());
+    const { onClose } = renderPanel();
+    await toPasswordStep(user);
+
+    await typePassword(user, "secret");
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyCreatedByOther");
   });
 
   it("Wrong password", async () => {

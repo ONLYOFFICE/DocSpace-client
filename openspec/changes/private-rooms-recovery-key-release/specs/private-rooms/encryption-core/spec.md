@@ -280,3 +280,26 @@ The system SHALL NOT publish the outcome of a trust decision that started before
 #### Scenario: Another key in the settings while the page answers for the one before it
 - **WHEN** the files settings name another recovery key while the shown notice, a decision or an answer about the key before it is being recorded
 - **THEN** the page comes to the trust state of the new key, and no notice names the new key as seen for the first time
+
+### Requirement: A registration whose answer is lost is settled from the files settings
+The system SHALL, when the answer to the registration of a recovery key does not arrive or has a status of 5xx, read the files settings again and decide by the public key they carry: the same key is a success, no key means the same public key is sent again, and another key is reported to the portal owner as a key that is not the one just shown. It SHALL NOT generate new words to repeat a registration.
+
+#### Scenario: Settings carry the same public key
+- **WHEN** the answer is lost and the settings read again carry the public key that was sent
+- **THEN** the creation ends as a success with the id of the settings
+
+#### Scenario: Settings carry no key
+- **WHEN** the answer is lost and the settings read again carry no recovery key
+- **THEN** the same public key is sent again, and the words the owner confirmed stay the secret of the key
+
+#### Scenario: Settings carry another key
+- **WHEN** the answer is lost and the settings read again carry a different public key
+- **THEN** the owner is told that the portal has another recovery key and that the words shown do not belong to it, and nothing is sent again
+
+#### Scenario: Answer of 5xx
+- **WHEN** the registration is answered with a status of 5xx and the settings read again carry the public key that was sent
+- **THEN** the creation ends as a success with the id of the settings
+
+#### Scenario: Pressed again after the key was stored
+- **WHEN** the first request of a registration is answered 409 and the settings carry the public key that was sent
+- **THEN** the creation ends as a success, and nobody else is named as the creator of the key

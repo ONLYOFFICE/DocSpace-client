@@ -131,6 +131,9 @@ export function confirmRecoveryWords(
 
 const statusOf = (error: unknown) => answerOf(error)?.status;
 
+/** The server took no position: no answer came, or one of 5xx, behind which the key may be stored. */
+const isLost = (error: unknown) => (statusOf(error) ?? 500) >= 500;
+
 const refusedAs = (error: unknown) => {
   const refusal = passwordRefusalOf(error);
   if (refusal === "blocked") return new RecoveryKeyPasswordBlockedError();
@@ -156,9 +159,9 @@ async function idInSettings(publicKey: string): Promise<string | null> {
 
 /**
  * Step 3 of 3: sends the public key of a confirmed key and returns the id the
- * server issued. An answer that never arrives is settled from the files
- * settings; a repeated request answered 409 reads them with pauses, since
- * another instance of the server may not show the key yet.
+ * server issued. An answer that never arrives, or one of 5xx, is settled from
+ * the files settings; a repeated request answered 409 reads them with pauses,
+ * since another instance of the server may not show the key yet.
  * Spec: encryption-core, "A registration whose answer is lost is settled from the files settings"
  */
 export async function registerRecoveryKey(
@@ -190,7 +193,12 @@ export async function registerRecoveryKey(
           await pause(Math.max(0, startedAt + at - Date.now()));
         }
       }
-      if (status !== undefined) throw refusedAs(error);
+      if (status === 409) {
+        // The key the portal has may be this one, stored by an earlier press.
+        const id = await idInSettings(publicKey).catch(() => null);
+        if (id) return { id, fingerprint: draft.fingerprint };
+      }
+      if (!isLost(error)) throw refusedAs(error);
       lost = error;
       const id = await idInSettings(publicKey);
       if (id) return { id, fingerprint: draft.fingerprint };
@@ -202,7 +210,7 @@ export async function registerRecoveryKey(
 /**
  * Changes the published key to a key the module issued and whose words were
  * confirmed; the entries of the key before it stay. `phraseMayBeKnown` marks
- * that key for good. An answer that never arrives is followed by the same
+ * that key for good. An answer that never arrives, or one of 5xx, is followed by the same
  * request: the server answers a public key the portal already has with that
  * key, whichever call stored it.
  * Spec: encryption-core, "The recovery key is changed through the steps of the creation"
@@ -225,7 +233,7 @@ export async function replaceRecoveryKey(
       );
       return { id, fingerprint: draft.fingerprint };
     } catch (error) {
-      if (statusOf(error) !== undefined) throw refusedAs(error);
+      if (!isLost(error)) throw refusedAs(error);
       lost = error;
     }
   }

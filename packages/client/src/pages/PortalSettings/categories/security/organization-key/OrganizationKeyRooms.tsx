@@ -261,6 +261,7 @@ export const OrganizationKeyRooms = observer(({
                   <ContextMenuButton
                     directionX="right"
                     directionY="both"
+                    title={`${t("Common:Actions")}: ${room.title}`}
                     testId="organization_key_room_menu"
                     getData={() => actions}
                   />

@@ -390,7 +390,7 @@ describe("A recovery administrator assigns an owner to a private room from the t
 
       expect(await screen.findByTestId("restore_access_key")).toBeInTheDocument();
       expect(
-        within(screen.getByRole("dialog")).getByText("Common:RestoreAccess"),
+        within(screen.getByRole("dialog", { name: "Common:RestoreAccess" })).getByText("Common:RestoreAccess"),
       ).toBeInTheDocument();
       expect(addRecoveryRoomMember).not.toHaveBeenCalled();
     });

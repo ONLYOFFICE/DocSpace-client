@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { TUser } from "@docspace/shared/api/people/types";
@@ -79,6 +79,7 @@ export const AssignOwnerDialog = ({
 }) => {
   const { t } = useTranslation(["Common"]);
   const { userStore } = useStores();
+  const titleId = useId();
   const [person, setPerson] = useState<TPerson | null>(null);
   const [refusal, setRefusal] = useState<TRefusal | null>(null);
   const [isSending, setIsSending] = useState(false);
@@ -146,8 +147,11 @@ export const AssignOwnerDialog = ({
       onClose={() => !isSending && onClose()}
       displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
       autoMaxHeight
+      aria-labelledby={titleId}
     >
-      <ModalDialog.Header>{t("Common:OrganizationKeyRoomAssignOwner")}</ModalDialog.Header>
+      <ModalDialog.Header>
+        <span id={titleId}>{t("Common:OrganizationKeyRoomAssignOwner")}</span>
+      </ModalDialog.Header>
       <ModalDialog.Body>
         <div className={styles.dialogBody}>
           <Text as="p" dataTestId="organization_key_room_owner_text">

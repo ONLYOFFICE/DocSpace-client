@@ -34,13 +34,14 @@
  */
 
 import { observer } from "mobx-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getUserById } from "@docspace/shared/api/people";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
+import { InvalidRecoverySecretError } from "@docspace/shared/services/encryption/recovery-key-errors";
 import {
   openRecoverySession,
   RecoverySessionKeyMismatchError,
@@ -122,6 +123,7 @@ export const WrapsCheckDialog = ({
   onClose: () => void;
 }) => {
   const { t } = useTranslation(["Common"]);
+  const titleId = useId();
   const [step, setStep] = useState<"words" | "run">("words");
   const [wordsError, setWordsError] = useState<string | null>(null);
   const [progress, setProgress] = useState<VerifyProgress | null>(null);
@@ -142,15 +144,16 @@ export const WrapsCheckDialog = ({
   );
 
   const onWords = async (words: string) => {
+    setWordsError(null);
     let opened: RecoverySession;
     try {
       opened = await openRecoverySession(words, published);
     } catch (error) {
-      setWordsError(
-        error instanceof RecoverySessionKeyMismatchError
-          ? t("Common:RestoreAccessWrongWords")
-          : t("Common:InvalidRecoveryPhrase"),
-      );
+      if (error instanceof RecoverySessionKeyMismatchError)
+        setWordsError(t("Common:RestoreAccessWrongWords"));
+      else if (error instanceof InvalidRecoverySecretError)
+        setWordsError(t("Common:InvalidRecoveryPhrase"));
+      else toastr.error(error as Error);
       return;
     }
     if (unmounted.current) {
@@ -212,13 +215,16 @@ export const WrapsCheckDialog = ({
         onClose={requestClose}
         displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
+        aria-labelledby={titleId}
         dataTestId="organization_key_wraps_check_dialog"
       >
-        <ModalDialog.Header>{t("Common:OrganizationKeyCheckWraps")}</ModalDialog.Header>
+        <ModalDialog.Header>
+          <span id={titleId}>{t("Common:OrganizationKeyCheckWraps")}</span>
+        </ModalDialog.Header>
         <ModalDialog.Body>
           <div className={styles.dialogBody}>
             {progress ? (
-              <Text as="p" dataTestId="organization_key_wraps_progress">
+              <Text as="p" role="status" dataTestId="organization_key_wraps_progress">
                 {t("Common:OrganizationKeyCheckWrapsProgress", {
                   done: progress.roomsDone,
                   total: progress.roomsTotal,
@@ -292,7 +298,7 @@ export const WrapsCheckDialog = ({
                 scale
                 label={t("Common:CloseButton")}
                 testId="organization_key_wraps_close"
-                onClick={onClose}
+                onClick={requestClose}
               />
             )}
           </div>

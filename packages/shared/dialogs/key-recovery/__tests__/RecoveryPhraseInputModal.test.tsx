@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -132,6 +132,45 @@ describe("RecoveryPhraseInputModal", () => {
     );
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(VALID_PHRASE));
     expect(getPhraseField()).toHaveValue(VALID_PHRASE);
+  });
+
+  it("Confirmed twice", async () => {
+    const user = userEvent.setup();
+    let answer: () => void = () => {};
+    const onSubmit = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    renderModal({ onSubmit });
+
+    await user.click(getPhraseField());
+    await user.paste(VALID_PHRASE);
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(getPhraseField()).toBeDisabled();
+    fireEvent.keyDown(getPhraseField(), { key: "Enter" });
+    await user.click(screen.getByRole("button", { name: "Common:ContinueButton" }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    await act(async () => answer());
+    expect(getPhraseField()).toBeEnabled();
+  });
+
+  it("Cancel after the words of the former key", async () => {
+    const user = userEvent.setup();
+    const { onCancel } = renderModal({ asksBeforeCancel: true });
+
+    await user.click(screen.getAllByRole("button", { name: "Common:CancelButton" })[0]);
+    expect(queryConfirmation()).not.toBeNull();
+    expect(onCancel).not.toHaveBeenCalled();
+
+    await user.click(
+      within(queryConfirmation()!).getByRole("button", { name: "Common:CancelButton" }),
+    );
+    expect(queryConfirmation()).toBeNull();
+    expect(onCancel).not.toHaveBeenCalled();
   });
 
   it("Line break in the recovery phrase", async () => {

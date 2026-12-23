@@ -126,6 +126,7 @@ import {
   type VerifyResult,
 } from "@docspace/shared/services/private-room/recovery-key-verify";
 import { createPasswordHash } from "@docspace/shared/utils/common";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import {
   OrganizationKeyWrapsCheck,
@@ -232,6 +233,24 @@ describe("The files prepared for recovery are checked from the tab", () => {
     await user.click(screen.getByRole("button", { name: "submit words" }));
 
     expect(await screen.findByText("Common:RestoreAccessWrongWords")).toBeInTheDocument();
+    expect(verifyRecoveryWraps).not.toHaveBeenCalled();
+  });
+
+  it("Words not checked", async () => {
+    const user = userEvent.setup();
+    const failure = new Error("network");
+    vi.mocked(openRecoverySession)
+      .mockRejectedValueOnce(new RecoverySessionKeyMismatchError())
+      .mockRejectedValueOnce(failure);
+    renderDialog();
+
+    await user.click(screen.getByRole("button", { name: "submit words" }));
+    expect(await screen.findByText("Common:RestoreAccessWrongWords")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "submit words" }));
+
+    await waitFor(() => expect(toastr.error).toHaveBeenCalledWith(failure));
+    expect(screen.queryByText("Common:RestoreAccessWrongWords")).toBeNull();
+    expect(screen.queryByText("Common:InvalidRecoveryPhrase")).toBeNull();
     expect(verifyRecoveryWraps).not.toHaveBeenCalled();
   });
 
@@ -443,6 +462,31 @@ describe("A dialog of the organization key with something to lose asks before it
     expect(screen.queryByTestId("organization_key_wraps_delete_dialog")).toBeNull();
     expect(confirmation()).toBeUndefined();
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Close button of a result with bad entries", async () => {
+    const onClose = vi.fn();
+    const { user } = await runWith(twoAuthors, { onClose });
+
+    await user.click(screen.getByTestId("organization_key_wraps_close"));
+
+    expect(await screen.findByText("Common:UnsavedChangesDescription")).toBeVisible();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Dialog opened, room done", async () => {
+    vi.mocked(verifyRecoveryWraps).mockImplementation(({ onProgress }) => {
+      onProgress?.({ good: 0, unchecked: 0, bad: [], roomsDone: 1, roomsTotal: 3 });
+      return new Promise(() => {});
+    });
+    const user = userEvent.setup();
+    renderDialog();
+    await user.click(screen.getByRole("button", { name: "submit words" }));
+
+    expect(
+      await screen.findByRole("dialog", { name: "Common:OrganizationKeyCheckWraps" }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("organization_key_wraps_progress")).toHaveAttribute("role", "status");
   });
 
   it("Nothing to lose: a result without bad entries", async () => {

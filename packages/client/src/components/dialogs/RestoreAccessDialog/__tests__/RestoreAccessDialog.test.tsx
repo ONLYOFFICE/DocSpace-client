@@ -163,6 +163,7 @@ describe("The recovery dialog shows the fingerprint of the user's active key bef
     renderDialog();
 
     expect(await screen.findByTestId("restore_access_key")).toHaveTextContent("abcd");
+    expect(screen.getByRole("dialog", { name: /^Common:RestoreAccess/ })).toBeInTheDocument();
     expect(screen.getByText("Common:RestoreAccessKeyText")).toBeInTheDocument();
   });
 
@@ -345,6 +346,19 @@ describe("The words of the organization key are typed once per recovery", () => 
 });
 
 describe("A running recovery shows that the key is in memory and can be stopped", () => {
+  it("Words not checked", async () => {
+    const failure = new Error("network");
+    vi.mocked(openRecoverySession).mockRejectedValue(failure);
+    const actor = userEvent.setup();
+    renderDialog();
+    await tickAndContinue(actor);
+    await actor.click(screen.getByRole("button", { name: "submit words" }));
+
+    await vi.waitFor(() => expect(toastr.error).toHaveBeenCalledWith(failure));
+    expect(screen.getByTestId("words_input")).not.toHaveTextContent("Common:");
+    expect(restoreUserAccess).not.toHaveBeenCalled();
+  });
+
   it("Recovery running", async () => {
     await startRecovery();
     act(() => progress([room(1)]));

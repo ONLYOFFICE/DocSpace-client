@@ -169,6 +169,31 @@ describe("The organization key is created in three steps with the owner's passwo
     expect(toastr.success).toHaveBeenCalledWith("Common:OrganizationKeyCreated");
   });
 
+  it.each(["create", "replace"] as const)("Words not made: %s", async (mode) => {
+    const user = userEvent.setup();
+    const failure = new Error("OperationError");
+    vi.mocked(generateRecoveryKey).mockRejectedValueOnce(failure);
+    const { onClose } = renderPanel(mode);
+    if (mode === "replace") await chooseReason(user);
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(toastr.error).toHaveBeenCalledWith(failure);
+  });
+
+  it("Cancel button while the words are shown", async () => {
+    const user = userEvent.setup();
+    const { onClose } = renderPanel();
+    await shownWords();
+    expect(
+      screen.getByRole("dialog", { name: "Common:OrganizationKeyWordsTitle" }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByTestId("organization_key_cancel"));
+
+    expect(await screen.findByText("Common:UnsavedChangesDescription")).toBeVisible();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it("Wrong word typed back", async () => {
     const user = userEvent.setup();
     renderPanel();

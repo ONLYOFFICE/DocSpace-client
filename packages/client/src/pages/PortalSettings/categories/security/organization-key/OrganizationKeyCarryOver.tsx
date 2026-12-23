@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { TRecoveryKey } from "@docspace/shared/api/files/types";
@@ -79,6 +79,7 @@ export const OrganizationKeyCarryOver = ({
   onClose: () => void;
 }) => {
   const { t } = useTranslation(["Common"]);
+  const titleId = useId();
   const [step, setStep] = useState<"former" | "current" | "run">("former");
   const [wordsError, setWordsError] = useState<string | null>(null);
   const [isChecking, setIsChecking] = useState(false);
@@ -174,6 +175,7 @@ export const OrganizationKeyCarryOver = ({
         }
         error={wordsError}
         isLoading={isChecking}
+        asksBeforeCancel={!isFormer}
         onSubmit={isFormer ? onFormerWords : onCurrentWords}
         onCancel={onClose}
       >
@@ -203,13 +205,16 @@ export const OrganizationKeyCarryOver = ({
         onClose={requestClose}
         displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
+        aria-labelledby={titleId}
         dataTestId="organization_key_carry_dialog"
       >
-        <ModalDialog.Header>{t("Common:OrganizationKeyCarryOver")}</ModalDialog.Header>
+        <ModalDialog.Header>
+          <span id={titleId}>{t("Common:OrganizationKeyCarryOver")}</span>
+        </ModalDialog.Header>
         <ModalDialog.Body>
           <div className={styles.dialogBody}>
             {progress ? (
-              <Text as="p" dataTestId="organization_key_carry_progress">
+              <Text as="p" role="status" dataTestId="organization_key_carry_progress">
                 {t("Common:OrganizationKeyCarryOverProgress", {
                   done: progress.roomsDone,
                   total: progress.roomsTotal,
@@ -274,7 +279,7 @@ export const OrganizationKeyCarryOver = ({
               scale
               label={t("Common:CloseButton")}
               testId="organization_key_carry_close"
-              onClick={onClose}
+              onClick={requestClose}
             />
           )}
         </ModalDialog.Footer>

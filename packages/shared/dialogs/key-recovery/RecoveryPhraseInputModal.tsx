@@ -70,12 +70,15 @@ import styles from "./RecoveryPhraseInputModal.module.scss";
 
 type RecoveryPhraseInputModalProps = {
   visible: boolean;
-  onSubmit: (mnemonic: string) => void;
+  /** The input stays busy until a returned promise settles. */
+  onSubmit: (mnemonic: string) => void | Promise<void>;
   onCancel: () => void;
   error?: string | null;
   isLoading?: boolean;
   title?: string;
   hint?: string;
+  /** More than the typed words is lost on closing: every way out asks first. */
+  asksBeforeCancel?: boolean;
   /** Shown between the hint and the field. */
   children?: React.ReactNode;
 };
@@ -90,6 +93,7 @@ export const RecoveryPhraseInputModal: React.FC<
   isLoading = false,
   title,
   hint,
+  asksBeforeCancel = false,
   children,
 }) => {
   const { t, ready } = useTranslation(["Common"]);
@@ -100,6 +104,7 @@ export const RecoveryPhraseInputModal: React.FC<
   const [phrase, setPhrase] = useState("");
   const [localError, setLocalError] = useState("");
   const [isValidating, setIsValidating] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Spec: private-rooms/key-management, "The secret can be checked in the tab"
   useEffect(() => {
@@ -136,12 +141,19 @@ export const RecoveryPhraseInputModal: React.FC<
         setLocalError(t("Common:InvalidRecoveryPhrase"));
         return;
       }
-      onSubmit(normalized);
     } catch (e) {
       console.error("Recovery phrase validation failed:", e);
       setLocalError(t("Common:InvalidRecoveryPhrase"));
+      return;
     } finally {
       setIsValidating(false);
+    }
+    // Spec: private-rooms/key-management, "Confirmed twice"
+    setIsSubmitting(true);
+    try {
+      await onSubmit(normalized);
+    } finally {
+      setIsSubmitting(false);
     }
   }, [phrase, onSubmit, t]);
 
@@ -153,15 +165,16 @@ export const RecoveryPhraseInputModal: React.FC<
 
   const { requestClose, confirming, confirmation } = useKeyDialogCloseGuard({
     visible,
-    dirty: phrase.trim() !== "",
+    dirty: asksBeforeCancel || phrase.trim() !== "",
     onCancel: handleCancel,
   });
 
-  const isDisabled = phrase.trim().length === 0 || isLoading || isValidating;
+  const isBusy = isLoading || isValidating || isSubmitting;
+  const isDisabled = phrase.trim().length === 0 || isBusy;
 
   useRefocusAfterFailure(
     "recoveryPhraseInput",
-    visible && !isLoading && !isValidating && !!error,
+    visible && !isBusy && !!error,
   );
 
   const handleKeyDown = useMemo(
@@ -225,7 +238,7 @@ export const RecoveryPhraseInputModal: React.FC<
                   autoCapitalize="off"
                   autoComplete="off"
                   heightTextArea="120px"
-                  isDisabled={isLoading || isValidating}
+                  isDisabled={isBusy}
                   hasError={!!error}
                   autoFocus
                   fontSize={13}
@@ -256,15 +269,15 @@ export const RecoveryPhraseInputModal: React.FC<
             size={ButtonSize.normal}
             label={t("Common:ContinueButton")}
             isDisabled={isDisabled}
-            isLoading={isLoading || isValidating}
+            isLoading={isBusy}
           />
           <Button
             scale
             key="CancelButton"
-            onClick={handleCancel}
+            onClick={asksBeforeCancel ? requestClose : handleCancel}
             size={ButtonSize.normal}
             label={t("Common:CancelButton")}
-            isDisabled={isLoading || isValidating}
+            isDisabled={isBusy}
           />
         </ModalDialog.Footer>
       </ModalDialog>

@@ -52,6 +52,7 @@ import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import type { TSelectorItem } from "@onlyoffice/apps-ui-kit/components/selector";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import styles from "./OrganizationKey.module.scss";
@@ -76,7 +77,7 @@ const applyTo = (userIds: string[], change: TListChange) =>
 export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
   const { t } = useTranslation(["Common"]);
   const [admins, setAdmins] = useState<TRecoveryKeyAdmins | null>(null);
-  const [users, setUsers] = useState<Record<string, TUser>>({});
+  const [users, setUsers] = useState<Record<string, TUser | null>>({});
   const [isSelectorVisible, setIsSelectorVisible] = useState(false);
   const [change, setChange] = useState<TListChange | null>(null);
   const [isOverLimit, setIsOverLimit] = useState(false);
@@ -86,7 +87,10 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
     [list.ownerId, ...list.userIds].forEach((id) => {
       getUserById(id)
         .then((user: TUser) => setUsers((known) => ({ ...known, [id]: user })))
-        .catch(() => {});
+        // Spec: private-rooms/key-management, "Profile not read"
+        .catch(() =>
+          setUsers((known) => (known[id] ? known : { ...known, [id]: null })),
+        );
     });
   }, []);
 
@@ -107,6 +111,12 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
   }, [show]);
 
   if (!admins) return null;
+
+  // `null` is a profile that could not be read, `undefined` one still on its way.
+  const personOf = (id: string) =>
+    users[id] === null
+      ? { displayName: t("Common:Unknown"), hasAvatar: false, avatarSmall: "" }
+      : users[id];
 
   const isFull = admins.userIds.length >= RECOVERY_ADMINS_LIMIT;
 
@@ -150,7 +160,7 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
           data-testid="organization_key_admin_owner"
         >
           <PersonCell
-            user={users[admins.ownerId]}
+            user={personOf(admins.ownerId)}
             isLoading
             note={t("Common:OrganizationKeyAdminsOwnerFixed")}
           />
@@ -161,10 +171,15 @@ export const OrganizationKeyAdmins = ({ hasKey }: { hasKey: boolean }) => {
             className={classNames(styles.row, styles.adminRow)}
             data-testid="organization_key_admin"
           >
-            <PersonCell user={users[id]} isLoading />
+            <PersonCell user={personOf(id)} isLoading />
             <ContextMenuButton
               directionX="right"
               directionY="both"
+              title={
+                users[id]
+                  ? `${t("Common:Actions")}: ${Encoder.htmlDecode(users[id].displayName)}`
+                  : t("Common:Actions")
+              }
               testId="organization_key_admin_menu"
               getData={() => [
                 {

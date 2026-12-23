@@ -8,14 +8,16 @@ vi.mock("@onlyoffice/apps-ui-kit/components/context-menu-button", () => ({
   ContextMenuButton: ({
     getData,
     testId,
+    title,
     isDisabled,
   }: {
     getData: () => { key: string; label: string; dataTestId?: string; onClick?: () => void }[];
     testId?: string;
+    title?: string;
     isDisabled?: boolean;
   }) =>
     isDisabled ? null : (
-      <div data-testid={testId}>
+      <div role="group" aria-label={title} data-testid={testId}>
         {getData().map((item) => (
           <button
             key={item.key}
@@ -181,7 +183,11 @@ describe("The tab shows the fingerprint and the recovery administrators", () => 
 
     expect(await screen.findByText("Name of owner")).toBeInTheDocument();
     expect(await screen.findByText("Name of admin-1")).toBeInTheDocument();
+    expect(await screen.findByText("Common:Unknown")).toBeInTheDocument();
     expect(screen.getAllByTestId("organization_key_admin")).toHaveLength(2);
+    // Scenario "Menus of two rows" of private-rooms/key-management
+    expect(screen.getByRole("group", { name: "Common:Actions: Name of admin-1" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Common:Actions" })).toBeInTheDocument();
   });
 
   it("Owner cannot be removed", async () => {

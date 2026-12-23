@@ -29,6 +29,7 @@ vi.mock("@docspace/shared/dialogs/key-recovery", async (io) => {
 
 import { request } from "@docspace/shared/api/client";
 import { checkRecoverySecret } from "@docspace/shared/services/encryption/recovery-key";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import { OrganizationKeyCheck } from "../organization-key/OrganizationKeyCheck";
 
@@ -82,6 +83,20 @@ describe("The secret can be checked in the tab", () => {
     expect(await checkWith("otherKey")).toHaveTextContent(
       "Common:OrganizationKeyCheckOtherKey",
     );
+  });
+
+  it("Words not checked", async () => {
+    const user = userEvent.setup();
+    const failure = new Error("OperationError");
+    const shown = vi.spyOn(toastr, "error").mockImplementation(() => undefined as never);
+    vi.mocked(checkRecoverySecret).mockRejectedValue(failure);
+    renderCheck();
+    await user.click(screen.getByRole("button", { name: "Common:OrganizationKeyCheckSecret" }));
+    await user.click(screen.getByRole("button", { name: "submit words" }));
+
+    await waitFor(() => expect(shown).toHaveBeenCalledWith(failure));
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(request).not.toHaveBeenCalled();
   });
 
   it("Request after a match", async () => {

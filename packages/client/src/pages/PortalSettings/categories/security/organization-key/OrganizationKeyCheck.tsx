@@ -44,6 +44,7 @@ import {
 } from "@docspace/shared/services/encryption/recovery-key";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import styles from "./OrganizationKey.module.scss";
 
@@ -70,7 +71,13 @@ export const OrganizationKeyCheck = ({
   // Spec: private-rooms/key-management, "The secret can be checked in the tab"
   const onSubmit = async (words: string) => {
     setIsOpen(false);
-    const { result: outcome } = await checkRecoverySecret(words, published);
+    let outcome: Awaited<ReturnType<typeof checkRecoverySecret>>["result"];
+    try {
+      ({ result: outcome } = await checkRecoverySecret(words, published));
+    } catch (error) {
+      toastr.error(error as Error);
+      return;
+    }
     setResult(
       outcome === "match"
         ? t("Common:OrganizationKeyCheckMatch")

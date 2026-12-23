@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { addRecoveryRoomMember } from "@docspace/shared/api/privacy";
@@ -112,6 +112,7 @@ export const AddMemberDialog = ({
   chosen?: TPerson | null;
 }) => {
   const { t } = useTranslation(["Common"]);
+  const titleId = useId();
   const [person, setPerson] = useState<TPerson | null>(chosen);
   // FileSecurity.AvailableUserAccesses: no room manager for the user type.
   const roles = useMemo(
@@ -177,8 +178,11 @@ export const AddMemberDialog = ({
       onClose={() => !isSending && onClose()}
       displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
       autoMaxHeight
+      aria-labelledby={titleId}
     >
-      <ModalDialog.Header>{t("Common:OrganizationKeyRoomAddMember")}</ModalDialog.Header>
+      <ModalDialog.Header>
+        <span id={titleId}>{t("Common:OrganizationKeyRoomAddMember")}</span>
+      </ModalDialog.Header>
       <ModalDialog.Body>
         <div className={styles.dialogBody}>
           <Text as="p" dataTestId="organization_key_room_add_text">
@@ -196,6 +200,7 @@ export const AddMemberDialog = ({
               scaledOptions
               displayArrow
               displaySelectedOption
+              ariaLabel={t("Common:Role")}
               dataTestId="organization_key_room_add_role"
             />
           </FieldContainer>

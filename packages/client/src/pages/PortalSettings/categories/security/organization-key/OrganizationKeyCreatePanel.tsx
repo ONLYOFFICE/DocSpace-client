@@ -94,6 +94,7 @@ export const OrganizationKeyCreatePanel = observer(({
   const draft = useRef<RecoveryKeyDraft | null>(null);
   const [words, setWords] = useState<string[]>([]);
   const [step, setStep] = useState<Step>(STEPS[mode][0]);
+  const titleId = useId();
   const passwordId = useId();
   const wordId = useId();
   const [typed, setTyped] = useState<string[]>([]);
@@ -113,7 +114,15 @@ export const OrganizationKeyCreatePanel = observer(({
 
   const alive = useRef(true);
   const makeWords = async () => {
-    const made = await generateRecoveryKey();
+    let made: RecoveryKeyDraft;
+    try {
+      made = await generateRecoveryKey();
+    } catch (error) {
+      if (!alive.current) return;
+      toastr.error(error as Error);
+      onClose();
+      return;
+    }
     if (!alive.current) return;
     draft.current = made;
     setWords(made.words.split(" "));
@@ -218,16 +227,19 @@ export const OrganizationKeyCreatePanel = observer(({
         onClose={requestClose}
         displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
+        aria-labelledby={titleId}
         dataTestId="organization_key_create_panel"
       >
         <ModalDialog.Header>
-          {step === "reason"
-            ? t("Common:OrganizationKeyReplace")
-            : step === "words"
-              ? t("Common:OrganizationKeyWordsTitle")
-              : step === "confirm"
-                ? t("Common:OrganizationKeyConfirmTitle")
-                : t("Common:OrganizationKeyPasswordTitle")}
+          <span id={titleId}>
+            {step === "reason"
+              ? t("Common:OrganizationKeyReplace")
+              : step === "words"
+                ? t("Common:OrganizationKeyWordsTitle")
+                : step === "confirm"
+                  ? t("Common:OrganizationKeyConfirmTitle")
+                  : t("Common:OrganizationKeyPasswordTitle")}
+          </span>
         </ModalDialog.Header>
         <ModalDialog.Body>
           <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
@@ -442,7 +454,7 @@ export const OrganizationKeyCreatePanel = observer(({
             label={t("Common:CancelButton")}
             isDisabled={isLoading}
             testId="organization_key_cancel"
-            onClick={onClose}
+            onClick={requestClose}
           />
         </ModalDialog.Footer>
       </ModalDialog>

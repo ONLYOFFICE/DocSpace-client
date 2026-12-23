@@ -46,11 +46,12 @@ vi.mock("@docspace/shared/dialogs/key-recovery", () => ({
   RecoveryPhraseInputModal: (props: {
     hint: string;
     error?: string | null;
+    asksBeforeCancel?: boolean;
     children?: ReactNode;
     onSubmit: (words: string) => void;
     onCancel: () => void;
   }) => (
-    <div data-testid="words_step">
+    <div data-testid="words_step" data-asks={props.asksBeforeCancel}>
       <p>{props.hint}</p>
       {props.children}
       <button type="button" onClick={() => props.onSubmit("words")}>
@@ -161,8 +162,10 @@ describe("Files are carried over from the tab", () => {
     renderDialog();
     expect(screen.getByText("Common:OrganizationKeyCarryOverFormerWords")).toBeInTheDocument();
     expect(screen.getByTestId("organization_key_carry_fingerprint")).toHaveTextContent("f0f1f2f3");
+    expect(screen.getByTestId("words_step")).toHaveAttribute("data-asks", "false");
 
     await toCurrentWords();
+    expect(screen.getByTestId("words_step")).toHaveAttribute("data-asks", "true");
     expect(openRecoverySession).toHaveBeenCalledWith("words", FORMER);
     expect(carryOverFiles).not.toHaveBeenCalled();
     expect(screen.getByTestId("organization_key_carry_fingerprint")).toHaveTextContent("a1b2c3d4");

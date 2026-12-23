@@ -43,14 +43,16 @@ vi.mock("@onlyoffice/apps-ui-kit/components/context-menu-button", () => ({
   ContextMenuButton: ({
     getData,
     testId,
+    title,
     isDisabled,
   }: {
     getData: () => { key: string; label: string; dataTestId?: string; onClick?: () => void }[];
     testId?: string;
+    title?: string;
     isDisabled?: boolean;
   }) =>
     isDisabled ? null : (
-      <div data-testid={testId}>
+      <div role="group" aria-label={title} data-testid={testId}>
         {getData().map((item) => (
           <button
             key={item.key}
@@ -174,6 +176,22 @@ beforeEach(() => {
     total: 0,
     hasMore: false,
     rooms: [],
+  });
+});
+
+describe("The dialogs of the organization key are named for a screen reader", () => {
+  it("Menus of two rows", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+      total: 2,
+      hasMore: false,
+      rooms: [room(1), room(2)],
+    });
+    renderTab();
+    await rowOf("Room 1");
+
+    expect(
+      screen.getAllByTestId("organization_key_room_menu").map((menu) => menu.getAttribute("aria-label")),
+    ).toEqual(["Common:Actions: Room 1", "Common:Actions: Room 2"]);
   });
 });
 

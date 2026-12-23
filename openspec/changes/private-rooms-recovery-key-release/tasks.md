@@ -84,9 +84,9 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 - [x] 9.1 The SDK reads the files settings again when the server skipped an entry for the key, and starts its pass anew after the key was disabled and enabled. Verify: `UT EncryptionShell.test.tsx`, `UT RecoveryKeyCoverageEffect.test.tsx`
 - [x] 9.2 The check of the prepared files keeps its position in one tab at a time, and the deletion leaves an entry that was stored again since it was found bad. Verify: `UT recovery-key-verify.test.ts` (proven red)
-- [ ] 9.3 The words of the key are taken once per press, and the buttons that close a dialog of the key ask like Escape does. Verify: `UT RecoveryPhraseInputModal.test.tsx`, UT of the folder `organization-key`
-- [ ] 9.4 A dialog of the key says what failed: the words that could not be made or checked, a person whose profile cannot be read. Verify: `UT OrganizationKeyCreatePanel.test.tsx`, `UT organizationKeyCheck.test.tsx`, `UT organizationKeyAdmins.test.tsx`
-- [ ] 9.5 Dialogs, menus, the role and the progress of the tab have names for a screen reader. Verify: UT of the folder `organization-key`, `UT RestoreAccessDialog.test.tsx`
+- [x] 9.3 The words of the key are taken once per press, and the buttons that close a dialog of the key ask like Escape does. Verify: `UT RecoveryPhraseInputModal.test.tsx`, UT of the folder `organization-key`
+- [x] 9.4 A dialog of the key says what failed: the words that could not be made or checked, a person whose profile cannot be read. Verify: `UT OrganizationKeyCreatePanel.test.tsx`, `UT organizationKeyCheck.test.tsx`, `UT organizationKeyAdmins.test.tsx`
+- [x] 9.5 Dialogs, menus, the role and the progress of the tab have names for a screen reader. Verify: UT of the folder `organization-key`, `UT RestoreAccessDialog.test.tsx`
 - [x] 9.6 The editor says what to do with an issued file whose key this device did not confirm. Verify: `UT useFileEncryptionKeys.test.tsx`, `UT Editor.test.tsx`; `texts.mjs`; locales
 - [x] 9.7 The tab reads its lists again at most every five seconds while entries are stored; the pass and the registration compare public keys by their bytes; the test that names who removes an own entry looks at every package. Verify: `UT OrganizationKeyRooms.test.tsx`, `UT recovery-key-coverage.test.ts`, `UT recovery-key.test.ts`, `UT room-file-access-tofu.test.ts`
 - [x] 9.8 The mocks name the server commit they were last compared with, and the closing runs compare it with the server branch. Verify: the command of 5.3 prints nothing

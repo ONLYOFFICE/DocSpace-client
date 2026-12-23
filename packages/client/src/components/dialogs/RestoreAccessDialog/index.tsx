@@ -34,7 +34,7 @@
  */
 
 import { observer } from "mobx-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -46,7 +46,10 @@ import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery"
 import { forgetReplacedKeyFiles } from "@docspace/shared/services/encryption/filename-cache";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
-import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
+import {
+  answerOf,
+  InvalidRecoverySecretError,
+} from "@docspace/shared/services/encryption/recovery-key-errors";
 import { selectUserKey } from "@docspace/shared/services/encryption/select-user-key";
 import {
   openRecoverySession,
@@ -101,6 +104,7 @@ const RestoreAccessDialog = ({
 }) => {
   const { t } = useTranslation(["Common"]);
   const { filesSettingsStore } = useStores();
+  const titleId = useId();
   const [keys, setKeys] = useState<UserKey[] | null>(null);
   const [isKeySetUnreadable, setIsKeySetUnreadable] = useState(false);
   const [listed, setListed] = useState<TRecoveryRoom[]>([]);
@@ -153,15 +157,16 @@ const RestoreAccessDialog = ({
   }, [user.id]);
 
   const onWords = async (words: string) => {
+    setWordsError(null);
     let opened: RecoverySession;
     try {
       opened = await openRecoverySession(words, published);
     } catch (error) {
-      setWordsError(
-        error instanceof RecoverySessionKeyMismatchError
-          ? t("Common:RestoreAccessWrongWords")
-          : t("Common:InvalidRecoveryPhrase"),
-      );
+      if (error instanceof RecoverySessionKeyMismatchError)
+        setWordsError(t("Common:RestoreAccessWrongWords"));
+      else if (error instanceof InvalidRecoverySecretError)
+        setWordsError(t("Common:InvalidRecoveryPhrase"));
+      else toastr.error(error as Error);
       return;
     }
     if (unmounted.current) {
@@ -242,8 +247,11 @@ const RestoreAccessDialog = ({
         onClose={requestClose}
         displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
+        aria-labelledby={titleId}
       >
-        <ModalDialog.Header>{title}</ModalDialog.Header>
+        <ModalDialog.Header>
+          <span id={titleId}>{title}</span>
+        </ModalDialog.Header>
         <ModalDialog.Body>
           {isKeySetUnreadable ? (
             <Text as="p">{t("Common:RestoreAccessKeySetUnreadable", { userName: user.displayName })}</Text>
@@ -292,7 +300,7 @@ const RestoreAccessDialog = ({
           ) : null}
           {step === "run" ? (
             <>
-              <Text as="p" dataTestId="restore_access_progress">
+              <Text as="p" role="status" dataTestId="restore_access_progress">
                 {t("Common:RestoreAccessProgress", { done: returned, total })}
               </Text>
               {inMemory ? (

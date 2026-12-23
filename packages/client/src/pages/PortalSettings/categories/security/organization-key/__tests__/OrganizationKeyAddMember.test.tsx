@@ -227,6 +227,8 @@ const renderDialog = () =>
 
 const choose = async (actor: ReturnType<typeof userEvent.setup>) => {
   await actor.click(screen.getByRole("button", { name: "pick Bob" }));
+  // Scenario "Dialog opened" of private-rooms/key-management
+  await screen.findByRole("dialog", { name: "Common:OrganizationKeyRoomAddMember" });
 };
 
 const addAndReachWords = async (actor: ReturnType<typeof userEvent.setup>) => {

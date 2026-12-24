@@ -180,7 +180,7 @@ const useEditorEvents = ({
           instanceId: reference.referenceData
             ? reference.referenceData.instanceId
             : "",
-          fileId: fileInfo?.id,
+          sourceFileId: fileInfo?.id,
           path: reference.path || "",
         };
 

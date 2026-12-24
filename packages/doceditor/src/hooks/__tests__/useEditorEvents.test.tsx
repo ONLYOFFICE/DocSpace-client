@@ -107,6 +107,7 @@ vi.mock("@/utils/aiProxy", () => ({
 }));
 
 import {
+  getReferenceData,
   manageFormFilling,
   markAsFavorite,
   removeFromFavorite,
@@ -264,6 +265,25 @@ describe("useEditorEvents", () => {
         7,
         FormFillingManageAction.Start,
       );
+    });
+  });
+
+  describe("onSDKRequestOpen", () => {
+    it("Link to a source file by its path: the open file is sent as the source", async () => {
+      render({ fileInfo: fileInfo(false) });
+
+      await act(async () => {
+        await events.onSDKRequestOpen({
+          data: { path: "Source.xlsx", windowName: "source" },
+        });
+      });
+
+      expect(getReferenceData).toHaveBeenCalledWith({
+        fileKey: "",
+        instanceId: "",
+        sourceFileId: 7,
+        path: "Source.xlsx",
+      });
     });
   });
 

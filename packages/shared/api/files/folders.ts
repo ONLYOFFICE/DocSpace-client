@@ -33,9 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import {
+  FileEntryType,
+  FilesApi,
+  FilterType,
+  FoldersApi,
+  RoomsApi,
+} from "@onlyoffice/docspace-api-sdk";
 
 import { FolderType, RoomsType } from "../../enums";
 import {
@@ -43,10 +47,10 @@ import {
   decodeDisplayName,
   getFolderClassNameByType,
   sortInDisplayOrder,
-  toUrlParams,
 } from "../../utils/common";
 import { request } from "../client";
 import type { TNewFiles } from "../rooms/types";
+import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import FilesFilter from "./filter";
 import type {
   TDocumentBuilderTask,
@@ -58,38 +62,29 @@ import type {
   TOperation,
 } from "./types";
 
-export async function getFolderInfo(
+const filesApi = createSdkApi(FilesApi);
+const foldersApi = createSdkApi(FoldersApi);
+const roomsApi = createSdkApi(RoomsApi);
+
+const getShareOptions = (share?: string) =>
+  share ? { headers: { "Request-Token": share } } : {};
+
+export function getFolderInfo(
   folderId: number | string,
   skipRedirect = false,
   share?: string,
   signal?: AbortSignal,
 ) {
-  const headers = share
-    ? {
-        "Request-Token": share,
-      }
-    : undefined;
-
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/folder/${folderId}`,
-    headers,
-    signal,
-  };
-
-  const res = (await request(options, skipRedirect)) as TFolder;
-
-  return res;
+  return call<TFolder>(
+    foldersApi.getFolderInfo(
+      { folderId },
+      sdkOptions({ ...getShareOptions(share), skipRedirect, signal }),
+    ),
+  );
 }
 
-export async function getFolderPath(folderId: number) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/folder/${folderId}/path`,
-  };
-
-  const res = (await request(options)) as TGetFolderPath;
-  return res;
+export function getFolderPath(folderId: number | string) {
+  return call<TGetFolderPath>(foldersApi.getFolderPath({ folderId }));
 }
 
 export async function getFolder(
@@ -98,35 +93,19 @@ export async function getFolder(
   signal?: AbortSignal,
   share?: string,
 ) {
-  let params = folderIdParam;
-  let folderId = folderIdParam;
+  const folderId =
+    typeof folderIdParam === "string"
+      ? folderIdParam.replace(/\\\\/g, "\\")
+      : folderIdParam;
 
-  if (folderId && typeof folderId === "string") {
-    folderId = encodeURIComponent(folderId.replace(/\\\\/g, "\\"));
-  }
+  if (filter) checkFilterInstance(filter, FilesFilter);
 
-  if (filter) {
-    checkFilterInstance(filter, FilesFilter);
-
-    params = `${folderId}?${filter.toApiUrlParams()}`;
-  }
-
-  const headers = share
-    ? {
-        "Request-Token": share,
-      }
-    : undefined;
-
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/${params}`,
-    signal,
-    headers,
-  };
-
-  const skipRedirect = true;
-
-  const res = (await request(options, skipRedirect)) as TGetFolder;
+  const res = await call<TGetFolder>(
+    foldersApi.getFolderByFolderId(
+      { ...filter?.toApiParams(), folderId },
+      sdkOptions({ ...getShareOptions(share), skipRedirect: true, signal }),
+    ),
+  );
 
   res.files = decodeDisplayName(res.files);
   res.folders = decodeDisplayName(res.folders);
@@ -138,10 +117,9 @@ export async function getFolder(
 }
 
 export async function getFoldersTree() {
-  const res = (await request({
-    method: "get",
-    url: "/files/@root?filterType=2&count=1",
-  })) as TGetFolder[];
+  const res = await call<TGetFolder[]>(
+    foldersApi.getRootFolders({ filterType: FilterType.FoldersOnly, count: 1 }),
+  );
 
   const folders = sortInDisplayOrder(res);
 
@@ -201,10 +179,7 @@ export async function getFoldersTree() {
 }
 
 export async function getPersonalFolderTree() {
-  const res = (await request({
-    method: "get",
-    url: "/files/@my",
-  })) as TGetFolder;
+  const res = await call<TGetFolder>(foldersApi.getMyFolder());
 
   return [
     {
@@ -243,155 +218,98 @@ export async function getCommonFoldersTree() {
   ];
 }
 
-export async function getFavoritesFolderList() {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/@favorites`,
-  };
-
-  const res = (await request(options)) as TGetFolder;
-
-  return res;
+export function getFavoritesFolderList() {
+  return call<TGetFolder>(foldersApi.getFavoritesFolder());
 }
 
-export async function getTrashFolderList() {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/@trash`,
-  };
-
-  const res = (await request(options)) as TGetFolder;
-
-  return res;
+export function getTrashFolderList() {
+  return call<TGetFolder>(foldersApi.getTrashFolder());
 }
 
-export async function createFolder(
-  parentFolderId: number | string,
-  title: string,
-) {
-  const data = { title };
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `/files/folder/${parentFolderId}`,
-    data,
-  };
-
-  const res = (await request(options)) as TFolder;
-
-  return res;
+export function createFolder(parentFolderId: number | string, title: string) {
+  return call<TFolder>(
+    foldersApi.createFolder({
+      folderId: parentFolderId,
+      createFolderRequest: { title },
+    }),
+  );
 }
 
-export async function renameFolder(folderId: number, title: string) {
-  const data = { title };
-  const options: AxiosRequestConfig = {
-    method: "put",
-    url: `/files/folder/${folderId}`,
-    data,
-  };
-
-  const res = (await request(options)) as TFolder;
-
-  return res;
+export function renameFolder(folderId: number | string, title: string) {
+  return call<TFolder>(
+    foldersApi.renameFolder({ folderId, createFolderRequest: { title } }),
+  );
 }
 
-export async function deleteFolder(
+export function deleteFolder(
   folderId: number,
   deleteAfter: boolean,
   immediately: boolean,
-  returnSingleOperation: boolean = true,
 ) {
-  const data = { deleteAfter, immediately, returnSingleOperation };
-  const options: AxiosRequestConfig = {
-    method: "delete",
-    url: `/files/folder/${folderId}`,
-    data,
-  };
-
-  const res = (await request(options)) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    foldersApi.deleteFolder({
+      folderId,
+      deleteFolderRequest: { deleteAfter, immediately },
+    }),
+  );
 }
 
-export async function getSubfolders(folderId: number) {
-  const res = (await request({
-    method: "get",
-    url: `files/${folderId}/subfolders`,
-  })) as TFolder[];
-
-  return res;
+export function getSubfolders(folderId: number | string) {
+  return call<TFolder[]>(foldersApi.getFolders({ folderId }));
 }
 
-export async function getNewFiles(folderId: number | string) {
-  const res = (await request({
-    method: "get",
-    url: `/files/${folderId}/news`,
-  })) as TNewFiles[];
-
-  return res;
+export function getNewFiles(folderId: number | string) {
+  return call<TNewFiles[]>(foldersApi.getNewFolderItems({ folderId }));
 }
 
-export async function getNewFolderFiles(folderId: number | string) {
-  const res = (await request({
-    method: "get",
-    url: `/files/rooms/${folderId}/news`,
-  })) as TNewFiles[];
-
-  return res;
+export function getNewFolderFiles(folderId: number | string) {
+  return call<TNewFiles[]>(roomsApi.getNewRoomItems({ id: folderId }));
 }
 
-export async function startFolderLogReport(
+export function startFolderLogReport(
   folderId: number | string,
   dateRange?: TFolderLogReportDateRange,
 ) {
-  const params = dateRange ? `?${toUrlParams(dateRange, false)}` : "";
-
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `/files/folder/${folderId}/log/report${params}`,
-  };
-
-  const res = (await request(options)) as TDocumentBuilderTask;
-
-  return res;
+  return call<TDocumentBuilderTask>(
+    foldersApi.createReportFolderHistory({
+      folderId: Number(folderId),
+      ...dateRange,
+    }),
+  );
 }
 
-export async function getFolderLogReportStatus(folderId: number | string) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/folder/${folderId}/log/report`,
-  };
-
-  const res = (await request(options)) as TDocumentBuilderTask | null;
-
-  return res;
+export function getFolderLogReportStatus(folderId: number | string) {
+  return call<TDocumentBuilderTask | null>(
+    foldersApi.getReportFolderHistory({ folderId: Number(folderId) }),
+  );
 }
 
-export async function changeIndex(items: TIndexItems[]) {
-  return request({
-    method: "put",
-    url: "files/order",
-    data: { items },
-  });
-}
-
-export async function reorderIndex(id: number) {
-  return request({
-    method: "put",
-    url: `/files/rooms/${id}/reorder`,
-  });
-}
-
-// TODO: Need update res type
-export function checkIsFileExist(folderId: number, filesTitle: string[]) {
-  const skipRedirect = true;
-  return request(
-    {
-      method: "post",
-      url: `files/${folderId}/upload/check`,
-      data: {
-        filesTitle,
+export function changeIndex(items: TIndexItems[]) {
+  return call(
+    filesApi.setFilesOrder({
+      ordersRequestDto: {
+        items: items.map(({ order, entryType, entryId }) => ({
+          order: Number(order),
+          entryType: requireEnum(FileEntryType, entryType),
+          entryId,
+        })),
       },
-    },
-    skipRedirect,
+    }),
+  );
+}
+
+export function reorderIndex(id: number | string) {
+  return call(roomsApi.reorderRoom({ id }));
+}
+
+export function checkIsFileExist(
+  folderId: number | string,
+  filesTitle: string[],
+) {
+  return call<string[]>(
+    foldersApi.checkUpload(
+      { folderId, checkUploadRequest: { filesTitle } },
+      sdkOptions({ skipRedirect: true }),
+    ),
   );
 }

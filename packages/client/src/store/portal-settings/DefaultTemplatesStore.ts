@@ -111,7 +111,7 @@ class DefaultTemplatesStore {
     }
   };
 
-  setTemplate = async (selectedFile: number | null, fileExtension: string) => {
+  setTemplate = async (selectedFile: number, fileExtension: string) => {
     try {
       const res = await setDefaultTemplates(selectedFile, fileExtension);
       this.formTemplatesArray(res);

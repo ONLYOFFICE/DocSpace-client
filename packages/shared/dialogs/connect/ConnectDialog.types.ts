@@ -86,7 +86,7 @@ export interface ConnectDialogProps {
     providerKey: string,
     providerId: string,
     isRoomsStorage: boolean,
-  ) => Promise<void>;
+  ) => Promise<unknown>;
   openConnectWindow: (
     serviceName: string,
     modal: Nullable<Window>,

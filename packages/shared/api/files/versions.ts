@@ -33,131 +33,96 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import { FilesApi, OperationsApi } from "@onlyoffice/docspace-api-sdk";
 import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
-import { request } from "../client";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import type { TEditDiff, TEditHistory, TOperation } from "./types";
 
-export async function getFileVersionInfo(
+const filesApi = createSdkApi(FilesApi);
+const operationsApi = createSdkApi(OperationsApi);
+
+export function getFileVersionInfo(
   /** Callers pass both numeric and string ids (e.g. `${item.id}`); the id is
    * only interpolated into the URL. */
   fileId: number | string,
   shareKey?: string,
 ) {
-  const res = (await request({
-    method: "get",
-    url: `/files/file/${fileId}/history`,
-    params: { share: shareKey },
-  })) as TFile[];
-  return res;
+  return call<TFile[]>(
+    filesApi.getFileVersionInfo(
+      { fileId },
+      sdkOptions({ params: { share: shareKey } }),
+    ),
+  );
 }
 
-// TODO: Need update res type
 export function finalizeVersion(
-  fileId: number,
+  fileId: number | string,
   version: number,
   continueVersion: boolean,
 ) {
-  const data = { fileId, version, continueVersion };
-  return request({
-    method: "put",
-    url: `/files/file/${fileId}/history`,
-    data,
-  });
+  return call<TFile[]>(
+    filesApi.changeVersionHistory({
+      fileId,
+      changeHistoryRequest: { version, continueVersion },
+    }),
+  );
 }
 
-// TODO: Need update res type
 export function markAsVersion(
-  fileId: number,
+  fileId: number | string,
   continueVersion: boolean,
   version: number,
 ) {
-  const data = { continueVersion, version };
-  return request({ method: "put", url: `/files/file/${fileId}/history`, data });
+  return finalizeVersion(fileId, version, continueVersion);
 }
 
-export async function versionEditComment(
-  fileId: number,
+export function versionEditComment(
+  fileId: number | string,
   comment: string,
   version: number,
 ) {
-  const data = { comment, version };
-
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}/comment`,
-    data,
-  })) as string;
-  return res;
+  return call<string>(
+    operationsApi.updateFileComment({
+      fileId,
+      updateCommentRequest: { comment, version },
+    }),
+  );
 }
 
-export async function versionRestore(fileId: number, lastversion: number) {
-  const data = { lastversion };
-
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}`,
-    data,
-  })) as TFile;
-
-  return res;
+export function versionRestore(fileId: number | string, lastVersion: number) {
+  return call<TFile>(
+    filesApi.updateFile({ fileId, updateFileRequest: { lastVersion } }),
+  );
 }
 
-export async function getEditHistory(
-  fileId: number,
-  doc: null | string | number,
+export function getEditHistory(
+  fileId: number | string,
+  _doc: null | string | number,
 ) {
-  const res = (await request({
-    method: "get",
-    url: `files/file/${fileId}/edit/history?doc=${doc}`,
-  })) as TEditHistory[];
-
-  return res;
+  return call<TEditHistory[]>(filesApi.getEditHistory({ fileId }));
 }
 
-export async function getEditDiff(
-  fileId: number,
+export function getEditDiff(
+  fileId: number | string,
   version: number,
-  doc: null | number | string,
+  _doc: null | number | string,
 ) {
-  const res = (await request({
-    method: "get",
-    url: `files/file/${fileId}/edit/diff?version=${version}&doc=${doc}`,
-  })) as TEditDiff;
-
-  return res;
+  return call<TEditDiff>(filesApi.getEditDiffUrl({ fileId, version }));
 }
 
-export async function restoreDocumentsVersion(
-  fileId: number,
+export function restoreDocumentsVersion(
+  fileId: number | string,
   version: number,
-  doc: null | number | string,
+  _doc: null | number | string,
 ) {
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `files/file/${fileId}/restoreversion?version=${version}&doc=${doc}`,
-  };
-
-  const res = (await request(options)) as TEditHistory[];
-
-  return res;
+  return call<TEditHistory[]>(filesApi.restoreFileVersion({ fileId, version }));
 }
 
-export async function deleteVersionFile(
-  fileId: number,
-  versions: number[],
-  returnSingleOperation: boolean = true,
-) {
-  const data = { fileId, versions };
-  const res = (await request({
-    method: "put",
-    url: "/files/fileops/deleteversion",
-    data,
-    returnSingleOperation,
-  })) as TOperation[];
-
-  return res;
+export function deleteVersionFile(fileId: number, versions: number[]) {
+  return call<TOperation[]>(
+    operationsApi.deleteFileVersions({
+      deleteVersionBatchRequestDto: { fileId, versions },
+    }),
+  );
 }

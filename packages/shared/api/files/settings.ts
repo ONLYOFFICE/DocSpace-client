@@ -33,12 +33,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import { FilesSettingsApi, FoldersApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { DeepLinkType } from "../../enums";
+import type { Nullable } from "../../types";
 import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type {
   TDefaultTemplate,
   TDocServiceLocation,
@@ -46,152 +46,109 @@ import type {
   TFilesUsedSpace,
 } from "./types";
 
-export async function getSettingsFiles(headers = null) {
-  const options: AxiosRequestConfig = { method: "get", url: `/files/settings` };
+type TDefaultTemplates = { items: TDefaultTemplate[] };
 
-  if (headers) options.headers = headers;
+const filesSettingsApi = createSdkApi(FilesSettingsApi);
+const foldersApi = createSdkApi(FoldersApi);
 
-  const res = (await request(options)) as TFilesSettings;
-
-  return res;
+export async function getSettingsFiles(
+  headers: Nullable<Record<string, string>> = null,
+) {
+  return call<TFilesSettings>(
+    filesSettingsApi.getFilesSettings(headers ? { headers } : {}),
+  );
 }
 
 export async function updateIfExist(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/updateifexist",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.updateFileIfExist({ settingsRequestDto: { set: val } }),
+  );
 }
 
 export async function storeOriginal(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/storeoriginal",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.storeOriginal({ settingsRequestDto: { set: val } }),
+  );
 }
 
 export async function changeDeleteConfirm(val: boolean) {
-  const data = { set: val };
-  const res = await request({
-    method: "put",
-    url: "files/changedeleteconfrim",
-    data,
-  });
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.changeDeleteConfirm({ settingsRequestDto: { set: val } }),
+  );
 }
 
 export async function changeKeepNewFileName(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/keepnewfilename",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.keepNewFileName({ settingsRequestDto: { set: val } }),
+  );
 }
 
 export async function enableDisplayFileExtension(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/displayfileextension",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.displayFileExtension({
+      settingsRequestDto: { set: val },
+    }),
+  );
 }
 
 export async function changeShowQuickActions(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/showquickactions",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.showQuickActions({ settingsRequestDto: { set: val } }),
+  );
 }
 
 export async function changeDeepLinkHandlingMode(handlingMode: DeepLinkType) {
-  const res = (await request({
-    method: "put",
-    url: "files/deepLinkHandlingMode",
-    data: { handlingMode },
-  })) as DeepLinkType;
-
-  return res;
+  return call<DeepLinkType>(
+    filesSettingsApi.setDeepLinkHandlingMode({
+      setDeepLinkHandlingModeRequestDto: { handlingMode },
+    }),
+  );
 }
 
 export async function changeOpenEditorInSameTab(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/settings/openeditorinsametab",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.setOpenEditorInSameTab({
+      settingsRequestDto: { set: val },
+    }),
+  );
 }
 
 export async function changeHideConfirmCancelOperation(val: boolean) {
-  const data = { set: val };
-  const res = (await request({
-    method: "put",
-    url: "files/hideconfirmcanceloperation",
-    data,
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.hideConfirmCancelOperation({
+      settingsRequestDto: { set: val },
+    }),
+  );
 }
 
 export async function hideConfirmConvert(save: boolean) {
-  const res = (await request({
-    method: "put",
-    url: "/files/hideconfirmconvert",
-    data: { save },
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.hideConfirmConvert({
+      hideConfirmConvertRequestDto: { save },
+    }),
+  );
 }
 
 export async function setFavoritesSetting(set: boolean) {
-  const res = (await request({
+  const res = await request<boolean>({
     method: "put",
     url: "/files/settings/favorites",
     data: { set },
-  })) as boolean;
+  });
 
-  return res;
+  return res!;
 }
 
 export async function setRecentSetting(set: boolean) {
-  const res = (await request({
-    method: "put",
-    url: "/files/displayRecent",
-    data: { set },
-  })) as boolean;
-
-  return res;
+  return call<boolean>(
+    filesSettingsApi.displayRecent({ displayRequestDto: { set } }),
+  );
 }
 
 export async function setOrganizeGrouping(set: boolean) {
-  const res = await request({
-    method: "put",
-    url: "/files/settings/organizegrouping",
-    data: { set },
-  });
-
-  return res as boolean;
+  return call<boolean>(
+    filesSettingsApi.setOrganizeRoomsGrouping({ settingsRequestDto: { set } }),
+  );
 }
 
 export type TAccessControlSettings = Pick<
@@ -206,13 +163,11 @@ export type TAccessControlSettings = Pick<
 export async function setAccessControlSettings(
   settings: TAccessControlSettings,
 ) {
-  const res = (await request({
-    method: "put",
-    url: "/files/settings/externalsharingsettings",
-    data: settings,
-  })) as TAccessControlSettings;
-
-  return res;
+  return call<TAccessControlSettings>(
+    filesSettingsApi.changeExternalSharingSettings({
+      externalSharingSettingsRequestDto: settings,
+    }),
+  );
 }
 
 /**
@@ -221,31 +176,25 @@ export async function setAccessControlSettings(
  * stored value.
  */
 export async function setPrivateRoomLinks(set: boolean) {
-  return (await request({
+  const res = await request<boolean>({
     method: "put",
     url: "/files/settings/external/encrypted",
     data: { set },
-  })) as boolean;
+  });
+
+  return res!;
 }
 
 export async function getDocumentServiceLocation(
-  version?: number | string,
+  version?: Nullable<boolean>,
   signal?: AbortSignal,
 ) {
-  const params: { version?: string | number } = {};
-
-  if (version !== undefined) {
-    params.version = version;
-  }
-
-  const res = (await request({
-    method: "get",
-    url: `/files/docservice`,
-    params,
-    signal,
-  })) as TDocServiceLocation;
-
-  return res;
+  return call<TDocServiceLocation>(
+    filesSettingsApi.getDocServiceUrl(
+      { version: version ?? undefined },
+      { signal },
+    ),
+  );
 }
 
 export async function changeDocumentServiceLocation(
@@ -256,84 +205,62 @@ export async function changeDocumentServiceLocation(
   portalUrl: string | null,
   sslVerification: boolean,
 ) {
-  const res = (await request({
-    method: "put",
-    url: `files/docservice`,
-    data: {
-      DocServiceUrl: docServiceUrl,
-      DocServiceUrlInternal: internalUrl,
-      DocServiceUrlPortal: portalUrl,
-      DocServiceSignatureSecret: secretKey,
-      DocServiceSignatureHeader: authHeader,
-      DocServiceSslVerification: sslVerification,
-    },
-  })) as TDocServiceLocation;
-
-  return res;
+  return call<TDocServiceLocation>(
+    filesSettingsApi.checkDocServiceUrl({
+      checkDocServiceUrlRequestDto: {
+        docServiceUrl,
+        docServiceUrlInternal: internalUrl,
+        docServiceUrlPortal: portalUrl,
+        docServiceSignatureSecret: secretKey,
+        docServiceSignatureHeader: authHeader,
+        docServiceSslVerification: sslVerification,
+      },
+    }),
+  );
 }
 
 export async function getFilesUsedSpace(signal?: AbortSignal) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/filesusedspace`,
-    signal,
-  };
-
-  const res = (await request(options)) as TFilesUsedSpace;
-
-  return res;
+  return call<TFilesUsedSpace>(foldersApi.getFilesUsedSpace({ signal }));
 }
 
 export async function getDefaultTemplates() {
-  const res = await request({
-    method: "get",
-    url: "/files/settings/defaulttemplate",
-  });
+  const { items } = await call<TDefaultTemplates>(
+    filesSettingsApi.getDefaultTemplates(),
+  );
 
-  return res.items as TDefaultTemplate[];
+  return items;
 }
 
 export async function setDefaultTemplates(
-  selectedFile: number | null,
+  selectedFile: number | string,
   fileExtension: string,
 ) {
-  const res = await request({
-    method: "put",
-    url: "/files/settings/defaulttemplate",
-    data: {
-      selectedFile,
-      fileExtension,
-    },
-  });
+  const { items } = await call<TDefaultTemplates>(
+    filesSettingsApi.setDefaultTemplate({
+      defaultTemplateSettingsRequestDto: { selectedFile, fileExtension },
+    }),
+  );
 
-  return res.items as TDefaultTemplate[];
+  return items;
 }
 
 export async function resetDefaultTemplates(fileExtension: string) {
-  const res = await request({
-    method: "delete",
-    url: "/files/settings/defaulttemplate",
-    data: {
-      fileExtension,
-    },
-  });
+  const { items } = await call<TDefaultTemplates>(
+    filesSettingsApi.resetDefaultTemplate({
+      defaultTemplateSettingsResetRequestDto: { fileExtension },
+    }),
+  );
 
-  return res.items as TDefaultTemplate[];
+  return items;
 }
 
 export async function uploadTemplateFromDevice(
   file: File,
   fileExtension: string,
 ) {
-  const formData = new FormData();
-  formData.append("File", file);
-  const res = await request({
-    method: "post",
-    url: `/files/settings/defaulttemplate?FileExtension=${encodeURIComponent(fileExtension)}`,
-    data: formData,
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-  });
-  return res.items as TDefaultTemplate[];
+  const { items } = await call<TDefaultTemplates>(
+    filesSettingsApi.uploadDefaultTemplate({ fileExtension, file }),
+  );
+
+  return items;
 }

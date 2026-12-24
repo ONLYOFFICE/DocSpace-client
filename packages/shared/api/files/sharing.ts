@@ -33,15 +33,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
 import type { DateTime } from "luxon";
+import {
+  FilesApi,
+  FoldersApi,
+  SharingApi,
+  type ActionLinkRequest,
+  type FileLinkRequest,
+  type FolderLinkRequest,
+} from "@onlyoffice/docspace-api-sdk";
 
 import { SHARED_MEMBERS_COUNT } from "../../constants";
-import { ShareAccessRights } from "../../enums";
-import { request } from "../client";
+import type { ShareAccessRights } from "../../enums";
 import type { RoomMember, TGetRoomMembers } from "../rooms/types";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import type {
   TFileLink,
   TFolder,
@@ -50,80 +55,80 @@ import type {
   TSharedUsers,
 } from "./types";
 
-export async function setFileOwner(userId: string, folderIds: number[]) {
-  const data = { userId, folderIds };
+type TLinkDate = DateTime | string | null;
 
-  const skipRedirect = true;
+const filesApi = createSdkApi(FilesApi);
+const foldersApi = createSdkApi(FoldersApi);
+const sharingApi = createSdkApi(SharingApi);
 
-  const res = (await request(
-    {
-      method: "post",
-      url: "/files/owner",
-      data,
-    },
-    skipRedirect,
-  )) as TFolder[];
+const setFileLink = (
+  id: number | string,
+  link: FileLinkRequest,
+  rest: object,
+) =>
+  call<TFileLink>(
+    filesApi.setFileExternalLink({
+      id,
+      fileLinkRequest: { ...link, ...rest },
+    }),
+  );
 
-  return res;
+const setFolderLink = (
+  id: number | string,
+  link: FolderLinkRequest,
+  rest: object,
+) =>
+  call<TFileLink>(
+    foldersApi.setFolderPrimaryExternalLink({
+      id,
+      folderLinkRequest: { ...link, ...rest },
+    }),
+  );
+
+export async function setFileOwner(
+  userId: string,
+  folderIds: Array<number | string>,
+) {
+  return call<TFolder[]>(
+    sharingApi.changeFileOwner(
+      { changeOwnerRequestDto: { userId, folderIds } },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
 }
 
-export async function getSharedUsers(fileId: number) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/file/${fileId}/sharedusers`,
-  };
-
-  const res = (await request(options)) as TSharedUsers[];
-
-  return res;
+export async function getSharedUsers(fileId: number | string) {
+  return call<TSharedUsers[]>(sharingApi.getSharedUsers({ fileId }));
 }
 
-export async function getProtectUsers(fileId: number) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/file/${fileId}/protectusers`,
-  };
-
-  const res = (await request(options)) as TSharedUsers[];
-
-  return res;
+export async function getProtectUsers(fileId: number | string) {
+  return call<TSharedUsers[]>(filesApi.getProtectedFileUsers({ fileId }));
 }
 
 export async function sendEditorNotify(
   fileId: number | string,
-  actionLink: string,
+  actionLink: ActionLinkRequest | string,
   emails: string[],
   message: string,
 ) {
-  const res = (await request({
-    method: "post",
-    url: `files/file/${fileId}/sendeditornotify`,
-    data: {
-      actionLink,
-      emails,
-      message,
-    },
-  })) as TSendEditorNotify;
+  const link: object = { actionLink };
 
-  return res;
+  return call<TSendEditorNotify>(
+    sharingApi.sendEditorNotify({
+      fileId,
+      mentionMessageRequest: { ...link, emails, message },
+    }),
+  );
 }
 
-export async function getFileLink(fileId: number) {
-  const res = (await request({
-    method: "get",
-    url: `/files/file/${fileId}/link`,
-  })) as TFileLink;
-
-  return res;
+export async function getFileLink(fileId: number | string) {
+  return call<TFileLink>(filesApi.getFilePrimaryExternalLink({ id: fileId }));
 }
 
-export async function getFolderLink(fileId: number) {
-  const res = (await request({
-    method: "get",
-    url: `/files/folder/${fileId}/link`,
-  })) as TFileLink;
-
-  return res;
+export async function getFolderLink(folderId: number | string) {
+  return call<TFileLink>(
+    foldersApi.getFolderPrimaryExternalLink({ id: folderId }),
+  );
 }
 
 export async function getExternalLinks(
@@ -132,144 +137,98 @@ export async function getExternalLinks(
   count = 50,
   signal?: AbortSignal,
 ) {
-  const linkParams = `?startIndex=${startIndex}&count=${count}`;
-
-  const res = (await request({
-    method: "get",
-    url: `files/file/${fileId}/links${linkParams}`,
-    signal,
-  })) as { items: TFileLink[] };
-
-  return res;
+  return call<{ items: TFileLink[] }>(
+    filesApi.getFileLinks({ id: fileId, count, startIndex }, { signal }),
+  );
 }
 
 export async function getExternalFolderLinks(
-  fileId: number | string,
-  startIndex = 0,
-  count = 50,
+  folderId: number | string,
+  _startIndex?: number,
+  _count?: number,
   signal?: AbortSignal,
 ) {
-  const linkParams = `?startIndex=${startIndex}&count=${count}`;
+  const items = await call<TFileLink[]>(
+    foldersApi.getFolderLinks({ id: folderId }, { signal }),
+  );
 
-  const res = await request<TFileLink[]>({
-    method: "get",
-    url: `files/folder/${fileId}/links${linkParams}`,
-    signal,
-  });
-
-  return { items: res! };
+  return { items };
 }
 
-export async function getPrimaryLink(fileId: number) {
-  const res = (await request({
-    method: "get",
-    url: `files/file/${fileId}/link`,
-  })) as TFileLink;
-
-  return res;
+export async function getPrimaryLink(fileId: number | string) {
+  return getFileLink(fileId);
 }
 
 export async function getPrimaryLinkIfNotExistCreate(
   fileId: number | string,
   access: ShareAccessRights,
   internal: boolean,
-  expirationDate: DateTime | string | null,
+  expirationDate: TLinkDate,
 ) {
-  const res = (await request(
-    {
-      method: "post",
-      url: `/files/file/${fileId}/link`,
-      data: { access, internal, expirationDate },
-    },
-    true,
-  )) as TFileLink;
+  const rest: object = { expirationDate };
 
-  return res;
+  return call<TFileLink>(
+    filesApi.createFilePrimaryExternalLink(
+      { id: fileId, fileLinkRequest: { access, internal, ...rest } },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
 }
 
 export async function getOrCreatePrimaryFolderLink(
   folderId: number | string,
   access?: ShareAccessRights,
   internal?: boolean,
-  expirationDate?: DateTime | string | null,
+  expirationDate?: TLinkDate,
 ) {
-  const res = (await request(
-    {
-      method: "post",
-      url: `/files/folder/${folderId}/link`,
-      data: { access, internal, expirationDate },
-    },
-    true,
-  )) as TFileLink;
+  const rest: object = { expirationDate };
 
-  return res;
+  return call<TFileLink>(
+    foldersApi.createFolderPrimaryExternalLink(
+      { id: folderId, folderLinkRequest: { access, internal, ...rest } },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
 }
 
-export async function getPrimaryFolderLink(fileId: number | string) {
-  const res = (await request({
-    method: "get",
-    url: `/files/folder/${fileId}/link`,
-  })) as TFileLink;
-
-  return res;
+export async function getPrimaryFolderLink(folderId: number | string) {
+  return getFolderLink(folderId);
 }
 
 export async function editExternalLink(
   fileId: number | string,
-  linkId: number | string,
+  linkId: string,
   access: ShareAccessRights,
   primary: boolean,
   internal: boolean,
-  expirationDate: DateTime | string | string | null,
+  expirationDate: TLinkDate,
   title: string,
   password?: string,
   denyDownload?: boolean,
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}/links`,
-    data: {
-      linkId,
-      access,
-      primary,
-      internal,
-      expirationDate,
-      password,
-      denyDownload,
-      title,
-    },
-  })) as TFileLink;
-
-  return res;
+  return setFileLink(
+    fileId,
+    { linkId, access, primary, internal, password, denyDownload, title },
+    { expirationDate },
+  );
 }
 
 export async function editExternalFolderLink(
-  fileId: number | string,
-  linkId: number | string,
+  folderId: number | string,
+  linkId: string,
   access: ShareAccessRights,
   primary: boolean,
   internal: boolean,
-  expirationDate: DateTime | string | string | null,
+  expirationDate: TLinkDate,
   title: string,
   password?: string,
   denyDownload?: boolean,
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/files/folder/${fileId}/links`,
-    data: {
-      linkId,
-      access,
-      primary,
-      internal,
-      expirationDate,
-      password,
-      denyDownload,
-      title,
-    },
-  })) as TFileLink;
-
-  return res;
+  return setFolderLink(
+    folderId,
+    { linkId, access, primary, internal, password, denyDownload, title },
+    { expirationDate },
+  );
 }
 
 export async function addExternalLink(
@@ -277,31 +236,23 @@ export async function addExternalLink(
   access: ShareAccessRights,
   primary: boolean,
   internal: boolean,
-  expirationDate?: DateTime | string | null,
+  expirationDate?: TLinkDate,
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}/links`,
-    data: { access, primary, internal, expirationDate },
-  })) as TFileLink;
-
-  return res;
+  return setFileLink(fileId, { access, primary, internal }, { expirationDate });
 }
 
 export async function addExternalFolderLink(
-  fileId: number | string,
+  folderId: number | string,
   access: ShareAccessRights,
   primary: boolean,
   internal: boolean,
-  expirationDate?: DateTime | string | null,
+  expirationDate?: TLinkDate,
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/files/folder/${fileId}/links`,
-    data: { access, primary, internal, expirationDate },
-  })) as TFileLink;
-
-  return res;
+  return setFolderLink(
+    folderId,
+    { access, primary, internal },
+    { expirationDate },
+  );
 }
 
 export async function getFileSharedUsers(
@@ -310,15 +261,9 @@ export async function getFileSharedUsers(
   count = SHARED_MEMBERS_COUNT,
   signal?: AbortSignal,
 ) {
-  const linkParams = `?startIndex=${startIndex}&count=${count}`;
-
-  const res = (await request({
-    method: "get",
-    url: `/files/file/${id}/share${linkParams}`,
-    signal,
-  })) as TGetRoomMembers;
-
-  return res;
+  return call<TGetRoomMembers>(
+    sharingApi.getFileSecurityInfo({ id, count, startIndex }, { signal }),
+  );
 }
 
 export async function getFolderSharedUsers(
@@ -327,59 +272,42 @@ export async function getFolderSharedUsers(
   count = SHARED_MEMBERS_COUNT,
   signal?: AbortSignal,
 ) {
-  const linkParams = `?startIndex=${startIndex}&count=${count}`;
-
-  const res = (await request({
-    method: "get",
-    url: `/files/folder/${id}/share${linkParams}`,
-    signal,
-  })) as TGetRoomMembers;
-
-  return res;
+  return call<TGetRoomMembers>(
+    sharingApi.getFolderSecurityInfo({ id, count, startIndex }, { signal }),
+  );
 }
 
 export async function shareFolderToUsers(
   folderId: string | number,
   share: TShareToUser[],
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/files/folder/${folderId}/share`,
-    data: {
-      share,
-      notify: true,
-    },
-  })) as RoomMember[];
-
-  return res;
+  return call<RoomMember[]>(
+    sharingApi.setFolderSecurityInfo({
+      id: folderId,
+      securityInfoSimpleRequestDto: { share, notify: true },
+    }),
+  );
 }
 
 export async function shareFileToUsers(
   fileId: string | number,
   share: TShareToUser[],
 ) {
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}/share`,
-    data: {
-      share,
-      notify: true,
-    },
-  })) as RoomMember[];
-
-  return res;
+  return call<RoomMember[]>(
+    sharingApi.setFileSecurityInfo({
+      id: fileId,
+      securityInfoSimpleRequestDto: { share, notify: true },
+    }),
+  );
 }
 
 export async function removeSharedFolderOrFile(
   folderIds: Array<string | number> = [],
   fileIds: Array<string | number> = [],
 ) {
-  return request({
-    method: "delete",
-    url: `/files/share`,
-    data: {
-      folderIds,
-      fileIds,
-    },
-  });
+  return call<boolean>(
+    sharingApi.removeSecurityInfo({
+      baseBatchRequestDto: { folderIds, fileIds },
+    }),
+  );
 }

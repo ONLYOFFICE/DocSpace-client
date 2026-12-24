@@ -85,13 +85,7 @@ const cases: [string, () => unknown, object][] = [
       files.openEdit(7, 3, "doc", { "x-key": "1" }, "key", "embedded", "fill"),
     {
       route: "GET /files/file/7/openedit",
-      query: [
-        "doc=doc",
-        "editorType=embedded",
-        "fill=true",
-        "share=key",
-        "version=3",
-      ],
+      query: ["editorType=2", "fill=true", "share=key", "version=3"],
       headers: { "x-key": "1" },
     },
   ],
@@ -146,7 +140,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "getTemplateGalleryAvailable",
     () => files.getTemplateGalleryAvailable(),
-    { route: "GET /files/templateGallery/available" },
+    { route: "GET /files/templategallery/available" },
   ],
   ["getFileInfo", () => files.getFileInfo(7), { route: "GET /files/file/7" }],
   [
@@ -166,7 +160,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "addFileToRecentlyViewed",
     () => files.addFileToRecentlyViewed(7),
-    { route: "POST /files/file/7/recent", body: { fileId: 7 } },
+    { route: "POST /files/file/7/recent" },
   ],
   [
     "deleteFilesFromRecent",
@@ -178,11 +172,7 @@ const cases: [string, () => unknown, object][] = [
     () => files.deleteFile(7, true, false),
     {
       route: "DELETE /files/file/7",
-      body: {
-        deleteAfter: true,
-        immediately: false,
-        returnSingleOperation: true,
-      },
+      body: { deleteAfter: true, immediately: false },
     },
   ],
   [
@@ -237,7 +227,7 @@ const cases: [string, () => unknown, object][] = [
     () => files.finalizeVersion(7, 3, true),
     {
       route: "PUT /files/file/7/history",
-      body: { fileId: 7, version: 3, continueVersion: true },
+      body: { version: 3, continueVersion: true },
     },
   ],
   [
@@ -259,29 +249,29 @@ const cases: [string, () => unknown, object][] = [
   [
     "versionRestore",
     () => files.versionRestore(7, 3),
-    { route: "PUT /files/file/7", body: { lastversion: 3 } },
+    { route: "PUT /files/file/7", body: { lastVersion: 3 } },
   ],
   [
     "getEditHistory",
     () => files.getEditHistory(7, "doc"),
-    { route: "GET /files/file/7/edit/history", query: ["doc=doc"] },
+    { route: "GET /files/file/7/edit/history" },
   ],
   [
     "getEditHistory without a document",
     () => files.getEditHistory(7, null),
-    { route: "GET /files/file/7/edit/history", query: ["doc=null"] },
+    { route: "GET /files/file/7/edit/history" },
   ],
   [
     "getEditDiff",
     () => files.getEditDiff(7, 3, "doc"),
-    { route: "GET /files/file/7/edit/diff", query: ["doc=doc", "version=3"] },
+    { route: "GET /files/file/7/edit/diff", query: ["version=3"] },
   ],
   [
     "restoreDocumentsVersion",
     () => files.restoreDocumentsVersion(7, 3, "doc"),
     {
       route: "POST /files/file/7/restoreversion",
-      query: ["doc=doc", "version=3"],
+      query: ["version=3"],
     },
   ],
   [
@@ -564,7 +554,7 @@ const cases: [string, () => unknown, object][] = [
         relativePath: "dir/",
         encrypted: false,
         createOn: "2026-01-01",
-        CreateNewIfExist: true,
+        createNewIfExist: true,
       },
       skipForbidden: true,
       signal,
@@ -600,7 +590,11 @@ const cases: [string, () => unknown, object][] = [
     () => files.insertFile(5, "a.docx", new Blob(["a"])),
     {
       route: "POST /files/5/insert",
-      body: ["title=a.docx", "createNewIfExist=true", "file=[object File]"],
+      body: [
+        "insertFile.file=[object File]",
+        "insertFile.title=a.docx",
+        "insertFile.createNewIfExist=true",
+      ],
     },
   ],
   [

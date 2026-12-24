@@ -114,7 +114,6 @@ const cases: [string, () => unknown, object][] = [
     () => files.getExternalFolderLinks(5, 10, 20, signal),
     {
       route: "GET /files/folder/5/links",
-      query: ["count=20", "startIndex=10"],
       signal,
     },
   ],
@@ -371,7 +370,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "changeDeepLinkHandlingMode",
     () => files.changeDeepLinkHandlingMode(DeepLinkType.App),
-    { route: "PUT /files/deepLinkHandlingMode", body: { handlingMode: 2 } },
+    { route: "PUT /files/deeplinkhandlingmode", body: { handlingMode: 2 } },
   ],
   [
     "changeOpenEditorInSameTab",
@@ -396,7 +395,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "setRecentSetting",
     () => files.setRecentSetting(true),
-    { route: "PUT /files/displayRecent", body: { set: true } },
+    { route: "PUT /files/displayrecent", body: { set: true } },
   ],
   [
     "hideConfirmConvert",
@@ -463,12 +462,12 @@ const cases: [string, () => unknown, object][] = [
     {
       route: "PUT /files/docservice",
       body: {
-        DocServiceUrl: "http://a",
-        DocServiceUrlInternal: "http://b",
-        DocServiceUrlPortal: "http://c",
-        DocServiceSignatureSecret: "secret",
-        DocServiceSignatureHeader: "Auth",
-        DocServiceSslVerification: true,
+        docServiceUrl: "http://a",
+        docServiceUrlInternal: "http://b",
+        docServiceUrlPortal: "http://c",
+        docServiceSignatureSecret: "secret",
+        docServiceSignatureHeader: "Auth",
+        docServiceSslVerification: true,
       },
     },
   ],
@@ -503,8 +502,8 @@ const cases: [string, () => unknown, object][] = [
     () => files.uploadTemplateFromDevice(new File(["a"], "a.docx"), ".docx"),
     {
       route: "POST /files/settings/defaulttemplate",
-      query: ["FileExtension=.docx"],
-      body: ["File=[object File]"],
+      query: ["fileExtension=.docx"],
+      body: ["file=[object File]"],
     },
   ],
   [
@@ -538,11 +537,9 @@ const cases: [string, () => unknown, object][] = [
         login: "login",
         password: "pass",
         token: "token",
-        isCorporate: false,
         customerTitle: "Title",
         providerKey: "Box",
-        providerId: "3",
-        isRoomsStorage: true,
+        providerId: 3,
       },
       skipRedirect: true,
     },
@@ -567,10 +564,8 @@ const cases: [string, () => unknown, object][] = [
         login: "login",
         password: "pass",
         token: "token",
-        isCorporate: false,
         customerTitle: "Title",
         providerKey: "Box",
-        providerId: "3",
       },
     },
   ],
@@ -592,7 +587,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "openConnectWindow",
     () => files.openConnectWindow("box"),
-    { route: "GET /thirdparty/box" },
+    { route: "GET /thirdparty/4" },
   ],
   [
     "getConnectingStorages",

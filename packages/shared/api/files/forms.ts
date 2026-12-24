@@ -33,18 +33,19 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import { FilesApi, FoldersApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { FormFillingManageAction } from "../../enums";
-import { request } from "../client";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import type {
   TFileFillingFormStatus,
   TFormFieldChangesRequest,
   TFormRoleMappingRequest,
   UpdateXlsxResponse,
 } from "./types";
+
+const filesApi = createSdkApi(FilesApi);
+const foldersApi = createSdkApi(FoldersApi);
 
 // keepalive: sent while the page is closing, the request outlives the page instead of being cancelled with it. The
 // filling waits for the report, so a server that does not answer is not waited for long.
@@ -53,81 +54,73 @@ export async function reportFormFieldChanges(
   data: TFormFieldChangesRequest,
   keepalive = false,
 ): Promise<void> {
-  await request({
-    method: "put",
-    url: `files/file/${fileId}/fieldchanges`,
-    data,
-    timeout: 10000,
-    ...(keepalive && { adapter: "fetch", fetchOptions: { keepalive: true } }),
-  });
+  await call(
+    filesApi.setFormFieldChanges(
+      { fileId: Number(fileId), setFormFieldChangesRequest: data },
+      sdkOptions({
+        timeout: 10000,
+        ...(keepalive && {
+          adapter: "fetch",
+          fetchOptions: { keepalive: true },
+        }),
+      }),
+    ),
+  );
 }
 
 export async function startFilling(fileId: string | number): Promise<void> {
-  const options: AxiosRequestConfig = {
-    method: "put",
-    url: `files/file/${fileId}/startfilling`,
-  };
-
-  await request(options);
+  await call(filesApi.startFillingFile({ fileId }));
 }
 
-export async function checkIsPDFForm(fileId: string | number) {
-  return request({
-    method: "get",
-    url: `/files/file/${fileId}/isformpdf`,
-  }) as Promise<boolean>;
+export function checkIsPDFForm(fileId: string | number) {
+  return call<boolean>(filesApi.isFormPDF({ fileId }));
 }
 
-export async function formRoleMapping(data: TFormRoleMappingRequest) {
-  return request({
-    method: "post",
-    url: `files/file/${data.formId}/formrolemapping`,
-    data,
-  });
+export function formRoleMapping(data: TFormRoleMappingRequest) {
+  return call(
+    filesApi.saveFormRoleMapping({
+      fileId: String(data.formId),
+      saveFormRoleMappingDto: data,
+    }),
+  );
 }
 
-export async function manageFormFilling(
+export function manageFormFilling(
   formId: string | number,
   action: FormFillingManageAction,
 ) {
-  return request({
-    method: "put",
-    url: `files/file/${formId}/manageformfilling`,
-    data: {
-      formId,
-      action,
-    },
-  });
+  const formSet: object = { formId };
+
+  return call(
+    filesApi.manageFormFilling({
+      fileId: String(formId),
+      manageFormFillingDto: { formId: Number(formId), action, ...formSet },
+    }),
+  );
 }
 
-export async function getFormFillingStatus(
+export function getFormFillingStatus(
   formId: string | number,
 ): Promise<TFileFillingFormStatus[]> {
-  const res = (await request({
-    method: "get",
-    url: `/files/file/${formId}/formroles`,
-  })) as TFileFillingFormStatus[];
-
-  return res;
+  return call<TFileFillingFormStatus[]>(
+    filesApi.getAllFormRoles({ fileId: formId }),
+  );
 }
 
-export async function updateXlsxFile(fileId: string | number) {
-  return request<UpdateXlsxResponse>({
-    method: "POST",
-    url: `/files/file/${fileId}/xlsx`,
-  });
+export function updateXlsxFile(fileId: string | number) {
+  return call<UpdateXlsxResponse>(
+    filesApi.generateXlsx({ fileId: Number(fileId) }),
+  );
 }
 
-export async function updateXlsxFolder(folderId: string | number) {
-  return request<UpdateXlsxResponse>({
-    method: "POST",
-    url: `/files/folder/${folderId}/xlsx`,
-  });
+export function updateXlsxFolder(folderId: string | number) {
+  return call<UpdateXlsxResponse>(
+    foldersApi.generateXlsxByFolder({ folderId: Number(folderId) }),
+  );
 }
 
-export async function getProgressXlsx(itemId: string | number) {
-  return request<UpdateXlsxResponse["task"]>({
-    method: "GET",
-    url: `/files/file/${itemId}/xlsx`,
-  });
+export function getProgressXlsx(itemId: string | number) {
+  return call<UpdateXlsxResponse["task"]>(
+    filesApi.getXlsx({ fileId: Number(itemId) }),
+  );
 }

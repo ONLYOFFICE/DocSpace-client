@@ -33,12 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import { EditorType, FilesApi } from "@onlyoffice/docspace-api-sdk";
 import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
-import { request } from "../client";
+import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import type {
   TGetReferenceData,
   TGetReferenceDataRequest,
@@ -47,35 +45,32 @@ import type {
   TPresignedUri,
 } from "./types";
 
+const filesApi = createSdkApi(FilesApi);
+
 export async function openEdit(
   fileId: number | string,
   version?: string | number,
-  doc?: string,
+  _doc?: string,
   headers?: Record<string, string>,
   shareKey?: string,
-  editorType?: string,
+  editorType?: string | number,
   action?: string,
 ) {
-  const params = new URLSearchParams();
-
-  if (version) {
-    params.append("version", version);
-  }
-  if (doc) params.append("doc", doc);
-  if (shareKey) params.append("share", shareKey);
-  if (editorType) params.append("editorType", editorType);
-  if (action) params.append(action, "true");
-
-  const paramsString = params.toString();
-
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/file/${fileId}/openedit?${paramsString}`,
-  };
-
-  if (headers) options.headers = headers;
-
-  const res = (await request(options)) as TOpenEditRequest;
+  const res = await call<TOpenEditRequest>(
+    filesApi.openEditFile(
+      {
+        fileId,
+        version: version ? Number(version) : undefined,
+        editorType: editorType
+          ? requireEnum(EditorType, editorType)
+          : undefined,
+        view: action === "view" || undefined,
+        edit: action === "edit" || undefined,
+        fill: action === "fill" || undefined,
+      },
+      sdkOptions({ headers, params: { share: shareKey || undefined } }),
+    ),
+  );
 
   if (action === "view") {
     res.editorConfig.mode = "view";
@@ -84,191 +79,135 @@ export async function openEdit(
   return res;
 }
 
-export async function getReferenceData(data: TGetReferenceData) {
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `/files/file/referencedata`,
-    data,
-  };
-
-  const res = (await request(options)) as TGetReferenceDataRequest;
-
-  return res;
+export function getReferenceData({
+  fileKey,
+  instanceId,
+  sourceFileId,
+  path,
+  link,
+}: TGetReferenceData) {
+  return call<TGetReferenceDataRequest>(
+    filesApi.getReferenceData({
+      getReferenceDataDto: {
+        fileKey: String(fileKey),
+        instanceId,
+        sourceFileId,
+        path,
+        link,
+      },
+    }),
+  );
 }
 
-export async function createFile(
+export function createFile(
   folderId: number | string,
   title: string,
-  templateId?: number,
+  templateId?: number | string,
   formUrl?: string,
   formId?: number,
 ) {
-  const data = { title, templateId, formUrl, formId };
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `/files/${folderId}/file`,
-    data,
-  };
+  const formSource: object = { formUrl };
 
-  const res = (await request(options)) as TFile;
-
-  return res;
+  return call<TFile>(
+    filesApi.createFile({
+      folderId,
+      createFileRequest: { title, templateId, formId, ...formSource },
+    }),
+  );
 }
 
 // The API client settles some calls with no answer: `undefined` for a 401 on
 // its way to the login page, `null` for an empty body. Only `true` and `false`
 // are answers of the server.
-export async function getTemplateGalleryAvailable() {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/files/templateGallery/available",
-  };
-
-  const res = (await request(options)) as boolean | null | undefined;
-
-  return res;
+export function getTemplateGalleryAvailable() {
+  return call<boolean | null | undefined>(
+    filesApi.getTemplateGalleryAvailable(),
+  );
 }
 
-export async function getFileInfo(
+export function getFileInfo(
   fileId: number | string,
   share?: string,
   skipRedirect = false,
 ) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/files/file/${fileId}`,
-    headers: share
-      ? {
-          "Request-Token": share,
-        }
-      : undefined,
-  };
-
-  const res = (await request(options, skipRedirect)) as TFile;
-
-  return res;
+  return call<TFile>(
+    filesApi.getFileInfo(
+      { fileId },
+      sdkOptions({
+        skipRedirect,
+        headers: share ? { "Request-Token": share } : undefined,
+      }),
+    ),
+  );
 }
 
-export async function updateFile(
+export function updateFile(
   fileId: string | number,
   title: string,
   lastVersion?: number,
 ) {
-  const data = { title, lastVersion };
-  const options: AxiosRequestConfig = {
-    method: "put",
-    url: `/files/file/${fileId}`,
-    data,
-  };
-
-  const res = (await request(options)) as TFile;
-
-  return res;
+  return call<TFile>(
+    filesApi.updateFile({ fileId, updateFileRequest: { title, lastVersion } }),
+  );
 }
 
-export async function addFileToRecentlyViewed(fileId: number) {
-  const data = { fileId };
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `/files/file/${fileId}/recent`,
-    data,
-  };
-
-  await request(options);
+export async function addFileToRecentlyViewed(fileId: number | string) {
+  await call(filesApi.addFileToRecent({ fileId }));
 }
 
-export function deleteFilesFromRecent(fileIds: number[]) {
-  return request({
-    method: "delete",
-    url: `files/recent`,
-    data: {
-      fileIds,
-    },
-  });
+export function deleteFilesFromRecent(fileIds: (number | string)[]) {
+  return call(filesApi.deleteRecent({ baseBatchRequestDto: { fileIds } }));
 }
 
-export async function deleteFile(
-  fileId: number,
+export function deleteFile(
+  fileId: number | string,
   deleteAfter: boolean,
   immediately: boolean,
-  returnSingleOperation: boolean = true,
 ) {
-  const data = { deleteAfter, immediately, returnSingleOperation };
-  const options: AxiosRequestConfig = {
-    method: "delete",
-    url: `/files/file/${fileId}`,
-    data,
-  };
-
-  const res = (await request(options)) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    filesApi.deleteFile({
+      fileId,
+      deleteFileRequest: { deleteAfter, immediately },
+    }),
+  );
 }
 
-export async function enableCustomFilter(fileId: number, enabled: boolean) {
-  const data = { enabled };
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}/customfilter`,
-    data,
-  })) as TOperation[];
-  return res;
+export function enableCustomFilter(fileId: number | string, enabled: boolean) {
+  return call<TFile>(
+    filesApi.setCustomFilterTag({ fileId, customFilterRequest: { enabled } }),
+  );
 }
 
-export async function lockFile(fileId: number, lock: boolean) {
-  const skipRedirect = true;
-  const data = { lockFile: lock };
-
-  const res = (await request(
-    {
-      method: "put",
-      url: `/files/file/${fileId}/lock`,
-      data,
-    },
-    skipRedirect,
-  )) as TFile;
-
-  return res;
+export function lockFile(fileId: number | string, lock: boolean) {
+  return call<TFile>(
+    filesApi.lockFile(
+      { fileId, lockFileRequest: { lockFile: lock } },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
 }
 
-export async function createThumbnails(fileIds: number[]) {
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: "/files/thumbnails",
-    data: { fileIds },
-  };
-
-  const res = (await request(options)) as number[];
-
-  return res;
+export function createThumbnails(fileIds: (number | string)[]) {
+  return call<number[]>(
+    filesApi.createThumbnails({ baseBatchRequestDto: { fileIds } }),
+  );
 }
 
-export async function getPresignedUri(fileId: number | string) {
-  const res = (await request({
-    method: "get",
-    url: `files/file/${fileId}/presigned`,
-  })) as TPresignedUri;
-
-  return res;
+export function getPresignedUri(fileId: number | string) {
+  return call<TPresignedUri>(filesApi.getPresignedFileUri({ fileId }));
 }
 
-export async function fileCopyAs(
-  fileId: number,
+export function fileCopyAs(
+  fileId: number | string,
   destTitle: string,
-  destFolderId: number,
-  enableExternalExt: boolean,
-  password: string,
+  destFolderId: number | string,
+  enableExternalExt?: boolean,
+  password?: string,
 ) {
-  const res = (await request({
-    method: "post",
-    url: `files/file/${fileId}/copyas`,
-    data: {
-      destTitle,
-      destFolderId,
-      enableExternalExt,
-      password,
-    },
-  })) as TFile;
-
-  return res;
+  return call<TFile>(
+    filesApi.copyFileAs({
+      fileId,
+      copyAsRequest: { destTitle, destFolderId, enableExternalExt, password },
+    }),
+  );
 }

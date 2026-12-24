@@ -56,7 +56,7 @@ describe("uploadChunkParallel", () => {
     expect(request).toHaveBeenCalledTimes(2);
     expect(request).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        method: "post",
+        method: "POST",
         url: "/files/1/session/session/upload?chunkNumber=3",
       }),
     );

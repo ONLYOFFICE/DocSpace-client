@@ -583,11 +583,8 @@ class FilesSettingsStore {
     this.settingsStore.addAbortControllers(abortController);
 
     try {
-      // the original .js passes null for the optional
-      // `version` argument (typed `number | string | undefined` in
-      // shared/api); the cast keeps the runtime argument identical.
       return await api.files.getDocumentServiceLocation(
-        null as unknown as undefined,
+        null,
         abortController.signal,
       );
     } catch (error) {

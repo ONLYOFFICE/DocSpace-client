@@ -33,16 +33,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import {
+  EmptyTrashFolderTypeEnum,
+  OperationsApi,
+} from "@onlyoffice/docspace-api-sdk";
 import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
 import type { TFileConvertId } from "../../dialogs/download-dialog/DownloadDialog.types";
-import { ConflictResolveType, FolderType } from "../../enums";
-import { toUrlParams } from "../../utils/common";
-import { request } from "../client";
+import type { ConflictResolveType, FolderType } from "../../enums";
+import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import type { TFolder, TOperation } from "./types";
+
+type TItemId = number | string;
+
+const operationsApi = createSdkApi(OperationsApi);
 
 /**
  * Empty the trash. Each root section (Files/Rooms/Forms/AI Agents) shows the
@@ -51,239 +55,190 @@ import type { TFolder, TOperation } from "./types";
  * lose their items too. Without a scope the server keeps clearing everything.
  */
 export async function emptyTrash(folderType?: FolderType[] | null) {
-  const scope =
-    folderType && folderType.length > 0
-      ? `&${toUrlParams({ folderType }, true)}`
-      : "";
-
-  const res = (await request({
-    method: "put",
-    url: `/files/fileops/emptytrash?single=true${scope}`,
-  })) as TOperation[];
-  return res;
+  return call<TOperation[]>(
+    operationsApi.emptyTrash({
+      single: true,
+      folderType: folderType?.map((type) =>
+        requireEnum(EmptyTrashFolderTypeEnum, type),
+      ),
+    }),
+  );
 }
 
 export async function terminateOperation(id: string) {
-  await request({
-    method: "put",
-    url: `/files/fileops/terminate/${id}`,
-  });
+  await call(operationsApi.terminateTasks({ id }));
 }
 
-export async function removeFiles(
-  folderIds: number[],
-  fileIds: number[],
+export function removeFiles(
+  folderIds: TItemId[],
+  fileIds: TItemId[],
   deleteAfter: boolean,
   immediately: boolean,
   returnSingleOperation: boolean = true,
 ) {
-  const data = {
-    folderIds,
-    fileIds,
-    deleteAfter,
-    immediately,
-    returnSingleOperation,
-  };
-  const res = (await request({
-    method: "put",
-    url: "/files/fileops/delete",
-    data,
-  })) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    operationsApi.deleteBatchItems({
+      deleteBatchRequestDto: {
+        folderIds,
+        fileIds,
+        deleteAfter,
+        immediately,
+        returnSingleOperation,
+      },
+    }),
+  );
 }
 
-export async function downloadFiles(
-  fileIds: number[] | TFileConvertId[],
-  folderIds: number[],
-  shareKey: string,
+export function downloadFiles(
+  fileIds: TItemId[] | TFileConvertId[],
+  folderIds: TItemId[],
+  shareKey?: string | null,
   returnSingleOperation: boolean = true,
 ) {
-  const data = { fileIds, folderIds, returnSingleOperation };
-  const share = shareKey ? `?share=${shareKey}` : "";
-
-  const res = (await request({
-    method: "put",
-    url: `/files/fileops/bulkdownload${share}`,
-    data,
-  })) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    operationsApi.bulkDownload(
+      { downloadRequestDto: { fileIds, folderIds, returnSingleOperation } },
+      sdkOptions({ params: { share: shareKey || undefined } }),
+    ),
+  );
 }
 
-export async function getProgress(id?: string) {
-  const params = id ? `?id=${id}` : "";
-
-  const res = (await request({
-    method: "get",
-    url: `/files/fileops${params}`,
-  })) as TOperation[];
-  return res;
+export function getProgress(id?: string) {
+  return call<TOperation[]>(
+    operationsApi.getOperationStatuses({ id: id || undefined }),
+  );
 }
 
-export async function checkFileConflicts(
-  destFolderId: number | string,
-  folderIds: number[],
-  fileIds: number[],
+export function checkFileConflicts(
+  destFolderId: TItemId,
+  folderIds: TItemId[],
+  fileIds: TItemId[],
 ) {
-  let paramsString =
-    folderIds.length > 0 ? `&folderIds=${folderIds.join("&folderIds=")}` : "";
-  paramsString +=
-    fileIds.length > 0 ? `&fileIds=${fileIds.join("&fileIds=")}` : "";
-
-  const res = (await request({
-    method: "get",
-    url: `/files/fileops/move?destFolderId=${destFolderId}${paramsString}`,
-  })) as (TFile | TFolder)[];
-
-  return res;
+  return call<(TFile | TFolder)[]>(
+    operationsApi.checkMoveOrCopyBatchItems({
+      destFolderId: String(destFolderId),
+      folderIds: folderIds.map(String),
+      fileIds: fileIds.map(String),
+    }),
+  );
 }
 
-export async function copyToFolder(
-  destFolderId: number,
-  folderIds: number[],
-  fileIds: number[],
+export function copyToFolder(
+  destFolderId: TItemId,
+  folderIds: TItemId[],
+  fileIds: TItemId[],
   conflictResolveType: ConflictResolveType,
   deleteAfter: boolean,
   content = false,
   toFillOut = false,
   returnSingleOperation: boolean = true,
 ) {
-  const data = {
-    destFolderId,
-    folderIds,
-    fileIds,
-    conflictResolveType,
-    deleteAfter,
-    content,
-    toFillOut,
-    returnSingleOperation,
-  };
+  const conflictSet: object = { conflictResolveType };
 
-  const res = (await request({
-    method: "put",
-    url: "/files/fileops/copy",
-    data,
-  })) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    operationsApi.copyBatchItems({
+      batchRequestDto: {
+        destFolderId,
+        folderIds,
+        fileIds,
+        deleteAfter,
+        content,
+        toFillOut,
+        returnSingleOperation,
+        ...conflictSet,
+      },
+    }),
+  );
 }
 
-export async function duplicate(
-  folderIds: number[],
-  fileIds: number[],
+export function duplicate(
+  folderIds: TItemId[],
+  fileIds: TItemId[],
   returnSingleOperation: boolean = true,
 ) {
-  const data = {
-    folderIds,
-    fileIds,
-    returnSingleOperation,
-  };
-
-  const res = (await request({
-    method: "put",
-    url: "/files/fileops/duplicate",
-    data,
-  })) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    operationsApi.duplicateBatchItems({
+      duplicateRequestDto: { folderIds, fileIds, returnSingleOperation },
+    }),
+  );
 }
 
-export async function moveToFolder(
-  destFolderId: number,
-  folderIds: number[],
-  fileIds: number[],
+export function moveToFolder(
+  destFolderId: TItemId,
+  folderIds: TItemId[],
+  fileIds: TItemId[],
   conflictResolveType: ConflictResolveType,
   deleteAfter: boolean,
   toFillOut = false,
   returnSingleOperation: boolean = true,
 ) {
-  const data = {
-    destFolderId,
-    folderIds,
-    fileIds,
-    conflictResolveType,
-    deleteAfter,
-    toFillOut,
-    returnSingleOperation,
-  };
-  const res = (await request({
-    method: "put",
-    url: "/files/fileops/move",
-    data,
-  })) as TOperation[];
+  const conflictSet: object = { conflictResolveType };
 
-  return res;
+  return call<TOperation[]>(
+    operationsApi.moveBatchItems({
+      batchRequestDto: {
+        destFolderId,
+        folderIds,
+        fileIds,
+        deleteAfter,
+        toFillOut,
+        returnSingleOperation,
+        ...conflictSet,
+      },
+    }),
+  );
 }
 
-export async function markAsRead(
-  folderIds: number[],
-  fileIds: number[],
+export function markAsRead(
+  folderIds: TItemId[],
+  fileIds: TItemId[],
   returnSingleOperation: boolean = true,
 ) {
-  const data = { folderIds, fileIds, returnSingleOperation };
-  const res = (await request({
-    method: "put",
-    url: "/files/fileops/markasread",
-    data,
-  })) as TOperation[];
-
-  return res;
+  return call<TOperation[]>(
+    operationsApi.markAsRead({
+      baseBatchRequestDto: { folderIds, fileIds, returnSingleOperation },
+    }),
+  );
 }
 
-export async function markAsFavorite(fileIds: number[], folderIds: number[]) {
-  const data = { fileIds, folderIds };
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: "/files/favorites",
-    data,
-  };
-  const res = (await request(options)) as boolean;
-  return res;
+export function markAsFavorite(fileIds: TItemId[], folderIds: TItemId[]) {
+  return call<boolean>(
+    operationsApi.addFavorites({ baseBatchRequestDto: { fileIds, folderIds } }),
+  );
 }
 
-export async function removeFromFavorite(
-  fileIds: number[],
-  folderIds: number[],
-) {
-  const data = { fileIds, folderIds };
-  const options: AxiosRequestConfig = {
-    method: "delete",
-    url: "/files/favorites",
-    data,
-  };
-  const res = (await request(options)) as boolean;
-  return res;
+export function removeFromFavorite(fileIds: TItemId[], folderIds: TItemId[]) {
+  return call<boolean>(
+    operationsApi.deleteFavoritesFromBody({
+      baseBatchRequestDto: { fileIds, folderIds },
+    }),
+  );
 }
 
 // TODO: update res type
-export async function convertFile(
-  fileId: string | number | null,
+export function convertFile(
+  fileId: TItemId | null,
   outputType: string | null = null,
   password: string | null = null,
   sync = false,
 ) {
-  const data = { password, sync, outputType };
-
-  const res = (await request({
-    method: "put",
-    url: `/files/file/${fileId}/checkconversion`,
-    data,
-  })) as {
-    result: { webUrl: string; title: string };
-    /** Conversion progress percent (0-100). */
-    progress?: number;
-    /** Conversion error text; empty when the conversion succeeded. */
-    error?: string;
-  }[];
-
-  return res;
+  return call<
+    {
+      result: { webUrl: string; title: string };
+      /** Conversion progress percent (0-100). */
+      progress?: number;
+      /** Conversion error text; empty when the conversion succeeded. */
+      error?: string;
+    }[]
+  >(
+    operationsApi.startFileConversion({
+      fileId: String(fileId),
+      checkConversionRequestDto: { password, sync, outputType },
+    }),
+  );
 }
 
 // TODO: update res type
-export function getFileConversationProgress(fileId: number) {
-  return request({
-    method: "get",
-    url: `/files/file/${fileId}/checkconversion`,
-  });
+export function getFileConversationProgress(fileId: TItemId) {
+  return call(operationsApi.checkConversionStatus({ fileId: String(fileId) }));
 }

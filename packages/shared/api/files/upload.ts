@@ -33,40 +33,45 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
 import axios, { type AxiosResponse } from "axios";
+import { FoldersApi, OperationsApi } from "@onlyoffice/docspace-api-sdk";
 import type { TFile } from "@onlyoffice/apps-ui-kit/types";
 
 import { request } from "../client";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import type { TUploadBackup, TUploadOperation } from "./types";
 
-export async function startUploadSession(
+const foldersApi = createSdkApi(FoldersApi);
+const operationsApi = createSdkApi(OperationsApi);
+
+export function startUploadSession(
   folderId: string | number,
   fileName: string,
   fileSize: number,
   relativePath: string,
   encrypted: boolean,
-  createOn: unknown,
-  CreateNewIfExist: boolean,
+  createOn: Date | string | undefined,
+  createNewIfExist: boolean,
   signal?: AbortSignal,
 ) {
-  const data: Record<string, unknown> = {
-    fileName,
-    fileSize,
-    relativePath,
-    encrypted,
-    createOn,
-    CreateNewIfExist,
-  };
+  const dateSet: object = { createOn };
 
-  return request({
-    method: "post",
-    url: `/files/${folderId}/session`,
-    data,
-    skipForbidden: true,
-    signal,
-  }) as TUploadOperation;
+  return call<TUploadOperation>(
+    operationsApi.createUploadSessionInFolder(
+      {
+        folderId,
+        sessionRequest: {
+          fileName,
+          fileSize,
+          relativePath,
+          encrypted,
+          createNewIfExist,
+          ...dateSet,
+        },
+      },
+      sdkOptions({ skipForbidden: true, signal }),
+    ),
+  );
 }
 
 const CHUNK_UPLOAD_ATTEMPTS = 3;
@@ -97,6 +102,12 @@ const waitBeforeChunkRetry = (attempt: number, signal?: AbortSignal) =>
     signal?.addEventListener("abort", done);
   });
 
+const chunkFile = (data: FormData) => {
+  const file = data.get("file");
+
+  return file instanceof File ? file : undefined;
+};
+
 export async function uploadChunkParallel(
   folderId: string | number,
   sessionId: string,
@@ -106,12 +117,12 @@ export async function uploadChunkParallel(
 ) {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await request({
-        method: "post",
-        url: `/files/${folderId}/session/${sessionId}/upload?chunkNumber=${chunkNumber}`,
-        data,
-        signal,
-      });
+      return await call(
+        operationsApi.uploadAsyncSession(
+          { folderId, sessionId, chunkNumber, file: chunkFile(data) },
+          { signal },
+        ),
+      );
     } catch (error) {
       if (
         attempt >= CHUNK_UPLOAD_ATTEMPTS ||
@@ -125,39 +136,31 @@ export async function uploadChunkParallel(
   }
 }
 
-export async function uploadChunkSequential(
+export function uploadChunkSequential(
   folderId: string | number,
   sessionId: string,
   data: FormData,
 ) {
-  return request({
-    method: "post",
-    url: `/files/${folderId}/session/${sessionId}`,
-    data,
-  });
+  return call(
+    operationsApi.uploadSession({ folderId, sessionId, file: chunkFile(data) }),
+  );
 }
 
-export async function finalizeUploadSession(
+export function finalizeUploadSession(
   folderId: string | number,
   sessionId: string,
   signal?: AbortSignal,
 ) {
-  const res = await request({
-    method: "put",
-    url: `/files/${folderId}/session/${sessionId}/finalize`,
-    signal,
-  });
-  return res;
+  return call(
+    operationsApi.finalizeSession({ folderId, sessionId }, { signal }),
+  );
 }
 
-export async function abortUploadSession(
+export function abortUploadSession(
   folderId: string | number,
   sessionId: string,
 ) {
-  return request({
-    method: "delete",
-    url: `/files/${folderId}/session/${sessionId}`,
-  });
+  return call(operationsApi.abortUploadSession({ folderId, sessionId }));
 }
 
 // TODO: Need update res type and remove unknown
@@ -174,24 +177,19 @@ export function uploadBackup(url: string, data?: unknown) {
  * A new file in the folder with the given content, in one multipart request.
  * A same-named file gets a numbered title, nothing is overwritten.
  */
-export async function insertFile(
+export function insertFile(
   folderId: number | string,
   title: string,
   content: Blob,
 ) {
-  const fd = new FormData();
-
-  fd.append("title", title);
-  fd.append("createNewIfExist", "true");
-  fd.append("file", content, title);
-
-  const res = await request({
-    method: "post",
-    url: `/files/${folderId}/insert`,
-    data: fd,
-  });
-
-  return res as TFile;
+  return call<TFile>(
+    foldersApi.insertFile({
+      folderId,
+      insertFileFile: new File([content], title, { type: content.type }),
+      insertFileTitle: title,
+      insertFileCreateNewIfExist: true,
+    }),
+  );
 }
 
 export async function updateFileStream(

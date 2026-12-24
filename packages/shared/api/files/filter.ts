@@ -35,6 +35,8 @@
 
 // @ts-nocheck
 
+import type { FoldersApiGetFolderByFolderIdRequest } from "@onlyoffice/docspace-api-sdk";
+
 import {
   ApplyFilterOption,
   FilterLocation,
@@ -419,7 +421,7 @@ class FilesFilter {
     return this.page > 0;
   };
 
-  toApiUrlParams = () => {
+  private getApiDto = () => {
     const fixedValidObject = validateAndFixObject(this, typeDefinition);
 
     const {
@@ -456,7 +458,7 @@ class FilesFilter {
         ? authorType.slice(authorType.indexOf("_") + 1)
         : null;
 
-    const dtoFilter = {
+    return {
       count: pageCount,
       startIndex: startIndex || this.getStartIndex(),
       page,
@@ -481,9 +483,33 @@ class FilesFilter {
         ? this.metadataFilters
         : null,
     };
+  };
 
-    const str = toUrlParams(dtoFilter, true);
-    return str;
+  toApiUrlParams = () => {
+    return toUrlParams(this.getApiDto(), true);
+  };
+
+  toApiParams = (): Omit<FoldersApiGetFolderByFolderIdRequest, "folderId"> => {
+    const {
+      page,
+      searchInContent,
+      parentId,
+      sortby: sortBy,
+      withSubfolders: withSubFolders,
+      folderType,
+      metadataFilters,
+      ...dto
+    } = this.getApiDto();
+
+    const params = Object.fromEntries(
+      Object.entries({ ...dto, sortBy, withSubFolders, folderType }).filter(
+        ([, value]) => value,
+      ),
+    );
+
+    return metadataFilters
+      ? { ...params, metadataFilters: JSON.stringify(metadataFilters) }
+      : params;
   };
 
   toUrlParams = () => {

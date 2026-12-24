@@ -28,14 +28,15 @@ describe("openEdit", () => {
   it("sends no action when none is given", async () => {
     await openEdit(1);
 
-    expect(getUrl()).toBe("/files/file/1/openedit?");
+    expect(getUrl()).toBe("/files/file/1/openedit");
   });
 
   it("passes the action as a flag next to the other params", async () => {
     await openEdit(1, undefined, "doc", undefined, "key", "2", "fill");
 
-    expect(getUrl()).toBe(
-      "/files/file/1/openedit?doc=doc&share=key&editorType=2&fill=true",
+    expect(getUrl()).toBe("/files/file/1/openedit?editorType=2&fill=true");
+    expect(request).toHaveBeenCalledWith(
+      expect.objectContaining({ params: { share: "key" } }),
     );
   });
 

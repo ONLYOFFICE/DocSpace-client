@@ -33,124 +33,141 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  FilesSettingsApi,
+  LoginProvider,
+  ThirdPartyApi,
+  ThirdPartyIntegrationApi,
+} from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import type { Nullable } from "../../types";
+import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import type {
   SettingsThirdPartyType,
   TConnectingStorages,
+  TFolder,
   TThirdParties,
   TThirdPartyCapabilities,
 } from "./types";
 
-export function enableThirdParty(val: boolean) {
-  const data = { set: val };
-  return request({ method: "put", url: "files/thirdparty", data });
+type TProviderId = Nullable<number | string>;
+
+const filesSettingsApi = createSdkApi(FilesSettingsApi);
+const thirdPartyApi = createSdkApi(ThirdPartyApi);
+const thirdPartyIntegrationApi = createSdkApi(ThirdPartyIntegrationApi);
+
+const hasProviderId = (providerId?: TProviderId) =>
+  providerId !== undefined && providerId !== null && providerId !== "";
+
+const toProviderId = (providerId?: TProviderId) => {
+  const id = hasProviderId(providerId) ? Number(providerId) : Number.NaN;
+
+  if (!Number.isInteger(id)) throw new Error(`Unknown value: ${providerId}`);
+
+  return id;
+};
+
+export async function enableThirdParty(val: boolean) {
+  return call<boolean>(
+    filesSettingsApi.changeAccessToThirdparty({
+      settingsRequestDto: { set: val },
+    }),
+  );
 }
 
 export async function getThirdPartyList() {
-  const res = (await request({
-    method: "get",
-    url: "files/thirdparty",
-  })) as TThirdParties;
-
-  return res;
+  return call<TThirdParties>(thirdPartyIntegrationApi.getThirdPartyAccounts());
 }
 
-export function saveThirdParty(
+export async function saveThirdParty(
   url: string,
   login: string,
   password: string,
   token: string,
-  isCorporate: boolean,
+  _isCorporate: boolean,
   customerTitle: string,
   providerKey: string,
-  providerId: string,
-  isRoomsStorage: boolean,
+  providerId?: TProviderId,
+  _isRoomsStorage?: boolean,
 ) {
-  const data = {
-    url,
-    login,
-    password,
-    token,
-    isCorporate,
-    customerTitle,
-    providerKey,
-    providerId,
-    isRoomsStorage,
-  };
-  const skipRedirect = true;
-
-  return request(
-    { method: "post", url: "files/thirdparty", data },
-    skipRedirect,
-  ) as Promise;
+  return call<TFolder>(
+    thirdPartyIntegrationApi.saveThirdParty(
+      {
+        thirdPartyRequestDto: {
+          url,
+          login,
+          password,
+          token,
+          customerTitle,
+          providerKey,
+          providerId: hasProviderId(providerId)
+            ? toProviderId(providerId)
+            : undefined,
+        },
+      },
+      sdkOptions({ skipRedirect: true }),
+    ),
+  );
 }
 
-// TODO: Need update res type
-export function saveSettingsThirdParty(
+export async function saveSettingsThirdParty(
   url: string,
   login: string,
   password: string,
   token: string,
-  isCorporate: boolean,
+  _isCorporate: boolean,
   customerTitle: string,
   providerKey: string,
-  providerId: string,
+  _providerId?: TProviderId,
 ) {
-  const data = {
-    url,
-    login,
-    password,
-    token,
-    isCorporate,
-    customerTitle,
-    providerKey,
-    providerId,
-  };
-  return request({ method: "post", url: "files/thirdparty/backup", data });
+  return call<TFolder>(
+    thirdPartyIntegrationApi.saveThirdPartyBackup({
+      thirdPartyBackupRequestDto: {
+        url,
+        login,
+        password,
+        token,
+        customerTitle,
+        providerKey,
+      },
+    }),
+  );
 }
 
-// TODO: Need update res type
-export function getSettingsThirdParty(signal?: AbortSignal) {
-  return request<SettingsThirdPartyType>({
-    method: "get",
-    url: "files/thirdparty/backup",
-    signal,
-  });
+export async function getSettingsThirdParty(signal?: AbortSignal) {
+  return call<SettingsThirdPartyType>(
+    thirdPartyIntegrationApi.getBackupThirdPartyAccount({ signal }),
+  );
 }
 
-export function deleteThirdParty(providerId: string) {
-  return request({ method: "delete", url: `files/thirdparty/${providerId}` });
+export async function deleteThirdParty(providerId: number | string) {
+  return call<string>(
+    thirdPartyIntegrationApi.deleteThirdParty({
+      providerId: toProviderId(providerId),
+    }),
+  );
 }
 
 export async function getThirdPartyCapabilities() {
-  const res = (await request({
-    method: "get",
-    url: "files/thirdparty/capabilities",
-  })) as TThirdPartyCapabilities;
-
-  return res;
+  return call<TThirdPartyCapabilities>(
+    thirdPartyIntegrationApi.getCapabilities(),
+  );
 }
 
 export async function openConnectWindow(service: string) {
-  const res = (await request({
-    method: "get",
-    url: `thirdparty/${service}`,
-  })) as string;
-
-  return res;
+  return call<string>(
+    thirdPartyApi.getThirdPartyCode({
+      provider: requireEnum(LoginProvider, service),
+    }),
+  );
 }
 
 export async function getConnectingStorages(paramsString?: string) {
-  const url = paramsString
-    ? `files/thirdparty/providers?${paramsString}`
-    : "files/thirdparty/providers";
+  const exclude = new URLSearchParams(paramsString).get("excludewebdav");
 
-  const res = (await request({
-    method: "get",
-    url,
-  })) as TConnectingStorages;
-
-  return res;
+  return call<TConnectingStorages>(
+    thirdPartyIntegrationApi.getAllProviders({
+      excludewebdav: exclude === null ? undefined : exclude === "true",
+    }),
+  );
 }

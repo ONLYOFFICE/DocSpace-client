@@ -92,7 +92,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Several items or a folder: archive with progress | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:343, 401, 419`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:28` | UNIT-CONFIRMED |
 | Download as: formats, passwords, Continue disabled until given | `packages/shared/dialogs/download-dialog/DownloadDialog.test.tsx:103-191` | UNIT-CONFIRMED |
 | **Locking a file** | | |
-| `lockFile` sets and clears the lock | `packages/shared/api/files/index.ts:1161` | CODE-ONLY |
+| `lockFile` sets and clears the lock | `packages/shared/api/files/files.ts:181` | CODE-ONLY |
 | Who may lock | `../server/openspec/specs/file-operations/spec.md`, "Locking and unlocking a file" | SERVER-SPEC |
 | **Versions of a file** | | |
 | History, restore, comment, delete; the current revision closed as a version from the file's menu (the switch of a single version in the history is commented out) | `packages/client/src/pages/VersionHistory`; `packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts:231-238`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:86` (finalize) | CODE-ONLY |

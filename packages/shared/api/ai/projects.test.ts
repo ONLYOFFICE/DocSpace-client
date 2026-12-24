@@ -390,7 +390,7 @@ describe("the calls", () => {
       let polls = 0;
       route({
         "DELETE /files/rooms/7": { id: "op1", finished: false, error: "" },
-        "get /files/fileops?id=op1": () => {
+        "GET /files/fileops?id=op1": () => {
           polls += 1;
           return [{ id: "op1", finished: polls > 1, error: "" }];
         },
@@ -411,7 +411,7 @@ describe("the calls", () => {
       vi.useFakeTimers();
       route({
         "DELETE /files/rooms/7": { id: "op1", finished: false, error: "" },
-        "get /files/fileops?id=op1": [{ id: "op1", finished: true, error: "Room is locked" }],
+        "GET /files/fileops?id=op1": [{ id: "op1", finished: true, error: "Room is locked" }],
       });
       const deleting = expect(deleteAiProject(7)).rejects.toThrow("Room is locked");
       await vi.advanceTimersByTimeAsync(1000);
@@ -422,7 +422,7 @@ describe("the calls", () => {
       vi.useFakeTimers();
       route({
         "DELETE /files/rooms/7": { id: "op1", finished: false, error: "" },
-        "get /files/fileops?id=op1": [],
+        "GET /files/fileops?id=op1": [],
       });
       const deleting = deleteAiProject(7);
       await vi.advanceTimersByTimeAsync(1000);

@@ -33,53 +33,48 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { FilesApi, PrivacyRoomApi } from "@onlyoffice/docspace-api-sdk";
 
 import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TFileEncryptionInfo, TFileKeysWritten } from "./types";
 
+const filesApi = createSdkApi(FilesApi);
+const privacyRoomApi = createSdkApi(PrivacyRoomApi);
+
 // TODO: Need update res type
-export function setEncryptionKeys(keys: { [key: string]: string | boolean }) {
-  const data = {
+export async function setEncryptionKeys(keys: {
+  [key: string]: string | boolean;
+}) {
+  const encryptionKeyRequestDto: object = {
     publicKey: keys.publicKey,
     privateKeyEnc: keys.privateKeyEnc,
     enable: keys.enable,
     update: keys.update,
   };
-  return request({
-    method: "put",
-    url: "privacyroom/keys",
-    data,
-  });
+
+  return call(privacyRoomApi.replaceKey({ encryptionKeyRequestDto }));
 }
 
 export async function getEncryptionKeys() {
-  const res = (await request({
-    method: "get",
-    url: "privacyroom/keys",
-  })) as { [key: string]: string | boolean };
-
-  return res;
+  return call<{ [key: string]: string | boolean }>(
+    privacyRoomApi.getUserKeys(),
+  );
 }
 
 // TODO: Need update res type
 export async function getEncryptionAccess(fileId: number | string) {
-  const res = (await request({
+  const res = await request<{ [key: string]: string | boolean }>({
     method: "get",
     url: `privacyroom/access/${fileId}`,
     data: fileId,
-  })) as { [key: string]: string | boolean };
+  });
 
-  return res;
+  return res!;
 }
 
 export async function getFileEncryptionAccess(fileId: number | string) {
-  const res = await request({
-    method: "get",
-    url: `files/${fileId}/access`,
-  });
-
-  return res as TFileEncryptionInfo;
+  return call<TFileEncryptionInfo>(filesApi.getEncryptionInfo({ fileId }));
 }
 
 export async function setFileEncryptionKeys(
@@ -90,11 +85,9 @@ export async function setFileEncryptionKeys(
     privateKeyEnc: string;
   }>,
 ): Promise<TFileKeysWritten> {
-  const res = (await request({
-    method: "put",
-    url: `files/${fileId}/access`,
-    data: keys,
-  })) as Partial<TFileKeysWritten> | undefined;
+  const res = await call<Partial<TFileKeysWritten> | undefined>(
+    filesApi.setEncryptionInfo({ fileId, accessRequestKeyDto: keys }),
+  );
 
   return { skippedUserIds: res?.skippedUserIds ?? [] };
 }

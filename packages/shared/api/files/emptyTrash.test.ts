@@ -22,7 +22,8 @@ describe("emptyTrash", () => {
     await emptyTrash();
 
     expect(request).toHaveBeenCalledWith({
-      method: "put",
+      method: "PUT",
+      headers: {},
       url: "/files/fileops/emptytrash?single=true",
     });
   });
@@ -36,7 +37,8 @@ describe("emptyTrash", () => {
     ]);
 
     expect(request).toHaveBeenCalledWith({
-      method: "put",
+      method: "PUT",
+      headers: {},
       url: "/files/fileops/emptytrash?single=true&folderType=16&folderType=19&folderType=22&folderType=29",
     });
   });
@@ -45,7 +47,8 @@ describe("emptyTrash", () => {
     await emptyTrash([]);
 
     expect(request).toHaveBeenCalledWith({
-      method: "put",
+      method: "PUT",
+      headers: {},
       url: "/files/fileops/emptytrash?single=true",
     });
   });

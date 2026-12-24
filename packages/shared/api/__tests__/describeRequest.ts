@@ -50,9 +50,9 @@ export const describeRequest = ([options, skipRedirect, isOAuth]: [
   isOAuth?: boolean,
 ]) => {
   const url = new URL(options.url ?? "", "http://portal/");
-  Object.entries(options.params ?? {}).forEach(([key, value]) =>
-    url.searchParams.append(key, String(value)),
-  );
+  Object.entries(options.params ?? {}).forEach(([key, value]) => {
+    if (value != null) url.searchParams.append(key, String(value));
+  });
   const query = [...url.searchParams].map(([key, value]) => `${key}=${value}`);
   const body = parse(options.data);
   const { "Content-Type": _, ...headers } = options.headers ?? {};

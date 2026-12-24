@@ -27,6 +27,15 @@ describe("getWebsiteDisplayUrl", () => {
     ).toBe("https://пример.рф/путь?q=1");
   });
 
+  it("decodes the last label of a host that has a port", () => {
+    expect(
+      getWebsiteDisplayUrl("https://xn--e1afmkfd.xn--p1ai:8080/docs"),
+    ).toBe("https://пример.рф:8080/docs");
+    expect(getWebsiteDisplayUrl("http://[::1]:8080/")).toBe(
+      "http://[::1]:8080/",
+    );
+  });
+
   it("leaves an ASCII address alone", () => {
     expect(getWebsiteDisplayUrl("https://example.com/docs/")).toBe(
       "https://example.com/docs/",

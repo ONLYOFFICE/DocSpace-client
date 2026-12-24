@@ -103,8 +103,8 @@ const decodePunycode = (input: string): string => {
 
 /**
  * A host name as people read it: every `xn--` label turned back into its
- * Unicode form ("xn--e1afmkfd.xn--p1ai" -> "пример.рф"). A label that does
- * not decode is kept as it is.
+ * Unicode form: "xn--mnchen-3ya.de" reads as the German name of Munich
+ * with its u-umlaut. A label that does not decode is kept as it is.
  */
 export const toUnicodeHost = (host: string): string =>
   host
@@ -122,7 +122,7 @@ export const toUnicodeHost = (host: string): string =>
 /**
  * A website address as people read it: the host in Unicode and the rest
  * without percent-encoding. The browser's URL parser stores both encoded,
- * so an address typed as "пример.рф/путь" would otherwise read
+ * so an address typed in Cyrillic would otherwise read
  * "xn--e1afmkfd.xn--p1ai/%D0%BF...". For display only: links keep the
  * address as stored.
  */
@@ -138,5 +138,8 @@ export const getWebsiteDisplayUrl = (url: string): string => {
     // A malformed escape: the rest stays as it is.
   }
 
-  return `${scheme}${toUnicodeHost(host)}${readableRest}`;
+  // The port is no part of the last label: with it the label would not decode.
+  const [, hostname = host, port = ""] = /^(.*?)(:\d*)?$/.exec(host) ?? [];
+
+  return `${scheme}${toUnicodeHost(hostname)}${port}${readableRest}`;
 };

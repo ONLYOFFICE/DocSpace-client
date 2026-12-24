@@ -197,7 +197,6 @@ describe("ContextOptionsStore — action handler delegation (batch 6)", () => {
         oformsStore: {
           setTemplateGalleryVisible,
           setCreateRoomFromTemplate,
-          setOformFromFolderId: vi.fn(),
         },
       });
       store.onShowTemplateGallery();
@@ -212,7 +211,6 @@ describe("ContextOptionsStore — action handler delegation (batch 6)", () => {
       oformsStore: {
         setTemplateGalleryVisible: vi.fn(),
         setCreateRoomFromTemplate,
-        setOformFromFolderId: vi.fn(),
       },
     });
     store.onShowTemplateGallery(true);

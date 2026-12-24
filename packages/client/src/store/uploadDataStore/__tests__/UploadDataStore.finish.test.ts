@@ -42,11 +42,13 @@ import { OPERATIONS_NAME } from "@docspace/shared/constants";
 import { TIMEOUT } from "SRC_DIR/helpers/filesConstants";
 
 import type { TTranslation } from "@docspace/shared/types";
+import QuotaExceededToast from "SRC_DIR/components/panels/UploadPanel/QuotaExceededToast";
 
 const t = ((key: string) => key) as unknown as TTranslation;
 
 type TransElementLike = {
-  props: { i18nKey: string; values?: Record<string, number> };
+  type: unknown;
+  props: { i18nKey: string };
 };
 
 beforeEach(() => {
@@ -362,7 +364,7 @@ describe("UploadDataStore.showFinishUploadToastr — characterization", () => {
     expect(toastr.warning).not.toHaveBeenCalled();
   });
 
-  it("prefers the quota toast (with uploaded/total counters) over every other error toast", () => {
+  it("prefers the quota toast over every other error toast", () => {
     const { store } = createTestUploadDataStore();
     const quotaErr = makeUploadFile({
       error: "quota exceeded",
@@ -381,9 +383,7 @@ describe("UploadDataStore.showFinishUploadToastr — characterization", () => {
     expect(toastr.error).toHaveBeenCalledTimes(1);
     const [element, title, timeout, withCross] = vi.mocked(toastr.error).mock
       .calls[0] as unknown as [TransElementLike, null, number, boolean];
-    expect(element).toBeDefined();
-    expect(element.props.i18nKey).toBe("UploadPanel:QuotaExceededDuringUpload");
-    expect(element.props.values).toEqual({ uploaded: 3, total: 4 });
+    expect(element.type).toBe(QuotaExceededToast);
     expect(title).toBeNull();
     expect(timeout).toBe(60000);
     expect(withCross).toBe(true);

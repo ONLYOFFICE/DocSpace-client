@@ -81,6 +81,7 @@ describe("setConversionPercentImpl", () => {
       percent: 80,
       completed: false,
       alert: true,
+      errorCount: 0,
     });
 
     store.uploaded = false;

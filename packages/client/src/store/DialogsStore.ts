@@ -369,8 +369,6 @@ class DialogsStore {
 
   metadataAIPanelData: TMetadataAIPanelData = { visible: false };
 
-  submitToGalleryDialogVisible = false;
-
   linkParams: Nullable<LinkParamsType> = null;
 
   leaveRoomDialogVisible = false;
@@ -1196,10 +1194,6 @@ class DialogsStore {
     createRoomConfirmDialogVisible: boolean,
   ) => {
     this.createRoomConfirmDialogVisible = createRoomConfirmDialogVisible;
-  };
-
-  setSubmitToGalleryDialogVisible = (submitToGalleryDialogVisible: boolean) => {
-    this.submitToGalleryDialogVisible = submitToGalleryDialogVisible;
   };
 
   setFormItem = (formItem: Nullable<TFormItem>) => {

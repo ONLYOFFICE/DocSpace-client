@@ -769,10 +769,9 @@ const onCreateRoomFromTemplateImpl = (self: ContextOptionsStore) => {
 
   if (!gallerySelected) return;
 
-  const extension = self.oformsStore.currentExtensionGallery.replace(".", "");
-  const title = gallerySelected.title;
+  const { url, title, ext: extension } = gallerySelected;
 
-  setFormTemplateForNewRoom({ id: gallerySelected.id, title, extension });
+  setFormTemplateForNewRoom({ url, title, extension });
 
   // Consume the selection: it has been handed to the room flow, and leaving it
   // set would let a stray create fall through to the file-creation branch below
@@ -797,8 +796,6 @@ export const onCreateTemplateImpl = async (
   self: ContextOptionsStore,
   _navigate?: unknown,
 ) => {
-  self.oformsStore.setIsVisibleInfoPanelTemplateGallery(false);
-
   if (self.oformsStore.createRoomFromTemplate)
     return onCreateRoomFromTemplateImpl(self);
 
@@ -808,7 +805,7 @@ export const onCreateTemplateImpl = async (
   const { gallerySelected } = self.oformsStore;
   if (!gallerySelected) return;
 
-  const extension = self.oformsStore.currentExtensionGallery.replace(".", "");
+  const extension = gallerySelected.ext;
 
   const event: TStoreCustomEvent = new CustomEvent(Events.CREATE, {
     detail: {

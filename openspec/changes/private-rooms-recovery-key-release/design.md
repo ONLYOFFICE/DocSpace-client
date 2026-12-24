@@ -350,6 +350,22 @@ approved texts, the translations and the last merge of the release.
 | `pnpm test:pre-push:no-cache` | green, 243 s |
 | The manual CI | not run: it waits for the translations (2.4) |
 
+## Closing runs
+
+Run on 2026-12-24 on the code of `dc1eee0f397`, which holds `release/v4.1.0` at
+`35ac3ea9a4e`. The mocks were compared with the server branch at `6804099e3a`: of its
+commits since `552b17d8eb` that touch private rooms, all are mirrored or change no
+answer the mocks give, and after `3406977ff9` only the multi-region site service changed.
+
+| Run | Result |
+|---|---|
+| E2E of private rooms, keys management and the organization key, client, Docker, 325 tests | 325 passed, screenshots compared |
+| `__tests__/e2e/private`, SDK, Docker, 66 tests | 59 passed, 7 skipped, as before |
+| `common/tests` with the completeness of every language, `pnpm licenses-audit` | green |
+
+A text changed after this on the word of the lawyers asks for the specs of its dialog
+again, not for the whole set.
+
 ## Risks / Trade-offs
 
 - [The lawyers ask for another promise, not another wording] → That changes

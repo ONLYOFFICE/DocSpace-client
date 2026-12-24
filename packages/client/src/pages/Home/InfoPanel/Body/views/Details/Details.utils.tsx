@@ -570,8 +570,16 @@ class DetailsHelper {
     if (
       "roomType" in this.item &&
       this.item.roomType === RoomsType.KnowledgeRoom
-    )
-      return text(`${this.t("Common:Files")}: ${this.item.filesCount}`);
+    ) {
+      const files = `${this.t("Common:Files")}: ${this.item.filesCount}`;
+      // A server that does not count the websites yet leaves the files alone.
+      const websitesCount =
+        "websitesCount" in this.item ? this.item.websitesCount : null;
+
+      if (typeof websitesCount !== "number") return text(files);
+
+      return text(`${files} | ${this.t("Common:Websites")}: ${websitesCount}`);
+    }
     return text(
       `${this.t("Common:Folders")}: ${this.item.foldersCount} | ${this.t(
         "Common:Files",

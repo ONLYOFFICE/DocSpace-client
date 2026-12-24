@@ -38,11 +38,19 @@ The state of a knowledge base SHALL be the one its entry in the rooms list carri
 - **THEN** no request reads the files of a base to tell its state
 
 ### Requirement: Knowledge base in the Info panel
-The Details tab of a knowledge base SHALL show its owner, its content as the number of its files ("Files: N"), its Status (`Common:Status`): "Indexing", "Error" or "Indexed" (`Common:Indexed`), its modification date, who modified it last, its creation date, its tags and its storage, and SHALL show no room type. Status SHALL be left out while it is not known and for a base with no files.
+The Details tab of a knowledge base SHALL show its owner, its content as the number of its files and, when the server counts them, of its websites ("Files: N | Websites: M", "Files: N" alone from a server that does not), its Status (`Common:Status`): "Indexing", "Error" or "Indexed" (`Common:Indexed`), its modification date, who modified it last, its creation date, its tags and its storage, and SHALL show no room type. Status SHALL be left out while it is not known and for a base with no files.
 
 #### Scenario: Indexed base
 - **WHEN** a user selects "Company policies", whose 48 files are indexed, with the Info panel open on Details
 - **THEN** the properties read "Files: 48" and Status "Indexed"
+
+#### Scenario: Base with websites
+- **WHEN** a user selects a base that holds 3 files and 2 websites
+- **THEN** its content reads "Files: 3 | Websites: 2"
+
+#### Scenario: Base with no website
+- **WHEN** a user selects a base of 3 files to which no website has been added
+- **THEN** its content reads "Files: 3 | Websites: 0"
 
 ### Requirement: Used by of a knowledge base
 Used by SHALL tell how many agents use the base as a skill set's Used by does (`ai-skill-sets`, "Used by of a skill set"): every such agent is counted, the wording and the dash are the same, and it follows a change without a reload.

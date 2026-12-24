@@ -187,6 +187,12 @@ export type TRoom = {
    * when no file is queued. Only a knowledge base carries it.
    */
   vectorizationStatus?: VectorizationStatus | null;
+  /**
+   * How many websites a knowledge base holds, in any state of indexing: the
+   * number of the whole room, whatever the filter of its list. Only a
+   * knowledge base carries it.
+   */
+  websitesCount?: number | null;
   new: number;
   mute: boolean;
   tags: string[];

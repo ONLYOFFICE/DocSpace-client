@@ -239,6 +239,9 @@ class SelectedFolderStore {
 
   vectorizationStatus: VectorizationStatus | null = null;
 
+  /** The websites of an open knowledge base; null for any other folder. */
+  websitesCount: number | null = null;
+
   aiSummary: TAiSummary | undefined;
 
   constructor(protected settingsStore: SettingsStore) {
@@ -325,6 +328,7 @@ class SelectedFolderStore {
       saveFormAsXLSX: this.saveFormAsXLSX,
       originalFormId: this.originalFormId,
       vectorizationStatus: this.vectorizationStatus,
+      websitesCount: this.websitesCount,
       aiSummary: this.aiSummary,
     };
   };
@@ -395,6 +399,7 @@ class SelectedFolderStore {
     this.saveFormAsXLSX = false;
     this.originalFormId = null;
     this.vectorizationStatus = null;
+    this.websitesCount = null;
     this.aiSummary = undefined;
   };
 

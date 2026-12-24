@@ -1,20 +1,20 @@
 {
-  "key_path": "WebsiteHostRefused",
-  "content": "This address cannot be added: its host was not found or is not allowed.",
-  "content_en_sha1_hash": "bf3a442cfb78a4cd8779baced145d6a9df8941b0",
-  "created_at": "2026-12-23T13:46:13.493Z",
-  "updated_at": "2026-12-23T13:46:26.644Z",
+  "key_path": "Websites",
+  "content": "Websites",
+  "content_en_sha1_hash": "a87a48da60ac110880ba420c176bfa3b966a1bbc",
+  "created_at": "2026-12-24T01:59:20.105Z",
+  "updated_at": "2026-12-24T01:59:45.194Z",
   "comment": {
-    "text": "Error text under the Address field of the Add public website dialog of a knowledge base, shown when the server refuses the typed address because its host (the domain of the URL) does not exist or is a local or private address that is not allowed. Full sentence ending with a period.",
+    "text": "Label in the Content row of the Details tab of the Info panel, shown for a knowledge base. A plural noun followed by a colon and a number: how many websites the knowledge base holds, next to the same count of its files (Files: 3 | Websites: 2). Keep it a short label.",
     "is_auto": true,
-    "updated_at": "2026-12-23T13:46:26.644Z",
+    "updated_at": "2026-12-24T01:59:45.194Z",
     "model": "claude-fable-5-2"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/components/dialogs/AddKnowledgeWebsiteDialog/index.tsx",
-      "line_number": 167,
-      "context": "hasError={!!error}\n errorMessage={\n error === \"exists\"\n ? t(\"Common:WebsiteAlreadyAdded\")\n : error === \"refused\"\n ? t(\"Common:WebsiteHostRefused\")\n : error === \"tooLong\"\n ? t(\"Common:WebsiteUrlTooLong\", {\n maxLength: MAX_WEBSITE_URL_LENGTH,\n })\n : t(\"Common:InvalidLink\")",
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Details/Details.utils.tsx",
+      "line_number": 581,
+      "context": "const websitesCount =\n \"websitesCount\" in this.item ? this.item.websitesCount : null;\n \n if (typeof websitesCount !== \"number\") return text(files);\n \n return text(`${files} | ${this.t(\"Common:Websites\")}: ${websitesCount}`);\n }\n return text(\n `${this.t(\"Common:Folders\")}: ${this.item.foldersCount} | ${this.t(\n \"Common:Files\",\n )}: ${this.item.filesCount}`,",
       "module": "/packages/client"
     }
   ],

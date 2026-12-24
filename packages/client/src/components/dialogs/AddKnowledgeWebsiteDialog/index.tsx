@@ -65,6 +65,10 @@ const URL_PLACEHOLDER = "https://";
 
 type TError = "invalid" | "tooLong" | "exists" | "refused" | null;
 
+type TRefusal = {
+  response?: { status?: number; data?: { error?: { message?: string } } };
+};
+
 /**
  * Adds a public website to the open knowledge base: one address, which the
  * AI chats that use the knowledge base can then open. The server stores the
@@ -79,6 +83,7 @@ const AddKnowledgeWebsiteDialog = () => {
 
   const [value, setValue] = useState("");
   const [error, setError] = useState<TError>(null);
+  const [refusal, setRefusal] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   const roomId = selectedFolderStore.id;
@@ -122,15 +127,18 @@ const AddKnowledgeWebsiteDialog = () => {
       toastr.success(t("Common:WebsiteAdded"));
       dialogsStore.setAddKnowledgeWebsiteDialogVisible(false);
     } catch (err) {
-      const status = (err as { response?: { status?: number } })?.response
-        ?.status;
+      const response = (err as TRefusal)?.response;
+      const message = response?.data?.error?.message;
 
-      // The address passed the checks of the form, so a 400 is about its
-      // host: it does not exist or is not allowed. The server's own message
-      // has no translations, so the dialog tells it in its own words.
-      if (status === 409) setError("exists");
-      else if (status === 400) setError("refused");
-      else toastr.error(err as Error);
+      // The address passed the checks of the form, so a 400 is about what
+      // only the server can tell: the host does not exist, is not allowed or
+      // could not be reached. It says so in the portal's language, and the
+      // dialog shows its words under the field.
+      if (response?.status === 409) setError("exists");
+      else if (response?.status === 400 && message) {
+        setRefusal(message);
+        setError("refused");
+      } else toastr.error(err as Error);
     } finally {
       setIsSaving(false);
     }
@@ -164,7 +172,7 @@ const AddKnowledgeWebsiteDialog = () => {
               error === "exists"
                 ? t("Common:WebsiteAlreadyAdded")
                 : error === "refused"
-                  ? t("Common:WebsiteHostRefused")
+                  ? refusal
                   : error === "tooLong"
                   ? t("Common:WebsiteUrlTooLong", {
                       maxLength: MAX_WEBSITE_URL_LENGTH,

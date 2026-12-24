@@ -1809,8 +1809,6 @@
   --info-panel-details-border-color: #{$gray-light-mid};
   --info-panel-group-text-color: #{$gray};
   --info-panel-group-tag-color: #{$gray-strong};
-  --info-panel-gallery-border-color: #{$gray-strong};
-  --info-panel-gallery-description-color: #{$light-gray-dark};
   --info-panel-links-primary-color: #{$gray-text};
   --info-panel-links-bar-color: #{$light-gray-dark};
   --info-panel-subtitle-color: #{$gray};
@@ -1843,8 +1841,6 @@
   --info-panel-details-border-color: #{$gray-dark-strong};
   --info-panel-group-text-color: #{$gray-dark};
   --info-panel-group-tag-color: #{$gray-dark-strong};
-  --info-panel-gallery-border-color: #{$black};
-  --info-panel-gallery-description-color: #{$white};
   --info-panel-links-primary-color: #{$dark-gray-dark};
   --info-panel-links-bar-color: #{$dark-gray-dark};
   --info-panel-subtitle-color: #{$gray};
@@ -2299,46 +2295,12 @@
 
 .light {
   --template-gallery-header-border: #{$gray-light-mid};
-
-  --template-tile-border-hover: var(--color-scheme-main-accent);
-  --template-tile-text: #{$gray-text};
-  --template-tile-text-hover: var(--color-scheme-main-accent);
-
-  --template-tile-background: #{$white};
-  --template-tile-background-active: #{$light-gray-hover};
-  --template-tile-text-active: #{$gray-text};
   --template-tile-container-border: #{$light-gray-selected};
-
-  --template-tile-icon-background: #{$white};
-  --template-tile-icon-box-shadow: #{$box-shadow-dark-color};
-
-  --template-tile-icon-fill: #{$gray};
-
-  --template-gallery-empty-screen: #{$gray-text};
-
-  --template-gallery-view-button-border: #{$gray-strong};
 }
 
 .dark {
   --template-gallery-header-border: #{$gray-dark-strong};
-
-  --template-tile-border-hover: #{$white};
-  --template-tile-text: #{$dark-gray-dark};
-  --template-tile-text-hover: #{$white};
-
-  --template-tile-background: #{$dark-gray-light};
-  --template-tile-background-active: #{$black};
-  --template-tile-text-active: #{$dark-gray-dark};
   --template-tile-container-border: #{$gray-dark-strong};
-
-  --template-tile-icon-background: #{$black};
-  --template-tile-icon-box-shadow: #{$box-shadow-black-color};
-
-  --template-tile-icon-fill: #{$gray-dark};
-
-  --template-gallery-empty-screen: #{$dark-gray-dark};
-
-  --template-gallery-view-button-border: #{$gray-dark-strong};
 }
 
 .light {

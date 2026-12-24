@@ -3,7 +3,7 @@
   "content": "Clear filter",
   "content_en_sha1_hash": "b667d6f9f635decfb59140eb7361aedc90b3b761",
   "created_at": "2025-05-19T21:30:43.475Z",
-  "updated_at": "2026-11-27T15:01:39.626Z",
+  "updated_at": "2026-12-15T13:23:18.974Z",
   "comment": {
     "text": "This is a button label that resets all applied filters to their default state, clearing any search criteria or selections.",
     "is_auto": true,
@@ -27,12 +27,6 @@
       "file_path": "/packages/client/src/components/EmptyContainer/EmptyFilterContainer.js",
       "line_number": 181,
       "context": "const options = [\n {\n key: \"empty-view-filter\",\n to: \"\",\n description: t(\"Common:ClearFilter\"),\n icon: <ClearEmptyFilterSvg />,\n onClick: onResetFilter,\n },\n ];",
-      "module": "/packages/client"
-    },
-    {
-      "file_path": "/packages/client/src/components/TemplateGallery/TilesContainer/index.tsx",
-      "line_number": 147,
-      "context": "onClick={() => resetFilters(ext)}\n isHovered\n type={LinkType.action}\n fontWeight=\"600\"\n >\n {t(\"Common:ClearFilter\")}\n </Link>\n </div>\n }\n />\n );",
       "module": "/packages/client"
     },
     {
@@ -67,7 +61,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/data-import/components/AddEmailsStep/AccountsTable/TableView/index.tsx",
-      "line_number": 172,
+      "line_number": 219,
       "context": "type={LinkType.action}\n isHovered\n fontWeight=\"600\"\n onClick={onClearFilter}\n >\n {t(\"Common:ClearFilter\")}\n </Link>\n </div>\n }\n />\n )}",
       "module": "/packages/client"
     },
@@ -79,7 +73,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/data-import/components/SelectUsersStep/AccountsTable/TableView/index.tsx",
-      "line_number": 173,
+      "line_number": 171,
       "context": "type={LinkType.action}\n isHovered\n fontWeight=\"600\"\n onClick={onClearFilter}\n >\n {t(\"Common:ClearFilter\")}\n </Link>\n </div>\n }\n />\n )}",
       "module": "/packages/client"
     },
@@ -91,7 +85,7 @@
     },
     {
       "file_path": "/packages/client/src/pages/PortalSettings/categories/data-import/components/SelectUsersTypeStep/AccountsTable/TableView/index.tsx",
-      "line_number": 190,
+      "line_number": 207,
       "context": "type={LinkType.action}\n isHovered\n fontWeight=\"600\"\n onClick={onClearFilter}\n >\n {t(\"Common:ClearFilter\")}\n </Link>\n </div>\n }\n />\n )}",
       "module": "/packages/client"
     },

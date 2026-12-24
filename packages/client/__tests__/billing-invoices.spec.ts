@@ -265,6 +265,39 @@ test.describe("Billing invoices", () => {
     await expect(await invoice).toHaveURL(/\/invoice-15342\.pdf$/);
   });
 
+  test("a top-up without an invoice explains itself instead of linking to one", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    mockRequest.use(
+      depositsHandler([
+        DEPOSITS[0],
+        { ...DEPOSITS[1], hasInvoice: false },
+        DEPOSITS[2],
+      ]),
+    );
+
+    await openInvoices(page, baseUrl);
+
+    await expect(page.getByTestId("invoice_date")).toHaveCount(3);
+    await expect(invoiceLinks(page)).toHaveCount(2);
+
+    const creditDetails = page.getByTestId("credit_details_link");
+    await expect(creditDetails).toHaveCount(1);
+    await expect(creditDetails).toHaveText("View credit details");
+
+    await creditDetails.click();
+
+    await expect(
+      page.getByText(
+        "This is a subscription credit: the unused value of your subscription, added to the wallet when you switched to it. No invoice is issued for it.",
+      ),
+    ).toBeVisible();
+
+    await expectScreenshot(page, ["desktop", "invoices", "credit-details.png"]);
+  });
+
   test("a wallet that was never topped up shows the empty state", async ({
     page,
     baseUrl,

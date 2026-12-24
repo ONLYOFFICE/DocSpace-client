@@ -77,14 +77,14 @@ describe("CreateEditRoomStore.createFormFromTemplate", () => {
   it("creates the picked template inside the room and consumes it", async () => {
     const setFormTemplateForNewRoom = vi.fn();
     const store = createStore({
-      formTemplateForNewRoom: { id: 7, title: "Form", extension: "pdf" },
+      formTemplateForNewRoom: { url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf", title: "Form", extension: "pdf" },
       setFormTemplateForNewRoom,
     });
 
     await store.createFormFromTemplate(room);
 
     // Created straight into the room -- no staging folder, no copy.
-    expect(createFile).toHaveBeenCalledWith(99, "Form.pdf", undefined, 7);
+    expect(createFile).toHaveBeenCalledWith(99, "Form.pdf", undefined, "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf");
     // Consumed, so it cannot leak into the next room created.
     expect(setFormTemplateForNewRoom).toHaveBeenCalledWith(null);
   });
@@ -104,7 +104,7 @@ describe("CreateEditRoomStore.createFormFromTemplate", () => {
     (createFile as ReturnType<typeof vi.fn>).mockRejectedValueOnce("boom");
     const setFormTemplateForNewRoom = vi.fn();
     const store = createStore({
-      formTemplateForNewRoom: { id: 7, title: "Form", extension: "pdf" },
+      formTemplateForNewRoom: { url: "https://static-oforms.onlyoffice.com/files/en/pdf/7.pdf", title: "Form", extension: "pdf" },
       setFormTemplateForNewRoom,
     });
 

@@ -575,7 +575,7 @@ test.describe("Private section — rooms open inside it", () => {
     await expect(roomLink(page)).toBeVisible({ timeout: 15000 });
 
     await expect(page.getByTestId("private_section_note")).toHaveText(
-      "Files here are end-to-end encrypted: only room members can read them.",
+      "Files here are end-to-end encrypted: room members and people who have a link to the files can read them.",
     );
   });
 

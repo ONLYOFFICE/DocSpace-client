@@ -36,28 +36,28 @@ a disabled key is not deleted yet: until then its words still open the files pre
 
 | Key | Place | Text |
 |---|---|---|
-| `DashboardE2eRoomsDescription` | Dashboard: encrypted rooms card | End-to-end encrypted rooms. Files are encrypted on your device before upload and only the people you invite can read them. |
-| `DashboardE2eRoomsDescriptionWithRecoveryKey` | Dashboard: encrypted rooms card | Encrypted rooms. Files are encrypted on your device before upload. The people you invite and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. |
-| `EncryptedRoomsNoKeyDescription` | Private section, user without a key | Files in encrypted rooms are end-to-end encrypted. Only you and the room members can open them. Administrators outside the room cannot. |
-| `EncryptedRoomsNoKeyDescriptionWithRecoveryKey` | Private section, user without a key | Files in encrypted rooms are encrypted on your device. You, the room members and people who have a link to the files can open them, and so can whoever holds the recovery key of your organization. |
+| `DashboardE2eRoomsDescription` | Dashboard: encrypted rooms card | End-to-end encrypted rooms. Files are encrypted on your device before upload. The people you invite and people who have a link to the files can read them. |
+| `DashboardE2eRoomsDescriptionWithRecoveryKey` | Dashboard: encrypted rooms card | Encrypted rooms. Files are encrypted on your device before upload. The people you invite, people who have a link to the files and whoever holds the recovery key of your organization can read them. |
+| `EncryptedRoomsNoKeyDescription` | Private section, user without a key | Files in encrypted rooms are end-to-end encrypted. You, the room members and people who have a link to the files can open them. The server stores no key that opens them. |
+| `EncryptedRoomsNoKeyDescriptionWithRecoveryKey` | Private section, user without a key | Files in encrypted rooms are encrypted on your device. You, the room members, people who have a link to the files and whoever holds the recovery key of your organization can open them. |
 | `KeySetupIntro` | Key setup dialog | Encrypted rooms are end-to-end encrypted: your key encrypts files on your device, and the server stores them only encrypted. Setting it up takes two steps. |
 | `KeySetupIntroWithRecoveryKey` | Key setup dialog | Files in encrypted rooms are encrypted on your device: your key encrypts them, and the server stores them only encrypted. The recovery key of your organization can open them too. Setting it up takes two steps. |
 | `KeysManagementIntro` | Profile: Keys management intro | Your encryption key protects files in end-to-end encrypted rooms: the server stores them only encrypted. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
 | `KeysManagementIntroWithRecoveryKey` | Profile: Keys management intro | Your encryption key protects files in encrypted rooms: they are encrypted on your device, and the server stores them only encrypted. The recovery key of your organization can open them too. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
-| `PrivateRoomDescription` | Private room title tooltip | End-to-end encrypted: only room members can read the files |
-| `PrivateRoomDescriptionWithRecoveryKey` | Private room title tooltip | Encrypted on your device: room members, people who have a link to the files and the holder of your organization's recovery key can read them |
-| `PrivateRoomDisclosureBody` | SDK disclosure banner | Encryption runs entirely in your browser, so files are readable only by the people you invite. You rely on the code your workspace serves — lock your session when you are not using it. |
+| `PrivateRoomDescription` | Private room title tooltip | End-to-end encrypted: room members and people who have a link to the files can read them |
+| `PrivateRoomDescriptionWithRecoveryKey` | Private room title tooltip | Encrypted on your device: room members, people who have a link to the files and whoever holds the recovery key of your organization can read them |
+| `PrivateRoomDisclosureBody` | SDK disclosure banner | Encryption runs in your browser. Files are readable by the people you invite and by people who have a link to them. You rely on the code your workspace serves — lock your session when you are not using it. |
 | `PrivateRoomDisclosureBodyWithRecoveryKey` | SDK disclosure banner | Files are encrypted on your device, in your browser. They are readable by the people you invite, by people who have a link to them and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
 | `PrivateRoomDisclosureTitle` | SDK disclosure banner | Client-side end-to-end encryption |
 | `PrivateRoomDisclosureTitleWithRecoveryKey` | SDK disclosure banner | Encrypted on your device, with an organization recovery key |
 | `PrivateRoomEmptyTitle` | Empty private room | Files in this room are end-to-end encrypted |
 | `PrivateRoomEmptyTitleWithRecoveryKey` | Empty private room | Files in this room are encrypted on your device; your organization holds a recovery key |
-| `PrivateRoomPanelDescription` | Create room panel | A room for confidential files with end-to-end encryption: files are encrypted on your device, and only room members can read them. An encrypted room cannot be turned into a regular room. |
-| `PrivateRoomPanelDescriptionWithRecoveryKey` | Create room panel | A room for confidential files, encrypted on your device. Room members and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
-| `PrivateRoomsListEmptyDescription` | Empty private rooms list | Encrypted rooms are end-to-end encrypted. Files are encrypted on your device before upload and only the people you invite can read them. |
-| `PrivateRoomsListEmptyDescriptionWithRecoveryKey` | Empty private rooms list | Files in encrypted rooms are encrypted on your device before upload. The people you invite and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. |
-| `PrivateRoomsSectionNote` | Private section header note | Files here are end-to-end encrypted: only room members can read them. |
-| `PrivateRoomsSectionNoteWithRecoveryKey` | Private section header note | Files here are encrypted on your device: room members, people who have a link to the files and the holder of your organization's recovery key can read them. |
+| `PrivateRoomPanelDescription` | Create room panel | A room for confidential files with end-to-end encryption: files are encrypted on your device. Room members and people who have a link to the files can read them. An encrypted room cannot be turned into a regular room. |
+| `PrivateRoomPanelDescriptionWithRecoveryKey` | Create room panel | A room for confidential files, encrypted on your device. Room members, people who have a link to the files and whoever holds the recovery key of your organization can read them. An encrypted room cannot be turned into a regular room. |
+| `PrivateRoomsListEmptyDescription` | Empty private rooms list | Encrypted rooms are end-to-end encrypted. Files are encrypted on your device before upload. The people you invite and people who have a link to the files can read them. |
+| `PrivateRoomsListEmptyDescriptionWithRecoveryKey` | Empty private rooms list | Files in encrypted rooms are encrypted on your device before upload. The people you invite, people who have a link to the files and whoever holds the recovery key of your organization can read them. |
+| `PrivateRoomsSectionNote` | Private section header note | Files here are end-to-end encrypted: room members and people who have a link to the files can read them. |
+| `PrivateRoomsSectionNoteWithRecoveryKey` | Private section header note | Files here are encrypted on your device. Room members, people who have a link to the files and whoever holds the recovery key of your organization can read them. |
 
 About the key itself:
 

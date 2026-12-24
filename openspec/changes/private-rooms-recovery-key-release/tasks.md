@@ -104,7 +104,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 ## 12. What the legal review left to the plan owner
 
-- [ ] 12.1 The seven texts that say who can read the files on a portal without a recovery key name the people who have a link (design decision 11), and the wordings with a key follow the same order; translator comments renewed. The `content` and the hash in the metadata of the seven translated keys stay, as `.claude/rules/i18n.md` asks. Verify: `UT wordings.test.ts`; the unit tests of the places that show them; `texts.mjs`; locales
+- [x] 12.1 The seven texts that say who can read the files on a portal without a recovery key name the people who have a link (design decision 11), and the wordings with a key follow the same order; translator comments renewed. The `content` and the hash in the metadata of the seven translated keys stay, as `.claude/rules/i18n.md` asks. Verify: `UT wordings.test.ts`; the unit tests of the places that show them; `texts.mjs`; locales
 - [ ] 12.2 The texts about the check and about returned files after a deletion or an exposed key read more simply; the metadata of the translated keys of group 11 keeps the former content and hash until 2.4. Verify: `UT wordings.test.ts`; UT of the folder `organization-key`; `texts.mjs`; locales
 - [ ] 12.3 The guide: the section on what to settle before the key is created, the users of embedded rooms, what the check compares. Verify: every label it quotes exists in `Common.json`
 - [ ] 12.4 `texts.md`: the questions say what was decided, and `texts.mjs` also renews the last column of the corrected texts. Verify: `texts.mjs`; the number of texts under the questions

@@ -51,7 +51,10 @@ describe("Texts that say access cannot be restored have a wording for a portal w
 });
 
 describe("Texts of the recovery key name what it does not reach", () => {
-  it("Readers listed", () => {
+  it.each([
+    ["Readers listed", SUFFIX],
+    ["Readers listed without a recovery key", ""],
+  ])("%s", (_name, suffix) => {
     for (const key of [
       "DashboardE2eRoomsDescription",
       "EncryptedRoomsNoKeyDescription",
@@ -61,7 +64,7 @@ describe("Texts of the recovery key name what it does not reach", () => {
       "PrivateRoomsListEmptyDescription",
       "PrivateRoomsSectionNote",
     ]) {
-      expect(common[key + SUFFIX], key).toContain("people who have a link");
+      expect(common[key + suffix], key).toContain("people who have a link");
     }
   });
 

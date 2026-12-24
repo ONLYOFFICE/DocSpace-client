@@ -5,10 +5,10 @@
   "created_at": "2026-12-02T12:33:24.601Z",
   "updated_at": "2026-12-07T07:47:33.623Z",
   "comment": {
-    "text": "First line of the text under the title of the empty Encrypted rooms section, shown to a user without an encryption key. Three short sentences: files in encrypted rooms are end-to-end encrypted; only the user and the members of the room can open them; administrators of the workspace who are not members of the room cannot. Use the same term for encrypted rooms as the section name.",
+    "text": "First line of the text under the title of the empty Encrypted rooms section, shown to a user without an encryption key. Three short sentences: files in encrypted rooms are end-to-end encrypted; the user, the members of the room and anybody who has a link to the files can open them; the server keeps no key that would open the files. Use the same term for encrypted rooms as the section name.",
     "is_auto": true,
-    "updated_at": "2026-12-02T12:36:20.431Z",
-    "model": "claude-fable-5-2"
+    "updated_at": "2026-12-24T08:50:40.997Z",
+    "model": "claude-opus-5-6"
   },
   "usage": [
     {

@@ -216,7 +216,7 @@ const enterWords = async (page: Page, words: string) => {
   await wordsDialog(page).getByRole("button", { name: "Continue" }).click();
 };
 const WRONG_FORMER_WORDS = "These are not the words of the former key.";
-const WRONG_WORDS = "These words do not belong to the organization key of this portal.";
+const WRONG_WORDS = "These words do not belong to the organization key of this workspace.";
 const runDialog = (page: Page) => page.getByTestId("organization_key_carry_dialog");
 const result = (page: Page) => runDialog(page).getByTestId("organization_key_carry_result");
 /** A result with bad entries asks before its Close button closes it. */

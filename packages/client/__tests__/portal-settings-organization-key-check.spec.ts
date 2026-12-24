@@ -245,11 +245,12 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     });
 
     expect(covered(portal)).toEqual([701, 702, 703, 801, 802]);
-    expect(portal.recovery.getAudit().map((event) => event.action)).toContain("RecoveryKeyVerified");
+    await expect(checkDialog(page).getByTestId("organization_key_wraps_damaged")).toBeVisible();
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
     await leaveBadEntries(page);
-    await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
-    await expect(unchecked).toHaveText("0 not checked");
+    await expect(page.getByTestId("organization_key_wraps_verified")).toHaveCount(0);
+    await expect(unchecked).toHaveText("5 not checked");
+    expect(portal.recovery.getAudit().map((event) => event.action)).not.toContain("RecoveryKeyVerified");
   });
 
   test("Nothing is deleted without the confirmation and the password", async ({
@@ -291,9 +292,20 @@ test.describe("Organization key: check of the files prepared for recovery", () =
       "Files prepared for recovery: 1 of 2",
     ]);
     await expect(page.getByTestId("organization_key_coverage_files")).toHaveText("3 / 5");
+
+    // Nothing damaged is left, so the next full check records its time.
+    await expect(page.getByTestId("organization_key_wraps_verified")).toHaveCount(0);
+    await runCheck(page);
+    await expect(checkDialog(page).getByTestId("organization_key_wraps_result")).toContainText(
+      "Files whose stored key does not open them: 0",
+    );
+    await checkDialog(page).getByTestId("organization_key_wraps_close").click();
+    await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
+    await expect(page.getByTestId("organization_key_coverage_unchecked")).toHaveText("0 not checked");
+    expect(portal.recovery.getAudit().map((event) => event.action)).toContain("RecoveryKeyVerified");
   });
 
-  test("A check interrupted by a reload goes on and records the time only after a full pass", async ({
+  test("A check interrupted by a reload goes on from where it stopped", async ({
     page,
     mockRequest,
     baseUrl,
@@ -339,7 +351,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     );
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
     await leaveBadEntries(page);
-    await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
+    await expect(page.getByTestId("organization_key_wraps_verified")).toHaveCount(0);
     await expect(page.getByTestId("organization_key_wraps_interrupted")).toHaveCount(0);
   });
 });

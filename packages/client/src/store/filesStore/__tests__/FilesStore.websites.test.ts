@@ -473,4 +473,64 @@ describe("FilesStore.addWebsite", () => {
     expect(store.websites.map((w) => w.id)).toEqual([1, 2]);
     expect(store.filter.total).toBe(11);
   });
+
+  it("counts the added website in the Details, once", async () => {
+    mockWebsites(3);
+    const changeWebsitesCount = vi.fn();
+    const store = createTestFilesStore({
+      selectedFolderStore: { changeWebsitesCount },
+    });
+
+    store.addWebsite(website(3) as never);
+    store.addWebsite(website(3) as never);
+    await wsModifyKnowledgeWebsiteImpl(store, event("create", 3));
+
+    expect(changeWebsitesCount).toHaveBeenCalledTimes(1);
+    expect(changeWebsitesCount).toHaveBeenCalledWith(1);
+  });
+});
+
+describe("The number of websites in the Details", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("drops by the deleted websites that were listed", () => {
+    const changeWebsitesCount = vi.fn();
+    const store = createTestFilesStore({
+      selectedFolderStore: { changeWebsitesCount },
+    });
+    store.setWebsites([1, 2, 3].map(website) as never);
+
+    store.removeWebsites([1, 3, 9]);
+
+    expect(changeWebsitesCount).toHaveBeenCalledWith(-2);
+  });
+
+  it("is read again when a website outside the list is added or deleted", async () => {
+    vi.useFakeTimers();
+    const changeWebsitesCount = vi.fn();
+    const setWebsitesCount = vi.fn();
+    const store = createTestFilesStore({
+      selectedFolderStore: { changeWebsitesCount, setWebsitesCount },
+    });
+    store.setWebsites([1, 2].map(website) as never);
+    const getFolderInfo = vi
+      .spyOn(api.files, "getFolderInfo")
+      .mockResolvedValue({
+        id: ROOM_ID,
+        filesCount: 0,
+        foldersCount: 0,
+        websitesCount: 2,
+      } as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 5, 99));
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(getFolderInfo).toHaveBeenCalledTimes(1);
+    expect(setWebsitesCount).toHaveBeenCalledWith(2);
+    expect(changeWebsitesCount).not.toHaveBeenCalled();
+  });
 });

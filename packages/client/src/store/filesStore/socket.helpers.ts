@@ -338,6 +338,11 @@ export async function syncSelectedFolderCountsImpl(self: FilesStore) {
   runInAction(() => {
     self.selectedFolderStore.setFilesCount(folder.filesCount);
     self.selectedFolderStore.setFoldersCount(folder.foldersCount);
+    // A knowledge base alone carries the number of its websites: the folder
+    // read by its id is then the room.
+    const { websitesCount } = folder as Partial<TRoom>;
+    if (typeof websitesCount === "number")
+      self.selectedFolderStore.setWebsitesCount(websitesCount);
   });
 }
 

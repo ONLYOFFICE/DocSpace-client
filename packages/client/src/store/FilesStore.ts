@@ -1172,6 +1172,7 @@ class FilesStore {
     if (this._countedWebsiteIds.has(website.id)) return;
 
     this._countedWebsiteIds.add(website.id);
+    this.selectedFolderStore.changeWebsitesCount(1);
 
     const newFilter = this.filter.clone();
     newFilter.total += 1;
@@ -1233,6 +1234,7 @@ class FilesStore {
 
     this.websites = this.websites.filter((w) => !websiteIds.includes(w.id));
     this.setFilter(newFilter);
+    this.selectedFolderStore.changeWebsitesCount(-removed.length);
 
     if (this.selection.some((item) => itemIds.includes(item.id as string))) {
       this.setSelection(

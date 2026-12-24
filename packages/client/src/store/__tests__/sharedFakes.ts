@@ -41,6 +41,8 @@ export const fakeSelectedFolderStore = (): FakeStore => ({
   countFileCreated: vi.fn(),
   countFileDeleted: vi.fn(),
   setFoldersCount: vi.fn(),
+  setWebsitesCount: vi.fn(),
+  changeWebsitesCount: vi.fn(),
 });
 
 export const fakeTreeFoldersStore = (): FakeStore => ({

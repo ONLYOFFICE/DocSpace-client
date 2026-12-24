@@ -313,6 +313,12 @@ export async function wsModifyKnowledgeWebsiteImpl(
 
   if (!isOpen() || self.clientLoadingStore.isLoading) return;
 
+  // The Details count the websites of the whole base, while the rows below
+  // follow the loaded and filtered list: a website outside of it changes the
+  // number too, so it is read again from the server.
+  if (opt.cmd === "create" || opt.cmd === "delete")
+    self.debounceSyncSelectedFolderCounts();
+
   if (opt.cmd === "delete") {
     if (isListed()) self.removeWebsites([websiteId]);
     else if (self.hasMoreFiles)

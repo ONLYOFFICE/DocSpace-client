@@ -629,6 +629,22 @@ describe("syncSelectedFolderCounts", () => {
     expect(setFoldersCount).toHaveBeenCalledWith(2);
   });
 
+  it("takes the number of websites a knowledge base carries, leaves it for another folder", async () => {
+    const { store } = createCountingStore();
+    const setWebsitesCount = vi.fn();
+    store.selectedFolderStore.setWebsitesCount = setWebsitesCount;
+    const info = { id: 1, filesCount: 6, foldersCount: 2 };
+    vi.spyOn(api.files, "getFolderInfo")
+      .mockResolvedValueOnce(info as never)
+      .mockResolvedValueOnce({ ...info, websitesCount: 4 } as never);
+
+    await syncSelectedFolderCountsImpl(store);
+    expect(setWebsitesCount).not.toHaveBeenCalled();
+
+    await syncSelectedFolderCountsImpl(store);
+    expect(setWebsitesCount).toHaveBeenCalledWith(4);
+  });
+
   it("drops the answer when the user has left the folder meanwhile", async () => {
     const { store, setFilesCount } = createCountingStore();
     vi.spyOn(api.files, "getFolderInfo").mockImplementation(async () => {

@@ -118,7 +118,7 @@ test.describe("Paid backup top-up", () => {
   }) => {
     mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => jsonResponse(false)));
     const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
-    const backups = trackRequests(page, "POST", "portal/startbackup");
+    const backups = trackRequests(page, "POST", "backup/startbackup");
 
     await page.goto(`${baseUrl}${BACKUP_ROUTE}`);
     await expect(topUpAndCopyButton(page)).toBeVisible(FIRST_RENDER);
@@ -139,7 +139,7 @@ test.describe("Paid backup top-up", () => {
   }) => {
     mockRequest.use(http.post(apiUrl(DEPOSIT_PATH), () => billingFailed()));
     const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
-    const backups = trackRequests(page, "POST", "portal/startbackup");
+    const backups = trackRequests(page, "POST", "backup/startbackup");
 
     await page.goto(`${baseUrl}${BACKUP_ROUTE}`);
     await expect(topUpAndCopyButton(page)).toBeVisible(FIRST_RENDER);

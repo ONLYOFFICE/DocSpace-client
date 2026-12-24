@@ -198,6 +198,9 @@ export const designSelfHandler = (port: string) =>
     Response.json({ response: designOwner }),
   );
 
+const MEMBERS_AREA = "1";
+const GUESTS_AREA = "2";
+
 /** Members or Guests, as the page's `area` asks; a `group` narrows to its members. */
 export const designPeopleListHandler = (port: string) =>
   http.get(url(port, PATH_PEOPLE_LIST), ({ request }) => {
@@ -207,8 +210,8 @@ export const designPeopleListHandler = (port: string) =>
     const group = query.get("groupId") ?? query.get("group");
 
     const items = designPeople.filter((user) => {
-      if (area === "guests" && !user.isVisitor) return false;
-      if (area === "people" && user.isVisitor) return false;
+      if (area === GUESTS_AREA && !user.isVisitor) return false;
+      if (area === MEMBERS_AREA && user.isVisitor) return false;
       if (group && !user.groups.some(({ id }) => id === group)) return false;
       return true;
     });

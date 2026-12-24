@@ -39,6 +39,13 @@ import { EmployeeType } from "../../../enums";
 
 export const PATH_PORTAL_INVITATION_LINK = "portal/users/invitationlink";
 
+const INVITED_TYPE_NAMES: Partial<Record<EmployeeType, string>> = {
+  [EmployeeType.RoomAdmin]: "RoomAdmin",
+  [EmployeeType.Guest]: "Guest",
+  [EmployeeType.Admin]: "DocSpaceAdmin",
+  [EmployeeType.User]: "User",
+};
+
 const emptyLink = {
   count: 0,
   links: [
@@ -171,7 +178,7 @@ export const getEmptyPortalInvitationLink = (
   userType: EmployeeType,
 ) => {
   return http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_PORTAL_INVITATION_LINK}/${userType}`,
+    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_PORTAL_INVITATION_LINK}/${INVITED_TYPE_NAMES[userType]}`,
     () => {
       return getInvitationEmptyLinkResolver();
     },
@@ -185,7 +192,7 @@ export const getPortalInvitationLink = (
   limitIsExceeded?: boolean,
 ) => {
   return http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_PORTAL_INVITATION_LINK}/${userType}`,
+    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_PORTAL_INVITATION_LINK}/${INVITED_TYPE_NAMES[userType]}`,
     () => {
       return getInvitationLinkResolver(isExpired, limitIsExceeded);
     },

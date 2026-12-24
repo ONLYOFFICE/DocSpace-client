@@ -35,8 +35,7 @@
 
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
-import type { Nullable, TCreatedBy } from "../../types";
-import type { TSdkRequestOptions } from "../sdk";
+import type { TCreatedBy } from "../../types";
 
 type TNamed = { displayName?: string; createdBy?: TCreatedBy };
 
@@ -56,8 +55,3 @@ export const decodeUser = <T extends TNamed>(user: T): T => {
     }),
   };
 };
-
-export const confirmOptions = (
-  confirmKey?: Nullable<string>,
-): TSdkRequestOptions =>
-  confirmKey ? { headers: { confirm: confirmKey } } : {};

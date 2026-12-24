@@ -21,19 +21,19 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 |---|---|---|
 | **The backup page** | | |
 | Two tabs; only the manual backup while unpaid | `packages/client/src/pages/PortalSettings/categories/data-management/index.js:143-232` | CODE-ONLY |
-| Paid destinations disabled while unpaid | `manual:412` | UNIT-CONFIRMED |
+| Paid destinations disabled while unpaid | `manual:411` | UNIT-CONFIRMED |
 | Backup page reachable on an unpaid portal | `packages/client/__tests__/unpaid-portal-requests.spec.ts:222` | E2E-CONFIRMED |
 | Backups allowed while unpaid | `server`, "Payment state of the portal" | SERVER-SPEC |
 | **Manual backup** | | |
-| Destinations, temporary storage and download, Documents, connected account, storage | `manual:201, 248, 270, 286, 295, 304, 317, 335, 353` | UNIT-CONFIRMED |
-| Locked while running; disabled page; error | `manual:373, 393, 429` | UNIT-CONFIRMED |
+| Destinations, temporary storage and download, Documents, connected account, storage | `manual:201, 248, 269, 285, 294, 303, 316, 334, 352` | UNIT-CONFIRMED |
+| Locked while running; disabled page; error | `manual:372, 392, 428` | UNIT-CONFIRMED |
 | Cancel a running backup | `bk/manual-backup/index.tsx:548-557` | CODE-ONLY |
-| Progress over the socket | `manual:775` | UNIT-CONFIRMED |
+| Progress over the socket | `manual:773` | UNIT-CONFIRMED |
 | Starting and cancelling on the server | `server`, "Starting a manual backup"; "Failed and cancelled backups" | SERVER-SPEC |
 | **Paying for a backup** | | |
-| Top up then copy; no copy on a refusal, on a decline or on a payment nobody confirmed, after which nothing is charged until the balance is read, a decline in between included, and which is forgotten once it has arrived; button locked until the balance is refreshed; copy despite a failed balance refresh | `manual:460, 488, 505, 518, 557, 586, 617, 654, 693`; `packages/shared/utils/topUpWallet.test.ts` | UNIT-CONFIRMED |
+| Top up then copy; no copy on a refusal, on a decline or on a payment nobody confirmed, after which nothing is charged until the balance is read, a decline in between included, and which is forgotten once it has arrived; button locked until the balance is refreshed; copy despite a failed balance refresh | `manual:459, 486, 503, 516, 555, 584, 615, 652, 691`; `packages/shared/utils/topUpWallet.test.ts` | UNIT-CONFIRMED |
 | A decline and a payment nobody confirmed each stop the copy with their own notice on the page | `packages/client/__tests__/backup-top-up.spec.ts:114, 135` | E2E-CONFIRMED |
-| Plain button with enough balance, for a non-payer, without a card; non-payer blocked; payer not blocked; delayed payment | `manual:715, 721, 727, 739, 750, 756` | UNIT-CONFIRMED |
+| Plain button with enough balance, for a non-payer, without a card; non-payer blocked; payer not blocked; delayed payment | `manual:713, 719, 725, 737, 748, 754` | UNIT-CONFIRMED |
 | Free allowance and paid service on the server | `server`, "Free monthly allowance and the paid backup service" | SERVER-SPEC |
 | **Automatic backup** | | |
 | Toggle, destinations, save creates, off deletes, cancel restores; error | `auto:225, 236, 245, 256, 269, 276, 291, 300` | UNIT-CONFIRMED |

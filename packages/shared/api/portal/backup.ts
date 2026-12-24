@@ -33,154 +33,117 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  BackupApi,
+  BackupPeriod,
+  BackupStorageType,
+} from "@onlyoffice/docspace-api-sdk";
 
+import type { Nullable } from "../../types";
 import { request } from "../client";
+import { call, createSdkApi, requireEnum } from "../sdk";
 import type {
   TBackupHistory,
+  TBackupProgress,
   TBackupSchedule,
+  TBackupStorageParam,
   TRestoreProgress,
 } from "./types";
 
-export function startBackup(
-  storageType,
-  storageParams,
-  backupMail = false,
+const backupApi = createSdkApi(BackupApi);
+
+export async function startBackup(
+  storageType: string,
+  storageParams: Nullable<TBackupStorageParam[]>,
   dump = false,
 ) {
-  const options = {
-    method: "post",
-    url: `/portal/startbackup`,
-    data: {
-      storageType,
-      storageParams,
-      backupMail,
-      dump,
-    },
-  };
-
-  return request(options);
+  return call(
+    backupApi.startBackup({
+      startBackupRequestDto: {
+        storageType: requireEnum(BackupStorageType, storageType),
+        storageParams,
+        dump,
+      },
+    }),
+  );
 }
 
-export function getBackupProgress(dump: boolean = false, signal) {
-  const options = {
-    method: "get",
-    url: "/portal/getbackupprogress",
-    params: {
-      dump,
-    },
-    signal,
-  };
-  return request(options);
+export function getBackupProgress(dump = false, signal?: AbortSignal) {
+  return call<TBackupProgress | undefined>(
+    backupApi.getBackupProgress({ dump }, { signal }),
+  );
 }
 
-export function getBackupSchedule(dump: boolean = false, signal?: AbortSignal) {
-  const options = {
-    method: "get",
-    url: "/portal/getbackupschedule",
-    params: {
-      dump,
-    },
-    signal,
-  };
-  return request<TBackupSchedule>(options);
+export function getBackupSchedule(dump = false, signal?: AbortSignal) {
+  return call<TBackupSchedule>(
+    backupApi.getBackupSchedule({ dump }, { signal }),
+  );
 }
 
-export function createBackupSchedule(
-  storageType,
-  storageParams,
-  backupsStored,
-  Period,
-  Hour,
-  Day: string | null = null,
-  backupMail = false,
+export async function createBackupSchedule(
+  storageType: string,
+  storageParams: Nullable<TBackupStorageParam[]>,
+  backupsStored: string,
+  period: string,
+  hour: string,
+  day: Nullable<string> = null,
   dump = false,
 ) {
-  const cronParams = {
-    Period,
-    Hour,
-    Day,
-  };
-
-  const options = {
-    method: "post",
-    url: "/portal/createbackupschedule",
-    data: {
-      storageType,
-      storageParams,
-      backupsStored,
-      cronParams,
-      backupMail,
-      dump,
-    },
-  };
-  return request(options);
+  return call(
+    backupApi.createBackupSchedule({
+      createBackupScheduleRequestDto: {
+        storageType: requireEnum(BackupStorageType, storageType),
+        storageParams,
+        backupsStored: Number(backupsStored),
+        cronParams: {
+          period: requireEnum(BackupPeriod, period),
+          hour: Number(hour),
+          day: day ? Number(day) : null,
+        },
+        dump,
+      },
+    }),
+  );
 }
 
-export function deleteBackupSchedule(dump: boolean = false) {
-  const options = {
-    method: "delete",
-    url: "/portal/deletebackupschedule",
-    params: {
-      dump,
-    },
-  };
-  return request(options);
+export function deleteBackupSchedule(dump = false) {
+  return call(backupApi.deleteBackupSchedule({ dump }));
 }
 
-export function getBackupHistory(
-  dump: boolean = false,
-): Promise<TBackupHistory[]> {
-  return request({
-    method: "get",
-    url: "/portal/getbackuphistory",
-    params: {
-      dump,
-    },
-  });
+export function getBackupHistory(dump = false) {
+  return call<TBackupHistory[]>(backupApi.getBackupHistory({ dump }));
 }
 
-export function deleteBackupHistory(dump: boolean = false) {
-  return request({
-    method: "delete",
-    url: "/portal/deletebackuphistory",
-    params: {
-      dump,
-    },
-  });
+export function deleteBackupHistory(dump = false) {
+  return call(backupApi.deleteBackupHistory({ dump }));
 }
 
 export function deleteBackup(id: string) {
-  return request({ method: "delete", url: `/portal/deletebackup/${id}` });
+  return call(backupApi.deleteBackup({ id }));
 }
 
-export function startRestore(
+export async function startRestore(
   backupId: string,
   storageType: string,
-  storageParams,
+  storageParams: Nullable<TBackupStorageParam[]>,
   notify: boolean,
   dump = false,
 ) {
-  return request({
-    method: "post",
-    url: `/portal/startrestore`,
-    data: {
-      backupId,
-      storageType,
-      storageParams,
-      notify,
-      dump,
-    },
-  });
+  return call(
+    backupApi.startBackupRestore({
+      startBackupRestoreRequestDto: {
+        backupId,
+        storageType: requireEnum(BackupStorageType, storageType),
+        storageParams,
+        notify,
+        dump,
+      },
+    }),
+  );
 }
 
 export async function getRestoreProgress() {
-  const res = (await request({
-    method: "get",
-    url: "/portal/getrestoreprogress",
-  })) as TRestoreProgress;
-
-  return res;
+  return call<TRestoreProgress>(backupApi.getRestoreProgress());
 }
 
 export function enableRestore() {

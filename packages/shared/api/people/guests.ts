@@ -36,8 +36,7 @@
 import { GuestsApi, PortalGuestsApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { Nullable } from "../../types";
-import { call, createSdkApi, sdkOptions } from "../sdk";
-import { confirmOptions } from "./helpers";
+import { call, confirmOptions, createSdkApi, sdkOptions } from "../sdk";
 import type { TUser } from "./types";
 
 const guestsApi = createSdkApi(GuestsApi);

@@ -36,7 +36,7 @@
 import { http } from "msw";
 import { BASE_URL, API_PREFIX } from "../../e2e/utils";
 
-export const PATH_BACKUP_SCHEDULE = "portal/getbackupschedule";
+export const PATH_BACKUP_SCHEDULE = "backup/getbackupschedule";
 
 export const backupScheduleSuccess = {
   count: 0,
@@ -56,7 +56,7 @@ export const backupScheduleResolver = () => {
 
 export const backupScheduleHandler = (port: string) => {
   return http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_BACKUP_SCHEDULE}`,
+    `${BASE_URL}:${port}/${API_PREFIX}/:service/getbackupschedule`,
     () => {
       return backupScheduleResolver();
     },

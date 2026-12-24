@@ -33,98 +33,92 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { UsersApi } from "@onlyoffice/docspace-api-sdk";
 
 import { EmployeeType } from "../../enums";
+import type { Nullable } from "../../types";
 import { request } from "../client";
+import {
+  toSdkEmployeeType,
+  type TAssignableEmployeeType,
+} from "../people/sdkEnums";
+import { call, createSdkApi } from "../sdk";
+import type { TInvitationLink } from "./types";
+
+const usersApi = createSdkApi(UsersApi);
+
+type TInvitationLinkLimits = {
+  expiration?: Nullable<string>;
+  maxUseCount?: Nullable<number>;
+};
 
 export async function getShortenedLink(link: string) {
-  const shortLink = (await request({
+  return request<string>({
     method: "put",
     url: "/portal/getshortenlink",
     data: { link },
-  })) as string;
-
-  return shortLink;
+  });
 }
 
-export async function getInvitationLink(type: EmployeeType) {
-  const res = (await request({
-    method: "get",
-    url: `/portal/users/invite/${type}`,
-  })) as string;
-
-  return res;
+export async function getInvitationLink(type: TAssignableEmployeeType) {
+  return call<string>(
+    usersApi.getInvitationLink({ employeeType: toSdkEmployeeType(type) }),
+  );
 }
 
-export function getInvitationLinks() {
-  return Promise.all([
+export async function getInvitationLinks() {
+  const [userLink, guestLink, adminLink, collaboratorLink] = await Promise.all([
     getInvitationLink(EmployeeType.RoomAdmin),
     getInvitationLink(EmployeeType.Guest),
     getInvitationLink(EmployeeType.Admin),
     getInvitationLink(EmployeeType.User),
-  ]).then(
-    ([
-      userInvitationLinkResp,
-      guestInvitationLinkResp,
-      adminInvitationLinkResp,
-      collaboratorInvitationLinkResp,
-    ]) => {
-      return Promise.resolve({
-        userLink: userInvitationLinkResp,
-        guestLink: guestInvitationLinkResp,
-        adminLink: adminInvitationLinkResp,
-        collaboratorLink: collaboratorInvitationLinkResp,
-      });
-    },
+  ]);
+
+  return { userLink, guestLink, adminLink, collaboratorLink };
+}
+
+export async function getInviteLink(employeeType: TAssignableEmployeeType) {
+  return call<Nullable<TInvitationLink>>(
+    usersApi.getInvitationLinkByEmployeeType({
+      employeeType: toSdkEmployeeType(employeeType),
+    }),
   );
 }
 
-export async function getInviteLink(employeeType) {
-  const options = {
-    method: "get",
-    url: `/portal/users/invitationlink/${employeeType}`,
-  };
-  const res = await request(options);
-  return res;
+export async function createInviteLink({
+  employeeType,
+  expiration,
+  maxUseCount,
+}: TInvitationLinkLimits & { employeeType: TAssignableEmployeeType }) {
+  return call<TInvitationLink>(
+    usersApi.createInvitationLink({
+      invitationLinkCreateRequestDto: {
+        employeeType: toSdkEmployeeType(employeeType),
+        expiration,
+        maxUseCount,
+      },
+    }),
+  );
 }
 
-export async function createInviteLink(data) {
-  const options = {
-    method: "post",
-    url: `/portal/users/invitationlink`,
-    data,
-  };
-  const res = await request(options);
-  return res;
+export async function updateInviteLink({
+  id,
+  expiration,
+  maxUseCount,
+}: TInvitationLinkLimits & { id: string }) {
+  return call<TInvitationLink>(
+    usersApi.updateInvitationLink({
+      invitationLinkUpdateRequestDto: { id, expiration, maxUseCount },
+    }),
+  );
 }
 
-export async function updateInviteLink(data) {
-  const options = {
-    method: "PUT",
-    url: "/portal/users/invitationlink",
-    data,
-  };
-  const res = await request(options);
-  return res;
-}
-
-export async function deleteInviteLink(id) {
-  const data = { id };
-  const options = {
-    method: "delete",
-    url: "/portal/users/invitationlink",
-    data,
-  };
-  const res = await request(options);
-  return res;
+export async function deleteInviteLink(id: string) {
+  return call(
+    usersApi.deleteInvitationLink({ invitationLinkDeleteRequestDto: { id } }),
+  );
 }
 
 export function getPortalUsersCount(signal?: AbortSignal) {
-  const options = {
-    method: "get",
-    url: "/portal/userscount",
-    signal,
-  };
-  return request(options);
+  return call<number>(usersApi.getPortalUsersCount({ signal }));
 }

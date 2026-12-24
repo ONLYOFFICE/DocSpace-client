@@ -33,52 +33,41 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  PortalQuotaApi,
+  PortalSettingsApi,
+} from "@onlyoffice/docspace-api-sdk";
 
 import type { Nullable } from "../../types";
 import { request } from "../client";
+import { call, confirmOptions, createSdkApi, sdkOptions } from "../sdk";
 import type { TLicenseQuota, TPortal, TPortalTariff } from "./types";
 
-export async function getPortal(signal?: AbortSignal) {
-  const options = {
-    method: "get",
-    url: "/portal",
-    signal,
-  };
-  const res = (await request(options)) as TPortal;
+const portalSettingsApi = createSdkApi(PortalSettingsApi);
+const portalQuotaApi = createSdkApi(PortalQuotaApi);
 
-  return res;
+export async function getPortal(signal?: AbortSignal) {
+  return call<TPortal>(portalSettingsApi.getPortalInformation({ signal }));
 }
 
 export async function getPortalTariff(refresh = false, signal?: AbortSignal) {
-  const params = refresh ? { refresh: true } : {};
-
-  const res = (await request({
-    method: "get",
-    url: "/portal/tariff",
-    params,
-    signal,
-  })) as TPortalTariff;
-
-  return res;
+  return call<TPortalTariff>(
+    portalQuotaApi.getPortalTariff(refresh ? { refresh } : {}, { signal }),
+  );
 }
 
-const baseURL = "/apisystem";
-
 export async function getLicenseQuota() {
-  const options = {
-    baseURL,
+  return request<TLicenseQuota>({
+    baseURL: "/apisystem",
     method: "get",
     url: "/portal/licensequota",
     params: {
       useCache: false,
     },
-  };
-  const res = (await request(options)) as TLicenseQuota;
-  return res;
+  });
 }
 
-export function setPortalRename(alias) {
+export function setPortalRename(alias: string) {
   return request({
     method: "put",
     url: "/portal/portalrename",
@@ -87,62 +76,34 @@ export function setPortalRename(alias) {
 }
 
 export function sendSuspendPortalEmail() {
-  return request({
-    method: "post",
-    url: "/portal/suspend",
-  });
+  return call(portalSettingsApi.sendSuspendInstructions());
 }
 
 export function sendDeletePortalEmail() {
-  return request({
-    method: "post",
-    url: "/portal/delete",
-  });
+  return call(portalSettingsApi.sendDeleteInstructions());
 }
 
 export function suspendPortal(confirmKey: Nullable<string> = null) {
-  const options = {
-    method: "put",
-    url: "/portal/suspend",
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call(portalSettingsApi.suspendPortal(confirmOptions(confirmKey)));
 }
 
 export function continuePortal(confirmKey: Nullable<string> = null) {
-  const options = {
-    method: "put",
-    url: "/portal/continue",
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call(portalSettingsApi.continuePortal(confirmOptions(confirmKey)));
 }
 
 export function unblockPortal(confirmKey: Nullable<string> = null) {
-  const options = {
-    method: "put",
-    url: "/portal/unblock",
-    // 401 here refuses the link (an earlier block, or the portal is no longer
-    // blocked), not a session: it must reach the caller instead of signing out.
-    skipLogout: true,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call(
+    portalSettingsApi.unblockPortal(
+      sdkOptions({
+        ...confirmOptions(confirmKey),
+        // 401 here refuses the link (an earlier block, or the portal is no longer
+        // blocked), not a session: it must reach the caller instead of signing out.
+        skipLogout: true,
+      }),
+    ),
+  );
 }
 
 export function deletePortal(confirmKey: Nullable<string> = null) {
-  const options = {
-    method: "delete",
-    url: "/portal/delete",
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call(portalSettingsApi.deletePortal(confirmOptions(confirmKey)));
 }

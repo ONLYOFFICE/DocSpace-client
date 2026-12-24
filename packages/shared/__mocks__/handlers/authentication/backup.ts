@@ -36,8 +36,8 @@
 import { http } from "msw";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 
-const deletePath = `portal/deletebackup/:backupId`;
-const startPath = `portal/startbackup`;
+const deletePath = `backup/deletebackup/:backupId`;
+const startPath = `backup/startbackup`;
 
 export const createDeleteBackupHandler = (port: string) =>
   http.delete(`${BASE_URL}:${port}/${API_PREFIX}/${deletePath}`, () => {

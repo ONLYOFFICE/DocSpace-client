@@ -34,7 +34,13 @@
  */
 
 import { TError } from "../../utils/axiosClient";
-import type { TariffState, BackupStorageType, QuotaState } from "../../enums";
+import type {
+  BackupStorageType,
+  EmployeeType,
+  QuotaState,
+  TariffState,
+} from "../../enums";
+import type { Nullable } from "../../types";
 
 export type TQuotas = {
   id: number;
@@ -183,6 +189,21 @@ export type TBackupSchedule = {
     tenantId?: string;
   };
   storageType: BackupStorageType;
+};
+
+export type TBackupStorageParam = {
+  key?: unknown;
+  value?: unknown;
+};
+
+export type TInvitationLink = {
+  id: string;
+  employeeType: EmployeeType;
+  expiration: string;
+  isExpired: boolean;
+  maxUseCount: Nullable<number>;
+  currentUseCount: number;
+  url: string;
 };
 
 export type TStorageRegion = {

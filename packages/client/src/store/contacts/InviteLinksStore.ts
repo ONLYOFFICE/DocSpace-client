@@ -40,6 +40,7 @@ import {
   getInvitationLink,
   getShortenedLink,
 } from "@docspace/shared/api/portal";
+import type { TAssignableEmployeeType } from "@docspace/shared/api/people/sdkEnums";
 import { EmployeeType } from "@docspace/shared/enums";
 import { Nullable } from "@docspace/shared/types";
 import { UserStore } from "@docspace/shared/store/UserStore";
@@ -88,7 +89,7 @@ class InviteLinksStore {
     });
   };
 
-  getPortalInviteLink = async (type: EmployeeType) => {
+  getPortalInviteLink = async (type: TAssignableEmployeeType) => {
     if (this.userStore.user!.isVisitor) return Promise.resolve();
 
     const link = await getInvitationLink(type);
@@ -118,10 +119,10 @@ class InviteLinksStore {
   getShortenedLink = async (link: string, forUser = false) => {
     if (forUser) {
       const userLink = await getShortenedLink(link);
-      this.setRoomAdminLink(userLink);
+      this.setRoomAdminLink(userLink ?? null);
     } else {
       const guestLink = await getShortenedLink(link);
-      this.setGuestLink(guestLink);
+      this.setGuestLink(guestLink ?? null);
     }
   };
 }

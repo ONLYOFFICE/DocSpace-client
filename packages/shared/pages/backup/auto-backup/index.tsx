@@ -313,7 +313,6 @@ const AutomaticBackup = ({
         period,
         time,
         day,
-        false,
         isManagement,
       );
       const [selectedSchedule, storageInfo] = await Promise.all([

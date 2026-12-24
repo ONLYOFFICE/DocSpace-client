@@ -36,8 +36,8 @@
 import { http } from "msw";
 import { BASE_URL } from "../../e2e/utils";
 
-const getProgressPath = `${BASE_URL}/portal/getrestoreprogress`;
-const startRestorePath = `${BASE_URL}/portal/startrestore`;
+const getProgressPath = `${BASE_URL}/backup/getrestoreprogress`;
+const startRestorePath = `${BASE_URL}/backup/startrestore`;
 
 export const createGetRestoreProgressHandler = ({
   progress = 0,

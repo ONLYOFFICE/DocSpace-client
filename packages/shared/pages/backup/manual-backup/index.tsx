@@ -414,7 +414,6 @@ const ManualBackup = ({
       await startBackup(
         `${BackupStorageType.TemporaryModuleType}`,
         null,
-        false,
         isManagement,
       );
       setShowCancelOperation(true);
@@ -496,7 +495,7 @@ const ManualBackup = ({
     setShowCancelOperation(false);
 
     try {
-      await startBackup(moduleType, storageParams, false, isManagement);
+      await startBackup(moduleType, storageParams, isManagement);
 
       setShowCancelOperation(true);
       setTemporaryLink("");

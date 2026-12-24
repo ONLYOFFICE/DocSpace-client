@@ -36,8 +36,8 @@
 import { http } from "msw";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 
-const getPath = `portal/getbackuphistory`;
-const deletePath = `portal/deletebackuphistory`;
+const getPath = `backup/getbackuphistory`;
+const deletePath = `backup/deletebackuphistory`;
 
 const backupList = [
   {

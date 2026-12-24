@@ -171,7 +171,7 @@ const WALLET_PAGE_ALLOWED = [
   "GET portal/tariff/upcoming",
 ];
 
-const BACKUP_PAGE_ALLOWED = [...BOOT_ALLOWED, "GET portal/getbackupprogress"];
+const BACKUP_PAGE_ALLOWED = [...BOOT_ALLOWED, "GET backup/getbackupprogress"];
 
 // The deletion page shows the owner's profile.
 const DELETION_PAGE_ALLOWED = [...BOOT_ALLOWED, "GET people/*"];

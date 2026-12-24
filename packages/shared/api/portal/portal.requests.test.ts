@@ -64,12 +64,12 @@ const cases: [string, () => unknown, object][] = [
   [
     "getInvitationLink",
     () => portal.getInvitationLink(EmployeeType.User),
-    { route: "GET /portal/users/invite/4" },
+    { route: "GET /portal/users/invite/User" },
   ],
   [
     "getInviteLink",
     () => portal.getInviteLink(EmployeeType.Admin),
-    { route: "GET /portal/users/invitationlink/3" },
+    { route: "GET /portal/users/invitationlink/DocSpaceAdmin" },
   ],
   [
     "createInviteLink",
@@ -81,7 +81,7 @@ const cases: [string, () => unknown, object][] = [
       }),
     {
       route: "POST /portal/users/invitationlink",
-      body: { employeeType: 1, maxUseCount: 5, expiration: "2026-12-31" },
+      body: { employeeType: "RoomAdmin", maxUseCount: 5, expiration: "2026-12-31" },
     },
   ],
   [
@@ -89,13 +89,12 @@ const cases: [string, () => unknown, object][] = [
     () =>
       portal.updateInviteLink({
         id: "l1",
-        employeeType: EmployeeType.RoomAdmin,
         maxUseCount: null,
         expiration: null,
       }),
     {
       route: "PUT /portal/users/invitationlink",
-      body: { id: "l1", employeeType: 1, maxUseCount: null, expiration: null },
+      body: { id: "l1", maxUseCount: null, expiration: null },
     },
   ],
   [
@@ -114,12 +113,11 @@ const cases: [string, () => unknown, object][] = [
       portal.startBackup(
         `${BackupStorageType.StorageModuleType}`,
         storageParams,
-        false,
         true,
       ),
     {
-      route: "POST /portal/startbackup",
-      body: { storageType: "5", storageParams, backupMail: false, dump: true },
+      route: "POST /backup/startbackup",
+      body: { storageType: 5, storageParams, dump: true },
     },
   ],
   [
@@ -127,11 +125,10 @@ const cases: [string, () => unknown, object][] = [
     () =>
       portal.startBackup(`${BackupStorageType.TemporaryModuleType}`, null),
     {
-      route: "POST /portal/startbackup",
+      route: "POST /backup/startbackup",
       body: {
-        storageType: "4",
+        storageType: 4,
         storageParams: null,
-        backupMail: false,
         dump: false,
       },
     },
@@ -139,12 +136,12 @@ const cases: [string, () => unknown, object][] = [
   [
     "getBackupProgress",
     () => portal.getBackupProgress(true, signal),
-    { route: "GET /portal/getbackupprogress", query: ["dump=true"], signal },
+    { route: "GET /backup/getbackupprogress", query: ["dump=true"], signal },
   ],
   [
     "getBackupSchedule",
     () => portal.getBackupSchedule(undefined, signal),
-    { route: "GET /portal/getbackupschedule", query: ["dump=false"], signal },
+    { route: "GET /backup/getbackupschedule", query: ["dump=false"], signal },
   ],
   [
     "createBackupSchedule",
@@ -156,17 +153,15 @@ const cases: [string, () => unknown, object][] = [
         "1",
         "0",
         "3",
-        false,
         true,
       ),
     {
-      route: "POST /portal/createbackupschedule",
+      route: "POST /backup/createbackupschedule",
       body: {
-        storageType: "0",
+        storageType: 0,
         storageParams,
-        backupsStored: "10",
-        cronParams: { Period: "1", Hour: "0", Day: "3" },
-        backupMail: false,
+        backupsStored: 10,
+        cronParams: { period: 1, hour: 0, day: 3 },
         dump: true,
       },
     },
@@ -175,13 +170,12 @@ const cases: [string, () => unknown, object][] = [
     "createBackupSchedule for every day",
     () => portal.createBackupSchedule("0", storageParams, "10", "0", "12"),
     {
-      route: "POST /portal/createbackupschedule",
+      route: "POST /backup/createbackupschedule",
       body: {
-        storageType: "0",
+        storageType: 0,
         storageParams,
-        backupsStored: "10",
-        cronParams: { Period: "0", Hour: "12", Day: null },
-        backupMail: false,
+        backupsStored: 10,
+        cronParams: { period: 0, hour: 12, day: null },
         dump: false,
       },
     },
@@ -189,31 +183,31 @@ const cases: [string, () => unknown, object][] = [
   [
     "deleteBackupSchedule",
     () => portal.deleteBackupSchedule(),
-    { route: "DELETE /portal/deletebackupschedule", query: ["dump=false"] },
+    { route: "DELETE /backup/deletebackupschedule", query: ["dump=false"] },
   ],
   [
     "getBackupHistory",
     () => portal.getBackupHistory(true),
-    { route: "GET /portal/getbackuphistory", query: ["dump=true"] },
+    { route: "GET /backup/getbackuphistory", query: ["dump=true"] },
   ],
   [
     "deleteBackupHistory",
     () => portal.deleteBackupHistory(true),
-    { route: "DELETE /portal/deletebackuphistory", query: ["dump=true"] },
+    { route: "DELETE /backup/deletebackuphistory", query: ["dump=true"] },
   ],
   [
     "deleteBackup",
     () => portal.deleteBackup("b1"),
-    { route: "DELETE /portal/deletebackup/b1" },
+    { route: "DELETE /backup/deletebackup/b1" },
   ],
   [
     "startRestore",
     () => portal.startRestore("b1", "0", storageParams, true, true),
     {
-      route: "POST /portal/startrestore",
+      route: "POST /backup/startrestore",
       body: {
         backupId: "b1",
-        storageType: "0",
+        storageType: 0,
         storageParams,
         notify: true,
         dump: true,
@@ -223,7 +217,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "getRestoreProgress",
     () => portal.getRestoreProgress(),
-    { route: "GET /portal/getrestoreprogress" },
+    { route: "GET /backup/getrestoreprogress" },
   ],
   [
     "enableRestore",
@@ -501,16 +495,25 @@ describe("portal API requests", () => {
     expect(describeRequest(request.mock.calls[0])).toEqual(expected);
   });
 
+  it.each(["", "7", "unknown"])(
+    "refuses the storage type %j instead of falling back to the first one",
+    async (storageType) => {
+      await expect(portal.startBackup(storageType, null)).rejects.toThrow();
+
+      expect(request).not.toHaveBeenCalled();
+    },
+  );
+
   it("asks for the invitation links of every type", async () => {
     request.mockImplementation(async ({ url }) => url);
 
     const links = await portal.getInvitationLinks();
 
     expect(links).toEqual({
-      userLink: "/portal/users/invite/1",
-      guestLink: "/portal/users/invite/2",
-      adminLink: "/portal/users/invite/3",
-      collaboratorLink: "/portal/users/invite/4",
+      userLink: "/portal/users/invite/RoomAdmin",
+      guestLink: "/portal/users/invite/Guest",
+      adminLink: "/portal/users/invite/DocSpaceAdmin",
+      collaboratorLink: "/portal/users/invite/User",
     });
   });
 });

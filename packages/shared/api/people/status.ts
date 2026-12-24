@@ -41,8 +41,8 @@ import {
 } from "@onlyoffice/docspace-api-sdk";
 
 import type { EmployeeActivationStatus, EmployeeStatus } from "../../enums";
-import { call, createSdkApi } from "../sdk";
-import { confirmOptions, decodeUser } from "./helpers";
+import { call, confirmOptions, createSdkApi } from "../sdk";
+import { decodeUser } from "./helpers";
 import { type TAssignableEmployeeType, toSdkEmployeeType } from "./sdkEnums";
 import type { TTaskProgress, TUser } from "./types";
 

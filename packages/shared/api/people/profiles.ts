@@ -38,8 +38,8 @@ import { PeopleProfilesApi, ThemeApi } from "@onlyoffice/docspace-api-sdk";
 import type { ThemeKeys } from "../../enums";
 import type { Nullable } from "../../types";
 import type { TReqOption } from "../../utils/axiosClient";
-import { call, createSdkApi, sdkOptions } from "../sdk";
-import { confirmOptions, decodeUser } from "./helpers";
+import { call, confirmOptions, createSdkApi, sdkOptions } from "../sdk";
+import { decodeUser } from "./helpers";
 import { toSdkTheme } from "./sdkEnums";
 import type { TChangeTheme, TUser, TUserExistsResponse } from "./types";
 

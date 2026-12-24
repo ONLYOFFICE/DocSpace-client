@@ -40,6 +40,7 @@ import axios, {
 } from "axios";
 import type { Configuration } from "@onlyoffice/docspace-api-sdk";
 
+import type { Nullable } from "../types";
 import type { TReqOption } from "../utils/axiosClient";
 import { request } from "./client";
 
@@ -79,6 +80,34 @@ export const createSdkApi = <T>(Api: TSdkApi<T>): T =>
 
 export const sdkOptions = (options: TSdkRequestOptions): AxiosRequestConfig =>
   options;
+
+export const confirmOptions = (
+  confirmKey?: Nullable<string>,
+): TSdkRequestOptions =>
+  confirmKey ? { headers: { confirm: confirmKey } } : {};
+
+export const pickEnum = <T>(
+  values: Record<string, T>,
+  wanted: unknown,
+): T | undefined => {
+  const key = String(wanted).toLowerCase();
+
+  return Object.entries(values).find(
+    ([name, value]) =>
+      name.toLowerCase() === key || String(value).toLowerCase() === key,
+  )?.[1];
+};
+
+export const requireEnum = <T>(
+  values: Record<string, T>,
+  wanted: unknown,
+): T => {
+  const value = pickEnum(values, wanted);
+
+  if (value === undefined) throw new Error(`Unknown value: ${wanted}`);
+
+  return value;
+};
 
 export const call = async <T>(promise: Promise<AxiosResponse>): Promise<T> => {
   const { data } = await promise;

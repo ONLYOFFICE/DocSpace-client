@@ -42,8 +42,7 @@ import {
 
 import type { RecaptchaType } from "../../enums";
 import type { Nullable } from "../../types";
-import { call, createSdkApi } from "../sdk";
-import { confirmOptions } from "./helpers";
+import { call, confirmOptions, createSdkApi } from "../sdk";
 import { pickEmployeeType } from "./sdkEnums";
 import type { TSignupAccount, TTaskProgress, TUser } from "./types";
 

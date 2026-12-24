@@ -36,7 +36,7 @@
 import { http } from "msw";
 import { BASE_URL, API_PREFIX } from "../../e2e/utils";
 
-export const PATH_BACKUP_PROGRESS = "portal/getbackupprogress";
+export const PATH_BACKUP_PROGRESS = "backup/getbackupprogress";
 
 export const backupProgressSuccess = {
   count: 0,
@@ -56,7 +56,7 @@ export const backupProgressResolver = () => {
 
 export const backupProgressHandler = (port: string) => {
   return http.get(
-    `${BASE_URL}:${port}/${API_PREFIX}/${PATH_BACKUP_PROGRESS}`,
+    `${BASE_URL}:${port}/${API_PREFIX}/:service/getbackupprogress`,
     () => {
       return backupProgressResolver();
     },

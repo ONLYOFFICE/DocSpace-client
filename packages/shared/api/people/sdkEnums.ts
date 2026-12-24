@@ -45,6 +45,7 @@ import {
 } from "@onlyoffice/docspace-api-sdk";
 
 import { EmployeeType, ThemeKeys } from "../../enums";
+import { pickEnum } from "../sdk";
 
 export type TAssignableEmployeeType = Exclude<EmployeeType, EmployeeType.Owner>;
 
@@ -64,24 +65,16 @@ const THEMES = {
   [ThemeKeys.SystemStr]: DarkThemeSettingsType.System,
 };
 
-const pick = <T>(values: Record<string, T>, wanted: unknown): T | undefined => {
-  const key = String(wanted).toLowerCase();
-
-  return Object.entries(values).find(
-    ([name, value]) =>
-      name.toLowerCase() === key || String(value).toLowerCase() === key,
-  )?.[1];
-};
-
 const pickEach = <T>(values: Record<string, T>, wanted: unknown[]): T[] =>
-  wanted.flatMap((item) => pick(values, item) ?? []);
+  wanted.flatMap((item) => pickEnum(values, item) ?? []);
 
 export const toSdkEmployeeType = (type: TAssignableEmployeeType) =>
   EMPLOYEE_TYPES[type];
 
 export const toSdkTheme = (theme: ThemeKeys) => THEMES[theme];
 
-export const pickEmployeeType = (type: unknown) => pick(EMPLOYEE_TYPES, type);
+export const pickEmployeeType = (type: unknown) =>
+  pickEnum(EMPLOYEE_TYPES, type);
 
 export const pickEmployeeTypes = (types: unknown[]) =>
   pickEach(EMPLOYEE_TYPES, types);
@@ -90,13 +83,14 @@ export const pickEmployeeTypeNumbers = (types: unknown[]) =>
   pickEach(SearchUsersByExtendedFilterEmployeeTypesEnum, types);
 
 export const pickEmployeeStatus = (status: unknown) =>
-  pick(SdkEmployeeStatus, status);
+  pickEnum(SdkEmployeeStatus, status);
 
-export const pickPayments = (payments: unknown) => pick(Payments, payments);
+export const pickPayments = (payments: unknown) => pickEnum(Payments, payments);
 
 export const pickAccountLoginType = (type: unknown) =>
-  pick(SdkAccountLoginType, type);
+  pickEnum(SdkAccountLoginType, type);
 
-export const pickQuotaFilter = (filter: unknown) => pick(QuotaFilter, filter);
+export const pickQuotaFilter = (filter: unknown) =>
+  pickEnum(QuotaFilter, filter);
 
-export const pickArea = (area: unknown) => pick(AccountSearchArea, area);
+export const pickArea = (area: unknown) => pickEnum(AccountSearchArea, area);

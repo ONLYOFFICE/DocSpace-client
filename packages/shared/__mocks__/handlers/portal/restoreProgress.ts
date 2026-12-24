@@ -36,7 +36,7 @@
 import { http, HttpResponse } from "msw";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 
-export const PATH_RESTORE_PROGRESS = "portal/getrestoreprogress";
+export const PATH_RESTORE_PROGRESS = "backup/getrestoreprogress";
 
 export const restoreProgressResolver = (
   progress: number = 0,

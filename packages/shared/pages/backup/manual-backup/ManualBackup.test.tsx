@@ -260,7 +260,6 @@ describe("ManualBackup", () => {
       `${BackupStorageType.TemporaryModuleType}`,
       null,
       false,
-      false,
     );
 
     expect(defaultProps.setDownloadingProgress).toHaveBeenCalledWith(0);
@@ -480,7 +479,6 @@ describe("ManualBackup", () => {
       expect(portalApi.startBackup).toHaveBeenCalledWith(
         `${BackupStorageType.TemporaryModuleType}`,
         null,
-        false,
         false,
       );
     });

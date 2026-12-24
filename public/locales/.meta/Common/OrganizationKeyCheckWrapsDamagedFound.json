@@ -1,0 +1,29 @@
+{
+  "key_path": "OrganizationKeyCheckWrapsDamagedFound",
+  "content": "The time of the last full check is not changed, because damaged keys were found. Delete them and start the check again.",
+  "content_en_sha1_hash": "94d1f09ffcd85410cc76ad9a196dd635dc54d597",
+  "created_at": "2026-12-24T12:25:12.489Z",
+  "updated_at": "2026-12-24T12:26:29.598Z",
+  "comment": {
+    "text": "Note in the result of a check of the files prepared for recovery, organization key tab of the workspace settings. Shown when the check read every room but found damaged stored keys, also after they were deleted: the date in 'Last full check' stays as it was. 'Damaged keys' are the ones the button 'Delete damaged keys' (OrganizationKeyCheckWrapsDelete) deletes; use the same term.",
+    "is_auto": true,
+    "updated_at": "2026-12-24T12:26:29.598Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/security/organization-key/OrganizationKeyWrapsCheck.tsx",
+      "line_number": 260,
+      "context": "{t(\"Common:OrganizationKeyCheckWrapsIncomplete\")}\n </Text>\n ) : null}\n {result.complete && (result.bad.length > 0 || deleted !== null) ? (\n <Text as=\"p\" dataTestId=\"organization_key_wraps_damaged\">\n {t(\"Common:OrganizationKeyCheckWrapsDamagedFound\")}\n </Text>\n ) : null}\n {result.timeNotSaved ? (\n <Text as=\"p\" className={styles.warning} dataTestId=\"organization_key_wraps_time_not_saved\">\n {t(\"Common:OrganizationKeyCheckWrapsTimeNotSaved\")}",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

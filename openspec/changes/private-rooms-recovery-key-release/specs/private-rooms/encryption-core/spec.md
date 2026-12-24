@@ -323,7 +323,8 @@ The system SHALL, when the answer to the registration of a recovery key does not
 - **THEN** the creation ends as a success, and nobody else is named as the creator of the key
 
 ### Requirement: An interrupted check goes on from where it stopped
-The system SHALL keep in the browser, per user and recovery key, the position of a running check: the room, the last file, the counts, and the bad entries with their authors and digests. A check started again SHALL ask for the words and go on from the first listed room whose id is not below the saved one. The position SHALL be dropped when the check ends, and ignored when it belongs to another recovery key or is over 24 hours old. It SHALL hold no word, no key and no name of a file.
+
+The system SHALL keep in the browser, per user and recovery key, the position of a running check: the room, the last file, the counts, and the bad entries with their authors and digests. A check started again SHALL ask for the words and go on from the first listed room whose id is not below the saved one. The position SHALL be dropped when the check ends, unless its time could not be saved, and ignored when over 24 hours old or of another recovery key. It SHALL hold no word, key or file name.
 
 #### Scenario: Page reloaded during a check
 - **WHEN** the page is reloaded in the middle of a check and the check is started again
@@ -452,3 +453,35 @@ The system SHALL, once the recovery key is active and pinned, existing files are
 #### Scenario: Room with nothing to cover
 - **WHEN** the report of a room names no file
 - **THEN** no other request of the pass names that room
+
+### Requirement: The time of the check is written only after a full pass
+
+The system SHALL ask the server to record the time of a check, with the id of the recovery key it checked, only when the check read every private room, archived ones included, to its end without a refused request and found no damaged entry. Any other check SHALL record no time. When the server does not record the time, the position of the check SHALL stay for the next run.
+
+#### Scenario: Full pass
+- **WHEN** a check read every room to its end and found no damaged entry
+- **THEN** one request records the time
+
+#### Scenario: Stopped check
+- **WHEN** the administrator stops a check
+- **THEN** no time is recorded
+
+#### Scenario: Archived room
+- **WHEN** the list names an archived room
+- **THEN** its entries are checked like those of any other room
+
+#### Scenario: Room refused
+- **WHEN** the server refuses the entries or the headers of a room
+- **THEN** the check goes on with the next room and records no time at its end
+
+#### Scenario: Recovery key replaced during the check
+- **WHEN** the server answers that the key the check names is not the current one
+- **THEN** no time is recorded or shown, and the files settings are read again
+
+#### Scenario: Damaged entry found
+- **WHEN** a check read every room to its end and found an entry that does not open its file
+- **THEN** no time is recorded
+
+#### Scenario: Time that could not be saved
+- **WHEN** the server fails to record the time of a full check, and the check is started again within 24 hours
+- **THEN** no room read before the saved position is read again, and the time is asked for once more

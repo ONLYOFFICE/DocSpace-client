@@ -556,8 +556,16 @@ The system SHALL offer to the portal owner and to recovery administrators of a p
 - **THEN** Common:OrganizationKeyCheckWrapsInterrupted is shown, and the check goes on after the words are entered
 
 #### Scenario: Full check ended
-- **WHEN** a check read every room
+- **WHEN** a check read every room and found no damaged entry
 - **THEN** the tab shows the new time of the last full check
+
+#### Scenario: Full check that found damaged entries
+- **WHEN** a check read every room and found damaged entries, deleted since or not
+- **THEN** Common:OrganizationKeyCheckWrapsDamagedFound says to delete them and to start the check again, and the time of the last full check is unchanged
+
+#### Scenario: Time that could not be saved
+- **WHEN** a full check found no damaged entry and the server fails to record its time
+- **THEN** Common:OrganizationKeyCheckWrapsTimeNotSaved says to start the check again, and the time of the last full check is unchanged
 
 #### Scenario: Check that left rooms unread
 - **WHEN** a check ended without reading every room

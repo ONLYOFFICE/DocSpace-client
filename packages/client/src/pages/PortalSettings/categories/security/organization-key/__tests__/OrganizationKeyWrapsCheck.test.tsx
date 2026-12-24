@@ -339,6 +339,33 @@ describe("The files prepared for recovery are checked from the tab", () => {
     await runWith(outcome());
 
     expect(screen.queryByTestId("organization_key_wraps_incomplete")).toBeNull();
+    expect(screen.queryByTestId("organization_key_wraps_damaged")).toBeNull();
+    expect(screen.queryByTestId("organization_key_wraps_time_not_saved")).toBeNull();
+  });
+
+  it("Full check that found damaged entries", async () => {
+    const onVerified = vi.fn();
+    const { user } = await runWith(twoAuthors, { onVerified });
+    const note = "Common:OrganizationKeyCheckWrapsDamagedFound";
+    expect(screen.getByTestId("organization_key_wraps_damaged")).toHaveTextContent(note);
+
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 3, left: [], passwordRefused: false, passwordBlocked: false });
+    const dialog = await openDeletion(user);
+    await user.type(within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword"), "typed{Enter}");
+    await screen.findByTestId("organization_key_wraps_deleted");
+
+    expect(screen.getByTestId("organization_key_wraps_damaged")).toHaveTextContent(note);
+    expect(onVerified).not.toHaveBeenCalled();
+  });
+
+  it("Time that could not be saved", async () => {
+    const onVerified = vi.fn();
+    await runWith(outcome({ timeNotSaved: true }), { onVerified });
+
+    expect(screen.getByTestId("organization_key_wraps_time_not_saved")).toHaveTextContent(
+      "Common:OrganizationKeyCheckWrapsTimeNotSaved",
+    );
+    expect(onVerified).not.toHaveBeenCalled();
   });
 });
 

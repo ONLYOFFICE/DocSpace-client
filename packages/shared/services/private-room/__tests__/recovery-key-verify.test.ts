@@ -366,6 +366,37 @@ describe("The time of the check is written only after a full pass", () => {
     expect(result.verifiedOn).toBe("2026-12-18T12:00:00Z");
   });
 
+  it("Damaged entry found", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["good", "bad"]) }];
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(result).toMatchObject({ complete: true, good: 1 });
+    expect(result.bad).toHaveLength(1);
+    expect(result.verifiedOn).toBeUndefined();
+    expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
+    expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(false);
+  });
+
+  it("Time that could not be saved", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+    server.verifiedStatus = 500;
+
+    const failed = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    expect(failed).toMatchObject({ complete: true, timeNotSaved: true, good: 2 });
+    expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(true);
+
+    server.verifiedStatus = 200;
+    vi.mocked(getRecoveryKeyFileHeaders).mockClear();
+    const again = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    expect(again).toMatchObject({ good: 2, verifiedOn: "2026-12-18T12:00:00Z" });
+    expect(getRecoveryKeyFileHeaders).not.toHaveBeenCalledWith(1, expect.anything());
+    expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(false);
+  });
+
   it("Stopped check", async () => {
     server.rooms = [
       { room: room(1), files: files(10, ["good"]) },

@@ -3,7 +3,7 @@
 **Approved on 2026-12-24** (`design.md`, decision 12). The text below is the pack as it was asked.
 
 What is asked: answers to the **seven questions** below, and approval of the texts under
-each. They are the 53 texts that need a legal judgement. The other 172 are at
+each. They are the 53 texts that need a legal judgement. The other 174 are at
 the end for completeness: statements of fact and plain labels.
 
 Every statement was checked on 2026-12-23 against the specification of the product by an AI
@@ -261,9 +261,11 @@ Checked against the specification. Reading them is optional.
 | `OrganizationKeyChangeOwnerDeletes` | Org key tab: unfinished change block | Only the owner can delete the stored keys of the former key. |
 | `OrganizationKeyChangeText` | Org key tab: unfinished change block | The key was changed on {{date}}. Former key fingerprint: |
 | `OrganizationKeyCheckSecretText` | Org key tab: secret check | Enter the 24 words to check that they belong to this key. The words are not sent to the server. |
+| `OrganizationKeyCheckWrapsDamagedFound` | Org key tab: prepared files check | The time of the last full check is not changed, because damaged keys were found. Delete them and start the check again. |
 | `OrganizationKeyCheckWrapsDeleted` | Org key tab: prepared files check | Stored keys deleted: {{count}} |
 | `OrganizationKeyCheckWrapsIncomplete` | Org key tab: prepared files check | Some rooms could not be read, so this check is not complete. The time of the last full check is not changed. |
 | `OrganizationKeyCheckWrapsInterrupted` | Org key tab: prepared files check | The last check was interrupted. Enter the 24 words to go on from where it stopped. |
+| `OrganizationKeyCheckWrapsTimeNotSaved` | Org key tab: prepared files check | The check is complete, but its time could not be saved. Start the check again within 24 hours: rooms that were already read are not read again. |
 | `OrganizationKeyCoverOthers` | Org key tab: coverage block | The files of these rooms are prepared when a member who can add files there and allowed recovery of existing files opens the portal and unlocks their key. |
 | `OrganizationKeyDisabledOwnerDecides` | Org key tab: disable dialog / disabled state | Only the owner can enable the key again or delete it now. |
 | `OrganizationKeyDisabledText` | Org key tab: disable dialog / disabled state | Disabled by {{name}} on {{date}}. The stored keys will be deleted on {{deleteDate}}. |

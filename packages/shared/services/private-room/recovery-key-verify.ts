@@ -78,6 +78,8 @@ export type VerifyResult = VerifyCounts & {
   stopped: boolean;
   /** The time the server recorded for this check; absent unless it recorded one. */
   verifiedOn?: string;
+  /** A check with nothing damaged was not recorded: the position stays, so the next run only asks for the time again. */
+  timeNotSaved?: boolean;
 };
 
 /** What is kept in the browser between two pages of a check: ids, counts and digests of bad entries only. */
@@ -240,16 +242,17 @@ async function verify(
   }
 
   if (!session.isOpen) return stopped();
-  if (keepsPosition) localStorage.removeItem(name);
   const result: VerifyResult = { ...counts, complete: !incomplete, stopped: false };
-  if (!result.complete) return result;
-
   // Spec: private-rooms/encryption-core, "The time of the check is written only after a full pass"
-  try {
-    result.verifiedOn = (await setRecoveryKeyVerified(session.keyId)).verifiedOn;
-  } catch (error) {
-    if (answerOf(error)?.status === 409) announceSettingsStale();
+  if (result.complete && result.bad.length === 0) {
+    try {
+      result.verifiedOn = (await setRecoveryKeyVerified(session.keyId)).verifiedOn;
+    } catch (error) {
+      if (answerOf(error)?.status === 409) announceSettingsStale();
+      else result.timeNotSaved = true;
+    }
   }
+  if (keepsPosition && !result.timeNotSaved) localStorage.removeItem(name);
   return result;
 }
 

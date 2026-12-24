@@ -255,6 +255,16 @@ export const WrapsCheckDialog = ({
                     {t("Common:OrganizationKeyCheckWrapsIncomplete")}
                   </Text>
                 ) : null}
+                {result.complete && (result.bad.length > 0 || deleted !== null) ? (
+                  <Text as="p" dataTestId="organization_key_wraps_damaged">
+                    {t("Common:OrganizationKeyCheckWrapsDamagedFound")}
+                  </Text>
+                ) : null}
+                {result.timeNotSaved ? (
+                  <Text as="p" className={styles.warning} dataTestId="organization_key_wraps_time_not_saved">
+                    {t("Common:OrganizationKeyCheckWrapsTimeNotSaved")}
+                  </Text>
+                ) : null}
                 {Array.from(byAuthor).map(([id, count]) => (
                   <Text as="p" key={id} dataTestId="organization_key_wraps_author">
                     {t("Common:OrganizationKeyCheckWrapsAuthor", {

@@ -180,6 +180,39 @@ describe("FilesActionsStore — actions (batch 4)", () => {
     expect(toastr.error).toHaveBeenCalledWith("not found");
   });
 
+  it("retryVectorization sends the websites 100 a request and marks failed those of the refused request and after", async () => {
+    vi.mocked(retryKnowledgeWebsitesVectorization)
+      .mockClear()
+      .mockResolvedValueOnce([] as never)
+      .mockRejectedValueOnce("too many");
+    const updateWebsiteVectorizationStatus = vi.fn();
+    const store = createTestFilesActionsStore({
+      filesStore: { updateWebsiteVectorizationStatus },
+      selectedFolderStore: { id: 17 },
+    });
+    const ids = Array.from({ length: 250 }, (_, i) => i + 1);
+
+    await store.retryVectorization(
+      ids.map((id) => ({
+        id: `website-${id}`,
+        websiteId: id,
+        isWebsite: true,
+        security: { Vectorization: true },
+      })) as never,
+    );
+
+    const calls = vi.mocked(retryKnowledgeWebsitesVectorization).mock.calls;
+    // The third request is not sent after the second is refused.
+    expect(calls.map(([, sent]) => sent.length)).toEqual([100, 100]);
+    expect(calls[1][1][0]).toBe(101);
+
+    const failed = updateWebsiteVectorizationStatus.mock.calls
+      .filter(([, status]) => status === VectorizationStatus.Failed)
+      .map(([id]) => id);
+    expect(failed).toEqual(ids.slice(100));
+    expect(toastr.error).toHaveBeenCalledWith("too many");
+  });
+
   it("retryVectorization asks nothing for websites only that may not be indexed again", async () => {
     const retry = vi.spyOn(api.ai, "retryVectorization");
     const store = createTestFilesActionsStore({

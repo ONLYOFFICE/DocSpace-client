@@ -741,6 +741,9 @@ const retryFilesVectorization = async (
   }
 };
 
+/** The most websites `retryKnowledgeWebsitesVectorization` takes at once. */
+const MAX_RETRY_WEBSITES = 100;
+
 /** The websites of the open knowledge base are indexed again as files are. */
 const retryWebsitesVectorization = async (
   self: FilesActionStore,
@@ -755,22 +758,33 @@ const retryWebsitesVectorization = async (
 
   if (!websiteIds.length || roomId === null || roomId === undefined) return;
 
-  try {
-    websiteIds.forEach((websiteId) =>
-      updateWebsiteVectorizationStatus(
-        websiteId,
-        VectorizationStatus.InProgress,
-      ),
-    );
+  websiteIds.forEach((websiteId) =>
+    updateWebsiteVectorizationStatus(websiteId, VectorizationStatus.InProgress),
+  );
 
-    await retryKnowledgeWebsitesVectorization(roomId, websiteIds);
-  } catch (e) {
-    websiteIds.forEach((websiteId) =>
-      updateWebsiteVectorizationStatus(websiteId, VectorizationStatus.Failed),
-    );
+  // The server takes at most 100 websites a request. When one is refused,
+  // the websites it and the next ones hold were not queued; those of the
+  // requests before it stay in progress.
+  for (let i = 0; i < websiteIds.length; i += MAX_RETRY_WEBSITES) {
+    try {
+      await retryKnowledgeWebsitesVectorization(
+        roomId,
+        websiteIds.slice(i, i + MAX_RETRY_WEBSITES),
+      );
+    } catch (e) {
+      websiteIds
+        .slice(i)
+        .forEach((websiteId) =>
+          updateWebsiteVectorizationStatus(
+            websiteId,
+            VectorizationStatus.Failed,
+          ),
+        );
 
-    toastr.error(e as string);
-    console.error(e);
+      toastr.error(e as string);
+      console.error(e);
+      return;
+    }
   }
 };
 

@@ -1,5 +1,22 @@
 # Spec Delta
 
+## ADDED Requirements
+
+### Requirement: Disabling a user names the file keys it deletes
+The system SHALL say in the dialog that disables one or several users, on every portal, that their keys to files in encrypted rooms are deleted, and that files nobody else can open may be lost (ChangeUserStatusDialog:DisableUserFileKeys). It SHALL NOT say so of guests, who hold no such keys.
+
+#### Scenario: User disabled
+- **WHEN** an administrator opens the dialog that disables one or several users
+- **THEN** ChangeUserStatusDialog:DisableUserFileKeys is shown after the text about their documents and data
+
+#### Scenario: Guest disabled
+- **WHEN** an administrator opens the dialog that disables guests
+- **THEN** the text is not shown
+
+#### Scenario: User enabled again
+- **WHEN** an administrator opens the dialog that enables a user
+- **THEN** the text is not shown
+
 ## MODIFIED Requirements
 
 ### Requirement: Private badge in permanent settings

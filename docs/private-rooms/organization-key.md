@@ -87,7 +87,7 @@ This list helps you prepare. It is not legal advice. Ask your lawyer or your dat
 
 *Screen: **Organization key** tab. Who: portal owner or recovery administrator.*
 
-You need the password of your own portal account. If you sign in through your organization (SSO or LDAP), first set a password in your profile.
+You need the password of your own portal account. Accounts that sign in through your organization (SSO or LDAP) usually have no password on the portal, and they cannot set one in the profile. Such an account cannot create, replace, disable, enable or delete the key, change the list of recovery administrators or delete damaged keys. The person who does this needs an account with a password: a recovery administrator, or the portal owner if there is nobody else yet. If the owner has no password, transfer the ownership to an account that has one before you start.
 
 Before you create the key, settle the points of the section above, and make sure that the audit trail is on (section 10). Without it, nobody can see later who used the key.
 
@@ -167,7 +167,7 @@ The user clicks **Reset key** and then **Create key** in their profile. Then you
 2. Read how many files can be returned, and how many are not prepared.
 3. Ask the user for the **Key fingerprint** shown in their profile. Ask in person or by phone, not through the portal.
 4. Compare it with the fingerprint in the dialog. If they differ, stop. The files would be locked for somebody else's key.
-5. Select **I compared the fingerprint with the user outside this portal, and it is the same**. Click **Continue**.
+5. Select **I compared the fingerprint with the user outside this workspace, and it is the same**. Click **Continue**.
 6. Enter the 24 words of the organization key.
 7. Wait for the result. Keep the page open. **Stop recovery** ends the run early.
 
@@ -193,7 +193,7 @@ The successor needs their own personal key. Only a portal administrator or a roo
 
 1. In the row of the room, open the menu and click **Add a member**.
 2. Choose the person and the **Role**. Click **Add**.
-3. Compare their **Key fingerprint** with the one in the dialog, outside the portal. Select **I compared the fingerprint with the user outside this portal, and it is the same**.
+3. Compare their **Key fingerprint** with the one in the dialog, outside the portal. Select **I compared the fingerprint with the user outside this workspace, and it is the same**.
 4. Click **Continue** and enter the organization words.
 5. In the same menu, click **Assign an owner**, choose the person, and click **Assign an owner**.
 
@@ -235,7 +235,7 @@ The check compares each stored key with the name in the header of its file. It d
 2. Enter the 24 words.
 3. Wait. The dialog shows **Rooms checked: 2 of 5** (with your numbers). Keep the page open. If the check stops, start it again to go on.
 4. Read the result: files whose stored key passed the check, files whose stored key does not open them, and files that could not be checked.
-5. For damaged keys, you can click **Delete damaged keys** and confirm with your password. The owner gets an email if somebody else did it.
+5. For damaged keys, you can click **Delete damaged keys** and confirm with your password. The owner gets an email if somebody else did it. Then start the check again: the date of the last full check changes only when no damaged key is found.
 
 ## 7. Replace the key
 
@@ -394,7 +394,7 @@ An app, or a page opened before the portal was updated, may not know about the o
 | "The recovery phrase is incorrect." | A word is wrong or in the wrong order. |
 | Words do not belong to the key | They are former words, or a user's recovery phrase. |
 | A run does not finish | Keep the page open and start it again. It takes what is left. |
-| Wrong password | Use the password of your own account. SSO or LDAP users set one in their profile first. |
+| Wrong password | Use the password of your own portal account, not the one you use to sign in through your organization. SSO or LDAP accounts usually have none: see section 3. |
 | "Too many attempts" | Nothing was changed. Wait and try again. |
 
 ### Audit trail

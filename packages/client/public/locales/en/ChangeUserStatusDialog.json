@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "You can later delete or enable the disabled guests if needed.",
   "DisableUser": "Disable user",
   "DisableUserDescription": "If you Disable this user, they won’t be able to log in to the workspace, while their documents and data will remain intact.",
+  "DisableUserFileKeys": "The keys to files in encrypted rooms are the exception: they will be deleted, and files that nobody else can open may be lost for good.",
   "DisableUsers": "Disable users",
   "DisableUsersDescription": "If you Disable these users, they won’t be able to log in to the workspace, while their documents and data will remain intact.",
   "EnableGuest": "Enable guest",

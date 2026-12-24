@@ -95,6 +95,16 @@ const OrganizationKey = () => {
             {t("Common:LearnMore")}
           </Link>
         ) : null}
+        {/* Spec: private-rooms/key-management, "The tab says whose password confirms a change of the key" */}
+        {canManage && (userStore.user?.isSSO || userStore.user?.isLDAP) ? (
+          <Text
+            className={styles.warning}
+            lineHeight="20px"
+            dataTestId="organization_key_no_password"
+          >
+            {t("Common:OrganizationKeyNoPassword")}
+          </Text>
+        ) : null}
         {disabledRecoveryKey && recoveryKey && canManage ? (
           <OrganizationKeyDisabled
             recoveryKey={recoveryKey}

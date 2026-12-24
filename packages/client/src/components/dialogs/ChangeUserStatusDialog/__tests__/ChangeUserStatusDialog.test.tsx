@@ -68,7 +68,10 @@ const ownershipRefusal = {
 const ChangeUserStatusDialog = (await import("../index"))
   .default as unknown as React.ComponentType<Record<string, unknown>>;
 
-const renderDialog = (updateUserStatus: () => Promise<unknown>) =>
+const renderDialog = (
+  updateUserStatus: () => Promise<unknown>,
+  props: Record<string, unknown> = {},
+) =>
   render(
     <Provider
       peopleStore={{
@@ -88,6 +91,7 @@ const renderDialog = (updateUserStatus: () => Promise<unknown>) =>
         userIDs={["user-1"]}
         isGuests={false}
         onClose={vi.fn()}
+        {...props}
       />
     </Provider>,
   );
@@ -106,6 +110,16 @@ describe("ChangeUserStatusDialog", () => {
       ),
     );
     expect(mocks.toastr.error).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["User disabled", {}, true],
+    ["Guest disabled", { isGuests: true }, false],
+    ["User enabled again", { status: 1 }, false],
+  ])("%s", (_name, props, named) => {
+    renderDialog(vi.fn(), props);
+
+    expect(screen.queryAllByText("DisableUserFileKeys")).toHaveLength(named ? 1 : 0);
   });
 
   it("shows another failure as before", async () => {

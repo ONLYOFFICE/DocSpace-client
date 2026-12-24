@@ -204,6 +204,24 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
     });
   });
 
+  describe("The tab says whose password confirms a change of the key", () => {
+    it.each([
+      ["Owner who signs in through SSO", { isOwner: true }, { isSSO: true }, true],
+      ["Recovery administrator from LDAP", { recoveryKey: true, isRecoveryAdmin: true }, { isLDAP: true }, true],
+      ["Account with a password", { isOwner: true, recoveryKey: true }, {}, false],
+      ["Administrator who changes nothing", { recoveryKey: true }, { isSSO: true }, false],
+    ])("%s", (_name, portal, account, told) => {
+      const stores = storesOf(portal);
+      render(
+        <Provider {...stores} userStore={{ user: { ...stores.userStore.user, ...account } }}>
+          <OrganizationKey />
+        </Provider>,
+      );
+
+      expect(screen.queryAllByTestId("organization_key_no_password")).toHaveLength(told ? 1 : 0);
+    });
+  });
+
   it("Owner with a key sees the fingerprint", () => {
     render(
       <Provider {...storesOf({ isOwner: true, recoveryKey: true })}>

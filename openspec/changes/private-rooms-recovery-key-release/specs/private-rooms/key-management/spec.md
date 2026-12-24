@@ -43,6 +43,25 @@ The system SHALL show in the tab of the organization key a link (Common:LearnMor
 - **WHEN** the external resources name no address of the guide
 - **THEN** no link is shown
 
+### Requirement: The tab says whose password confirms a change of the key
+The system SHALL show to a portal owner or a recovery administrator whose account comes from SSO or LDAP, in the tab of the organization key, that changes of the key and of the list need the password of a workspace account, and who can make them when the user has none (Common:OrganizationKeyNoPassword). The answer to a refused password (Common:OrganizationKeyPasswordRefused, Common:OrganizationKeyPasswordWrong) SHALL say which password is meant, and SHALL NOT advise to set one in the profile.
+
+#### Scenario: Owner who signs in through SSO
+- **WHEN** the portal owner whose account comes from SSO opens the tab, with a key or without one
+- **THEN** Common:OrganizationKeyNoPassword is shown
+
+#### Scenario: Recovery administrator from LDAP
+- **WHEN** a recovery administrator whose account comes from LDAP opens the tab
+- **THEN** Common:OrganizationKeyNoPassword is shown, and the actions of the tab stay available
+
+#### Scenario: Account with a password
+- **WHEN** the account of the owner or of the recovery administrator comes from neither
+- **THEN** the text is not shown
+
+#### Scenario: Administrator who changes nothing
+- **WHEN** another administrator, who only sees the tab, opens it
+- **THEN** the text is not shown
+
 ### Requirement: The tab of the organization key stays open while the key changes elsewhere
 The system SHALL keep an open tab of the organization key, with its open panel, while another administrator creates, changes, disables or deletes the key, also until the fingerprint of the new key is ready. The panel then closes with its own message, once, and the tab shows the key of the settings. Until that fingerprint is ready the tab SHALL offer no action to create a key. An administrator the list does not name keeps the tab while the portal has an active key.
 

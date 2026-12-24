@@ -172,6 +172,7 @@ const ChangeUserStatusDialogComponent = ({
 
 	let header = "";
 	let bodyText = "";
+	let generalText = "";
 	let buttonLabelSave = "";
 
 	if (needDisabled) {
@@ -191,7 +192,7 @@ const ChangeUserStatusDialogComponent = ({
 				? t("DisableGuestsDescription")
 				: t("DisableUsersDescription");
 
-		bodyText += isGuests
+		generalText = isGuests
 			? t("DisableGuestsGeneralDescription")
 			: t("DisableGeneralDescription");
 
@@ -228,7 +229,22 @@ const ChangeUserStatusDialogComponent = ({
 		>
 			<ModalDialog.Header>{header}</ModalDialog.Header>
 			<ModalDialog.Body>
-				<Text>{bodyText}</Text>
+				<Text as="p">{bodyText}</Text>
+				{/* Spec: private-rooms/room-membership, "Disabling a user names the file keys it deletes" */}
+				{needDisabled && !isGuests ? (
+					<>
+						<br />
+						<Text as="p" dataTestId="change_user_status_dialog_file_keys">
+							{t("DisableUserFileKeys")}
+						</Text>
+					</>
+				) : null}
+				{generalText ? (
+					<>
+						<br />
+						<Text as="p">{generalText}</Text>
+					</>
+				) : null}
 			</ModalDialog.Body>
 			<ModalDialog.Footer>
 				<Button

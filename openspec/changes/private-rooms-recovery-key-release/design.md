@@ -178,6 +178,18 @@ the paired branches; nothing new on a portal without a key.
    with it, as the plan owner reports. The texts of `Common.json` are the approved
    ones; `texts.md` shows them. A later change of a text under the seven questions
    needs a new approval.
+13. **What was settled before the merge** (the plan owner, 2026-12-24).
+   - Changes of the key are confirmed with the password of a workspace account, and
+     the server stays as it is. Accounts of SSO and LDAP may have no such password,
+     and the profile sets none for them, so the tab and the guide say whose password
+     is meant and who can act instead: another recovery administrator, or an owner
+     who has a password.
+   - The dialog that disables a user names the keys to files in encrypted rooms on
+     every portal, with a recovery key or without one. It is, after the seven texts
+     of decision 11, the second change of this work a portal without a key sees.
+   - The texts of the key say "workspace", the word the rest of the product uses.
+     The meaning is the same, so the lawyer is told of it and not asked. The new and
+     reworded texts are listed in `texts.md` under "Changed after the approval".
 
 ## Draft texts
 

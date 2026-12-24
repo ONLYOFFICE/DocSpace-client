@@ -105,6 +105,14 @@ const getColumns = () =>
     hiddenColumns: [],
   });
 
+const renderNameColumn = (shown: TPluginRow, compact: boolean) => {
+  const [name] = getColumns();
+
+  return render(
+    <>{name.cell(shown, { index: 0, isLast: compact, compact })}</>,
+  );
+};
+
 describe("the plugins table columns", () => {
   it("keep the switch in the compact table", () => {
     const state = getColumns().find(({ id }) => id === "State");
@@ -156,5 +164,35 @@ describe("the plugins table cells", () => {
     renderRow();
 
     expect(screen.getByLabelText("Weather now, Anna")).toBeInTheDocument();
+  });
+
+  it("show the author, the access and the version under the name only while the table is compact", () => {
+    const { unmount } = renderNameColumn(row, false);
+
+    expect(screen.queryByText(/1\.0\.0/)).toBeNull();
+    unmount();
+
+    renderNameColumn(row, true);
+
+    expect(
+      screen.getByText(
+        "Anna (Common:MeLabel) | WebPlugins:AccessPersonal | 1.0.0",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("mark an incompatible plugin next to its name only while the table is compact", () => {
+    const incompatible = { ...row, compatible: false };
+    const testId = "plugin_incompatible_weather-now_icon";
+    const { unmount } = renderNameColumn(incompatible, false);
+
+    expect(screen.queryByTestId(testId)).toBeNull();
+    unmount();
+
+    renderNameColumn(incompatible, true);
+
+    expect(screen.getByTestId(testId).previousElementSibling).toBe(
+      screen.getByTestId("title_user_plugin_u1_weather-now"),
+    );
   });
 });

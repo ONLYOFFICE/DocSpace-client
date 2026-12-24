@@ -96,6 +96,24 @@ export const getAuthorName = (row: Pick<TPluginRow, "system" | "createBy">) =>
     ? getBrandName("OrganizationName")
     : Encoder.htmlDecode(row.createBy?.displayName ?? "");
 
+export const getPluginRowDetails = (
+  t: TTranslation,
+  row: Pick<TPluginRow, "system" | "createBy" | "owner" | "version">,
+  isMe: boolean,
+) => {
+  const authorName = getAuthorName(row);
+
+  return [
+    isMe ? `${authorName} (${t("Common:MeLabel")})` : authorName,
+    row.owner === "workspace"
+      ? t("WebPlugins:AccessWorkspace")
+      : t("WebPlugins:AccessPersonal"),
+    row.version,
+  ]
+    .filter(Boolean)
+    .join(" | ");
+};
+
 export const getHomePageUrl = (homePage?: string) => {
   try {
     const url = new URL(homePage ?? "");

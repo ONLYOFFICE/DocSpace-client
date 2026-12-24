@@ -55,10 +55,11 @@ import {
 } from "SRC_DIR/helpers/plugins/rows";
 
 import type { PluginsViewProps } from "../../PluginSDK.types";
-import { Author, RowNote, VersionText } from "./cells";
+import { Author, IncompatibleNote, RowNote, VersionText } from "./cells";
 import {
   getAuthorName,
   getPluginImageUrl,
+  getPluginRowDetails,
   getPluginRowTestId,
   type THideableColumn,
 } from "./utils";
@@ -78,7 +79,13 @@ type TPluginsColumnsOptions = Pick<
  * The plugin's logo and title, with what is wrong with it. The title tells
  * the description on hover and on keyboard focus.
  */
-export const NameCell = ({ row }: { row: TPluginRow }) => {
+export const NameCell = ({
+  row,
+  details,
+}: {
+  row: TPluginRow;
+  details?: string;
+}) => {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
 
   const tooltipId = `plugin-tooltip-${row.key}`;
@@ -91,22 +98,28 @@ export const NameCell = ({ row }: { row: TPluginRow }) => {
         src={getPluginImageUrl(row) || PluginDefaultLogoUrl}
         alt=""
       />
-      <div
-        className={styles.nameTitle}
-        tabIndex={0}
-        data-tooltip-id={tooltipId}
-        aria-describedby={isTooltipOpen ? tooltipId : undefined}
-        data-testid={`title_${testId}`}
-        onFocus={() => setIsTooltipOpen(true)}
-        onBlur={() => setIsTooltipOpen(false)}
-        onMouseEnter={() => setIsTooltipOpen(true)}
-        onMouseLeave={() => setIsTooltipOpen(false)}
-      >
-        <Text fontWeight={600} truncate>
-          {row.title}
-        </Text>
+      <div className={styles.nameLines}>
+        <div className={styles.nameLine}>
+          <div
+            className={styles.nameTitle}
+            tabIndex={0}
+            data-tooltip-id={tooltipId}
+            aria-describedby={isTooltipOpen ? tooltipId : undefined}
+            data-testid={`title_${testId}`}
+            onFocus={() => setIsTooltipOpen(true)}
+            onBlur={() => setIsTooltipOpen(false)}
+            onMouseEnter={() => setIsTooltipOpen(true)}
+            onMouseLeave={() => setIsTooltipOpen(false)}
+          >
+            <Text fontWeight={600} truncate>
+              {row.title}
+            </Text>
+          </div>
+          <RowNote row={row} />
+          {details ? <IncompatibleNote row={row} /> : null}
+        </div>
+        {details ? <SecondaryText>{details}</SecondaryText> : null}
       </div>
-      <RowNote row={row} />
       {/* Mounted only while open: a controlled react-tooltip closed within
           10 ms of opening never leaves its closing state and stays in the
           page, invisible, until the row unmounts. */}
@@ -203,13 +216,21 @@ export const getPluginsColumns = ({
     hideable: true,
   });
 
+  const isMe = (row: TPluginRow) =>
+    !row.system && row.createBy?.id === currentUserId;
+
   return [
     {
       id: "Name",
       title: t("Common:Name"),
       width: { type: "fill" },
       sortKey: "name",
-      cell: (row) => <NameCell row={row} />,
+      cell: (row, { compact }) => (
+        <NameCell
+          row={row}
+          details={compact ? getPluginRowDetails(t, row, isMe(row)) : undefined}
+        />
+      ),
     },
     {
       ...hideable("Description"),
@@ -225,12 +246,7 @@ export const getPluginsColumns = ({
       title: t("Common:ByAuthor"),
       sortKey: "author",
       cellClassName: styles.authorCell,
-      cell: (row) => (
-        <Author
-          row={row}
-          isMe={!row.system && row.createBy?.id === currentUserId}
-        />
-      ),
+      cell: (row) => <Author row={row} isMe={isMe(row)} />,
     },
     {
       ...hideable("Access"),

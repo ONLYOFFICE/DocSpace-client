@@ -37,8 +37,9 @@ focused or hovered.
 
 #### Scenario: A window too narrow for the columns
 
-- **WHEN** the table has no room for its columns
-- **THEN** it keeps only the names and the switches
+- **WHEN** the table has no room for its columns and keeps only the names and the switches
+- **THEN** each plugin's author, access and version stand under its name, and an incompatible plugin is marked next to
+  its name
 
 ### Requirement: Uploading a plugin
 

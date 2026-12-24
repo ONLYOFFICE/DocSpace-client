@@ -52,6 +52,7 @@ import { getContextOptions } from "./getContextOptions";
 import {
   getAuthorName,
   getPluginImageUrl,
+  getPluginRowDetails,
   getPluginRowTestId,
 } from "./utils";
 import styles from "./PluginsList.module.scss";
@@ -62,12 +63,6 @@ const RowItem = ({ row, rights, isMe, ...actions }: PluginRowProps) => {
   const authorName = getAuthorName(row);
   const toggleId = `plugin-toggle-${row.key}`;
   const testId = getPluginRowTestId(row);
-
-  const details = [
-    isMe ? `${authorName} (${t("Common:MeLabel")})` : authorName,
-    row.owner === "workspace" ? t("AccessWorkspace") : t("AccessPersonal"),
-    row.version,
-  ].filter(Boolean);
 
   return (
     <Row
@@ -96,7 +91,7 @@ const RowItem = ({ row, rights, isMe, ...actions }: PluginRowProps) => {
             fontWeight={600}
             truncate
           >
-            {details.join(" | ")}
+            {getPluginRowDetails(t, row, isMe)}
           </Text>
           {row.description ? (
             <Text

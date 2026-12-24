@@ -209,6 +209,38 @@ test.describe("Plugin SDK with personal plugins, as an administrator", () => {
     await expect(weather.getByText("2.1.0")).toHaveCount(0);
   });
 
+  test.describe("in a window too narrow for the columns", () => {
+    test.use({ viewport: { width: 1040, height: 720 } });
+
+    test("shows the author, the access and the version under the plugin's name and keeps the switch", async ({
+      page,
+      mockRequest,
+      baseUrl,
+    }) => {
+      mockRequest.use(...ownPersonalPluginsHandlers(TEST_PORT));
+
+      await openPluginSdk(page, baseUrl);
+
+      const weather = page.getByTestId(
+        rowId(MEMBER_PLUGIN_USER_ID, "weather-now"),
+      );
+
+      await expect(
+        weather.getByText("Smirnova Anna | Personal | 2.1.0"),
+      ).toBeVisible();
+      await expect(
+        weather.getByTestId("enable_plugin_toggle_button"),
+      ).toBeVisible();
+      await expect(page.getByTestId("data-table-header-Author")).toHaveCount(0);
+
+      await expectScreenshot(page, [
+        "desktop",
+        "plugins",
+        "plugin-sdk-compact.png",
+      ]);
+    });
+  });
+
   test("shows the description of a plugin when its name gets keyboard focus", async ({
     page,
     mockRequest,

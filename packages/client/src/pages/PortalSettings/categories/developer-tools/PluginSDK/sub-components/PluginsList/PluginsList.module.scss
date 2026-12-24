@@ -41,6 +41,7 @@
 }
 
 .nameCell,
+.nameLine,
 .rowTitle,
 .version,
 .authorCell {
@@ -106,7 +107,8 @@
   border: 0;
 }
 
-.nameTitle {
+.nameTitle,
+.nameLines {
   min-width: 0;
 }
 

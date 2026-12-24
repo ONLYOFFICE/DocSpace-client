@@ -2903,7 +2903,7 @@ describe("encryptedFiles mock — GET /files/file/{fileId} (mirrors FilesControl
   });
 });
 
-describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at 190c03090d)", () => {
+describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors FilesController.DeleteOwnEncryptionInfo -> FileStorageService.DeleteOwnFileKeyAsync, ../server at 3406977ff9)", () => {
   const KEY_ID = "44444444-4444-4444-8444-444444444444";
   const removeOwn = (fileId: number) =>
     fetch(`${FILE_ACCESS_URL(fileId)}/own`, { method: "DELETE" });
@@ -3037,7 +3037,7 @@ describe("encryptedFiles mock — DELETE /files/{fileId}/access/own (mirrors Fil
       expect((await removeOwn(1)).status).toBe(409);
 
       handle.current!.setRecoveryKey({ id: NEXT_KEY_ID, state: "active" });
-      expect((await removeOwn(1)).status).toBe(204);
+      expect((await removeOwn(1)).status).toBe(409);
     });
 
     it("No entry of the caller", async () => {

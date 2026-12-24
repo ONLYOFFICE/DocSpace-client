@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Verificar ficheiros preparados",
   "OrganizationKeyCheckWrapsAuthor": "Escritas por {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Ficheiros cuja chave armazenada não os abre: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "A hora da última verificação completa não é alterada porque foram encontradas chaves danificadas. Elimine-as e inicie novamente a verificação.",
+  "OrganizationKeyCheckWrapsDamagedFound": "A hora da última verificação completa não é alterada porque foram encontradas chaves danificadas. Elimine-as e a hora será atualizada.",
   "OrganizationKeyCheckWrapsDelete": "Eliminar chaves danificadas",
   "OrganizationKeyCheckWrapsDeletePassword": "Introduza a palavra-passe da sua conta para as eliminar.",
   "OrganizationKeyCheckWrapsDeleteText": "Chaves armazenadas a eliminar: {{count}}. Os respetivos ficheiros ficam sem preparação para recuperação até que um membro que os possa abrir, que possa adicionar ficheiros à sala e que tenha permitido a recuperação dos ficheiros existentes abra o espaço de trabalho e desbloqueie a sua chave. Esta ação não pode ser anulada.",

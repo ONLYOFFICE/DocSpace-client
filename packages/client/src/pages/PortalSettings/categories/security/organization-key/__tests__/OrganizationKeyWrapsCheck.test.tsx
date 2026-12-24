@@ -102,6 +102,7 @@ vi.mock("@docspace/shared/services/private-room/recovery-key-verify", async (io)
   ...((await io()) as Record<string, unknown>),
   verifyRecoveryWraps: vi.fn(),
   deleteBadRecoveryWraps: vi.fn(),
+  recordCleanedCheck: vi.fn(async () => ({})),
 }));
 vi.mock("@docspace/shared/utils/common", async (io) => ({
   ...((await io()) as Record<string, unknown>),
@@ -120,6 +121,7 @@ import {
 } from "@docspace/shared/services/encryption/recovery-session";
 import {
   deleteBadRecoveryWraps,
+  recordCleanedCheck,
   verifyPositionName,
   verifyRecoveryWraps,
   type VerifyProgress,
@@ -282,7 +284,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
   it("Interrupted check offered again", async () => {
     localStorage.setItem(
       verifyPositionName("admin-1"),
-      JSON.stringify({ keyId: "rk", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, savedAt: Date.now() }),
+      JSON.stringify({ keyId: "rk", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, startedOn: "s", savedAt: Date.now() }),
     );
     const user = userEvent.setup();
     vi.mocked(verifyRecoveryWraps).mockResolvedValue(outcome());
@@ -298,7 +300,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
   it("Interrupted check of another key is not offered", () => {
     localStorage.setItem(
       verifyPositionName("admin-1"),
-      JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, savedAt: Date.now() }),
+      JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, startedOn: "s", savedAt: Date.now() }),
     );
     render(stores(<OrganizationKeyWrapsCheck onChanged={vi.fn()} />));
 
@@ -343,19 +345,56 @@ describe("The files prepared for recovery are checked from the tab", () => {
     expect(screen.queryByTestId("organization_key_wraps_time_not_saved")).toBeNull();
   });
 
-  it("Full check that found damaged entries", async () => {
-    const onVerified = vi.fn();
-    const { user } = await runWith(twoAuthors, { onVerified });
-    const note = "Common:OrganizationKeyCheckWrapsDamagedFound";
-    expect(screen.getByTestId("organization_key_wraps_damaged")).toHaveTextContent(note);
-
-    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 3, left: [], passwordRefused: false, passwordBlocked: false });
+  const end = {
+    keyId: "rk", roomId: 2, afterFileId: 201, good: 5, unchecked: 1, bad: twoAuthors.bad,
+    incomplete: false, startedOn: "2026-12-24T10:00:00Z", savedAt: 1,
+  };
+  const deleteWith = async (left: VerifyResult["bad"], result: VerifyResult, handlers = {}) => {
+    const { user } = await runWith(result, handlers);
+    vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({ deleted: 3 - left.length, left, passwordRefused: false, passwordBlocked: false });
     const dialog = await openDeletion(user);
     await user.type(within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword"), "typed{Enter}");
     await screen.findByTestId("organization_key_wraps_deleted");
+  };
 
-    expect(screen.getByTestId("organization_key_wraps_damaged")).toHaveTextContent(note);
+  it("Full check that found damaged entries", async () => {
+    const onVerified = vi.fn();
+    await deleteWith([twoAuthors.bad[2]], { ...twoAuthors, end }, { onVerified });
+
+    expect(screen.getByTestId("organization_key_wraps_damaged")).toHaveTextContent(
+      "Common:OrganizationKeyCheckWrapsDamagedFound",
+    );
+    expect(recordCleanedCheck).not.toHaveBeenCalled();
     expect(onVerified).not.toHaveBeenCalled();
+  });
+
+  it("Damaged entries of a full check deleted", async () => {
+    const onVerified = vi.fn();
+    const onDeleted = vi.fn();
+    vi.mocked(recordCleanedCheck).mockResolvedValueOnce({ verifiedOn: end.startedOn });
+    await deleteWith([], { ...twoAuthors, end }, { onVerified, onDeleted });
+
+    expect(recordCleanedCheck).toHaveBeenCalledWith("admin-1", end);
+    expect(onVerified).toHaveBeenCalledWith(end.startedOn);
+    expect(onDeleted).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("organization_key_wraps_damaged")).toBeNull();
+    expect(screen.queryByTestId("organization_key_wraps_time_not_saved")).toBeNull();
+  });
+
+  it("Time that could not be saved after the deletion", async () => {
+    const onVerified = vi.fn();
+    vi.mocked(recordCleanedCheck).mockResolvedValueOnce({ timeNotSaved: true });
+    await deleteWith([], { ...twoAuthors, end }, { onVerified });
+
+    expect(screen.getByTestId("organization_key_wraps_time_not_saved")).toBeVisible();
+    expect(onVerified).not.toHaveBeenCalled();
+  });
+
+  it("Damaged entries of a check that left rooms unread deleted", async () => {
+    await deleteWith([], { ...twoAuthors, complete: false });
+
+    expect(recordCleanedCheck).not.toHaveBeenCalled();
+    expect(screen.getByTestId("organization_key_wraps_incomplete")).toBeVisible();
   });
 
   it("Time that could not be saved", async () => {

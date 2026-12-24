@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Kiểm tra tệp đã chuẩn bị",
   "OrganizationKeyCheckWrapsAuthor": "Do {{userName}} ghi: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Tệp có khóa đã lưu không mở được tệp: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Thời điểm kiểm tra đầy đủ gần nhất không thay đổi vì đã tìm thấy khóa bị hỏng. Hãy xóa các khóa đó và bắt đầu kiểm tra lại.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Thời điểm kiểm tra đầy đủ gần nhất không thay đổi vì đã tìm thấy khóa bị hỏng. Hãy xóa các khóa đó, thời điểm sẽ được cập nhật.",
   "OrganizationKeyCheckWrapsDelete": "Xóa khóa bị hỏng",
   "OrganizationKeyCheckWrapsDeletePassword": "Nhập mật khẩu tài khoản của bạn để xóa chúng.",
   "OrganizationKeyCheckWrapsDeleteText": "Số khóa đã lưu sẽ xóa: {{count}}. Các tệp tương ứng sẽ ở trạng thái chưa được chuẩn bị để khôi phục cho đến khi một thành viên (người có thể mở chúng, có thể thêm tệp vào phòng và đã cho phép khôi phục các tệp hiện có) mở không gian làm việc và mở khóa khóa của mình. Không thể hoàn tác thao tác này.",

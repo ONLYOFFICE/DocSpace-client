@@ -188,7 +188,7 @@ const room = (extra: Partial<TRecoveryKeyRoom> = {}): TRecoveryKeyRoom => ({
   uncheckedFiles: 0,
   ...extra,
 });
-const page = (rooms: TRecoveryKeyRoom[]) => ({ total: rooms.length, hasMore: false, rooms });
+const page = (rooms: TRecoveryKeyRoom[]) => ({ total: rooms.length, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms });
 const refusal = (status: number, type?: string) =>
   Object.assign(new Error(String(status)), {
     response: { status, data: { error: type ? { message: "", type } : { message: "" } } },

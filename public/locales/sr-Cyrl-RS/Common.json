@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Провери припремљене датотеке",
   "OrganizationKeyCheckWrapsAuthor": "Уписано од стране корисника {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Датотеке чији их сачувани кључ не отвара: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Време последње потпуне провере се не мења јер су пронађени оштећени кључеви. Избришите их и поново покрените проверу.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Време последње потпуне провере се не мења јер су пронађени оштећени кључеви. Избришите их и време ће бити ажурирано.",
   "OrganizationKeyCheckWrapsDelete": "Избриши оштећене кључеве",
   "OrganizationKeyCheckWrapsDeletePassword": "Унесите лозинку свог налога да бисте их избрисали.",
   "OrganizationKeyCheckWrapsDeleteText": "Сачувани кључеви за брисање: {{count}}. Њихове датотеке остају неприпремљене за опоравак док члан који може да их отвара, може да додаје датотеке у собу и дозволио је опоравак постојећих датотека не отвори радни простор и не откључа свој кључ. Ово не може да се опозове.",

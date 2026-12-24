@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Sprawdź przygotowane pliki",
   "OrganizationKeyCheckWrapsAuthor": "Zapisane przez użytkownika {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Pliki, których zapisany klucz ich nie otwiera: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Czas ostatniego pełnego sprawdzenia nie ulega zmianie, ponieważ znaleziono uszkodzone klucze. Usuń je i uruchom sprawdzenie ponownie.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Czas ostatniego pełnego sprawdzenia nie ulega zmianie, ponieważ znaleziono uszkodzone klucze. Usuń je, a czas zostanie zaktualizowany.",
   "OrganizationKeyCheckWrapsDelete": "Usuń uszkodzone klucze",
   "OrganizationKeyCheckWrapsDeletePassword": "Wpisz hasło do swojego konta, aby je usunąć.",
   "OrganizationKeyCheckWrapsDeleteText": "Zapisane klucze do usunięcia: {{count}}. Ich pliki pozostaną nieprzygotowane do odzyskiwania, dopóki członek, który może je otwierać, może dodawać pliki do pokoju i wyraził zgodę na odzyskiwanie istniejących plików, nie otworzy przestrzeni roboczej i nie odblokuje swojego klucza. Tej operacji nie można cofnąć.",

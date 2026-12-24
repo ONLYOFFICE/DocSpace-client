@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "준비된 파일 확인",
   "OrganizationKeyCheckWrapsAuthor": "{{userName}} 님이 작성: {{count}}개",
   "OrganizationKeyCheckWrapsBad": "저장된 키로 열 수 없는 파일: {{count}}개",
-  "OrganizationKeyCheckWrapsDamagedFound": "손상된 키가 발견되어 마지막 전체 확인 시각은 변경되지 않습니다. 손상된 키를 삭제하고 확인을 다시 시작하세요.",
+  "OrganizationKeyCheckWrapsDamagedFound": "손상된 키가 발견되어 마지막 전체 확인 시각은 변경되지 않습니다. 손상된 키를 삭제하면 시각이 업데이트됩니다.",
   "OrganizationKeyCheckWrapsDelete": "손상된 키 삭제",
   "OrganizationKeyCheckWrapsDeletePassword": "삭제하려면 계정 비밀번호를 입력하세요.",
   "OrganizationKeyCheckWrapsDeleteText": "삭제할 저장된 키: {{count}}개. 해당 파일은 그 파일을 열 수 있고 방에 파일을 추가할 수 있으며 기존 파일의 복구를 허용한 멤버가 워크스페이스를 열고 키를 잠금 해제할 때까지 복구용으로 준비되지 않은 상태로 남습니다. 이 작업은 취소할 수 없습니다.",

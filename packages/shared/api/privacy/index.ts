@@ -326,12 +326,12 @@ export async function deleteRecoveryKeyWraps(
   })) as TRecoveryKeyWrapsDeleted;
 }
 
-/** Stores the time of a finished check of the key `keyId` (setRecoveryKeyVerified). */
-export async function setRecoveryKeyVerified(keyId: string) {
+/** Stores `startedOn`, the `readOn` of the first page a finished check of the key `keyId` read, sent back unchanged (setRecoveryKeyVerified). */
+export async function setRecoveryKeyVerified(keyId: string, startedOn: string) {
   return (await request({
     method: "put",
     url: "privacyroom/recoveryKey/verified",
-    data: { id: keyId },
+    data: { id: keyId, startedOn },
   })) as TRecoveryKeyVerified;
 }
 

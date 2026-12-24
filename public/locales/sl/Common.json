@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Preveri pripravljene datoteke",
   "OrganizationKeyCheckWrapsAuthor": "Zapisal uporabnik {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Datoteke, ki jih njihov shranjeni ključ ne odpre: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Čas zadnjega popolnega preverjanja se ne spremeni, ker so bili najdeni poškodovani ključi. Izbrišite jih in znova zaženite preverjanje.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Čas zadnjega popolnega preverjanja se ne spremeni, ker so bili najdeni poškodovani ključi. Izbrišite jih in čas se bo posodobil.",
   "OrganizationKeyCheckWrapsDelete": "Izbriši poškodovane ključe",
   "OrganizationKeyCheckWrapsDeletePassword": "Če jih želite izbrisati, vnesite geslo svojega računa.",
   "OrganizationKeyCheckWrapsDeleteText": "Shranjeni ključi za izbris: {{count}}. Njihove datoteke ostanejo nepripravljene za obnovitev, dokler član, ki jih lahko odpre, lahko dodaja datoteke v sobo in je dovolil obnovitev obstoječih datotek, ne odpre delovnega prostora in ne odklene svojega ključa. Tega ni mogoče razveljaviti.",

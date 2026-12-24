@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Hazırlanan dosyaları kontrol et",
   "OrganizationKeyCheckWrapsAuthor": "{{userName}} tarafından yazılan: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Saklanan anahtarı onu açmayan dosyalar: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Hasarlı anahtarlar bulunduğu için son tam kontrolün zamanı değiştirilmedi. Onları silin ve kontrolü yeniden başlatın.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Hasarlı anahtarlar bulunduğu için son tam kontrolün zamanı değiştirilmedi. Onları silin; zaman güncellenecektir.",
   "OrganizationKeyCheckWrapsDelete": "Hasarlı anahtarları sil",
   "OrganizationKeyCheckWrapsDeletePassword": "Bunları silmek için hesabınızın parolasını girin.",
   "OrganizationKeyCheckWrapsDeleteText": "Silinecek saklanan anahtarlar: {{count}}. Bunların dosyaları; onları açabilen, odaya dosya ekleyebilen ve mevcut dosyaların kurtarılmasına izin vermiş bir üye çalışma alanını açıp anahtarının kilidini açana kadar kurtarma için hazırlanmamış kalır. Bu işlem geri alınamaz.",

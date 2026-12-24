@@ -1503,15 +1503,15 @@ export const encryptedFilesHandlers = (
     /**
      * Mirrors FilesController.DeleteOwnEncryptionInfo (HttpDelete
      * "{fileId:int}/access/own" -> FileStorageService.DeleteOwnFileKeyAsync,
-     * ../server at 190c03090d), in the server's order: 403 on SaaS, 404 for a
+     * ../server at 3406977ff9), in the server's order: 403 on SaaS, 404 for a
      * missing file, 403 for a caller who cannot read the file
      * (`setUnreadableUsers`), 400 for a file stored in the clear or outside a
      * private room, 403 for an archived room. Then, as
      * RecoveryKeyManager.DeleteOwnFileKeyAsync: 204 when the caller has no
      * entry; 409 without an error type, and the entry stays, when nobody else
-     * could issue it again: no entry of the active recovery key or of the one
-     * before it, and none of another user for a key pair they have now
-     * (`roomUserKeys`), a link counting for nobody; otherwise every entry of
+     * could issue it again: no entry of the active recovery key, and none of
+     * another user for a key pair they have now (`roomUserKeys`), a former
+     * recovery key and a link counting for nobody; otherwise every entry of
      * the caller is removed, nobody else's, and 204 is answered.
      */
     http.delete(
@@ -1530,13 +1530,10 @@ export const encryptedFilesHandlers = (
         if (archived) return errorResponse(403, ACCESS_DENIED_MESSAGE);
         const others = f.fileKeys.filter((k) => String(k.userId) !== currentUserId);
         if (others.length === f.fileKeys.length) return new Response(null, { status: 204 });
-        const recoveryIds =
-          recoveryKey?.state === "active"
-            ? [recoveryKey.id.toLowerCase(), Array.from(formerRecoveryKeyIds).pop()]
-            : [];
+        const activeId = recoveryKey?.state === "active" ? recoveryKey.id.toLowerCase() : null;
         const canBeIssuedAgain = others.some(
           (k) =>
-            recoveryIds.includes(String(k.userId).toLowerCase()) ||
+            String(k.userId).toLowerCase() === activeId ||
             roomUserKeys.some((r) => String(r.userId) === String(k.userId) && r.id === k.publicKeyId),
         );
         if (!canBeIssuedAgain) {

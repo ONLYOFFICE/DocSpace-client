@@ -127,7 +127,7 @@ export type TRecoveryKeyCoverageRoom = {
   title: string;
   totalFiles: number;
   uncoveredFiles: number;
-  /** Those with an entry newer than the last finished check, or every one with an entry while there was none. */
+  /** Those with an entry newer than the start of the last finished check, or every one with an entry while there was none. */
   uncheckedFiles: number;
   /** Those of `uncoveredFiles` with an entry for the former key; absent when the server does not count them. */
   formerKeyFiles?: number;
@@ -142,11 +142,11 @@ export type TRecoveryKeyCoverage = {
   /** Over every private room, whatever the page. */
   totalFiles: number;
   uncoveredFiles: number;
-  /** Those with an entry newer than the last finished check, or every one with an entry while there was none. */
+  /** Those with an entry newer than the start of the last finished check, or every one with an entry while there was none. */
   uncheckedFiles: number;
   /** Those of `uncoveredFiles` with an entry for the former key; absent when the server does not count them. */
   formerKeyFiles?: number;
-  /** When the last full check of the entries finished; absent while none did. */
+  /** When the last finished full check of the entries began; absent while none finished. */
   verifiedOn?: string;
   /** Only rooms with uncovered files, ascending by id. */
   rooms: TRecoveryKeyCoverageRoom[];
@@ -211,7 +211,7 @@ export type TRecoveryKeyRoom = {
   totalFiles: number;
   /** Those of them without an entry for the recovery key. */
   uncoveredFiles: number;
-  /** Those with an entry newer than the last finished check, or every one with an entry while there was none. */
+  /** Those with an entry newer than the start of the last finished check, or every one with an entry while there was none. */
   uncheckedFiles: number;
   /** Those of `uncoveredFiles` with an entry for the former key; absent when the server does not count them. */
   formerKeyFiles?: number;
@@ -222,8 +222,10 @@ export type TRecoveryKeyRooms = {
   /** The private rooms of the portal. */
   total: number;
   hasMore: boolean;
-  /** When the last full check of the entries finished; absent while none did. */
+  /** When the last finished full check of the entries began; absent while none finished. */
   verifiedOn?: string;
+  /** The server's time before it read the page. */
+  readOn: string;
   rooms: TRecoveryKeyRoom[];
 };
 
@@ -249,7 +251,7 @@ export type TRecoveryKeyFileHeader = { fileId: number; header: string };
 /** The files whose entry of the recovery key was deleted (RecoveryKeyWrapsDeletedDto). */
 export type TRecoveryKeyWrapsDeleted = { fileIds: number[] };
 
-/** The time of a finished check stored for a key (RecoveryKeyVerifiedDto). */
+/** The start of a finished check stored for a key (RecoveryKeyVerifiedDto). */
 export type TRecoveryKeyVerified = { id: string; verifiedOn: string };
 
 /** The time the recovery phrase of a key was reported as confirmed (RecoveryKeyPhraseConfirmedDto). */

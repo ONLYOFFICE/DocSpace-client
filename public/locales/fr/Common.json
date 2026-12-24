@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Vérifier les fichiers préparés",
   "OrganizationKeyCheckWrapsAuthor": "Écrites par {{userName}} : {{count}}",
   "OrganizationKeyCheckWrapsBad": "Fichiers que leur clé stockée n'ouvre pas : {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "La date de la dernière vérification complète n'est pas modifiée, car des clés abîmées ont été trouvées. Supprimez-les et relancez la vérification.",
+  "OrganizationKeyCheckWrapsDamagedFound": "La date de la dernière vérification complète n'est pas modifiée, car des clés abîmées ont été trouvées. Supprimez-les et la date sera mise à jour.",
   "OrganizationKeyCheckWrapsDelete": "Supprimer clés abîmées",
   "OrganizationKeyCheckWrapsDeletePassword": "Saisissez le mot de passe de votre compte pour les supprimer.",
   "OrganizationKeyCheckWrapsDeleteText": "Clés stockées à supprimer : {{count}}. Leurs fichiers restent non préparés pour la récupération jusqu'à ce qu'un membre qui peut les ouvrir, qui peut ajouter des fichiers à la salle et qui a autorisé la récupération des fichiers existants ouvre l'espace de travail et déverrouille sa clé. Cette action est irréversible.",

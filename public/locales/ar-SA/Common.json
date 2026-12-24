@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "التحقق من الملفات المُعدّة",
   "OrganizationKeyCheckWrapsAuthor": "كتبها المستخدم {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "ملفات لا يفتحها مفتاحها المخزّن: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "لم يتغير وقت آخر تحقق كامل، لأنه عُثر على مفاتيح تالفة. احذفها وابدأ التحقق من جديد.",
+  "OrganizationKeyCheckWrapsDamagedFound": "لم يتغير وقت آخر تحقق كامل، لأنه عُثر على مفاتيح تالفة. احذفها وسيتم تحديث الوقت.",
   "OrganizationKeyCheckWrapsDelete": "حذف المفاتيح التالفة",
   "OrganizationKeyCheckWrapsDeletePassword": "أدخل كلمة مرور حسابك لحذفها.",
   "OrganizationKeyCheckWrapsDeleteText": "المفاتيح المخزّنة المطلوب حذفها: {{count}}. تبقى ملفاتها غير مُعدّة للاستعادة إلى أن يفتح مساحةَ العمل ويفتح قفل مفتاحه عضوٌ يمكنه فتحها، ويمكنه إضافة ملفات إلى الغرفة، وقد سمح باستعادة الملفات الموجودة. لا يمكن التراجع عن ذلك.",

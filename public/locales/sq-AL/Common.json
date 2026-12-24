@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Kontrollo skedarët e përgatitur",
   "OrganizationKeyCheckWrapsAuthor": "Shkruar nga {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Skedarë, çelësi i ruajtur i të cilëve nuk i hap: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Koha e kontrollit të fundit të plotë nuk ndryshohet, sepse u gjetën çelësa të dëmtuar. Fshijini ata dhe niseni kontrollin përsëri.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Koha e kontrollit të fundit të plotë nuk ndryshohet, sepse u gjetën çelësa të dëmtuar. Fshijini ata dhe koha do të përditësohet.",
   "OrganizationKeyCheckWrapsDelete": "Fshi çelësat e dëmtuar",
   "OrganizationKeyCheckWrapsDeletePassword": "Vendosni fjalëkalimin e llogarisë suaj për t'i fshirë.",
   "OrganizationKeyCheckWrapsDeleteText": "Çelësa të ruajtur për t'u fshirë: {{count}}. Skedarët e tyre mbeten të papërgatitur për rikuperim derisa një anëtar që mund t'i hapë, që mund të shtojë skedarë në dhomë dhe që ka lejuar rikuperimin e skedarëve ekzistues të hapë hapësirën e punës dhe të zhbllokojë çelësin e vet. Kjo nuk mund të zhbëhet.",

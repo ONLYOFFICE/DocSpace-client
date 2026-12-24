@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Controlla i file preparati",
   "OrganizationKeyCheckWrapsAuthor": "Scritte da {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "File la cui chiave memorizzata non li apre: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "L'ora dell'ultimo controllo completo non cambia perché sono state trovate chiavi danneggiate. Eliminale e avvia di nuovo il controllo.",
+  "OrganizationKeyCheckWrapsDamagedFound": "L'ora dell'ultimo controllo completo non cambia perché sono state trovate chiavi danneggiate. Eliminale e l'ora verrà aggiornata.",
   "OrganizationKeyCheckWrapsDelete": "Elimina chiavi danneggiate",
   "OrganizationKeyCheckWrapsDeletePassword": "Inserisci la password del tuo account per eliminarle.",
   "OrganizationKeyCheckWrapsDeleteText": "Chiavi memorizzate da eliminare: {{count}}. I relativi file restano non preparati per il recupero finché un membro che può aprirli, può aggiungere file alla stanza e ha consentito il recupero dei file esistenti non apre lo spazio di lavoro e sblocca la propria chiave. L'operazione non può essere annullata.",

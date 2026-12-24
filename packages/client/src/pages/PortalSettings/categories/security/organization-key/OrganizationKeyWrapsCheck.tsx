@@ -50,6 +50,7 @@ import {
 import {
   deleteBadRecoveryWraps,
   hasVerifyPosition,
+  recordCleanedCheck,
   verifyRecoveryWraps,
   type VerifyBadEntry,
   type VerifyProgress,
@@ -79,7 +80,7 @@ const DeleteBadDialog = ({
 }: {
   keyId: string;
   bad: VerifyBadEntry[];
-  onDeleted: (count: number, left: VerifyBadEntry[]) => void;
+  onDeleted: (count: number, left: VerifyBadEntry[]) => Promise<void>;
   onClose: () => void;
 }) => {
   const { t } = useTranslation(["Common"]);
@@ -100,7 +101,7 @@ const DeleteBadDialog = ({
         const result = await deleteBadRecoveryWraps({ keyId, bad, passwordHash });
         if (result.passwordBlocked) return "blocked";
         if (result.passwordRefused) return "refused";
-        onDeleted(result.deleted, result.left);
+        await onDeleted(result.deleted, result.left);
         return null;
       }}
       onClose={onClose}
@@ -255,7 +256,7 @@ export const WrapsCheckDialog = ({
                     {t("Common:OrganizationKeyCheckWrapsIncomplete")}
                   </Text>
                 ) : null}
-                {result.complete && (result.bad.length > 0 || deleted !== null) ? (
+                {result.complete && result.bad.length > 0 ? (
                   <Text as="p" dataTestId="organization_key_wraps_damaged">
                     {t("Common:OrganizationKeyCheckWrapsDamagedFound")}
                   </Text>
@@ -318,11 +319,14 @@ export const WrapsCheckDialog = ({
         <DeleteBadDialog
           keyId={published.id}
           bad={result.bad}
-          onDeleted={(count, left) => {
+          onDeleted={async (count, left) => {
+            const recorded =
+              result.end && left.length === 0 ? await recordCleanedCheck(userId, result.end) : {};
             setIsDeleting(false);
             setDeleted((before) => (before ?? 0) + count);
-            setResult({ ...result, bad: left });
-            onDeleted();
+            setResult({ ...result, ...recorded, bad: left });
+            if (recorded.verifiedOn) onVerified(recorded.verifiedOn);
+            else onDeleted();
           }}
           onClose={() => setIsDeleting(false)}
         />

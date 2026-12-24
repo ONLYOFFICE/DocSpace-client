@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "準備済みファイルを確認",
   "OrganizationKeyCheckWrapsAuthor": "{{userName}} が書き込んだもの：{{count}}件",
   "OrganizationKeyCheckWrapsBad": "保存されているキーで開けないファイル：{{count}}件",
-  "OrganizationKeyCheckWrapsDamagedFound": "破損したキーが見つかったため、前回の完全な確認の日時は変更されません。破損したキーを削除して、もう一度確認を開始してください。",
+  "OrganizationKeyCheckWrapsDamagedFound": "破損したキーが見つかったため、前回の完全な確認の日時は変更されません。破損したキーを削除すると、日時が更新されます。",
   "OrganizationKeyCheckWrapsDelete": "破損したキーを削除",
   "OrganizationKeyCheckWrapsDeletePassword": "削除するには、アカウントのパスワードを入力してください。",
   "OrganizationKeyCheckWrapsDeleteText": "削除する保存されているキー：{{count}}件。対応するファイルは、そのファイルを開くことができ、ルームにファイルを追加でき、既存ファイルの復元を許可したメンバーがワークスペースを開いてキーのロックを解除するまで、復元用に準備されていない状態のままになります。この操作は元に戻せません。",

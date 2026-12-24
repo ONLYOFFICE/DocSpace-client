@@ -235,7 +235,7 @@ questions. The last text belongs to the dialog that disables a user and is shown
 | Key | Before | Now |
 |---|---|---|
 | OrganizationKeyNoPassword | New | Changes of the key and of the list of recovery administrators need the password of a workspace account. If you have none because you sign in through your organization, ask a recovery administrator who has one to make them. If there is nobody, the workspace needs an owner who has a password. |
-| OrganizationKeyCheckWrapsDamagedFound | New | The time of the last full check is not changed, because damaged keys were found. Delete them and start the check again. |
+| OrganizationKeyCheckWrapsDamagedFound | New | The time of the last full check is not changed, because damaged keys were found. Delete them, and it will be updated. |
 | OrganizationKeyCheckWrapsTimeNotSaved | New | The check is complete, but its time could not be saved. Start the check again within 24 hours: rooms that were already read are not read again. |
 | OrganizationKeyPasswordRefused | The password was not accepted, and nothing was changed. If you sign in through your organization, set a password in your profile first. | The password was not accepted, and nothing was changed. Use the password of your workspace account, not the one you sign in with through your organization. |
 | OrganizationKeyPasswordWrong | The password was not accepted. Your words are kept: try again. If you sign in through your organization, set a password in your profile first. | The password was not accepted. Your words are kept: try again. Use the password of your workspace account, not the one you sign in with through your organization. |
@@ -284,7 +284,7 @@ Checked against the specification. Reading them is optional.
 | `OrganizationKeyChangeOwnerDeletes` | Org key tab: unfinished change block | Only the owner can delete the stored keys of the former key. |
 | `OrganizationKeyChangeText` | Org key tab: unfinished change block | The key was changed on {{date}}. Former key fingerprint: |
 | `OrganizationKeyCheckSecretText` | Org key tab: secret check | Enter the 24 words to check that they belong to this key. The words are not sent to the server. |
-| `OrganizationKeyCheckWrapsDamagedFound` | Org key tab: prepared files check | The time of the last full check is not changed, because damaged keys were found. Delete them and start the check again. |
+| `OrganizationKeyCheckWrapsDamagedFound` | Org key tab: prepared files check | The time of the last full check is not changed, because damaged keys were found. Delete them, and it will be updated. |
 | `OrganizationKeyCheckWrapsDeleted` | Org key tab: prepared files check | Stored keys deleted: {{count}} |
 | `OrganizationKeyCheckWrapsIncomplete` | Org key tab: prepared files check | Some rooms could not be read, so this check is not complete. The time of the last full check is not changed. |
 | `OrganizationKeyCheckWrapsInterrupted` | Org key tab: prepared files check | The last check was interrupted. Enter the 24 words to go on from where it stopped. |

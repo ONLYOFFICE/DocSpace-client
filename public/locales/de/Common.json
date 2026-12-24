@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Vorbereitete Dateien prüfen",
   "OrganizationKeyCheckWrapsAuthor": "Geschrieben von {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Dateien, die ihr gespeicherter Schlüssel nicht öffnet: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Der Zeitpunkt der letzten vollständigen Prüfung wird nicht geändert, weil defekte Schlüssel gefunden wurden. Löschen Sie sie und starten Sie die Prüfung erneut.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Der Zeitpunkt der letzten vollständigen Prüfung wird nicht geändert, weil defekte Schlüssel gefunden wurden. Löschen Sie sie, dann wird der Zeitpunkt aktualisiert.",
   "OrganizationKeyCheckWrapsDelete": "Defekte Schlüssel löschen",
   "OrganizationKeyCheckWrapsDeletePassword": "Geben Sie das Passwort Ihres Kontos ein, um sie zu löschen.",
   "OrganizationKeyCheckWrapsDeleteText": "Zu löschende gespeicherte Schlüssel: {{count}}. Die zugehörigen Dateien bleiben nicht für die Wiederherstellung vorbereitet, bis ein Mitglied, das sie öffnen kann, Dateien zum Raum hinzufügen kann und die Wiederherstellung vorhandener Dateien erlaubt hat, den Arbeitsbereich öffnet und seinen Schlüssel entsperrt. Dies kann nicht rückgängig gemacht werden.",

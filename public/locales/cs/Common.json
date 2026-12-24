@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Zkontrolovat připravené soubory",
   "OrganizationKeyCheckWrapsAuthor": "Zapsáno uživatelem {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Soubory, které jejich uložený klíč neotevře: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Čas poslední úplné kontroly se nemění, protože byly nalezeny poškozené klíče. Odstraňte je a spusťte kontrolu znovu.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Čas poslední úplné kontroly se nemění, protože byly nalezeny poškozené klíče. Odstraňte je a čas se aktualizuje.",
   "OrganizationKeyCheckWrapsDelete": "Odstranit poškozené klíče",
   "OrganizationKeyCheckWrapsDeletePassword": "Chcete-li je odstranit, zadejte heslo ke svému účtu.",
   "OrganizationKeyCheckWrapsDeleteText": "Uložené klíče k odstranění: {{count}}. Jejich soubory zůstanou nepřipravené k obnovení, dokud pracovní prostor neotevře a svůj klíč neodemkne člen, který je může otevřít, může přidávat soubory do místnosti a povolil obnovení stávajících souborů. Tuto akci nelze vrátit zpět.",

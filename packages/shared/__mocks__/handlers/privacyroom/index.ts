@@ -1074,11 +1074,12 @@ export const recoveryKeyHandlers = (
      * Mirrors PrivacyRoomController.GetRecoveryKeyRooms (HttpGet
      * "recoveryKey/rooms", RecoveryKeyRoomsDto ->
      * RecoveryKeyManager.GetRecoveryKeyRoomsAsync, ../server at f94846cde3,
-     * 571a4e579c and 5d96086d61): `afterRoomId` from 0 and `count` from 1 to 100 (100
+     * 571a4e579c, 5d96086d61 and 3406977ff9): `afterRoomId` from 0 and `count` from 1 to 100 (100
      * when left out), else 400 from the model validation; then the key
      * checks; otherwise the private rooms on the port after
      * `afterRoomId`, ascending by id, with `total` of every private room,
-     * `hasMore` and `verifiedOn` once at the top. No member, file or entry.
+     * `hasMore`, `verifiedOn` and `readOn`, the server's time before the
+     * page is read, once at the top. No member, file or entry.
      */
     http.get(`${url}/rooms`, ({ request }) => {
       const query = new URL(request.url).searchParams;
@@ -1090,6 +1091,7 @@ export const recoveryKeyHandlers = (
       }
       const refused = successionRefusal();
       if (refused) return refused;
+      const readOn = new Date().toISOString();
       const all = roomsOfPort(port)
         .map((room) => room.coverage(key!.id, verifiedOn, lastFormerId()))
         .filter((room): room is RoomCoverage => room !== null)
@@ -1099,6 +1101,7 @@ export const recoveryKeyHandlers = (
         total: all.length,
         hasMore: next.length > count,
         ...(verifiedOn ? { verifiedOn } : {}),
+        readOn,
         rooms: next.slice(0, count).map((room) => ({
           roomId: room.roomId,
           title: room.title,
@@ -1416,24 +1419,30 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.SetRecoveryKeyVerified (HttpPut
      * "recoveryKey/verified", RecoveryKeyVerifiedDto ->
-     * RecoveryKeyManager.SetVerifiedAsync, ../server at 571a4e579c): the key
-     * checks; 400 without `id` or for the empty id; 409 for an id that is not
-     * the current key's; otherwise the time in UTC is stored with the key,
-     * the list of the rooms and the coverage summary carry it until the key
-     * is replaced, and one audit event is written.
+     * RecoveryKeyManager.SetVerifiedAsync, ../server at 3406977ff9): the key
+     * checks; 400 without `startedOn`, for one that is no date and for one
+     * later than the server's time; 400 without `id` or for the empty id; 409
+     * for an id that is not the current key's; otherwise `startedOn` is
+     * stored with the key unless the stored time is later, the answer, the
+     * list of the rooms and the coverage summary carry the stored one until
+     * the key is replaced, and one audit event is written either way.
      */
     http.put(`${url}/verified`, async ({ request }) => {
-      const body = (await request.json().catch(() => null)) as { id?: unknown } | null;
+      const body = (await request.json().catch(() => null)) as { id?: unknown; startedOn?: unknown } | null;
       requests.push({ method: "PUT", url: `${url}/verified`, body });
       const refused = successionRefusal();
       if (refused) return refused;
+      const startedOn = typeof body?.startedOn === "string" ? Date.parse(body.startedOn) : Number.NaN;
+      if (!(startedOn <= Date.now())) {
+        return errorResponse(400, "Value does not fall within the expected range. (Parameter 'startedOn')");
+      }
       if (typeof body?.id !== "string" || !GUID.test(body.id) || body.id === EMPTY_GUID) {
         return errorResponse(400, "Value does not fall within the expected range. (Parameter 'id')");
       }
       if (body.id.toLowerCase() !== key!.id.toLowerCase()) {
         return errorResponse(409, "The key is not the current recovery key");
       }
-      verifiedOn = new Date().toISOString();
+      if (!verifiedOn || Date.parse(verifiedOn) < startedOn) verifiedOn = body.startedOn as string;
       audit.push({ action: "RecoveryKeyVerified", userId: caller ?? "", roomId: 0, fileIds: [] });
       return okResponse({ id: key!.id, verifiedOn });
     }),

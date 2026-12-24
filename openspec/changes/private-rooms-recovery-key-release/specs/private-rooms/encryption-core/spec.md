@@ -347,7 +347,7 @@ The system SHALL keep in the browser, per user and recovery key, the position of
 - **THEN** the position is dropped and the check starts from the first room
 
 #### Scenario: Position without a time
-- **WHEN** the kept position names no time
+- **WHEN** the kept position does not name when it was saved or when its check began
 - **THEN** it is dropped like an old one
 
 #### Scenario: Check started in a second tab
@@ -456,11 +456,15 @@ The system SHALL, once the recovery key is active and pinned, existing files are
 
 ### Requirement: The time of the check is written only after a full pass
 
-The system SHALL ask the server to record the time of a check, with the id of the recovery key it checked, only when the check read every private room, archived ones included, to its end without a refused request and found no damaged entry. Any other check SHALL record no time. When the server does not record the time, the position of the check SHALL stay for the next run.
+The system SHALL ask the server to record a check, with the id of its recovery key, only when it read every private room, archived ones included, to its end without a refused request, and no damaged entry it found is left. The time sent SHALL be the one the server named with the first page of rooms the check read, unchanged, also after an interruption. Any other check SHALL record no time. When the server does not record the time, the position of the check SHALL stay for the next run.
 
 #### Scenario: Full pass
 - **WHEN** a check read every room to its end and found no damaged entry
-- **THEN** one request records the time
+- **THEN** one request records the time the check began
+
+#### Scenario: Check gone on with after an interruption
+- **WHEN** an interrupted check is started again and reads the remaining rooms
+- **THEN** the time recorded is the one its first run began at
 
 #### Scenario: Stopped check
 - **WHEN** the administrator stops a check
@@ -480,7 +484,11 @@ The system SHALL ask the server to record the time of a check, with the id of th
 
 #### Scenario: Damaged entry found
 - **WHEN** a check read every room to its end and found an entry that does not open its file
-- **THEN** no time is recorded
+- **THEN** no time is recorded while such an entry is left
+
+#### Scenario: Damaged entries deleted
+- **WHEN** every damaged entry such a check found was deleted
+- **THEN** one request records the time the check began, and no room is read again for it
 
 #### Scenario: Time that could not be saved
 - **WHEN** the server fails to record the time of a full check, and the check is started again within 24 hours

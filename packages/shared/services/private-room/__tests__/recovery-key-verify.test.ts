@@ -20,6 +20,8 @@ const server = vi.hoisted(() => ({
   refuseWraps: new Set<number>(),
   refuseHeaders: new Set<number>(),
   verifiedStatus: 200,
+  /** The answers of the room list so far: each names its own time. */
+  listed: 0,
   deleteStatus: new Map<number, { status: number; type?: string }>(),
   deleted: [] as { roomId: number; keyId: string; fileIds: number[]; passwordHash: string }[],
 }));
@@ -39,7 +41,8 @@ vi.mock("../../../api/privacy", () => ({
       .filter((room) => room.roomId > afterRoomId)
       .sort((a, b) => a.roomId - b.roomId);
     const rooms = after.slice(0, server.roomsPage);
-    return { total: server.rooms.length, hasMore: after.length > rooms.length, rooms };
+    server.listed += 1;
+    return { total: server.rooms.length, hasMore: after.length > rooms.length, readOn: `read-${server.listed}`, rooms };
   }),
   getRecoveryKeyRoomWraps: vi.fn(async (roomId: number, afterFileId = 0) => {
     if (server.refuseWraps.has(roomId)) throw refusal(403);
@@ -89,6 +92,7 @@ import {
   type VerifyBadEntry,
   deleteBadRecoveryWraps,
   hasVerifyPosition,
+  recordCleanedCheck,
   verifyPositionName,
   verifyRecoveryWraps,
 } from "../recovery-key-verify";
@@ -169,6 +173,7 @@ beforeEach(() => {
   server.refuseWraps = new Set();
   server.refuseHeaders = new Set();
   server.verifiedStatus = 200;
+  server.listed = 0;
   server.deleteStatus = new Map();
   server.deleted = [];
 });
@@ -359,11 +364,76 @@ describe("The time of the check is written only after a full pass", () => {
       { room: room(2), files: files(20, ["good"]) },
     ];
 
+    server.roomsPage = 1;
+
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
-    expect(setRecoveryKeyVerified).toHaveBeenCalledTimes(1);
-    expect(setRecoveryKeyVerified).toHaveBeenCalledWith(KEY_ID);
+    expect(server.listed).toBe(2);
+    expect(vi.mocked(setRecoveryKeyVerified).mock.calls).toEqual([[KEY_ID, "read-1"]]);
     expect(result.verifiedOn).toBe("2026-12-18T12:00:00Z");
+  });
+
+  it("Check gone on with after an interruption", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["good"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+    const first = fakeSession();
+    first.check.mockResolvedValueOnce("good").mockImplementationOnce(async () => {
+      first.close();
+      return "good";
+    });
+    await verifyRecoveryWraps({ session: first, userId: USER_ID });
+
+    const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(server.listed).toBe(2);
+    expect(result).toMatchObject({ good: 2, complete: true });
+    expect(vi.mocked(setRecoveryKeyVerified).mock.calls).toEqual([[KEY_ID, "read-1"]]);
+  });
+
+  it("Damaged entries deleted", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["good", "bad"]) }];
+    const { end } = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    vi.mocked(getRecoveryKeyRoomWraps).mockClear();
+
+    expect(await recordCleanedCheck(USER_ID, end!)).toEqual({ verifiedOn: "2026-12-18T12:00:00Z" });
+
+    expect(vi.mocked(setRecoveryKeyVerified).mock.calls).toEqual([[KEY_ID, "read-1"]]);
+    expect(getRecoveryKeyRoomWraps).not.toHaveBeenCalled();
+    expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(false);
+  });
+
+  it("Time that could not be saved after the damaged entries were deleted", async () => {
+    server.rooms = [
+      { room: room(1), files: files(10, ["bad"]) },
+      { room: room(2), files: files(20, ["good"]) },
+    ];
+    const { end } = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    server.verifiedStatus = 500;
+    expect(await recordCleanedCheck(USER_ID, end!)).toEqual({ timeNotSaved: true });
+
+    server.verifiedStatus = 200;
+    vi.mocked(getRecoveryKeyFileHeaders).mockClear();
+    const again = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(again).toMatchObject({ good: 1, bad: [], verifiedOn: "2026-12-18T12:00:00Z" });
+    expect(getRecoveryKeyFileHeaders).not.toHaveBeenCalledWith(1, expect.anything());
+    expect(setRecoveryKeyVerified).toHaveBeenLastCalledWith(KEY_ID, "read-1");
+  });
+
+  it("Recovery key replaced before the damaged entries were deleted", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["bad"]) }];
+    const { end } = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+    server.verifiedStatus = 409;
+    const stale = vi.fn();
+    const off = onRecoveryKeySettingsStale(stale);
+
+    expect(await recordCleanedCheck(USER_ID, end!)).toEqual({});
+    off();
+
+    expect(stale).toHaveBeenCalledTimes(1);
+    expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(false);
   });
 
   it("Damaged entry found", async () => {
@@ -438,6 +508,7 @@ describe("The time of the check is written only after a full pass", () => {
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
     expect(result.complete).toBe(false);
+    expect(result.end).toBeUndefined();
     expect(setRecoveryKeyVerified).not.toHaveBeenCalled();
   });
 
@@ -515,6 +586,7 @@ describe("An interrupted check goes on from where it stopped", () => {
     unchecked: 0,
     bad: [],
     incomplete: false,
+    startedOn: "2026-12-18T11:00:00Z",
   };
 
   it("Page reloaded during a check", async () => {
@@ -583,9 +655,10 @@ describe("An interrupted check goes on from where it stopped", () => {
   it.each([
     { name: "Position older than a day", savedAt: Date.now() - DAY - 60_000, first: [1, 0] },
     { name: "Position without a time", savedAt: undefined, first: [1, 0] },
+    { name: "Position without the start of its check", savedAt: Date.now(), startedOn: undefined, first: [1, 0] },
     { name: "Position of the last 24 hours", savedAt: Date.now() - DAY + 60_000, first: [2, 21] },
-  ])("$name", async ({ savedAt, first }) => {
-    localStorage.setItem(POSITION, JSON.stringify({ ...savedPosition, savedAt }));
+  ])("$name", async ({ name: _name, first, ...position }) => {
+    localStorage.setItem(POSITION, JSON.stringify({ ...savedPosition, ...position }));
     server.rooms = [
       { room: room(1), files: files(10, ["good"]) },
       { room: room(2), files: files(20, ["good", "good", "good"]) },
@@ -620,6 +693,7 @@ describe("An interrupted check goes on from where it stopped", () => {
       unchecked: 0,
       bad: [badEntry(1, 10, "maker-10")],
       incomplete: false,
+      startedOn: "read-1",
       savedAt: expect.any(Number),
     });
     expect(seen.map((item) => item.value).join("")).not.toContain("wrap-");

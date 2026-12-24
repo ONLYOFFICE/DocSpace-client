@@ -122,7 +122,7 @@ const portal = (formerKeyFiles: number, verifiedOn?: string, uncheckedFiles = 0)
     formerKeyFiles,
     rooms: [],
   });
-  vi.mocked(getRecoveryKeyRooms).mockResolvedValue({ total: 0, hasMore: false, rooms: [], verifiedOn });
+  vi.mocked(getRecoveryKeyRooms).mockResolvedValue({ total: 0, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [], verifiedOn });
 };
 const refusal = (status: number, type?: string) =>
   Object.assign(new Error(`answer ${status}`), { response: { status, data: { error: { type } } } });

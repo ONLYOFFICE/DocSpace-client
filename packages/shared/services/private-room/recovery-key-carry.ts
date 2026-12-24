@@ -91,7 +91,7 @@ export async function carryOverFiles(params: {
   };
   try {
     if (!session.isOpen) return { ...result, stopped: true };
-    const rooms = (await listRecoveryRooms()).filter((room) => room.formerKeyFiles);
+    const rooms = (await listRecoveryRooms()).rooms.filter((room) => room.formerKeyFiles);
     let roomsDone = 0;
     onProgress?.({ roomsDone, roomsTotal: rooms.length });
     for (const { roomId, title } of rooms) {

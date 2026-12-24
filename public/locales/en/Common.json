@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Check prepared files",
   "OrganizationKeyCheckWrapsAuthor": "Written by {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Files whose stored key does not open them: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "The time of the last full check is not changed, because damaged keys were found. Delete them and start the check again.",
+  "OrganizationKeyCheckWrapsDamagedFound": "The time of the last full check is not changed, because damaged keys were found. Delete them, and it will be updated.",
   "OrganizationKeyCheckWrapsDelete": "Delete damaged keys",
   "OrganizationKeyCheckWrapsDeletePassword": "Enter the password of your account to delete them.",
   "OrganizationKeyCheckWrapsDeleteText": "Stored keys to delete: {{count}}. Their files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the workspace and unlocks their key. This cannot be undone.",

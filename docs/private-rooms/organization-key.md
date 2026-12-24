@@ -97,7 +97,7 @@ Before you create the key, settle the points of the section above, and make sure
 4. In **Confirm the words**, type the words the page asks for. Click **Next**.
 5. In **Confirm with your password**, enter your password. Click **Register key**.
 
-You see "The organization key is registered." The portal owner gets an email if somebody else created the key.
+You see "The organization key is registered." The portal owner and the people on the list of recovery administrators get an email, except the person who created the key.
 
 The tab now shows **Recovery key fingerprint** and the date the key was created. Open the **Audit Trail**: it must have a new record about the key. If it does not, the audit trail is off.
 
@@ -129,7 +129,7 @@ To add people:
 
 To remove a person, open the menu next to their name, click **Remove**, and confirm with your password.
 
-The owner gets an email when somebody else changes the list.
+The owner and everybody who is on the list after the change get an email, except the person who made the change.
 
 A place on the list does not give the person the words. Hand over the words separately, to people you trust.
 
@@ -235,7 +235,7 @@ The check compares each stored key with the name in the header of its file. It d
 2. Enter the 24 words.
 3. Wait. The dialog shows **Rooms checked: 2 of 5** (with your numbers). Keep the page open. If the check stops, start it again to go on.
 4. Read the result: files whose stored key passed the check, files whose stored key does not open them, and files that could not be checked.
-5. For damaged keys, you can click **Delete damaged keys** and confirm with your password. The owner gets an email if somebody else did it. Then start the check again: the date of the last full check changes only when no damaged key is found.
+5. For damaged keys, you can click **Delete damaged keys** and confirm with your password. The owner gets an email if somebody else did it. The date of the last full check changes when every room was read and no damaged key is left. You do not need to start the check again.
 
 ## 7. Replace the key
 
@@ -264,7 +264,7 @@ With both choices, prepared files stay with the former key until you carry them 
 4. Confirm the words. Click **Next**.
 5. Enter your password. Click **Register key**.
 
-The portal owner gets an email if somebody else did it. Give users the new fingerprint and date outside the portal. If no files were prepared with the old key, you are done. Otherwise the tab shows **The change of the key is not finished**.
+The portal owner and the recovery administrators get an email, except the person who replaced the key. Give users the new fingerprint and date outside the portal. If no files were prepared with the old key, you are done. Otherwise the tab shows **The change of the key is not finished**.
 
 ### Exposed words: today, in this order
 
@@ -395,7 +395,7 @@ An app, or a page opened before the portal was updated, may not know about the o
 | Words do not belong to the key | They are former words, or a user's recovery phrase. |
 | A run does not finish | Keep the page open and start it again. It takes what is left. |
 | Wrong password | Use the password of your own portal account, not the one you use to sign in through your organization. SSO or LDAP accounts usually have none: see section 3. |
-| "Too many attempts" | Nothing was changed. Wait and try again. |
+| "Too many attempts" | Nothing was changed. After 5 wrong passwords within 60 seconds, attempts are refused for 60 seconds. The sign-in settings of the portal can make these limits stricter, not looser. Wait and try again. |
 
 ### Audit trail
 

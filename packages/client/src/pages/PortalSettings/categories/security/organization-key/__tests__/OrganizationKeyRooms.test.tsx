@@ -174,7 +174,7 @@ beforeEach(() => {
   vi.mocked(getRecoveryKeyCoverage).mockResolvedValue(summary(0, 0, 0));
   vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
     total: 0,
-    hasMore: false,
+    hasMore: false, readOn: "2026-12-24T10:00:00Z",
     rooms: [],
   });
 });
@@ -183,7 +183,7 @@ describe("The dialogs of the organization key are named for a screen reader", ()
   it("Menus of two rows", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 2,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [room(1), room(2)],
     });
     renderTab();
@@ -199,7 +199,7 @@ describe("A recovery administrator adds a member to a private room from the tab"
   it("Archived room", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 2,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [room(1), room(2, { archived: true })],
     });
     renderTab();
@@ -222,7 +222,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
   it("Recovery administrator with a key", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 2,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [room(1, { totalFiles: 2 }), room(2, { archived: true })],
     });
     renderTab();
@@ -241,7 +241,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
   it("Counts of a room", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 1,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [room(1, { totalFiles: 10, uncoveredFiles: 3 })],
     });
     renderTab();
@@ -254,7 +254,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
   it("Files not checked", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 1,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [room(1, { totalFiles: 10, uncoveredFiles: 3, uncheckedFiles: 2 })],
     });
     renderTab();
@@ -267,7 +267,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
   it("Files left on the former key", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 3,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [
         room(1, { totalFiles: 10, uncoveredFiles: 3, formerKeyFiles: 2 }),
         room(2, { formerKeyFiles: 0 }),
@@ -285,7 +285,7 @@ describe("The tab lists the private rooms of the portal to recovery administrato
   it("Room whose owner is disabled", async () => {
     vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
       total: 3,
-      hasMore: false,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
       rooms: [
         room(1, { ownerDisabled: true }),
         room(2, { ownerRemoved: true, ownerId: "gone" }),
@@ -338,8 +338,8 @@ describe("Pages of the rooms", () => {
   it("The next page starts after the last room shown", async () => {
     const user = userEvent.setup();
     vi.mocked(getRecoveryKeyRooms)
-      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
-      .mockResolvedValueOnce({ total: 3, hasMore: false, rooms: [room(12)] });
+      .mockResolvedValueOnce({ total: 3, hasMore: true, readOn: "2026-12-24T10:00:00Z", rooms: [room(4), room(9)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(12)] });
     renderTab();
 
     await user.click(await screen.findByRole("button", { name: "Common:ShowMore" }));
@@ -353,10 +353,10 @@ describe("Pages of the rooms", () => {
   it("A closed dialog keeps the pages shown", async () => {
     const user = userEvent.setup();
     vi.mocked(getRecoveryKeyRooms)
-      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
-      .mockResolvedValueOnce({ total: 3, hasMore: false, rooms: [room(12)] })
-      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
-      .mockResolvedValueOnce({ total: 3, hasMore: false, rooms: [room(12, { totalFiles: 5 })] });
+      .mockResolvedValueOnce({ total: 3, hasMore: true, readOn: "2026-12-24T10:00:00Z", rooms: [room(4), room(9)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(12)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: true, readOn: "2026-12-24T10:00:00Z", rooms: [room(4), room(9)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(12, { totalFiles: 5 })] });
     renderTab();
     await user.click(await screen.findByRole("button", { name: "Common:ShowMore" }));
     await rowOf("Room 12");
@@ -377,8 +377,8 @@ describe("Pages of the rooms", () => {
 
   it("Entries stored or deleted while the tab is open", async () => {
     vi.mocked(getRecoveryKeyRooms)
-      .mockResolvedValueOnce({ total: 1, hasMore: false, rooms: [room(4, { totalFiles: 2, uncoveredFiles: 2 })] })
-      .mockResolvedValueOnce({ total: 1, hasMore: false, rooms: [room(4, { totalFiles: 2 })] });
+      .mockResolvedValueOnce({ total: 1, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(4, { totalFiles: 2, uncoveredFiles: 2 })] })
+      .mockResolvedValueOnce({ total: 1, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(4, { totalFiles: 2 })] });
     renderTab();
     await rowOf("Room 4");
 
@@ -396,14 +396,14 @@ describe("Pages of the rooms", () => {
     const user = userEvent.setup();
     let answerMore: (page: unknown) => void = () => {};
     vi.mocked(getRecoveryKeyRooms)
-      .mockResolvedValueOnce({ total: 3, hasMore: true, rooms: [room(4), room(9)] })
+      .mockResolvedValueOnce({ total: 3, hasMore: true, readOn: "2026-12-24T10:00:00Z", rooms: [room(4), room(9)] })
       .mockImplementationOnce(
         () =>
           new Promise((resolve) => {
             answerMore = resolve as (page: unknown) => void;
           }),
       )
-      .mockResolvedValueOnce({ total: 2, hasMore: false, rooms: [room(4), room(9)] });
+      .mockResolvedValueOnce({ total: 2, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(4), room(9)] });
     renderTab();
     await user.click(await screen.findByRole("button", { name: "Common:ShowMore" }));
 
@@ -413,7 +413,7 @@ describe("Pages of the rooms", () => {
     await waitFor(() =>
       expect(screen.queryByRole("button", { name: "Common:ShowMore" })).toBeNull(),
     );
-    answerMore({ total: 3, hasMore: false, rooms: [room(12)] });
+    answerMore({ total: 3, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(12)] });
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(screen.getAllByTestId("organization_key_room")).toHaveLength(2);
@@ -482,7 +482,7 @@ describe("The tab shows how much of the portal is prepared for recovery", () => 
 
   it("Summary refused", async () => {
     vi.mocked(getRecoveryKeyCoverage).mockRejectedValue(new Error("500"));
-    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({ total: 1, hasMore: false, rooms: [room(1)] });
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({ total: 1, hasMore: false, readOn: "2026-12-24T10:00:00Z", rooms: [room(1)] });
     renderTab();
 
     expect(await screen.findByTestId("organization_key_coverage_failed")).toHaveTextContent(

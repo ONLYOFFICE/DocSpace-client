@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Pārbaudīt sagatavotos failus",
   "OrganizationKeyCheckWrapsAuthor": "Ierakstīja {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Faili, kurus to saglabātā atslēga neatver: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Pēdējās pilnās pārbaudes laiks netiek mainīts, jo tika atrastas bojātas atslēgas. Izdzēsiet tās un sāciet pārbaudi vēlreiz.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Pēdējās pilnās pārbaudes laiks netiek mainīts, jo tika atrastas bojātas atslēgas. Izdzēsiet tās, un laiks tiks atjaunināts.",
   "OrganizationKeyCheckWrapsDelete": "Dzēst bojātās atslēgas",
   "OrganizationKeyCheckWrapsDeletePassword": "Ievadiet sava konta paroli, lai tās izdzēstu.",
   "OrganizationKeyCheckWrapsDeleteText": "Dzēšamās saglabātās atslēgas: {{count}}. To faili paliek nesagatavoti atkopšanai, līdz dalībnieks, kurš var tos atvērt, var pievienot failus telpai un ir atļāvis esošo failu atkopšanu, atver darbvietu un atbloķē savu atslēgu. Šo darbību nevar atsaukt.",

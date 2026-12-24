@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Voorbereide bestanden controleren",
   "OrganizationKeyCheckWrapsAuthor": "Geschreven door {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Bestanden die niet met hun opgeslagen sleutel kunnen worden geopend: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Het tijdstip van de laatste volledige controle wordt niet gewijzigd, omdat er defecte sleutels zijn gevonden. Wis ze en start de controle opnieuw.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Het tijdstip van de laatste volledige controle wordt niet gewijzigd, omdat er defecte sleutels zijn gevonden. Wis ze en het tijdstip wordt bijgewerkt.",
   "OrganizationKeyCheckWrapsDelete": "Defecte sleutels wissen",
   "OrganizationKeyCheckWrapsDeletePassword": "Voer het wachtwoord van uw account in om ze te verwijderen.",
   "OrganizationKeyCheckWrapsDeleteText": "Te verwijderen opgeslagen sleutels: {{count}}. De bijbehorende bestanden blijven niet voorbereid voor herstel totdat een lid dat ze kan openen, bestanden aan de kamer kan toevoegen en herstel van bestaande bestanden heeft toegestaan, de werkruimte opent en zijn sleutel ontgrendelt. Dit kan niet ongedaan worden gemaakt.",

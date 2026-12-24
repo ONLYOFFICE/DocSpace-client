@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "සූදානම් කළ ගොනු පරීක්ෂා කරන්න",
   "OrganizationKeyCheckWrapsAuthor": "{{userName}} විසින් ලියන ලදී: {{count}}",
   "OrganizationKeyCheckWrapsBad": "ගබඩා කළ යතුරෙන් විවෘත නොවන ගොනු: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "හානි වූ යතුරු හමු වූ බැවින් අවසන් සම්පූර්ණ පරීක්ෂාවේ වේලාව වෙනස් නොවේ. ඒවා මකා පරීක්ෂාව නැවත අරඹන්න.",
+  "OrganizationKeyCheckWrapsDamagedFound": "හානි වූ යතුරු හමු වූ බැවින් අවසන් සම්පූර්ණ පරීක්ෂාවේ වේලාව වෙනස් නොවේ. ඒවා මකන්න, එවිට වේලාව යාවත්කාලීන වේ.",
   "OrganizationKeyCheckWrapsDelete": "හානි වූ යතුරු මකන්න",
   "OrganizationKeyCheckWrapsDeletePassword": "ඒවා මකා දැමීමට ඔබගේ ගිණුමේ මුරපදය ඇතුළත් කරන්න.",
   "OrganizationKeyCheckWrapsDeleteText": "මකා දැමීමට ඇති ගබඩා කළ යතුරු: {{count}}. ඒවායේ ගොනු විවෘත කළ හැකි, කාමරයට ගොනු එක් කළ හැකි සහ පවතින ගොනු ප්‍රතිසාධනයට ඉඩ දුන් සාමාජිකයෙකු වැඩ අවකාශය විවෘත කර තම යතුර අගුළු හරින තෙක් එම ගොනු ප්‍රතිසාධනය සඳහා සූදානම් නොවී පවතී. මෙය ආපසු හැරවිය නොහැක.",

@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Tarkista valmistellut tiedostot",
   "OrganizationKeyCheckWrapsAuthor": "Kirjoittanut {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Tiedostot, joita niiden tallennettu avain ei avaa: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Viimeisimmän täyden tarkistuksen aikaa ei muuteta, koska viallisia avaimia löytyi. Poista ne ja aloita tarkistus uudelleen.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Viimeisimmän täyden tarkistuksen aikaa ei muuteta, koska viallisia avaimia löytyi. Poista ne, niin aika päivitetään.",
   "OrganizationKeyCheckWrapsDelete": "Poista vialliset avaimet",
   "OrganizationKeyCheckWrapsDeletePassword": "Anna tilisi salasana poistaaksesi ne.",
   "OrganizationKeyCheckWrapsDeleteText": "Poistettavat tallennetut avaimet: {{count}}. Niiden tiedostot pysyvät palautusta varten valmistelematta, kunnes jäsen, joka voi avata ne, voi lisätä tiedostoja huoneeseen ja on sallinut olemassa olevien tiedostojen palautuksen, avaa työtilan ja avaa avaimensa lukituksen. Tätä ei voi kumota.",

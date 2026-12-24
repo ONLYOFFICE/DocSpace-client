@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Comprobar archivos preparados",
   "OrganizationKeyCheckWrapsAuthor": "Escritas por {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Archivos cuya clave almacenada no los abre: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "La hora de la última comprobación completa no cambia porque se han encontrado claves dañadas. Elimínelas y vuelva a iniciar la comprobación.",
+  "OrganizationKeyCheckWrapsDamagedFound": "La hora de la última comprobación completa no cambia porque se han encontrado claves dañadas. Elimínelas y la hora se actualizará.",
   "OrganizationKeyCheckWrapsDelete": "Eliminar claves dañadas",
   "OrganizationKeyCheckWrapsDeletePassword": "Introduzca la contraseña de su cuenta para eliminarlas.",
   "OrganizationKeyCheckWrapsDeleteText": "Claves almacenadas que se van a eliminar: {{count}}. Sus archivos quedan sin preparar para la recuperación hasta que un miembro que pueda abrirlos, pueda añadir archivos a la sala y haya permitido la recuperación de archivos existentes abra el espacio de trabajo y desbloquee su clave. Esta acción no se puede deshacer.",

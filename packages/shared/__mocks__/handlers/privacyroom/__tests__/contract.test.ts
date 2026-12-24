@@ -2244,7 +2244,7 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
   const OUTSIDER = "a0a0a0a0-0000-4000-8000-000000000009";
   const RECOVERY_ID = () => recoveryHandle.current!.getRecoveryKey()!.id;
   type Room = Record<string, unknown> & { roomId: number };
-  type Page = { total: number; hasMore: boolean; verifiedOn?: string; rooms: Room[] };
+  type Page = { total: number; hasMore: boolean; verifiedOn?: string; readOn: string; rooms: Room[] };
   const listRooms = async (query = "", headers: Record<string, string> = {}) => {
     const res = await fetch(`${ROOMS_URL}${query}`, { headers });
     const text = await res.text();
@@ -2642,7 +2642,7 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
   };
 });
 
-describe("privacyroom mock - the check of the entries of the recovery key (RecoveryKeyManager.GetRoomWrapsAsync, GetRoomHeadersAsync, DeleteRoomWrapsAsync, SetVerifiedAsync, ../server at 9671a42ea6, 854ac14299, 80684e659d, 571a4e579c)", () => {
+describe("privacyroom mock - the check of the entries of the recovery key (RecoveryKeyManager.GetRoomWrapsAsync, GetRoomHeadersAsync, DeleteRoomWrapsAsync, SetVerifiedAsync, ../server at 9671a42ea6, 854ac14299, 80684e659d, 571a4e579c, 3406977ff9)", () => {
   const KEY_URL = `${BASE_URL}:${PORT}/${API_PREFIX}/privacyroom/recoveryKey`;
   const ROOM_URL = `${KEY_URL}/rooms/${FILES_ROOM_ID}`;
   const MAKER = "a1b2c3d4-0000-4000-8000-00000000abcd";
@@ -2674,7 +2674,9 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
       fileIds,
       ...(passwordHash === undefined ? {} : { passwordHash }),
     });
-  const verified = (id?: string) => call("PUT", `${KEY_URL}/verified`, id === undefined ? {} : { id });
+  const readOn = async () => ((await call("GET", `${KEY_URL}/rooms`)).body.response as { readOn: string }).readOn;
+  const verified = async (id?: string, startedOn?: string) =>
+    call("PUT", `${KEY_URL}/verified`, { ...(id === undefined ? {} : { id }), startedOn: startedOn ?? (await readOn()) });
   const entryOf = (fileId: number) =>
     filesHandle.current!.getFiles().find((f) => f.id === fileId)!.fileKeys.map((k) => String(k.userId));
   const uncovered = async () =>
@@ -2870,12 +2872,13 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
   });
 
   it("Time recorded", async () => {
-    const { status, body } = await verified(KEY_ID());
+    const startedOn = await readOn();
+    const { status, body } = await verified(KEY_ID(), startedOn);
 
     const answer = body.response as { id: string; verifiedOn: string };
     expect(status).toBe(200);
     expect(answer.id).toBe(KEY_ID());
-    expect(answer.verifiedOn).toMatch(/Z$/);
+    expect(answer.verifiedOn).toBe(startedOn);
     expect(((await call("GET", `${KEY_URL}/rooms`)).body.response as { verifiedOn?: string }).verifiedOn).toBe(
       answer.verifiedOn,
     );
@@ -2885,6 +2888,23 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
     expect((await verified("0e0e0e0e-0000-4000-8000-000000000001")).status).toBe(409);
     expect((await verified()).status).toBe(400);
     expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
+  });
+
+  it("Start of the check (RecoveryKeyManager.SetVerifiedAsync, ../server at 3406977ff9)", async () => {
+    for (const startedOn of [undefined, "", "not a date", new Date(Date.now() + 60_000).toISOString()]) {
+      expect((await call("PUT", `${KEY_URL}/verified`, { id: KEY_ID(), startedOn })).status).toBe(400);
+    }
+    expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
+  });
+
+  it("Start of the check earlier than the stored one", async () => {
+    const later = new Date(Date.now() - 1_000).toISOString();
+    await verified(KEY_ID(), later);
+
+    const { status, body } = await verified(KEY_ID(), new Date(Date.now() - 60_000).toISOString());
+
+    expect(status).toBe(200);
+    expect(body.response).toMatchObject({ verifiedOn: later });
   });
 
   it("Empty id of a key", async () => {
@@ -2915,7 +2935,7 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
     expect((await wraps()).status).toBe(403);
     expect((await headers([731])).status).toBe(403);
     expect((await deleteWraps([731], recoveryPasswordHashOf(OUTSIDER))).status).toBe(403);
-    expect((await verified(KEY_ID())).status).toBe(403);
+    expect((await verified(KEY_ID(), new Date().toISOString())).status).toBe(403);
     expect(entryOf(731)).toContain(KEY_ID());
   });
 });

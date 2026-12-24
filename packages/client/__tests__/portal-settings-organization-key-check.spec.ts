@@ -284,6 +284,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
       "Stored keys deleted: 2",
     );
     expect(covered(portal)).toEqual([701, 703, 801]);
+    await expect(checkDialog(page).getByTestId("organization_key_wraps_damaged")).toHaveCount(0);
 
     await checkDialog(page).getByTestId("organization_key_wraps_close").click();
     const rooms = page.getByTestId("organization_key_room_files");
@@ -293,13 +294,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     ]);
     await expect(page.getByTestId("organization_key_coverage_files")).toHaveText("3 / 5");
 
-    // Nothing damaged is left, so the next full check records its time.
-    await expect(page.getByTestId("organization_key_wraps_verified")).toHaveCount(0);
-    await runCheck(page);
-    await expect(checkDialog(page).getByTestId("organization_key_wraps_result")).toContainText(
-      "Files whose stored key does not open them: 0",
-    );
-    await checkDialog(page).getByTestId("organization_key_wraps_close").click();
+    // Nothing damaged is left, so the time of the check is recorded without a second one.
     await expect(page.getByTestId("organization_key_wraps_verified")).toBeVisible();
     await expect(page.getByTestId("organization_key_coverage_unchecked")).toHaveText("0 not checked");
     expect(portal.recovery.getAudit().map((event) => event.action)).toContain("RecoveryKeyVerified");

@@ -46,6 +46,16 @@ from `RecoveryKeyCreated` on. Their English texts are in
 French files beside it, which were looked at, hold none of them. This change asks
 the server for translations only.
 
+Read again at `3406977ff9` on 2026-12-24. `GET recoveryKey/rooms` names `readOn`, the
+server's time before it reads the page. `PUT recoveryKey/verified` needs it back as
+`startedOn` and stores it as the time of the check: 400 without it, for a value that
+is no date and for a time to come, before the id is looked at; an earlier time than
+the stored one is answered with 200 and changes nothing. A former recovery key no
+longer counts as a holder of a file when a user removes their own entry. The letters
+about a created or replaced key and about a changed list go to the listed recovery
+administrators too, and the limits of wrong passwords are the stricter of the sign-in
+settings and 5 attempts in 60 seconds with a block of 60 seconds.
+
 No stashed design document covers the recovery key.
 
 ## Goals / Non-Goals
@@ -190,6 +200,12 @@ the paired branches; nothing new on a portal without a key.
    - The texts of the key say "workspace", the word the rest of the product uses.
      The meaning is the same, so the lawyer is told of it and not asked. The new and
      reworded texts are listed in `texts.md` under "Changed after the approval".
+   - The time of a check is when it began, by the server's clock, so an entry stored
+     while the check runs is counted as not checked. The browser keeps that time with
+     the position and sends it back as it came; its own clock takes no part.
+     Once the damaged entries of a full check are deleted, the time is recorded
+     without a second check: what was deleted is counted as not prepared, and what was
+     stored since is newer than the time.
 
 ## Draft texts
 

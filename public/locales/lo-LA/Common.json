@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "ກວດສອບໄຟລ໌ທີ່ກຽມໄວ້",
   "OrganizationKeyCheckWrapsAuthor": "ຂຽນໂດຍ {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "ໄຟລ໌ທີ່ຄີທີ່ເກັບໄວ້ເປີດບໍ່ໄດ້: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "ເວລາຂອງການກວດສອບຄົບຖ້ວນຄັ້ງຫຼ້າສຸດບໍ່ຖືກປ່ຽນ, ເພາະພົບຄີທີ່ເສຍຫາຍ. ໃຫ້ລຶບຄີເຫຼົ່ານັ້ນ ແລ້ວເລີ່ມການກວດສອບໃໝ່.",
+  "OrganizationKeyCheckWrapsDamagedFound": "ເວລາຂອງການກວດສອບຄົບຖ້ວນຄັ້ງຫຼ້າສຸດບໍ່ຖືກປ່ຽນ, ເພາະພົບຄີທີ່ເສຍຫາຍ. ໃຫ້ລຶບຄີເຫຼົ່ານັ້ນ ແລ້ວເວລາຈະຖືກອັບເດດ.",
   "OrganizationKeyCheckWrapsDelete": "ລຶບຄີທີ່ເສຍຫາຍ",
   "OrganizationKeyCheckWrapsDeletePassword": "ປ້ອນລະຫັດຜ່ານຂອງບັນຊີທ່ານເພື່ອລຶບຄີເຫຼົ່ານັ້ນ.",
   "OrganizationKeyCheckWrapsDeleteText": "ຄີທີ່ເກັບໄວ້ທີ່ຈະລຶບ: {{count}}. ໄຟລ໌ຂອງຄີເຫຼົ່ານີ້ຈະຍັງບໍ່ໄດ້ກຽມສຳລັບການກູ້ຄືນ ຈົນກວ່າສະມາຊິກທີ່ເປີດໄຟລ໌ໄດ້, ເພີ່ມໄຟລ໌ເຂົ້າຫ້ອງໄດ້ ແລະ ໄດ້ອະນຸຍາດໃຫ້ກູ້ຄືນໄຟລ໌ທີ່ມີຢູ່ ຈະເປີດພື້ນທີ່ເຮັດວຽກ ແລະ ປົດລັອກກຸນແຈຂອງຕົນ. ບໍ່ສາມາດຍົກເລີກການກະທຳນີ້ໄດ້.",

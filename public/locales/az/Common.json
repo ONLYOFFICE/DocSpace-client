@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Hazırlanmış faylları yoxla",
   "OrganizationKeyCheckWrapsAuthor": "{{userName}} tərəfindən yazılıb: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Saxlanılan açarı onu açmayan fayllar: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Zədəli açarlar tapıldığı üçün sonuncu tam yoxlamanın vaxtı dəyişdirilməyib. Onları silin və yoxlamanı yenidən başladın.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Zədəli açarlar tapıldığı üçün sonuncu tam yoxlamanın vaxtı dəyişdirilməyib. Onları silin və vaxt yenilənəcək.",
   "OrganizationKeyCheckWrapsDelete": "Zədəli açarları sil",
   "OrganizationKeyCheckWrapsDeletePassword": "Onları silmək üçün hesabınızın parolunu daxil edin.",
   "OrganizationKeyCheckWrapsDeleteText": "Silinəcək saxlanılan açarlar: {{count}}. Onların faylları, həmin faylları aça bilən, otağa fayl əlavə edə bilən və mövcud faylların bərpasına icazə vermiş üzv iş sahəsini açıb öz açarının kilidini açana qədər bərpa üçün hazırlanmamış qalır. Bunu geri qaytarmaq olmaz.",

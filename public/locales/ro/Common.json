@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "Verificați fișierele pregătite",
   "OrganizationKeyCheckWrapsAuthor": "Scrise de {{userName}}: {{count}}",
   "OrganizationKeyCheckWrapsBad": "Fișiere pe care cheia lor stocată nu le deschide: {{count}}",
-  "OrganizationKeyCheckWrapsDamagedFound": "Ora ultimei verificări complete nu se modifică, deoarece au fost găsite chei defecte. Ștergeți-le și porniți din nou verificarea.",
+  "OrganizationKeyCheckWrapsDamagedFound": "Ora ultimei verificări complete nu se modifică, deoarece au fost găsite chei defecte. Ștergeți-le și ora va fi actualizată.",
   "OrganizationKeyCheckWrapsDelete": "Ștergeți cheile defecte",
   "OrganizationKeyCheckWrapsDeletePassword": "Introduceți parola contului dvs. pentru a le șterge.",
   "OrganizationKeyCheckWrapsDeleteText": "Chei stocate de șters: {{count}}. Fișierele lor rămân nepregătite pentru recuperare până când un membru care le poate deschide, poate adăuga fișiere în sală și a permis recuperarea fișierelor existente deschide spațiul de lucru și își deblochează cheia. Această acțiune nu poate fi anulată.",

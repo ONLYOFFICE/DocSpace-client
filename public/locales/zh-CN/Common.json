@@ -1906,7 +1906,7 @@
   "OrganizationKeyCheckWraps": "检查已准备的文件",
   "OrganizationKeyCheckWrapsAuthor": "由 {{userName}} 写入：{{count}} 个",
   "OrganizationKeyCheckWrapsBad": "存储密钥无法打开的文件：{{count}} 个",
-  "OrganizationKeyCheckWrapsDamagedFound": "由于发现了损坏的密钥，上次完整检查的时间保持不变。请删除损坏的密钥，然后重新开始检查。",
+  "OrganizationKeyCheckWrapsDamagedFound": "由于发现了损坏的密钥，上次完整检查的时间保持不变。请删除损坏的密钥，之后时间将更新。",
   "OrganizationKeyCheckWrapsDelete": "删除损坏的密钥",
   "OrganizationKeyCheckWrapsDeletePassword": "请输入您账户的密码以删除它们。",
   "OrganizationKeyCheckWrapsDeleteText": "要删除的存储密钥：{{count}} 个。在某位能够打开这些文件、可向房间添加文件且已允许恢复现有文件的成员打开工作区并解锁其密钥之前，这些密钥对应的文件将一直处于未做恢复准备的状态。此操作无法撤消。",

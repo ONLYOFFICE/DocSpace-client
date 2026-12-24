@@ -362,6 +362,11 @@ answer the mocks give, and after `3406977ff9` only the multi-region site service
 | E2E of private rooms, keys management and the organization key, client, Docker, 325 tests | 325 passed, screenshots compared |
 | `__tests__/e2e/private`, SDK, Docker, 66 tests | 59 passed, 7 skipped, as before |
 | `common/tests` with the completeness of every language, `pnpm licenses-audit` | green |
+| `pnpm test:pre-push:no-cache` at `66981417cab`, TSC in the six packages included | green, 239 s |
+| The manual CI | not run yet: it is started by hand in Gitea |
+
+`release/v4.1.0` was then merged at `ef52e04c8a9`, one commit that changes two files of
+the plugin E2E; the two specs that use them were run again.
 
 A text changed after this on the word of the lawyers asks for the specs of its dialog
 again, not for the whole set.

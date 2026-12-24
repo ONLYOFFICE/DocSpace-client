@@ -35,7 +35,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 ## 5. Integration and closing
 
-- [ ] 5.1 After groups 2 to 4: merge a fresh `release/v4.1.0` into the branch. Verify: TSC in the six packages
+- [x] 5.1 After groups 2 to 4: merge a fresh `release/v4.1.0` into the branch. Verify: TSC in the six packages
 - [x] 5.2 Measure the pass over existing files in Safari on macOS, 200 files as in `private-rooms-recovery-key-coverage`. Verify: open, wrap and the longest stall in design.md, with the version of Safari
 - [x] 5.3 Once: the full private-room E2E suites of the client and the SDK in Docker, after the mocks were compared with the server: `git -C ../server log --oneline <commit named in __mocks__/handlers/privacyroom/index.ts>..origin/feature/private-rooms-organization-key -- products web common` prints nothing, or what it prints is read and mirrored. Verify: the totals and the date in design.md
 - [x] 5.4 The new server commits, if 1.1 or a later reading found any that touch private rooms: the client of `release/v4.1.0` against the server branch, on a portal without a key and on one with a key. Without such commits the run of stage 4b stands. Verify: the result, or the reason for leaving it out, in design.md

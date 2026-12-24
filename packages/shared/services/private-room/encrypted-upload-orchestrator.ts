@@ -61,10 +61,12 @@ import { wrapDekForRecoveryKey } from "../encryption/hpke";
 import {
   getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
+  sameKey,
 } from "../encryption/recovery-key-trust";
 import { selectUnlockedKey } from "../encryption/select-user-key";
 import { keysEqual } from "../encryption/tofu-store";
 import { arrayBufferToBase64, base64ToArrayBuffer } from "../encryption/utils";
+import { answerOf } from "../encryption/recovery-key-errors";
 import { getEncryptionErrorMessage } from "../encryption/error-i18n";
 import { CryptoError } from "../encryption/errors";
 import type { DSE3Header, IdentityKeyPair } from "../encryption/types";
@@ -605,11 +607,13 @@ async function removeStoredUpload(fileId: number | string): Promise<boolean> {
   }
 }
 
+const RECOVERY_ENTRY_RETRY_MS = 1000;
+
 /**
  * Writes the entry of the trusted recovery key in a request of its own, so
- * that its refusal cannot refuse the uploader's entry. Made once, with no
- * retry; any failure is silent, since the file stays in the server's report
- * and the pass writes the entry later.
+ * that its refusal cannot refuse the uploader's entry. A failure that may pass
+ * is tried once more, since the pass covers no file of a user who did not allow
+ * existing ones; the last failure is silent, as the file stays in the report.
  * Spec: private-rooms/encryption-core, "Upload, creation and copy write an entry for the trusted recovery key"
  */
 async function writeRecoveryKeyEntry(
@@ -627,12 +631,23 @@ async function writeRecoveryKeyEntry(
       recoveryKeyId: recoveryKey.id,
       fileId: Number(fileId),
     });
-    const written = await setFileEncryptionKeys(fileId, [
-      { userId: recoveryKey.id, publicKeyId: recoveryKey.id, privateKeyEnc },
-    ]);
+    const send = () =>
+      setFileEncryptionKeys(fileId, [
+        { userId: recoveryKey.id, publicKeyId: recoveryKey.id, privateKeyEnc },
+      ]);
+    let written: Awaited<ReturnType<typeof send>>;
+    try {
+      written = await send();
+    } catch (error) {
+      const status = answerOf(error)?.status;
+      if (status !== undefined && status < 500 && status !== 429) return;
+      await new Promise((resolve) => setTimeout(resolve, RECOVERY_ENTRY_RETRY_MS));
+      if (!sameKey(getTrustedRecoveryKey(), recoveryKey)) return;
+      written = await send();
+    }
     noteRecoveryKeySkipped(written?.skippedUserIds, recoveryKey.id);
   } catch {
-    // The pass covers the file later.
+    // The file stays in the server's report.
   }
 }
 

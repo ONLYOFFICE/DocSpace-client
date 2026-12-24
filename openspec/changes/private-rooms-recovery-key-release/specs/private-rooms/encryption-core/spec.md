@@ -352,3 +352,39 @@ The system SHALL keep in the browser, per user and recovery key, the position of
 #### Scenario: Check started in a second tab
 - **WHEN** a check is started while another tab of the user runs one
 - **THEN** it starts from the first room, and neither reads nor writes the kept position
+
+### Requirement: Upload, creation and copy write an entry for the trusted recovery key
+
+The system SHALL add one version 3 entry for the recovery key to a file it uploads, creates or copies into a private room, while that key is active, pinned and no change waits: recipient id and key id are the id of the recovery key, and the maker inside the wrap is the uploader. The entry SHALL be sent apart from the uploader's own entry, once more after a failure that may pass, and its failure SHALL NOT fail or remove the upload.
+
+#### Scenario: Upload with a trusted recovery key
+- **WHEN** a member uploads a file into a private room on a portal whose recovery key the member's browser trusts
+- **THEN** the file gets the entries of the uploader, the members and the covering links as before, and one version 3 entry for the recovery key
+
+#### Scenario: Creation and copy
+- **WHEN** a member creates a file in a private room or copies one into it
+- **THEN** the new file gets one entry for the recovery key, as an uploaded file does
+
+#### Scenario: Entry skipped or already stored
+- **WHEN** the answer names the id of the recovery key among the skipped ids or among the entries already stored
+- **THEN** the upload is a success and nothing is reported to the user
+
+#### Scenario: Entry refused
+- **WHEN** the server refuses the entry for the recovery key, or its second write fails too
+- **THEN** the uploaded file stays with the entries of the uploader and the members, and the upload is a success
+
+#### Scenario: Entry sent again
+- **WHEN** the first write of the entry gets no answer, or an answer with 429 or 5xx
+- **THEN** it is sent once more, and not a third time
+
+#### Scenario: Key no longer trusted before the entry is sent again
+- **WHEN** the first write failed and the recovery key stopped being trusted meanwhile
+- **THEN** the entry is not sent again
+
+#### Scenario: Key not trusted
+- **WHEN** the recovery key is not active, not pinned, or a change of it waits for the user
+- **THEN** no entry for it is written and the requests of the upload are those of a portal without a recovery key
+
+#### Scenario: Public key the wrap refuses
+- **WHEN** the public key of the recovery key is one the key exchange refuses
+- **THEN** no entry is written and no file key is sent anywhere for it

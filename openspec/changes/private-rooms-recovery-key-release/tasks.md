@@ -111,6 +111,17 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 12.4 `texts.md`: the questions say what was decided, and `texts.mjs` also renews the last column of the corrected texts. Verify: `texts.mjs`; the number of texts under the questions
 - [x] 12.5 The E2E specs that quote or show a text of 12.1 or 12.2 once in Docker, without the comparison of screenshots, then ask for the push: `private-rooms-section`, the specs of the recovery key and `private/private-recovery-key` of the SDK. The screenshots, those of the Private section, the dashboard, the apps settings and the room dialogs included, are renewed in 2.5. Done on 2026-12-24: client 243 passed, the specs of Keys management and the dashboard among them, SDK 5 passed
 
+## 13. Before the merge: the check, the preparation and what the texts say
+
+- [ ] 13.1 A full check records its time only when no entry it found damaged is left, and says when the time could not be saved; the next run then asks for the time again without reading the rooms again. Verify: `UT recovery-key-verify.test.ts`, proven red for a damaged entry; `UT OrganizationKeyWrapsCheck.test.tsx`; TSC shared and client
+- [x] 13.2 The entry for the recovery key of an uploaded, created or copied file is sent again after a failure that may pass. Verify: `UT encrypted-upload-orchestrator.test.ts`; TSC shared
+- [ ] 13.3 The pass reads the keys of the members of a room only when the room has files to prepare. Verify: `UT recovery-key-coverage.test.ts`; TSC shared
+- [ ] 13.4 The texts: the tab and the guide say that the actions with the key need a password of the workspace, which accounts of SSO and LDAP do not have (design decision 13); the dialog that disables a user names the keys to files in encrypted rooms; the texts of the key say "workspace" as the rest of the product does. The new texts go to the lawyer. Verify: the unit tests of the touched components; `UT wordings.test.ts`; `texts.mjs`
+- [ ] 13.5 The new and reworded texts in every language, with the corrections of the translation review: the word "stored" in `OrganizationKeyFormerDelete`, `OrganizationKeyRoomHandOutFailed` after the present English, the closing full stop of the four texts of the recovery dialog, `cs` and `sk` of the permission to recover, one term in `ko-KR`. Labels measured at a width of 320. Verify: locales; the history of each English text against that of its translations
+- [ ] 13.6 The two unit tests that write to the console after they end no longer do. Verify: `organizationKeyTab.test.tsx` and `Members.listSelection.test.tsx`
+- [ ] 13.7 BLOCKED until the server takes the start of a check: the time of a check is the time the server gave when the check began, kept over an interruption, and a check whose damaged entries were all deleted records it too. Mocks and contract tests after the server code. Verify: `UT recovery-key-verify.test.ts`; `UT contract.test.ts`
+- [ ] 13.8 E2E of the group: the specs of the recovery key and `keys-management.spec.ts` in Docker, screenshots renewed where a text changed; then ask for the push
+
 ## Workflow follow-up
 
 - Archive this change before `private-rooms-beta-release`: both hold "Apps catalog titles the E2E rooms app Private" in the same words, and the main spec gets them from here.

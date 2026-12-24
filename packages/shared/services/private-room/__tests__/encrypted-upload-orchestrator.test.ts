@@ -1736,25 +1736,52 @@ describe("The recovery key on upload", () => {
       vi.mocked(await results()).mockResolvedValue(undefined as never);
     });
 
-    it("Entry refused", async () => {
-      trustKey();
+    const failEntry = async (failures: number, error: Error, onFailure?: () => void) => {
+      let left = failures;
       vi.mocked(await results()).mockImplementation(async (_id, keys) => {
-        if (keys.some((key) => key.userId === RECOVERY_KEY.id)) {
-          throw new Error("400");
+        if (left > 0 && keys.some((key) => key.userId === RECOVERY_KEY.id)) {
+          left -= 1;
+          onFailure?.();
+          throw error;
         }
         return { skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] };
       });
+    };
+    const answered = (status: number) =>
+      Object.assign(new Error(String(status)), { response: { status } });
+
+    afterEach(async () => {
+      vi.mocked(await results()).mockReset();
+      vi.mocked(await results()).mockResolvedValue(undefined as never);
+    });
+
+    it.each([
+      ["refused: sent once", answered(400), 9, 1],
+      ["busy, then stored: sent again", answered(503), 1, 2],
+      ["no answer, then stored: sent again", new Error("network"), 1, 2],
+      ["fails twice: not sent a third time", answered(500), 9, 2],
+    ])("Entry %s", async (_name, error, failures, sent) => {
+      trustKey();
+      await failEntry(failures, error);
 
       const calls = await recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
 
-      // Sent once, refused, and the upload goes on as without the key.
-      expect(calls.filter(isRecoveryWrite)).toHaveLength(1);
+      expect(calls.filter(isRecoveryWrite)).toHaveLength(sent);
       expect(
         asWithoutKey(calls.filter((call) => !isRecoveryWrite(call))),
       ).toEqual(EXPECTED_UPLOAD_REQUESTS);
       expect(calls.some(([name]) => name === "deleteFile")).toBe(false);
-      vi.mocked(await results()).mockReset();
-      vi.mocked(await results()).mockResolvedValue(undefined as never);
+    });
+
+    it("Key no longer trusted before the entry is sent again", async () => {
+      trustKey();
+      await failEntry(1, answered(503), () => {
+        trust.key = null;
+      });
+
+      const calls = await recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
+
+      expect(calls.filter(isRecoveryWrite)).toHaveLength(1);
     });
 
     it("Key not trusted", async () => {

@@ -131,12 +131,40 @@ the paired branches; nothing new on a portal without a key.
    key is disabled, so a promise of that would not hold either. The two groups ask
    two hooks, `useRecoveryKeyOpensFiles` and `useHasRecoveryKey`;
    `hasActiveRecoveryKey`, which also decides about requests, is left as it was.
+11. **What the preliminary legal review left to decide** (2026-12-24; it does not tick
+   2.3). Group 11 of the tasks put in what concerns a portal with a key, group 12 the
+   rest.
+   - Who can read the files: both wordings name the people who have a link to them,
+     as "Texts name who was given access, not who is a member" of
+     `private-rooms/encryption-core` asks. The first wordings are shown on every
+     portal, so this is the one change of this work outside the recovery key.
+   - Existing files: one member's answer is enough, as before, and the question says
+     so before it is answered. The button reads "Don't allow", because the answer is
+     recorded and does not come back on its own.
+   - The two dialogs that ask to trust a key say that files added while it is in use
+     can be opened by its holder. For a changed key that begins with the answer. For
+     an issued file it does not depend on it: a key seen first is trusted for new
+     files already.
+   - The audit trail is named with "while it is on", and the block for users says
+     that use of the words outside the portal is not recorded.
+   - The dialogs of disabling, deleting and changing the key name the copies of the
+     database, not the guide alone.
+   - The check speaks of stored keys that passed it, not of files that can be
+     recovered, and the text about a backup says that nobody opens the older files.
+   - An administrator confirms that the fingerprint is the same, compared outside
+     the portal, and that they have no reason to think the words are known to anyone
+     who should not know them. Neither statement is recorded anew.
+   - The SDK stays without a notice ("SDK shows nothing about the recovery key").
+     The guide asks the organization to tell the users of embedded rooms before the
+     key is created.
+   - The guide has a section on what the organization settles before it creates the
+     key. It is no legal advice and says so.
 
 ## Draft texts
 
 | Key | English |
 |---|---|
-| RecoveryKeyBlockLimits | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it. |
+| RecoveryKeyBlockLimits | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail while the trail is on, but the record does not prevent it. Use of the words outside the portal is not recorded. Disabling the key takes nothing back from those who have already opened a file with it. |
 | OrganizationKeyDisableLimits | Files that somebody has already opened with this key stay readable to them: disabling the key does not change the keys of the files. |
 
 ## Contents of the guide
@@ -144,7 +172,8 @@ the paired branches; nothing new on a portal without a key.
 For administrators of a self-hosted portal. Each section names the screen it
 speaks of and says what the user sees meanwhile.
 
-1. What the key is for, who can open what, and the limits in plain words.
+1. What the key is for, who can open what, and the limits in plain words; what the
+   organization settles before it creates the key.
 2. The 24 words: where to keep them, whom to give them to, a workplace to enter
    them on (no browser extensions).
 3. Creating the key; giving its fingerprint to users outside the portal.

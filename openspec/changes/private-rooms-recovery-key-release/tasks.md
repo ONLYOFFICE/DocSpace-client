@@ -16,7 +16,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 2.7 The texts about who can open the files keep the second wording while the key is disabled and not deleted yet (design decision 10); the texts about restoring access do not. Verify: the scenario "Key disabled and not deleted yet" in `UT useGenerateKeyFlow.test.tsx`, `UT KeysManagement.test.tsx`, `UT EncryptionProviderWrapper.test.tsx` and `UT EncryptionShell.test.tsx`; TSC in the six packages
 - [x] 2.8 The two texts about returned files name the users who cannot add files to the room, whose entry stays the organization's after they opened the file (design.md, "Server"). Verify: `texts.mjs` finds every key; `UT wordings.test.ts`; `UT OrganizationKeyCreatePanel.test.tsx`; locales
 - [ ] 2.3 WAITS for the lawyers, who get `texts.md` with the open questions first (design decision 9). Put the approved wording into `Common.json`, renew the translator comments of changed keys, record the date of the approval in design.md. A demand that changes a requirement goes to the owner first. Verify: a second run of 2.2 shows the approved texts; the unit tests of the touched components; `UT wordings.test.ts`
-- [ ] 2.4 Translate every key of the recovery key into all languages (`translate-comments` where a comment is missing, then `translate-locales`; `translate-stale` for the keys 2.3 reworded). Look at the tab and at Keys management in the language with the longest labels at a width of 320. Verify: locales reports no missing key of the recovery key, and `translate-stale` none of the reworded ones
+- [ ] 2.4 Translate every key of the recovery key into all languages (`translate-comments` where a comment is missing, then `translate-locales`; `translate-stale` for the keys 2.3 reworded). Look at the tab and at Keys management in the language with the longest labels at a width of 320. Verify: locales reports no missing key of the recovery key, and `translate-stale` none of the reworded ones, those of groups 11 and 12 included, whose translations hold the former sentences until then
 - [ ] 2.5 E2E of the group: `keys-management.spec.ts` and the four specs `portal-settings-organization-key*.spec.ts`, screenshots renewed where the text changed. Verify: Docker; then ask for the push
 
 ## 3. Administrator guide
@@ -101,6 +101,14 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 - [x] 11.1 The texts shown on a portal with a recovery key name link holders among the readers, copies of the database, the switch of the audit trail and the limits of the check, and the administrator confirms only what they can know. The guide and the E2E specs quote the new wording. Verify: `UT wordings.test.ts`, UT of the folder `organization-key`; `texts.mjs`; locales
 - [x] 11.2 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-24: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
+
+## 12. What the legal review left to the plan owner
+
+- [ ] 12.1 The seven texts that say who can read the files on a portal without a recovery key name the people who have a link (design decision 11), and the wordings with a key follow the same order; translator comments renewed. The `content` and the hash in the metadata of the seven translated keys stay, as `.claude/rules/i18n.md` asks. Verify: `UT wordings.test.ts`; the unit tests of the places that show them; `texts.mjs`; locales
+- [ ] 12.2 The texts about the check and about returned files after a deletion or an exposed key read more simply; the metadata of the translated keys of group 11 keeps the former content and hash until 2.4. Verify: `UT wordings.test.ts`; UT of the folder `organization-key`; `texts.mjs`; locales
+- [ ] 12.3 The guide: the section on what to settle before the key is created, the users of embedded rooms, what the check compares. Verify: every label it quotes exists in `Common.json`
+- [ ] 12.4 `texts.md`: the questions say what was decided, and `texts.mjs` also renews the last column of the corrected texts. Verify: `texts.mjs`; the number of texts under the questions
+- [ ] 12.5 The E2E specs that quote or show a text of 12.1 or 12.2 once in Docker, without the comparison of screenshots, then ask for the push: `private-rooms-section`, the specs of the recovery key and `private/private-recovery-key` of the SDK. The screenshots, those of the Private section, the dashboard, the apps settings and the room dialogs included, are renewed in 2.5. Verify: the totals in this line
 
 ## Workflow follow-up
 

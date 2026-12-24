@@ -9,12 +9,16 @@ The system SHALL show in the block of the recovery key in Keys management (Commo
 - **WHEN** a user opens Keys management on a portal with an active recovery key
 - **THEN** Common:RecoveryKeyBlockLimits is shown in the block, whether or not the personal key is locked
 
+#### Scenario: What the audit trail does not record
+- **WHEN** Common:RecoveryKeyBlockLimits is shown
+- **THEN** it says that the audit trail records while it is on, and that use of the words outside the portal is not recorded
+
 #### Scenario: Portal without a recovery key
 - **WHEN** a user opens Keys management on a portal without an active recovery key
 - **THEN** the text MUST NOT be shown, and no request is sent to learn of the key
 
 ### Requirement: The dialog of disabling says what it does not take back
-The system SHALL say in the dialog that disables the organization key (Common:OrganizationKeyDisableLimits) that files somebody has already opened with the key stay readable to them, because disabling does not change the keys of the files.
+The system SHALL say in the dialog that disables the organization key (Common:OrganizationKeyDisableLimits) that files somebody has already opened with the key stay readable to them, because disabling does not change the keys of the files. The text about the deletion (Common:OrganizationKeyDisableText) SHALL say that copies of the database made before it still contain the stored keys.
 
 #### Scenario: Dialog opened
 - **WHEN** the portal owner or a recovery administrator opens the dialog of Common:OrganizationKeyDisable
@@ -23,29 +27,6 @@ The system SHALL say in the dialog that disables the organization key (Common:Or
 #### Scenario: Other dialogs of the key
 - **WHEN** the dialog that enables the key again is opened
 - **THEN** Common:OrganizationKeyDisableLimits is not shown
-
-### Requirement: Texts of the recovery key name what it does not reach
-The system SHALL say in the texts about the recovery key what an action on the portal does not reach: copies of the database made earlier, use of the words outside the portal, the content of files that a check did not read, and files that existed before a restore from a backup. It SHALL name the audit trail as a record only while it is on. A second wording that lists who can read files SHALL name the people who have a link to them.
-
-#### Scenario: Stored keys deleted
-- **WHEN** the dialog that disables the key, or one that deletes the stored keys of a former or a disabled key, is opened
-- **THEN** it says that copies of the database made before the deletion still contain them
-
-#### Scenario: Readers listed
-- **WHEN** a text that lists who can read the files is shown on a portal with a recovery key
-- **THEN** it names the members, the people who have a link and the holder of the recovery key
-
-#### Scenario: Existing files declined
-- **WHEN** the dialog about existing files is shown
-- **THEN** it says before the answer that files of other members are included, that other members may prepare shared files, and that prepared files stay prepared
-
-#### Scenario: Trust in a returned file asked
-- **WHEN** the dialog that asks to trust the key of a returned file is shown
-- **THEN** it says that files the user adds while the key is in use can be opened by its holder, whatever the answer is
-
-#### Scenario: Prepared files checked
-- **WHEN** the check of the prepared files ends
-- **THEN** the number of good files is named as files whose stored key passed the check, not as files that can be recovered
 
 ### Requirement: The tab of the organization key leads to the administrator guide
 The system SHALL show in the tab of the organization key a link (Common:LearnMore) that opens the administrator guide in a new browser tab, to everybody the tab is shown to and in every state of the key, while the external resources of the portal name an address for it. Without that address it SHALL show no link, and SHALL NOT lead to another page in its place.
@@ -182,6 +163,33 @@ When a run started with Common:OrganizationKeyCoverAll ends before every file it
 #### Scenario: Personal key locked during the run
 - **WHEN** the personal key is locked while the run goes on
 - **THEN** Common:OrganizationKeyCoverLocked is shown until the key is unlocked, when the pass starts again by itself
+
+### Requirement: Texts of the recovery key name what it does not reach
+The system SHALL say in the texts about the recovery key what an action on the portal does not reach: copies of the database made earlier, use of the words outside the portal, the content of files that a check did not read, and files that existed before a restore from a backup. It SHALL name the audit trail as a record only while it is on. A text that lists who can read files SHALL name the people who have a link to them, on a portal with a recovery key and without one.
+
+#### Scenario: Stored keys deleted
+- **WHEN** the dialog that disables the key, or one that deletes the stored keys of a former or a disabled key, is opened
+- **THEN** it says that copies of the database made before the deletion still contain them
+
+#### Scenario: Readers listed
+- **WHEN** a text that lists who can read the files is shown on a portal with a recovery key
+- **THEN** it names the members, the people who have a link and the holder of the recovery key
+
+#### Scenario: Readers listed without a recovery key
+- **WHEN** a text that lists who can read the files is shown on a portal without a recovery key
+- **THEN** it names the members, or the people the user invites, and the people who have a link
+
+#### Scenario: Existing files declined
+- **WHEN** the dialog about existing files is shown
+- **THEN** it says before the answer that files of other members are included, that other members may prepare shared files, and that prepared files stay prepared
+
+#### Scenario: Trust in a returned file asked
+- **WHEN** the dialog that asks to trust the key of a returned file is shown
+- **THEN** it says that files the user adds while the key is in use can be opened by its holder, whatever the answer is
+
+#### Scenario: Prepared files checked
+- **WHEN** the check of the prepared files ends
+- **THEN** the number of good files is named as files whose stored key passed the check, not as files that can be recovered
 
 ## MODIFIED Requirements
 
@@ -326,7 +334,7 @@ The system SHALL ask in the first step of the change for the reason: an ordinary
 
 #### Scenario: What the second answer says
 - **WHEN** the step is opened
-- **THEN** Common:OrganizationKeyReplaceExposedText says that returned files stay closed until they are returned again if their users have not opened them yet or cannot add files to the room, that the files keep their keys, and that the choice cannot be taken back
+- **THEN** Common:OrganizationKeyReplaceExposedText says that returned files stay closed until they are returned again if their users have not opened them yet or cannot add files to the room, that the files keep their keys, that copies of the database made earlier still contain the entries and the former words open them, and that the choice cannot be taken back
 
 #### Scenario: Ordinary change
 - **WHEN** the caller chooses the ordinary change
@@ -341,7 +349,7 @@ The system SHALL ask in the first step of the change for the reason: an ordinary
 - **THEN** no request is sent and no words are made
 
 ### Requirement: Texts about who can open the files have a wording for a portal with a recovery key
-The system SHALL show every text that names the type of encryption of private rooms or says who can read their files in a second wording while the files settings the page holds carry a recovery key, active or disabled: it calls the files encrypted on the device, not end-to-end encrypted, and says that the organization's recovery key can open them. Otherwise it SHALL show the former text. Each second wording SHALL have its own key, chosen by a literal call, with no request to learn of the key.
+The system SHALL show every text that names the type of encryption of private rooms or says who can read their files in a second wording while the files settings the page holds carry a recovery key, active or disabled: it calls the files encrypted on the device, not end-to-end encrypted, and says that the organization's recovery key can open them. Otherwise it SHALL show the first wording. Each second wording SHALL have its own key, chosen by a literal call, with no request to learn of the key.
 
 #### Scenario: Room description with a recovery key
 - **WHEN** the tooltip of a private room's title is shown on a portal with an active recovery key
@@ -373,7 +381,7 @@ The system SHALL show every text that names the type of encryption of private ro
 
 #### Scenario: Without a recovery key
 - **WHEN** the files settings carry no recovery key, or the page holds no files settings
-- **THEN** every one of these texts is the former one, byte for byte, and no request is made for the settings
+- **THEN** every one of these texts is the first wording, and no request is made for the settings
 
 #### Scenario: Key appears while the page is open
 - **WHEN** the portal announces a recovery key to an open page of the client
@@ -450,6 +458,10 @@ The system SHALL show a dialog (Common:RecoveryKeyChangedTitle) when the recover
 - **WHEN** the user's record names the new key as seen for the first time on another device or in the SDK
 - **THEN** the dialog is shown on this device all the same
 
+#### Scenario: What trusting means
+- **WHEN** the dialog is shown
+- **THEN** Common:RecoveryKeyChangedWarning says that, once the key is trusted, files the user adds while it is in use can also be opened by whoever holds it
+
 ### Requirement: The portal owner deletes the entries of the former key
 The system SHALL offer the action Common:OrganizationKeyFormerDelete to the portal owner alone while entries of the former key are stored. Its dialog SHALL name the number of files that rest on the former key only and lose their preparation, SHALL say when no full check of the current key was recorded since the change, SHALL name the number of files not checked and advise the check first, and SHALL ask for the password of the owner's account.
 
@@ -460,6 +472,10 @@ The system SHALL offer the action Common:OrganizationKeyFormerDelete to the port
 #### Scenario: Files left
 - **WHEN** files rest on the former key only
 - **THEN** Common:OrganizationKeyFormerDeleteLeft names their number before the password can be sent
+
+#### Scenario: What the deletion does not reach
+- **WHEN** the dialog is opened
+- **THEN** Common:OrganizationKeyFormerDeleteText says that copies of the database made earlier still contain the entries and that the former words open them
 
 #### Scenario: No check since the change
 - **WHEN** no full check of the current key was recorded
@@ -549,7 +565,7 @@ The system SHALL offer to the portal owner and to recovery administrators of a p
 
 #### Scenario: What the action says
 - **WHEN** the action is shown
-- **THEN** Common:OrganizationKeyCheckWrapsText says that the content of the files is not checked, and that reading the entries and the headers of the files is recorded in the audit trail while it is on
+- **THEN** Common:OrganizationKeyCheckWrapsText says that the entries are checked against the names in the headers and not against the content of the files, and that reading both is recorded in the audit trail while it is on
 
 #### Scenario: Result of a stopped check
 - **WHEN** the administrator stops the check and the dialog stays open
@@ -678,3 +694,50 @@ The system SHALL ask for the 24 words once per recovery, in an input that counts
 #### Scenario: Confirmed twice
 - **WHEN** the words are confirmed again before the answer to the first confirmation
 - **THEN** one recovery is started
+
+### Requirement: Recovery-key texts name no brand and change nothing without a key
+The system SHALL pass every brand and product name into the texts about the recovery key as a variable, and SHALL NOT show a text about the recovery key to a user of a portal without one, the tab of the organization key apart.
+
+#### Scenario: Texts on a portal without a recovery key
+- **WHEN** the pages of the Private section and Keys management are rendered on a portal without a recovery key
+- **THEN** every text is the first wording, and none names a recovery key
+
+### Requirement: The portal owner enables or deletes a disabled key
+
+The system SHALL offer enabling and immediate deletion of a disabled key to the portal owner only, each in a dialog with the password of the owner's account. The dialog of the deletion SHALL say that every file prepared for recovery loses its entry for the organization, that this cannot be undone, and that some returned files open only on a device that trusts the key.
+
+#### Scenario: Enabled
+- **WHEN** the owner confirms Common:OrganizationKeyEnable
+- **THEN** the tab shows the active key with the same fingerprint, and the files uploaded meanwhile are counted as not prepared
+
+#### Scenario: Deleted at once
+- **WHEN** the owner confirms Common:OrganizationKeyDeleteNow
+- **THEN** the dialog waits for the answer and closes, and the tab is that of a portal without a key, where a new one can be created
+
+#### Scenario: What the deletion says
+- **WHEN** the dialog of the deletion is opened
+- **THEN** Common:OrganizationKeyDeleteNowText says that copies of the database made earlier still contain the entries, and that a returned file opens only on a device that trusts the key if its user has not opened it yet or cannot add files to the room
+
+#### Scenario: Deletion broken off
+- **WHEN** the request of the deletion fails or gets no answer
+- **THEN** the settings are read again, and the tab shows the state they carry
+
+#### Scenario: Too late to enable
+- **WHEN** the server answers that the deletion date has come
+- **THEN** Common:OrganizationKeyBeingDeleted is shown
+
+#### Scenario: Not confirmed
+- **WHEN** the owner closes either dialog
+- **THEN** no request is sent
+
+### Requirement: The tab says what a restored backup keeps
+
+The system SHALL say in the tab, while the key is active, that a portal backup does not contain the keys of encrypted files, that after a restore from it nobody can open the encrypted files that existed before, and that access can be returned only for files added after the restore (Common:OrganizationKeyBackupText).
+
+#### Scenario: Active key
+- **WHEN** a recovery administrator opens the tab of an active key
+- **THEN** the text is shown
+
+#### Scenario: No key
+- **WHEN** the portal has no recovery key
+- **THEN** the text is not shown

@@ -22,6 +22,12 @@ merge. This is stage 5, the last one.
 - While the key is disabled and not deleted yet, the texts about who can open the
   files go on naming it: it still opens the files prepared before.
 - Twelve texts say more exactly what the product does (the list is in `texts.md`).
+- The texts that say who can read the files of encrypted rooms name the people who
+  have a link to them, in both wordings: seven of these are shown on every portal,
+  with a recovery key or without one.
+- The texts about consent, the audit trail, the deletion of stored keys, the check
+  and the statements of an administrator say what they cover and what they do not
+  (design decision 11).
 - Every text about the recovery key is approved by lawyers, then translated. About
   120 keys of `Common.json` have no translation in any language today.
 - An administrator guide in `docs/private-rooms/`, each section tried by hand on
@@ -33,7 +39,7 @@ Out of scope: any new function of the recovery key; a change of the wrap
 formats, unless the outside review asks for one (that would be a change of its
 own); the penetration test, the general-availability release notes and the rest
 of the compliance pack, which stay in `private-rooms-release-gate` (1.8, 3.1,
-3.2); texts shown on a portal without a recovery key.
+3.2); any other text shown on a portal without a recovery key.
 
 Decided by the owner on 2026-12-23:
 
@@ -46,6 +52,9 @@ Decided by the owner on 2026-12-23:
 3. The session prepares the texts, the guide and the review as far as the code, the
    specs and published standards settle them. People are asked only about what is
    left. The approvals stay theirs.
+
+Decided on 2026-12-24, after a preliminary legal review of the texts: design
+decision 11.
 
 Still open: who approves the texts, the cryptography and the guide. The owner
 names them before 2.3, 3.3 and 4.2.
@@ -76,18 +85,21 @@ None.
 - `private-rooms/encryption-core`: the limits of the recovery key, next to "No
   protection against a recovery key substituted at first sight".
 - `private-rooms/sdk-surface`: the SDK follows a key that is replaced, disabled or
-  enabled while a room is open.
+  enabled while a room is open; the text of the private block of its room dialog.
+- `private-rooms/sidebar-section`, `private-rooms/room-membership`: the texts that
+  say who can read the files.
 - `private-rooms/editor-integration`: the text for a file issued with a key this
   device did not confirm.
 
 ## Breaks current behaviour
 
-None on a released client. Three of the four modified requirements describe what
-the product does today more exactly. The fourth changes which wording is shown
-while the key is disabled and not deleted yet. Everything new is
-shown on self-hosted portals with a recovery key, or in the tab where it is
-created, and no released client offers one. SaaS portals, portals without a key,
-hosts of the SDK and plugins see no difference. Wording that the lawyers change
+No function of a released client. The one difference on SaaS portals, on portals
+without a key and for hosts of the SDK is the wording of seven texts of encrypted
+rooms, which name the people who have a link to the files. Their keys, places and
+conditions stay, and until they are translated again the other languages show the
+former sentences. Everything else new is shown on self-hosted portals with a
+recovery key, or in the tab where it is created, and no released client offers
+one. Plugins see no difference. Wording that the lawyers change
 keeps its key and its place. No row of `openspec/deviations.md` is touched.
 
 ## Impact
@@ -99,7 +111,8 @@ keeps its key and its place. No row of `openspec/deviations.md` is touched.
 - `packages/shared`: the flag of a disabled key beside the flag of an active one;
   one address of the guide in the settings store, its type and
   the settings mock.
-- `public/locales`: two new keys, the wording after the approval, and the missing
+- `public/locales`: two new keys, the wordings of design decision 11 and those after
+  the approval, and the missing
   translations in 31 languages.
 - `docs/private-rooms/organization-key.md`: new.
 - `../buildtools`: one entry of the external resources.

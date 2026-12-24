@@ -36,6 +36,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import type { TTranslation } from "@docspace/shared/types";
+
 import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 
 // Rendered whenever mounted, whatever isOpen says: the cell must unmount the
@@ -47,7 +49,9 @@ vi.mock("@onlyoffice/apps-ui-kit/components/tooltip", () => ({
   ),
 }));
 
-const { NameCell, StateCell } = await import("../pluginsColumns");
+const { getPluginsColumns, NameCell, StateCell } = await import(
+  "../pluginsColumns"
+);
 
 const row = {
   key: "member:u1:weather-now",
@@ -89,6 +93,25 @@ const renderRow = () =>
       />
     </>,
   );
+
+const getColumns = () =>
+  getPluginsColumns({
+    t: ((key: string) => key) as unknown as TTranslation,
+    language: "en",
+    rights,
+    isSwitching,
+    onToggle,
+    currentUserId: "u1",
+    hiddenColumns: [],
+  });
+
+describe("the plugins table columns", () => {
+  it("keep the switch in the compact table", () => {
+    const state = getColumns().find(({ id }) => id === "State");
+
+    expect(state?.width.type).toBe("fixed");
+  });
+});
 
 describe("the plugins table cells", () => {
   it("show the description while the plugin name has keyboard focus", () => {

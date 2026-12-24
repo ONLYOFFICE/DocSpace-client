@@ -64,6 +64,8 @@ import {
 } from "./utils";
 import styles from "./PluginsList.module.scss";
 
+const STATE_COLUMN_WIDTH = 110;
+
 type TPluginsColumnsOptions = Pick<
   PluginsViewProps,
   "language" | "rights" | "isSwitching" | "onToggle" | "currentUserId"
@@ -269,7 +271,7 @@ export const getPluginsColumns = ({
     {
       id: "State",
       title: t("PluginState"),
-      width: { type: "flex" },
+      width: { type: "fixed", size: STATE_COLUMN_WIDTH },
       cell: (row) => (
         <StateCell
           row={row}

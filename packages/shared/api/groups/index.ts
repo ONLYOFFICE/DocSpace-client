@@ -37,7 +37,6 @@ import { GroupApi, SharingApi } from "@onlyoffice/docspace-api-sdk";
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
 import { checkFilterInstance } from "../../utils/common";
-import { request } from "../client";
 import { call, createSdkApi } from "../sdk";
 import Filter from "./filter";
 import type {
@@ -114,31 +113,6 @@ export const getGroupById = async (
   return decodeGroup(res);
 };
 
-export const getGroupsByName = async (
-  groupName: string,
-  startIndex = 0,
-  pageCount = 100,
-) => {
-  const res = await call<TGetGroupList>(
-    groupApi.getGroups({ filterValue: groupName, startIndex, count: pageCount }),
-  );
-
-  res.items = decodeGroups(res.items);
-
-  return res;
-};
-
-export const getGroupsFull = () => {
-  return request({
-    method: "get",
-    url: `/group/full`,
-  });
-};
-
-export const getGroupsByUserId = (userId: string) => {
-  return call<TGroup[]>(groupApi.getGroupByUserId({ userId }));
-};
-
 export const getGroupMembersInRoom = async (
   folderId: string | number,
   groupId: string,
@@ -185,12 +159,6 @@ export const updateGroup = async (
   );
 
   return decodeGroup(res);
-};
-
-export const addGroupMembers = (groupId: string, members: string[]) => {
-  return call<TGroup>(
-    groupApi.addMembersTo({ id: groupId, membersRequest: { members } }),
-  );
 };
 
 export const removeGroupMembers = (groupId: string, membersIds: string[]) => {

@@ -127,20 +127,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "GET /group/g1", query: ["includeMembers=true"], signal },
   ],
   [
-    "getGroupsByName",
-    () => groups.getGroupsByName("Dev", 10, 20),
-    {
-      route: "GET /group",
-      query: ["count=20", "filterValue=Dev", "startIndex=10"],
-    },
-  ],
-  ["getGroupsFull", () => groups.getGroupsFull(), { route: "GET /group/full" }],
-  [
-    "getGroupsByUserId",
-    () => groups.getGroupsByUserId("u1"),
-    { route: "GET /group/user/u1" },
-  ],
-  [
     "getGroupMembersInRoom",
     () =>
       groups.getGroupMembersInRoom(7, "g1", {
@@ -178,11 +164,6 @@ const cases: [string, () => unknown, object][] = [
         membersToRemove: ["u3"],
       },
     },
-  ],
-  [
-    "addGroupMembers",
-    () => groups.addGroupMembers("g1", ["u2"]),
-    { route: "PUT /group/g1/members", body: { members: ["u2"] } },
   ],
   [
     "removeGroupMembers",

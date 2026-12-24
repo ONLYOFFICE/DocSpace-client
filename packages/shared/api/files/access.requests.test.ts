@@ -158,11 +158,6 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
-    "getPrimaryFolderLink",
-    () => files.getPrimaryFolderLink(5),
-    { route: "GET /files/folder/5/link" },
-  ],
-  [
     "editExternalLink",
     () =>
       files.editExternalLink(
@@ -336,11 +331,6 @@ const cases: [string, () => unknown, object][] = [
       route: "PUT /files/7/access",
       body: [{ userId: "u1", publicKeyId: "p1", privateKeyEnc: "e" }],
     },
-  ],
-  [
-    "updateIfExist",
-    () => files.updateIfExist(true),
-    { route: "PUT /files/updateifexist", body: { set: true } },
   ],
   [
     "storeOriginal",

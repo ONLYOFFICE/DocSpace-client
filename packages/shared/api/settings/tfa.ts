@@ -68,20 +68,8 @@ export function getTfaNewBackupCodes() {
   return call(tfaSettingsApi.updateTfaAppCodes());
 }
 
-export function getTfaConfirmLink() {
-  return call(tfaSettingsApi.getTfaConfirmData());
-}
-
 export function unlinkTfaApp(id: string) {
   return call<string>(tfaSettingsApi.unlinkTfaApp({ tfaRequestDto: { id } }));
-}
-
-export function getTfaSecretKeyAndQR(confirmKey: Nullable<string> = null) {
-  return call(
-    tfaSettingsApi.tfaAppGenerateSetupCode(
-      sdkOptions(confirmOptions(confirmKey)),
-    ),
-  );
 }
 
 export function validateTfaCode(

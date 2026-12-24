@@ -41,7 +41,6 @@ import {
 } from "@onlyoffice/docspace-api-sdk";
 
 import { MembersSubjectType, type RoomSecurityError } from "../../enums";
-import { request } from "../client";
 import { call, createSdkApi, sdkOptions } from "../sdk";
 import type { RoomMember, TGetRoomMembers, TRoomInvitations } from "./types";
 
@@ -129,8 +128,4 @@ export const setRoomSecurity = async (
   markGroups(res.members);
 
   return res;
-};
-
-export const acceptInvitationByLink = async () => {
-  return request({ method: "post", url: "/files/rooms/accept" });
 };

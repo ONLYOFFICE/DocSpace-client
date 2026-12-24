@@ -191,10 +191,6 @@ export async function getOrCreatePrimaryFolderLink(
   );
 }
 
-export async function getPrimaryFolderLink(folderId: number | string) {
-  return getFolderLink(folderId);
-}
-
 export async function editExternalLink(
   fileId: number | string,
   linkId: string,

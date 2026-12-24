@@ -48,7 +48,6 @@ import {
   getFolderClassNameByType,
   sortInDisplayOrder,
 } from "../../utils/common";
-import { request } from "../client";
 import type { TNewFiles } from "../rooms/types";
 import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import FilesFilter from "./filter";
@@ -194,32 +193,6 @@ export async function getPersonalFolderTree() {
       security: res.current.security,
     },
   ];
-}
-
-export async function getCommonFoldersTree() {
-  const index = 1;
-  const res = (await request({
-    method: "get",
-    url: "/files/@common",
-  })) as TGetFolder;
-
-  return [
-    {
-      id: res.current.id,
-      key: `0-${index}`,
-      parentId: res.current.parentId,
-      title: res.current.title,
-      rootFolderType: +res.current.rootFolderType,
-      rootFolderName: "@common",
-      pathParts: res.pathParts,
-      foldersCount: res.current.foldersCount,
-      newItems: res.new,
-    },
-  ];
-}
-
-export function getFavoritesFolderList() {
-  return call<TGetFolder>(foldersApi.getFavoritesFolder());
 }
 
 export function getTrashFolderList() {

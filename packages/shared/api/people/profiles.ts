@@ -64,21 +64,6 @@ export async function getUser(
   return decodeUser(user);
 }
 
-export async function getUserByEmail(
-  userEmail: string,
-  confirmKey?: Nullable<string>,
-  culture?: string,
-) {
-  const user = await call<TUser>(
-    peopleProfilesApi.getProfileByEmail(
-      { email: userEmail, culture: culture || undefined },
-      confirmOptions(confirmKey),
-    ),
-  );
-
-  return decodeUser(user);
-}
-
 export async function checkUserExists(
   userEmail: string,
   confirmKey?: Nullable<string>,
@@ -90,20 +75,6 @@ export async function checkUserExists(
       confirmOptions(confirmKey),
     ),
   );
-}
-
-export async function getUserFromConfirm(
-  userId: string,
-  confirmKey?: Nullable<string>,
-) {
-  const user = await call<TUser>(
-    peopleProfilesApi.getProfileByUserId(
-      { userId },
-      confirmOptions(confirmKey),
-    ),
-  );
-
-  return decodeUser(user);
 }
 
 export async function getUserById(

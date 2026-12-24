@@ -59,12 +59,6 @@ export async function getSettingsFiles(
   );
 }
 
-export async function updateIfExist(val: boolean) {
-  return call<boolean>(
-    filesSettingsApi.updateFileIfExist({ settingsRequestDto: { set: val } }),
-  );
-}
-
 export async function storeOriginal(val: boolean) {
   return call<boolean>(
     filesSettingsApi.storeOriginal({ settingsRequestDto: { set: val } }),

@@ -37,22 +37,57 @@ not introduce `useQuery` fetching without asking.
 
 ## API layer (`packages/shared/api`)
 
-One folder per domain (`index.ts` + `types.ts`, `filter.ts` for paged lists).
-Every call uses `request<T>()` from `packages/shared/api/client.ts`:
+One folder per domain. `types.ts` holds the public types, `filter.ts` the
+filter of a paged list. The large domains (`rooms`, `people`, `portal`,
+`settings`, `files`) are split by area, and their `index.ts` only re-exports:
+import from `@docspace/shared/api/<domain>` (or its `types` and `filter`), never
+from a part.
+
+Calls go through the generated `@onlyoffice/docspace-api-sdk` and the helpers
+of `packages/shared/api/sdk.ts`:
 
 ```ts
-import { request } from "../client";
-export async function getApps() {
-  return (await request({ method: "get", url: "/apps" })) as TApp[];
+import { FoldersApi } from "@onlyoffice/docspace-api-sdk";
+import { call, createSdkApi } from "../sdk";
+
+const foldersApi = createSdkApi(FoldersApi);
+
+export function getFolderPath(folderId: number | string) {
+  return call<TGetFolderPath>(foldersApi.getFolderPath({ folderId }));
 }
 ```
 
+- `createSdkApi` runs the SDK class over `request()` of
+  `packages/shared/api/client.ts`, so the 401/403 handling, the OAuth frame and
+  the tour mocks work as for any other call. Never `new` an SDK class directly.
+- `call<T>()` unwraps the answer. `T` is our own type from `types.ts`; SDK DTOs
+  do not leave `shared/api`.
+- `sdkOptions()` carries `signal`, `headers`, `skipRedirect`, `skipLogout` and
+  the query parameters the SDK does not know (`params`). `confirmOptions(key)`
+  adds the confirm-link header.
+- The SDK takes enum values, callers often pass a name or a number:
+  `requireEnum` converts and throws on an unknown value, `pickEnum` returns
+  `undefined`.
+- The SDK encodes path parameters and throws before the request when a required
+  one is missing.
+- The SDK is generated from the server's OpenAPI, never edit it. An endpoint it
+  lacks (LDAP, `external/encrypted`, …) or gets wrong stays on
+  `request<T>({ method, url })` from `../client`; check the server controller
+  before choosing.
+
+`ai`, `apps`, `backup`, `docs-connect`, `management`, `metadata`, `modules` and
+`privacy` still use `request()` throughout.
+
+Each migrated domain has a request test (`*.requests.test.ts`; `api-keys.test.ts`
+and `plugins/index.test.ts` for the two small ones) that pins the method, path,
+query, body and options of its functions, for most through
+`api/__tests__/describeRequest.ts`. Add a row for a new function; a red row means the request to the server changed.
+
 New domain folders must be registered in the default export of
 `packages/shared/api/index.ts` to be reachable as `api.<domain>`; direct named
-imports are the newer style and skip that. Several modules are `@ts-nocheck` —
-`packages/client/src/store/TYPING_TECH_DEBT.md` tracks endpoints with faked
-return types; the fix is a real return type in the API module, then drop the
-cast in the store.
+imports are the newer style and skip that.
+`packages/client/src/store/TYPING_TECH_DEBT.md` tracks the endpoints without a
+real return type and the store casts left over from them.
 
 ## Styling — SCSS Modules only
 

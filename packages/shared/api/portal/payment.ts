@@ -37,7 +37,6 @@ import {
   PaymentApi,
   ServiceLimitPeriod,
   TenantWalletService,
-  type ProductQuantityType,
 } from "@onlyoffice/docspace-api-sdk";
 import type {
   TAccountingPrice,
@@ -46,22 +45,15 @@ import type {
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
 import type { Nullable } from "../../types";
-import { request } from "../client";
 import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import type {
   TAiModelAvailabilitySettingsResponse,
   TBalance,
   TCustomerInfo,
   TPaymentQuota,
-  TransactionHistoryReport,
-  TWalletPaymentCalculation,
 } from "./types";
 
 const paymentApi = createSdkApi(PaymentApi);
-
-export async function getPortalPaymentQuotas(signal?: AbortSignal) {
-  return call<TPaymentQuota[]>(paymentApi.getPaymentQuotas({}, { signal }));
-}
 
 export async function getServicesQuotas(signal?: AbortSignal) {
   return call<TPaymentQuota[]>(paymentApi.getWalletServices({ signal }));
@@ -106,58 +98,6 @@ export async function getPortalQuota(refresh = false, signal?: AbortSignal) {
 
 export async function getPaymentAccount(signal?: AbortSignal) {
   return call<string>(paymentApi.getPaymentAccount({}, { signal }));
-}
-
-export function updatePayment(adminCount: number, isYearTariff: boolean) {
-  return call(
-    paymentApi.updatePayment({
-      quantityRequestDto: {
-        quantity: isYearTariff
-          ? { adminyear: adminCount }
-          : { admin: adminCount },
-      },
-    }),
-  );
-}
-
-export function updateWalletPayment(
-  amount: Nullable<number>,
-  productQuantityType: ProductQuantityType,
-) {
-  return call(
-    paymentApi.updateWalletPayment({
-      walletQuantityRequestDto: {
-        quantity: { storage: amount },
-        productQuantityType,
-      },
-    }),
-  );
-}
-
-export function calcalateWalletPayment(
-  amount: number,
-  productQuantityType: ProductQuantityType,
-  signal?: AbortSignal,
-) {
-  return call<TWalletPaymentCalculation>(
-    paymentApi.calculateWalletPayment(
-      {
-        walletQuantityRequestDto: {
-          quantity: { storage: amount },
-          productQuantityType,
-        },
-      },
-      { signal },
-    ),
-  );
-}
-
-export function getCurrencies() {
-  return call(paymentApi.getPaymentCurrencies());
-}
-
-export function getPaymentTariff() {
-  return request({ method: "get", url: "/portal/payment/tariff" });
 }
 
 export async function getWalletBalance(
@@ -208,34 +148,6 @@ export async function saveDeposite(amount: number, currency: string) {
       { topUpDepositRequestDto: { amount, currency } },
       sdkOptions({ timeout: DEPOSIT_TIMEOUT }),
     ),
-  );
-}
-
-export async function startTransactionHistoryReport(
-  startDate: string,
-  endDate: string,
-  credit: boolean,
-  debit: boolean,
-  participantName?: string,
-  serviceName?: string,
-) {
-  return call<TransactionHistoryReport>(
-    paymentApi.createCustomerOperationsReport({
-      customerOperationsReportRequestDto: {
-        startDate,
-        endDate,
-        credit,
-        debit,
-        ...(participantName && { participantName }),
-        ...(serviceName && { serviceName: [serviceName] }),
-      },
-    }),
-  );
-}
-
-export async function checkTransactionHistoryReport() {
-  return call<TransactionHistoryReport>(
-    paymentApi.getCustomerOperationsReport(),
   );
 }
 

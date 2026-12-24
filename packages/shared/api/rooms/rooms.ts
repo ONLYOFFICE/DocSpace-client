@@ -155,22 +155,6 @@ export async function unpinRoom(id: number | string) {
   return call<TRoom>(roomsApi.unpinRoom({ id }));
 }
 
-export async function deleteRoom(id: number | string, deleteAfter = false) {
-  return call(roomsApi.deleteRoom({ id, deleteRoomRequest: { deleteAfter } }));
-}
-
-export async function archiveRoom(id: number | string, deleteAfter = false) {
-  return call(
-    roomsApi.archiveRoom({ id, archiveRoomRequest: { deleteAfter } }),
-  );
-}
-
-export async function unarchiveRoom(id: number | string) {
-  return call(
-    roomsApi.unarchiveRoom({ id, archiveRoomRequest: { deleteAfter: false } }),
-  );
-}
-
 export async function setCustomRoomQuota(
   roomIds: (number | string)[],
   quota: number,

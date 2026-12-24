@@ -69,9 +69,6 @@ const encodedUser = () => ({
   createdBy: { id: "u2", displayName: "C &lt; D" },
 });
 
-const FIELDS =
-  "fields=id,displayName,groups,name,avatar,avatarSmall,isOwner,isAdmin,profileUrl,listAdminModules";
-
 const filter = () => {
   const result = Filter.getDefault();
   result.page = 2;
@@ -183,16 +180,6 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
-    "getUserByEmail",
-    () => people.getUserByEmail("a@b.c"),
-    { route: "GET /people/email", query: ["email=a@b.c"] },
-  ],
-  [
-    "getUserByEmail from a confirm link",
-    () => people.getUserByEmail("a@b.c", "key", "de"),
-    { route: "GET /people/email", query: ["culture=de", "email=a@b.c"], ...confirm },
-  ],
-  [
     "checkUserExists",
     () => people.checkUserExists("a@b.c"),
     { route: "GET /people/exists", query: ["email=a@b.c"] },
@@ -205,16 +192,6 @@ const cases: [string, () => unknown, object][] = [
       query: ["culture=de", "email=a+b@c.d"],
       ...confirm,
     },
-  ],
-  [
-    "getUserFromConfirm",
-    () => people.getUserFromConfirm("u1", "key"),
-    { route: "GET /people/u1", ...confirm },
-  ],
-  [
-    "getUserFromConfirm without a key",
-    () => people.getUserFromConfirm("u1"),
-    { route: "GET /people/u1" },
   ],
   [
     "getUserById",
@@ -335,16 +312,6 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
-    "getAdmins",
-    () => people.getAdmins(false),
-    { route: "GET /people/filter", query: ["isAdministrator=true"] },
-  ],
-  [
-    "getAdmins with the listed fields",
-    () => people.getAdmins(true),
-    { route: "GET /people/filter", query: [FIELDS, "isAdministrator=true"] },
-  ],
-  [
     "changeProductAdmin",
     () => people.changeProductAdmin("u1", "p1", true),
     {
@@ -378,15 +345,6 @@ const cases: [string, () => unknown, object][] = [
     "updateUserCulture",
     () => people.updateUserCulture("u1", "de"),
     { route: "PUT /people/u1/culture", body: { cultureName: "de" } },
-  ],
-  [
-    "createThumbnailsAvatar",
-    () =>
-      people.createThumbnailsAvatar("u1", { x: 1, y: 2, width: 3, height: 4 }),
-    {
-      route: "POST /people/u1/photo/thumbnails",
-      body: { x: 1, y: 2, width: 3, height: 4 },
-    },
   ],
   [
     "deleteAvatar",
@@ -504,11 +462,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "PUT /people/delete", body: { userIds: ["u1", "u2"] } },
   ],
   [
-    "getSelectorUserList",
-    () => people.getSelectorUserList(),
-    { route: "GET /people/filter", query: ["fields=id,displayName,groups"] },
-  ],
-  [
     "changeTheme",
     () => people.changeTheme(ThemeKeys.DarkStr, "sepia"),
     {
@@ -520,11 +473,6 @@ const cases: [string, () => unknown, object][] = [
     "changeTheme without a plugin theme",
     () => people.changeTheme(ThemeKeys.SystemStr),
     { route: "PUT /people/theme", body: { theme: "System" } },
-  ],
-  [
-    "getUsersByQuery",
-    () => people.getUsersByQuery("a b"),
-    { route: "GET /people/search", query: ["query=a b"] },
   ],
   [
     "setCustomUserQuota",
@@ -651,8 +599,6 @@ const memberCases: [string, () => unknown, object][] = [
 
 const decoded: [string, () => Promise<unknown>][] = [
   ["getUser", () => people.getUser()],
-  ["getUserByEmail", () => people.getUserByEmail("a@b.c")],
-  ["getUserFromConfirm", () => people.getUserFromConfirm("u1")],
   ["getUserById", () => people.getUserById("u1")],
   ["createUser", () => people.createUser({})],
   ["updateUser", () => people.updateUser({ id: "u1" })],
@@ -712,7 +658,6 @@ describe("people API answers", () => {
 
   it.each([
     ["getUser", () => people.getUser()],
-    ["getUserFromConfirm", () => people.getUserFromConfirm("u1", "key")],
     ["createUser", () => people.createUser({})],
   ])("%s passes an empty answer through", async (_name, run) => {
     request.mockResolvedValue(undefined);

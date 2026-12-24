@@ -281,11 +281,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "POST /settings/customschemas", body: { id: "s1" } },
   ],
   [
-    "getCurrentCustomSchema",
-    () => settings.getCurrentCustomSchema("s1"),
-    { route: "GET /settings/customschemas/s1" },
-  ],
-  [
     "setCustomSchema",
     () => settings.setCustomSchema("1", "2", "3", "4", "5", "6", "7", "8", "9"),
     {

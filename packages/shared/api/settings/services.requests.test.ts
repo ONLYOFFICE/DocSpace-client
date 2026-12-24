@@ -149,16 +149,6 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
-    "getTipsSubscription",
-    () => settings.getTipsSubscription(),
-    { route: "GET /settings/tips/subscription" },
-  ],
-  [
-    "toggleTipsSubscription",
-    () => settings.toggleTipsSubscription(),
-    { route: "PUT /settings/tips/change/subscription" },
-  ],
-  [
     "getNotificationSubscription",
     () => settings.getNotificationSubscription(NotificationsType.DailyFeed),
     { route: "GET /settings/notification/2" },
@@ -504,7 +494,6 @@ describe("single sign-on service requests", () => {
 
   it.each([
     ["/sso/generatecert", () => settings.generateCerts()],
-    ["/sso/metadata", () => settings.getMetadata()],
   ])("get %s", async (url, run) => {
     const send = vi.spyOn(axios, "get").mockResolvedValue({ data: 1 });
 

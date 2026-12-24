@@ -10,9 +10,8 @@ Server counterpart: `../server/openspec/specs/backup-and-restore`. Operations ca
 `getBackupProgress`, `getBackupSchedule`, `createBackupSchedule`, `deleteBackupSchedule`, `getBackupHistory`,
 `deleteBackup`, `deleteBackupHistory`, `startBackupRestore`, `getRestoreProgress`, `getAllBackupStorages`,
 `getAmazonS3Regions`,
-`topUpDeposit`. The client sends them under `portal/`, which the proxy rewrites to `backup/`; it also asks
-`portal/enablerestore` and `portal/enableAutoBackup` and uploads a local archive to `backupFileUpload.ashx`, none of
-which the API description lists.
+`topUpDeposit`. The client sends them under `portal/`, which the proxy rewrites to `backup/`; it also
+uploads a local archive to `backupFileUpload.ashx`, which the API description does not list.
 
 Out of scope: which pages lead to the restore progress page while a restore runs (`portal-lifecycle`); the backup
 add-on of Billing and its counters (`billing`); connecting the third-party account a backup is written to

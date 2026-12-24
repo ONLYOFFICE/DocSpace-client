@@ -165,22 +165,6 @@ export const deleteClient = async (clientId: string): Promise<void> => {
   await call(clientManagementApi.deleteClient({ clientId }, oauthOptions()));
 };
 
-export const getScope = async (name: string): Promise<TScope> => {
-  const hdrs = getOAuth2Headers();
-
-  const scope = (await request(
-    {
-      method: "get",
-      url: `/oauth2/scopes/${name}`,
-      headers: hdrs,
-    },
-    false,
-    true,
-  )) as TScope;
-
-  return scope;
-};
-
 export const getScopeList = async (signal?: AbortSignal): Promise<TScope[]> => {
   return call(scopeManagementApi.getScopes(oauthOptions({ signal })));
 };

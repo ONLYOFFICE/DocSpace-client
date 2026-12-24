@@ -151,16 +151,6 @@ export type TPortal = {
   mappedDomain?: string;
 };
 
-export type TTariff = {
-  id: number;
-  state: number;
-  dueDate: Date;
-  delayDueDate: Date;
-  licenseDate: Date;
-  customerId: string;
-  quotas: TQuotas[];
-};
-
 export type TRestoreProgress = {
   progress: number;
   error?: TError;
@@ -289,15 +279,6 @@ export type TTransactionCollection = {
   participantDisplayName?: string;
 };
 
-export type TTransactionHistory = {
-  collection: TTransactionCollection[];
-  offset: number;
-  limit: number;
-  totalQuantity: number;
-  totalPage: number;
-  currentPage: number;
-};
-
 export type TAutoTopUpSettings = {
   enabled: boolean;
   minBalance: number;
@@ -310,21 +291,3 @@ export type TAiModelAvailabilitySettingsResponse =
   | {
       models: string[];
     };
-
-export type TWalletPaymentCalculation = {
-  operationId: number;
-  amount: number;
-  currency: string;
-  quantity: number;
-};
-
-export type TransactionHistoryReport = {
-  id: string;
-  error: string;
-  percentage: number;
-  isCompleted: boolean;
-  status: number;
-  resultFileId: number;
-  resultFileName: string;
-  resultFileUrl: string;
-};

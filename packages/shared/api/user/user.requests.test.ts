@@ -43,12 +43,10 @@ const request = vi.fn(
   async (..._args: [TSdkRequestOptions, boolean?, boolean?]): Promise<unknown> =>
     true,
 );
-const setWithCredentialsStatus = vi.fn();
 
 vi.mock("../client", () => ({
   request: (...args: [TSdkRequestOptions, boolean?, boolean?]) =>
     request(...args),
-  setWithCredentialsStatus: (state: boolean) => setWithCredentialsStatus(state),
 }));
 
 import * as user from ".";
@@ -108,11 +106,6 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
-    "checkIsAuthenticated",
-    () => user.checkIsAuthenticated(),
-    { route: "GET /authentication", withCredentials: true },
-  ],
-  [
     "loginWithTfaCode",
     () => user.loginWithTfaCode("a@b.c", "hash", "123456"),
     {
@@ -145,12 +138,5 @@ describe("user API requests", () => {
 
     expect(request).toHaveBeenCalledTimes(1);
     expect(describeRequest(request.mock.calls[0])).toEqual(expected);
-  });
-
-  it("keeps the credentials status in step with the session", async () => {
-    request.mockResolvedValue(false);
-
-    expect(await user.checkIsAuthenticated()).toBe(false);
-    expect(setWithCredentialsStatus).toHaveBeenCalledWith(false);
   });
 });

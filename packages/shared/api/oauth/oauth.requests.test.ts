@@ -142,11 +142,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "DELETE /oauth2/clients/c1", headers, isOAuth: true },
   ],
   [
-    "getScope",
-    () => oauth.getScope("files:read"),
-    { route: "GET /oauth2/scopes/files:read", headers, isOAuth: true },
-  ],
-  [
     "getScopeList",
     () => oauth.getScopeList(signal),
     { route: "GET /oauth2/scopes", headers, isOAuth: true, signal },

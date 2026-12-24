@@ -42,7 +42,7 @@ import {
 import { AccountsSearchArea } from "../../enums";
 import { checkFilterInstance } from "../../utils/common";
 import type { TGroup } from "../groups/types";
-import { call, createSdkApi, sdkOptions } from "../sdk";
+import { call, createSdkApi } from "../sdk";
 import Filter from "./filter";
 import { decodeUser } from "./helpers";
 import type { TGetUserList, TUser } from "./types";
@@ -52,9 +52,6 @@ const peopleProfilesApi = createSdkApi(PeopleProfilesApi);
 const groupSearchApi = createSdkApi(SearchApi);
 
 type TTargetEntity = "file" | "folder" | "room";
-
-const ADMIN_FIELDS =
-  "id,displayName,groups,name,avatar,avatarSmall,isOwner,isAdmin,profileUrl,listAdminModules";
 
 export async function getUserList(
   filter: Filter | null = Filter.getDefault(),
@@ -172,26 +169,4 @@ export function getListAdmins(filter = Filter.getDefault()) {
       isAdministrator: true,
     }),
   );
-}
-
-export function getAdmins(isParams?: boolean) {
-  return call<TGetUserList>(
-    peopleSearchApi.searchUsersByExtendedFilter(
-      { isAdministrator: true },
-      sdkOptions(isParams ? { params: { fields: ADMIN_FIELDS } } : {}),
-    ),
-  );
-}
-
-export function getSelectorUserList() {
-  return call<TGetUserList>(
-    peopleSearchApi.searchUsersByExtendedFilter(
-      {},
-      sdkOptions({ params: { fields: "id,displayName,groups" } }),
-    ),
-  );
-}
-
-export function getUsersByQuery(query: string) {
-  return call<TGetUserList>(peopleSearchApi.searchUsersByQuery({ query }));
 }

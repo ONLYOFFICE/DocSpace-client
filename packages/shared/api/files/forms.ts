@@ -68,14 +68,6 @@ export async function reportFormFieldChanges(
   );
 }
 
-export async function startFilling(fileId: string | number): Promise<void> {
-  await call(filesApi.startFillingFile({ fileId }));
-}
-
-export function checkIsPDFForm(fileId: string | number) {
-  return call<boolean>(filesApi.isFormPDF({ fileId }));
-}
-
 export function formRoleMapping(data: TFormRoleMappingRequest) {
   return call(
     filesApi.saveFormRoleMapping({

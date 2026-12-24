@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { PhotosApi, type ThumbnailsRequest } from "@onlyoffice/docspace-api-sdk";
+import { PhotosApi } from "@onlyoffice/docspace-api-sdk";
 
 import { request } from "../client";
 import { call, createSdkApi, sdkOptions } from "../sdk";
@@ -53,18 +53,6 @@ export function loadAvatar(profileId: string, data: FormData) {
     url: `/people/${profileId}/photo`,
     data,
   });
-}
-
-export function createThumbnailsAvatar(
-  profileId: string,
-  data: ThumbnailsRequest,
-) {
-  return call<TUserPhoto>(
-    photosApi.createMemberPhotoThumbnails({
-      userId: profileId,
-      thumbnailsRequest: data,
-    }),
-  );
 }
 
 export function deleteAvatar(profileId: string) {

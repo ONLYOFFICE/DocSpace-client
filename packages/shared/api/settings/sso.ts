@@ -74,7 +74,3 @@ export function validateCerts(data: object) {
 export function generateCerts() {
   return axios.get("/sso/generatecert");
 }
-
-export function getMetadata() {
-  return axios.get("/sso/metadata");
-}

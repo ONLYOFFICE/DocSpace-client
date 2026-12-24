@@ -560,8 +560,6 @@ export enum FeedActionKeys {
   KnowledgeBaseCopied = "KnowledgeBaseCopied",
 }
 
-export type CapitalizedFeedAction = Capitalize<FeedAction>;
-
 export type TFeedAction<T = TFeedData> = {
   id: number;
   action: {

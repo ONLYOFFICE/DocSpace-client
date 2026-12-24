@@ -36,7 +36,6 @@
 import { NotificationsApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { NotificationsType } from "../../enums";
-import { request } from "../client";
 import { call, createSdkApi } from "../sdk";
 import type { TNotificationChannel } from "./types";
 
@@ -45,20 +44,6 @@ const notificationsApi = createSdkApi(NotificationsApi);
 type TNotificationSubscription = {
   isEnabled: boolean;
 };
-
-export function getTipsSubscription() {
-  return request<boolean>({
-    method: "get",
-    url: "/settings/tips/subscription",
-  });
-}
-
-export function toggleTipsSubscription() {
-  return request<boolean>({
-    method: "put",
-    url: "/settings/tips/change/subscription",
-  });
-}
 
 export function getNotificationSubscription(
   notificationType: NotificationsType,

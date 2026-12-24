@@ -324,10 +324,3 @@ export function setCustomSchema(
     data,
   });
 }
-
-export function getCurrentCustomSchema(id: string) {
-  return request({
-    method: "get",
-    url: `settings/customschemas/${id}`,
-  });
-}

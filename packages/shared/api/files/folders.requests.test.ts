@@ -213,16 +213,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "GET /files/@my" },
   ],
   [
-    "getCommonFoldersTree",
-    () => files.getCommonFoldersTree(),
-    { route: "GET /files/@common" },
-  ],
-  [
-    "getFavoritesFolderList",
-    () => files.getFavoritesFolderList(),
-    { route: "GET /files/@favorites" },
-  ],
-  [
     "getTrashFolderList",
     () => files.getTrashFolderList(),
     { route: "GET /files/@trash" },

@@ -40,7 +40,6 @@ import {
 } from "@onlyoffice/docspace-api-sdk";
 
 import type { Nullable } from "../../types";
-import { request } from "../client";
 import { call, createSdkApi, requireEnum } from "../sdk";
 import type {
   TBackupHistory,
@@ -144,12 +143,4 @@ export async function startRestore(
 
 export async function getRestoreProgress() {
   return call<TRestoreProgress>(backupApi.getRestoreProgress());
-}
-
-export function enableRestore() {
-  return request({ method: "get", url: "/portal/enablerestore" });
-}
-
-export function enableAutoBackup() {
-  return request({ method: "get", url: "/portal/enableAutoBackup" });
 }

@@ -272,19 +272,9 @@ const cases: [string, () => unknown, object][] = [
     { route: "PUT /settings/tfaappnewcodes" },
   ],
   [
-    "getTfaConfirmLink",
-    () => settings.getTfaConfirmLink(),
-    { route: "GET /settings/tfaapp/confirm" },
-  ],
-  [
     "unlinkTfaApp",
     () => settings.unlinkTfaApp("u1"),
     { route: "PUT /settings/tfaappnewapp", body: { id: "u1" } },
-  ],
-  [
-    "getTfaSecretKeyAndQR",
-    () => settings.getTfaSecretKeyAndQR("key"),
-    { route: "GET /settings/tfaapp/setup", headers: { confirm: "key" } },
   ],
   [
     "validateTfaCode",

@@ -36,7 +36,6 @@
 import { AuthenticationApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { RecaptchaType } from "../../enums";
-import { setWithCredentialsStatus } from "../client";
 import { call, createSdkApi, sdkOptions } from "../sdk";
 import type { TAuthResult, TConfirmKeyData } from "./types";
 
@@ -86,16 +85,6 @@ export function checkConfirmLink(data: object) {
   return call<unknown>(
     authenticationApi.checkConfirm({ checkConfirmRequestDto: { ...data } }),
   );
-}
-
-export async function checkIsAuthenticated() {
-  const state = await call<boolean>(
-    authenticationApi.getIsAuthentificated({ withCredentials: true }),
-  );
-
-  setWithCredentialsStatus(state);
-
-  return state;
 }
 
 export function loginWithTfaCode(

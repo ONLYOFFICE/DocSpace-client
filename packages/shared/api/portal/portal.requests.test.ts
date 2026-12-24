@@ -220,16 +220,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "GET /backup/getrestoreprogress" },
   ],
   [
-    "enableRestore",
-    () => portal.enableRestore(),
-    { route: "GET /portal/enablerestore" },
-  ],
-  [
-    "enableAutoBackup",
-    () => portal.enableAutoBackup(),
-    { route: "GET /portal/enableAutoBackup" },
-  ],
-  [
     "setPortalRename",
     () => portal.setPortalRename("acme"),
     { route: "PUT /portal/portalrename", body: { alias: "acme" } },
@@ -293,11 +283,6 @@ const cases: [string, () => unknown, object][] = [
 
 const paymentCases: [string, () => unknown, object][] = [
   [
-    "getPortalPaymentQuotas",
-    () => portal.getPortalPaymentQuotas(signal),
-    { route: "GET /portal/payment/quotas", signal },
-  ],
-  [
     "getServicesQuotas",
     () => portal.getServicesQuotas(signal),
     { route: "GET /portal/payment/walletservices", signal },
@@ -333,54 +318,6 @@ const paymentCases: [string, () => unknown, object][] = [
     "getPaymentAccount",
     () => portal.getPaymentAccount(signal),
     { route: "GET /portal/payment/account", signal },
-  ],
-  [
-    "updatePayment",
-    () => portal.updatePayment(3, false),
-    { route: "PUT /portal/payment/update", body: { quantity: { admin: 3 } } },
-  ],
-  [
-    "updatePayment for a year",
-    () => portal.updatePayment(3, true),
-    {
-      route: "PUT /portal/payment/update",
-      body: { quantity: { adminyear: 3 } },
-    },
-  ],
-  [
-    "updateWalletPayment",
-    () => portal.updateWalletPayment(100, 1),
-    {
-      route: "PUT /portal/payment/updatewallet",
-      body: { quantity: { storage: 100 }, productQuantityType: 1 },
-    },
-  ],
-  [
-    "updateWalletPayment cancelled",
-    () => portal.updateWalletPayment(null, 0),
-    {
-      route: "PUT /portal/payment/updatewallet",
-      body: { quantity: { storage: null }, productQuantityType: 0 },
-    },
-  ],
-  [
-    "calcalateWalletPayment",
-    () => portal.calcalateWalletPayment(100, 2, signal),
-    {
-      route: "PUT /portal/payment/calculatewallet",
-      body: { quantity: { storage: 100 }, productQuantityType: 2 },
-      signal,
-    },
-  ],
-  [
-    "getCurrencies",
-    () => portal.getCurrencies(),
-    { route: "GET /portal/payment/currencies" },
-  ],
-  [
-    "getPaymentTariff",
-    () => portal.getPaymentTariff(),
-    { route: "GET /portal/payment/tariff" },
   ],
   [
     "getWalletBalance",
@@ -423,35 +360,6 @@ const paymentCases: [string, () => unknown, object][] = [
       body: { amount: 10, currency: "EUR" },
       timeout: 120_000,
     },
-  ],
-  [
-    "startTransactionHistoryReport",
-    () =>
-      portal.startTransactionHistoryReport("a", "b", true, false, "Al", "backup"),
-    {
-      route: "POST /portal/payment/customer/operationsreport",
-      body: {
-        startDate: "a",
-        endDate: "b",
-        credit: true,
-        debit: false,
-        participantName: "Al",
-        serviceName: ["backup"],
-      },
-    },
-  ],
-  [
-    "startTransactionHistoryReport for everybody",
-    () => portal.startTransactionHistoryReport("a", "b", true, true),
-    {
-      route: "POST /portal/payment/customer/operationsreport",
-      body: { startDate: "a", endDate: "b", credit: true, debit: true },
-    },
-  ],
-  [
-    "checkTransactionHistoryReport",
-    () => portal.checkTransactionHistoryReport(),
-    { route: "GET /portal/payment/customer/operationsreport" },
   ],
   [
     "getAiModelRestrictions",

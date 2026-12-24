@@ -179,21 +179,6 @@ const cases: [string, () => unknown, object][] = [
     { route: "PUT /files/rooms/7/unpin" },
   ],
   [
-    "deleteRoom",
-    () => rooms.deleteRoom(7, true),
-    { route: "DELETE /files/rooms/7", body: { deleteAfter: true } },
-  ],
-  [
-    "archiveRoom",
-    () => rooms.archiveRoom(7),
-    { route: "PUT /files/rooms/7/archive", body: { deleteAfter: false } },
-  ],
-  [
-    "unarchiveRoom",
-    () => rooms.unarchiveRoom(7),
-    { route: "PUT /files/rooms/7/unarchive", body: { deleteAfter: false } },
-  ],
-  [
     "createTag",
     () => rooms.createTag("tag"),
     { route: "POST /files/tags", body: { name: "tag" } },
@@ -282,11 +267,6 @@ const cases: [string, () => unknown, object][] = [
       },
       skipRedirect: true,
     },
-  ],
-  [
-    "acceptInvitationByLink",
-    () => rooms.acceptInvitationByLink(),
-    { route: "POST /files/rooms/accept" },
   ],
   [
     "editExternalLink",

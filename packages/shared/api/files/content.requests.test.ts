@@ -303,16 +303,6 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
-    "startFilling",
-    () => files.startFilling(7),
-    { route: "PUT /files/file/7/startfilling" },
-  ],
-  [
-    "checkIsPDFForm",
-    () => files.checkIsPDFForm(7),
-    { route: "GET /files/file/7/isformpdf" },
-  ],
-  [
     "formRoleMapping",
     () =>
       files.formRoleMapping({

@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"base de dados\" instead of \"banco de dados\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "As conexões de base de dados são configuradas por um administrador. Assim que uma base de dados for configurada, poderá ativar a exportação aqui.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The connections are called 'връзки' in the line above; 'свързванията' names the act of connecting.",
+          "suggestion": "Връзките към база данни се конфигурират от администратор. След като бъде настроена база данни, ще можете да активирате експорта тук.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Administrator is 'skrbnik' in the rest of the interface.",
+          "suggestion": "Povezave z bazo podatkov konfigurira skrbnik. Ko bo baza nastavljena, boste tukaj lahko omogočili izvoz.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Administrator is 'järjestelmänvalvoja', and 'toimesta' with a passive is a calque.",
+          "suggestion": "Järjestelmänvalvoja määrittää tietokantayhteydet. Kun tietokanta on määritetty, voit ottaa viennin käyttöön tässä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Databases' is a broken word, and the genitive agent after a finite passive is ungrammatical.",
+          "suggestion": "Datubāzes savienojumus konfigurē administrators. Kad datubāze būs iestatīta, jūs varēsiet šeit iespējot eksportu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for 'configured' lacks the joiner and is displayed broken, and 'database connections' is not joined correctly.",
+          "suggestion": "දත්ත සමුදා සම්බන්ධතා පරිපාලකයෙකු විසින් වින්‍යාස කරනු ලැබේ. දත්ත සමුදායක් සැකසූ පසු, ඔබට මෙහි අපනයනය සක්‍රිය කිරීමට හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

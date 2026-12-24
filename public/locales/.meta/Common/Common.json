@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The 'Common' files section is translated as 'most widespread'; it is the shared section, called 'المشتركة' in the neighboring strings.",
+          "suggestion": "المشتركة",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,19 +49,46 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Често срещани\" means \"frequently occurring\"; this is the section of common (shared) files, called \"Общи файлове\" elsewhere.",
+          "suggestion": "Общи",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section of common files is 'Společné soubory', but here it is 'Běžná' (ordinary), a feminine adjective with nothing to agree with.",
+          "suggestion": "Společné",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "An inflected adjective without a noun; a standalone section name must be 'Allgemein'.",
+          "suggestion": "Allgemein",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -112,13 +148,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Bieži' means 'often'; the section is about common (shared) files, called 'Kopīgi faili'.",
+          "suggestion": "Kopīgi",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "This names the common files section, which the same import step calls 'Algemene bestanden'.",
+          "suggestion": "Algemeen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -202,13 +256,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'常见' means 'frequently seen'; the label names the shared Common section, whose files are called '公共文件'.",
+          "suggestion": "公共",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"E zakonshme\" means ordinary; the section holds shared files, called \"Skedarët e përbashkët\" next to it.",
+          "suggestion": "Të përbashkëta",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

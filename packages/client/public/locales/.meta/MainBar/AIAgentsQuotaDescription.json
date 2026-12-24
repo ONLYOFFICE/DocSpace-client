@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+          "suggestion": "Puede eliminar los agentes, conjuntos de habilidades o bases de conocimientos innecesarios o <1>hacer clic aquí</1> para encontrar un plan tarifario más adecuado para el espacio de trabajo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Pricing plan is '资费套餐', not '费用版本'.",
+          "suggestion": "您可以删除不需要的智能体、技能集或知识库，或者<1>点击此处</1>为工作区找到更合适的资费套餐。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Pricing plan is translated as 'abonament', which is the term for subscription; other strings say 'plan tarifar'.",
+          "suggestion": "Puteți șterge agenții, seturile de abilități sau bazele de cunoștințe inutile sau <1>apăsați aici</1> pentru a găsi un plan tarifar mai potrivit pentru spațiul de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plan is 'tariefplan' in the sibling banners, not 'prijsplan'.",
+          "suggestion": "U kunt de overbodige agenten, vaardighedensets of kennisbanken verwijderen of <1>hier klikken</1> om een geschikter tariefplan voor de werkruimte te vinden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The masculine τους περιττούς governs a neuter and a feminine noun that have no article of their own.",
+          "suggestion": "Μπορείτε να διαγράψετε πράκτορες, σύνολα δεξιοτήτων ή βάσεις γνώσης που δεν χρειάζεστε ή <1>να κάνετε κλικ εδώ</1> για να βρείτε ένα πιο κατάλληλο τιμολογιακό πρόγραμμα για τον χώρο εργασίας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Finding a plan is made the purpose of deleting items; it belongs only to the link.",
+          "suggestion": "Lazımsız agentləri, bacarıq dəstlərini və ya bilik bazalarını silə və ya iş sahəsi üçün daha uyğun qiymət planı tapmaq məqsədilə <1>buraya klikləyə</1> bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Informal \"kliko\" inside a sentence with formal address. / Informal \"kliko\" inside a sentence with formal address.",
+          "suggestion": "Mund të fshini agjentët, grupet e aftësive ose bazat e njohurive të panevojshme ose <1>klikoni këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

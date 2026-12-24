@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"Server-side\" is capitalized in the middle of the sentence.",
+          "suggestion": "The server-side encryption algorithm used when storing this object in S3.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The set expression is 'от страна на', without an article, as in the client-side encryption label.",
+          "suggestion": "Алгоритъмът за криптиране от страна на сървъра, използван при съхраняване на този обект в S3.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'encryption' is the settled 'կոդավորում'; this string says 'գաղտնագրում'.",
+          "suggestion": "Սերվերի կողմից կոդավորման ալգորիթմը, որն օգտագործվում է այս օբյեկտը S3-ում պահելու ժամանակ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"Algorithm\" is misspelled; the interface writes ອັລກໍຣິທຶມ",
+          "suggestion": "ອັລກໍຣິທຶມການເຂົ້າລະຫັດຝັ່ງເຊີບເວີທີ່ໃຊ້ໃນເວລາເກັບຮັກສາວັດຖຸນີ້ຢູ່ໃນ S3.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Server-side encryption is named differently from the option it explains.",
+          "suggestion": "මෙම වස්තුව S3 තුළ ගබඩා කිරීමේදී භාවිත කරන සේවාදායක පාර්ශවීය සංකේතාංකන ඇල්ගොරිතමයයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +211,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "An S3 object is 'objekt'; 'predmet' is a physical thing.",
+          "suggestion": "Algoritem za šifriranje na strani strežnika, uporabljen pri shranjevanju tega objekta v S3.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

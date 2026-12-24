@@ -64,7 +64,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is αίθουσα in the first sentence and δωμάτιο in the second.",
+          "suggestion": "Δημιουργήστε ένα δωμάτιο με βάση ένα πρότυπο. Όλες οι ρυθμίσεις, οι χρήστες, οι φάκελοι και τα αρχεία θα ληφθούν από το επιλεγμένο πρότυπο δωματίου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -100,13 +109,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "テンプレートに基づいてルームを作成します。すべての設定、ユーザー、フォルダ、およびファイルは、選択されたルームのテンプレートから取得されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "가져오기됩니다 is a broken verb form, and room is 방, not 룸. / '가져오기됩니다' is not a valid verb form; room is also '방' in the interface.",
+          "suggestion": "템플릿을 기반으로 방을 생성하세요. 모든 설정, 사용자, 폴더 및 파일을 선택한 방 템플릿에서 가져옵니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,19 +151,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The compound 'kamersjabloon' is split and with it 'geselecteerde' has the wrong agreement.",
+          "suggestion": "Maak een kamer op basis van een sjabloon. Alle instellingen, gebruikers, mappen en bestanden worden overgenomen uit het geselecteerde kamersjabloon.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Utwórz pokój na podstawie szablonu. Wszystkie ustawienia, użytkownicy, foldery i pliki zostaną wzięte z wybranego szablonu pokoju.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"modelo\" instead of \"template\"; this string uses the other word.",
+          "suggestion": "Crie uma sala com base num modelo. Todas as definições, utilizadores, pastas e ficheiros serão retirados do modelo de sala selecionado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +214,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'mould' instead of the settled term for template.",
+          "suggestion": "සැකිල්ලක් මත පදනම්ව කාමරයක් සාදන්න. සියලුම සැකසුම්, පරිශීලකයින්, ෆෝල්ඩර සහ ගොනු තෝරාගත් කාමර සැකිල්ලෙන් ගනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +241,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Сви подешавања' has the wrong gender, and file is 'датотека'.",
+          "suggestion": "Креирајте собу на основу шаблона. Сва подешавања, корисници, фолдери и датотеке биће преузети из одабраног шаблона собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -191,6 +263,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:47:48.941Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing after the second sentence, and file is 'datoteka'. / File is datoteka, not fajl.",
+          "suggestion": "Kreirajte sobu na osnovu šablona. Sva podešavanja, korisnici, folderi i datoteke biće preuzeti iz odabranog šablona sobe.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -210,7 +290,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the room is created from a form instead of a template, and uses 'tập tin' for file.",
+          "suggestion": "Tạo phòng dựa trên mẫu. Tất cả các cài đặt, người dùng, thư mục và tệp sẽ được lấy từ mẫu phòng đã chọn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -222,7 +311,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses \"folderët\" and \"fajljet\" instead of \"dosjet\" and \"skedarët\".",
+          "suggestion": "Krijoni një dhomë bazuar në një model. Të gjitha cilësimet, përdoruesit, dosjet dhe skedarët do të merren nga modeli i dhomës i zgjedhur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

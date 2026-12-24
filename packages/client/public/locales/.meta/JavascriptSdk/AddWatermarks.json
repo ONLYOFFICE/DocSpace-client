@@ -82,7 +82,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Watermark' is 'ջրանշան' in the interface, and the header should not be an inverted imperative. / 'watermark' is the settled 'ջրանշան'; the same English text is translated differently in the room dialog.",
+          "suggestion": "Ավելացնել ջրանշաններ փաստաթղթերում",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Watermarks\" is ລາຍນ້ຳ here; the settled term is ເຄື່ອງໝາຍນ້ຳ",
+          "suggestion": "ເພີ່ມເຄື່ອງໝາຍນ້ຳໃສ່ເອກະສານ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -136,13 +154,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same option is an infinitive ('Adicionar marcas d'água a documentos') in the room dialog.",
+          "suggestion": "Adicionar marcas d'água a documentos",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Misspelled: 'incripționare' instead of 'inscripționare'.",
+          "suggestion": "Adăugare inscripționare la documente",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Watermark is named differently from the rest of the interface.",
+          "suggestion": "ලේඛනවලට ජල සලකුණු එක් කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +217,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Жигови' alone are stamps or trademarks; the term is 'водени жиг'.",
+          "suggestion": "Додај водене жигове документима",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Watermark is 'vodeni žig'; 'žig' alone is a stamp.",
+          "suggestion": "Dodaj vodene žigove u dokumente",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

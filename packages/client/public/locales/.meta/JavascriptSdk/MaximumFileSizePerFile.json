@@ -22,11 +22,170 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Redundant 'file size per file'.",
+          "suggestion": "Maximum size per file",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'de archivo por archivo' is redundant and reads as 'file by file'; the sibling says 'Tamaño máximo por carpeta'.",
+          "suggestion": "Tamaño máximo por archivo",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Do arquivo por arquivo' is a redundant calque.",
+          "suggestion": "Tamanho máximo por arquivo",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'a fișierului pe fișier' repeats the noun and uses 'pe' for 'per'.",
+          "suggestion": "Dimensiunea maximă per fișier",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Maksimalna veličina datoteke po datoteci",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'velikost souboru na soubor' is a redundant calque.",
+          "suggestion": "Maximální velikost jednoho souboru",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'do arquivo por arquivo' is a redundant calque and uses the Brazilian word for file. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Tamanho máximo por ficheiro",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Bestandsformaat' reads as file format; the sibling labels say 'bestandsgrootte'.",
+          "suggestion": "Maximale grootte per bestand",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Размер на файл на файл' is a meaningless repetition.",
+          "suggestion": "Максимален размер за един файл",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Največkosti' is not a word and 'po datoteki' does not mean per file.",
+          "suggestion": "Največja velikost posamezne datoteke",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The feminine 'katrai' does not agree with the masculine 'failam'.",
+          "suggestion": "Maksimālais lielums katram failam",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

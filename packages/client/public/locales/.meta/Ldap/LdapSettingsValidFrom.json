@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The label starts with a detached case ending \"-dan\" and stands before the date.",
+          "suggestion": "Etibarlılığın başlanğıcı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'from' is lost, so the start and end dates of the certificate have the same label.",
+          "suggestion": "Voimassa alkaen",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A bare case ending is left hanging after a space.",
+          "suggestion": "Վավեր է սկսած",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "「有効期間」 is the whole validity period, while the label precedes the start date",
+          "suggestion": "有効期間の開始日",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"already usable\" instead of introducing the start date. / Says \"already usable\" instead of introducing the start date.",
+          "suggestion": "ໃຊ້ໄດ້ຕັ້ງແຕ່",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -148,7 +193,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The start of a validity period takes the preposition 'с', not 'от'.",
+          "suggestion": "Действителен с",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

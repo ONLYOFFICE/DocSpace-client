@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "A compound whose first part has several words needs a space before the hyphen.",
+          "suggestion": "Kokeile Tiedoston valitsija -upotusta",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -118,7 +127,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound is spelled 'bestandsselectie', with a linking -s.",
+          "suggestion": "Probeer het insluiten van een bestandsselectie",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Experimente uma incorporação de seletor de ficheiros",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The noun 'embedding' is misspelled: කාවද්දීම instead of කාවැද්දීම.",
+          "suggestion": "ගොනු තෝරනයක් කාවැද්දීම අත්හදා බලන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -202,13 +238,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Thử nhúng Trình chọn tệp",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'试用文件选择器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+          "suggestion": "试用嵌入式文件选择器",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the limit has already been exceeded; it is only about to be.",
+          "suggestion": "الحد الأقصى لمساحة التخزين وعدد الغرف على وشك أن يتم تجاوزه",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'About to be' is lost; the sibling banners say 'bude brzy překročen'.",
+          "suggestion": "Limit pro úložný prostor a počet místností bude brzy překročen",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage space is 'tallennustila', not memory space.",
+          "suggestion": "Tallennustilan ja huoneiden määrän raja on ylittymässä",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The active verb makes the limit exceed something; the passive is needed.",
+          "suggestion": "Պահեստային տարածքի և սենյակների քանակի սահմանաչափը շուտով կգերազանցվի",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,25 +130,61 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong particle: 「制限が超えそう」 makes the limit the thing that exceeds",
+          "suggestion": "ストレージ容量とルーム数がもうすぐ制限を超えそうです",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "스토리지 공간 및 방 수가 한도를 초과하려고 합니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says \"the limit is about to exceed the limit already\", mixing a future and a completed state. / Says \"the limit is about to exceed the limit already\", mixing a future and a completed state.",
+          "suggestion": "ຂີດຈຳກັດສຳລັບພື້ນທີ່ເກັບຂໍ້ມູນ ແລະ ຈຳນວນຫ້ອງກຳລັງຈະເກີນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage space is 'krātuves vieta', and the plural 'vietu' is wrong here.",
+          "suggestion": "Drīzumā tiks pārsniegts krātuves vietas un telpu skaita ierobežojums",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,19 +202,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Divisões\" are rooms of a house; the interface term for a room is \"sala\".",
+          "suggestion": "O limite de espaço de armazenamento e o número de salas estão prestes a ser ultrapassados",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The limit applies to both items, so 'o número' must be 'do número'; otherwise the singular verb does not agree with two subjects.",
+          "suggestion": "O limite de espaço de armazenamento e do número de salas está prestes a ser excedido",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Limita' is feminine, so the participle must be 'depășită'.",
+          "suggestion": "Limita maximă permisă de stocare și de săli este pe punctul de a fi depășită",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +253,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The limit is lost: it says the capacity and the number of rooms are 'scheduled to exceed'.",
+          "suggestion": "ගබඩා අවකාශය සහ කාමර සංඛ්‍යාව සඳහා සීමාව ඉක්මවීමට ආසන්නයි",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'About to be' is lost: it says only that the limit will be exceeded, while the siblings say 'bude čoskoro prekročený'.",
+          "suggestion": "Limit pre úložný priestor a počet miestností bude čoskoro prekročený",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,13 +289,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба', not 'просторија'.",
+          "suggestion": "Лимит за складишни простор и број соба ће ускоро бити прекорачен",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Limit za skladišni prostor i broj soba će uskoro biti prekoračen",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -203,6 +338,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage space is \"hapësira ruajtëse\" in the sibling banners; \"magazinimit\" means warehousing.",
+          "suggestion": "Kufiri për hapësirën ruajtëse dhe numrin e dhomave është gati të tejkalohet",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

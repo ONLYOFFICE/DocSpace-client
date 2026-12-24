@@ -328,7 +328,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The label is also used for the name of a skill, where '姓名' (a person's name) is wrong; '名称' matches the placeholder '输入名称'.",
+          "suggestion": "名称",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

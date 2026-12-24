@@ -30,6 +30,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "Questo link è riservato agli utenti di {{productName}}",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word.",
+          "suggestion": "Este link destina-se apenas a utilizadores do {{productName}}",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+          "suggestion": "Този линк е само за потребители на {{productName}}",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

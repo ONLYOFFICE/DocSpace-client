@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The purpose of the check, \"for errors\", is lost, so the label no longer says what is being looked for.",
+          "suggestion": "Rechercher les erreurs dans les réponses",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'for errors' is lost, so the label no longer says what the check looks for.",
+          "suggestion": "Controlla se ci sono errori nelle risposte",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Zkontrolovat odpovědi na chyby' is a calque of 'check for errors' and reads as answers to errors.",
+          "suggestion": "Vyhledat chyby v odpovědích",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal imperative, while the sibling suggestions in the same menu use the formal one.",
+          "suggestion": "Kontrolloni përgjigjet për gabime",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -40,13 +40,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Renders as 'and 3 the more', which is not Arabic; there are also stray spaces inside the tag.",
+          "suggestion": "و<1>{{count}} أخرى</1>",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"5 daha çox\" is a word-for-word calque; \"more\" goes before the number.",
+          "suggestion": "və <1>daha {{count}}</1>",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,19 +76,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'a 5 další' is ungrammatical; the wording must fit any number.",
+          "suggestion": "a <1>ještě {{count}}</1>",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'und 5 mehr' is a calque; the identical Common string correctly says 'weitere'.",
+          "suggestion": "und <1>{{count}} weitere</1>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "περισσότερα is a comparative and does not work after a number of further items. / περισσότερα is a comparative and does not work after a number of further items.",
+          "suggestion": "και <1>{{count}} ακόμη</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,55 +127,136 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'enemmän' is a comparison ('a greater amount'); for additional items the interface uses 'lisää'.",
+          "suggestion": "ja <1>{{count}} lisää</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Et 5 plus' is ungrammatical; French says 'et 5 de plus'. / De is missing before plus, unlike the identical Common string.",
+          "suggestion": "et <1>{{count}} de plus</1>",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Comparative 'more than' is used for 'N more items'.",
+          "suggestion": "և <1>ևս {{count}}</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'{{count}} in più' means an excess of items; the list continuation is 'e altri N'.",
+          "suggestion": "e <1>altri {{count}}</1>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Word-for-word 「もっと」 is wrong; the same English is 「あと…件」 elsewhere",
+          "suggestion": "あと<1>{{count}}件</1>",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'{{count}} 이상' means '{{count}} or more', not '{{count}} additional items'.",
+          "suggestion": "<1>+{{count}}</1> 더 보기",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The word for \"additional\" is misplaced after the number. / The word for \"additional\" is misplaced after the number.",
+          "suggestion": "ແລະ <1>ອີກ {{count}}</1>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The word order is wrong: 'vēl' goes before the number.",
+          "suggestion": "un <1>vēl {{count}}</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'en 3 meer' is a calque; Dutch says 'en nog 3', as in the upload panel.",
+          "suggestion": "en <1>nog {{count}}</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +268,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong word order: Portuguese says 'mais 5', not '5 mais'.",
+          "suggestion": "e <1>mais {{count}}</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +289,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'5 mai multe' is a word-for-word calque that is not Romanian; it should be 'încă 5'.",
+          "suggestion": "și <1>încă {{count}}</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,19 +322,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'In 5 več' is a word-for-word calque; Slovenian says 'in še 5'.",
+          "suggestion": "in <1>še {{count}}</1>",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'5 више' is a calque that means 'by 5 greater'; additional items are 'још 5'.",
+          "suggestion": "и <1>још {{count}}</1>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'5 više' is a calque that does not mean 'five more items'; Serbian says 'još 5'.",
+          "suggestion": "i <1>još {{count}}</1>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,13 +379,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'hơn thế nữa' after a number is a calque of 'more'.",
+          "suggestion": "và <1>{{count}} mục khác</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"5 më shumë\" is a calque; the upload panel says \"të tjerë\". / \"5 më shumë\" is a calque; the upload panel says \"të tjerë\".",
+          "suggestion": "dhe <1>{{count}} të tjerë</1>",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

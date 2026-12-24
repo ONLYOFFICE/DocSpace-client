@@ -76,25 +76,61 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing, while the neighbouring header 'Édition mobile.' in the same list has it.",
+          "suggestion": "Assistance technique.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sentence ends with a Latin dot, which is not a full stop in Armenian; sibling headers use the Armenian one.",
+          "suggestion": "Տեխնիկական աջակցություն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The string is wrapped in stray invisible left-to-right marks (U+200E).",
+          "suggestion": "Supporto tecnico.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sibling headers of the banner and the English end with a period.",
+          "suggestion": "技術サポート。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -142,7 +178,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The header wrongly takes the definite article, unlike its siblings, and lacks the final period.",
+          "suggestion": "Asistență tehnică.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing although all sibling headers of the banner have it.",
+          "suggestion": "තාක්‍ෂණික සහාය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +250,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "Names the support team instead of the feature; the sibling UpgradeTechSupportTitle is 'Hỗ trợ kỹ thuật'.",
+          "suggestion": "Hỗ trợ kỹ thuật.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -28,7 +28,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order: 'License limit Admins:' does not read as a label.",
+          "suggestion": "Admin license limit:",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,31 +49,76 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Two nominatives side by side copy the broken English word order and do not read as a label.",
+          "suggestion": "Adminlərin lisenziya limiti:",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The words are strung together without any connection, copying the broken English order.",
+          "suggestion": "Лицензен лимит за администратори:",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Copies the broken English word order: 'License restriction Administrators:'.",
+          "suggestion": "Licenční limit administrátorů:",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Two nouns are placed side by side without a connection, and the limit is called 'Lizenzlimit' in the description of this counter.",
+          "suggestion": "Lizenzlimit für Administratoren:",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Two nominatives are put side by side without any link between them ('License limit Administrators:').",
+          "suggestion": "Όριο άδειας χρήσης για διαχειριστές:",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +130,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Two unconnected nouns copied from the broken English word order; paid admins are 'ylläpitäjät'.",
+          "suggestion": "Ylläpitäjien lisenssiraja:",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -89,6 +152,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:56.349Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The colon before the number that follows is missing, and the word 'license' is lost.",
+          "suggestion": "Limite d'administrateurs de la licence :",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -103,6 +174,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:58.365Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The words are not connected by case, and the label ends with a dot instead of the Armenian colon mark.",
+          "suggestion": "Ադմինների լիցենզային սահմանաչափ՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -110,7 +189,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Copies the broken English word order; the two nouns are not connected.",
+          "suggestion": "Limite di licenza per gli amministratori:",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -122,19 +210,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the broken English word order ('license-limiting admins'), and '라이센스' is a misspelling of '라이선스'.",
+          "suggestion": "관리자 라이선스 한도:",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"License\" is a loanword and \"admins\" is not the settled term; the description of this counter says ໃບອະນຸຍາດ / Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຂີດຈຳກັດໃບອະນຸຍາດສຳລັບຜູ້ດູແລລະບົບ:",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Two unconnected nominatives do not form a label.",
+          "suggestion": "Administratoru licences ierobežojums:",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -146,25 +261,61 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The nominative 'Administratorzy' is stuck to 'Limit licencji' without agreement.",
+          "suggestion": "Limit licencji dla administratorów:",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The words are put side by side without any link between them, so the label does not read as Portuguese.",
+          "suggestion": "Limite de administradores da licença:",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The broken English word order is copied, so 'Limite de licença Administradores' does not read as a label.",
+          "suggestion": "Limite de administradores da licença:",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Limita impusă de licență administratori' has no link between the words.",
+          "suggestion": "Limita de administratori conform licenței:",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -176,7 +327,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The label is two unconnected nouns, copied from the broken English order.",
+          "suggestion": "පරිපාලක බලපත්‍ර සීමාව:",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -201,6 +361,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:49:00.877Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Colloquial capitalized 'Админе' instead of 'администраторе', and the colon before the number is lost.",
+          "suggestion": "Ограничење лиценце за администраторе:",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -222,7 +390,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Two unconnected nouns copy the broken English word order and do not read as a label. / The license limit is 'lisans limiti' in the description on the same page.",
+          "suggestion": "Yönetici lisans limiti:",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -234,7 +411,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A license is 'giấy phép', not 'bản quyền' (copyright), and the word order copies the broken English.",
+          "suggestion": "Giới hạn giấy phép cho quản trị viên:",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

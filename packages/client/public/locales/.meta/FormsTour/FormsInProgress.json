@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are called '回复' in the interface, not '答复'.",
+          "suggestion": "当有人填写表单时，工作副本会保存在 {{inProgress}} 中。只有提交后才会计为一份回复。以 {{formFiller}} 身份受邀的人只能看到自己的回复。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The variable is 'У току', so the text reads 'чува у У току'; the word 'фолдеру' is needed.",
+          "suggestion": "Док неко попуњава образац, радна копија се чува у фолдеру „{{inProgress}}“. Она се рачуна као одговор тек након слања. Људи позвани као {{formFiller}} виде само своје одговоре.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Folder' is 'папка' in the interface, not 'тека'. / Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+          "suggestion": "Поки людина заповнює форму, робоча копія зберігається в папці {{inProgress}}. Відповіддю вона вважається лише після надсилання. Люди, запрошені з роллю {{formFiller}}, бачать лише свої відповіді.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Dok neko popunjava obrazac, radna kopija se čuva u folderu {{inProgress}}. Smatra se odgovorom tek nakon slanja. Ljudi pozvani sa ulogom {{formFiller}} vide samo svoje odgovore.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

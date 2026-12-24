@@ -27,6 +27,216 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms are 'salles', not 'pièces', and 'supprimées' suggests deletion while they are only taken out of the group. / Room is translated as pièce (a room in a house) instead of salle.",
+          "suggestion": "Les salles sélectionnées ont été retirées de <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb 'entfernt' is missing, so the sentence is incomplete.",
+          "suggestion": "Die ausgewählten Räume wurden aus <1>{{groupName}}</1> entfernt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Rooms' is translated as 'cômodos' (rooms of a house) instead of 'salas'.",
+          "suggestion": "As salas selecionadas foram removidas de <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'Cuptrările' is not a word, so the message does not say that rooms were removed.",
+          "suggestion": "Sălile selectate au fost eliminate din <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 「ルーム」 everywhere else, not 「部屋」",
+          "suggestion": "選択されたルームは<1>{{groupName}}</1>から削除されました。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Room' is 'pokój'; the singular version of this message already says 'pokój'.",
+          "suggestion": "Wybrane pokoje zostały usunięte z <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A hard-wired suffix after the variable breaks vowel harmony for most names; the space siblings use 'grubundan'. / A hard-wired suffix after the variable breaks vowel harmony for most names; the space siblings use 'grubundan'.",
+          "suggestion": "Seçilen odalar <1>{{groupName}}</1> grubundan kaldırıldı.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"sala\" instead of \"quarto\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "As salas selecionadas foram removidas de <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'객실' is a hotel room; the singular string and the interface use '방'.",
+          "suggestion": "선택한 방이 <1>{{groupName}}</1>에서 제거되었습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms are αίθουσες instead of δωμάτια. / Rooms are αίθουσες instead of δωμάτια.",
+          "suggestion": "Τα επιλεγμένα δωμάτια αφαιρέθηκαν από την ομάδα <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A case ending glued to a variable name gives wrong forms; the sibling strings for spaces use 'ryhmästä'.",
+          "suggestion": "Valitut huoneet on poistettu ryhmästä <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The ending \"dan\" is glued to a variable name and is wrong for many names.",
+          "suggestion": "Seçilmiş otaqlar <1>{{groupName}}</1> qrupundan çıxarıldı.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'telpa', not 'istaba', and the gender does not agree.",
+          "suggestion": "Atlasītās telpas ir noņemtas no grupas <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The stray \"u\" before \"janë hequr\" is ungrammatical. / The stray \"u\" before \"janë hequr\" is ungrammatical.",
+          "suggestion": "Dhomat e zgjedhura janë hequr nga <1>{{groupName}}</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

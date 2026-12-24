@@ -40,13 +40,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Compounds with 'само-' are written as one word: 'самоподписан'.",
+          "suggestion": "Генериране на нов самоподписан сертификат",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A noun on an action link that needs a verb.",
+          "suggestion": "Vygenerovat nový certifikát s vlastním podpisem",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Itse allekirjoitettu' is written without a hyphen.",
+          "suggestion": "Luo uusi itse allekirjoitettu sertifikaatti",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A self-signed certificate is 'autosemnat'; 'cu semnătură automată' means signed automatically.",
+          "suggestion": "Generează un nou certificat autosemnat",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,7 +202,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The action uses 'Ustvarite', while actions in the interface use the form 'Ustvari'.",
+          "suggestion": "Ustvari nov samopodpisani certifikat",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

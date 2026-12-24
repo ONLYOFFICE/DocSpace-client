@@ -22,11 +22,395 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The article is missing before 'new invitation', and the role is called 'agent manager' in the interface, as in LeaveAgentConversationsWarning, not 'agent admin'.",
+          "suggestion": "Do you really want to leave this agent? You will be able to join it again via a new invitation from an agent manager.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called 'gestionnaire d'agent', as in the sibling warning, and the final period is missing.",
+          "suggestion": "Voulez-vous vraiment quitter cet agent ? Vous pourrez le rejoindre à nouveau via une nouvelle invitation d'un gestionnaire d'agent.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The role is called 'Agentenmanager' in the interface; there is no 'Agentenadministrator'.",
+          "suggestion": "Möchten Sie diesen Agenten wirklich verlassen? Sie können ihm über eine neue Einladung eines Agentenmanagers wieder beitreten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called 'gerente de agentes' in the interface; there is no agent administrator.",
+          "suggestion": "Você realmente deseja sair deste agente? Você poderá ingressar novamente por meio de um novo convite enviado por um gerente de agentes.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling dialogs for room, knowledge base and skill set, and the toast '您已退出智能体', use '退出', and they address the user with '您'.",
+          "suggestion": "您确定要退出此智能体吗？您可以通过智能体管理员的新邀请再次加入。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The second sentence is left in English.",
+          "suggestion": "Doriți să părăsiți acest agent? Veți putea să vă alăturați din nou prin intermediul unei noi invitații de la un manager de agent.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 「エージェントマネージャー」, and the sibling dialogs say 「退出」 for leaving.",
+          "suggestion": "このエージェントから退出してもよろしいですか？エージェントマネージャーからの新しい招待により再び参加することができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called 'менаџер агента' in the interface, and an invitation is 'позивница' in the sibling strings.",
+          "suggestion": "Да ли заиста желите да напустите овог агента? Моћи ћете да му се придружите поново путем нове позивнице од менаџера агента.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"інвітації\" is not the Ukrainian word for an invitation used in the interface (\"запрошення\"), and the role is called \"менеджер агента\".",
+          "suggestion": "Ви дійсно хочете залишити цього агента? Ви зможете знову приєднатися до нього, отримавши нове запрошення від менеджера агента.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'menedżer agentów' in the interface, there is no 'administrator agenta', and the sibling dialogs avoid the masculine 'będziesz mógł'.",
+          "suggestion": "Czy na pewno chcesz opuścić tego agenta? Będziesz w stanie ponownie do niego dołączyć po otrzymaniu nowego zaproszenia od menedżera agentów.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The role is called 'Manažer agenta'; there is no 'administrátor agenta' in the interface.",
+          "suggestion": "Opravdu chcete opustit tohoto agenta? Budete se k němu moci znovu připojit prostřednictvím nového pozvání od manažera agenta.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The question doubles 'gerçekten' and 'emin misiniz', 'yönetici tarafından yeni davetiye ile' is ungrammatical, and the role is 'ajan sorumlusu'.",
+          "suggestion": "Bu ajandan gerçekten ayrılmak istiyor musunuz? Bir ajan sorumlusunun yeni davetiyle tekrar katılabileceksiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Você realmente deseja' and 'se juntar'; the role is an agent manager, 'gestor de agentes'.",
+          "suggestion": "Pretende mesmo sair deste agente? Poderá voltar a juntar-se a ele através de um novo convite de um gestor de agentes.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Je kunt er ... bij aansluiten' lacks the reflexive pronoun, the register is informal, and the role 'agent admin' was left in English. / Informal 'je' in a formal interface and English 'agent admin' left in.",
+          "suggestion": "Wilt u deze agent echt verlaten? U kunt er weer aan deelnemen via een nieuwe uitnodiging van een agentmanager.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence makes the agent manager the one who rejoins, and '초대장을 통해' has no inviter.",
+          "suggestion": "정말로 이 에이전트에서 나가시겠습니까? 에이전트 관리자의 새로운 초대를 통해 다시 참여할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, unlike the sibling leave dialogs; the role is also the agent manager, not مسؤول الوكيل.",
+          "suggestion": "هل تريد حقًا مغادرة هذا الوكيل؟ ستتمكن من الانضمام إليه مرة أخرى عبر دعوة جديدة من مدير الوكيل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "There is no 'agent administrator' role in the interface; the role is 'Quản lý tác nhân'.",
+          "suggestion": "Bạn có chắc chắn muốn rời khỏi tác nhân này không? Bạn có thể tham gia lại thông qua lời mời mới từ quản lý tác nhân.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "There is no 'agent administrator' role; the role is 'мениджър на агенти', as in the sibling warning.",
+          "suggestion": "Наистина ли искате да напуснете този агент? Ще можете да се присъедините отново чрез нова покана от мениджър на агенти.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the user will be able to add the agent again instead of joining it again; the role is called 'manažér agenta'.",
+          "suggestion": "Naozaj chcete opustiť tohto agenta? Budete sa k nemu môcť opäť pripojiť prostredníctvom novej pozvánky od manažéra agenta.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The role is the agent manager, υπεύθυνος πράκτορα, not an administrator.",
+          "suggestion": "Θέλετε πραγματικά να αποχωρήσετε από αυτόν τον πράκτορα; Θα μπορείτε να συμμετάσχετε ξανά μέσω νέας πρόσκλησης από έναν υπεύθυνο πράκτορα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Garbled: 'želite resno zapustiti', 'se ga boste ponovno pridobili' and 'povabilnice agenta skrbnika' make no sense.",
+          "suggestion": "Ali res želite zapustiti tega agenta? Ponovno se mu boste lahko pridružili z novim povabilom upravljalca agenta.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says 'delete this agent' instead of 'leave', and uses the English 'admin' instead of järjestelmänvalvoja.",
+          "suggestion": "Haluatko todella poistua tästä agentista? Voit liittyä siihen uudelleen agentin järjestelmänvalvojan lähettämän uuden kutsun kautta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Agent admin\" lacks the possessive ending.",
+          "suggestion": "Bu agentdən həqiqətən ayrılmaq istəyirsiniz? Agent admini tərəfindən göndərilən yeni dəvət vasitəsilə yenidən qoşulmaq imkanınız olacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Invitation is 'uzaicinājums' in most strings, not 'aicinājums'.",
+          "suggestion": "Vai tiešām vēlaties pamest šo aģentu? Jūs varēsiet tam atkal pievienoties, saņemot jaunu uzaicinājumu no aģenta administratora.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called \"menaxher agjenti\", not administrator, and the informal address clashes with the formal interface.",
+          "suggestion": "Dëshironi vërtet të largoheni nga ky agjent? Do të mund t'i bashkoheni përsëri me një ftesë të re nga një menaxher agjenti.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ທ່ານຕ້ອງການອອກຈາກຕົວແທນນີ້ແທ້ບໍ? ທ່ານຈະສາມາດເຂົ້າຮ່ວມໄດ້ອີກຄັ້ງຜ່ານການເຊີນໃໝ່ໂດຍຜູ້ດູແລຕົວແທນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

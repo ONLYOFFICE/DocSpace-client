@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+          "suggestion": "Bu bacarıq dəsti silinsin?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -160,7 +169,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dialog button says 'Odstrániť'.",
+          "suggestion": "Odstrániť túto sadu zručností?",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,7 +208,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "An imperative with a question mark is not a Turkish question; the agent dialog says \"silinsin mi?\".",
+          "suggestion": "Bu beceri seti silinsin mi?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

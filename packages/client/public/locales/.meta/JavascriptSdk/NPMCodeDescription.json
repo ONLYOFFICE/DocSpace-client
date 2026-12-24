@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "A placeholder is shown to users as the description of the NPM tab instead of real text.",
+          "suggestion": "Install the SDK as an npm package to use it in your project.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Package\" is translated as \"program\"; the install step says ແພັກເກັດ. / \"Package\" is translated as \"program\"; the install step says ແພັກເກັດ.",
+          "suggestion": "ຄຳອະທິບາຍແພັກເກັດ NPM",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +136,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Three loose nouns in English word order; Dutch needs a preposition and the compound 'npm-pakket'.",
+          "suggestion": "Beschrijving van het npm-pakket",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -203,6 +230,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "A placeholder is shown to users instead of a real description of the NPM tab. / A placeholder is shown to users instead of a real description of the NPM tab.",
+          "suggestion": "Instaloni SDK-në si paketë npm për ta përdorur në projektin tuaj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

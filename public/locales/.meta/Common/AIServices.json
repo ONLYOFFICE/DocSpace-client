@@ -58,13 +58,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+          "suggestion": "AI xidmətləri",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI is 'ИИ' in the interface, and 'услуги на изкуствен интелект' reads as services rendered by an AI. / AI is abbreviated as 'ИИ' in the other labels.",
+          "suggestion": "ИИ услуги",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -124,7 +142,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The rest of the interface writes 'AI', only this label spells out '인공지능'.",
+          "suggestion": "AI 서비스",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -142,7 +169,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound needs a hyphen, as in 'AI-service' and 'AI-services' in the other strings.",
+          "suggestion": "AI-services",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -214,7 +250,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+          "suggestion": "AI hizmetleri",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

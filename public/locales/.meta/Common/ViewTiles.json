@@ -52,7 +52,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "The short view label became the description 'equal-sized squares'.",
+          "suggestion": "مربعات",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -64,7 +73,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Клетки' means cells or cages; the tile view is called 'плочки' in the tour.",
+          "suggestion": "Плочки",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -76,7 +94,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Zellen' means cells; the tile view is 'Kachelansicht' in the interface.",
+          "suggestion": "Kacheln",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -88,19 +115,46 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Iconos' means icons; the tile view is called 'vista de mosaico' elsewhere.",
+          "suggestion": "Mosaico",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Kuvakkeet' means icons; the tile view is called 'ruutunäkymä' in the tour.",
+          "suggestion": "Ruudut",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Carreaux' means ceramic tiles; the view is called 'vue mosaïque' elsewhere in the interface.",
+          "suggestion": "Mosaïque",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -112,7 +166,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Tegole' are roof tiles; the view mode is called 'riquadri' in the files tour.",
+          "suggestion": "Riquadri",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -124,19 +187,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "제목 means 'title'; the button switches to the tile view.",
+          "suggestion": "타일",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The view switch says \"Heading\" instead of \"Tiles\"; the tour calls this view ແບບແຜ່ນ.",
+          "suggestion": "ແຜ່ນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Elementi' means items; the tile view is called 'flīžu skats' in the tour.",
+          "suggestion": "Flīzes",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -148,25 +238,61 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Tytuły' means 'titles'; the option switches to the tile view.",
+          "suggestion": "Kafelki",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Títulos' means 'Titles'; the option switches to the tiled layout.",
+          "suggestion": "Mosaicos",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Azulejos' are ceramic wall tiles; the view option is called 'blocos' in the files tour.",
+          "suggestion": "Blocos",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Cadre' means frames; the tiled view is 'Dale' in Romanian software.",
+          "suggestion": "Dale",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -196,13 +322,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Наслови' means 'titles'; the option switches to the tile view, which FilesTour calls 'плочице'.",
+          "suggestion": "Плочице",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Naslovi' means titles; the option switches to the tile view.",
+          "suggestion": "Pločice",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

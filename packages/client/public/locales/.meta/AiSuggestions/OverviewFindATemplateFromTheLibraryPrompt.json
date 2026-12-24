@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+          "suggestion": "Finden Sie in der Vorlagenbibliothek die passende Vorlage für meine Aufgabe. Fragen Sie, was ich erstellen möchte, klären Sie Zweck und Inhalt, empfehlen Sie dann die geeignetsten Optionen und öffnen Sie die ausgewählte Vorlage im Bereich „Dateien“.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'在文件中打开' reads as 'open inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+          "suggestion": "在模板库中查找适合我任务的模板。请询问我想创建什么，明确用途和内容，然后推荐最合适的选项，并在“文件”部分中打开所选模板。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルで開いて」 does not say so",
+          "suggestion": "テンプレートライブラリで私のタスクに適したテンプレートを探してください。何を作成したいかを尋ね、目的と内容を明確にしたうえで、最も適した候補を提案し、選択したテンプレートを「ファイル」セクションで開いてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'وضّح' tells the assistant to explain the purpose and content; here it must find them out from the user ('استوضح'). / 'وضّح' tells the assistant to explain the purpose and content; here it must find them out from the user ('استوضح').",
+          "suggestion": "ابحث عن القالب المناسب لمهمتي في مكتبة القوالب. اسأل عما أرغب في إنشائه، واستوضح الهدف والمحتوى، ثم اقترح الخيارات الأنسب وافتح القالب المحدد في الملفات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model instead of the settled term.",
+          "suggestion": "සැකිලි පුස්තකාලයෙන් මගේ කාර්යයට සුදුසු සැකිල්ල සොයන්න. මට සෑදීමට අවශ්‍ය කුමක්ද යන්න අසා, අරමුණ සහ අන්තර්ගතය පැහැදිලි කර, පසුව වඩාත් සුදුසු විකල්ප නිර්දේශ කර තෝරාගත් සැකිල්ල ගොනු තුළ විවෘත කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

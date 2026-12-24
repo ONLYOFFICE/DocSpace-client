@@ -64,7 +64,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "'Single Sign-On' is left in English while the section is called 'Inicio de sesión único'.",
+          "suggestion": "Configure los ajustes del proveedor de servicios y añada certificados del proveedor de servicios para el inicio de sesión único.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Single Sign-On' is the clumsy 'Միակ Մուտք սիստեմ' and 'certificates' the Russian loan 'սերտիֆիկատներ' instead of 'վկայականներ'.",
+          "suggestion": "Կարգավորեք Ծառայությունների մատակարարի պարամետրերը և ավելացրեք Ծառայությունների մատակարարի վկայականներ Միասնական մուտքի (SSO) համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,25 +130,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'vienreizēja pierakstīšanās' means signing in one time; the feature is 'vienotā pierakstīšanās'.",
+          "suggestion": "Konfigurējiet pakalpojumu sniedzēja iestatījumus un pievienojiet pakalpojumu sniedzēja sertifikātus vienotajai pierakstīšanai.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compounds need hyphens.",
+          "suggestion": "Configureer Service Provider-instellingen en voeg Service Provider-certificaten toe voor Single Sign-On.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+          "suggestion": "Skonfiguruj ustawienia usługodawcy i dodaj jego certyfikaty dla logowania jednokrotnego.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"iniciar sessão\" instead of \"login\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Configure as definições do fornecedor de serviços e adicione certificados do fornecedor de serviços para início de sessão único.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +220,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Certificates are 'certifikati' on the whole page but 'potrdila' here.",
+          "suggestion": "Konfigurirajte nastavitve ponudnika storitev in dodajte certifikate ponudnika storitev za enotno prijavo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

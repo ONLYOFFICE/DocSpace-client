@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload is رفع in the interface, and 'other backup files' reads as 'the other backup files'.",
+          "suggestion": "لم يتم العثور على مستخدمين. حاول مرة أخرى أو ارفع ملفات نسخ احتياطي أخرى.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -76,13 +85,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is translated with the word used for Download.",
+          "suggestion": "Aucun utilisateur n’a été trouvé. Réessayez ou téléversez d’autres fichiers de sauvegarde.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ոչ մի օգտատեր չի գտնվել: Կրկին փորձեք կամ վերբեռնեք այլ պահուստային ֆայլեր:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+          "suggestion": "ユーザーが見つかりません。再試行するか、他のバックアップファイルをアップロードしてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'back-upbestanden' is one word.",
+          "suggestion": "Geen gebruikers gevonden. Probeer het opnieuw of upload andere back-upbestanden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Utilizadores não encontrados. Tente novamente ou carregue outros ficheiros de backup.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letter instead of the Romanian comma-below letter.",
+          "suggestion": "Nu s-au găsit utilizatori. Încercați din nou sau încărcați alte fișiere de rezervă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'резервне датотеке' reads as spare files; backup is 'резервна копија'.",
+          "suggestion": "Нема пронађених корисника. Покушајте поново или отпремите друге датотеке резервних копија.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'rezervne datoteke' are spare files; backup is 'rezervna kopija'.",
+          "suggestion": "Nema pronađenih korisnika. Pokušajte ponovo ili otpremite druge datoteke rezervne kopije.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,13 +271,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+          "suggestion": "Користувачів не знайдено. Спробуйте ще раз або завантажте інші файли резервної копії.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Không tìm thấy người dùng. Hãy thử lại hoặc tải các tệp sao lưu khác lên.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

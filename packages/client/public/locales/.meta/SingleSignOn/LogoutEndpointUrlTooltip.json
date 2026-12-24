@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Single logout became 'individual logout'; its pair single sign-on is الموحد.",
+          "suggestion": "عنوان URL المستخدم لتسجيل الخروج الموحد من جانب مزود الخدمة",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"birdəfəlik çıxış\" means a one-time exit; the sibling tooltip says \"tək çıxış\" for single logout.",
+          "suggestion": "Xidmət provayderi tərəfində tək çıxış üçün istifadə edilən URL",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Jednorázové odhlášení' is a one-time logout; single logout is 'jednotné odhlášení', as in the field label.",
+          "suggestion": "Adresa URL použitá pro jednotné odhlášení na straně poskytovatele služeb",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Single logout is 'ενιαία αποσύνδεση' in the label of this field, here it is 'ενιαία έξοδο'.",
+          "suggestion": "Η διεύθυνση URL που χρησιμοποιείται για την ενιαία αποσύνδεση από την πλευρά του παρόχου υπηρεσιών",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says single sign-on instead of single logout.",
+          "suggestion": "Kertauloskirjautumisessa käytetty URL-osoite palveluntarjoajan puolella",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'single logout' is translated as 'separate logout', the opposite of a common logout from all services.",
+          "suggestion": "URL-ն, որն օգտագործվում է Ծառայությունների մատակարարի կողմում միասնական ելքի համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +148,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Service provider is 「サービスプロバイダ」 on this page, not 「サービス提供者」",
+          "suggestion": "サービスプロバイダ側でシングルログアウトに使用するURL",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,19 +169,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Single logout\" reads as \"logout of a single system\"; the field label says ແບບຄັ້ງດຽວ",
+          "suggestion": "URL ທີ່ໃຊ້ສຳລັບການອອກຈາກລະບົບແບບຄັ້ງດຽວໃນຝ່າຍຜູ້ໃຫ້ບໍລິການ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'atteikšanās' reads as refusal; log out is 'izrakstīšanās'.",
+          "suggestion": "Vietrādis URL, ko izmanto vienotajai izrakstīšanai pakalpojuma sniedzēja pusē",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'eenmalige afmelding' means logging out one time only, and the Service provider is not translated in the labels.",
+          "suggestion": "De URL die wordt gebruikt voor single logout aan de kant van de Service provider",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,7 +244,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service provider is named differently, 'logout' is misspelled and English is left in brackets.",
+          "suggestion": "සේවා ප්‍රතිපාදකයාගේ පාර්ශ්වයේ තනි නික්මීම සඳහා භාවිතා කරන URL එක",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,19 +265,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Single logout is 'enotna odjava' in the field label but 'enkratna odjava' (one-time) here.",
+          "suggestion": "URL, uporabljen za enotno odjavo na strani ponudnika storitev",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'једнострано одјављивање' means unilateral logout; single logout is 'јединствено одјављивање'.",
+          "suggestion": "URL који се користи за јединствено одјављивање на страни пружаоца услуга",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'jednostrano' means unilateral; single logout is 'jedinstveno odjavljivanje'.",
+          "suggestion": "URL koji se koristi za jedinstveno odjavljivanje na strani pružaoca usluga",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,7 +316,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+          "suggestion": "URL-адреса, яка використовується для єдиного виходу на стороні постачальника послуг",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

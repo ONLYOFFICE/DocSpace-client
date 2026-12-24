@@ -94,7 +94,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Decrypted is վերծանված in the interface, not ապակոդավորված. / 'decrypt' is the settled 'վերծանել'; this string says 'ապակոդավորել'.",
+          "suggestion": "Եթե կոդավորված ֆայլերը տեղափոխեք կամ պատճենեք այս կոդավորված սենյակից դուրս, դրանք կպահվեն վերծանված տեսքով:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -214,7 +223,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Nếu bạn di chuyển hoặc sao chép tệp được mã hoá ra ngoài phòng mã hoá này, chúng sẽ được lưu ở dạng đã giải mã.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

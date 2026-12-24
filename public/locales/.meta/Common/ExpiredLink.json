@@ -94,7 +94,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "Link scaduto",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -142,7 +151,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Everywhere else an expired link is 'expirado' or 'expirou', not 'vencido'.",
+          "suggestion": "Link expirado",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -172,7 +190,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Iztečena\" is not used for links; the other strings say that a link \"je potekla\".",
+          "suggestion": "Potekla povezava",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

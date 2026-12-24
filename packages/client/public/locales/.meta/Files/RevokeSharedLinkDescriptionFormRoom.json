@@ -22,25 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'regenerated' is written without a hyphen.",
+          "suggestion": "Links to all forms in the space will be regenerated. Previous links to space forms and embedded forms will become unavailable.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Forms are translated as files and documents; the string is about the forms of a form space.",
+          "suggestion": "سيتم إعادة إنشاء الروابط إلى جميع النماذج في المساحة. وستصبح الروابط السابقة إلى نماذج المساحة والنماذج المضمنة غير متاحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"əlavə olunmuş\" means added or attached; embedded is \"yerləşdirilmiş\", and the first noun lacks its dative.",
+          "suggestion": "Sahədəki bütün formalara keçidlər yenidən yaradılacaq. Sahə formalarına və yerləşdirilmiş formalara əvvəlki keçidlər əlçatan olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Формуляри за пространства' means forms for spaces; the text is about the forms in this space.",
+          "suggestion": "Линковете към всички формуляри в пространството ще бъдат генерирани отново. Предишните линкове към формулярите в пространството и вградените формуляри ще станат недостъпни.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -88,7 +124,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is 'link', not 'collegamento'. / A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "I link a tutti i moduli dello spazio verranno rigenerati. I link precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,13 +151,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"All forms\" is translated as \"all formats\". / \"All forms\" is translated as \"all formats\".",
+          "suggestion": "ລິ້ງໄປຫາແບບຟອມທັງໝົດໃນສະເປສຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາແບບຟອມຂອງສະເປສ ແລະ ແບບຟອມທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural 'telpu veidlapām' speaks of forms of several spaces; only this space is meant.",
+          "suggestion": "Saites uz visām telpā esošajām veidlapām tiks ģenerētas no jauna. Iepriekšējās saites uz telpas veidlapām un iegultajām veidlapām vairs nebūs pieejamas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Link is translated as 'connection' and form uses another word than the settled term.",
+          "suggestion": "අවකාශයේ සියලුම පෝරම සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. අවකාශයේ පෝරම සහ කාවැද්දූ පෝරම සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -203,6 +275,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says links to all \"formats\" instead of forms.",
+          "suggestion": "Lidhjet me të gjithë formularët në hapësirë do të rigjenerohen. Lidhjet e mëparshme me formularët e hapësirës dhe formularët e integruar do të bëhen të padisponueshme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -27,6 +27,171 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」, and 「宛先」 is an addressee of mail, not the folder where uploads are stored",
+          "suggestion": "保存先フォルダID",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'թղթապանակ', here it is 'պանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Նպատակային թղթապանակի ID",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'папки' is not a Serbian case form, and folder is 'фолдер'.",
+          "suggestion": "ID одредишног фолдера",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'ID of the folder's purpose' instead of the ID of the destination folder.",
+          "suggestion": "Ідентифікатор папки призначення",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong gender and case: folder is masculine and must be in the genitive singular.",
+          "suggestion": "ID odredišnog foldera",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English noun stacking; the relation between the ID and the folder is lost.",
+          "suggestion": "ID van de bestemmingsmap",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Προοριστικό ID Φακέλου is not Greek and attaches 'destination' to the ID; other labels use Αναγνωριστικό.",
+          "suggestion": "Αναγνωριστικό φακέλου προορισμού",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Folder is translated as 'polica' (shelf) instead of 'mapa'.",
+          "suggestion": "ID ciljne mape",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo: 'Kohakansion' instead of 'Kohdekansion'.",
+          "suggestion": "Kohdekansion tunniste",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The nouns are strung together without the genitive and possessive endings.",
+          "suggestion": "Təyinat qovluğunun ID-si",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The destination folder is 'mērķa mape' elsewhere; 'destinācija' is a calque.",
+          "suggestion": "Mērķa mapes ID",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -24,6 +24,141 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Спросите меня о ... подтверждении' means asking about a confirmation instead of requesting it.",
+          "suggestion": "Предложите понятную структуру папок для текущей комнаты и покажите план перемещения до внесения изменений. Если эта информация не указана, спросите меня о предпочтительных правилах группировки и запросите подтверждение, прежде чем что-либо перемещать.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+          "suggestion": "Proponga una estructura de carpetas clara para la sala actual y muestre el plan de movimientos antes de aplicar los cambios. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y pídame confirmación antes de mover nada.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+          "suggestion": "Propuneți o structură clară de foldere pentru sala curentă și arătați planul de mutare înainte de a aplica modificările. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez regulile de grupare preferate și să confirm înainte de a muta ceva.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, 'folder' is not the settled 'թղթապանակ', and 'clear' is attached to the folders instead of the structure. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Առաջարկեք թղթապանակների հստակ կառուցվածք ընթացիկ սենյակի համար և ցույց տվեք տեղափոխման ծրագիրը մինչև փոփոխությունները կիրառելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ խմբավորման նախընտրելի կանոնների և տեղափոխելուց առաջ հաստատման մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before moving anything.",
+          "suggestion": "Geçerli oda için anlaşılır bir klasör yapısı önerin ve değişiklikleri uygulamadan önce taşıma planını gösterin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını bana sorun ve herhangi bir şeyi taşımadan önce onayımı alın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'. / 'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+          "suggestion": "اقترح هيكل مجلدات واضحًا للغرفة الحالية واعرض خطة النقل قبل تطبيق التغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τους...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Προτείνετε μια σαφή δομή φακέλων για το τρέχον δωμάτιο και δείξτε το σχέδιο μετακίνησης πριν εφαρμόσετε τις αλλαγές. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τους προτιμώμενους κανόνες ομαδοποίησης και επιβεβαίωση πριν από κάθε μετακίνηση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The prompt tells the assistant to get confirmation before moving; the translation says to ask whether I want confirmation at all.",
+          "suggestion": "Cari otaq üçün aydın qovluq strukturu təklif edin və dəyişiklikləri tətbiq etməzdən əvvəl köçürmə planını göstərin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını məndən soruşun və köçürmədən əvvəl təsdiqimi alın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Propozoni një strukturë të qartë dosjeve për dhomën aktuale dhe tregoni planin e zhvendosjes përpara se të zbatoni ndryshimet. Nëse ky informacion nuk është dhënë, më pyetni për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

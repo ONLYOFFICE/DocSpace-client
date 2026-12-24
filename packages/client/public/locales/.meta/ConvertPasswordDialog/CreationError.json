@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Luonti virhe' must be one compound word.",
+          "suggestion": "Tiedoston luontivirhe. Annettiin väärä salasana.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,13 +97,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "E followed by an apostrophe is used instead of the accented capital È.",
+          "suggestion": "Errore durante la creazione del file. È stata inserita la password errata.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The second sentence has no final period although the first one has.",
+          "suggestion": "ファイル作成エラー。誤ったパスワードが入力されました。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -130,7 +157,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The second sentence is cut off and says 'You entered the word' instead of telling that the password was wrong.",
+          "suggestion": "Erro na criação do ficheiro. Foi introduzida uma palavra-passe errada.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -172,13 +208,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Креација' is a creation in fashion or art, not the act of creating a file, and the second sentence copies English word order.",
+          "suggestion": "Грешка при креирању датотеке. Унета је погрешна лозинка.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Kreacija' means a design creation, not the act of creating a file.",
+          "suggestion": "Greška pri kreiranju datoteke. Uneta je pogrešna lozinka.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +250,46 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Lỗi tạo tệp. Đã nhập sai mật khẩu.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The second sentence has no final full stop although the first one has.",
+          "suggestion": "文件创建错误。输入的密码不正确。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A stray quotation mark is left at the end.",
+          "suggestion": "Gabim në krijimin e skedarit. Është futur fjalëkalim i gabuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

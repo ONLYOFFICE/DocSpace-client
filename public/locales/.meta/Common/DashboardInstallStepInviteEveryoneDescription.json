@@ -82,7 +82,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for form is ձև, not ձևաթուղթ. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ձեր աշխատանքային տարածքի բոլոր անդամները կկարողանան լրացնել ձևեր",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {

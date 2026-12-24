@@ -22,31 +22,76 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is called 'Desktop Editors' everywhere else, including the description under this option.",
+          "suggestion": "Sync with Desktop Editors settings",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product Desktop Editors is written in English in the other strings; here it became 'desktop editor'.",
+          "suggestion": "المزامنة مع إعدادات Desktop Editors",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is \"Masaüstü Redaktorlar\" in plural elsewhere, and settings are \"parametrlər\". / \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "Masaüstü Redaktorların parametrləri ilə sinxronizasiya edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product stays in English here, but the description under this option and the download links call it 'настолни редактори'.",
+          "suggestion": "Синхронизирай с настройките на настолните редактори",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product name Desktop Editors stays in English elsewhere, and the option needs a verb.",
+          "suggestion": "Synchronizovat s nastavením Desktop Editors",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,13 +103,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Ungrammatical phrase ('του εφαρμογής'), and the product Desktop Editors keeps its English name in the download links. / The phrase is ungrammatical ('του εφαρμογής επιτραπέζιου επεξεργαστή').",
+          "suggestion": "Συγχρονισμός με τις ρυθμίσεις των Desktop Editors",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is 'editores de escritorio' in the description under this option and elsewhere, but singular here.",
+          "suggestion": "Sincronizar con la configuración de los editores de escritorio",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,13 +145,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Desktop Editor settings' reads as settings of a desktop's editor, and the product is called 'Desktop Editors' in the other strings.",
+          "suggestion": "Համաժամեցնել Desktop Editors-ի կարգավորումների հետ",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'Desktop Editors' in the download strings; 'Editor Desktop' is a different spelling of its name.",
+          "suggestion": "Sincronizza con le impostazioni di Desktop Editors",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +181,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product name Desktop Editors stays in English elsewhere, and '데스크탑' is a non-standard spelling.",
+          "suggestion": "Desktop Editors 설정과 동기화",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,19 +208,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The product name Desktop Editors is garbled and the compound is split.",
+          "suggestion": "Synchroniseren met de instellingen van Desktop Editors",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product name Desktop Editors is kept in English in the rest of the interface, but here it is translated as an editor for desktop computers.",
+          "suggestion": "Zsynchronizuj z ustawieniami Desktop Editors",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "Sincronizar com as definições do editor de desktop",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,13 +271,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is spelled differently from the rest of the interface and the word for sync is misspelled.",
+          "suggestion": "වැඩතල සංස්කාරකයේ සැකසුම් සමඟ සමමුහුර්ත කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product name Desktop Editors is translated and in the singular, while it is kept elsewhere.",
+          "suggestion": "Synchronizácia s nastaveniami Desktop Editors",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -196,7 +331,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product name Desktop Editors is translated here but kept in the description right under this option.",
+          "suggestion": "Đồng bộ hóa với cài đặt Desktop Editors",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -208,7 +352,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The app is \"Redaktuesit e Desktopit\" in the description under this option and elsewhere.",
+          "suggestion": "Sinkronizoni me cilësimet e Redaktuesve të Desktopit",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

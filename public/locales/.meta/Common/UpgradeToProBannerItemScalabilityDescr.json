@@ -76,13 +76,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Mukava muokata ja tehdä yhteistyötä asiakirjoilla' is a fragment that translates 'comfortably' as 'nice to'.",
+          "suggestion": "Muokkaa asiakirjoja ja tee yhteistyötä vaivattomasti tiimin koosta riippumatta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The accent is missing in 'Éditez', while other strings write 'Édition' and 'Éditeurs'.",
+          "suggestion": "Éditez et coéditez vos documents confortablement, quelle que soit la taille de votre équipe.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -101,6 +119,14 @@
           "suggestion": "",
           "checked_at": "2026-04-12T13:13:09.165Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Modifica' and 'collabora' cannot share the complement 'sui documenti', and the text is wrapped in stray invisible marks (U+200E).",
+          "suggestion": "Modifica i documenti e collabora comodamente, indipendentemente dalle dimensioni del tuo team.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -126,7 +152,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Rediģējiet' has no object and 'sadarbojieties ar dokumentiem' means collaborating with the documents.",
+          "suggestion": "Ērti rediģējiet dokumentus un sadarbojieties to izstrādē neatkarīgi no savas komandas lieluma.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -138,13 +173,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Edytuj' cannot share the object 'nad dokumentami' with 'współpracuj'.",
+          "suggestion": "Wygodnie edytuj dokumenty i współpracuj nad nimi niezależnie od wielkości Twojego zespołu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'colabore documentos' lacks the preposition 'em'.",
+          "suggestion": "Edite documentos e colabore neles confortavelmente, independentemente do tamanho da sua equipa.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -216,7 +269,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'可以易于编辑和协作文档' is ungrammatical: '易于' cannot follow '可以' and '协作' takes no object.",
+          "suggestion": "无论团队规模大小，都可以轻松编辑文档并进行协作。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

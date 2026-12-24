@@ -40,13 +40,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "Says the space supports PDF files, while it can only contain PDF forms. / Says the space supports PDF files, while it can only contain PDF forms.",
+          "suggestion": "لا يمكن حفظ ملف النسخة الاحتياطية في مساحة تعبئة النماذج، لأن هذا النوع من المساحات يمكن أن يحتوي على نماذج PDF فقط.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Ehtiyat faylı\" lacks the accusative ending required by \"saxlamaq\".",
+          "suggestion": "Ehtiyat nüsxə faylını Forma Doldurma sahəsində saxlamaq mümkün deyil, çünki bu sahə növü yalnız PDF formalarını ehtiva edə bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,19 +82,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The space type is named 'Space zum Formularausfüllen' in the interface.",
+          "suggestion": "Die Sicherungsdatei kann nicht im Space zum Formularausfüllen gespeichert werden, da dieser Space-Typ nur PDF-Formulare enthalten kann.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The backup file is αρχείο αντιγράφου ασφαλείας elsewhere.",
+          "suggestion": "Το αρχείο αντιγράφου ασφαλείας δεν μπορεί να αποθηκευτεί στον χώρο Συμπλήρωσης Φορμών, καθώς αυτός ο τύπος χώρου μπορεί να περιέχει μόνο φόρμες PDF.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup file is 'archivo de respaldo' here and 'archivo de copia de seguridad' elsewhere.",
+          "suggestion": "El archivo de copia de seguridad no se puede guardar en el espacio para rellenar formularios, ya que este tipo de espacio solo puede contener formularios en formato PDF.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -89,6 +134,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:06.825Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing, and the space type is 'lomakkeiden täyttötila' in its title.",
+          "suggestion": "Varmuuskopiotiedostoa ei voi tallentaa lomakkeiden täyttötilaan, koska tämä tilatyyppi voi sisältää vain PDF-lomakkeita.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -102,7 +155,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Պահուստային ֆայլը հնարավոր չէ պահպանել «Ձևերի լրացման» տարածքում, քանի որ այս տարածքի տիպը կարող է պարունակել միայն PDF ձևեր։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -126,19 +188,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ໄຟລ໌ສຳຮອງຂໍ້ມູນບໍ່ສາມາດບັນທຶກໄວ້ໃນສະເປສຕື່ມແບບຟອມໄດ້ ເນື່ອງຈາກສະເປສປະເພດນີ້ສາມາດບັນຈຸໄດ້ພຽງແຕ່ແບບຟອມ PDF ເທົ່ານັ້ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The backup file is 'dublējuma fails' in the interface.",
+          "suggestion": "Dublējuma failu nevar saglabāt veidlapu aizpildīšanas telpā, jo šāda veida telpā var būt tikai PDF veidlapas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound needs a hyphen: 'PDF-formulieren'.",
+          "suggestion": "Het back-upbestand kan niet worden opgeslagen in de Ruimte voor het invullen van formulieren, omdat dit ruimtetype alleen PDF-formulieren kan bevatten.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -150,7 +239,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"backup\" instead of \"cópia de segurança\"; this string uses the other word.",
+          "suggestion": "O ficheiro de backup não pode ser guardado no espaço Preenchimento de formulários, uma vez que este tipo de espaço só pode conter formulários PDF.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -174,13 +272,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup file is called 'copy file' and form uses another word than the settled term.",
+          "suggestion": "මෙම අවකාශ වර්ගයට PDF පෝරම පමණක් අඩංගු විය හැකි බැවින් උපස්ථ ගොනුව පෝරම පිරවීමේ අවකාශයට සුරැකිය නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The space is called 'priestor na vypĺňanie formulárov' in its title and most strings.",
+          "suggestion": "Záložný súbor nie je možné uložiť do priestoru na vypĺňanie formulárov, pretože tento typ priestoru môže obsahovať len PDF formuláre.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -192,13 +308,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'формулар'.",
+          "suggestion": "Резервна копија не може бити сачувана у простору за попуњавање образаца, јер ова врста простора може садржати само PDF обрасце.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not formular.",
+          "suggestion": "Rezervna kopija ne može biti sačuvana u prostoru za popunjavanje obrazaca, jer ova vrsta prostora može sadržati samo PDF obrasce.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -216,13 +350,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Không thể lưu tệp sao lưu vào không gian Điền Biểu Mẫu vì loại không gian này chỉ có thể chứa các biểu mẫu PDF.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The space accepts only PDF forms, but the translation says any PDF files.",
+          "suggestion": "无法将备份文件保存到表单填写空间，因为此空间类型只能包含 PDF 表单。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -235,6 +387,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:08.742Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The full stop at the end of the sentence is missing.",
+          "suggestion": "Skedari rezervë nuk mund të ruhet në hapësirën e plotësimit të formularit pasi ky lloj hapësire mund të përmbajë vetëm formularë PDF.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

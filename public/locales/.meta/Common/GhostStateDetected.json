@@ -76,7 +76,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Tämän laitteen salausavaimesi' mixes two owners; it is the user's key on this device.",
+          "suggestion": "Tällä laitteella oleva salausavaimesi ei pysty avaamaan joitakin tiedostoja. Muut jäsenet ovat saattaneet vaihtaa avaimiaan tai avaimesi ei ehkä ole synkronoitu. <0>Avaa salausasetukset</0> vahvistaaksesi avaimen uudelleen tai nollataksesi sen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -160,7 +169,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Device is 'උපකරණය' instead of 'උපාංගය' and settings are 'සැකසීම්' instead of 'සැකසුම්'.",
+          "suggestion": "මෙම උපාංගයේ ඔබගේ සංකේතාංකන යතුරට සමහර ගොනු විවෘත කළ නොහැක. අනෙකුත් සාමාජිකයන් ඔවුන්ගේ යතුරු වෙනස් කර ඇති විය හැකිය, නැතිනම් ඔබගේ යතුර සමමුහුර්ත නොවී ඇති විය හැකිය. නැවත සත්‍යාපනය කිරීමට හෝ නැවත සැකසීමට <0>සංකේතාංකන සැකසුම් විවෘත කරන්න</0>.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +208,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Vaš ključ za šifrovanje na ovom uređaju ne može da otvori neke datoteke. Ostali članovi možda su promenili svoje ključeve ili vaš ključ možda nije sinhronizovan. <0>Otvorite podešavanja šifrovanja</0> radi ponovne verifikacije ili resetovanja.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +235,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Khoá mã hoá của bạn trên thiết bị này không thể mở một số tệp. Các thành viên khác có thể đã thay đổi khoá của họ, hoặc khoá của bạn có thể không đồng bộ. <0>Mở cài đặt mã hoá</0> để xác minh lại hoặc đặt lại.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

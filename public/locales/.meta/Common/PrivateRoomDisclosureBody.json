@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb and the adjective do not agree with the feminine مساحة العمل.",
+          "suggestion": "يتم تنفيذ التشفير بالكامل في متصفحك، لذا لا يمكن قراءة الملفات إلا للأشخاص الذين تدعوهم. أنت تعتمد على الشيفرة التي تقدمها مساحة العمل الخاصة بك — اقفل جلستك عندما لا تستخدمها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,13 +49,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Вашият работното пространство' has wrong gender and a double article, and encryption is 'шифроване' instead of 'криптиране'.",
+          "suggestion": "Криптирането се извършва изцяло във вашия браузър, така че файловете могат да се четат само от хората, които поканите. Вие се доверявате на кода, който предоставя вашето работно пространство — заключвайте сесията си, когато не я използвате.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken case in 'váš pracovního prostoru'.",
+          "suggestion": "Šifrování probíhá zcela ve vašem prohlížeči, takže soubory mohou číst pouze lidé, které pozvete. Spoléháte na kód, který poskytuje váš pracovní prostor — když relaci nepoužíváte, uzamkněte ji.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'το χώρου εργασίας σας' has the wrong article and case; the subject must be 'ο χώρος εργασίας σας'.",
+          "suggestion": "Η κρυπτογράφηση εκτελείται εξ ολοκλήρου στο πρόγραμμα περιήγησής σας, επομένως τα αρχεία μπορούν να διαβαστούν μόνο από τα άτομα που προσκαλείτε. Βασίζεστε στον κώδικα που παρέχει ο χώρος εργασίας σας — κλειδώστε τη συνεδρία σας όταν δεν τη χρησιμοποιείτε.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "'Työtilan portaalisi' (your portal of the workspace) names the same thing twice.",
+          "suggestion": "Salaus suoritetaan kokonaan selaimessasi, joten tiedostoja voivat lukea vain kutsumasi henkilöt. Luotat koodiin, jonka työtilasi tarjoaa — lukitse istuntosi, kun et käytä sitä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'your workspace' is in the genitive, so the clause is broken; encryption and session also differ from the settled terms. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Կոդավորումն ամբողջությամբ կատարվում է ձեր դիտարկիչում, ուստի ֆայլերը կարող են կարդալ միայն ձեր հրավիրած մարդիկ։ Դուք վստահում եք այն կոդին, որը տրամադրում է ձեր աշխատանքային տարածքը, ուստի կողպեք ձեր սեսիան, երբ այն չեք օգտագործում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,25 +148,61 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Stray spaces around 「ワークスペース」, and browser is spelled 「ブラウザ」 in the interface / Browser is mostly spelled 「ブラウザ」",
+          "suggestion": "暗号化はすべてお使いのブラウザ内で実行されるため、ファイルを読めるのは招待した相手だけです。お使いのワークスペースが配信するコードを信頼することになります。使用していないときはセッションをロックしてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject particle is missing in '워크스페이스 제공하는'.",
+          "suggestion": "암호화는 전적으로 브라우저에서 실행되므로 초대한 사람만 파일을 읽을 수 있습니다. 워크스페이스가 제공하는 코드를 신뢰하게 됩니다. 사용하지 않을 때는 세션을 잠그세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Code\" is ລະຫັດ, the word used for passwords, so the sentence speaks of a passcode the workspace gives; \"browser\" is not the settled ຕົວທ່ອງເວັບ",
+          "suggestion": "ການເຂົ້າລະຫັດເຮັດວຽກທັງໝົດໃນຕົວທ່ອງເວັບຂອງທ່ານ ດັ່ງນັ້ນມີພຽງຄົນທີ່ທ່ານເຊີນເທົ່ານັ້ນທີ່ສາມາດອ່ານໄຟລ໌ໄດ້. ທ່ານຕ້ອງໄວ້ວາງໃຈໂຄດໂປຣແກຣມທີ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານສົ່ງມາ — ລັອກເຊດຊັນຂອງທ່ານເມື່ອບໍ່ໄດ້ໃຊ້ງານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Jūsu darbvietas' is plural or genitive and does not agree with 'nodrošina'; there is one workspace.",
+          "suggestion": "Šifrēšana pilnībā darbojas jūsu pārlūkprogrammā, tāpēc failus var lasīt tikai jūsu uzaicinātie cilvēki. Jūs paļaujaties uz kodu, ko nodrošina jūsu darbvieta — bloķējiet savu sesiju, kad to neizmantojat.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +214,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Przez Twój przestrzeni roboczej' has the wrong gender and case.",
+          "suggestion": "Szyfrowanie odbywa się w całości w przeglądarce, więc pliki mogą odczytać tylko zaproszone przez Ciebie osoby. Polegasz na kodzie dostarczanym przez Twoją przestrzeń roboczą — blokuj sesję, gdy z niej nie korzystasz.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,61 +241,151 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'de spațiului de lucru' has a wrong case, and 'Aveți încredere' states trust instead of dependence.",
+          "suggestion": "Criptarea rulează integral în browserul dvs., astfel încât fișierele pot fi citite doar de persoanele pe care le invitați. Vă bazați pe codul oferit de spațiul de lucru — blocați-vă sesiunea când nu o utilizați.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The subordinate clause is not closed with a comma before the dash, and 'доверяете коду' loses the sense of relying on it.",
+          "suggestion": "Шифрование выполняется полностью в вашем браузере, поэтому файлы могут читать только приглашенные вами люди. Вы полагаетесь на код, который передает ваше рабочее пространство, — блокируйте сессию, когда не пользуетесь ею.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'The code your workspace serves' has the workspace in the genitive, so the clause has no subject; encryption is also not the settled term.",
+          "suggestion": "සංකේතාංකනය සම්පූර්ණයෙන්ම ඔබගේ බ්‍රවුසරයේ ක්‍රියාත්මක වන බැවින්, ඔබ ආරාධනා කරන පුද්ගලයින්ට පමණක් ගොනු කියවිය හැක. ඔබ විශ්වාසය තබන්නේ ඔබගේ වැඩ අවකාශය සපයන කේතය මතයි — භාවිතා නොකරන විට ඔබගේ සැසිය අගුළු දමන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'váš pracovného priestoru' mixes the nominative and the genitive.",
+          "suggestion": "Šifrovanie prebieha úplne vo vašom prehliadači, takže súbory môžu čítať iba ľudia, ktorých pozvete. Spoliehate sa na kód, ktorý poskytuje váš pracovný priestor — keď reláciu nepoužívate, uzamknite ju.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Vaš delovnega prostora' is in the wrong case; the subject must be 'vaš delovni prostor'.",
+          "suggestion": "Šifriranje poteka v celoti v vašem brskalniku, zato lahko datoteke berejo samo osebe, ki jih povabite. Zanašate se na kodo, ki jo ponuja vaš delovni prostor — sejo zaklenite, ko je ne uporabljate.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"hapësirës së punës juaj\" is in the wrong case, and the statement \"you rely on\" became the command \"rely on\".",
+          "suggestion": "Enkriptimi ekzekutohet tërësisht në shfletuesin tuaj, kështu që skedarët mund t'i lexojnë vetëm personat që ftoni. Ju mbështeteni te kodi që ofron hapësira juaj e punës — bllokojeni sesionin kur nuk e përdorni.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case 'ваш радног простора', and file is 'датотека'.",
+          "suggestion": "Шифровање се у потпуности извршава у вашем прегледачу, па датотеке могу да читају само особе које позовете. Ослањате се на код који испоручује ваш радни простор — закључајте сесију када је не користите.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case in 'vaš radnog prostora'; files are also 'datoteke'. / Wrong case in vaš radnog prostora, and fajl is used instead of datoteka.",
+          "suggestion": "Šifrovanje se u potpunosti izvršava u vašem pregledaču, pa datoteke mogu da čitaju samo osobe koje pozovete. Oslanjate se na kod koji isporučuje vaš radni prostor — zaključajte sesiju kada je ne koristite.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The second sentence starts with a lowercase letter and loses 'your'.",
+          "suggestion": "Şifreleme tamamen tarayıcınızda çalışır, bu nedenle dosyaları yalnızca davet ettiğiniz kişiler okuyabilir. Çalışma alanınızın sunduğu koda güvenirsiniz — kullanmadığınızda oturumunuzu kilitleyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"ваш робочого простору\" mixes cases; the subject must be in the nominative.",
+          "suggestion": "Шифрування виконується повністю у вашому браузері, тому файли можуть читати лише запрошені вами люди. Ви довіряєте коду, який надає ваш робочий простір — блокуйте сеанс, коли не користуєтеся ним.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +397,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Stray spaces surround 工作区, and 您信任您的…代码 does not convey that security relies on that code.",
+          "suggestion": "加密完全在您的浏览器中运行，因此只有您邀请的人才能读取文件。加密的安全性依赖于您的工作区所提供的代码 — 不使用时请锁定会话。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

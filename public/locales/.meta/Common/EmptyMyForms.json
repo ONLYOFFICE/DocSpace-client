@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is 'ارفع'; 'حمّل' reads as download.",
+          "suggestion": "ليس لديك أي نماذج بعد. أنشئ نموذجًا أو ارفعه للبدء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Hələ heç bir formanız yoxdur. Başlamaq üçün bir forma yaradın və ya yükləyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A form is \"формуляр\"; \"качвайте\" also mixes the verb aspect with \"създайте\", and \"yet\" is lost. / Form is 'формуляр' in the interface, and the imperfective 'качвайте' does not match 'създайте'.",
+          "suggestion": "Все още нямате формуляри. Създайте или качете формуляр, за да започнете.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,13 +85,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form is φόρμα elsewhere, not έντυπο.",
+          "suggestion": "Δεν έχετε ακόμη καμία φόρμα. Δημιουργήστε ή μεταφορτώστε μια φόρμα για να ξεκινήσετε.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses the informal 'tú' form while the interface addresses the user formally.",
+          "suggestion": "Aún no tiene formularios. Cree o cargue un formulario para empezar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,13 +121,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is translated with the word used for Download.",
+          "suggestion": "Vous n'avez pas encore de formulaires. Créez ou téléversez un formulaire pour commencer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Դուք դեռ ձեր ձևաթղթեր չունեք\" is ungrammatical, and form is ձև. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Դուք դեռ ձևեր չունեք։ Սկսելու համար ստեղծեք կամ վերբեռնեք ձև։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +175,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa', and 'vēl navietojuši formu' is not a readable phrase.",
+          "suggestion": "Jums vēl nav nevienas veidlapas. Izveidojiet vai augšupielādējiet veidlapu, lai sāktu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +196,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Upload' is 'przesłać' in running text; 'załadować' means load.",
+          "suggestion": "Nie masz jeszcze żadnych formularzy. Utwórz lub prześlij formularz, aby zacząć.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Brazilian 'Você' as subject; the European Portuguese interface addresses the user without the pronoun.",
+          "suggestion": "Ainda não tem formulários. Crie ou carregue um formulário para começar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +250,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Aby ste sa mohli začať' has a wrong reflexive 'sa'.",
+          "suggestion": "Zatiaľ nemáte žiadne formuláre. Vytvorte alebo nahrajte formulár, aby ste mohli začať.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,19 +271,46 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "\"yet\" is lost, unlike in the sibling empty states.",
+          "suggestion": "Nuk keni ende asnjë formular. Krijoni ose ngarkoni një formular për të filluar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is 'отпремити'; 'учитати' means load.",
+          "suggestion": "Још немате ниједан образац. Креирајте или отпремите образац да бисте започели.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not formular; upload is otpremiti elsewhere.",
+          "suggestion": "Nema obrazaca. Kreirajte ili otpremite obrazac da započnete.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

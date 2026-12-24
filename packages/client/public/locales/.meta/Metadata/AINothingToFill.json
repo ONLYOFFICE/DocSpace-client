@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+          "suggestion": "أضف أولًا قالب بيانات وصفية أو حقولًا مخصصة إلى هذا العنصر، ثم املأه باستخدام الذكاء الاصطناعي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -136,7 +145,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"modelo\" instead of \"template\"; this string uses the other word.",
+          "suggestion": "Adicione primeiro um modelo de metadados ou campos personalizados a este item e depois preencha-o com IA.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {

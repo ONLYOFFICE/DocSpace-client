@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "ανανεώσετε means 'renew/refresh', not 'top up'.",
+          "suggestion": "Δεν ήταν δυνατή η επιβεβαίωση της πληρωμής σας. Ελέγξτε το υπόλοιπο του πορτοφολιού πριν το φορτίσετε ξανά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ບໍ່ສາມາດຢືນຢັນການຊຳລະເງິນຂອງທ່ານໄດ້. ກວດສອບຍອດເງິນໃນກະເປົ໋າເງິນກ່ອນເຕີມເງິນອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {

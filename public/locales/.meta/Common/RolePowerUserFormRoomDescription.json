@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The system folder is named \"In process\", not \"In Process\".",
+          "suggestion": "Users can upload forms to the space and have full access to the Complete and In process folders.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word \"İstifadəçilər\" starts with the letter I without a dot.",
+          "suggestion": "İstifadəçilər sahəyə formalar yükləyə və Tamamlanmış və Prosesdə olan qovluqlarına tam giriş əldə edə bilərlər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +64,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The In progress folder is called 'V procesu' while the interface shows 'Probíhá'.",
+          "suggestion": "Uživatelé mohou nahrávat formuláře do prostoru a mají plný přístup ke složkám Dokončeno a Probíhá.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "English 'User' is left untranslated instead of 'Benutzer', and the Complete folder is named 'Abgeschlossen'.",
+          "suggestion": "Benutzer können Formulare in den Space hochladen und haben vollen Zugriff auf die Ordner \"Abgeschlossen\" und \"In Bearbeitung\".",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -76,7 +112,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uploading forms to the space is described as downloading.",
+          "suggestion": "Les utilisateurs peuvent téléverser des formulaires dans l'espace et ont un accès complet aux dossiers Terminé et En cours.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -89,6 +134,14 @@
           "suggestion": "Օգտատերերը կարող են ձևաթղթեր վերբեռնել սենյակին և ունենալ ամբողջական մուտք դեպի Ավարտված և Ընթացքի մեջ գտնվող թղթապանակներ:",
           "checked_at": "2026-04-13T08:28:26.372Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The two folder names read as descriptions, 'completed and ongoing folders', instead of names. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Օգտատերերը կարող են ձևեր վերբեռնել տարածք և ունեն լիարժեք հասանելիություն «Ամբողջական» և «Ընթացքի մեջ» թղթապանակներին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -102,7 +155,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The In progress folder is named 「進行中」, not 「処理中」",
+          "suggestion": "ユーザーはフォームをスペースにアップロードでき、「完了」フォルダと「進行中」フォルダへのフルアクセス権があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -121,6 +183,14 @@
           "suggestion": "Correct to 'ກັບໂຟນ' (with folder) to match the English phrase 'to the...folders'",
           "checked_at": "2026-04-13T08:29:44.740Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"Folder\" is garbled, and the two folder names are not marked as names and differ from the form filler description / \"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ຜູ້ໃຊ້ສາມາດອັບໂຫຼດແບບຟອມເຂົ້າໃນສະເປສ ແລະ ມີສິດເຂົ້າເຖິງໂຟນເດີ \"ສຳເລັດ\" ແລະ \"ກຳລັງດຳເນີນຢູ່\" ໄດ້ຢ່າງເຕັມທີ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -128,13 +198,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The folder is shown as 'Procesā' in Latvian, not 'In Process (Notiek apstrāde)', and the completed state is 'Aizpildīts'.",
+          "suggestion": "Lietotāji var augšupielādēt veidlapas telpā un pilnībā piekļūt mapēm Aizpildīts un Procesā.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "English 'Users' left in; the role is 'gebruikers'.",
+          "suggestion": "Gebruikers kunnen formulieren uploaden naar de ruimte en hebben volledige toegang tot de mappen Voltooid en In behandeling.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -147,6 +235,14 @@
           "suggestion": "Użytkownicy mogą przesyłać formularze do pokoju i mają pełen dostęp do katalogów Gotowe oraz W toku.",
           "checked_at": "2026-04-13T08:30:02.306Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Użytkownicy mogą przesyłać formularze do obszaru i mają pełen dostęp do folderów Gotowe oraz W toku.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -154,19 +250,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Utilizadores podem carregar formulários no espaço e ter acesso total às pastas Concluído e Em processamento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The folders are called 'Concluído' and 'Em andamento' in the interface.",
+          "suggestion": "Usuários podem fazer upload de formulários para o espaço e ter acesso total às pastas Concluído e Em andamento.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Complete folder is called 'Formulare completate' in the other strings.",
+          "suggestion": "Utilizatorii pot încărca formulare în spațiu și au acces complet la folderele Formulare completate și În curs de completare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,7 +301,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Forms are called models, the subject lacks the dative the verb needs, and 'folders' is misspelled.",
+          "suggestion": "පරිශීලකයින්ට අවකාශයට පෝරම උඩුගත කළ හැකි අතර «සම්පූර්ණයි» සහ «ප්‍රගතියේ පවතී» ෆෝල්ඩර වෙත සම්පූර්ණ ප්‍රවේශය ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,13 +328,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', and 'имати' does not fit the sentence.",
+          "suggestion": "Корисници могу отпремати обрасце у простор и имају пун приступ фолдерима Завршено и У Процесу.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not formular; the folder labels are Završeno and U toku.",
+          "suggestion": "Korisnici mogu otpremiti obrasce u prostor i imati pun pristup folderima „Završeno“ i „U toku“.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -214,13 +364,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+          "suggestion": "Користувачі можуть завантажувати форми до простору та мають повний доступ до папок «Заповнені» та «В процесі».",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Complete folder is called 'Hoàn thành' in the sibling role descriptions, not 'Đã hoàn thành'.",
+          "suggestion": "Người dùng có thể tải biểu mẫu lên không gian và có quyền truy cập đầy đủ vào các thư mục Hoàn thành và Đang xử lý.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

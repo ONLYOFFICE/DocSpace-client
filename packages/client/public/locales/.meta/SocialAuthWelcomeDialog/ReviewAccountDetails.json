@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "\"Xüsusi\" (special) is added and turns ordinary account details into special ones.",
+          "suggestion": "Hesab məlumatlarınızı nəzərdən keçirmək üçün bir dəqiqə vaxt ayırın:",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Zhodnocení Vašich údajů účtu' is a calque (to evaluate your data of the account).",
+          "suggestion": "Věnujte prosím chvíli kontrole údajů svého účtu:",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Tarkista tiedot hetken ajan' (check for a moment) is a word-for-word calque.",
+          "suggestion": "Käytä hetki tilisi tietojen tarkistamiseen:",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'մի պահ ծախսել' is a calque of 'take a moment', and the line introducing a list ends with a full stop.",
+          "suggestion": "Խնդրում ենք ստուգել ձեր հաշվի մանրամասները՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'savus konta datus' has the wrong case and 'atcerieties' says 'remember' instead of 'take a moment'.",
+          "suggestion": "Lūdzu, veltiet brīdi, lai pārskatītu sava konta datus:",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Proszę poświęć' is ungrammatical: 'proszę' cannot be joined to an imperative like this.",
+          "suggestion": "Poświęć chwilę na sprawdzenie szczegółów swojego konta:",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,13 +196,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period.",
+          "suggestion": "Vă rugăm să acordați câteva momente pentru a verifica detaliile contului dvs.:",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+          "suggestion": "Пожалуйста, уделите немного времени проверке данных вашей учетной записи:",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -160,7 +232,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'venujte chvíľu na preverenie' has wrong government; the verb takes the dative.",
+          "suggestion": "Prosím, venujte chvíľu kontrole údajov svojho účtu:",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

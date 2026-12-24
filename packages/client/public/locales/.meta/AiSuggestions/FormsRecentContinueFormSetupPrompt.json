@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստուգեք ձևի ընթացիկ կարգավորումը, պարզեք, թե ինչն է անավարտ, և ուղղորդեք ինձ հաջորդ քայլում։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ակնկալվող արդյունքի և հայտնի անավարտ կարգավորումների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The intransitive verb اكتمل is wrongly put in the passive ('لم يُكتمل'). / The intransitive verb اكتمل is wrongly put in the passive ('لم يُكتمل').",
+          "suggestion": "راجع الإعداد الحالي للنموذج، وحدِّد ما لم يكتمل، ووجِّهني إلى الخطوة التالية. إذا لم تتوفر هذه المعلومات، فاسألني عن النتيجة المطلوبة وعن الإعدادات غير المكتملة المعروفة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εξετάστε την τρέχουσα ρύθμιση της φόρμας, προσδιορίστε τι είναι ημιτελές και καθοδηγήστε με στο επόμενο βήμα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το επιδιωκόμενο αποτέλεσμα και τις γνωστές ημιτελείς ρυθμίσεις.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Singular 'iestatījumu' means one setting, not the setup of the form.",
+          "suggestion": "Pārskatiet pašreizējo veidlapas iestatīšanu, nosakiet, kas nav pabeigts, un palīdziet man veikt nākamo soli. Ja šī informācija nav norādīta, pajautājiet man vēlamo rezultātu un zināmos nepabeigtos iestatījumus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"udhëzoni mua\" also lacks the clitic; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Shqyrtoni konfigurimin aktual të formularit, përcaktoni çfarë ka mbetur pa përfunduar dhe më udhëzoni në hapin tjetër. Nëse ky informacion nuk është dhënë, më pyetni për rezultatin e synuar dhe cilësimet e papërfunduara që dihen.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

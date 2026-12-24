@@ -34,25 +34,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'corresponding room' became 'suitable room'.",
+          "suggestion": "قم بتضمين عارض للسماح للمستخدمين بفتح ملف للعرض من الغرفة المعنية.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Garbled: \"to open the file by looking from the room\".",
+          "suggestion": "İstifadəçilərin müvafiq otaqdakı faylı baxış üçün açmasına imkan vermək üçün izləyici yerləşdirin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The embedded viewer component is called 'зрител' (a spectator); the media viewer is 'визуализатор'. / The embedded viewer component is called 'зрител' (a spectator); the media viewer is 'визуализатор'.",
+          "suggestion": "Вградете визуализатор, за да позволите на потребителите да отварят файл за преглед от съответната стая.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A verbal noun where the sibling preset descriptions say 'Vložte', and the file is opened from the room, not in it.",
+          "suggestion": "Vložte prohlížeč, který uživatelům umožní otevřít soubor z příslušné místnosti k prohlížení.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -76,7 +112,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The viewer is called 'esikatselu' (preview) while the same page calls it Katselija.",
+          "suggestion": "Upota katselija, jotta käyttäjät voivat avata tiedoston katseltavaksi vastaavasta huoneesta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +133,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' is 'ներկառուցել' on this page; 'տեղադրել' means install.",
+          "suggestion": "Ներկառուցեք դիտող՝ օգտատերերին թույլ տալու համար դիտելու նպատակով բացել համապատասխան սենյակի ֆայլը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,7 +172,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The infinitive 'Iegult' differs from the sibling descriptions, which address the user with 'Ieguliet'.",
+          "suggestion": "Ieguliet skatītāju, lai ļautu lietotājiem atvērt failu skatīšanai no attiecīgās telpas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,7 +199,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Incorpore um visualizador para permitir que os utilizadores abram um ficheiro para visualização na sala correspondente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +220,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'vizualizator'.",
+          "suggestion": "Încorporați un vizualizator pentru a permite utilizatorilor să deschidă pentru vizualizare un fișier din sala corespunzătoare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +241,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "It is not said who is allowed to open the file: 'users' is lost.",
+          "suggestion": "අදාළ කාමරයේ ගොනුවක් බැලීම සඳහා විවෘත කිරීමට පරිශීලකයින්ට ඉඩ දීමට නරඹනයක් කාවද්දන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +268,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken ('ц' with a combining accent) in two words.",
+          "suggestion": "Уградите прегледач да бисте омогућили корисницима да отворе датотеку за гледање из одговарајуће собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +301,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Nhúng trình xem để cho phép người dùng mở tệp để xem từ phòng tương ứng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

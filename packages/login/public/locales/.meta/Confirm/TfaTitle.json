@@ -27,6 +27,141 @@
     },
     "ru": {
       "approved_at": "2026-05-15T15:04:54.629887Z"
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Enabled' is 'ativada' in the interface, not 'habilitada'.",
+          "suggestion": "Autenticação de dois fatores ativada para acesso seguro",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two-factor authentication is '双因素身份验证' in the settings, not '双重身份验证'.",
+          "suggestion": "启用双因素身份验证以确保安全访问",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'two-factor authentication' is 'երկգործոն նույնականացում'; this string says 'two-step'.",
+          "suggestion": "Երկգործոն նույնականացումը միացվել է անվտանգ մուտքի համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is called 'weryfikacja dwuetapowa' in the settings and the profile.",
+          "suggestion": "Weryfikacja dwuetapowa włączona dla bezpiecznego dostępu",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 'Dvoufázové ověření', here 'dvoufaktorové ověřování'.",
+          "suggestion": "Dvoufázové ověření povoleno pro zabezpečený přístup",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"ativar\" instead of \"habilitar\"; this string uses the other word.",
+          "suggestion": "Autenticação de dois fatores ativada para acesso seguro",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Two-factor authentication' is 이중 인증 in this language, not 2단계 인증. / The setting is named '이중 인증', not '2단계 인증'.",
+          "suggestion": "안전한 액세스를 위해 이중 인증이 활성화되었습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 'Двуфакторно удостоверяване', not 'автентификация'.",
+          "suggestion": "Двуфакторното удостоверяване е активирано за сигурен достъп",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two-factor authentication is 'kaksivaiheinen todennus' in the settings.",
+          "suggestion": "Kaksivaiheinen todennus käytössä turvallisen pääsyn varmistamiseksi",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -36,6 +36,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+          "suggestion": "Non è stato copiato né spostato nulla perché la tua chiave di cifratura è bloccata. Sbloccala e riprova.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encryption key is կոդավորման բանալի in the interface, not ծածկագրման. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Ոչինչ չի պատճենվել կամ տեղափոխվել, քանի որ ձեր կոդավորման բանալին կողպված է։ Բացեք այն և կրկին փորձեք։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is \"криптиране\", not \"шифроване\". / The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+          "suggestion": "Нищо не беше копирано или преместено, защото ключът ви за криптиране е заключен. Отключете го и опитайте отново.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+          "suggestion": "Asgjë nuk u kopjua ose u zhvendos sepse çelësi juaj i enkriptimit është i bllokuar. Zhbllokojeni dhe provoni përsëri.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption key is named differently from the encryption settings.",
+          "suggestion": "ඔබේ සංකේතාංකන යතුර අගුළු දමා ඇති බැවින් කිසිවක් පිටපත් කිරීම හෝ ගෙන යාම සිදු නොවිණි. එය අගුළු හැර නැවත උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An encryption key is ຄີ or ກະແຈ here; the settled term is ກຸນແຈ",
+          "suggestion": "ບໍ່ມີຫຍັງຖືກສຳເນົາ ຫຼື ຍ້າຍ ເພາະກຸນແຈເຂົ້າລະຫັດຂອງທ່ານຖືກລັອກ. ກະລຸນາປົດລັອກແລ້ວລອງໃໝ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Forms are translated as files and documents; the string is about the forms of a form space.",
+          "suggestion": "سيتم إعادة إنشاء الروابط إلى جميع النماذج في المساحة. وستصبح الروابط السابقة إلى نماذج المساحة والنماذج المضمنة غير متاحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Əlavə olunmuş formalar\" means attached forms; embedded ones are \"yerləşdirilmiş\", and \"sahə formaları\" lacks the dative.",
+          "suggestion": "Sahədəki bütün formalara keçidlər yenidən yaradılacaq. Sahə formalarına və yerləşdirilmiş formalara əvvəlki keçidlər əlçatan olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Формуляри за пространства' means forms for spaces instead of the forms in this space.",
+          "suggestion": "Линковете към всички формуляри в пространството ще бъдат генерирани отново. Предишните линкове към формулярите в пространството и вградените формуляри ще станат недостъпни.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -88,7 +115,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "I link a tutti i moduli dello spazio verranno rigenerati. I link precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,13 +142,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"All forms\" is translated as \"all formats\"; the settled term is ແບບຟອມ",
+          "suggestion": "ລິ້ງໄປຫາແບບຟອມທັງໝົດໃນສະເປສຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາແບບຟອມຂອງສະເປສ ແລະແບບຟອມທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Telpu veidlapām' speaks of several spaces, while only this space's links are affected.",
+          "suggestion": "Saites uz visām telpā esošajām veidlapām tiks ģenerētas no jauna. Iepriekšējās saites uz telpas veidlapām un iegultajām veidlapām vairs nebūs pieejamas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Link-urile' with a hyphen is not standard and differs from 'Linkurile' used elsewhere.",
+          "suggestion": "Linkurile către toate formularele din spațiu vor fi regenerate. Linkurile precedente către formularele din spațiu și formularele încorporate vor deveni indisponibile.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Link is translated as 'connection' and form uses another word than the settled term.",
+          "suggestion": "අවකාශයේ සියලුම පෝරම සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. අවකාශයේ පෝරම සහ කාවැද්දූ පෝරම සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +244,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says links to all \"formats\" instead of forms.",
+          "suggestion": "Lidhjet me të gjithë formularët në hapësirë do të rigjenerohen. Lidhjet e mëparshme me formularët e hapësirës dhe formularët e integruar do të bëhen të padisponueshme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

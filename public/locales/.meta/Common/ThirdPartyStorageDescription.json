@@ -34,7 +34,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "No folder was mentioned before, so 'the existing one' must be 'an existing one'.",
+          "suggestion": "Use third-party services as data storage for this room. You can create a new folder or select an existing one in the connected storage.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -100,7 +109,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One sentence says 'spazio di archiviazione' and the next leaves 'storage' in English for the same thing.",
+          "suggestion": "Utilizza servizi di terze parti come spazio di archiviazione dati per questa stanza. Puoi creare una nuova cartella o selezionare quella esistente nello spazio di archiviazione connesso.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,7 +130,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Third-party' is 타사 in this language, not 제3자. / Third-party is '타사' in most strings, not '제3자'.",
+          "suggestion": "이 방의 데이터 스토리지로 타사 서비스를 사용합니다. 연결된 스토리지에서 새 폴더를 생성하거나 기존 폴더를 선택할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,25 +151,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'mappi' instead of 'mapi'.",
+          "suggestion": "Izmantojiet trešās puses pakalpojumus kā šīs telpas datu krātuvi. Jūs varat izveidot jaunu mapi vai atlasīt esošu mapi pievienotajā krātuvē.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A room is 'kamer'; 'ruimte' is the word for a form space. / Room is 'kamer', not 'ruimte' (space).",
+          "suggestion": "Gebruik diensten van derden als gegevensopslag voor deze kamer. U kunt een nieuwe map aanmaken of een bestaande map selecteren in de aangesloten opslag.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Użyj usług podmiotów trzecich jako pamięci dla tego pokoju. Możesz utworzyć nowy folder lub wybrać istniejący w podłączonej pamięci.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The infinitive 'Utilizar' is mixed with the Brazilian 'Você pode'.",
+          "suggestion": "Utilize serviços de terceiros como armazenamento de dados para esta sala. Pode criar uma nova pasta ou selecionar uma existente no armazenamento conectado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +217,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Puteți crea ... sau selectați' is not parallel, and cedilla letters are used.",
+          "suggestion": "Utilizați servicii terțe de stocare a datelor pentru această sală. Puteți crea un folder nou sau selecta unul existent din spațiul de stocare conectat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,7 +238,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses ආචයනය for 'storage' instead of the settled ගබඩාව.",
+          "suggestion": "මෙම කාමරයේ දත්ත ගබඩාව ලෙස තෙවන පාර්ශ්ව සේවා භාවිතා කරන්න. ඔබට නව ෆෝල්ඩරයක් සෑදීමට හෝ සම්බන්ධිත ගබඩාවේ පවතින එකක් තෝරා ගැනීමට හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,13 +265,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', not 'фасцикла'.",
+          "suggestion": "Користите услуге трећих страна као складиште података за ову собу. Можете креирати нови фолдер или изабрати постојећи у повезаном складишту.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Koristite usluge trećih strana kao skladište podataka za ovu sobu. Možete kreirati novi folder ili izabrati postojeći u povezanom skladištu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

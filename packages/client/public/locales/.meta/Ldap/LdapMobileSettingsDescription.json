@@ -22,85 +22,211 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "This subtitle of the LDAP settings item is copied from the branding section and does not describe LDAP at all.",
+          "suggestion": "Connect your LDAP server to import users and groups and let users sign in with their LDAP credentials.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Repeats an English text copied from the branding section; under the LDAP item it misleads the user.",
+          "suggestion": "قم بتوصيل خادم LDAP الخاص بك لاستيراد المستخدمين والمجموعات والسماح للمستخدمين بتسجيل الدخول باستخدام بيانات اعتماد LDAP الخاصة بهم.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The LDAP item is described with a text about branding, copied from the wrong English.",
+          "suggestion": "İstifadəçiləri və qrupları idxal etmək və istifadəçilərə LDAP məlumatları ilə daxil olmağa icazə vermək üçün LDAP serverinizi qoşun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The subtitle of the LDAP settings describes branding and misleads the user, as does the wrong English source.",
+          "suggestion": "Свържете вашия LDAP сървър, за да импортирате потребители и групи и да позволите на потребителите да влизат с данните си за LDAP.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The LDAP item is described with a branding text copied from the wrong English, which misleads the user.",
+          "suggestion": "Připojte svůj server LDAP, importujte uživatele a skupiny a umožněte uživatelům přihlašovat se pomocí přihlašovacích údajů LDAP.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the wrong English: the subtitle of the LDAP settings item describes branding and misleads the user.",
+          "suggestion": "Verbinden Sie Ihren LDAP-Server, um Benutzer und Gruppen zu importieren und Benutzern die Anmeldung mit ihren LDAP-Anmeldedaten zu ermöglichen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Repeats the English mistake: the subtitle of the LDAP settings describes branding, so users are misled about what the item opens.",
+          "suggestion": "Συνδέστε τον διακομιστή LDAP για να εισαγάγετε χρήστες και ομάδες και να επιτρέψετε στους χρήστες να συνδέονται με τα διαπιστευτήρια LDAP τους.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: the subtitle of the LDAP settings describes branding, which misleads the user.",
+          "suggestion": "Conecte su servidor LDAP para importar usuarios y grupos y permitir que los usuarios inicien sesión con sus credenciales de LDAP.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: the subtitle of the LDAP settings talks about branding and does not describe LDAP.",
+          "suggestion": "Yhdistä LDAP-palvelimesi, jotta voit tuoda käyttäjiä ja ryhmiä ja antaa käyttäjien kirjautua sisään LDAP-tunnuksillaan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Like the English, this subtitle of the LDAP settings item talks about branding and misleads the user.",
+          "suggestion": "Connectez votre serveur LDAP pour importer des utilisateurs et des groupes et permettre aux utilisateurs de se connecter avec leurs identifiants LDAP.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Repeats the branding text of the wrong English, which has nothing to do with LDAP, and says the settings will be 'efficient'.",
+          "suggestion": "Միացրեք ձեր LDAP սերվերը՝ օգտատերեր և խմբեր ներմուծելու և օգտատերերին իրենց LDAP հավատարմագրերով մուտք գործելու հնարավորություն տալու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Copies the English mistake: the subtitle of the LDAP item talks about branding, taken from another section, and misleads the user.",
+          "suggestion": "Collega il tuo server LDAP per importare utenti e gruppi e consentire agli utenti di accedere con le proprie credenziali LDAP.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "The LDAP settings item is described with a text about branding copied from another section",
+          "suggestion": "LDAPサーバーを接続してユーザーとグループをインポートし、ユーザーがLDAPの認証情報でサインインできるようにします。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The subtitle of the LDAP item describes branding, copied from a wrong English source.",
+          "suggestion": "LDAP 서버를 연결하여 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,67 +238,166 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It copies the English mistake: the subtitle of the LDAP settings speaks of branding and misleads the user.",
+          "suggestion": "Savienojiet savu LDAP serveri, lai importētu lietotājus un grupas un ļautu lietotājiem pieteikties ar saviem LDAP akreditācijas datiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The subtitle of the LDAP settings describes branding, with English 'on-brand' left in, so users are misled about what the item does.",
+          "suggestion": "Verbind uw LDAP-server om gebruikers en groepen te importeren en gebruikers te laten inloggen met hun LDAP-gegevens.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Following the wrong English, it describes branding, while the item opens the LDAP settings.",
+          "suggestion": "Połącz serwer LDAP, aby importować użytkowników i grupy oraz umożliwić użytkownikom logowanie się przy użyciu danych uwierzytelniających LDAP.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies wrong English: the subtitle of the LDAP settings item talks about branding and says nothing about LDAP.",
+          "suggestion": "Ligue o seu servidor LDAP para importar utilizadores e grupos e permitir que os utilizadores iniciem sessão com as suas credenciais LDAP.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "The subtitle of the LDAP settings item speaks about branding, copying a misplaced English text, so the user is misled about what the item opens.",
+          "suggestion": "Conecte seu servidor LDAP para importar usuários e grupos e permitir que os usuários façam login com suas credenciais LDAP.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'experiență de creștere a implicării și de conștientizare a mărcii' is invented marketing wording, and 'dvs' lacks its full stop; Common:BrandingSubtitleMobile has the plain wording.",
+          "suggestion": "Utilizați această opțiune pentru a oferi utilizatorilor dvs. o experiență în conformitate cu identitatea mărcii. Aceste setări vor fi valabile pentru toate spațiile dvs. de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: the subtitle of the LDAP settings item describes branding and misleads the user.",
+          "suggestion": "Подключите сервер LDAP, чтобы импортировать пользователей и группы и разрешить пользователям входить со своими учетными данными LDAP.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The subtitle of the LDAP settings talks about branding, copied from a wrong English text, and misleads the user.",
+          "suggestion": "පරිශීලකයින් සහ කණ්ඩායම් ආයාත කිරීමට සහ පරිශීලකයින්ට ඔවුන්ගේ LDAP අක්තපත්‍ර සමඟ පිවිසීමට ඉඩ දීමට ඔබේ LDAP සේවාදායකය සම්බන්ධ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The LDAP item is described with branding text, and 'on-brandového zážitku' is not Slovak.",
+          "suggestion": "Pripojte server LDAP, importujte používateľov a skupiny a umožnite používateľom prihlasovať sa pomocou prihlasovacích údajov LDAP.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The subtitle of the LDAP settings describes branding, which misleads the user about what the page does.",
+          "suggestion": "Povežite strežnik LDAP, da uvozite uporabnike in skupine ter uporabnikom omogočite prijavo z njihovimi poverilnicami LDAP.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Copies the wrong English text about branding, which does not describe the LDAP settings. / Copies the wrong English text about branding, which does not describe the LDAP settings.",
+          "suggestion": "Lidhni serverin tuaj LDAP për të importuar përdorues dhe grupe dhe për t'i lejuar përdoruesit të hyjnë me kredencialet e tyre LDAP.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -190,7 +415,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Copies the English mistake: the subtitle of the LDAP item describes branding, which misleads users. / Copies the English mistake: the subtitle of the LDAP item describes branding, which misleads users.",
+          "suggestion": "Kullanıcıları ve grupları içe aktarmak ve kullanıcıların LDAP kimlik bilgileriyle oturum açmasına izin vermek için LDAP sunucunuzu bağlayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,13 +436,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Follows the wrong English and describes branding under the LDAP settings item, which misleads the user.",
+          "suggestion": "Kết nối máy chủ LDAP của bạn để nhập người dùng và nhóm, đồng thời cho phép người dùng đăng nhập bằng thông tin đăng nhập LDAP của họ.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Like the English, this subtitle of the LDAP item describes branding and says nothing about LDAP.",
+          "suggestion": "连接您的 LDAP 服务器以导入用户和群组，并让用户使用其 LDAP 凭据登录。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

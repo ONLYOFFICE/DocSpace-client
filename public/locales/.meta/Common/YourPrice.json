@@ -150,7 +150,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface addresses the user as ທ່ານ; the familiar ເຈົ້າ stands out.",
+          "suggestion": "ລາຄາຂອງທ່ານ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:08:22.465Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -204,7 +213,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+          "suggestion": "Prețul dvs.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:09:09.402Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",

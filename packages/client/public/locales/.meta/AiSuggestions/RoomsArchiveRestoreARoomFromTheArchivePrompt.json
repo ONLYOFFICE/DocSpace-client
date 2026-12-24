@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Վերականգնեք ընտրված սենյակը արխիվից՝ նախապես ցույց տալով դրա անունը և մուտքի ընթացիկ կարգավորումները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե կոնկրետ որ տարրերը վերականգնել և ուր, եթե դա կիրառելի է։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Restore' a room is 'przywrócić' in the interface, not 'odzyskać'.",
+          "suggestion": "Przywróć wybrany pokój z archiwum po pokazaniu jego nazwy i bieżących ustawień dostępu. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy przywrócić i gdzie, jeśli ma to zastosowanie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Naj natančno obnoviš' says 'restore precisely' instead of asking for the exact items.",
+          "suggestion": "Izbrano sobo obnovi iz arhiva, ko prikažeš njeno ime in trenutne nastavitve dostopa. Če ti podatki niso navedeni, me vprašaj, katere elemente točno naj obnoviš in kam, če je to smiselno.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Rivendosni dhomën e zgjedhur nga arkivi pasi të tregoni emrin e saj dhe cilësimet aktuale të aksesit. Nëse ky informacion nuk është dhënë, më pyetni saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The archive is named with another word than the settled term.",
+          "suggestion": "තෝරාගත් කාමරයේ නම සහ වත්මන් ප්‍රවේශ සැකසුම් පෙන්වීමෙන් පසු එය සංරක්ෂිතයෙන් පුනර්ස්ථාපනය කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, පුනර්ස්ථාපනය කළ යුතු නිශ්චිත අයිතම සහ අදාළ නම් ගමනාන්තය මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Archive\" is \"to force to keep\" or \"heap\"; the settled noun is ຄັງຈັດເກັບ",
+          "suggestion": "ໃຫ້ກູ້ຄືນຫ້ອງທີ່ເລືອກໄວ້ຈາກຄັງຈັດເກັບ ຫຼັງຈາກສະແດງຊື່ ແລະ ການຕັ້ງຄ່າການເຂົ້າເຖິງປັດຈຸບັນຂອງມັນ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍວ່າແມ່ນລາຍການໃດທີ່ຕ້ອງການກູ້ຄືນ ແລະ ປາຍທາງຖ້າມີ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

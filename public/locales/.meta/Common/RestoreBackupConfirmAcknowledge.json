@@ -41,6 +41,14 @@
           "suggestion": "Bütün mövcud məlumatların əvəz olunacağını təsdiq edirəm. (or: Bütün mövcud məlumatların yazılacağını təsdiq edirəm.)",
           "checked_at": "2026-04-13T09:25:15.495Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The data will be overwritten, the translation says that it will be deleted.",
+          "suggestion": "Bütün mövcud məlumatların üzərinə yazılacağını təsdiq edirəm.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -127,6 +135,14 @@
           "suggestion": "Es atzīstu, ka visi pašreiz esošie dati tiks pārrakstīti.",
           "checked_at": "2026-04-13T09:25:58.728Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Pārscrits' is a garbled word for 'pārrakstīti', the key word of this warning.",
+          "suggestion": "Es apzinos, ka visi pašreizējie dati tiks pārrakstīti.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -134,7 +150,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Akkoord gaan' requires 'ermee' before a dat-clause, and the user acknowledges the fact rather than agrees to it.",
+          "suggestion": "Ik begrijp dat alle huidige gegevens worden overschreven.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -146,7 +171,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Sobrescritos\" is Brazilian usage; the interface says \"substituir\" for \"overwrite\".",
+          "suggestion": "Estou ciente de que todos os dados atuais serão substituídos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -176,7 +210,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'prekryté' means covered; overwritten data is 'prepísané'.",
+          "suggestion": "Beriem na vedomie, že všetky aktuálne údaje budú prepísané.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -194,13 +237,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Признајем' means 'I confess'; the user confirms that they understand.",
+          "suggestion": "Разумем да ће сви тренутни подаци бити преписани.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Nadpisani' is misspelled and not used for overwriting data; the interface says 'prepisati'.",
+          "suggestion": "Potvrđujem da će svi trenutni podaci biti prepisani.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

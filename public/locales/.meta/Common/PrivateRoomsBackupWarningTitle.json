@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "minor",
+          "description": "The title contradicts the text under it, which says that only the keys are left out and that the restored workspace does contain the rooms.",
+          "suggestion": "Encrypted room files cannot be opened after a restore",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says that encrypted rooms are not backed up, which contradicts the text below: the rooms are restored, but their files cannot be opened.",
+          "suggestion": "Dateien verschlüsselter Räume können nach einer Wiederherstellung nicht geöffnet werden",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the wrong English claim that encrypted rooms are not backed up, contradicting the text below it, which says only the keys are left out.",
+          "suggestion": "Salattujen huoneiden tiedostoja ei voi avata palautuksen jälkeen",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +115,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Copies the English mistake: the rooms are in the backup, only their keys are not, so the title contradicts the text under it.",
+          "suggestion": "I file delle stanze crittografate non potranno essere aperti dopo il ripristino",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -202,7 +238,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Copies the English mistake and misleads: the rooms are in the backup, only their files cannot be opened after a restore.",
+          "suggestion": "Không thể mở tệp trong phòng mã hoá sau khi khôi phục",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

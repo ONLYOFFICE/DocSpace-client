@@ -34,19 +34,46 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"You are about to\" became \"you are ready to\", so the warning sounds like an encouragement.",
+          "suggestion": "Siz iş sahəsini ehtiyat nüsxə faylından bərpa etmək üzrəsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Резервен файл' means a spare file; a backup file is 'архивен файл'.",
+          "suggestion": "Предстои да възстановите работното пространство от архивен файл.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Jste na prahu obnovení' (on the threshold of) is an absurd calque, and 'z záložního' must be 'ze záložního'.",
+          "suggestion": "Chystáte se obnovit pracovní prostor ze záložního souboru.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup file is 'varmuuskopiotiedosto' in the other restore texts, not 'varmuuskopiointitiedosto'.",
+          "suggestion": "Olet aikeissa palauttaa työtilan varmuuskopiotiedostosta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'kopumācijas faila' is not a word; the backup file is 'dublējuma fails'.",
+          "suggestion": "Jūs gatavojaties atjaunot darbvietu no dublējuma faila.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +169,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup file is 'plik kopii zapasowej' in the other strings of the same dialog; 'plik zapasowy' means a spare file.",
+          "suggestion": "Zamierzasz przywrócić przestrzeń roboczą z pliku kopii zapasowej.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Está prestes a restaurar o espaço de trabalho a partir de um ficheiro de backup.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +205,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup file is 'fișier de rezervă' elsewhere, not 'fișier de backup'.",
+          "suggestion": "Sunteți pe punctul de a restaura spațiul de lucru dintr-un fișier de rezervă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,31 +226,76 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is named with another word than the settled one.",
+          "suggestion": "ඔබ උපස්ථ ගොනුවකින් වැඩ අවකාශය පුනර්ස්ථාපනය කිරීමට සූදානම්.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Zamýšľate' means 'you intend'; the warning says that the user is about to do it.",
+          "suggestion": "Chystáte sa obnoviť pracovný priestor zo záložného súboru.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Na želite obnoviti' is a broken sentence start.",
+          "suggestion": "Delovni prostor boste obnovili iz varnostne kopije.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"Je të gati\" is broken and informal, and restore is \"rivendos\", not \"rikuperoj\".",
+          "suggestion": "Jeni gati të rivendosni hapësirën e punës nga një skedar rezervë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Спреман сте' (you are ready) is ungrammatical and not the meaning 'you are about to'; file is 'датотека'.",
+          "suggestion": "Спремате се да повратите радни простор из датотеке резервне копије.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,7 +307,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'you are ready to restore' instead of warning 'you are about to restore', and starts with a lowercase letter.",
+          "suggestion": "Çalışma alanını bir yedek dosyasından geri yüklemek üzeresiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

@@ -166,7 +166,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The label says 'Etichette' while all actions beside it say 'tag' (Aggiungi un tag, Nessun tag).",
+          "suggestion": "Tag",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -226,7 +235,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tag is spelled 'тег' in most strings (Создать тег, Удалить тег, Нет тегов); 'тэг' is a deviating spelling.",
+          "suggestion": "Теги",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {

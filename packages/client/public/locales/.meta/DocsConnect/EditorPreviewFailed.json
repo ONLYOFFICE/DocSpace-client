@@ -100,19 +100,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Secret key' is 시크릿 키 in this language, not 비밀 키. / Secret key is '시크릿 키' in most of the interface, not '비밀 키'.",
+          "suggestion": "편집기 미리보기를 불러오지 못했습니다. 인스턴스 주소와 시크릿 키를 확인하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A secret key is named with the word for passphrase or with ກະແຈ; the settled term is ຄີລັບ",
+          "suggestion": "ໂຫລດການເບິ່ງຕົວຢ່າງຕົວແກ້ໄຂບໍ່ສຳເລັດ. ກະລຸນາກວດສອບທີ່ຢູ່ອິນສະແຕນ ແລະ ຄີລັບ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+          "suggestion": "Neizdevās ielādēt redaktora priekšskatījumu. Pārbaudiet instances adresi un slepeno atslēgu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +151,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Secret key' is 'sekretny klucz' in the settled terms, not 'klucz tajny'.",
+          "suggestion": "Nie udało się załadować podglądu edytora. Sprawdź adres instancji i sekretny klucz.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {

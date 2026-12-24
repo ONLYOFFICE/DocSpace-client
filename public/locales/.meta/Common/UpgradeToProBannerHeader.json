@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing before 'enterprise-ready office suite'.",
+          "suggestion": "Get free access to an enterprise-ready office suite for 30 days",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'مجموعة المكاتب' means a group of offices or desks, not an office software suite.",
+          "suggestion": "احصل على وصول مجاني إلى حزمة مكتبية جاهزة للمؤسسات لمدة 30 يومًا",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +58,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Готов за предприятие офис пакет' is a word-for-word calque of 'enterprise-ready office suite'.",
+          "suggestion": "Получете безплатен достъп за 30 дни до офис пакет, подходящ за корпоративна употреба",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,19 +97,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Office suite' is left in English with a Finnish ending.",
+          "suggestion": "Ilmainen pääsy yrityskäyttöön sopivaan toimisto-ohjelmistoon 30 päivän ajaksi",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Enterprise-ready is translated as ready to use, so the point about enterprise use is lost.",
+          "suggestion": "Obtenez un accès gratuit à une suite bureautique adaptée aux entreprises pendant 30 jours",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'ձեռնարկատիրական' means entrepreneurial; 'enterprise-ready' is about corporate-level use.",
+          "suggestion": "Ստացեք անվճար հասանելիություն կորպորատիվ մակարդակի գրասենյակային փաթեթին 30 օրով",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +154,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'엔터프라이즈-레디' is a letter-by-letter transliteration that is not used in Korean.",
+          "suggestion": "30일 동안 기업용 오피스 제품군을 무료로 이용하세요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,13 +175,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Uzņēmumam gatavam biroja komplektam' is a calque of 'enterprise-ready' nobody would write.",
+          "suggestion": "Saņemiet bezmaksas piekļuvi uzņēmumiem piemērotam biroja komplektam uz 30 dienām",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Officesuite' is one word in Dutch.",
+          "suggestion": "Krijg 30 dagen lang gratis toegang tot de officesuite voor ondernemingen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +223,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Missing diacritic: 'intreprinderilor' must be 'întreprinderilor'.",
+          "suggestion": "Obțineți 30 de zile de acces gratuit la o suită de birou destinată întreprinderilor",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +250,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Before a word starting with 'k' the preposition must be 'ku'.",
+          "suggestion": "Získajte bezplatný prístup ku kancelárskemu balíku pre firmy na 30 dní",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,7 +289,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Free\" is \"безкоштовний\" in the rest of the interface.",
+          "suggestion": "Отримайте безкоштовний доступ до корпоративного офісного пакета на 30 днів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

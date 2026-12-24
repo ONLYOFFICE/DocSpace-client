@@ -142,13 +142,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The groups are definite here, as 'membrii' is in the sibling string: 'grupurile'.",
+          "suggestion": "Eu și grupurile ({{ groupsCount }})",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The bracketed count is put before the noun, which gives the broken 'Я и (3) групп'.",
+          "suggestion": "Я и группы ({{ groupsCount }})",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -203,6 +221,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The sibling labels use the definite \"grupet\"/\"anëtarët\". / The sibling labels use the definite \"grupet\"/\"anëtarët\".",
+          "suggestion": "Unë dhe grupet ({{ groupsCount }})",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

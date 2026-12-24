@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The link text 'privacy policy' is left in English, and 'سيتم تنظيم' reads as 'will be organised' rather than 'governed'.",
+          "suggestion": "ستخضع البيانات المشتركة مع <strong>{{displayName}}</strong> لـ<6>سياسة الخصوصية</6> و<6>شروط الخدمة</6> الخاصة بـ <strong>{{nameApp}}</strong>. يمكنك سحب هذه الموافقة في أي وقت من إعدادات حساب {{organizationName}} {{productName}} الخاص بك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "<strong>{{displayName}}</strong> ilə paylaşılan məlumat <strong>{{nameApp}}</strong>-ın <6>məxfilik siyasətinə</6> və <6>xidmət şərtlərinə</6> tabe olacaq. İstənilən vaxt {{organizationName}} {{productName}} hesab parametrlərinizdə bu razılığı ləğv edə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The app name in the nominative stands between the verb and its object, so the sentence falls apart.",
+          "suggestion": "Údaje sdílené s <strong>{{displayName}}</strong> se řídí dokumenty aplikace <strong>{{nameApp}}</strong>: <6>zásadami ochrany osobních údajů</6> a <6>podmínkami poskytování služeb</6>. Tento souhlas můžete kdykoli odvolat v nastavení svého účtu {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "After τους the accusative Όρους is needed, not the nominative Όροι.",
+          "suggestion": "Τα δεδομένα που μοιράζονται με τον <strong>{{displayName}}</strong> θα διέπονται από την <6>Πολιτική απορρήτου</6> και τους <6>Όρους παροχής υπηρεσιών</6> της <strong>{{nameApp}}</strong>. Μπορείτε να ανακαλέσετε αυτήν τη συγκατάθεση ανά πάσα στιγμή στις ρυθμίσεις του λογαριασμού σας στο {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,25 +106,61 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "The English 'and' is left in, 'million tahansa' (a million) replaces 'milloin tahansa', and hyphens and spacing are wrong.",
+          "suggestion": "Käyttäjälle <strong>{{displayName}}</strong> jaettuihin tietoihin sovelletaan sovelluksen <strong>{{nameApp}}</strong> <6>tietosuojakäytäntöä</6> ja <6>käyttöehtoja</6>. Voit peruuttaa tämän suostumuksen milloin tahansa {{organizationName}} {{productName}} -tilisi asetuksissa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The app name is not connected to the rest: 'conformément à App la Politique de confidentialité et aux Conditions'.",
+          "suggestion": "Les données partagées avec <strong>{{displayName}}</strong> seront traitées conformément à la <6>politique de confidentialité</6> et aux <6>conditions de service</6> de <strong>{{nameApp}}</strong>. Vous pouvez révoquer ce consentement à tout moment dans les paramètres de votre compte {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space between the two sentences is missing.",
+          "suggestion": "<strong>{{displayName}}</strong>-ի հետ համօգտագործվող տվյալները կկարգավորվեն <strong>{{nameApp}}</strong> <6>գաղտնիության քաղաքականությամբ</6> և <6>ծառայությունների մատուցման պայմաններով</6>։ Դուք կարող եք ցանկացած պահի չեղարկել այս համաձայնությունը ձեր {{organizationName}} {{productName}} հաշվի կարգավորումներում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Typo 'qualsiasi momenti', and the app name is wedged between 'dalla' and 'politica', which breaks the sentence.",
+          "suggestion": "I dati condivisi con <strong>{{displayName}}</strong> saranno regolati dall'<6>informativa sulla privacy</6> e dai <6>termini di servizio</6> di <strong>{{nameApp}}</strong>. Puoi revocare questo consenso in qualsiasi momento nelle impostazioni del tuo account {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,13 +184,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "A comma splits 'ar' from the application name, the closing comma is missing, and there are stray spaces inside the link.",
+          "suggestion": "Uz datiem, kas tiek kopīgoti ar <strong>{{displayName}}</strong>, attieksies <strong>{{nameApp}}</strong> <6>konfidencialitātes politika</6> un <6>pakalpojumu sniegšanas noteikumi</6>. Jūs varat jebkurā laikā atsaukt šo piekrišanu sava {{organizationName}} {{productName}} konta iestatījumos.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The app name stands before 'privacybeleid' without article or possessive, and 'voorwaarden voor diensten' is a calque.",
+          "suggestion": "Gegevens die worden gedeeld met <strong>{{displayName}}</strong> vallen onder het <6>privacybeleid</6> en de <6>servicevoorwaarden</6> van <strong>{{nameApp}}</strong>. U kunt deze toestemming te allen tijde intrekken in uw {{organizationName}} {{productName}}-accountinstellingen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,25 +220,61 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The link texts 'privacy policy' and 'terms of service' are left in English.",
+          "suggestion": "Os dados partilhados com <strong>{{displayName}}</strong> serão regidos pela <6>política de privacidade</6> e pelos <6>termos de serviço</6> de <strong>{{nameApp}}</strong>. Pode revogar este consentimento a qualquer momento nas definições da sua conta {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "English word order is kept: 'regidos pela App política de privacidade e termos' does not connect the app name to the policy, and 'pelos' is missing before 'termos'.",
+          "suggestion": "Os dados compartilhados com <strong>{{displayName}}</strong> serão regidos pela <6>política de privacidade</6> e pelos <6>termos de serviço</6> de <strong>{{nameApp}}</strong>. Você pode revogar esse consentimento a qualquer momento nas configurações de sua conta {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'setările {{organizationName}} {{productName}} contului' has broken word order, 'termenii și condiții' does not agree, and a stray space sits inside the link.",
+          "suggestion": "Datele partajate cu <strong>{{displayName}}</strong> vor fi reglementate de <6>politica de confidențialitate</6> și <6>termenii și condițiile de utilizare</6> ale <strong>{{nameApp}}</strong>. Puteți revoca oricând acest consimțământ în setările contului dvs. {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The user's name is inserted in the nominative right after 'Данные', and the app name likewise hangs without a noun.",
+          "suggestion": "Данные пользователя <strong>{{displayName}}</strong>, к которым предоставлен доступ, будут регулироваться <6>Политикой конфиденциальности</6> и <6>Условиями использования</6> приложения <strong>{{nameApp}}</strong>. Вы можете отозвать это согласие в любое время в настройках вашей учетной записи {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -172,13 +298,31 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "After \"nga\" the policy must be nominative, and the app name must follow it as its owner; now the app and the policy read as unrelated words.",
+          "suggestion": "Të dhënat e ndara me <strong>{{displayName}}</strong> do të rregullohen nga <6>politika e privatësisë</6> dhe <6>kushtet e shërbimit</6> të <strong>{{nameApp}}</strong>. Ju mund ta revokoni këtë pëlqim në çdo kohë në cilësimet e llogarisë tuaj {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra spaces inside the last link tag give a double space and a gap before the period.",
+          "suggestion": "Подаци дељени са <strong>{{displayName}}</strong> биће регулисани <strong>{{nameApp}}</strong> <6>политиком приватности</6> и <6>условима коришћења</6>. Ову сагласност можете опозвати у било ком тренутку у подешавањима налога {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +346,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "English word order: the owner's name must follow the policy and terms with 'của'; there are also stray spaces inside the link.",
+          "suggestion": "Dữ liệu được chia sẻ với <strong>{{displayName}}</strong> sẽ được điều chỉnh bởi <6>chính sách quyền riêng tư</6> và <6>điều khoản dịch vụ</6> của <strong>{{nameApp}}</strong>. Bạn có thể thu hồi sự đồng ý này bất kỳ lúc nào trong phần cài đặt tài khoản {{organizationName}} {{productName}} của mình.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

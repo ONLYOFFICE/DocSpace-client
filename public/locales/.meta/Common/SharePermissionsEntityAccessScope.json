@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The detached preposition 'لـ' before a noun with the article yields broken text such as 'المحتويات لـ المجلد'.",
+          "suggestion": "سيتمكن <1>{{accessType}}</1> من <3>{{accessRights}}</3> {{shareContents}} في {{shareParent}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The case ending \"-ın\" hangs after a space on an already inflected word, and the subject does not agree with \"imkanı olacaq\"; the access right inserted here is an imperative (\"Redaktə edin\"), so it has to follow a colon.",
+          "suggestion": "<1>{{accessType}}</1> {{shareParent}} {{shareContents}} üzrə bu hüquqa malik olacaq: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The assembled sentence is ungrammatical: 'z složka' and the plural 'Pouze uživatelé... bude mít'; the text must work with both subjects and take a bare genitive for the parent.",
+          "suggestion": "<1>{{accessType}}</1>: možnost <3>{{accessRights}}</3> {{shareContents}} {{shareParent}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The access rights are nouns (επεξεργασία, προβολή), so 'θα μπορεί να επεξεργασία' is ungrammatical, and του does not fit the inserted 'ο φάκελος'; the article belongs in ShareTheFolder and ShareTheRoom.",
+          "suggestion": "<1>{{accessType}}</1> — δικαίωμα: <3>{{accessRights}}</3> για {{shareContents}} {{shareParent}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,25 +106,61 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "With the inserted nominative nouns the sentence becomes broken ('pystyy ... sisältö -sisältöä huone -kohteesta'), also doubling the word 'sisältö'.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> ({{shareContents}}, {{shareParent}}).",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last variable is 'le dossier' or 'la salle', so the text reads 'le contenu de le dossier' without the required contraction.",
+          "suggestion": "<1>{{accessType}}</1> pourra <3>{{accessRights}}</3> {{shareContents}} dans {{shareParent}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The relation 'of' is lost: two definite nouns stand side by side ('բովանդակությունը թղթապանակը'), which is ungrammatical.",
+          "suggestion": "<1>{{accessType}}</1>-ը կկարողանա <3>{{accessRights}}</3> {{shareContents}} ({{shareParent}})։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable already contains an article, so the sentence reads 'di la cartella' or 'di la stanza'; use 'della' here and drop the article from ShareTheFolder and ShareTheRoom, which are used only in this sentence.",
+          "suggestion": "<1>{{accessType}}</1> potrà <3>{{accessRights}}</3> {{shareContents}} della {{shareParent}}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +172,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Fixed particles 은 and 을 are wrong for the inserted words ('누구나은', '콘텐츠을'), and an access right such as '읽기 전용' cannot be followed by '할 수 있습니다'.",
+          "suggestion": "<1>{{accessType}}</1>: {{shareParent}}의 {{shareContents}}에 대한 <3>{{accessRights}}</3> 권한.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,43 +199,106 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The infinitive stands before its object ('om bewerken de inhoud van de kamer'), which is broken word order in Dutch.",
+          "suggestion": "<1>{{accessType}}</1>: {{shareContents}} van {{shareParent}} <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted values make a broken sentence such as 'Tylko użytkownicy przestrzeni roboczej będzie mógł/mogła podgląd zawartość z ten folder'; a structure that needs no inflection is required.",
+          "suggestion": "<1>{{accessType}}</1> — dostęp: <3>{{accessRights}}</3> ({{shareContents}}: {{shareParent}}).",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'de' followed by a separately translated noun gives 'de quarto' / 'de pasta' without the contracted article; the contraction has to live in ShareTheRoom and ShareTheFolder ('da sala', 'da pasta').",
+          "suggestion": "<1>{{accessType}}</1> poderá <3>{{accessRights}}</3> {{shareContents}} {{shareParent}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable carries an article, so the text reads 'de a sala' or 'de a pasta' instead of the contraction 'da'; to be fixed together with ShareTheRoom and ShareTheFolder.",
+          "suggestion": "<1>{{accessType}}</1> poderá <3>{{accessRights}}</3> {{shareContents}} da {{shareParent}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The rights are inserted as nouns ('editare', 'vizualizare'), so 'va putea să editare conținutul' is ungrammatical; a neutral structure is needed.",
+          "suggestion": "<1>{{accessType}}</1> – permisiune: <3>{{accessRights}}</3> ({{shareContents}} din {{shareParent}}).",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The code inserts nouns such as 'просмотр' as the right, so the text reads 'сможет просмотр содержимое в папка'; the sentence must not depend on a verb.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> ({{shareContents}} в {{shareParent}}).",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The access right is itself a noun such as 'commenting' or 'view-only', so adding 'to do' after it breaks the sentence.",
+          "suggestion": "<1>{{accessType}}</1> හට {{shareParent}} හි {{shareContents}} සඳහා <3>{{accessRights}}</3> අවසරය ලැබෙනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,31 +310,76 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted rights ('ogled', 'uredi', 'komentar') cannot follow 'bo lahko', and 'od' is a calque for the genitive, so the sentence is broken.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> ({{shareContents}} {{shareParent}}).",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted object is accusative definite (\"përmbajtjen\", \"formularin\"), so the linking article must be \"e\", not \"të\".",
+          "suggestion": "<1>{{accessType}}</1> do të mund të <3>{{accessRights}}</3> {{shareContents}} e {{shareParent}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'садржај од собе' is a calque; the possessive genitive needs no preposition.",
+          "suggestion": "<1>{{accessType}}</1> ће моћи да <3>{{accessRights}}</3> {{shareContents}} {{shareParent}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The rights are inserted as button labels (uredi, pregled, popuni), so 'će moći da pregled sadržaj od soba' is broken, and 'od' is a calque of 'of'.",
+          "suggestion": "<1>{{accessType}}</1> će imati pravo: <3>{{accessRights}}</3> — {{shareContents}} {{shareParent}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "With the inserted values the sentence falls apart ('klasör içindeki içeriği öğesine görüntüle erişebilecek').",
+          "suggestion": "<1>{{accessType}}</1>, {{shareParent}} {{shareContents}} için şu işlemi yapabilecek: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

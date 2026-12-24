@@ -27,6 +27,81 @@
     },
     "ru": {
       "approved_at": "2026-05-15T15:04:54.611151Z"
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word.",
+          "suggestion": "Pode abrir o documento apenas na aplicação móvel.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The informal 'je' breaks the formal register used in the sibling string.",
+          "suggestion": "U kunt het document alleen in de mobiele applicatie openen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the sibling string DeepLinkText uses the singular.",
+          "suggestion": "يمكنك فتح المستند في تطبيق الهاتف المحمول فقط",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'κινητή εφαρμογή' means an app that moves; the paired string says εφαρμογή για κινητά.",
+          "suggestion": "Μπορείτε να ανοίξετε το έγγραφο μόνο στην εφαρμογή για κινητά",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The document is 'asiakirja' in the parallel text and the rest of the interface, not 'dokumentti'.",
+          "suggestion": "Voit avata asiakirjan vain mobiilisovelluksessa",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

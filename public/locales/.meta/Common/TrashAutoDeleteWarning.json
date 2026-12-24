@@ -46,7 +46,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Items\" are \"elementlər\" elsewhere; \"əşya\" means physical belongings.",
+          "suggestion": "{{sectionName}} bölməsindəki elementlər 30 gün sonra avtomatik olaraq silinir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,19 +67,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative ('v Koš'); a carrier noun is needed.",
+          "suggestion": "Položky v sekci {{sectionName}} jsou po 30 dnech automaticky smazány.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section is always the trash, so 'in Papierkorb' lacks the article.",
+          "suggestion": "Elemente im {{sectionName}} werden nach 30 Tagen automatisch gelöscht.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The feminine article στην does not agree with the inserted masculine name Κάδος απορριμμάτων.",
+          "suggestion": "Τα στοιχεία στην ενότητα «{{sectionName}}» διαγράφονται αυτόματα μετά από 30 ημέρες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -88,7 +124,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is always Corbeille, which needs the article; the text reads 'dans Corbeille'.",
+          "suggestion": "Les éléments de la {{sectionName}} sont automatiquement supprimés après 30 jours.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +145,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The variable is always 'Cestino', which needs the article: 'nel Cestino', not 'in Cestino'.",
+          "suggestion": "Gli elementi nel {{sectionName}} vengono eliminati automaticamente dopo 30 giorni.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -136,19 +190,46 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative, giving 'Elementy w Kosz'; a carrier noun is needed.",
+          "suggestion": "Elementy w sekcji {{sectionName}} są automatycznie usuwane po 30 dniach.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "Itens em {{sectionName}} são automaticamente eliminados após 30 dias.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The variable is always 'Lixeira', which needs the article: 'na Lixeira', not 'em Lixeira'.",
+          "suggestion": "Os itens na {{sectionName}} são excluídos automaticamente após 30 dias.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -172,13 +253,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative ('v Kôš'), so the case is wrong; a carrier noun is needed.",
+          "suggestion": "Položky v sekcii {{sectionName}} sa po 30 dňoch automaticky odstránia.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Items are 'elementi' in the other trash messages, and the section name is inserted in the nominative after 'v'.",
+          "suggestion": "Elementi v razdelku {{sectionName}} se po 30 dneh samodejno izbrišejo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,25 +289,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name stays in the nominative after 'у'; it needs 'одељку' before it.",
+          "suggestion": "Ставке у одељку {{sectionName}} се аутоматски бришу након 30 дана.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative after locative 'u' ('u Smeće'), so a carrier word is needed.",
+          "suggestion": "Stavke u odeljku {{sectionName}} se automatski brišu nakon 30 dana.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The fixed suffix does not fit the inserted section name.",
+          "suggestion": "{{sectionName}} bölümündeki öğeler 30 gün sonra otomatik olarak silinir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative (\"в Кошик\"), which reads as \"into the trash\".",
+          "suggestion": "Елементи в розділі «{{sectionName}}» автоматично видаляються через 30 днів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -220,7 +355,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final full stop of the sentence is missing.",
+          "suggestion": "{{sectionName}}中的项目将在30天后自动删除。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

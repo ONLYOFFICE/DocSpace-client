@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is called mode de paiement instead of méthode de paiement.",
+          "suggestion": "Ajoutez des crédits pour couvrir le paiement en retard. À l'étape suivante, vous associerez une méthode de paiement de manière sécurisée via Stripe.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+          "suggestion": "添加积分以支付逾期款项。在下一步中，您将通过 Stripe 安全绑定支付方式。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The unit is called 'credits' everywhere else; 'tegoeden' is a different word for it. / Credits are 'credits' in most billing strings, not 'tegoeden'.",
+          "suggestion": "Voeg credits toe om de achterstallige betaling te dekken. In de volgende stap koppelt u veilig een betaalmethode via Stripe.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'начин на плащане' in the interface, not 'метод за плащане', and 'сигурно' is misplaced.",
+          "suggestion": "Добавете кредити, за да покриете просроченото плащане. На следващата стъпка ще добавите начин на плащане по сигурен начин чрез Stripe.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Priložiti' means to enclose a file; a payment method is added ('dodati'), as in the sibling strings.",
+          "suggestion": "Dodajte kredite za pokritje zapadlega plačila. V naslednjem koraku boste varno dodali način plačila prek Stripe.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+          "suggestion": "Pievienojiet kredītus, lai segtu nokavēto maksājumu. Nākamajā solī jūs droši pievienosiet maksājuma veidu, izmantojot Stripe.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is \"mënyrë pagese\" elsewhere, here \"metodë\".",
+          "suggestion": "Shtoni kredite për të mbuluar pagesën e vonuar. Në hapin e ardhshëm do të lidhni një mënyrë pagese me siguri nëpërmjet Stripe.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

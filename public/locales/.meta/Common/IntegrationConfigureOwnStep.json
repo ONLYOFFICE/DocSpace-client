@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Co-authoring is 'yhteismuokkaus' in the neighboring integration texts, not 'yhteiskirjoittaminen'.",
+          "suggestion": "Määritä Document Serverin URL-osoite, tiedoston URL-osoite, takaisinkutsun URL-osoite ja JWT-allekirjoitettu kokoonpano, jotta suojattu muokkaus ja yhteismuokkaus ovat mahdollisia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +97,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'co-creazione' means joint creation; co-authoring is collaborative editing of a document.",
+          "suggestion": "Configura l'URL del Document Server, l'URL del file, l'URL di callback e una configurazione firmata con JWT per abilitare in modo sicuro la modifica e la collaborazione sui documenti.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,7 +130,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'kopīgu autorēšanu' is a calque; the interface says 'kopīga rediģēšana'.",
+          "suggestion": "Konfigurējiet Document Server URL, faila URL, atzvana URL un ar JWT parakstītu konfigurāciju, lai iespējotu drošu un kopīgu rediģēšanu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Co-authoring is 'co-editare' in the sibling strings; 'co-crearea' means co-creation.",
+          "suggestion": "Configurați URL-ul Document Server, URL-ul fișierului, URL-ul de apel invers și o configurație semnată cu JWT pentru a permite editarea și co-editarea securizate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -196,13 +232,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Співавторство\" is joint authorship; the editor feature is \"спільне редагування\".",
+          "suggestion": "Налаштуйте URL Document Server, URL файлу, URL зворотного виклику та конфігурацію, підписану JWT, щоб увімкнути безпечне та спільне редагування.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'đồng tác giả' is a noun meaning a co-author; the activity is co-editing, 'đồng chỉnh sửa'.",
+          "suggestion": "Cấu hình URL Document Server, URL tệp, URL gọi lại và cấu hình được ký bằng JWT để cho phép chỉnh sửa và đồng chỉnh sửa an toàn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for form is ձև, not ձևաթուղթ. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ձեր ձևերի համար աշխատանքային տարածքի նախապատրաստում",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+          "suggestion": "Przygotowanie przestrzeni roboczej dla Twoich formularzy",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Po përgatit\" is active without a subject; the passive is needed.",
+          "suggestion": "Po përgatitet hapësira e punës për formularët tuaj",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Workspace is named differently from the rest of the interface.",
+          "suggestion": "ඔබේ පෝරම සඳහා වැඩ අවකාශය සූදානම් කරමින්",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

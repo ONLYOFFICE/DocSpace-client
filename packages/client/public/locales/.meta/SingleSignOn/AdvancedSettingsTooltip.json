@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says that the automatic redirect to the SSO service is hidden too, while the option turns the redirect on.",
+          "suggestion": "Standard-Authentifizierungsseite ausblenden und automatisch zum SSO-Dienst weiterleiten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A full sentence in plain form among polite descriptions.",
+          "suggestion": "デフォルトの認証ページを非表示にし、自動的にSSOサービスにリダイレクトします。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,7 +142,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+          "suggestion": "Ukryj domyślną stronę uwierzytelniania i automatycznie przekierowuj do usługi logowania jednokrotnego.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Ascundere pagina' and 'spre serviciu SSO' have wrong case and article; also a cedilla letter.",
+          "suggestion": "Ascunde pagina de autentificare implicită și redirecționează automat către serviciul SSO.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +190,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Authentication' is translated as 'certification'.",
+          "suggestion": "පෙරනිමි සත්‍යාපන පිටුව සඟවා ස්වයංක්‍රීයව SSO සේවාව වෙත යළි-යොමු කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Authentication page is translated as authorization page.",
+          "suggestion": "Skryť predvolenú overovaciu stránku a automaticky presmerovať na službu SSO.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -208,7 +262,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Authentication is \"autentifikim\" in the SSO settings, here \"vërtetim\"; formal and informal imperatives are mixed.",
+          "suggestion": "Fshihni faqen e paracaktuar të autentifikimit dhe ridrejtoni automatikisht te shërbimi SSO.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

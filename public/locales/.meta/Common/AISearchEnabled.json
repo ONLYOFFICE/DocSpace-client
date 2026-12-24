@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A paid service is 'сервис'; the sibling toast AIToolsEnabled says 'Сервис ... включен'.",
+          "suggestion": "Сервис ИИ-поиска успешно включен.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The title of the same message says 'Búsqueda con IA activada', the body says 'habilitado'.",
+          "suggestion": "El servicio de búsqueda con IA se ha activado correctamente.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Enable' is 'ativar' in the interface, as in the sibling title 'Pesquisa com IA ativada'. / The sibling messages about AI services say 'ativado com sucesso'.",
+          "suggestion": "Serviço de pesquisa com IA ativado com sucesso.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+          "suggestion": "AI axtarışı xidməti uğurla işə salındı.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses another word for 'enabled' than the settled term.",
+          "suggestion": "AI සෙවුම් සේවාව සාර්ථකව සක්‍රිය කරන ලදී.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

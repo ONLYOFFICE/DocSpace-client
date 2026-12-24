@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before 'associated' and wrong preposition in 'at the profile editing page'.",
+          "suggestion": "Can't find an associated third-party account. You need to connect your social networking account on the profile editing page first.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -46,13 +55,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'First' was attached to the page ('on the first page of profile editing'), and 'Nemůže najít' has no subject.",
+          "suggestion": "Přidružený účet třetí strany nelze najít. Nejprve musíte na stránce úpravy profilu připojit svůj účet sociální sítě.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Fremdes Konto' means somebody else's account; the meaning is a linked third-party account.",
+          "suggestion": "Es wurde kein verknüpftes Drittanbieterkonto gefunden. Verbinden Sie zuerst Ihr Konto eines sozialen Netzwerks auf der Seite zur Profilbearbeitung.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,19 +91,46 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Sends the user to the portal editing page instead of the profile editing page, and 'la cuenta de los terceros' and 'Primeramente usted tiene que' are not natural Spanish.",
+          "suggestion": "No se puede encontrar una cuenta de terceros asociada. Primero debe conectar su cuenta de red social en la página de edición del perfil.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says to log on to the social media account instead of linking it to the profile.",
+          "suggestion": "Liitettyä kolmannen osapuolen tiliä ei löydy. Sinun täytyy ensin yhdistää sosiaalisen median tilisi profiilin muokkaussivulla.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Third-party' is lost, and 'Premièrement vous devez' and 'page d'édition du profil' are calques.",
+          "suggestion": "Impossible de trouver le compte tiers associé. Vous devez d'abord connecter votre compte de réseau social sur la page de modification du profil.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,19 +142,46 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Loses 'third-party' and 'first', writes E' for È, and 'rete sociale' is a calque of 'social network'.",
+          "suggestion": "Impossibile trovare l'account di terze parti associato. Devi prima collegare il tuo account social nella pagina di modifica del profilo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Machine translation: first is attached to the page (your first profile editing page), and 「あなたが…あなたの」 is unreadable.",
+          "suggestion": "関連付けられたサードパーティアカウントが見つかりません。まず、プロフィール編集ページでソーシャルネットワークのアカウントを接続する必要があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Spacing error: '연결해야합니다' must be '연결해야 합니다'.",
+          "suggestion": "관련된 타사 계정을 찾을 수 없습니다. 먼저 프로필 편집 페이지에서 소셜 네트워킹 계정을 연결해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,19 +193,46 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'sociāla tīkla' needs the long vowel of the definite form 'sociālā', and 'Jums' is capitalised unlike elsewhere.",
+          "suggestion": "Nevar atrast saistīto trešās puses kontu. Vispirms profila rediģēšanas lapā jums ir jāpievieno savs sociālā tīkla konts.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'social media account' is a split compound, and the user must connect the account, not 'make a connection with' it.",
+          "suggestion": "Kan het gekoppelde account van derden niet vinden. U moet eerst uw socialmedia-account koppelen op de pagina voor profielbewerking.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Konto osób trzecich' means an account of other people, and the word 'first' is lost.",
+          "suggestion": "Nie można znaleźć powiązanego konta zewnętrznego. Najpierw musisz połączyć swoje konto społecznościowe na stronie edycji profilu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +244,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Em primeiro lugar' at the end is a calque of 'first', and the article before 'conta de terceiros' is missing.",
+          "suggestion": "Não foi possível encontrar uma conta de terceiros associada. Primeiro, você precisa conectar sua conta de rede social na página de edição de perfil.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "The period between the two sentences is missing, 'dvs' lacks its period, and cedilla letters are used.",
+          "suggestion": "Imposibil de găsit contul asociat de la terți. Mai întâi, trebuie să conectați contul dvs. din rețelele sociale pe pagina de editare a profilului.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,7 +292,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'tujega računa' means a foreign or someone else's account, not a third-party one, and 'z računom povezati svoje socialne račune' is confusing.",
+          "suggestion": "Povezanega računa tretje osebe ni mogoče najti. Najprej morate na strani za urejanje profila povezati svoj račun družbenega omrežja.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,7 +313,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' in 'треће' is broken into 'ц' with a combining accent.",
+          "suggestion": "Не могу да пронађем повезани налог треће стране. Прво морате да повежете свој налог на друштвеној мрежи на страници за уређивање профила.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,13 +334,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Third-party is 'üçüncü taraf' in the interface, and 'first' is lost. / Third-party is 'üçüncü taraf' everywhere else, not 'üçüncü parti'.",
+          "suggestion": "İlişkili üçüncü taraf hesabı bulunamıyor. Önce sosyal ağ hesabınızı profil düzenleme sayfasında bağlamanız gerekiyor.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Third-party is \"сторонній\" elsewhere; \"третьої сторони\" is a calque.",
+          "suggestion": "Не вдається знайти пов’язаний сторонній обліковий запис. Спочатку потрібно під’єднати обліковий запис у соціальній мережі на сторінці редагування профілю.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +370,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "找不到相关的第三方账户。您需要先在资料编辑页面连接您的社交网络账户。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

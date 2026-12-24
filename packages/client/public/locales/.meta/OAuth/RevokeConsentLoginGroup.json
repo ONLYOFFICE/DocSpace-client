@@ -82,7 +82,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'you will be asked to grant access to your account data' became 'you will be required to enter your account data'.",
+          "suggestion": "Եթե ցանկանում եք թարմացնել ավտոմատ մուտքը՝ օգտագործելով {{organizationName}} {{productName}}, ձեզանից կպահանջվի մուտքի թույլտվություն տալ ձեր {{productName}} հաշվի տվյալներին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "「更新する」 means to update or extend; after a revoke the user resumes automatic login.",
+          "suggestion": "{{organizationName}} {{productName}} を使用した自動ログインを再開する場合は、{{productName}} アカウントデータへのアクセス権を付与するよう求められます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Renew\" is garbled and \"you will be asked\" became \"you will be accused\"",
+          "suggestion": "ຖ້າທ່ານຕ້ອງການໃຊ້ການເຂົ້າສູ່ລະບົບໂດຍອັດຕະໂນມັດຜ່ານ {{organizationName}} {{productName}} ຄືນໃໝ່, ທ່ານຈະຖືກຂໍໃຫ້ອະນຸຍາດການເຂົ້າເຖິງຂໍ້ມູນບັນຊີ {{productName}} ຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,19 +145,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with the product name needs a hyphen.",
+          "suggestion": "Als u een automatische aanmelding wilt vernieuwen met {{organizationName}} {{productName}}, wordt u gevraagd om toegang te verlenen tot uw {{productName}}-accountgegevens.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The brand order is reversed and the form 'poproszony(na)' is malformed.",
+          "suggestion": "Jeśli chcesz odnowić automatyczne logowanie przy użyciu {{organizationName}} {{productName}}, pojawi się prośba o przyznanie dostępu do danych Twojego konta {{productName}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'você' and the calque 'será solicitado a conceder', plus 'login' instead of 'início de sessão' as in the sibling string RevokeConsentLogin.",
+          "suggestion": "Se pretender renovar um início de sessão automático utilizando {{organizationName}} {{productName}}, ser-lhe-á pedido que conceda acesso aos dados da sua conta {{productName}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The last verb contains a broken vowel sign.",
+          "suggestion": "ඔබට {{organizationName}} {{productName}} භාවිතයෙන් ස්වයංක්‍රීය පිවිසීම අලුත් කිරීමට අවශ්‍ය නම්, ඔබේ {{productName}} ගිණුම් දත්ත වෙත ප්‍රවේශය ලබා දෙන ලෙස ඔබෙන් ඉල්ලනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,13 +259,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'gia hạn' is extending a term; here automatic login is turned on again, and the brand order is reversed.",
+          "suggestion": "Nếu bạn muốn khôi phục đăng nhập tự động bằng {{organizationName}} {{productName}}, bạn sẽ được yêu cầu cấp quyền truy cập vào dữ liệu tài khoản {{productName}} của mình.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'续订' is renewing a subscription, not an automatic login; account is also spelled '账户' elsewhere.",
+          "suggestion": "如果您想通过{{organizationName}} {{productName}}恢复自动登录，您需要授予对您的{{productName}}账户数据的访问权限。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

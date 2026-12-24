@@ -94,7 +94,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'mercato delle applicazioni' is a literal calque; Italian software says 'store', as ConnectorInstallStep does.",
+          "suggestion": "Installa l'app {{organizationName}} per {{serviceName}} dallo store di applicazioni integrato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -130,7 +139,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Rynek aplikacji' is a calque; an application market is 'sklep z aplikacjami'.",
+          "suggestion": "Zainstaluj aplikację {{organizationName}} dla {{serviceName}} z wbudowanego sklepu z aplikacjami.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -148,7 +166,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Piața de aplicații' is a calque; the sibling connector step says 'magazinul de aplicații'.",
+          "suggestion": "Instalați aplicația {{organizationName}} pentru {{serviceName}} din magazinul de aplicații integrat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,13 +187,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'බිල්ට්-ඉන්' is a transliteration of 'built-in'; other strings translate the word.",
+          "suggestion": "{{serviceName}} සඳහා {{organizationName}} යෙදුම එහි අභ්‍යන්තර යෙදුම් වෙළඳපොළෙන් ස්ථාපනය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The preposition must be vocalised before 'vst-': 'zo vstavaného'.",
+          "suggestion": "Nainštalujte aplikáciu {{organizationName}} pre {{serviceName}} zo vstavaného trhoviska aplikácií.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

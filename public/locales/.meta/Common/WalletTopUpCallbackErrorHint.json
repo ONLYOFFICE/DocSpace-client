@@ -24,6 +24,141 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface writes 'кошелек' and 'еще' without 'ё' in most strings.",
+          "suggestion": "Ваша карта успешно сохранена. Пожалуйста, попробуйте пополнить кошелек еще раз.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+          "suggestion": "Su tarjeta se guardó correctamente. Por favor, intente recargar su monedero de nuevo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Topping up is 'alimentare', not 'reîncărcare', and 'să reîncercați reîncărcarea' is clumsy.",
+          "suggestion": "Cardul dvs. a fost salvat cu succes. Vă rugăm să încercați din nou să alimentați portofelul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'top up' is the settled 'լիցքավորել'; this string says 'համալրել'.",
+          "suggestion": "Ձեր քարտը հաջողությամբ պահպանվեց: Խնդրում ենք կրկին փորձել լիցքավորել ձեր դրամապանակը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up is 'doplnit' in the interface, here 'dobít'.",
+          "suggestion": "Vaše karta byla úspěšně uložena. Zkuste peněženku doplnit znovu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Top up is شحن in the interface, not تعبئة.",
+          "suggestion": "تم حفظ بطاقتك بنجاح. يرجى محاولة شحن محفظتك مرة أخرى.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'lại' is torn from its verb and left at the end of the sentence.",
+          "suggestion": "Thẻ của bạn đã được lưu thành công. Vui lòng thử nạp lại tiền vào ví của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Top up is φορτίζω elsewhere, not επαναφορτίζω.",
+          "suggestion": "Η κάρτα σας αποθηκεύτηκε με επιτυχία. Παρακαλούμε δοκιμάστε να φορτίσετε ξανά το πορτοφόλι σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Wallet is translated with a garbled word instead of the settled term.",
+          "suggestion": "ඔබේ කාඩ්පත සාර්ථකව සුරකින ලදී. කරුණාකර ඔබේ පසුම්බිය පිරවීමට නැවත උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

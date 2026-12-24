@@ -27,6 +27,231 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is rendered as envoi, while the setting itself is about téléversement.",
+          "suggestion": "La taille totale du téléversement doit être supérieure ou égale à la limite de taille par fichier.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says 'the limit of each size of the file', and 'greater than' has the wrong case.",
+          "suggestion": "Վերբեռնման ընդհանուր չափը պետք է մեծ լինի յուրաքանչյուր ֆայլի չափի սահմանաչափից կամ հավասար լինի դրան։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'більшим або дорівнювати ліміту' joins an adjective and a verb that govern different cases.",
+          "suggestion": "Загальний розмір завантаження має бути не меншим за ліміт розміру одного файлу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Ukupna veličina otpremanja mora biti veća ili jednaka ograničenju veličine po datoteci.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong gender: 'Celkový velikost' must be 'Celková velikost'.",
+          "suggestion": "Celková velikost nahrávání musí být větší nebo rovna limitu velikosti na soubor.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "O tamanho total do carregamento deve ser maior ou igual ao limite de tamanho por ficheiro.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload is رفع, as in the section title 'Upload limits'; تحميل also means download.",
+          "suggestion": "يجب أن يكون الحجم الإجمالي للرفع أكبر من أو يساوي الحد الأقصى لحجم الملف الواحد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Upload is translated as 'изтегляне' (download), the opposite action.",
+          "suggestion": "Общият размер на качването трябва да е по-голям от или равен на лимита за размер на файл.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Celkový veľkosť' has the wrong gender, and 'rovná' needs its own reflexive or a different construction.",
+          "suggestion": "Celková veľkosť nahrávania musí byť väčšia ako limit veľkosti na súbor alebo sa mu musí rovnať.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "ανέβασμας is not a Greek form and ίσος is misspelled as ίνος. / ανέβασμας is not a Greek form and ίσος is misspelled as ίνος.",
+          "suggestion": "Το συνολικό μέγεθος μεταφόρτωσης πρέπει να είναι μεγαλύτερο ή ίσο με το όριο μεγέθους ανά αρχείο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Večja od ali enaka limiti' mixes cases and 'velikosti na datoteko' is a calque.",
+          "suggestion": "Skupna velikost nalaganja mora biti večja ali enaka omejitvi velikosti posamezne datoteke.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "With 'on oltava' the subject must be in the genitive.",
+          "suggestion": "Kokonaislatauskoon on oltava suurempi tai yhtä suuri kuin tiedostokohtainen kokoraja.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'Ikkumotā auglādes' is meaningless; upload is 'augšupielāde'.",
+          "suggestion": "Kopējam augšupielādes apjomam jābūt lielākam par viena faila lieluma ierobežojumu vai vienādam ar to.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Size is \"madhësi\" in the field label and later in the same sentence, not \"sasi\" (quantity). / Size is \"madhësi\" in the field label and later in the same sentence, not \"sasi\" (quantity).",
+          "suggestion": "Madhësia totale e ngarkimit duhet të jetë më e madhe ose e barabartë me kufirin e madhësisë për skedar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'The size limit of one file' is broken by wrong number and case.",
+          "suggestion": "මුළු උඩුගත කිරීමේ ප්‍රමාණය එක් ගොනුවක ප්‍රමාණ සීමාවට වඩා වැඩි හෝ ඊට සමාන විය යුතුය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

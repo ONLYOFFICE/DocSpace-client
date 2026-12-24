@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Unnatural calque (\"We specified how many users can have access to editing docs\") that does not explain the figures below it.",
+          "suggestion": "Here you can see how many users can edit documents.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,13 +43,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence is ungrammatical (\"Sənədlərə redaktəyə girişə\", \"istifadəçilərinin\") and does not explain the figures shown below it.",
+          "suggestion": "Burada neçə istifadəçinin sənədləri redaktə edə biləcəyini görə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Определихме\" reads as if a limit had been set by us; the dialog only shows how many users can edit.",
+          "suggestion": "Тук е показано колко потребители могат да редактират документи.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+          "suggestion": "Wir haben festgelegt, wie viele Benutzer Zugriff auf die Bearbeitung von Dokumenten haben dürfen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,7 +130,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Calque of an unclear source: 'we specified the number of users who can access editing' does not explain the figures below",
+          "suggestion": "ここでは、ドキュメントを編集できるユーザーの数を確認できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Especificámos quantos utilizadores podem ter acesso à edição de documentos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Permisiunea la editare a documentelor' is ungrammatical and 'Am specificat' does not explain the figures below.",
+          "suggestion": "Aici puteți vedea câți utilizatori pot edita documente.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'我们规定了' says that the vendor imposed the number of users, while the text only introduces the figures shown below.",
+          "suggestion": "您可以在此查看有多少用户可以编辑文档。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -82,13 +82,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Հաղորդվեք ... թիմին' is the wrong verb: it means 'be communicated to' instead of 'contact'.",
+          "suggestion": "Ունե՞ք որևէ խնդիր։ Կապվեք մեր <1>աջակցության թիմի</1> հետ",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Mixes formal singular 'Ha' with plural 'Contattate', while the interface addresses the user with 'tu'.",
+          "suggestion": "Hai problemi? Contatta il nostro <1>team di supporto</1>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,7 +130,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'problēma' is feminine and has a long vowel; 'kādi problemi' is wrong.",
+          "suggestion": "Vai ir kādas problēmas? Sazinieties ar mūsu <1>atbalsta komandu</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +157,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"equipa\" instead of \"equipe\", \"contacto\" instead of \"contato\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Tem algum problema? Contacte a nossa <1>equipa de apoio</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -190,7 +226,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The second sentence starts with a lower-case letter.",
+          "suggestion": "Herhangi bir sorun mu var? <1>Destek ekibimizle</1> iletişime geçin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

@@ -24,6 +24,186 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Su 1 agente experto y árbitro' is unnatural and reads as one agent that is both expert and arbiter.",
+          "suggestion": "Esto eliminará {{count}} agente experto y el árbitro, y luego iniciará una nueva conversación de configuración. El asistente de configuración en sí se conservará. Esta acción no se puede deshacer.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural 'werden' is wrongly carried over to the singular 'ein neues Einrichtungsgespräch'.",
+          "suggestion": "Dadurch werden Ihr {{count}} Expertenagent und der Arbiter gelöscht, und anschließend wird ein neues Einrichtungsgespräch gestartet. Der Einrichtungsassistent selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'agentul dvs. expert de {{count}}' is garbled; the number is the count of agents.",
+          "suggestion": "Această acțiune va șterge {{count}} agent expert și arbitrul dvs., apoi va porni o nouă conversație de configurare. Expertul de configurare în sine va fi păstrat. Această acțiune nu poate fi anulată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The text is cut off, the warning that it cannot be undone is lost, and the wizard 'will close by itself' instead of being preserved.",
+          "suggestion": "Սա կջնջի ձեր {{count}} փորձագետ գործակալին և արբիտրին, ապա կսկսի կարգաբերման նոր զրույց: Կարգաբերման կախարդն ինքը կպահպանվի: Այս գործողությունը հնարավոր չէ հետարկել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The accusative singular of arbitar is arbitra; arbitara is the genitive plural.",
+          "suggestion": "Ovo će obrisati vašeg {{count}} stručnog agenta i arbitra, a zatim pokrenuti novi razgovor za podešavanje. Sam čarobnjak za podešavanje biće sačuvan. Ovo se ne može poništiti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article before \"árbitro\" is missing, and a comma wrongly separates the two verbs.",
+          "suggestion": "Isto eliminará o seu {{count}} agente especialista e o árbitro e iniciará uma nova conversa de configuração. O assistente de configuração em si será preservado. Esta ação não pode ser desfeita.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Capital letter inside the word 'expertAgent'.",
+          "suggestion": "Dit verwijdert uw {{count}} expertagent en arbiter en start vervolgens een nieuw installatiegesprek. De installatiewizard zelf blijft behouden. Dit kan niet ongedaan worden gemaakt.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'وكيلك الخبير البالغ 1' is nonsense: البالغ after a single person means adult. / 'وكيلك الخبير البالغ 1' is nonsense: البالغ after a single person means adult.",
+          "suggestion": "سيؤدي هذا إلى حذف وكيلك الخبير (العدد: {{count}}) والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The Slovak nominative is 'arbiter' ('arbitr' is Czech), and 'vrátiť' needs 'späť'.",
+          "suggestion": "Tým sa odstráni váš {{count}} agent-expert a arbiter a potom sa spustí nový rozhovor o nastavení. Samotný sprievodca nastavením bude zachovaný. Túto akciu nemožno vrátiť späť.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Te dejanje' is ungrammatical; the negated verb needs the genitive 'tega dejanja'.",
+          "suggestion": "S tem boste izbrisali svojega {{count}} strokovnega agenta in arbitra, nato pa se bo začel nov pogovor o nastavitvi. Sam čarovnik za nastavitev bo ohranjen. Tega dejanja ni mogoče razveljaviti.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The number is placed after the noun, so it reads as \"expert agent No. 1\".",
+          "suggestion": "Kjo do të fshijë {{count}} agjent ekspert dhe arbitrin tuaj, pastaj do të fillojë një bisedë të re konfigurimi. Magjistari i konfigurimit vetë do të ruhet. Kjo nuk mund të zhbëhet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Arbiter is translated as 'officer'.",
+          "suggestion": "මෙය ඔබේ විශේෂඥ නියෝජිතයන් {{count}} ක් සහ බේරුම්කරු මකා, නව සැකසුම් සංවාදයක් ආරම්භ කරයි. සැකසුම් මාර්ගෝපදේශකය ආරක්ෂා කෙරේ. මෙය අහෝසි කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

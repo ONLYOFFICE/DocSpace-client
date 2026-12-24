@@ -100,7 +100,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Application is 애플리케이션 elsewhere, and 하십시오 breaks the 하세요 style of the sibling messages.",
+          "suggestion": "이 암호화 키는 지원되지 않는 버전을 사용합니다. 계속하려면 애플리케이션을 업데이트하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {

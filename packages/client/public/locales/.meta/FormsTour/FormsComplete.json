@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The folder name is inserted without the word 'папку' («попадает в Завершено»), unlike the sibling tour steps that say 'в папке {{inProgress}}'.",
+          "suggestion": "Отправленная копия попадает в папку {{complete}} и остаётся там — по одной на человека. Включите сбор результатов, и каждый ответ станет ещё и строкой в таблице: по столбцу на поле, готовой к сортировке или построению диаграмм.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Ogni copia inviata finisce in {{complete}} e vi resta, una per persona. Attiva la raccolta dei risultati e ogni risposta diventerà anche una riga di un foglio di calcolo: una colonna per campo, pronta da ordinare o rappresentare in un grafico.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are called '回复' in the interface, not '答复'.",
+          "suggestion": "已提交的副本会进入 {{complete}} 并保存在那里，每人一份。开启结果收集后，每一份回复还会成为电子表格中的一行——每个字段一列，可直接排序或制作图表。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'içine düşer' is a literal calque of 'lands in', and 'Gönderilen bir kopya ... kişi başına bir tane' does not read as Turkish. / 'içine düşer' is a literal calque of 'lands in', and 'Gönderilen bir kopya ... kişi başına bir tane' does not read as Turkish.",
+          "suggestion": "Gönderilen her kopya {{complete}} klasörüne kaydedilir ve orada kalır; kişi başına bir kopya. Sonuç toplamayı açtığınızda her yanıt aynı zamanda bir elektronik tablo satırına dönüşür — her alan için bir sütun, sıralamaya ya da grafiğe hazır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The folder name is inserted uninflected after 'v'; the sibling strings of the tour use 'v priečinku {{...}}'.",
+          "suggestion": "Odoslaná kópia pristane v priečinku {{complete}} a zostane tam, jedna od každého. Zapnite zber výsledkov a každá odpoveď sa navyše stane riadkom v tabuľke — jeden stĺpec na pole, pripravený na zoradenie alebo do grafu.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

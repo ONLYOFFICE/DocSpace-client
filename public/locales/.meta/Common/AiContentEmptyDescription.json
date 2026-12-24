@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A conversation with an agent is '对话' in the interface, not '聊天'.",
+          "suggestion": "智能体创建的文件以及您在本次对话中附加的文件会显示在此处。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'conversation' is 'զրույց' elsewhere; this string says 'չաթ'.",
+          "suggestion": "Գործակալի ստեղծած և այս զրույցում ձեր կցած ֆայլերը կհայտնվեն այստեղ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled term is 'ћаскање', not 'чат', and the clitic 'ће' is misplaced.",
+          "suggestion": "Датотеке које направи агент и датотеке које приложите у овом ћаскању појавиће се овде.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses čat, which the interface does not use; the English says conversation.",
+          "suggestion": "Datoteke koje napravi agent i datoteke koje priložite u ovom razgovoru pojaviće se ovde.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Addresses the user informally, while the interface uses the formal form.",
+          "suggestion": "Tukaj bodo prikazane datoteke, ki jih ustvari agent, in datoteke, ki jih pripnete v tem klepetu.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\".",
+          "suggestion": "Agentin yaratdığı və bu söhbətdə əlavə etdiyiniz fayllar burada görünəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat uses another word than the settled term.",
+          "suggestion": "නියෝජිතයා සාදන ගොනු සහ මෙම කතාබහට ඔබ අමුණන ගොනු මෙහි දිස් වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

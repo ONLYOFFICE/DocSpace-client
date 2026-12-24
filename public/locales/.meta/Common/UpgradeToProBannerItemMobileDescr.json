@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Spreadsheets are called 'listy' (sheets of paper, leaves) instead of 'tabulky'.",
+          "suggestion": "Upravujte dokumenty, tabulky a prezentace v mobilních prohlížečích.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -76,13 +85,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The accent is missing in 'Éditez', while the header above it is written 'Édition mobile'.",
+          "suggestion": "Éditez les documents, les feuilles de calcul et les présentations dans les navigateurs mobiles.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'թերթերը' means newspapers; 'sheets' are spreadsheets, 'աղյուսակներ'.",
+          "suggestion": "Խմբագրեք փաստաթղթեր, աղյուսակներ և սլայդներ բջջային բրաուզերներում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -95,6 +122,14 @@
           "suggestion": "",
           "checked_at": "2026-04-12T13:16:37.450Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Sheets and slides are 'fogli di calcolo' and 'presentazioni' in the parallel strings, and the text is wrapped in stray invisible marks (U+200E).",
+          "suggestion": "Modifica documenti, fogli di calcolo e presentazioni nei browser per dispositivi mobili.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -114,7 +149,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Sheets\" is translated as the verb \"calculate\" and \"slides\" as a misspelled \"present\".",
+          "suggestion": "ແກ້ໄຂເອກະສານ, ສະເປຣດຊີດ ແລະ ສະໄລ້ໃນຕົວທ່ອງເວັບມືຖື.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -126,7 +170,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Sheets' was left in English and the sibling strings say 'spreadsheets, presentaties'.",
+          "suggestion": "Bewerk documenten, spreadsheets en presentaties in mobiele browsers.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -138,7 +191,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The English serial comma before 'e' is wrong in Portuguese.",
+          "suggestion": "Edite documentos, folhas de cálculo e diapositivos em navegadores móveis.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -162,7 +224,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Sheets' is translated as 'leaflets/newspapers' instead of the settled word for spreadsheets.",
+          "suggestion": "ජංගම බ්‍රවුසරවල ලේඛන, පැතුරුම්පත් සහ ස්ලයිඩ සංස්කරණය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -192,7 +263,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Sheets (spreadsheets) are translated as pages, and document is 'belge' in the interface.",
+          "suggestion": "Belgeleri, e-tabloları ve slaytları mobil tarayıcılarda düzenleyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

@@ -54,6 +54,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'la care roluri sunt atribuite' is ungrammatical, and 'already' and 'more users' are lost.",
+          "suggestion": "Ați selectat utilizatori înregistrați în spațiul dvs. de lucru, ale căror roluri sunt deja stabilite. Treceți la etapa următoare sau reveniți pentru a selecta mai mulți utilizatori.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "選択したユーザーはワークスペースに登録されており、役割が既に設定されています。次のステップに進むか、戻ってさらにユーザーを選択してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Դուք ընտրել եք ձեր աշխատանքային տարածքում գրանցված օգտատերերին, որոնց դերերն արդեն սահմանված են: Խնդրում ենք անցնել հաջորդ քայլին կամ վերադառնալ՝ ավելի շատ օգտատերեր ընտրելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Wrong comma before \"або\", and \"more users\" is translated as \"other users\".",
+          "suggestion": "Ви вибрали користувачів, зареєстрованих у вашому робочому просторі, з уже встановленими ролями. Перейдіть до наступного кроку або поверніться, щоб вибрати більше користувачів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Nadaljuj ... se vrni' instead of the formal address used in the rest of the wizard, and a clumsy 'na izbor več uporabnikov'.",
+          "suggestion": "Izbrali ste uporabnike, ki so registrirani v vašem delovnem prostoru in že imajo nastavljene vloge. Nadaljujte z naslednjim korakom ali se vrnite in izberite več uporabnikov.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

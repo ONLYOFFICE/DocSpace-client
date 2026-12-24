@@ -82,13 +82,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'թիմ-ի' has a stray hyphen before the case ending, and the question uses the Latin question mark.",
+          "suggestion": "Որևէ խնդիր ունե՞ք: Կապվեք մեր <2>աջակցության թիմի</2> հետ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Ho bisogno di aiuto?' asks 'Do I need help?' in the first person instead of asking the user about problems.",
+          "suggestion": "Hai problemi? Contatta il nostro <2>team di supporto.</2>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"Support Team\" is left in English and \"us\" is misspelled",
+          "suggestion": "ມີບັນຫາຫຍັງບໍ? ຕິດຕໍ່ <2>ທີມສະໜັບສະໜູນ</2> ຂອງພວກເຮົາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -160,7 +187,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Podporný tím' is a calque with a stray capital; elsewhere it is 'tím podpory'.",
+          "suggestion": "Potrebujete pomoc? Kontaktujte náš <2>tím podpory.</2>",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

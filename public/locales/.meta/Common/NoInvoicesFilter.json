@@ -16,6 +16,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The filter is 筛选 in this interface and in the sibling empty states, here 过滤器. / The list filter is '筛选' in the interface and in the paired transactions text, not '过滤器'.",
+          "suggestion": "没有符合此筛选条件的发票。请尝试其他筛选条件，或清除筛选以查看所有发票。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

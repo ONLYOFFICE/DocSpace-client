@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"fərdi otaq\" is the name of the Custom room type; here separate rooms are meant, and \"iş sahəsi\" lacks its case ending.",
+          "suggestion": "Əvvəllər iş sahəsinə və ya ayrı-ayrı otaqlara dəvət edilmiş istifadəçilərin siyahısı burada görünəcək. Siz istənilən vaxt bu istifadəçiləri əməkdaşlığa dəvət edə biləcəksiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,13 +79,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Kutsuttu työtila' lacks the case ending: people are invited to the workspace.",
+          "suggestion": "Luettelo käyttäjistä, jotka on aiemmin kutsuttu työtilaan tai erillisiin huoneisiin, ilmestyy tähän. Voit kutsua näitä käyttäjiä yhteistyöhön milloin tahansa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms are called espaces, which is a different object (spaces).",
+          "suggestion": "La liste des utilisateurs précédemment invités à l'espace de travail ou à des salles séparées apparaîtra ici. Vous pourrez à tout moment inviter ces utilisateurs à collaborer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,13 +115,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'invitati allo spazio di lavoro o stanze separate' lacks the preposition before 'stanze', and 'separate' is a calque of 'individual rooms'.",
+          "suggestion": "Qui apparirà l’elenco degli utenti precedentemente invitati allo spazio di lavoro o a singole stanze. Potrai invitare questi utenti a collaborare in qualsiasi momento.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room is 「ルーム」; 「別室」 means another physical room",
+          "suggestion": "以前にワークスペースや個別のルームに招待したユーザーのリストがここに表示されます。これらのユーザーをいつでもコラボレーションのために招待することができるようになります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +151,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order: \"previously\" splits \"the workspace or separate rooms\", so the rooms no longer belong to the invitation.",
+          "suggestion": "ລາຍຊື່ຜູ້ໃຊ້ທີ່ເຄີຍຖືກເຊີນເຂົ້າພື້ນທີ່ເຮັດວຽກ ຫຼືຫ້ອງຕ່າງໆຈະປາກົດຢູ່ບ່ອນນີ້. ທ່ານຈະສາມາດເຊີນຜູ້ໃຊ້ເຫຼົ່ານີ້ເພື່ອຮ່ວມມືໄດ້ທຸກເວລາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +172,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: 'uitgenodigd naar' should be 'uitgenodigd voor'.",
+          "suggestion": "Hier verschijnt de lijst met gebruikers die eerder zijn uitgenodigd voor de werkruimte of afzonderlijke kamers. U kunt deze gebruikers te allen tijde uitnodigen om samen te werken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The word order breaks the meaning: it reads as a list of users or of separate rooms.",
+          "suggestion": "Tutaj pojawi się lista użytkowników zaproszonych wcześniej do przestrzeni roboczej lub poszczególnych pokoi. W każdej chwili możesz zaprosić ich do współpracy.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Letters with a cedilla are mixed with the correct ș, ț.",
+          "suggestion": "Lista de utilizatori invitați anterior în spațiul de lucru sau în săli separate va fi afișată aici. Puteți invita acești utilizatori să colaboreze în orice moment.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -184,7 +265,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Odvojene sobe' means detached rooms; the sense is individual rooms.",
+          "suggestion": "Lista korisnika koji su prethodno pozvani u radni prostor ili pojedinačne sobe pojaviće se ovde. Moći ćete da pozovete ove korisnike na saradnju u bilo koje vreme.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

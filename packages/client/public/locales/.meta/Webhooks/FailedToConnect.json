@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Пейлоуд' is a raw transliteration; the same section calls the payload 'данни'.",
+          "suggestion": "Не можахме да доставим тези данни: неуспешно свързване с хоста",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "'Hostiin' is the English word with a Finnish ending.",
+          "suggestion": "Tietosisältöä ei voitu toimittaa: yhteyden muodostaminen palvelimeen epäonnistui",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +100,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'payload' is translated as 'workload/congestion'; the field label says 'օգտակար բեռ'.",
+          "suggestion": "Մենք չկարողացանք առաքել այս օգտակար բեռը. չհաջողվեց միանալ հոսթին",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Carico utile' is a freight term; Italian developers say 'payload', as the button 'Visualizza payload grezzo' does.",
+          "suggestion": "Non è stato possibile consegnare questo payload: impossibile connettersi all'host",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +136,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'에게' is used only for people and animals; a host needs '에'.",
+          "suggestion": "이 페이로드를 전송하지 못했습니다: 호스트에 연결하는 데 실패했습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +157,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'datu piedāvājums' means a data offer; the payload is the data that is sent.",
+          "suggestion": "Mēs nevarējām piegādāt šos datus: neizdevās izveidot savienojumu ar hostu",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,13 +190,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Payload' is 'carga útil' in the other webhook strings; 'carga' alone reads as cargo.",
+          "suggestion": "Não foi possível entregar esta carga útil: falha ao conectar ao host",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'sarcină' reads as 'task', while payload is 'payload' in the same section; 'conectare' lacks the article.",
+          "suggestion": "Nu am putut livra acest payload: conectarea la gazdă a eșuat",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +232,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'k hostu' is an unnatural form; a host is 'hostiteľ' elsewhere.",
+          "suggestion": "Tento dátový obsah sa nám nepodarilo doručiť: nepodarilo sa pripojiť k hostiteľovi",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -208,7 +289,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"dështoi të lidhej\" has no clear subject after \"we couldn't\".",
+          "suggestion": "Nuk mundëm ta dorëzonim këtë ngarkesë: lidhja me hostin dështoi",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

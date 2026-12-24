@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Μόλις η ομάδα σας σάς προσκαλέσει να συνεργαστείτε, οι AI πράκτορες θα εμφανιστούν εδώ, έτοιμοι να βοηθήσουν με έγγραφα, διαχείριση γνώσης και καθημερινές εργασίες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +85,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After \"une fois que\" with a future main clause the future perfect is required.",
+          "suggestion": "Une fois que votre équipe vous aura invité à collaborer, les agents IA apparaîtront ici, prêts à vous aider avec les documents, la gestion des connaissances et les tâches quotidiennes.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {

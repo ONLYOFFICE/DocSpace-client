@@ -136,7 +136,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"submissão\" instead of \"envio\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Configure a submissão automática de formulários preenchidos deste espaço para uma base de dados externa. Será criada uma tabela na base de dados para cada formulário padrão após o preenchimento de uma cópia ou de acordo com um agendamento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +169,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Database is 'දත්ත ගබඩාව' (data store), while the connection fields call it 'දත්ත සමුදාය'.",
+          "suggestion": "මෙම අවකාශයෙන් සම්පූර්ණ කරන ලද පෝරම බාහිර දත්ත සමුදායකට ස්වයංක්‍රීයව යොමු කිරීම සකසන්න. පිටපතක් පිරවූ පසු හෝ කාලසටහනකට අනුව සෑම සම්මත පෝරමයක් සඳහාම දත්ත සමුදායේ වගුවක් නිර්මාණය වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,13 +202,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal imperative 'Подеси' in a description; the interface addresses the user formally.",
+          "suggestion": "Подесите аутоматско слање попуњених образаца из овог простора у спољну базу података. За сваки стандардни образац ће у бази података бити креирана табела након што се копија попуни или по распореду.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Podesi' in a description, while the interface addresses the user formally.",
+          "suggestion": "Podesite automatsko slanje popunjenih obrazaca iz ovog prostora u spoljnu bazu podataka. Za svaki standardni obrazac će u bazi podataka biti kreirana tabela nakon što se kopija popuni ili po rasporedu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

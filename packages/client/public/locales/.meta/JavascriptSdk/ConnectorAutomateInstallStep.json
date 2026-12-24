@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'deren' has no feminine or plural noun to refer to after a service name.",
+          "suggestion": "Fügen Sie die {{organizationName}} {{productName}} Integration aus dem App-Verzeichnis von {{serviceName}} hinzu.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Wtyczka' is the term for plugins; a connector is 'konektor', as in the Docs Connect section.",
+          "suggestion": "Dodaj konektor {{organizationName}} {{productName}} w {{serviceName}} z katalogu aplikacji tej usługi.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with the product name needs a hyphen in Dutch.",
+          "suggestion": "Voeg de {{organizationName}} {{productName}}-connector toe in {{serviceName}} vanuit de bijbehorende app-directory.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'kết nối' is a connection; a connector is 'trình kết nối' as in DocsConnect.",
+          "suggestion": "Thêm trình kết nối {{organizationName}} {{productName}} trong {{serviceName}} từ thư mục ứng dụng của nó.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A connector is translated as 'pripojenie' (connection), which the next steps use for the connection itself; elsewhere it is 'konektor'.",
+          "suggestion": "Pridajte konektor {{organizationName}} {{productName}} v {{serviceName}} z jeho katalógu aplikácií.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'savienotāju {{serviceName}} no tā' does not say that the connector is added in the service, because the uninflected name has no locative.",
+          "suggestion": "Pievienojiet {{organizationName}} {{productName}} savienotāju platformā {{serviceName}} no tās lietotņu kataloga.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "Backticks that are not in the source are shown to the user around both variables, and \"istifadə etmək\" needs the ablative.",
+          "suggestion": "{{value}} funksiyasından istifadə etmək üçün əvvəlcə ən azı bir {{aiProvider}} qoşduğunuzdan əmin olun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +61,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Před použitím' needs a genitive, but the feature name is inserted in the nominative.",
+          "suggestion": "Chcete-li používat {{value}}, ujistěte se, že je nejprve připojen alespoň jeden {{aiProvider}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +82,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variables are inserted in the nominative, which gives 'το Βάση Γνώσης' and 'έναν Πάροχος AI'.",
+          "suggestion": "Για να χρησιμοποιήσετε τη λειτουργία «{{value}}», βεβαιωθείτε πρώτα ότι έχει συνδεθεί τουλάχιστον ένας {{aiProvider}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +103,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Käyttää ... varten' is ungrammatical and the provider is inserted in the wrong case after 'yhden'.",
+          "suggestion": "Jotta voit käyttää toimintoa {{value}}, varmista ensin, että vähintään yksi {{aiProvider}} on yhdistetty.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,13 +124,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'նախքան' (before) is used without a complement and is cut off by commas, so the sentence is broken; 'first' is 'նախ'.",
+          "suggestion": "{{value}} օգտագործելու համար նախ համոզվեք, որ միացված է առնվազն մեկ {{aiProvider}}։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user as 'voi' while the settings interface uses 'tu'.",
+          "suggestion": "Per utilizzare {{value}}, assicurati di connettere prima almeno un {{aiProvider}}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +160,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'At least one' is lost, and the fixed particle 를 is wrong after the inserted word 지식.",
+          "suggestion": "{{value}}을(를) 사용하려면 먼저 {{aiProvider}}을(를) 하나 이상 연결해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,19 +181,46 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The nominative provider name is squeezed in before 'savienošana', which makes the sentence ungrammatical.",
+          "suggestion": "Lai izmantotu {{value}}, vispirms pārliecinieties, ka ir pievienots vismaz viens {{aiProvider}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An imperative cannot follow the fronted 'om ... te' clause; the main clause needs a subject.",
+          "suggestion": "Om {{value}} te gebruiken, moet u eerst ten minste één {{aiProvider}} aansluiten.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted nominative gives 'co najmniej jednego Dostawca AI', and 'połączyłeś' addresses only men.",
+          "suggestion": "Aby użyć funkcji „{{value}}”, najpierw podłącz co najmniej jedną usługę typu „{{aiProvider}}”.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +244,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variables are inserted in the nominative ('База знаний', 'ИИ-провайдер'), giving 'использовать База знаний' and 'подключите один ИИ-провайдер' instead of 'одного ИИ-провайдера'.",
+          "suggestion": "Для использования функции «{{value}}» сначала должен быть подключен хотя бы один {{aiProvider}}.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -166,13 +265,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The provider is inserted in the nominative, but after 'pripojili' the accusative is required ('aspoň jeden Poskytovateľ AI').",
+          "suggestion": "Ak chcete použiť {{value}}, najprv sa uistite, že je pripojený aspoň jeden {{aiProvider}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variables are inserted in the nominative ('Za uporabo Zbirka znanja', 'enega Ponudnik AI'), and 'se prepričajte, da najprej povežete' is a calque.",
+          "suggestion": "Za uporabo funkcije {{value}} najprej povežite vsaj eno storitev vrste {{aiProvider}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

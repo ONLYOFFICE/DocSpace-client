@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Faylında daxil deyilsə\" needs the dative, and \"girişinizdən məhrum olacaqsınız\" is a clumsy calque.",
+          "suggestion": "Hesabınız ehtiyat nüsxə faylına daxil deyilsə, girişi itirəcəksiniz. Zəhmət olmasa, düzgün ehtiyat nüsxə faylını bərpa etdiyinizdən əmin olun, çünki bu əməliyyat geri qaytarıla bilməz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Before a word starting with 'ф' the preposition must be 'във', an action is 'отменено' rather than 'обърнато', and the backup file is 'архивен файл' elsewhere.",
+          "suggestion": "Ако вашият акаунт не е включен в архивния файл, ще загубите достъп. Моля, уверете се, че възстановявате от правилния архивен файл, тъй като това действие не може да бъде отменено.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -72,6 +90,14 @@
           "suggestion": "Replace 'αρχείο καταγραφής' with 'αρχείο αντιγράφου ασφαλείας' (backup file) throughout the text.",
           "checked_at": "2026-04-13T09:27:34.943Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "αρχείο καταγραφής means 'log file', not 'backup file', and ανακαταστήσατε is the wrong tense and verb.",
+          "suggestion": "Εάν ο λογαριασμός σας δεν περιλαμβάνεται στο αρχείο αντιγράφου ασφαλείας, θα χάσετε την πρόσβαση. Βεβαιωθείτε ότι επαναφέρετε το σωστό αρχείο αντιγράφου ασφαλείας, καθώς αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -85,7 +111,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Backup file is 'varmuuskopiotiedosto' elsewhere, not 'varmistustiedosto'.",
+          "suggestion": "Jos tilisi ei sisälly varmuuskopiotiedostoon, menetät pääsyn. Varmista, että palautat oikean varmuuskopiotiedoston, sillä tätä toimintoa ei voi kumota.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -97,13 +132,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Backup file is called 'recovery file', and 'cannot be undone' uses a non-existent verb. / 'backup file' is translated as 'recovery file'; the settled term is 'պահուստային ֆայլ'.",
+          "suggestion": "Եթե ձեր հաշիվը ներառված չէ պահուստային ֆայլում, դուք կկորցնեք մուտքը։ Խնդրում ենք համոզվել, որ վերականգնում եք ճիշտ պահուստային ֆայլը, քանի որ այս գործողությունը հնարավոր չէ հետարկել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Formal 'Suo account', 'perderà', 'Si assicuri' while the same dialog addresses the user as 'tu' ('Stai per ripristinare').",
+          "suggestion": "Se il tuo account non è incluso nel file di backup, perderai l'accesso. Assicurati di ripristinare il file di backup corretto, poiché questa azione non può essere annullata.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -127,7 +180,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'saglabāšanas fails' is a save file, not a backup file, and 'atgrenojat' is not a word.",
+          "suggestion": "Ja jūsu konts nav iekļauts dublējuma failā, jūs zaudēsiet piekļuvi. Lūdzu, pārliecinieties, ka atjaunojat no pareizā dublējuma faila, jo šo darbību nevar atsaukt.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -139,13 +201,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The formal 'Państwo' breaks the informal register used in the rest of the dialog and the interface.",
+          "suggestion": "Jeśli Twojego konta nie ma w pliku kopii zapasowej, utracisz dostęp. Upewnij się, że przywracasz właściwy plik kopii zapasowej, ponieważ tej akcji nie można cofnąć.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Se a sua conta não estiver incluída no ficheiro de backup, perderá o acesso. Por favor, certifique-se de que está a restaurar o ficheiro de backup correto, pois esta ação não pode ser desfeita.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -157,49 +237,121 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup file is 'fișier de rezervă' elsewhere, not 'fișier de backup'.",
+          "suggestion": "Dacă contul dumneavoastră nu este inclus în fișierul de rezervă, veți pierde accesul. Vă rugăm să vă asigurați că restaurați fișierul de rezervă corect, deoarece această acțiune nu poate fi anulată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'К ней' says that access to the account is lost, while the warning is about losing access to the workspace.",
+          "suggestion": "Если ваша учетная запись не включена в файл резервной копии, вы потеряете доступ к рабочему пространству. Пожалуйста, убедитесь, что вы восстанавливаете правильный файл резервной копии, поскольку это действие отменить невозможно.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Uses 'replace' for restoring the backup.",
+          "suggestion": "ඔබගේ ගිණුම උපස්ථ ගොනුවෙහි ඇතුළත් නොවේ නම්, ඔබට ප්‍රවේශය අහිමි වනු ඇත. මෙම ක්‍රියාව ආපසු හැරවිය නොහැකි බැවින්, ඔබ නිවැරදි උපස්ථ ගොනුව පුනර්ස්ථාපනය කරන බවට වග බලා ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'akcia nie je zvratená' does not say that the action cannot be undone.",
+          "suggestion": "Ak váš účet nie je súčasťou záložného súboru, stratíte prístup. Uistite sa, že obnovujete správny záložný súbor, pretože túto akciu nie je možné vrátiť späť.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Prevrniti' means to tip over; an action is undone with 'razveljaviti'.",
+          "suggestion": "Če vaš račun ni vključen v varnostno kopijo, boste izgubili dostop. Preverite, ali obnavljate pravo varnostno kopijo, saj tega dejanja ni mogoče razveljaviti.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is \"rivendos\" and a backup file is \"skedar rezervë\" elsewhere.",
+          "suggestion": "Nëse llogaria juaj nuk është përfshirë në skedarin rezervë, do të humbni aksesin. Ju lutemi sigurohuni që po rivendosni skedarin e duhur rezervë, pasi ky veprim nuk mund të zhbëhet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Ако ваш кориснички налог није укључен у датотеку резервне копије, изгубићете приступ. Уверите се да повраћате исправну датотеку резервне копије, јер ова радња не може бити поништена.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl, and izgubit ćete is not the Serbian spelling.",
+          "suggestion": "Ukoliko vaš nalog nije deo datoteke rezervne kopije, izgubićete pristup. Molimo vas da proverite da vraćate ispravnu datoteku rezervne kopije, jer ova akcija ne može biti poništena.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

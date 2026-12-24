@@ -64,7 +64,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+          "suggestion": "Ελέγξτε τον τρόπο με τον οποίο προσκαλούνται νέα μέλη και επισκέπτες στον χώρο εργασίας σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -106,7 +115,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Member is '멤버' in the interface, not '구성원'.",
+          "suggestion": "워크스페이스에 새 멤버와 게스트를 초대하는 방법을 관리하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -148,7 +166,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Guest role is 'invitat', not 'oaspete'.",
+          "suggestion": "Controlați modul în care pot fi adăugați membri noi și invitați în spațiul dvs. de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +187,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Guest is named differently from the rest of the interface.",
+          "suggestion": "ඔබේ වැඩ අවකාශයට නව සාමාජිකයින්ට සහ අමුත්තන්ට ආරාධනා කළ හැකි ආකාරය පාලනය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +232,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest role is 'konuk' in the interface, not 'misafir'. / Guest is 'konuk' in the interface, not 'misafir'.",
+          "suggestion": "Çalışma alanınıza yeni üyelerin ve konukların nasıl davet edilebileceğini denetleyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

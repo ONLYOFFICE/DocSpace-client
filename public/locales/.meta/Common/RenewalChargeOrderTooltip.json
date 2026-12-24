@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Le solde de votre portefeuille sera utilisé en premier. Si les fonds sont insuffisants, le montant restant sera débité de votre méthode de paiement par défaut.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'belasten' takes the payment method as its object; 'der Betrag wird der Zahlungsmethode belastet' is wrong government.",
+          "suggestion": "Zuerst wird Ihr Wallet-Guthaben verwendet. Reichen die Mittel nicht aus, wird Ihre Standard-Zahlungsmethode mit dem Restbetrag belastet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Standaardbetaalmethode' and 'portemonneesaldo' are single words in Dutch.",
+          "suggestion": "Uw portemonneesaldo wordt als eerste gebruikt. Als er onvoldoende saldo is, wordt het resterende bedrag in rekening gebracht op uw standaardbetaalmethode.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

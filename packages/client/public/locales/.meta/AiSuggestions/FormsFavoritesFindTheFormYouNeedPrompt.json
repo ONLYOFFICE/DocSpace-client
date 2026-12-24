@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Спросите меня поисковый запрос' has wrong government; the verb needs 'о' with the prepositional case.",
+          "suggestion": "Найдите форму в моих избранных пространствах форм и верните наиболее релевантные результаты. Если эта информация не указана, спросите меня о поисковом запросе и полезных фильтрах, таких как владелец, дата, тип или статус.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'favorite' is attached to the forms instead of the spaces.",
+          "suggestion": "Գտեք ձև ձևերի իմ նախընտրելի տարածքներում և վերադարձրեք առավել համապատասխան արդյունքները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ որոնման բառը և օգտակար զտիչները, ինչպիսիք են սեփականատերը, ամսաթիվը, տեսակը կամ կարգավիճակը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Запитайте мене пошуковий запит\" has two accusative objects and a tautology; \"запитати\" a person needs \"про\", as in the other prompts.",
+          "suggestion": "Знайдіть форму в моїх улюблених просторах форм і поверніть найрелевантніші результати. Якщо ця інформація не вказана, запитайте мене про пошуковий запит і корисні фільтри, як-от власник, дата, тип або статус.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τον...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε μια φόρμα στους αγαπημένους μου χώρους φορμών και επιστρέψτε τα πιο σχετικά αποτελέσματα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τον όρο αναζήτησης και χρήσιμα φίλτρα, όπως κάτοχο, ημερομηνία, τύπο ή κατάσταση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni një formular në hapësirat e mia të preferuara të formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

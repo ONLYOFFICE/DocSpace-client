@@ -58,13 +58,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+          "suggestion": "Bu keçid vasitəsilə qeydiyyat artıq mümkün deyil, çünki müddəti bitmişdir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The other invitation link messages say 'линк', but this one says 'връзка'.",
+          "suggestion": "Регистрацията чрез този линк вече не е налична, тъй като срокът му е изтекъл.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -154,19 +172,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"registo\" instead of \"registro\"; this string uses the other word.",
+          "suggestion": "O registo via este link já não está disponível, pois o seu prazo de validade expirou.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Registration via a link is 'registro' in the other messages of this panel, including the toast text shown with this one, but 'cadastro' here.",
+          "suggestion": "O registro por meio deste link não está mais disponível, pois seu prazo de validade expirou.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Link is 'link' everywhere else, not 'legătură'.",
+          "suggestion": "Înregistrarea prin acest link nu mai este disponibilă deoarece a expirat perioada de valabilitate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -190,13 +235,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Življenjski ciklus minil' is a non-Slovenian calque; a link has a validity that expires.",
+          "suggestion": "Registracija prek te povezave ni več na voljo, ker je njena veljavnost potekla.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"liênci\" is a broken word; link is \"lidhje\".",
+          "suggestion": "Regjistrimi përmes kësaj lidhjeje nuk është më i disponueshëm pasi ka skaduar kohëzgjatja e saj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

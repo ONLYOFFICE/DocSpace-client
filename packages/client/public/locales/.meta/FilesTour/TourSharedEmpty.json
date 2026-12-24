@@ -24,6 +24,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Вам пока ничего не открыли' is unclear colloquial wording for sharing files.",
+          "suggestion": "Вам пока ни к чему не предоставили доступ. Файлы и папки появятся здесь, как только кто-нибудь даст вам к ним доступ.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Non è ancora stato condiviso nulla con te. File e cartelle compariranno qui non appena qualcuno ti darà accesso.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+          "suggestion": "目前还没有人与您共享任何内容。一旦有人向您开放访问权限，文件和文件夹就会出现在这里。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "まだ何も共有されていません。誰かがアクセス権を付与すると、ファイルやフォルダがここに表示されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', not 'фасцикла'.",
+          "suggestion": "Са вама још ништа није подељено. Датотеке и фолдери појавиће се овде чим вам неко да приступ.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Folder' is 'папка' in the interface, not 'тека'. / Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+          "suggestion": "Вам поки що нічого не надали. Файли та папки з’являться тут, щойно хтось надасть вам до них доступ.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Sa vama još ništa nije podeljeno. Datoteke i folderi pojaviće se ovde čim vam neko da pristup.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Access rights is '액세스 권한' in the interface, not '접근 권한'.",
+          "suggestion": "아직 공유된 항목이 없습니다. 누군가 액세스 권한을 주면 파일과 폴더가 여기에 표시됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

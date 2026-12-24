@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The backup copy the user downloads is 'النسخة الاحتياطية'; 'النسخ الاحتياطي' is the process of backing up.",
+          "suggestion": "يتم تخزين نسختك الاحتياطية في قسم \"النسخ الاحتياطي\"، وستتمكن من تنزيلها في غضون 24 ساعة بعد إنشائها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Backup' is 'Backup' in the interface, and the same sentence already uses it.",
+          "suggestion": "Ihr Backup wird im Bereich „Backup“ gespeichert, und Sie haben nach der Erstellung 24 Stunden Zeit, es herunterzuladen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"transferir\" instead of \"baixar/descarregar\", \"backup\" instead of \"cópia de segurança\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "O seu backup é armazenado na secção \"Backup\" e terá 24 horas para o transferir depois de ser criado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,25 +169,61 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Secția' means a department, a UI section is 'secțiunea'; '24 ore' lacks 'de', the clauses are comma-spliced, and the section name does not match its label.",
+          "suggestion": "Copia de rezervă este stocată în secțiunea „Copie de rezervă” și o puteți descărca în termen de 24 de ore de la creare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Download is 'скачать' in the interface; 'загрузить' means upload.",
+          "suggestion": "Резервная копия будет храниться в разделе «Резервное копирование», вы сможете скачать ее в течение 24 часов с момента создания.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Backup' is left in English twice, including the section name.",
+          "suggestion": "ඔබේ උපස්ථය \"උපස්ථය\" කොටසේ ගබඩා කර ඇති අතර, එය සෑදීමෙන් පසු බාගැනීමට ඔබට පැය 24ක් ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There is a wrong comma before 'a', the quotation marks are not Slovak, and the word order suggests the wrong thing about the 24 hours.",
+          "suggestion": "Záloha sa ukladá v sekcii „Záloha“ a po vytvorení si ju môžete stiahnuť do 24 hodín.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +235,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Rezerva\" alone means reserve; a backup and the Backup section are \"kopje rezervë\".",
+          "suggestion": "Kopja juaj rezervë ruhet në seksionin \"Kopje rezervë\" dhe do të keni 24 orë kohë për ta shkarkuar pasi të krijohet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -196,7 +268,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is labelled \"Резервне копіювання\", not \"Резервна копія\".",
+          "suggestion": "Ваша резервна копія зберігається в розділі «Резервне копіювання», і у вас буде 24 години на її завантаження після створення.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

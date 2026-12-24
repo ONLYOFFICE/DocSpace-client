@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة.",
+          "suggestion": "<1>انقر هنا</1> لترقية خطة التعرفة الخاصة بك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'aktualisieren' means to update or refresh; the sibling strings say 'Tarifplan erweitern' for an upgrade.",
+          "suggestion": "<1>Klicken Sie hier</1>, um Ihren Tarifplan zu erweitern.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+          "suggestion": "<1>Haga clic aquí</1> para actualizar su plan tarifario.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,7 +103,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for upgrading a plan is 'mettre à niveau'; one does not 'augmenter' a plan. / Augmenter un plan is not idiomatic and differs from mettre à niveau used in the other banners.",
+          "suggestion": "<1>Cliquez ici</1> pour mettre à niveau votre plan tarifaire.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A tariff plan is ແຜນການ (plan of action) here; the settled term is ແຜນລາຄາ",
+          "suggestion": "<1>ກົດບ່ອນນີ້</1> ເພື່ອຍົກລະດັບແຜນລາຄາຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Tariff plan' is 'plan taryfowy', as in the version of this text for other users.",
+          "suggestion": "<1>Kliknij tutaj</1>, aby uaktualnić swój plan taryfowy.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'schimba' loses the upgrade that sibling strings call 'a face upgrade la planul tarifar', and 'dvs' lacks its full stop.",
+          "suggestion": "<1>Apăsați aici</1> pentru a face upgrade la planul dvs. tarifar.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_tag",
+          "severity": "major",
+          "description": "The link tag wraps the whole sentence instead of 'Click here', and the word for tariff is garbled.",
+          "suggestion": "ඔබේ ගාස්තු සැලසුම උත්ශ්‍රේණි කිරීමට <1>මෙතැන ක්ලික් කරන්න</1>.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +244,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "An extra space inside the link gives a double space.",
+          "suggestion": "<1>Кликните овде</1> да бисте надоградили ваш тарифни план.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -196,13 +277,46 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Tariff plan is 'gói cước' in the sibling banners, not 'gói dịch vụ'.",
+          "suggestion": "<1>Nhấp vào đây</1> để nâng cấp gói cước của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Tariff plan is '资费套餐', not '费用版本'.",
+          "suggestion": "<1>点击此处</1>升级您的资费套餐。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Informal \"kliko\" together with the formal \"tuaj\". / Informal \"kliko\" together with the formal \"tuaj\".",
+          "suggestion": "<1>Klikoni këtu</1> për të përmirësuar planin tuaj tarifor.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

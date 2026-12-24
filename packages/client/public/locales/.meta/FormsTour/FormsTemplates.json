@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Raccogli di nuovo gli stessi moduli? Salva lo spazio come modello per riutilizzarne moduli, cartelle e impostazioni. Crea il prossimo spazio a partire dal modello, poi verifica chi ha accesso prima di raccogliere le risposte.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are called '回复' in the interface, not '答复'.",
+          "suggestion": "需要再次收集相同的表单？将空间另存为模板，即可复用其中的表单、文件夹和设置。基于它创建下一个空间，然后在收集回复前检查谁拥有访问权限。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "同じフォームを何度も収集しますか？スペースをテンプレートとして保存すると、そのフォーム、フォルダ、設定を再利用できます。そこから次のスペースを作成し、回答を収集する前にアクセスできるユーザーを確認しましょう。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', not 'фасцикла'.",
+          "suggestion": "Поново прикупљате исте обрасце? Сачувајте простор као шаблон да бисте поново користили његове обрасце, фолдере и подешавања. Направите из њега следећи простор, а затим проверите ко има приступ пре прикупљања одговора.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Folder' is 'папка' in the interface, not 'тека'. / Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+          "suggestion": "Знову збираєте ті самі форми? Збережіть простір як шаблон, щоб повторно використовувати його форми, папки та налаштування. Створіть із нього наступний простір, а потім перевірте, хто має доступ, перш ніж збирати відповіді.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Ponovo prikupljate iste obrasce? Sačuvajte prostor kao šablon da biste ponovo koristili njegove obrasce, foldere i podešavanja. Iz njega kreirajte sledeći prostor, a zatim pre prikupljanja odgovora proverite ko ima pristup.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Access rights is '액세스 권한' in the interface, not '접근 권한'.",
+          "suggestion": "같은 양식을 다시 수집하시나요? 공간을 템플릿으로 저장해 양식, 폴더, 설정을 재사용하세요. 템플릿에서 다음 공간을 만든 후, 응답을 수집하기 전에 액세스 권한이 있는 사람을 검토하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -76,13 +76,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'articles' means goods or press articles; list items are 'éléments'.",
+          "suggestion": "Aucun résultat ne correspond à ce filtre. Essayez-en un autre ou effacez le filtre pour afficher tous les éléments.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'filter' is the settled 'զտիչ'; this string says 'ֆիլտր'.",
+          "suggestion": "Ոչ մի արդյունք չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ կամ ջնջեք զտիչը՝ բոլոր տարրերը դիտելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,19 +112,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」, and the advice ends as a statement 「表示します」",
+          "suggestion": "このフィルターに一致する結果はありません。別のフィルターを試すか、フィルターをクリアしてすべてのアイテムを表示してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'다른 항목' (another item) should be another filter, and '삭제' suggests deleting instead of clearing the filter.",
+          "suggestion": "이 필터와 일치하는 결과가 없습니다. 다른 필터를 사용하거나 필터를 지워 모든 항목을 확인하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Filter\" has another word here; the settled term is ຕົວກອງ",
+          "suggestion": "ບໍ່ມີຜົນໄດ້ຮັບທີ່ກົງກັບຕົວກອງນີ້. ລອງໃຊ້ຕົວກອງອື່ນ ຫຼືລຶບລ້າງເພື່ອເບິ່ງລາຍການທັງໝົດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'Filtru' needs the definite article.",
+          "suggestion": "Niciun rezultat nu corespunde acestui filtru. Încercați un alt filtru sau ștergeți filtrul pentru a vedea toate elementele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

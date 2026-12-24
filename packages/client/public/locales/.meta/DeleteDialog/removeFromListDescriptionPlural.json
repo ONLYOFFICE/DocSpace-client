@@ -28,37 +28,91 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "أنت على وشك إزالة <1>عناصر ({{count}})</1> من القائمة. هل أنت متأكد من رغبتك في المتابعة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "A hard-coded \"1\" replaced the word \"items\", so the dialog shows \"1 piece (5)\"; \"siyahidan\" and \"hazırıqsınız\" are broken words.",
+          "suggestion": "Siz <1>elementləri ({{count}})</1> siyahıdan silmək üzrəsiniz. Davam etmək istədiyinizə əminsiniz?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says the items will be deleted, while they are only removed from the list; 'елемента(а)' is also a broken form.",
+          "suggestion": "Ще премахнете <1>елементи ({{count}})</1> от списъка. Сигурни ли сте, че искате да продължите?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'From the list' is lost, so it reads as deleting the items, and 'Odstraníte položek' has a wrong case.",
+          "suggestion": "Odstraníte <1>položky ({{count}})</1> ze seznamu. Jste si jistí, že chcete pokračovat?",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Sie werden ... entfernen' reads as a prediction or an order, and the number in brackets stands before the noun, unlike the sibling strings.",
+          "suggestion": "Sie sind dabei, <1>Elemente ({{count}})</1> aus der Liste zu entfernen. Sind Sie sicher, dass Sie fortfahren möchten?",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Ετοιμαστείτε' is a command ('Get ready to remove') instead of 'You are about to remove'.",
+          "suggestion": "Ετοιμάζεστε να αφαιρέσετε <1>στοιχεία ({{count}})</1> από τη λίστα. Είστε σίγουροι ότι θέλετε να συνεχίσετε;",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +130,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article before 'éléments' is missing.",
+          "suggestion": "Vous êtes sur le point de supprimer les <1>éléments ({{count}})</1> de la liste. Souhaitez-vous vraiment continuer ?",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +163,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The counter 개 stands before the noun with no number, '개 항목(3)', which is broken Korean.",
+          "suggestion": "목록에서 <1>항목({{count}})</1>을 삭제하려고 합니다. 계속 진행하시겠습니까?",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,25 +184,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The items are only removed from the list ('noņemt'), not deleted.",
+          "suggestion": "Jūs gatavojaties noņemt <1>vienumus ({{count}})</1> no saraksta. Vai tiešām vēlaties turpināt?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The rest of the interface asks 'Weet u zeker dat u door wilt gaan?'; 'Bent u zeker dat' is non-standard in the Netherlands.",
+          "suggestion": "U staat op het punt om <1>items ({{count}})</1> uit de lijst te verwijderen. Weet u zeker dat u door wilt gaan?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'you will mark for deletion' and omits 'from the list', so it sounds as if the items were deleted.",
+          "suggestion": "Zamierzasz usunąć <1>elementy ({{count}})</1> z listy. Czy na pewno chcesz kontynuować?",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English word 'items' is left in, and 'Você está prestes' and 'Tem certeza' are Brazilian.",
+          "suggestion": "Está prestes a remover <1>itens ({{count}})</1> da lista. Tem a certeza de que pretende continuar?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +256,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The bracketed number stands before a genitive plural ('(2) элементов'), which is wrong for many numbers and not how counts are written.",
+          "suggestion": "Вы собираетесь удалить <1>элементы ({{count}})</1> из списка. Продолжить?",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -160,13 +277,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'from the list' is lost, so the user is told that the items themselves will be deleted.",
+          "suggestion": "Chystáte sa odstrániť <1>položky ({{count}})</1> zo zoznamu. Ste si istí, že chcete pokračovať?",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Odstranite boste' is not a verb form, 'from the list' is lost, and items are 'elementi' in the interface.",
+          "suggestion": "S seznama boste odstranili <1>elemente ({{count}})</1>. Ste prepričani, da želite nadaljevati?",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,19 +325,46 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Uses 'delete' for removing from the list, and the case ending of the object is missing.",
+          "suggestion": "<1>Öğeleri ({{count}})</1> listeden kaldırmak üzeresiniz. Devam etmek istediğinizden emin misiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "critical",
+          "description": "\"from the list\" is lost, so the user is told that the items themselves will be deleted; the noun form is also wrong for numbers such as 2.",
+          "suggestion": "Ви збираєтесь видалити <1>елементи ({{count}})</1> зі списку. Ви впевнені, що хочете продовжити?",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'items' is left in English.",
+          "suggestion": "Bạn sắp xóa <1>các mục ({{count}})</1> khỏi danh sách. Bạn có chắc chắn muốn tiếp tục không?",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

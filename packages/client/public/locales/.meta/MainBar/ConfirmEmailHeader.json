@@ -42,6 +42,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Features' as functions is 'recursos'; 'características' means characteristics, and 'Favor ativar' is bureaucratic.",
+          "suggestion": "Ative seu e-mail ({{ email }}) para ter acesso aos recursos do espaço de trabalho.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The address is inserted in the middle of the abbreviation 'էլ. հասցե'.",
+          "suggestion": "Խնդրում ենք ակտիվացնել ձեր էլ. հասցեն ({{ email }})՝ աշխատանքային տարածքի գործառույթներին հասանելիություն ստանալու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Aktivirajte svoju email adresu ({{ email }}) da biste dobili pristup funkcijama radnog prostora.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"e-mail\" instead of \"email\"; this string uses the other word.",
+          "suggestion": "Por favor, confirme o seu e-mail ({{ email }}) para ter acesso às funcionalidades do espaço de trabalho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The address in brackets stands before '이메일' without a space.",
+          "suggestion": "워크스페이스 기능에 액세스하려면 이메일({{ email }})을 활성화하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The possessive σας is cut off from its noun by the address in brackets.",
+          "suggestion": "Ενεργοποιήστε το email σας ({{ email }}) για να αποκτήσετε πρόσβαση στις λειτουργίες του χώρου εργασίας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The address in brackets splits 'e-mail naslov' in two, and the address form is informal.",
+          "suggestion": "Aktivirajte svoj e-poštni naslov ({{ email }}) za dostop do funkcij delovnega prostora.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

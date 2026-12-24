@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Téléchargez-en un que vous avez déjà' reads as downloading a form one already has; the settled term for upload is 'téléverser'. / Upload is translated with the word used for Download.",
+          "suggestion": "Voici le formulaire PDF que les gens remplissent. Téléversez-en un que vous avez déjà, ou choisissez un modèle dans la galerie sans quitter l'espace de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Questo è il modulo PDF che le persone compilano. Caricane uno che hai già o scegli un modello dalla galleria senza uscire dallo spazio di lavoro.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+          "suggestion": "这是供人们填写的 PDF 表单。上传您已有的表单，或无需离开工作区即可从模板库中选择模板。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Templates of the template gallery are called 'ձևանմուշ', not 'կաղապար'.",
+          "suggestion": "Սա այն PDF ձևն է, որը մարդիկ լրացնում են։ Վերբեռնեք արդեն առկա ձևը կամ ընտրեք ձևանմուշ գալերեայից՝ առանց աշխատանքային տարածքից դուրս գալու։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "PDF is written in Latin script elsewhere (PDF образац).",
+          "suggestion": "Ово је PDF образац који људи попуњавају. Отпремите онај који већ имате или изаберите шаблон из галерије без напуштања радног простора.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

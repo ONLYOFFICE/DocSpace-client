@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup codes are \"ehtiyat kodları\" in the dialog title, here they are \"rezerv kodları\".",
+          "suggestion": "Telefonunuza girişiniz olmadıqda daxil olmaq üçün ehtiyat kodlarından istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,19 +61,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Loses that the codes are used to sign in; the interface spells the word 'Backup'.",
+          "suggestion": "Benutzen Sie Backup-Codes zum Anmelden, wenn Sie keinen Zugriff auf Ihr Handy haben.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The full sentence lacks its final period, unlike the English and the sentence shown next to it.",
+          "suggestion": "Χρησιμοποιήστε εφεδρικούς κωδικούς για να συνδεθείτε όταν δεν έχετε πρόσβαση στο τηλέφωνό σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The instruction refers to a future situation, so 'cuando' needs the subjunctive, and 'usted' is redundant.",
+          "suggestion": "Utilice códigos de copia de seguridad para iniciar sesión cuando no tenga acceso a su teléfono.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'մուտք չունեք ձեր հեռախոսը' has the wrong case and uses 'entry' for having the phone at hand.",
+          "suggestion": "Օգտագործեք պահուստային կոդեր՝ մուտք գործելու համար, երբ ձեր հեռախոսը հասանելի չէ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound is one word, 'back-upcodes', and sign in is 'aanmelden' elsewhere.",
+          "suggestion": "Gebruik back-upcodes om u aan te melden als u geen toegang hebt tot uw telefoon.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -196,13 +250,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Không có quyền truy cập vào điện thoại' is a calque that says the user lacks permission for the phone, not that the phone is out of reach.",
+          "suggestion": "Sử dụng mã dự phòng để đăng nhập khi bạn không thể sử dụng điện thoại của mình.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup codes are \"kodet rezervë\" in the profile and on the login page.",
+          "suggestion": "Përdorni kodet rezervë për t'u identifikuar kur nuk keni akses në telefonin tuaj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

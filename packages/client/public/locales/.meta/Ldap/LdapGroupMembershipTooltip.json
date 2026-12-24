@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article before \"LDAP server\", and the section is now called \"Contacts\", not \"Accounts\".",
+          "suggestion": "Enable this option if you want to add groups from the LDAP server to the workspace Contacts. Please note that only users who belong to these groups will be added.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'LDAP server' became 'LDAP directory', and the section is called جهات الاتصال in the interface, not Accounts.",
+          "suggestion": "قم بتمكين هذا الخيار إذا كنت تريد إضافة مجموعات من خادم LDAP إلى جهات الاتصال في مساحة العمل. يرجى ملاحظة أنه سيتم إضافة المستخدمين الذين ينتمون إلى هذه المجموعات فقط.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +58,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'В работното пространство профили' is a broken phrase, and the section is called 'Контакти'.",
+          "suggestion": "Активирайте тази опция, ако искате да добавите групи от LDAP сървъра в раздел Контакти на работното пространство. Молим да имате предвид, че ще бъдат добавени само потребители, които принадлежат към тези групи.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,19 +79,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Groups are added to the section, which is now called 'Kontakte', not to 'workspace accounts'.",
+          "suggestion": "Aktivieren Sie diese Option, wenn Sie Gruppen vom LDAP-Server zu den Kontakten des Arbeitsbereichs hinzufügen möchten. Bitte beachten Sie, dass nur Benutzer, die zu diesen Gruppen gehören, hinzugefügt werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "The section is now called Επαφές, so users will not find Λογαριασμούς.",
+          "suggestion": "Ενεργοποιήστε αυτήν την επιλογή εάν θέλετε να προσθέσετε ομάδες από τον διακομιστή LDAP στις Επαφές του χώρου εργασίας. Λάβετε υπόψη ότι θα προστεθούν μόνο οι χρήστες που ανήκουν σε αυτές τις ομάδες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is now called 'Contactos', not accounts, and enable is 'activar' in the rest of the interface.",
+          "suggestion": "Active esta opción si desea añadir grupos desde el servidor LDAP a los Contactos del espacio de trabajo. Por favor, tenga en cuenta que solo se añadirán los usuarios que pertenecen a estos grupos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,31 +136,76 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'աշխատանքային տարածք հաշիվներում' has no genitive, and the section is now called Contacts. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Միացրեք այս տարբերակը, եթե ցանկանում եք LDAP սերվերից խմբեր ավելացնել աշխատանքային տարածքի Կոնտակտներ բաժնում։ Խնդրում ենք նկատի ունենալ, որ կավելացվեն միայն այս խմբերին պատկանող օգտատերերը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "The section is now called 'Contatti'; adding groups 'to the accounts' makes no sense.",
+          "suggestion": "Abilita questa opzione se desideri aggiungere gruppi dal server LDAP ai Contatti dello spazio di lavoro. Tieni presente che verranno aggiunti solo gli utenti che appartengono a questi gruppi.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The section is named 「連絡先」, not accounts, and there are stray spaces between the words",
+          "suggestion": "LDAPサーバーからワークスペースの「連絡先」にグループを追加する場合は、このオプションを有効にしてください。これらのグループに所属するユーザーのみが追加されることにご注意ください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called '연락처' (Contacts) in the interface, not '계정'.",
+          "suggestion": "LDAP 서버의 그룹을 워크스페이스 연락처에 추가하려면 이 옵션을 활성화하세요. 해당 그룹에 속한 사용자만 추가된다는 점을 참고하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses the informal \"ເຈົ້າ\" next to ທ່ານ, a stray \"also\" and another word for server than the settled ເຊີບເວີ. / Uses the informal \"ເຈົ້າ\" next to ທ່ານ, a stray \"also\" and another word for server than the settled ເຊີບເວີ.",
+          "suggestion": "ເປີດຕົວເລືອກນີ້ຖ້າທ່ານຕ້ອງການເພີ່ມກຸ່ມຈາກເຊີບເວີ LDAP ໃສ່ລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງພື້ນທີ່ເຮັດວຽກ. ກະລຸນາສັງເກດວ່າສະເພາະຜູ້ໃຊ້ທີ່ຢູ່ໃນກຸ່ມເຫຼົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເພີ່ມ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +217,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'naar de werkruimte Accounts' is ungrammatical, the section is called 'Contacten', and the article before 'LDAP-server' is missing.",
+          "suggestion": "Schakel deze optie in als u groepen van de LDAP-server wilt toevoegen aan Contacten in de werkruimte. Houd er rekening mee dat alleen gebruikers die tot deze groepen behoren, worden toegevoegd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,31 +238,76 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The section is now called Contacts, not Accounts ('contas'), and 'usuários' is Brazilian. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Ative esta opção se desejar adicionar grupos do servidor LDAP aos Contactos do espaço de trabalho. Tenha em atenção que apenas serão adicionados os utilizadores que pertencem a esses grupos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'Contatos' in the interface, not 'contas'.",
+          "suggestion": "Ative esta opção se desejar adicionar grupos do servidor LDAP aos Contatos do espaço de trabalho. Observe que apenas usuários que pertencem a esses grupos serão adicionados.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'aceată', the wrong agreements 'ale' and 'adăugate', and the section is now called 'Contacte', not 'Conturi'.",
+          "suggestion": "Activați această opțiune dacă doriți să adăugați grupuri de pe serverul LDAP în secțiunea Contacte a spațiului de lucru. Vă rugăm să rețineți că vor fi adăugați numai utilizatorii din aceste grupuri.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Добавить группы в учетные записи' is meaningless: the section meant is now called «Контакты».",
+          "suggestion": "Включите эту опцию, если вы хотите добавить группы с сервера LDAP в раздел «Контакты» рабочего пространства. Обратите внимание, что будут добавлены только пользователи, принадлежащие к этим группам.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The server is called සේවකය ('employee'), groups සමූහ, the last sentence is ungrammatical and the section is now Contacts.",
+          "suggestion": "ඔබට LDAP සේවාදායකයෙන් වැඩ අවකාශයේ සම්බන්ධතා වෙත කණ්ඩායම් එක් කිරීමට අවශ්‍ය නම් මෙම විකල්පය සක්‍රිය කරන්න. මෙම කණ්ඩායම්වලට අයත් පරිශීලකයින් පමණක් එක් කරනු ලබන බව කරුණාවෙන් සලකන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,31 +319,76 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address mixed with the formal one, and the section is now called 'Kontakti', not 'računi'.",
+          "suggestion": "Omogočite to možnost, če želite dodati skupine iz strežnika LDAP v razdelek Kontakti delovnega prostora. Upoštevajte, da bodo dodani samo uporabniki, ki pripadajo tem skupinam.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "The section is now called \"Kontaktet\", and informal and formal address are mixed. / The section is now called \"Kontaktet\", and informal and formal address are mixed.",
+          "suggestion": "Aktivizoni këtë opsion nëse dëshironi të shtoni grupe nga serveri LDAP te Kontaktet e hapësirës së punës. Ju lutemi vini re se do të shtohen vetëm përdoruesit që u përkasin këtyre grupeve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'У радни простор Налоге' does not agree, the section is now 'Контакти', and the letter 'ћ' is broken twice.",
+          "suggestion": "Омогућите ову опцију ако желите да додате групе са LDAP сервера у Контакте радног простора. Имајте на уму да ће бити додати само корисници који припадају овим групама.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'u radni prostor Naloge' is broken, and the section is now called Kontakti.",
+          "suggestion": "Omogućite ovu opciju ako želite da dodate grupe sa LDAP servera u Kontakte radnog prostora. Imajte na umu da će biti dodati samo korisnici koji pripadaju ovim grupama.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "The section is now called 'Kişiler'; there is no 'Hesaplar' section. / The section is now called 'Kişiler'; there is no 'Hesaplar' section.",
+          "suggestion": "LDAP sunucusundan çalışma alanının Kişiler bölümüne grup eklemek istiyorsanız bu seçeneği etkinleştirin. Lütfen yalnızca bu gruplara ait kullanıcıların ekleneceğini unutmayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,13 +400,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "The section is no longer called 'Tài khoản'; it is 'Liên lạc' in the interface.",
+          "suggestion": "Bật tùy chọn này nếu bạn muốn thêm các nhóm từ máy chủ LDAP vào phần Liên lạc của không gian làm việc. Xin lưu ý rằng chỉ những người dùng thuộc các nhóm này mới được thêm vào.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; there is also a stray space after '服务器'.",
+          "suggestion": "如果您想将 LDAP 服务器中的组添加到工作区账户，请启用此选项。请注意，只会添加属于这些组的用户。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

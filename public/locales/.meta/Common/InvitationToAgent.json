@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Ви поканя\" is not a valid present form here; the sibling strings say \"ви кани\".",
+          "suggestion": "<1>{{displayName}}</1> ви кани да се присъедините към ИИ агента <1>{{agentName}}</1>.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+          "suggestion": "<1>{{displayName}}</1> σας προσκαλεί να συμμετάσχετε στον AI πράκτορα <1>{{agentName}}</1>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +112,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "「への参加を招待します」 is ungrammatical, and the person's name lacks 「さん」 used in the sibling invitations",
+          "suggestion": "<1>{{displayName}}</1>さんが、あなたをAIエージェント <1>{{agentName}}</1>に招待しています。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -130,7 +157,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Brazilian 'convida você a participar do' instead of the European 'convida-o(a) a participar no'.",
+          "suggestion": "<1>{{displayName}}</1> convida-o(a) a participar no agente de IA <1>{{agentName}}</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The passive agent marker 'විසින්' is combined with an active verb, and 'AI නියෝජිත' lacks its noun ending.",
+          "suggestion": "<1>{{displayName}}</1> ඔබට <1>{{agentName}}</1> AI නියෝජිතයා හා සම්බන්ධ වීමට ආරාධනා කරයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

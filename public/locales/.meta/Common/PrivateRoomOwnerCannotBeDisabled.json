@@ -64,7 +64,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is κάτοχος in the role list.",
+          "suggestion": "Δεν απενεργοποιήθηκε: ένας λογαριασμός που είναι κάτοχος κρυπτογραφημένου δωματίου δεν μπορεί να απενεργοποιηθεί. Αλλάξτε πρώτα τον κάτοχο κάθε κρυπτογραφημένου δωματίου του.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -130,7 +139,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Disabling an account is 'dezaktywować konto' in the interface, not 'wyłączyć'.",
+          "suggestion": "Nie dezaktywowano: nie można dezaktywować konta, które jest właścicielem zaszyfrowanego pokoju. Najpierw zmień właściciela każdego z jego zaszyfrowanych pokoi.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -160,7 +178,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses the rejected word for 'disable'.",
+          "suggestion": "අක්‍රිය කළේ නැත: සංකේතිත කාමරයක හිමිකරු වන ගිණුමක් අක්‍රිය කළ නොහැක. පළමුව එහි සෑම සංකේතිත කාමරයකම හිමිකරු වෙනස් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +205,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room owner is \"pronar\" elsewhere, not \"zotërues\".",
+          "suggestion": "Nuk u çaktivizua: një llogari që zotëron një dhomë të enkriptuar nuk mund të çaktivizohet. Fillimisht ndryshoni pronarin e secilës prej dhomave të saj të enkriptuara.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -202,7 +238,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disabling an account is \"деактивувати\" in the account strings.",
+          "suggestion": "Не деактивовано: обліковий запис власника зашифрованої кімнати не можна деактивувати. Спочатку змініть власника кожної з його зашифрованих кімнат.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -214,7 +259,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Disabling a user is 禁用 everywhere else, here 停用.",
+          "suggestion": "未禁用：拥有加密房间的账户无法禁用。请先更改其每个加密房间的所有者。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

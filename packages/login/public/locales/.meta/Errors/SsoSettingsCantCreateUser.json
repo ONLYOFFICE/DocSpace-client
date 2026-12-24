@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Token is \"token\" throughout the interface; \"nişan\" is a badge or sign.",
+          "suggestion": "Bu autentifikasiya tokeni ilə istifadəçi yaratmaq mümkün olmadı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Token is 'токен' in the rest of the interface, not 'маркер'.",
+          "suggestion": "Потребителят не можа да се създаде с този токен за удостоверяване",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +70,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The word order makes it 'the user who has this token', and the tense suggests a permanent inability instead of a failed attempt.",
+          "suggestion": "Der Benutzer konnte mit diesem Authentifizierungstoken nicht erstellt werden",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'token' is translated as 'sign/mark', and the word order is broken.",
+          "suggestion": "Չհաջողվեց ստեղծել օգտատեր նույնականացման այս տոքենով",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +130,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+          "suggestion": "その認証トークンでユーザーを作成できません",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -154,19 +199,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Authentication token' reads as 'reason for giving power' and 'user' is misspelled.",
+          "suggestion": "මෙම සත්‍යාපන ටෝකනය සමඟ පරිශීලකයා නිර්මාණය කළ නොහැකි විය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The neighbouring errors say 'autentifikačný token'; 'autentizačný' is a Czech form.",
+          "suggestion": "Nepodarilo sa vytvoriť používateľa s týmto autentifikačným tokenom",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The error speaks in the first person ('ne morem ustvariti'), unlike the other login errors.",
+          "suggestion": "S tem žetonom za preverjanje pristnosti ni bilo mogoče ustvariti uporabnika",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,7 +256,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Akıllı anahtar' is a smart key; the source speaks of the authentication token. / Authentication token is rendered as 'smart key'.",
+          "suggestion": "Bu kimlik doğrulama tokeniyle kullanıcı oluşturulamadı",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -203,6 +284,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Token is \"token\" in the interface, not \"shenjë\" (sign), and authentication is \"autentifikim\".",
+          "suggestion": "Përdoruesi nuk mund të krijohej me këtë token autentifikimi",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

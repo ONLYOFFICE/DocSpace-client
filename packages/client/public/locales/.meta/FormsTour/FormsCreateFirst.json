@@ -30,6 +30,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Crea uno spazio moduli da zero, da un modello salvato o dalla galleria modelli. Aggiungi i tuoi moduli, condividili per la compilazione e controlla le copie inviate.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+          "suggestion": "Creați un spațiu de formulare de la zero, dintr-un șablon salvat sau din galeria de șabloane. Adăugați formularele, partajați-le pentru completare și examinați copiile trimise.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Predlogov' means proposals; the genitive plural of 'predloga' is 'predlog'.",
+          "suggestion": "Ustvarite prostor za obrazce iz nič, iz shranjene predloge ali iz galerije predlog. Dodajte svoje obrazce, delite jih za izpolnjevanje in preglejte oddane kopije.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses both \"model\" and \"shabllon\" for template in one sentence.",
+          "suggestion": "Krijoni një hapësirë formularësh nga e para, nga një model i ruajtur ose nga galeria e modeleve. Shtoni formularët tuaj, ndajini për plotësim dhe rishikoni kopjet e dorëzuara.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

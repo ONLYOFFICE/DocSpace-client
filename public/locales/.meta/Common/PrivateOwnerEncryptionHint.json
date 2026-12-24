@@ -28,7 +28,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room owner is 'Besitzer' in the interface, not 'Eigentümer'.",
+          "suggestion": "Nur Benutzer, die bereits Mitglied dieses Raums sind und die Verschlüsselung eingerichtet haben, können Besitzer werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -46,7 +55,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encryption is 'կոդավորում' for this feature, here 'գաղտնագրում'. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Սեփականատեր կարող են դառնալ միայն այն օգտատերերը, ովքեր արդեն այս սենյակի անդամ են և կարգավորել են կոդավորումը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -95,6 +113,51 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "이미 이 방의 멤버이고 암호화를 설정한 사용자만 소유자가 될 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+          "suggestion": "Само потребители, които вече са членове на тази стая и са настроили криптиране, могат да станат собственик.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is κάτοχος in the role list.",
+          "suggestion": "Κάτοχοι μπορούν να γίνουν μόνο χρήστες που είναι ήδη μέλη αυτού του δωματίου και έχουν ρυθμίσει την κρυπτογράφηση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

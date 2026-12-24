@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Выбранные избранные файлы' is a clumsy repetition of the same root that reads as an error.",
+          "suggestion": "Скопируйте выделенные файлы из избранного в папку назначения, предварительно показав планируемый результат. Если эта информация не указана, спросите меня о конкретных элементах и папке назначения.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'folder' is not the settled 'թղթապանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Պատճենեք ընտրված նախընտրելի ֆայլերը նպատակակետ թղթապանակում՝ նախապես ցույց տալով ծրագրված արդյունքը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ տարրերի և նպատակակետ թղթապանակի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'العناصر المحددة بدقة' reads as 'the precisely selected items', not 'which exact items'. / 'العناصر المحددة بدقة' reads as 'the precisely selected items', not 'which exact items'.",
+          "suggestion": "انسخ الملفات المفضلة المحددة إلى مجلد الوجهة بعد عرض النتيجة المتوقعة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد وعن مجلد الوجهة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τα...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Αντιγράψτε τα επιλεγμένα αγαπημένα αρχεία σε φάκελο προορισμού αφού δείξετε το προβλεπόμενο αποτέλεσμα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τα ακριβή στοιχεία και τον φάκελο προορισμού.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Kopjoni skedarët e preferuar të zgjedhur në një dosje destinacion pasi të tregoni rezultatin e planifikuar. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe dosjen destinacion.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

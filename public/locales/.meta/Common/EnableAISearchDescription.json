@@ -36,6 +36,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+          "suggestion": "使用 AI 搜索引擎，通过来自互联网的实时信息增强 AI 对话",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Written with a hyphen, while the other strings use 'chaturile'.",
+          "suggestion": "Utilizați un motor de căutare IA pentru a îmbogăți chaturile IA cu informații în timp real de pe internet",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「AIチャット」 is written without a space elsewhere",
+          "suggestion": "AI検索エンジンを使用して、インターネットからのリアルタイム情報でAIチャットを強化します",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI chats are ԱԲ զրույցներ in the interface; here AI is spelled out and chat is չատ. / 'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Օգտագործեք ԱԲ որոնման համակարգ՝ ԱԲ զրույցները ինտերնետից իրական ժամանակի տեղեկություններով հարստացնելու համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chat is 'АИ ћаскање', not 'АИ чат'.",
+          "suggestion": "Користите АИ претраживач да обогатите АИ ћаскања информацијама у реалном времену са интернета",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is ćaskanje in most strings.",
+          "suggestion": "Koristite AI pretraživač da obogatite AI ćaskanja informacijama u realnom vremenu sa interneta",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "AI chats are turned into \"чатботове с изкуствен интелект\", while the interface says \"ИИ чат\". / AI chats are called chatbots with artificial intelligence instead of 'ИИ чатовете'.",
+          "suggestion": "Използвайте ИИ търсачка, за да обогатите ИИ чатовете с информация в реално време от интернет",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chat is συνομιλία AI elsewhere.",
+          "suggestion": "Χρησιμοποιήστε μια μηχανή αναζήτησης AI για να εμπλουτίσετε τις συνομιλίες AI με πληροφορίες σε πραγματικό χρόνο από το διαδίκτυο",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+          "suggestion": "AI söhbətlərini internetdən real vaxt məlumatları ilə zənginləşdirmək üçün AI axtarış mühərrikindən istifadə edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"bisedimet\" means negotiations; AI chats are \"bisedat IA\".",
+          "suggestion": "Përdorni një motor kërkimi me IA për të pasuruar bisedat IA me informacione në kohë reale nga interneti",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "\"real-time\" is left in English; the sibling string says ແບບເວລາຈິງ.",
+          "suggestion": "ໃຊ້ເຄື່ອງມືຄົ້ນຫາ AI ເພື່ອເສີມການສົນທະນາ AI ດ້ວຍຂໍ້ມູນແບບເວລາຈິງຈາກອິນເຕີເນັດ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

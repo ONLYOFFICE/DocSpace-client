@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'open' is attached to the room instead of the template.",
+          "suggestion": "Ստուգեք սենյակի բացված կաղապարը և առաջարկեք բարելավումներ դրա կառուցվածքի, անվանումների, դերերի և կրկին օգտագործելի բովանդակության համար։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ կաղապարի անվան, նախատեսվող օգտագործման դեպքի և կիրառվող փոփոխությունների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το όνομα' reads as 'ask using the name'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εξετάστε το ανοιχτό πρότυπο δωματίου και προτείνετε βελτιώσεις στη δομή, τις ονομασίες, τους ρόλους και το επαναχρησιμοποιήσιμο περιεχόμενό του. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το όνομα του προτύπου, την προβλεπόμενη περίπτωση χρήσης και τις αλλαγές που πρέπει να εφαρμοστούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shqyrtoni modelin e hapur të dhomës dhe propozoni përmirësime për strukturën, emërtimet, rolet dhe përmbajtjen e përdorshme sërish. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model instead of the settled term.",
+          "suggestion": "විවෘත කාමර සැකිල්ල සමාලෝචනය කර එහි ව්‍යුහය, නම්, භූමිකා සහ නැවත භාවිත කළ හැකි අන්තර්ගතය සඳහා වැඩිදියුණු කිරීම් යෝජනා කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

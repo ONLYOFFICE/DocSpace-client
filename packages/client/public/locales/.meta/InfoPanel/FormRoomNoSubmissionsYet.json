@@ -24,6 +24,156 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「提出回答」 is not a natural compound",
+          "suggestion": "送信された回答はまだありません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'ներկայացումներ' is the word for presentations in this interface, so it reads as 'No presentations yet'.",
+          "suggestion": "Ուղարկված ձևեր դեռ չկան։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "Unreadable: 'Henüz' is cut to 'Hen' and the verb 'gönder' stands for the noun 'gönderim'. / Unreadable: 'Henüz' is cut to 'Hen' and the verb 'gönder' stands for the noun 'gönderim'. / Broken text: 'Hen gönder yok'; submission is 'gönderim'.",
+          "suggestion": "Henüz gönderim yok.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"submissão\" instead of \"envio\"; this string uses the other word.",
+          "suggestion": "Ainda não há submissões.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken word 'Ch' for 'Chưa', and submissions are 'lượt gửi'.",
+          "suggestion": "Chưa có lượt gửi nào.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'odosielania' names the ongoing act of sending, not submitted forms. / 'žiadne odosielania' names an ongoing process; submissions are submitted forms.",
+          "suggestion": "Zatiaľ žiadne odoslané formuláre.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "The text is corrupted and unreadable. / The text is corrupted and unreadable.",
+          "suggestion": "Δεν υπάρχουν ακόμη υποβολές.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Nikakorih' is not a word, and 'prijava' is a login, not a submission.",
+          "suggestion": "Oddaj še ni.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+          "suggestion": "Hələ ki göndəriş yoxdur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'iesniegums' is masculine, so 'nevienas iesnieguma' does not agree.",
+          "suggestion": "Vēl nav neviena iesnieguma.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

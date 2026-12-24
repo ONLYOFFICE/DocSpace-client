@@ -204,6 +204,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Kryni\" is a wrong verb form of \"kryej\", and the noun should be indefinite. / \"Kryni\" is a wrong verb form of \"kryej\", and the noun should be indefinite.",
+          "suggestion": "Kryeni llogaritje të sakta me përpjekje minimale.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

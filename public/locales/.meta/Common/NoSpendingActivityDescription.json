@@ -98,13 +98,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Subscription\" is translated as signing up for a membership; the settled term is ການສະໝັກໃຊ້",
+          "suggestion": "ຄ່າບໍລິການການໃຊ້ງານ ແລະ ການສະໝັກໃຊ້ຈະສະແດງຢູ່ທີ່ນີ້ໂດຍອັດຕະໂນມັດ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Subscription is 'abonements'; 'abonēšana' is the act of subscribing.",
+          "suggestion": "Lietošanas un abonementu maksas šeit parādīsies automātiski",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -122,7 +140,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"assinatura\" instead of \"subscrição\"; this string uses the other word.",
+          "suggestion": "As cobranças de utilização e assinatura aparecerão aqui automaticamente",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -194,7 +221,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Subscription is 'gói đăng ký'; bare 'đăng ký' reads as registration.",
+          "suggestion": "Các khoản phí sử dụng và phí gói đăng ký sẽ tự động xuất hiện ở đây",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

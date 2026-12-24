@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After بما في ذلك the nouns are nominative: المستخدمون.",
+          "suggestion": "ستقوم هذه العملية باستبدال جميع البيانات الحالية بالكامل، بما في ذلك المالك والمستخدمون والإعدادات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "Bu proses bütün mövcud məlumatları, sahib, istifadəçilər və parametrlər daxil olmaqla, tamamilə əvəz edəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,13 +70,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace owner is 'Besitzer' in the interface, not 'Eigentümer'.",
+          "suggestion": "Dieser Prozess ersetzt alle aktuellen Daten vollständig, einschließlich des Besitzers, der Benutzer und der Einstellungen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace owner is κάτοχος elsewhere.",
+          "suggestion": "Αυτή η διαδικασία θα αντικαταστήσει πλήρως όλα τα τρέχοντα δεδομένα, συμπεριλαμβανομένων του κατόχου, των χρηστών και των ρυθμίσεων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +130,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 「所有者」 in the interface, not 「オーナー」",
+          "suggestion": "このプロセスは、所有者、ユーザー、設定を含む、すべての現在のデータを完全に置き換えます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "Este processo substituirá completamente todos os dados atuais, incluindo o proprietário, utilizadores e definições.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Settings is written with a different word than in the rest of the interface.",
+          "suggestion": "මෙම ක්‍රියාවලිය මඟින් හිමිකරු, පරිශීලකයින් සහ සැකසුම් ඇතුළුව දැනට පවතින සියලු දත්ත සම්පූර්ණයෙන්ම ප්‍රතිස්ථාපනය කරනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

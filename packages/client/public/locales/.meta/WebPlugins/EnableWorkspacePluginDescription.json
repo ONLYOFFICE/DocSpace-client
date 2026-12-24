@@ -64,7 +64,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The paired disable text uses 'se desactivará', this one 'se habilitará'.",
+          "suggestion": "El plugin {{pluginName}} se activará para todos los usuarios del espacio de trabajo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -136,7 +145,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Enable' is 'ativar' in the interface, paired with 'desativado' in the opposite dialog. / The opposite message says 'será desativado', and the toast says 'Plugin ativado'.",
+          "suggestion": "O plugin {{pluginName}} será ativado para todos os usuários do espaço de trabalho.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +172,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Enabled' does not use the settled term.",
+          "suggestion": "{{pluginName}} ප්ලගිනය වැඩ අවකාශයේ සියලු පරිශීලකයින් සඳහා සක්‍රිය කරනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

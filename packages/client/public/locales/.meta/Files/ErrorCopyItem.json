@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The case ending \"-ni\" is glued to a variable name and is wrong for most titles.",
+          "suggestion": "<2>{{title}}</2> elementini <1>{{folderName}}</1> qovluğuna kopyalama xətası",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copying is translated as 'processing'. / Copying is translated as 'processing'.",
+          "suggestion": "Грешка при копиране на <2>{{title}}</2> в <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,13 +100,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The English 'to' is left in and the case endings are broken.",
+          "suggestion": "Սխալ՝ <2>{{title}}</2>-ը <1>{{folderName}}</1>-ում պատճենելիս",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra final period, absent in English and in all sibling error messages.",
+          "suggestion": "Errore nella copia di <2>{{title}}</2> in <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "The words for \"Error\" are gibberish. / The words for \"Error\" are gibberish.",
+          "suggestion": "ເກີດຂໍ້ຜິດພາດໃນການສຳເນົາ <2>{{title}}</2> ໄປຍັງ <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'la copiere a' is ungrammatical; the noun needs the article: 'la copierea'.",
+          "suggestion": "Eroare la copierea <2>{{title}}</2> în <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

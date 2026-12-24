@@ -118,7 +118,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace apps are called 'apps' in the rest of the interface, not 'toepassingen'. / Apps are 'apps' in the settings and notifications; 'toepassingen' is used for OAuth applications.",
+          "suggestion": "Uw werkruimte omvat apps voor het opslaan en beheren van documenten en het automatiseren van documentworkflows. Bekijk wat elke app kan doen of ga direct aan de slag.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {

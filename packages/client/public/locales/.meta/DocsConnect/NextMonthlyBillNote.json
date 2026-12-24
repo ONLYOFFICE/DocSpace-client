@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article before the date is missing, and 'starting from' is lost.",
+          "suggestion": "Ο επόμενος μηνιαίος λογαριασμός σας θα είναι <1>{{amount}}</1> ξεκινώντας από τις <2>{{date}}</2>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

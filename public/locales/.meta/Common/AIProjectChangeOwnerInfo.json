@@ -30,6 +30,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The role is 'administrador de sala'; 'administrador de la sala' points to the admin of one particular room, which does not exist here.",
+          "suggestion": "El nuevo propietario debe ser un superadministrador o un administrador de sala. Los usuarios y los invitados no pueden ser propietarios de un agente.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room admin is 「ルーム管理者」 in other strings",
+          "suggestion": "新しい所有者はスーパー管理者またはルーム管理者である必要があります。ユーザーとゲストはエージェントを所有できません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Novým vlastníkom musí byť supersprávca alebo administrátor miestnosti. Používatelia a hostia nemôžu vlastniť agenta.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called \"Otaq admini\" in the interface.",
+          "suggestion": "Yeni sahib super administrator və ya otaq admini olmalıdır. İstifadəçilər və qonaqlar agentə sahib ola bilməz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ເຈົ້າຂອງໃໝ່ຕ້ອງເປັນຜູ້ດູແລລະບົບສູງສຸດ ຫຼື ຜູ້ດູແລຫ້ອງ. ຜູ້ໃຊ້ ແລະ ແຂກບໍ່ສາມາດເປັນເຈົ້າຂອງຕົວແທນໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,11 +28,180 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Access\" is uncountable; the plural sibling already says \"user access\".",
+          "suggestion": "The room <strong>\"{{roomName}}\"</strong> will be permanently deleted. All data and user access will be lost.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
-      "approved_at": "2026-06-02T14:55:40.201651Z"
+      "approved_at": "2026-06-02T14:55:40.201651Z",
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plural 'доступы' is jargon; the dialog for several rooms says 'права доступа пользователей'.",
+          "suggestion": "Комната <strong>\"{{roomName}}\"</strong> будет удалена без возможности восстановления. Все данные и права доступа пользователей будут потеряны.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ]
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "User access is translated as 'conectările' (logins or connections), and there is a double space.",
+          "suggestion": "Sala <strong>\"{{roomName}}\"</strong> va fi ștearsă definitiv. Toate datele și accesul utilizatorilor vor fi pierdute.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is translated 'pokoj' (bedroom) instead of 'místnost', and the quotes round the name are lost.",
+          "suggestion": "Místnost <strong>\"{{roomName}}\"</strong> bude trvale smazána. Všechna data a přístupy uživatelů budou ztraceny.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "A sala <strong>{{roomName}}</strong> será eliminada permanentemente. Todos os dados e acessos de utilizador serão perdidos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The room name is wrapped in doubled quotation marks, and the user is addressed in the plural.",
+          "suggestion": "سيتم حذف الغرفة <strong>\"{{roomName}}\"</strong> نهائيًا. ستفقد جميع البيانات وصلاحيات وصول المستخدمين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Потребителски достъпи\" is an unnatural plural; the plural sibling says \"потребителски достъп\".",
+          "suggestion": "Стаята <strong>\"{{roomName}}\"</strong> ще бъде изтрита необратимо. Всички данни и потребителски достъп ще бъдат загубени.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural article with a singular noun ('οι πρόσβαση'), and the quotes around the room name are lost.",
+          "suggestion": "Το δωμάτιο <strong>\"{{roomName}}\"</strong> θα διαγραφεί οριστικά. Όλα τα δεδομένα και η πρόσβαση των χρηστών θα χαθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A room is called \"prostor\" (space), which is another object; the term is \"soba\". / Room is called 'prostor' (the term for a space) instead of 'soba'; quotes around the name are lost too.",
+          "suggestion": "Soba <strong>\"{{roomName}}\"</strong> bo trajno izbrisana. Vsi podatki in uporabniški dostopi bodo izgubljeni.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'telpa', not 'istaba'.",
+          "suggestion": "Telpa <strong>\"{{roomName}}\"</strong> tiks neatgriezeniski izdzēsta. Visi dati un lietotāju piekļuves tiks zaudētas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"akseset\" is an unnatural plural; the plural sibling says \"aksesi i përdoruesve\".",
+          "suggestion": "Dhoma <strong>\"{{roomName}}\"</strong> do të fshihet përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says \"access to users\" is lost; it is the users' access, the possessive ຂອງ is missing.",
+          "suggestion": "ຫ້ອງ <strong>\"{{roomName}}\"</strong> ຈະຖືກລຶບອອກຢ່າງຖາວອນ. ຂໍ້ມູນ ແລະ ການເຂົ້າເຖິງຂອງຜູ້ໃຊ້ທັງໝົດຈະສູນຫາຍໄປ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

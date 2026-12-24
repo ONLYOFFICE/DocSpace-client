@@ -24,6 +24,186 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Vuoi compilare un modulo tu stesso? Una volta avviato il modulo, scegli Compila o aprilo per compilare la tua copia. La tua bozza resta in {{inProgress}} finché non la invii.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The menu item is called 'Preencher', not 'Preencher o formulário', so the user looks for a missing item.",
+          "suggestion": "Vai preencher um formulário você mesmo? Depois que o formulário for iniciado, escolha Preencher ou abra-o para preencher sua própria cópia. Seu rascunho fica em {{inProgress}} até você enviá-lo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+          "suggestion": "要自己填写表单？表单启动后，选择“填写”或打开表单，填写您自己的副本。在您提交之前，草稿会保留在 {{inProgress}} 中。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quotes the Fill button, which should be 「フォームに記入」",
+          "suggestion": "自分でフォームに記入しますか？フォームの記入が開始されたら、「フォームに記入」を選ぶかフォームを開いて、自分のコピーに記入します。下書きは送信するまで{{inProgress}}に保存されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The variable is 'У току', so the text reads 'остаје у У току'; the word 'фолдеру' is needed.",
+          "suggestion": "Сами попуњавате образац? Када се образац покрене, изаберите „Попуни“ или га отворите да бисте попунили своју копију. Ваш нацрт остаје у фолдеру „{{inProgress}}“ док га не пошаљете.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Folder' is 'папка', not 'тека', and the menu item is called 'Заповнити', not 'Заповнити форму'.",
+          "suggestion": "Заповнюєте форму самі? Після запуску форми виберіть «Заповнити» або відкрийте її, щоб заповнити свою копію. Чернетка залишається в папці {{inProgress}}, доки ви її не надішлете.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Sami popunjavate obrazac? Kada je obrazac pokrenut, izaberite Popuni ili ga otvorite da biste popunili svoju kopiju. Vaš nacrt ostaje u folderu {{inProgress}} dok ga ne pošaljete.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The menu item the user is told to choose is called 'Wypełnij', not 'Wypełnij formularz'.",
+          "suggestion": "Wypełniasz formularz samodzielnie? Po uruchomieniu formularza wybierz Wypełnij lub otwórz go, aby wypełnić własną kopię. Twoja wersja robocza pozostaje w folderze {{inProgress}}, dopóki jej nie prześlesz.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The menu item is labelled 'Doldur', so the tour names an option that the user will not find. / The menu item is labelled 'Doldur', so the tour names an option that the user will not find.",
+          "suggestion": "Formu kendiniz mi dolduruyorsunuz? Form başlatıldıktan sonra kendi kopyanızı doldurmak için Doldur seçeneğini belirleyin veya formu açın. Taslağınız, siz gönderene kadar {{inProgress}} içinde kalır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted menu item is the short command 'Fill', not 'Vul het formulier in', which is a different link in the interface.",
+          "suggestion": "Vult u zelf een formulier in? Zodra het formulier is gestart, kiest u “Invullen” of opent u het om uw eigen kopie in te vullen. Uw concept blijft in {{inProgress}} totdat u het indient.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The quoted '양식을 작성해주세요' does not match the menu item Fill (Common:FillFormButton), whose label is corrected to '작성'.",
+          "suggestion": "양식을 직접 작성하시나요? 양식이 시작되면 ‘작성’을 선택하거나 양식을 열어 내 사본을 작성하세요. 초안은 제출할 때까지 {{inProgress}}에 보관됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted menu action does not match the real menu item \"Doldur\", and \"form\" is \"forma\".",
+          "suggestion": "Formanı özünüz doldurursunuz? Forma işə salındıqdan sonra öz nüsxənizi doldurmaq üçün \"Doldur\" seçin və ya formanı açın. Qaralamanız siz göndərənə qədər {{inProgress}} qovluğunda qalır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

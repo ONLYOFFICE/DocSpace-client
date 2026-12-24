@@ -33,6 +33,141 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Guillemets are not used in Chinese; names are quoted with “ ”.",
+          "suggestion": "智能体<1>“{{oldRoomTitle}}”</1>已重命名为<2>“{{roomTitle}}”</2>",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the agent's room was renamed, while the agent itself was renamed.",
+          "suggestion": "Agentul <1>«{{oldRoomTitle}}»</1> a fost redenumit în <2>«{{roomTitle}}»</2>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "「に名前変更されました」 is unnatural and differs from the skill set and knowledge base strings",
+          "suggestion": "エージェント<1>«{{oldRoomTitle}}»</1>の名前が<2>«{{roomTitle}}»</2>に変更されました",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"перейменовано\" needs the accusative of the animate noun, \"агента\".",
+          "suggestion": "Агента <1>«{{oldRoomTitle}}»</1> перейменовано на <2>«{{roomTitle}}»</2>",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'heeft de naam veranderd naar' says that the agent itself changed a name; the agent was renamed.",
+          "suggestion": "Agent <1>«{{oldRoomTitle}}»</1> hernoemd naar <2>«{{roomTitle}}»</2>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The object particle '을(를)' clashes with the passive '이름이 변경되었습니다'; the sibling strings use '…의 이름이 …(으)로'.",
+          "suggestion": "<1>«{{oldRoomTitle}}»</1> 에이전트의 이름이 <2>«{{roomTitle}}»</2>(으)로 변경되었습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Nimennettiin' is not a word, and the new name lacks a case or a connecting word.",
+          "suggestion": "Agentti <1>«{{oldRoomTitle}}»</1> nimettiin uudelleen nimellä <2>«{{roomTitle}}»</2>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Reads as if the agent changed a name \"up to\" another one; the room and knowledge base strings use the correct pattern.",
+          "suggestion": "<1>«{{oldRoomTitle}}»</1> agentinin adı <2>«{{roomTitle}}»</2> olaraq dəyişdirildi",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There is no space between the old and the new name, so they run together.",
+          "suggestion": "නියෝජිතයා <1>«{{oldRoomTitle}}»</1> <2>«{{roomTitle}}»</2> ලෙස නැවත නම් කරන ලදී",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

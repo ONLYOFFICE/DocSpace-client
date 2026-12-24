@@ -28,25 +28,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The call to action 'top up wallet' is rendered as a bare verbal noun, so it does not read as an instruction.",
+          "suggestion": "النسخ الاحتياطي غير متاح — اشحن المحفظة",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Yükləyin\" means upload, topping up is \"doldurun\"; backup copies are \"ehtiyat nüsxələr\".",
+          "suggestion": "Ehtiyat nüsxələr mövcud deyil — cüzdanı doldurun",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says that restoring is unavailable, while the message is about backups. / Says that restoring is unavailable, while the English is about backups.",
+          "suggestion": "Резервните копия са недостъпни — попълнете портфейла",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The bare infinitive 'doplnit peněženku' does not address the user; an imperative is needed in the message.",
+          "suggestion": "Zálohy nejsou dostupné — doplňte peněženku",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,31 +94,76 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is φόρτιση/φορτίζω, not συμπληρώνω ('fill in').",
+          "suggestion": "Τα αντίγραφα ασφαλείας δεν είναι διαθέσιμα — φορτίστε το πορτοφόλι",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+          "suggestion": "Copias de seguridad no disponibles — recargar monedero",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Vähentämätön palautus' (undeducted return) is meaningless; it must say that backups are unavailable. / 'Vähentämätön palautus' is meaningless here (undeducted return); it must say that backups are unavailable, and top up is 'lataa'.",
+          "suggestion": "Varmuuskopiot eivät ole käytettävissä — lataa lompakko",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is rendered as créditer, while the sibling string and the button say recharger.",
+          "suggestion": "Sauvegardes indisponibles — recharger le portefeuille",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Հեշթեվերները\" and \"պորտֆելիոյը\" are nonsense words; backups and wallet are meant. / 'backups' and 'wallet' are rendered with non-words ('հեշթեվերներ', 'պորտֆելիո'); the terms are 'պահուստ' and 'դրամապանակ'.",
+          "suggestion": "Պահուստները հասանելի չեն — լիցքավորեք դրամապանակը",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,25 +187,61 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the backups were \"not found\" instead of unavailable, and the call to top up is not a sentence",
+          "suggestion": "ການສຳຮອງຂໍ້ມູນບໍ່ສາມາດໃຊ້ໄດ້ — ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The text is nonsense about paying for housing instead of backups and topping up the wallet.",
+          "suggestion": "Dublējumkopijas nav pieejamas — papildiniet maku",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Voer saldo aan' is not Dutch for topping up; the settled term is 'opwaarderen' and the wallet is not mentioned. / 'Voer saldo aan' is not Dutch for topping up and the wallet is not mentioned.",
+          "suggestion": "Back-ups niet beschikbaar — waardeer portemonnee op",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The call to top up the wallet became a noun, so it reads as if a top-up were in progress.",
+          "suggestion": "Kopie zapasowe niedostępne — doładuj portfel",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +253,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The bare infinitive after the dash does not read as advice to the user; the imperative with an article is needed.",
+          "suggestion": "Backups indisponíveis — recarregue a carteira",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is 'a alimenta' in most billing strings, also in the twin string about additional backups.",
+          "suggestion": "Copii de rezervă indisponibile — alimentați portofelul",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,25 +295,61 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Contains unreadable nonsense words and calls the wallet a 'portfolio'. / Unreadable nonsense words, and the wallet is called 'portfolio'.",
+          "suggestion": "Zálohy nie sú dostupné — doplňte peňaženku",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "\"Zasnimi\" is not a Slovenian word; it must say \"varnostne kopije\". / 'Zasnimi' is meaningless; backups are 'varnostne kopije'.",
+          "suggestion": "Varnostne kopije niso na voljo — napolnite denarnico",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"Arkivimet\" means archivings, a different function; a backup is \"kopje rezervë\".",
+          "suggestion": "Kopjet rezervë nuk janë në dispozicion — mbushni portofolin",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "Unreadable text ('Резервнеске', 'циљдан'); it should ask to top up the wallet.",
+          "suggestion": "Резервне копије нису доступне — допуните новчаник",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,13 +361,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"cüzdanı yükle\" reads as \"upload/load the wallet\"; the button TopUpWallet says \"Cüzdana Para Yükle\". / 'Cüzdanı yükle' means 'upload the wallet'; money is loaded into the wallet.",
+          "suggestion": "Yedeklemeler kullanılamıyor — cüzdana para yükleyin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The infinitive \"поповнити\" does not work as a call to action inside a status sentence; the imperative is needed.",
+          "suggestion": "Резервні копії недоступні — поповніть гаманець",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

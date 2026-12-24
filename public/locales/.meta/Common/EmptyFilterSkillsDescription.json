@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Filter is զտիչ in the interface; ֆիլտր is kept only for the Custom filter feature. / 'filter' is the settled 'զտիչ'; this string says 'ֆիլտր'.",
+          "suggestion": "Այս զտիչին համապատասխանող հմտություններ չկան։ Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր հմտությունները դիտելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The rest of the interface uses 'het filter', here it is 'de filter'.",
+          "suggestion": "Geen vaardigheden voldoen aan dit filter. Probeer een ander filter of verwijder het filter om alle vaardigheden te bekijken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+          "suggestion": "Không có kỹ năng nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các kỹ năng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Neodpovedajú' means 'do not reply' and is a Czech calque; matching is 'nezodpovedať'.",
+          "suggestion": "Tomuto filtru nezodpovedajú žiadne zručnosti. Skúste iný alebo filter zrušte, aby ste zobrazili všetky zručnosti.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

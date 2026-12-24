@@ -22,13 +22,307 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "\"Please authorize\" is a false friend: the verb needs an object, and the user is asked to sign in.",
+          "suggestion": "This room is opened in the <1>{{roomMode}}</1> mode. If you have an account in this workspace, please sign in.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Autorícese' tells the user to authorise themselves; the user is asked to sign in.",
+          "suggestion": "Esta sala está abierta en el modo <1>{{roomMode}}</1>. Si tiene una cuenta en este espacio de trabajo, inicie sesión.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Asks the user to authorize the account, while the user has to sign in.",
+          "suggestion": "Dieser Raum ist im <1>{{roomMode}}</1>-Modus geöffnet. Wenn Sie ein Konto in diesem Arbeitsbereich haben, melden Sie sich bitte an.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Autorize' has no object and does not tell the user to sign in.",
+          "suggestion": "Esta sala está aberta no modo <1>{{roomMode}}</1>. Se você possui uma conta neste espaço de trabalho, faça login.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "请授权 asks the user to grant permission, while the user is asked to sign in.",
+          "suggestion": "此房间以<1>{{roomMode}}</1>模式开启。如果您已拥有此工作区账户，请登录。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Prosimy o autoryzację' is a calque; the user is asked to sign in.",
+          "suggestion": "Ten pokój został otwarty w trybie <1>{{roomMode}}</1>. Jeśli masz konto w tej przestrzeni roboczej, zaloguj się.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Autorizujte' (authorize something) lacks an object and does not tell the user to sign in.",
+          "suggestion": "Tato místnost je otevřena v režimu <1>{{roomMode}}</1>. Pokud máte účet v tomto pracovním prostoru, přihlaste se prosím.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Yetkilendirin' asks the user to authorize someone; the user is asked to sign in.",
+          "suggestion": "Bu oda <1>{{roomMode}}</1> modunda açılmıştır. Bu çalışma alanında hesabınız varsa, lütfen oturum açın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Autorize\" asks the user to authorize something; the user is asked to sign in.",
+          "suggestion": "Esta sala está aberta no modo <1>{{roomMode}}</1>. Se tem uma conta neste espaço de trabalho, inicie sessão.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Gelieve te autoriseren' asks the user to grant permission; the user has to sign in.",
+          "suggestion": "Deze kamer is geopend in de modus <1>{{roomMode}}</1>. Als u een account heeft in deze werkruimte, meld u dan aan.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'인증해 주세요' suggests verification; the user is asked to sign in. '이 워크스페이스에서 계정이' also has the wrong particle.",
+          "suggestion": "이 방은 <1>{{roomMode}}</1> 모드로 열려 있습니다. 이 워크스페이스에 계정이 있으시면 로그인해 주세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "التفويض means delegating authority; the user is asked to sign in.",
+          "suggestion": "هذه الغرفة مفتوحة في الوضع <1>{{roomMode}}</1>. إذا كان لديك حساب في مساحة العمل هذه، يرجى تسجيل الدخول.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The user is asked to sign in, not to 'xác thực' something, and 'Căn phòng' is a physical room.",
+          "suggestion": "Phòng này đang mở ở chế độ <1>{{roomMode}}</1>. Nếu bạn có tài khoản trong không gian làm việc này, vui lòng đăng nhập.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'autorizujte' needs an object and does not tell the user to sign in.",
+          "suggestion": "Táto miestnosť je otvorená v režime <1>{{roomMode}}</1>. Ak máte účet v tomto pracovnom priestore, prihláste sa.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is called χώρος, the same word as workspace in the next sentence, and εξουσιοδοτήστε ('grant authorization') does not mean 'sign in'.",
+          "suggestion": "Αυτό το δωμάτιο είναι ανοιχτό στη λειτουργία <1>{{roomMode}}</1>. Εάν έχετε λογαριασμό σε αυτόν τον χώρο εργασίας, συνδεθείτε.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Pyydämme valtuuttamaan' asks to authorise something unspecified instead of asking the user to sign in.",
+          "suggestion": "Tämä huone avautuu <1>{{roomMode}}</1>-tilassa. Jos sinulla on tili tässä työtilassa, kirjaudu sisään.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Avtorizasiya edin\" is a calque without an object; the user is asked to sign in, which is \"daxil olun\".",
+          "suggestion": "Bu otaq <1>{{roomMode}}</1> rejimində açılıb. Əgər bu iş sahəsində hesabınız varsa, lütfən, daxil olun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"autorizoni\" asks the user to authorize something, while they need to sign in.",
+          "suggestion": "Kjo dhomë është e hapur në modalitetin <1>{{roomMode}}</1>. Nëse keni një llogari në këtë hapësirë pune, ju lutemi identifikohuni.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Asks the user to 'give permission' instead of signing in.",
+          "suggestion": "මෙම කාමරය <1>{{roomMode}}</1> ආකාරයෙන් විවෘත කර ඇත. ඔබට මෙම වැඩ අවකාශයේ ගිණුමක් තිබේ නම්, කරුණාකර පිවිසෙන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Please authorize\" became \"please give permission\"; the user is asked to sign in",
+          "suggestion": "ຫ້ອງນີ້ຖືກເປີດຢູ່ໃນໂໝດ <1>{{roomMode}}</1>. ຖ້າທ່ານມີບັນຊີຢູ່ໃນພື້ນທີ່ເຮັດວຽກນີ້, ກະລຸນາເຂົ້າສູ່ລະບົບ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

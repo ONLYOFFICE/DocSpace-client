@@ -100,7 +100,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Still follows the old English ('This subsection allows you to change the look...').",
+          "suggestion": "브랜드에 맞는 로고, 이름, 텍스트로 워크스페이스의 외관을 사용자 지정하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +133,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows an older English text and misuses 'Dana sekcja' for 'this section'.",
+          "suggestion": "Dostosuj wygląd swojej przestrzeni roboczej, dodając własne logo, nazwę i tekst pasujące do Twojej marki.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {

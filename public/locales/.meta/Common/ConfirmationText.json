@@ -130,7 +130,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'proceder' without a complement is a calque of 'proceed', and 'de' is missing after 'Tem a certeza'; the other dialogs say 'Tem a certeza de que quer continuar?'.",
+          "suggestion": "Todos os dados que introduziu serão perdidos. Tem a certeza de que quer continuar?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +151,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla ţ in 'doriţi' next to the correct ț.",
+          "suggestion": "Toate datele introduse se vor pierde. Sigur doriți să continuați?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +172,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'සියළුම' is a misspelling of 'සියලුම'.",
+          "suggestion": "ඔබ ඇතුළත් කළ සියලුම දත්ත නැති වී යනු ඇත. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -208,7 +235,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Switches from formal \"keni futur\" to informal \"Je i sigurt\" within one message.",
+          "suggestion": "Të gjitha të dhënat që keni futur do të humbasin. Jeni të sigurt që dëshironi të vazhdoni?",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

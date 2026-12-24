@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"ərzənizi\" is not a word (wallet = cüzdan) and \"Abunəçiliyinizi\" is not the term for subscription.",
+          "suggestion": "Abunəliyinizi yenidən aktivləşdirmək üçün Xidmətlər vasitəsilə cüzdanınızı doldurun. Ödəniş tamamlandıqdan sonra əlavə yaddaşınız yenidən əlçatan olacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The wallet is called 'your account', so the user does not learn what to top up.",
+          "suggestion": "Chcete-li předplatné znovu aktivovat, doplňte prosím peněženku přes Služby. Jakmile bude platba dokončena, vaše dodatečné úložiště bude opět k dispozici.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "φορτώστε means 'load'; topping up a wallet is φορτίζω.",
+          "suggestion": "Για να ενεργοποιήσετε ξανά τη συνδρομή σας, παρακαλούμε φορτίστε το πορτοφόλι σας μέσω των Υπηρεσιών. Μόλις ολοκληρωθεί η πληρωμή, ο επιπλέον αποθηκευτικός σας χώρος θα είναι ξανά διαθέσιμος.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,13 +97,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Additional storage is 'lisätallennustila', not 'lisäsäilytystila', and top up the wallet is 'lataa lompakko'.",
+          "suggestion": "Jotta voit aktivoida tilauksesi uudelleen, lataa lompakkosi Palvelut-osiossa. Kun maksu on valmis, lisätallennustilasi on jälleen käytettävissä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Pour réactiver votre abonnement, veuillez recharger votre portefeuille via les Services. Une fois le paiement effectué, votre espace de stockage supplémentaire sera à nouveau disponible.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,55 +139,136 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Subscription is 「サブスクリプション」, top up is 「チャージ」, and the Services name is left in English",
+          "suggestion": "サブスクリプションを再開するには、「サービス」からウォレットにチャージしてください。お支払いが完了すると、追加ストレージが再度利用可能になります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The page name 'Services' is left in English although the menu item is 서비스.",
+          "suggestion": "구독을 다시 활성화하려면 서비스에서 지갑을 충전해 주세요. 결제가 완료되면 추가 저장 공간을 다시 사용할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ເພື່ອເປີດໃຊ້ການສະໝັກໃຊ້ຂອງທ່ານຄືນໃໝ່, ກະລຸນາເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານຜ່ານໜ້າ ບໍລິການ. ເມື່ອການຊຳລະເງິນສຳເລັດແລ້ວ, ບ່ອນເກັບຂໍ້ມູນເພີ່ມເຕີມຂອງທ່ານຈະສາມາດໃຊ້ໄດ້ອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Izmantojot pakalpojumus' means 'by using services'; Services is a section, and 'reactivate' and 'complete' are rendered as 'activate' and 'confirmed'.",
+          "suggestion": "Lai atkārtoti aktivizētu savu abonementu, lūdzu, papildiniet maku sadaļā Pakalpojumi. Kad maksājums būs pabeigts, jūsu papildu krātuve atkal būs pieejama.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up is 'opwaarderen', not 'opladen'. / Top up is 'opwaarderen' in most strings, not 'opladen'.",
+          "suggestion": "Om uw abonnement te reactiveren, kunt u uw portemonnee opwaarderen via Diensten. Zodra de betaling is voltooid, wordt uw extra opslagruimte weer beschikbaar.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Za pomocą Usług' does not say that Services is a section, and the comma after 'płatności' is wrong.",
+          "suggestion": "Aby ponownie aktywować subskrypcję, doładuj swój portfel w sekcji Usługi. Po dokonaniu płatności dodatkowa przestrzeń dyskowa stanie się ponownie dostępna.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian possessives without articles ('sua assinatura', 'sua carteira', 'seu armazenamento').",
+          "suggestion": "Para reativar a sua assinatura, recarregue a sua carteira através de Serviços. Assim que o pagamento for concluído, o seu armazenamento adicional ficará novamente disponível.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Top up' is 'recarregar' everywhere, while 'carregar' is used for uploading.",
+          "suggestion": "Para reativar sua assinatura, recarregue sua carteira por meio dos Serviços. Assim que o pagamento for concluído, seu armazenamento adicional ficará disponível novamente.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Reactivate' is rendered as 'a reîncepe', 'dvs' is repeated without its period, and a comma is missing.",
+          "suggestion": "Pentru a vă reactiva abonamentul, alimentați portofelul din secțiunea Servicii. După finalizarea plății, spațiul de stocare suplimentar va deveni disponibil din nou.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +280,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The wallet is called පසුම්බිය everywhere else, not මුදල් පසුම්බිය.",
+          "suggestion": "ඔබගේ දායකත්වය නැවත සක්‍රිය කිරීමට, කරුණාකර සේවා හරහා ඔබගේ පසුම්බිය පුරවන්න. ගෙවීම සම්පූර්ණ වූ පසු, ඔබගේ අමතර ගබඩාව නැවත ලබා ගත හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma after the introductory phrase is wrong in Slovak.",
+          "suggestion": "Ak chcete znova aktivovať predplatné, doplňte si peňaženku v sekcii Služby. Po dokončení platby bude vaše ďalšie úložisko opäť dostupné.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -196,19 +340,46 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The section is labelled \"Послуги\", storage is \"сховище\", and the comma after \"оплати\" is wrong. / Storage is \"сховище\" everywhere else; the comma after \"оплати\" is also wrong.",
+          "suggestion": "Щоб повторно активувати вашу підписку, будь ласка, поповніть свій гаманець у розділі «Послуги». Після завершення оплати ваше додаткове сховище знову стане доступним.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Services' is left in English, and 'đăng ký' should be 'gói đăng ký'.",
+          "suggestion": "Để kích hoạt lại gói đăng ký của bạn, vui lòng nạp tiền vào ví của bạn thông qua Dịch vụ. Sau khi thanh toán hoàn tất, dung lượng lưu trữ bổ sung của bạn sẽ khả dụng trở lại.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Services is the name of a page, but without quotes '通过服务' reads as 'by means of a service'.",
+          "suggestion": "要重新激活您的订阅，请在“服务”页面为您的钱包充值。付款完成后，您的额外存储空间将再次可用。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

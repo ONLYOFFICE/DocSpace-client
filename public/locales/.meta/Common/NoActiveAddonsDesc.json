@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Ograničenja upotrebe za svaku dodatnu uslugu koju aktivirate prikazaće se ovde",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+          "suggestion": "Etkinleştirdiğiniz her ek hizmet için kullanım limitleri burada görünecek",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+          "suggestion": "Τα όρια χρήσης για κάθε επέκταση που ενεργοποιείτε θα εμφανίζονται εδώ",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

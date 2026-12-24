@@ -28,13 +28,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article in \"clear filter\".",
+          "suggestion": "No rooms match this filter. Try a different one or clear the filter to view all rooms.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The masculine مختلفًا does not agree with تصفية, and the filter is called الفلتر in the interface.",
+          "suggestion": "لا توجد غرف تطابق هذا الفلتر. جرّب فلترًا مختلفًا أو أزل الفلتر لعرض جميع الغرف.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -88,7 +106,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Filter is named with two different words in one message, and 'clear' is rendered as 'delete'. / 'filter' is the settled 'զտիչ'; this string says 'ֆիլտր'.",
+          "suggestion": "Ոչ մի սենյակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ մաքրեք զտիչը՝ բոլոր սենյակները դիտելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +127,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The advice ends as a statement 「表示します」; sibling strings use 「表示してください」",
+          "suggestion": "このフィルターに一致するルームはありません。別のフィルターを試すか、フィルターをクリアしてすべてのルームを表示してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,7 +160,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Een andere' does not agree with 'dit filter'.",
+          "suggestion": "Er komen geen kamers overeen met dit filter. Probeer een ander filter of wis het filter om alle kamers te bekijken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -148,7 +193,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'Filtru' lacks the article and 'filtru de sală' is unnatural; cedilla letters are mixed in.",
+          "suggestion": "Nicio sală nu corespunde acestui filtru. Încercați un alt filtru sau ștergeți filtrul pentru a vedea toate sălile.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -208,7 +262,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The filter is 筛选 in this interface and in the sibling empty states, here 过滤. / The list filter is '筛选' in the interface, not '过滤'.",
+          "suggestion": "没有符合此筛选条件的房间。请尝试其他筛选条件或清除筛选以查看所有房间。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

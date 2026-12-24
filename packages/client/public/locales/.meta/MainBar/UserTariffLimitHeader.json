@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the limit is exceeded while it is only reached.",
+          "suggestion": "Byl dosažen limit pro počet administrátorů: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,13 +79,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Paid admins are 'ylläpitäjät' in the sibling banner UserQuotaHeader, not 'pääkäyttäjät'.",
+          "suggestion": "Ylläpitäjien määrän raja on saavutettu: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "French needs a space before the colon, as in the sibling headers.",
+          "suggestion": "La limite est atteinte pour le nombre d'administrateurs : {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian, ruler\"; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຈຳນວນຜູ້ດູແລລະບົບເຕັມແລ້ວ: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -136,7 +172,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The present 'é atingido' is unnatural here; all parallel headers say 'foi atingido'.",
+          "suggestion": "O limite foi atingido para o número de administradores: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the limit is exceeded, while it is only reached.",
+          "suggestion": "පරිපාලකයින් සංඛ්‍යාව සඳහා සීමාවට ළඟා වී ඇත: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +226,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The colloquial 'админа' is used instead of 'администратора', as in the other headers.",
+          "suggestion": "Достигнут је лимит за број администратора: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Admins are administratori in the sibling banners; 'admina' is colloquial.",
+          "suggestion": "Dostignut je limit za broj administratora: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +268,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before the slash is missing.",
+          "suggestion": "Đã đạt đến giới hạn số lượng quản trị viên: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

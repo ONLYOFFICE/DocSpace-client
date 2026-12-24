@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the neighbouring Telegram strings use the singular.",
+          "suggestion": "حسابك @{{username}} متصل لتلقي إشعارات Telegram. يمكنك فصل هذا الحساب. في هذه الحالة، لن تتلقى الإشعارات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,13 +49,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Да се откажете от този акаунт' means giving up the account rather than disconnecting it, and the notifications arrive in Telegram, not from it.",
+          "suggestion": "Вашият акаунт @{{username}} е свързан за известия в Telegram. Можете да прекратите връзката с този акаунт. В този случай няма да получавате известия.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notifications are 'oznámení' in the interface, here 'telegramové notifikace'.",
+          "suggestion": "Váš účet @{{username}} je propojen pro oznámení přes Telegram. Můžete se od tohoto účtu odpojit. V takovém případě nebudete oznámení dostávat.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The product name Telegram is written in lowercase.",
+          "suggestion": "Ο λογαριασμός σας @{{username}} είναι συνδεδεμένος για ειδοποιήσεις Telegram. Μπορείτε να αποσυνδέσετε αυτόν τον λογαριασμό. Στην περίπτωση αυτή, δεν θα λαμβάνετε ειδοποιήσεις.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'անջատել այս հաշվից' lacks an object: the verb takes the account as a direct object.",
+          "suggestion": "Ձեր @{{username}} հաշիվը միացված է Telegram ծանուցումների համար։ Կարող եք անջատել այս հաշիվը։ Այդ դեպքում այլևս ծանուցումներ չեք ստանա։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,25 +157,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'telegramu paziņojumiem' means notifications of telegrams; the name of the Telegram app is lost.",
+          "suggestion": "Jūsu @{{username}} konts ir pievienots Telegram paziņojumiem. Jūs varat atvienot šo kontu. Šādā gadījumā jūs nesaņemsiet paziņojumus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notifications are 'meldingen' in the interface, and Telegram takes a capital.",
+          "suggestion": "Uw @{{username}}-account is verbonden voor Telegram-meldingen. U kunt dit account loskoppelen. In dat geval ontvangt u geen meldingen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that notifications come from Telegram, while they are delivered in Telegram; the action is called 'odłączyć' in the title.",
+          "suggestion": "Twoje konto @{{username}} jest połączone w celu otrzymywania powiadomień w Telegramie. Możesz odłączyć to konto. W takim przypadku nie będziesz otrzymywać powiadomień.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Brazilian 'você', a missing reflexive pronoun in 'desconectar desta conta' and the brand Telegram in lower case.",
+          "suggestion": "A sua conta @{{username}} está conectada para notificações do Telegram. Pode desconectar esta conta. Nesse caso, não receberá notificações.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,19 +235,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Telegram is spelled differently from the title of the same dialog.",
+          "suggestion": "ඔබගේ @{{username}} ගිණුම ටෙලිග්‍රෑම් දැනුම්දීම් සඳහා සම්බන්ධ කර ඇත. ඔබට මෙම ගිණුමෙන් විසන්ධි විය හැකිය. එවිට ඔබට දැනුම්දීම් නොලැබෙනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notification is 'upozornenie' elsewhere.",
+          "suggestion": "Váš účet @{{username}} je pripojený na upozornenia cez Telegram. Tento účet môžete odpojiť. V takom prípade nebudete dostávať upozornenia.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The name Telegram is written in lower case ('preko telegrama'), and the account name stands before its noun.",
+          "suggestion": "Vaš račun @{{username}} je povezan za obvestila prek Telegrama. Ta račun lahko odklopite. V tem primeru ne boste prejemali obvestil.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,19 +286,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address while the rest of the Telegram block is formal, and 'искључити се са налога' is a calque.",
+          "suggestion": "Ваш @{{username}} налог је повезан за обавештења у Телеграму. Можете прекинути везу са овим налогом. У том случају нећете примати обавештења.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address while the interface is formal.",
+          "suggestion": "Vaš nalog @{{username}} je povezan za Telegram obaveštenja. Možete prekinuti vezu sa ovim nalogom. U tom slučaju nećete primati obaveštenja.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The brand name Telegram is written in lower case, and 'bu hesaptan bağlantıyı kesmek' is a calque.",
+          "suggestion": "@{{username}} hesabınız Telegram bildirimleri için bağlı. Bu hesabın bağlantısını kesebilirsiniz. Bu durumda bildirim almazsınız.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,13 +337,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says notifications come from telegram, not through it, and the name is in lower case.",
+          "suggestion": "Tài khoản @{{username}} của bạn đang được kết nối để nhận thông báo qua Telegram. Bạn có thể ngắt kết nối khỏi tài khoản này. Trong trường hợp đó, bạn sẽ không nhận được thông báo.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "您的 @{{username}} 账户已启用 Telegram 通知。您可以随时取消关联，届时将不再接收通知。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

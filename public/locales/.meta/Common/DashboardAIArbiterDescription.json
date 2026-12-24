@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'AI' is left in English inside the Arabic sentence; the settled term is 'الذكاء الاصطناعي'. / AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+          "suggestion": "راجع إصدارات المستندات واكتشف التعارضات ودع الذكاء الاصطناعي يقترح الحل الأفضل — كل ذلك في مكان واحد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -58,13 +67,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Αναθεωρήστε means 'revise', not 'look through', and νικηφόρα λύση ('victorious solution') is a calque.",
+          "suggestion": "Εξετάστε εκδόσεις εγγράφων, εντοπίστε συγκρούσεις και αφήστε το AI να προτείνει την επικρατέστερη λύση — όλα σε ένα μέρος.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses informal imperatives while the neighboring descriptions address the user formally.",
+          "suggestion": "Revise versiones de documentos, detecte conflictos y deje que la IA sugiera la resolución ganadora, todo en un solo lugar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "Most of the text is unreadable Latin transliteration, partly inside Armenian words. / most of the text is Armenian transliterated into Latin letters and is unreadable.",
+          "suggestion": "Ստուգեք փաստաթղթերի տարբերակները, հայտնաբերեք հակասությունները և թույլ տվեք ԱԲ-ին առաջարկել լավագույն լուծումը — ամեն ինչ մեկ տեղում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'AI' lacks the dative before 'ඉඩ දෙන්න', and 'the winning resolution' became 'the resolution that AI won'.",
+          "suggestion": "ලේඛන අනුවාද සමාලෝචනය කරන්න, ගැටුම් හඳුනාගන්න, හොඳම විසඳුම යෝජනා කිරීමට AI වෙත ඉඩ දෙන්න — සියල්ල එකම තැනක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +217,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"lini IA\" needs the accusative \"IA-në\".",
+          "suggestion": "Rishikoni versionet e dokumenteve, zbuloni konfliktet dhe lini IA-në të sugjerojë zgjidhjen fituese — gjithçka në një vend.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -190,7 +244,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is \"AI\", and \"kazanan çözüm\" is a literal calque of \"winning resolution\". / AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+          "suggestion": "Belge sürümlerini inceleyin, çakışmaları tespit edin ve AI'nın en uygun çözümü önermesine izin verin — hepsi tek bir yerde.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The abbreviation 'αποθ. χώρου' in the middle of a full sentence looks unfinished.",
+          "suggestion": "Δείτε μια λεπτομερή ανάλυση της χρήσης αποθηκευτικού χώρου σε όλον τον χώρο εργασίας σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The imperative 'Näe' is a calque of 'See' that nobody would write.",
+          "suggestion": "Tarkastele yksityiskohtaista erittelyä tallennustilan käytöstä koko työtilassasi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {

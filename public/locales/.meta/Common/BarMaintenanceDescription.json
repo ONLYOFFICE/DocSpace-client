@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Unannehmlichkeiten beim Funktionieren des Dienstes ... erscheinen können' is a calque, and 'technical issues' is lost.",
+          "suggestion": "Wir entschuldigen uns für mögliche kurzfristige technische Probleme, die am {{targetDate}} während des Updates von {{organizationName}} {{productName}} auftreten können.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The participle 'ilmenevien' is in the genitive and does not agree with 'ongelmia'; the sentence is broken.",
+          "suggestion": "Pahoittelemme mahdollisia lyhytaikaisia teknisiä ongelmia, joita palvelun toiminnassa saattaa ilmetä {{targetDate}} {{organizationName}} {{productName}} -päivityksen aikana.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,13 +106,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'nel funzionamento di servizio' lacks the article, and 'a breve termine' / 'possono apparire' are calques.",
+          "suggestion": "Ci scusiamo per gli eventuali problemi tecnici temporanei nel funzionamento del servizio che potrebbero verificarsi il {{targetDate}} durante l'aggiornamento di {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The Japanese sentence ends with a Latin period instead of 「。」",
+          "suggestion": "この度は、{{organizationName}} {{productName}}のアップデートに伴い、{{targetDate}}にサービス機能の短期的な技術的問題が発生する可能性がありますことをお詫び申し上げます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -160,7 +196,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A date is introduced with 'dňa', not 'na', in Slovak.",
+          "suggestion": "Ospravedlňujeme sa za akékoľvek krátkodobé technické problémy s fungovaním služby, ktoré sa môžu objaviť dňa {{targetDate}} počas aktualizácie {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +217,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Dates take the preposition \"më\", not \"në\", as in the other strings.",
+          "suggestion": "Kërkojmë ndjesë për çdo problem teknik afatshkurtër në funksionimin e shërbimit që mund të shfaqet më {{targetDate}} gjatë përditësimit të {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -202,7 +256,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'trên {{targetDate}}' is a calque of 'on'; a date takes 'vào'.",
+          "suggestion": "Chúng tôi xin lỗi vì bất kỳ vấn đề kỹ thuật ngắn hạn nào trong hoạt động của dịch vụ có thể xảy ra vào {{targetDate}} trong quá trình cập nhật {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Спросите меня имя' has wrong government: спросить у кого что, or спросить кого о чем.",
+          "suggestion": "Найдите комнаты, в которых участвует определённый человек. Спросите у меня имя или адрес электронной почты этого человека и, при необходимости, его роль.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք սենյակները, որտեղ ներառված է որոշակի մասնակից։ Հարցրեք ինձ այդ անձի անունը կամ էլեկտրոնային փոստի հասցեն և, անհրաժեշտության դեպքում, նրա դերը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Запитайте мене ім'я\" has two accusative objects; \"запитати\" a person needs \"про\", as in the other prompts.",
+          "suggestion": "Знайдіть кімнати, у яких бере участь певна людина. Запитайте мене про ім'я або адресу електронної пошти цієї людини та, за потреби, про її роль.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface says email adresa, not adresa e-pošte.",
+          "suggestion": "Pronađi sobe u kojima je određeni učesnik. Pitaj me za ime ili email adresu te osobe i, ako je potrebno, za njenu ulogu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Ρωτήστε με το όνομα' reads as 'ask using the name'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε τα δωμάτια στα οποία συμμετέχει ένα συγκεκριμένο άτομο. Ζητήστε μου το όνομα ή τη διεύθυνση email του ατόμου και, εφόσον χρειάζεται, τον ρόλο του.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'viņu' is a calque of singular 'their' and does not agree with 'šīs personas'.",
+          "suggestion": "Atrodiet telpas, kurās ir konkrēts dalībnieks. Pajautājiet man šīs personas vārdu vai e-pasta adresi un, ja nepieciešams, tās lomu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni dhomat në të cilat ndodhet një pjesëmarrës i caktuar. Më pyetni për emrin ose adresën e email-it të personit dhe, nëse duhet, për rolin e tij.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -64,13 +64,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Διαχειρίζεται τα δωμάτια που του έχουν ανατεθεί, προσκαλεί χρήστες, δημιουργεί και διαχειρίζεται AI πράκτορες και εκχωρεί κατώτερους ρόλους. Πλήρης πρόσβαση στην ενότητα {{sectionName}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The personal 'a' is missing after 'invita'.",
+          "suggestion": "Gestiona las salas asignadas, invita a usuarios, crea y gestiona agentes de IA y asigna roles inferiores. Acceso completo a {{sectionName}}.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -88,7 +106,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "User is 'օգտատեր' and AI agent has no hyphen elsewhere. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Կառավարում է իրեն հատկացված սենյակները, հրավիրում է օգտատերեր, ստեղծում և կառավարում է ԱԲ գործակալներ, նշանակում է ավելի ցածր դերեր: Լիարժեք հասանելիություն {{sectionName}} բաժնին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +127,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "割り当てられたルームを管理し、ユーザーを招待し、AIエージェントを作成・管理し、下位の役割を割り当てます。{{sectionName}}へのフルアクセス権があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +148,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Access\" is misspelled as ເຂົ້າຖຶງ",
+          "suggestion": "ຄຸ້ມຄອງຫ້ອງທີ່ໄດ້ຮັບມອບໝາຍ, ເຊີນຜູ້ໃຊ້, ສ້າງແລະຄຸ້ມຄອງຕົວແທນ AI, ກຳນົດບົດບາດທີ່ຕ່ຳກວ່າ. ເຂົ້າເຖິງ {{sectionName}} ໄດ້ຢ່າງເຕັມທີ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -160,7 +205,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Invite users' needs the dative.",
+          "suggestion": "තමන්ට පවරා ඇති කාමර කළමනාකරණය කරයි, පරිශීලකයන්ට ආරාධනා කරයි, AI නියෝජිතයන් සාදා කළමනාකරණය කරයි, පහත් භූමිකා පවරයි. {{sectionName}} වෙත සම්පූර්ණ ප්‍රවේශය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

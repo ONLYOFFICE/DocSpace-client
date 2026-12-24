@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing before 'selected room templates'.",
+          "suggestion": "Do you really want to delete the selected room templates? They cannot be restored.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "هل أنت متأكد من رغبتك في حذف قوالب الغرف المحددة؟ لا يمكن استعادتها بعد الحذف.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -64,13 +82,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Two typos: 'pas' for 'las' and 'resaturar' for 'restaurar'.",
+          "suggestion": "¿Realmente desea eliminar las plantillas de sala seleccionadas? No se podrán restaurar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'templates of the selected room' instead of 'selected room templates'.",
+          "suggestion": "Haluatko todella poistaa valitut huonemallit? Niitä ei voi palauttaa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Նրանք' refers to people, and 'ընտրված սենյակի կաղապարները' means templates of one selected room.",
+          "suggestion": "Դուք իսկապե՞ս ցանկանում եք ջնջել սենյակների ընտրված կաղապարները։ Դրանք հնարավոր չէ վերականգնել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +145,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, not 룸. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "정말로 선택한 방 템플릿을 삭제하시겠습니까? 삭제하면 복원할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"Delete\" is ລຶບ in this language; ລົບ means \"minus, erase\".",
+          "suggestion": "ທ່ານຕ້ອງການລຶບແມ່ແບບຫ້ອງທີ່ເລືອກໄວ້ແທ້ໆບໍ? ແມ່ແບບເຫຼົ່ານີ້ບໍ່ສາມາດກູ້ຄືນໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +181,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Kamersjablonen' is one word, and the article before 'geselecteerde' is missing.",
+          "suggestion": "Wilt u de geselecteerde kamersjablonen echt verwijderen? Ze kunnen niet hersteld worden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +202,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\", \"modelo\" instead of \"template\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Pretende mesmo eliminar os modelos de sala selecionados? Não podem ser restaurados.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'qualified' templates instead of 'selected' ones, and uses another word for 'restore'.",
+          "suggestion": "තෝරාගත් කාමර සැකිලි මකා දැමීමට ඔබට ඇත්තෙන්ම අවශ්‍යද? ඒවා පුනර්ස්ථාපනය කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -203,6 +293,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"qendrueshmëritë\" (stabilities) is not templates, and the sentence is ungrammatical.",
+          "suggestion": "Dëshironi vërtet të fshini modelet e zgjedhura të dhomave? Ato nuk mund të rivendosen.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

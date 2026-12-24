@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Télécharger' reads as download; the settled term for upload is 'téléverser'. / The Upload menu items are quoted with the word used for Download.",
+          "suggestion": "Choisissez Téléverser les fichiers ou Téléverser le dossier dans Nouveau, ou glissez-déposez des fichiers dans la liste des fichiers.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Scegli Carica file o Carica cartella da Nuovo, oppure trascina i file nell'elenco dei file.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Upload folder' is quoted as 'folder of uploading', which does not match the menu item it points to. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "«Նոր» ընտրացանկից ընտրեք «Վերբեռնել ֆայլեր» կամ «Վերբեռնել թղթապանակը», կամ քաշեք և գցեք ֆայլերը ֆայլերի ցանկի մեջ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The tour quotes the upload folder menu item, which should match 'Lataa tiedostoja' without 'ylös'.",
+          "suggestion": "Valitse Uusi-valikosta ”Lataa tiedostoja” tai ”Lataa kansio”, tai vedä ja pudota tiedostoja tiedostoluetteloon.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled \"I ri\", not \"I/E ri/e\". / The button is labelled \"I ri\", not \"I/E ri/e\".",
+          "suggestion": "Zgjidhni Ngarkoni skedarët ose Ngarkoni dosjen nga menyja I ri, ose tërhiqni dhe lëshoni skedarët në listën e skedarëve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" and \"file\" have other spellings here; the settled terms are ໂຟນເດີ and ໄຟລ໌",
+          "suggestion": "ເລືອກ ອັບໂຫລດໄຟລ໌ ຫຼື ອັບໂຫລດ ໂຟນເດີ ຈາກ ໃໝ່, ຫຼື ລາກແລ້ວວາງໄຟລ໌ລົງໃນລາຍການໄຟລ໌.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

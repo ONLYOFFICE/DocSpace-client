@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The period between the two sentences is missing, so they run together.",
+          "suggestion": "سيتم إنشاء حساب {{organizationName}} {{productName}} لـ <1>{{email}}</1>. يرجى إكمال التسجيل:",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -112,13 +121,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The email hangs without any link to the sentence and 'your' is lost.",
+          "suggestion": "Jūsu {{organizationName}} {{productName}} konts tiks izveidots e-pasta adresei <1>{{email}}</1>. Lūdzu, pabeidziet reģistrāciju:",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with 'account' needs a hyphen, as in the sibling string.",
+          "suggestion": "Er wordt een {{organizationName}} {{productName}}-account aangemaakt voor <1>{{email}}</1>. Voltooi uw registratie:",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +157,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"registo\" instead of \"registro\"; this string uses the other word.",
+          "suggestion": "Uma conta {{organizationName}} {{productName}} será criada para <1>{{email}}</1>. Por favor, complete o seu registo:",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +178,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Missing diacritic in 'inregistrarea', and the word 'activă' is invented.",
+          "suggestion": "Contul dvs. {{organizationName}} {{productName}} va fi creat pentru <1>{{email}}</1>. Vă rugăm să finalizați înregistrarea:",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,13 +223,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'завшите' instead of 'завршите'.",
+          "suggestion": "Ваш {{organizationName}} {{productName}} налог ће бити креиран за <1>{{email}}</1>. Молимо вас да завршите регистрацију:",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'zavšite' instead of 'završite'.",
+          "suggestion": "{{organizationName}} {{productName}} nalog će biti kreiran za <1>{{email}}</1>. Molimo vas da završite registraciju:",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,13 +265,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A stray space after the email leaves a gap before the period.",
+          "suggestion": "Một tài khoản {{organizationName}} {{productName}} sẽ được tạo cho <1>{{email}}</1>. Xin vui lòng hoàn tất đăng ký của bạn:",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "将为 <1>{{email}}</1> 创建{{organizationName}} {{productName}}账户。请完成您的注册：",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

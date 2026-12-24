@@ -34,7 +34,91 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+          "suggestion": "Встройте все рабочее пространство, чтобы пользователи могли взаимодействовать со всеми комнатами, файлами и настройками.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Incorporează' should be 'Încorporați': wrong letter and informal form.",
+          "suggestion": "Încorporați întregul spațiu de lucru pentru a permite utilizatorilor să interacționeze cu toate sălile, fișierele și setările.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' is 'ներկառուցել' on this page and 'user' is 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ներկառուցեք ամբողջ աշխատանքային տարածքը, որպեսզի օգտատերերը կարողանան աշխատել բոլոր սենյակների, ֆայլերի և կարգավորումների հետ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Embed is 'insluiten' in this section, not 'integreren'.",
+          "suggestion": "Sluit de volledige werkruimte in zodat gebruikers kunnen werken met alle kamers, bestanden en instellingen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Nhúng toàn bộ không gian làm việc để cho phép người dùng tương tác với tất cả các phòng, tệp và cài đặt.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative \"İstifadəçilərə\" has no verb to govern it, and \"daxil edin\" (enter) is used for \"embed\".",
+          "suggestion": "İstifadəçilərin bütün otaqlar, fayllar və parametrlərlə işləməsinə imkan vermək üçün bütün iş sahəsini yerləşdirin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

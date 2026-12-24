@@ -22,37 +22,91 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article before 'two-factor authentication' is superfluous, the one before 'mobile phone number' is missing, and a format is used 'in', not 'using'.",
+          "suggestion": "Two-factor authentication is enabled to provide additional security. Enter your mobile phone number to continue working in the workspace. The mobile phone number must be entered in international format with the country code.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two-factor authentication is called 'المصادقة الثنائية' everywhere else.",
+          "suggestion": "تم تمكين المصادقة الثنائية لتوفير أمان إضافي. أدخل رقم هاتفك المحمول لمتابعة العمل في مساحة العمل. يجب إدخال رقم الهاتف المحمول بالتنسيق الدولي مع رمز البلد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Təhlükəsizliyini\" has a possessive ending that refers to nothing.",
+          "suggestion": "Əlavə təhlükəsizliyi təmin etmək üçün iki faktorlu autentifikasiya aktivləşdirilib. İş sahəsində işə davam etmək üçün mobil telefon nömrənizi daxil edin. Mobil telefon nömrəsi ölkə kodu ilə beynəlxalq formatda daxil edilməlidir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The text about two-factor authentication and the phone number is replaced by an unrelated text about the payment manager.",
+          "suggestion": "Двуфакторното удостоверяване е активирано за допълнителна сигурност. Въведете номера на мобилния си телефон, за да продължите работа в работното пространство. Номерът трябва да бъде въведен в международен формат с код на държавата.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Vaše' is capitalised unlike the rest of the interface, and 'mobile' is lost from the number to enter.",
+          "suggestion": "Pro větší bezpečnost je povoleno dvoufázové ověření. Zadejte číslo svého mobilního telefonu, abyste mohli pokračovat v práci v pracovním prostoru. Číslo mobilního telefonu musí být zadáno v mezinárodním formátu včetně kódu země.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The first sentence lost 'enabled', the user is asked for a 'new' phone number, and 'auf dem Arbeitsbereich' has the wrong preposition.",
+          "suggestion": "Die Zwei-Faktor-Authentifizierung ist aktiviert, um zusätzliche Sicherheit zu bieten. Geben Sie Ihre Mobiltelefonnummer ein, um die Arbeit im Arbeitsbereich fortzusetzen. Die Mobiltelefonnummer muss im internationalen Format mit der Ländervorwahl eingegeben werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,31 +118,76 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Asegurar la seguridad adicional' is a clumsy tautology with a wrong article.",
+          "suggestion": "La autenticación de dos factores está activada para proporcionar seguridad adicional. Introduzca su número de teléfono móvil para continuar trabajando en el espacio de trabajo. Es necesario que introduzca el número de teléfono en formato internacional con el código de país.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Two-factor authentication is 'kaksivaiheinen todennus', not 'kaksiosainen' (two-part).",
+          "suggestion": "Kaksivaiheinen todennus on käytössä lisäsuojauksen tarjoamiseksi. Anna matkapuhelinnumerosi, jos haluat jatkaa työskentelyä työtilassa. Matkapuhelinnumero on annettava kansainvälisessä muodossa, jossa on maakoodi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled term is 'authentification à deux facteurs', and 'continuer le travail dans l'espace de travail' is clumsy.",
+          "suggestion": "L'authentification à deux facteurs est activée pour assurer une protection supplémentaire. Entrez votre numéro de téléphone portable pour continuer à travailler dans l'espace de travail. Le numéro de téléphone portable doit être saisi au format international avec l'indicatif du pays.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'two-factor authentication' is 'երկգործոն նույնականացում' in the other strings.",
+          "suggestion": "Երկգործոն նույնականացումը միացված է լրացուցիչ անվտանգություն ապահովելու համար: Մուտքագրեք ձեր բջջային հեռախոսահամարը՝ աշխատանքային տարածքում աշխատանքը շարունակելու համար: Բջջային հեռախոսահամարը պետք է մուտքագրվի միջազգային ձևաչափով, երկրի կոդով:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Assicurare una sicurezza addizionale' and 'codice di paese indicato' are clumsy calques; the phone term is 'prefisso internazionale'.",
+          "suggestion": "L'autenticazione a due fattori è stata attivata per garantire una maggiore sicurezza. Inserisci il tuo numero di cellulare per continuare a lavorare nello spazio di lavoro. Il numero di cellulare deve essere inserito in formato internazionale, con il prefisso del paese.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,19 +211,46 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Darbu pie darbvietā' has a stray preposition with the wrong case.",
+          "suggestion": "Ir iespējota divu faktoru autentifikācija, lai nodrošinātu papildu drošību. Ievadiet savu mobilā tālruņa numuru, lai turpinātu darbu darbvietā. Mobilā tālruņa numurs ir jāievada starptautiskajā formātā ar valsts kodu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Tweefactorauthenticatie' is one word, as in the sibling title. / Dutch writes 'tweefactorauthenticatie' as one word.",
+          "suggestion": "Tweefactorauthenticatie is ingeschakeld om extra beveiliging te bieden. Voer uw mobiele telefoonnummer in om door te gaan met werken in de werkruimte. Het mobiele telefoonnummer moet worden ingevoerd in internationaal formaat, met landcode.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The feature is 'weryfikacja dwuetapowa' elsewhere, and the text loses that it is enabled ('makes it possible to share a protection').",
+          "suggestion": "Weryfikacja dwuetapowa jest włączona, aby zapewnić dodatkowe zabezpieczenie. Wpisz numer telefonu komórkowego, aby kontynuować pracę w przestrzeni roboczej. Numer telefonu komórkowego należy wprowadzić w formacie międzynarodowym z kodem kraju.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +262,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Mobile' is lost in the second sentence, and 'enabled' is 'ativada' in the interface, not 'habilitada'.",
+          "suggestion": "A autenticação de dois fatores está ativada para fornecer segurança adicional. Insira seu número de celular para continuar a trabalhar no espaço de trabalho. O número de celular deve ser inserido no formato internacional com o código do país.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period, and 'mobil' is lost.",
+          "suggestion": "Autentificarea cu doi factori este activată ca măsură suplimentară de securitate. Introduceți numărul dvs. de telefon mobil pentru a continua lucrul în spațiul de lucru. Numărul de telefon mobil trebuie introdus în format internațional, cu prefixul de țară.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +298,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'International format' is missing, the locative is doubled, and 'authentication' and 'enabled' are not the settled words.",
+          "suggestion": "අතිරේක ආරක්ෂාවක් සැලසීමට ද්වි-සාධක සත්‍යාපනය සක්‍රිය කර ඇත. වැඩ අවකාශයේ දිගටම වැඩ කිරීමට ඔබගේ ජංගම දුරකථන අංකය ඇතුළත් කරන්න. ජංගම දුරකථන අංකය රටේ කේතය සහිතව ජාත්‍යන්තර ආකෘතියෙන් ඇතුළත් කළ යුතුය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +319,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Za nadaljevanje delo' has the wrong case, and the last sentence is clumsy.",
+          "suggestion": "Za dodatno varnost je omogočena dvofaktorska avtentikacija. Za nadaljevanje dela v delovnem prostoru vnesite številko svojega mobilnega telefona. Številka mora biti vnesena v mednarodnem formatu s kodo države.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,7 +352,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two-factor authentication is 'iki faktörlü kimlik doğrulama' in all other strings.",
+          "suggestion": "İki faktörlü kimlik doğrulama, ekstra güvenlik sağlamak için etkinleştirilmiştir. Çalışma alanında çalışmaya devam etmek için mobil telefon numaranızı girin. Mobil telefon numarası, ülke koduyla uluslararası biçimde girilmelidir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +379,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two-factor authentication is '双因素身份验证' in the settings, not '双重身份验证'.",
+          "suggestion": "启用双因素身份验证以提供额外的安全性。输入您的手机号码以继续在工作区中工作。必须使用带有国家代码的国际格式输入手机号码。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

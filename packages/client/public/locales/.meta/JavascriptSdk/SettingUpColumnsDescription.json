@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo: 'luottelonäkymässä' instead of 'luettelonäkymässä'.",
+          "suggestion": "Voit poistaa käytöstä käyttäjien mahdollisuuden hallita ja mukauttaa tiedostojen tietosarakkeita luettelonäkymässä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Columns have another name than in the checkbox label (ຖັນ), \"disable the working ability\" is clumsy, and there are invisible characters. / Columns have another name than in the checkbox label (ຖັນ), \"disable the working ability\" is clumsy, and there are invisible characters.",
+          "suggestion": "ທ່ານສາມາດປິດຄວາມສາມາດຂອງຜູ້ໃຊ້ໃນການຈັດການ ແລະ ປັບແຕ່ງຖັນຂໍ້ມູນໄຟລ໌ໃນມຸມມອງລາຍການ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\", \"gerir\" instead of \"gerenciar\"; this string uses the other word.",
+          "suggestion": "Pode desativar a capacidade dos utilizadores de gerir e personalizar colunas de informações de ficheiro na exibição de lista.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,19 +169,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A comma wrongly cuts off the restrictive clause, and 'în vizualizare listă' lacks the article.",
+          "suggestion": "Puteți dezactiva posibilitatea utilizatorilor de a gestiona și de a personaliza coloanele cu informații despre fișiere în vizualizarea listă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Управлять' cannot govern the accusative 'столбцы', and 'в виде списка' reads as describing the file information instead of the list view.",
+          "suggestion": "Вы можете отключить для пользователей возможность управлять столбцами с информацией о файле и настраивать их при просмотре в виде списка.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "පරිශ්‍රීලකයින්ට is misspelled, 'manage and customize' lacks verb forms, and 'disable' is අබල instead of අක්‍රිය.",
+          "suggestion": "ලැයිස්තු දැක්මේ ගොනු තොරතුරු තීරු කළමනාකරණය කිරීමට සහ අභිරුචිකරණය කිරීමට පරිශීලකයින්ට ඇති හැකියාව ඔබට අක්‍රිය කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +226,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken in two words, and 'управљају' cannot share the accusative object with 'прилагођавају'.",
+          "suggestion": "Можете онемогућити корисницима да управљају колонама са информацијама о датотеци и да их прилагођавају у приказу листе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'upravljaju' requires the instrumental, not 'kolone', and 'onemogućiti mogućnost' is a tautology.",
+          "suggestion": "Možete onemogućiti korisnicima da upravljaju kolonama sa informacijama o datotekama i prilagođavaju ih u prikazu liste.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +268,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Bạn có thể vô hiệu hóa khả năng người dùng quản lý và tùy chỉnh các cột thông tin tệp trong chế độ xem danh sách.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

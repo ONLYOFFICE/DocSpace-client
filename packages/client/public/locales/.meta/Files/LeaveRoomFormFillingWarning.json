@@ -24,6 +24,201 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Complétion des formulaires' is an anglicism; the interface says 'remplissage'.",
+          "suggestion": "Vous êtes actuellement affecté au remplissage des formulaires dans cet espace. Quitter l'espace interrompra le processus de ces formulaires à votre étape. Vous ne pourrez rejoindre l'espace qu'à l'aide d'une nouvelle invitation de la part d'un administrateur de salle.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'Raum-Admin' in the rest of the interface.",
+          "suggestion": "Sie sind derzeit mit der Bearbeitung von Formularen in diesem Space beauftragt. Beim Verlassen werden diese Formulare bei Ihrem aktuellen Schritt angehalten. Ein erneutes Beitreten ist nur über eine neue Einladung eines Raum-Admins möglich.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admin is 'administrator de sală', not 'administrator al camerei'.",
+          "suggestion": "Sunteți în prezent desemnat pentru completarea formularelor în acest spațiu. Părăsirea acestuia va opri procesarea acestor formulare la etapa dumneavoastră. Puteți reveni doar printr-o nouă invitație de la un administrator de sală.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Form' is 'ձև' in the interface, here it is 'ձևաթուղթ'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Դուք ներկայումս այս տարածքում նշանակված եք ձևերի լրացման համար։ Հեռանալը կկասեցնի այդ ձևերի գործընթացը ձեր փուլում։ Դուք կարող եք նորից միանալ միայն սենյակի ադմինիստրատորի նոր հրավերի միջոցով։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'форма'.",
+          "suggestion": "Тренутно сте додељени за попуњавање образаца у овом простору. Одлазак ће зауставити те обрасце на вашем кораку. Можете се поново придружити само путем нове позивнице администратора собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Você' throughout and the calque 'atribuído à conclusão de formulários' / 'Sair interromperá'.",
+          "suggestion": "Está atualmente atribuído ao preenchimento de formulários neste espaço. Se sair, esses formulários ficarão interrompidos na sua etapa. Só poderá voltar através de um novo convite de um administrador de sala.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The room admin role is 'kamerbeheerder', and 'Vertrek zal ... laten stilstaan' is a calque. / The room admin role is 'kamerbeheerder', not 'ruimtebeheerder'.",
+          "suggestion": "U bent momenteel toegewezen aan het invullen van formulieren in deze ruimte. Als u de ruimte verlaat, blijven die formulieren bij uw stap stilstaan. U kunt alleen opnieuw deelnemen via een nieuwe uitnodiging van een kamerbeheerder.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room admin is 'administrátor miestnosti' in the interface, not 'správca miestnosti', and form filling is 'vypĺňanie formulárov'. / Room admin is 'administrátor miestnosti' everywhere else.",
+          "suggestion": "Momentálne ste v tomto priestore priradení k vypĺňaniu formulárov. Odchod z tohto priestoru zastaví tieto formuláre na vašom kroku. Opätovne sa môžete pripojiť len prostredníctvom novej pozvánky od administrátora miestnosti.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "είστε ανατεθειμένος is not used of a person in Greek, ολοκλήρωση is not the word for filling in a form, and ξαναεπιστρέψετε doubles 'again'.",
+          "suggestion": "Αυτή τη στιγμή σάς έχει ανατεθεί η συμπλήρωση φορμών σε αυτόν τον χώρο. Η αποχώρησή σας θα σταματήσει αυτές τις φόρμες στο δικό σας βήμα. Μπορείτε να επιστρέψετε μόνο μέσω νέας πρόσκλησης από έναν διαχειριστή δωματίου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room admin is 'skrbnik sobe' in the rest of the interface.",
+          "suggestion": "Trenutno ste dodeljeni za izpolnjevanje obrazcev v tem prostoru. Odhod bo ustavil te obrazce na vašem koraku. Ponovno se lahko pridružite le z novim povabilom skrbnika sobe.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen ylläpitäjä'.",
+          "suggestion": "Olet tällä hetkellä määritetty täyttämään lomakkeita tässä tilassa. Poistuminen keskeyttää lomakkeet sinun vaiheessasi. Voit liittyä uudelleen vain huoneen järjestelmänvalvojan uuden kutsun kautta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Second mention of forms is \"forma\" instead of \"formularë\".",
+          "suggestion": "Ju jeni aktualisht i caktuar për plotësimin e formularëve në këtë hapësirë. Largimi do t'i ndalojë ata formularë në hapin tuaj. Mund të ribashkoheni vetëm përmes një ftese të re nga një administrator i dhomës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Forms are called ආකෘති පත්‍ර here instead of පෝරම.",
+          "suggestion": "ඔබ දැනට මෙම අවකාශයේ පෝරම සම්පූර්ණ කිරීම සඳහා පත් කර ඇත. ඉවත් වීමෙන් එම පෝරම ඔබ සිටින පියවරේදී නතර වනු ඇත. ඔබට නැවත සම්බන්ධ විය හැක්කේ කාමර පරිපාලකයෙකුගෙන් ලැබෙන නව ආරාධනයක් මගින් පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

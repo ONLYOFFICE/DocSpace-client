@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The enumeration mixes indefinite and definite nouns ('setări, participanți sau accesul').",
+          "suggestion": "Afișați sălile în care pot gestiona setările, participanții sau accesul. Grupați-le după tipul sălii și indicați pe scurt rolul meu de administrare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ցույց տվեք սենյակները, որտեղ ես կարող եմ կառավարել կարգավորումները, մասնակիցները կամ մուտքը։ Խմբավորեք դրանք ըստ սենյակի տեսակի և հակիրճ նշեք իմ կառավարչական դերը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

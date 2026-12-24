@@ -22,7 +22,121 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Per current month\" and \"per 1 backup\" are unidiomatic, and the second sentence lacks a colon or verb.",
+          "suggestion": "Free backups: {{value}}/{{maxValue}} this month. Additional backups: {{currency}} per backup. <1>Details</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+          "suggestion": "Backup gratuiti: {{value}}/{{maxValue}} per il mese corrente. Backup aggiuntivi {{currency}} per 1 backup. <1>Dettagli</1>.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'额外备份每 1 次备份' repeats the word and has no separator before the price.",
+          "suggestion": "免费备份：本月 {{value}}/{{maxValue}}。额外备份：每次 {{currency}}。<1>详情</1>。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' in most of the interface.",
+          "suggestion": "Copii de rezervă gratuite: {{value}}/{{maxValue}} în luna curentă. Copii de rezervă suplimentare {{currency}} pentru 1 copie de rezervă. <1>Detalii</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Pulsuz ehtiyat nüsxələr: cari ay üçün {{value}}/{{maxValue}}. Əlavə ehtiyat nüsxələr 1 ehtiyat nüsxə üçün {{currency}}. <1>Təfərrüatlar</1>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+          "suggestion": "Kopje rezervë falas: {{value}}/{{maxValue}} për muajin aktual. Kopje rezervë shtesë: {{currency}} për kopje. <1>Detajet</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "නොමිලේ උපස්ථ: වත්මන් මාසය සඳහා {{value}}/{{maxValue}}. අතිරේක උපස්ථ: උපස්ථ 1කට {{currency}}. <1>විස්තර</1>.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Free\" is misspelled (ຟຮີ for ຟຣີ).",
+          "suggestion": "ການສຳຮອງຂໍ້ມູນຟຣີ: {{value}}/{{maxValue}} ໃນເດືອນປັດຈຸບັນ. ການສຳຮອງຂໍ້ມູນເພີ່ມເຕີມ: {{currency}} ຕໍ່ຄັ້ງ. <1>ລາຍລະອຽດ</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

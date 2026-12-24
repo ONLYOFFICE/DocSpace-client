@@ -39,7 +39,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Chcete-li zaplatit tarif, změňte e-mail zákazníka ve Stripe na e-mail supersprávce.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -63,7 +72,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+          "suggestion": "Jos haluat maksaa tilauksen, vaihda Stripen asiakassähköposti pääjärjestelmänvalvojan sähköpostiosoitteeksi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -189,7 +207,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+          "suggestion": "Щоб оплатити план, замініть адресу електронної пошти клієнта в Stripe на адресу суперадміністратора.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

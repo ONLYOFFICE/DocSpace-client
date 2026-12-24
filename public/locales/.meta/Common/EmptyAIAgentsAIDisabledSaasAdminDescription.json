@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+          "suggestion": "AI agentləri yaratmaq və istifadə etmək üçün cüzdanınızı bağlayın və iş sahəsi parametrlərində AI agentləri və alətlər xidmətini aktiv edin. Bu ediləndən sonra AI agentləri ilə işləyə və komandanızla əməkdaşlıq edə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,19 +61,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface.",
+          "suggestion": "Um KI-Agenten zu erstellen und zu verwenden, verbinden Sie Ihr Wallet und aktivieren Sie den Dienst für KI-Agenten und Tools in den Arbeitsbereichseinstellungen. Anschließend können Sie mit KI-Agenten arbeiten und mit Ihrem Team zusammenarbeiten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two names for AI agents in one text; the glossary term is AI πράκτορες.",
+          "suggestion": "Για να δημιουργήσετε και να χρησιμοποιήσετε AI πράκτορες, συνδέστε το πορτοφόλι σας και ενεργοποιήστε την υπηρεσία AI πρακτόρων και εργαλείων στις ρυθμίσεις του χώρου εργασίας. Μόλις γίνει αυτό, θα μπορείτε να εργάζεστε με AI πράκτορες και να συνεργάζεστε με την ομάδα σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+          "suggestion": "Para crear y usar agentes de IA, conecte su monedero y active el servicio de agentes y herramientas de IA en la configuración del espacio de trabajo. Una vez hecho esto, podrá trabajar con agentes de IA y colaborar con su equipo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Workspace settings are աշխատանքային տարածքի կարգավորումներ, not \"տարածության կարգաբերումներ\". / 'workspace' is the settled 'աշխատանքային տարածք' and 'settings' 'կարգավորումներ'; this string uses other words.",
+          "suggestion": "ԱԲ գործակալներ ստեղծելու և օգտագործելու համար կապեք ձեր դրամապանակը և ակտիվացրեք ԱԲ գործակալների և գործիքների ծառայությունը աշխատանքային տարածքի կարգավորումներում։ Դրանից հետո կկարողանաք աշխատել ԱԲ գործակալների հետ և համագործակցել ձեր թիմի հետ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +145,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Workspace is 워크스페이스, not 작업 공간. / Workspace is '워크스페이스', not '작업 공간'.",
+          "suggestion": "AI 에이전트를 만들고 사용하려면 지갑을 연결하고 워크스페이스 설정에서 AI 에이전트 및 도구 서비스를 활성화하세요. 완료되면 AI 에이전트로 작업하고 팀과 협업할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ເພື່ອສ້າງ ແລະ ໃຊ້ຕົວແທນ AI, ເຊື່ອມຕໍ່ກະເປົ໋າເງິນຂອງທ່ານ ແລະ ເປີດໃຊ້ບໍລິການ AI ຕົວແທນ ແລະ ເຄື່ອງມືໃນການຕັ້ງຄ່າພື້ນທີ່ເຮັດວຽກ. ເມື່ອສຳເລັດ, ທ່ານຈະສາມາດເຮັດວຽກກັບຕົວແທນ AI ແລະ ຮ່ວມມືກັບທີມຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +181,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The wallet is called 'portemonnee' everywhere else; English 'wallet' is left in. / Wallet is 'portemonnee' in the interface, not 'wallet'.",
+          "suggestion": "Om AI-agenten te maken en te gebruiken, verbindt u uw portemonnee en schakelt u de service voor AI-agenten en -tools in via de werkruimte-instellingen. Daarna kunt u werken met AI-agenten en samenwerken met uw team.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Workspace' is 'przestrzeń robocza', not 'obszar roboczy', and connecting a wallet is 'podłącz', since 'połącz' needs 'z'.",
+          "suggestion": "Aby tworzyć i używać agentów AI, podłącz swój portfel i włącz usługę agentów i narzędzi AI w ustawieniach przestrzeni roboczej. Następnie będziesz mógł pracować z agentami AI i współpracować ze swoim zespołem.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,19 +223,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same string calls them 'agenți IA' and 'agenți de inteligență artificială'.",
+          "suggestion": "Pentru a crea și utiliza agenți IA, conectați-vă portofelul și activați serviciul de agenți și instrumente IA în setările spațiului de lucru. Odată făcut acest lucru, veți putea lucra cu agenți IA și colabora cu echipa dvs.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The paid service is 'сервис' elsewhere, not 'служба'.",
+          "suggestion": "Для создания и использования ИИ-агентов подключите кошелек и включите сервис «ИИ-агенты и инструменты» в настройках рабочего пространства. После этого вы сможете работать с ИИ-агентами и сотрудничать с командой.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Workspace is 'වැඩකරන අවකාශ' instead of the settled 'වැඩ අවකාශය'.",
+          "suggestion": "AI නියෝජිතයන් නිර්මාණය කිරීමට සහ භාවිතා කිරීමට, ඔබේ පසුම්බිය සම්බන්ධ කර වැඩ අවකාශයේ සැකසුම්වල AI නියෝජිතයන් සහ මෙවලම් සේවාව සක්‍රිය කරන්න. එය සිදු කළ පසු, ඔබට AI නියෝජිතයන් සමඟ වැඩ කිරීමට සහ ඔබේ කණ්ඩායම සමඟ සහයෝගයෙන් කටයුතු කිරීමට හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +274,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The wallet is \"denarnica\" everywhere else, not \"denarnik\". / The wallet is 'denarnica' in the interface, not 'denarnik'.",
+          "suggestion": "Za ustvarjanje in uporabo AI agentov povežite denarnico in omogočite storitev AI agentov in orodij v nastavitvah delovnega prostora. Ko je to opravljeno, boste lahko delali z AI agenti in sodelovali s svojo ekipo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,19 +295,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Settings is 'подешавања', not 'поставке'.",
+          "suggestion": "Да бисте креирали и користили АИ агенте, повежите свој новчаник и омогућите услугу АИ агената и алата у подешавањима радног простора. Када то урадите, моћи ћете да радите са АИ агентима и сарађујете са тимом.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Settings are 'podešavanja' in the rest of the interface, not 'postavke'.",
+          "suggestion": "Da biste kreirali i koristili AI agente, povežite svoj novčanik i omogućite uslugu AI agenata i alata u podešavanjima radnog prostora. Kada to uradite, moći ćete da radite sa AI agentima i sarađujete sa timom.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same string calls them both \"AI ajanları\" and \"yapay zeka ajanları\". / AI agents are called both 'AI ajanları' and 'yapay zeka ajanları' in one message.",
+          "suggestion": "AI ajanları oluşturmak ve kullanmak için cüzdanınızı bağlayın ve çalışma alanı ayarlarında AI ajanları ve araçları hizmetini etkinleştirin. Bu yapıldıktan sonra AI ajanlarıyla çalışabilir ve ekibinizle iş birliği yapabilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

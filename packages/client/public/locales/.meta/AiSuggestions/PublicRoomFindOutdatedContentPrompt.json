@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք ընթացիկ հանրային սենյակում այն բովանդակությունը, որը կարող է հնացած լինել, և բացատրեք, թե ինչը պետք է վերանայել կամ թարմացնել։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ վաղեմության սահմանաչափի և բովանդակության շրջանակի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+          "suggestion": "현재 공개 방에서 오래되었을 수 있는 콘텐츠를 찾아 무엇을 검토하거나 업데이트해야 하는지 설명해 주세요. 이 정보가 제공되지 않았다면 기간 기준과 콘텐츠 범위를 저에게 물어보세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το όριο' reads as 'ask using the threshold'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε στο τρέχον δημόσιο δωμάτιο το περιεχόμενο που μπορεί να είναι απαρχαιωμένο και εξηγήστε τι θα πρέπει να επανεξεταστεί ή να ενημερωθεί. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το όριο ηλικίας και το εύρος του περιεχομένου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"mosha\" is the age of a person; content has \"vjetërsi\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Gjeni në dhomën publike aktuale përmbajtjen që mund të jetë vjetëruar dhe shpjegoni çfarë duhet rishikuar ose përditësuar. Nëse ky informacion nuk është dhënë, më pyetni për kufirin e vjetërsisë dhe shtrirjen e përmbajtjes.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

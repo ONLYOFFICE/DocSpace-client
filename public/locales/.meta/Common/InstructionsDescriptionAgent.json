@@ -100,13 +100,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The list after the colon ends with a stray 입니다 that has no subject.",
+          "suggestion": "에이전트의 역할, 어조, 주요 작업 등 에이전트가 어떻게 행동해야 하는지 알려주세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Tone\" is an unclear transliteration; the example below it says ນ້ຳສຽງ.",
+          "suggestion": "ບອກຕົວແທນວ່າຄວນປະພຶດແນວໃດ: ບົດບາດ, ນ້ຳສຽງ, ແລະ ວຽກງານຫຼັກຂອງມັນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -178,7 +196,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The nominative list after the colon does not fit 'Реците агенту'; the objects need the accusative.",
+          "suggestion": "Реците агенту како да се понаша: наведите његову улогу, тон и главне задатке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

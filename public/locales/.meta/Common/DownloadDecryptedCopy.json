@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface uses \"криптиране/декриптиране\", not \"дешифриране\"; \"дешифровано\" is also a Russianism. / Encryption is 'криптиране' in the interface, so decrypted should be 'декриптирано'.",
+          "suggestion": "Декриптирано копие",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Decryption is 「復号」 in most strings, not 「復号化」",
+          "suggestion": "復号されたコピー",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {

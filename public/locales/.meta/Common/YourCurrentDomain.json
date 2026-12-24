@@ -280,6 +280,14 @@
           "suggestion": "Mevcut alan adınız",
           "checked_at": "2026-04-24T09:26:44.806Z",
           "checked_by": "openrouter/tencent/hy3-preview:free"
+        },
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Alan' is the word for space; domain is 'alan adı'.",
+          "suggestion": "Mevcut alan adınız",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

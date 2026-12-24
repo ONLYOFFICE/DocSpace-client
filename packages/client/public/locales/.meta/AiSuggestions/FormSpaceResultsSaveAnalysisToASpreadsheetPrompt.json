@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Պահպանեք ընթացիկ վերլուծությունը որպես կառուցվածքային աղյուսակաթերթ՝ հստակ սյունակներով և աղբյուրների հղումներով։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե որ դաշտերը կամ սյունակները ներառել և ելքային ինչ ձևաչափ եմ նախընտրում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Надавати перевагу\" governs the dative, so \"який формат\" is the wrong case.",
+          "suggestion": "Збережіть поточний аналіз у вигляді структурованої таблиці зі зрозумілими стовпцями та посиланнями на джерела. Якщо ця інформація не вказана, запитайте мене, які поля або стовпці включити та якому формату виведення я надаю перевагу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Ruani analizën aktuale si fletë pune të strukturuar me kolona të qarta dhe referenca ndaj burimeve. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

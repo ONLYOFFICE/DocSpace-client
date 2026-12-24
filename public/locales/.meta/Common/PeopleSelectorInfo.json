@@ -46,7 +46,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word \"admini\" after \"otaq\" is lost, so it reads \"only a room or a super administrator\".",
+          "suggestion": "Otağın sahibi yalnız otaq admini və ya super administrator ola bilər",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is named 'Raum-Admin' in the interface, not 'Raum-Administrator'.",
+          "suggestion": "Nur ein Raum-Admin oder Super-Administrator kann Besitzer des Raums werden",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +100,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The shortened coordination lacks its hyphen and reads as 'only a room or a Full admin can become the owner'.",
+          "suggestion": "Vain huoneen järjestelmänvalvoja tai pääjärjestelmänvalvoja voi tulla huoneen omistajaksi",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,7 +121,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Reads 'only a room's or superadministrator': the noun after 'room' is missing.",
+          "suggestion": "Միայն սենյակի ադմինիստրատորը կամ գերադմինիստրատորը կարող է դառնալ սենյակի սեփականատեր",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +148,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+          "suggestion": "방 관리자 또는 슈퍼 관리자만 방의 소유자가 될 수 있습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +169,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'telpas vai superadministrators' reads as 'rooms or a super admin'; the role is 'telpas administrators'.",
+          "suggestion": "Tikai telpas administrators vai superadministrators var kļūt par telpas īpašnieku",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -154,7 +208,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing before 'superadministrator' and the role is called 'administrator de sală'.",
+          "suggestion": "Doar un administrator de sală sau un superadministrator poate deveni proprietarul sălii",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,7 +235,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Vlastníkom miestnosti sa môže stať iba administrátor miestnosti alebo supersprávca",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

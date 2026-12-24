@@ -24,6 +24,141 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface writes 'кошелек' without 'ё' in most strings.",
+          "suggestion": "Пополняем ваш кошелек и активируем хранилище. Обычно это занимает несколько секунд.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+          "suggestion": "Estamos recargando su monedero y activando el almacenamiento. Esto suele tardar unos pocos segundos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is 「チャージ」 in the interface, not 「入金」.",
+          "suggestion": "ウォレットへのチャージとストレージの有効化を行っています。通常は数秒で完了します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'storage' is the settled 'պահեստ'; this string says 'պահոց'.",
+          "suggestion": "Լիցքավորում ենք ձեր դրամապանակը և ակտիվացնում պահեստը։ Սա սովորաբար մի քանի վայրկյան է պահանջում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Topping up' is 'doładowywać' everywhere else, not 'zasilać'.",
+          "suggestion": "Doładowujemy Twój portfel i aktywujemy przestrzeń dyskową. Zwykle zajmuje to tylko kilka sekund.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up is 'doplnit' in the interface, here 'dobíjet'.",
+          "suggestion": "Doplňujeme vaši peněženku a aktivujeme úložiště. Obvykle to trvá jen několik sekund.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up the wallet is 'recarregar' in the interface; 'carregar' is used for uploading and loading.",
+          "suggestion": "A recarregar a sua carteira e a ativar o armazenamento. Normalmente demora apenas alguns segundos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Захранваме' (feed, power) is a third word for topping up the wallet; the parallel message uses 'Попълваме'.",
+          "suggestion": "Попълваме портфейла ви и активираме хранилището. Обикновено отнема само няколко секунди.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up the wallet is \"doldurmaq\" elsewhere, here it is \"artırmaq\".",
+          "suggestion": "Cüzdanınız doldurulur və yaddaş aktivləşdirilir. Bu adətən bir neçə saniyə çəkir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A noun on a button that needs a verb.",
+          "suggestion": "Vytvořit novou prezentaci",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Create options shown side by side mix a noun (Δημιουργία νέου εγγράφου) and an imperative; the noun form is the one used for actions.",
+          "suggestion": "Δημιουργία νέας παρουσίασης",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"ສະລ້າຍການ\" is not a word; other strings call a presentation ການນຳສະເໜີ. / \"ສະລ້າຍການ\" is not a word; other strings call a presentation ການນຳສະເໜີ.",
+          "suggestion": "ສ້າງບົດນຳສະເໜີໃໝ່",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -184,7 +211,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button uses a verbal noun ('creating') while the sibling buttons on the same screen use the imperative 'oluşturun'. / The button uses a verbal noun ('creating') while the sibling buttons on the same screen use the imperative 'oluşturun'. / Button label is a verbal noun; create buttons use the imperative.",
+          "suggestion": "Yeni bir sunum oluşturun",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

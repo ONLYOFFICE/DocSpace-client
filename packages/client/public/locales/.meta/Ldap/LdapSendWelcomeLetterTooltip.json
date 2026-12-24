@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing comma after the introductory clause and missing articles.",
+          "suggestion": "If checked, all new users will receive a welcome letter. Available only when the Mail Attribute is mapped to LDAP.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Mail Attribute is سمة البريد; ميزة means feature.",
+          "suggestion": "إذا تم تحديده، فسيتلقى جميع المستخدمين الجدد خطاب ترحيب. يتوفر فقط عند تعيين سمة البريد إلى LDAP.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "\"Mail\" is left in English, and an attribute is \"atribut\".",
+          "suggestion": "İşarələndikdə bütün yeni istifadəçilərə xoş gəlmisiniz məktubu göndəriləcək. Yalnız E-poçt atributu LDAP-a uyğunlaşdırıldıqda əlçatandır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Kartoitettu' means surveyed, and 'new' users is lost.",
+          "suggestion": "Jos valittu, kaikki uudet käyttäjät saavat tervetulokirjeen. Käytettävissä vain, kun Postiattribuutti on yhdistetty LDAP:hen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Invisible zero-width characters after 'Եթե', and 'user' is 'օգտվող' instead of 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Եթե նշված է, բոլոր նոր օգտատերերը կստանան ողջույնի նամակ։ Հասանելի է միայն այն դեպքում, երբ «Փոստի հատկանիշ»-ը համապատասխանեցված է LDAP-ին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +139,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+          "suggestion": "チェックした場合、すべての新規ユーザーにウェルカムレターが送信されます。メール属性がLDAPにマッピングされている場合のみ有効です。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +172,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Mail Attribute' is left in English and has no article.",
+          "suggestion": "Als u deze optie aanvinkt, ontvangen alle nieuwe gebruikers een welkomstbrief. Alleen beschikbaar wanneer het mailattribuut is gekoppeld aan LDAP.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,13 +193,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Se marcado, todos os novos utilizadores receberão uma carta de boas-vindas. Disponível somente quando o Atributo de Correio estiver mapeado para LDAP.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same attribute is called 'Atributo de e-mail' in the note on the same page, and 'carta' is a paper letter while an email is sent.",
+          "suggestion": "Se marcado, todos os novos usuários receberão um e-mail de boas-vindas. Disponível somente quando o Atributo de e-mail estiver mapeado para o LDAP.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'If checked' became 'if referred', 'letter' became 'list', and the recipient lacks the dative.",
+          "suggestion": "සලකුණු කර ඇත්නම්, සියලු නව පරිශීලකයින්ට පිළිගැනීමේ ලිපියක් ලැබෙනු ඇත. මෙය ලබා ගත හැක්කේ තැපැල් ගුණාංගය LDAP වෙත අනුරූපණය කර ඇති විට පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +262,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken ('ц' with a combining accent) in 'ће'.",
+          "suggestion": "Ако је означено, сви нови корисници ће добити писмо добродошлице. Доступно само када је Мејл атрибут мапиран на LDAP.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Ako je označeno, svi novi korisnici će dobiti pismo dobrodošlice. Dostupno samo kada je Email Atribut mapiran na LDAP.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -203,6 +311,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"kontrollohet\" means is inspected, not ticked, and \"hartuar\" means drafted, not mapped. / \"kontrollohet\" means is inspected, not ticked, and \"hartuar\" means drafted, not mapped.",
+          "suggestion": "Nëse zgjidhet, të gjithë përdoruesit e rinj do të marrin një letër mirëseardhjeje. Disponohet vetëm kur Atributi i postës është i lidhur me LDAP.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

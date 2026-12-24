@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Да се упътват' means to set out or be given directions and does not fit moving between sections, which are 'раздели' elsewhere.",
+          "suggestion": "Можете да деактивирате лявото меню, ако не е необходимо потребителите да преминават към други раздели.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The sections of the workspace are called ενότητες, not τμήματα.",
+          "suggestion": "Μπορείτε να απενεργοποιήσετε το αριστερό μενού, εάν οι χρήστες δεν χρειάζεται να πλοηγηθούν σε άλλες ενότητες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'poistaa pois käytöstä' is redundant and incorrect.",
+          "suggestion": "Voit poistaa vasemman valikon käytöstä, jos käyttäjien ei tarvitse siirtyä muihin osioihin.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'օգտատեր' in the interface, here it is 'օգտվող'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Դուք կարող եք անջատել ձախ ընտրացանկը, եթե օգտատերերը կարիք չունեն անցնելու այլ բաժիններ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "European Portuguese requires 'precisar de' before an infinitive; 'Você', 'usuários' and 'seções' are Brazilian. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"secção\" instead of \"seção\"; this string uses the other word.",
+          "suggestion": "Pode desativar o menu esquerdo se os utilizadores não precisarem de navegar para outras secções.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "පරිශ්‍රීලකයින් is misspelled and 'disable' is අබල instead of අක්‍රිය.",
+          "suggestion": "පරිශීලකයින්ට වෙනත් කොටස් වෙත යාමට අවශ්‍ය නැතිනම් ඔබට වම්පස මෙනුව අක්‍රිය කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +226,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken ('ц' with a combining accent) in 'онемогућите'.",
+          "suggestion": "Можете да онемогућите леви мени ако корисници не морају да иду у друге одељке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

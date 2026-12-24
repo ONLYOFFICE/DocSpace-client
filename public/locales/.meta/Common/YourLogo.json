@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural possessive, while the interface addresses the user in the singular.",
+          "suggestion": "شعارك",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:10:48.226Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -190,7 +199,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period, unlike the sibling 'Numele dvs.'.",
+          "suggestion": "Logo-ul dvs.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:11:29.060Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -226,7 +244,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong gender 'Ваше лого', and logo is 'логотип'.",
+          "suggestion": "Ваш логотип",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:11:58.621Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -235,7 +262,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Logo is mostly logotip.",
+          "suggestion": "Vaš logotip",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:11:58.621Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -271,7 +307,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Logo is '徽标' in the section title and settings, but stays in English here.",
+          "suggestion": "您的徽标",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:12:20.360Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -289,7 +334,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for logo is misspelled.",
+          "suggestion": "ඔබේ ලාංඡනය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:11:33.160Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -305,6 +359,14 @@
           "suggestion": "Logo juaj",
           "checked_at": "2026-04-24T09:11:58.620Z",
           "checked_by": "openrouter/tencent/hy3-preview:free"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Logos\" is not a nominative form of \"logo\".",
+          "suggestion": "Logoja juaj",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

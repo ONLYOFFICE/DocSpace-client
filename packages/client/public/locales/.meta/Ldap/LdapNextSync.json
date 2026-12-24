@@ -106,7 +106,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "\"ການເຊື່ອມໂອ້ານ\" is not a word and does not mean synchronization. / \"ການເຊື່ອມໂອ້ານ\" is not a word and does not mean synchronization.",
+          "suggestion": "ການຊິງຄ໌ຄັ້ງຕໍ່ໄປ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,7 +163,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "ඊඟ is misspelled and 'synchronization' is rendered as 'making contemporary'.",
+          "suggestion": "ඊළඟ සමමුහුර්තකරණය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

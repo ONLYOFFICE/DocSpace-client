@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong article: no particular PDF form is meant, and 'try to move' should be 'try moving'.",
+          "suggestion": "The file cannot be moved to this space. Please try moving an {{ organizationName }} PDF form instead.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'das PDF-Formular {{organizationName}}' reads as a form with that name; any PDF form of that vendor is meant.",
+          "suggestion": "Die Datei kann nicht in diesen Space verschoben werden. Bitte versuchen Sie, ein {{ organizationName }} PDF-Formular zu verschieben.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,13 +100,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A comma splits 'please try', and the form must be indefinite.",
+          "suggestion": "Ֆայլը չի կարող տեղափոխվել այս տարածք։ Խնդրում ենք փորձել տեղափոխել {{ organizationName }} PDF ձև։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "'Alla volta' (one at a time) is invented and hides the reason: only a PDF form can be moved; the infinitive 'Provare' is also off the interface style.",
+          "suggestion": "Non è possibile spostare il file in questo spazio. Prova a spostare un modulo PDF {{ organizationName }}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ໄຟລ໌ບໍ່ສາມາດຍ້າຍໄປຍັງສະເປສນີ້ໄດ້. ກະລຸນາລອງຍ້າຍແບບຟອມ PDF ຂອງ {{ organizationName }}.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "No particular form is meant, so 'het' misleads; the user should try a PDF form instead, and 'PDF-formulier' needs a hyphen.",
+          "suggestion": "Het bestand kan niet naar deze ruimte worden verplaatst. Probeer in plaats daarvan een {{ organizationName }} PDF-formulier te verplaatsen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Move' is translated as physically 'push', and the form is called ආකෘතිය.",
+          "suggestion": "ගොනුව මෙම අවකාශයට ගෙන යා නොහැක. කරුණාකර {{ organizationName }} PDF පෝරමයක් ගෙන යාමට උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Датотека не може бити премештена у овај простор. Покушајте да преместите {{ organizationName }} PDF образац.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Datoteka ne može biti premeštena u ovaj prostor. Pokušajte da premestite {{ organizationName }} PDF obrazac.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +277,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Không thể di chuyển tệp đến không gian này. Xin hãy thử di chuyển biểu mẫu PDF {{ organizationName }}.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

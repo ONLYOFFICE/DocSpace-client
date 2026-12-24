@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled spelling for tag is 'тег'; also 'спросите любые детали' has wrong government.",
+          "suggestion": "Найдите комнату среди моих избранных. Спросите меня о любых деталях, которые я помню: о названии, теге, участнике или файле.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tags are called 'tag' in the interface, not 'etichetta'.",
+          "suggestion": "Trova una stanza tra i miei preferiti. Chiedimi tutti i dettagli che ricordo, come il nome, un tag, un partecipante o un file.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք սենյակ իմ նախընտրելիների մեջ։ Հարցրեք ցանկացած մանրամասն, որ հիշում եմ՝ անունը, պիտակը, մասնակցին կամ ֆայլը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The objects of 'hatırlıyorsam' are in mixed cases: 'Adı, etiketi' lack the accusative ending that the other items have.",
+          "suggestion": "Favorilerim arasında bir oda bulun. Odanın adı, etiketi, katılımcısı veya dosyası gibi hatırladığım ayrıntıları bana sorun.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

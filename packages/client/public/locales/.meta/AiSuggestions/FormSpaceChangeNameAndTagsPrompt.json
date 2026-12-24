@@ -22,7 +22,91 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Change space name and tags in the current Form Space\" is a label pasted into a sentence: no article and a redundant \"space\".",
+          "suggestion": "Change the name and tags of the current Form Space and show the proposed change before applying it. If this information is not provided, ask me for the new name and tags.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled spelling for tag is 'тег', not 'тэг'.",
+          "suggestion": "Измените название и теги текущего пространства форм и покажите предлагаемое изменение до его применения. Если эта информация не указана, спросите меня о новом названии и тегах.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tags are called 'tag' in the interface, not 'etichette'.",
+          "suggestion": "Cambia il nome e i tag dello spazio moduli corrente e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nuovo nome e i tag.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'current' is attached to the forms instead of the space.",
+          "suggestion": "Փոխեք ձևերի ընթացիկ տարածքի անունն ու պիտակները և ցույց տվեք առաջարկվող փոփոխությունը մինչև կիրառելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ նոր անվան և պիտակների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το νέο όνομα' reads as 'ask using the new name'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Αλλάξτε το όνομα και τις ετικέτες του τρέχοντος χώρου φορμών και δείξτε την προτεινόμενη αλλαγή πριν την εφαρμόσετε. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το νέο όνομα και τις ετικέτες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"emrin\" is masculine: \"emrin e ri\", not \"e re\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Ndryshoni emrin dhe etiketat e hapësirës aktuale të formularëve dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, më pyetni për emrin e ri dhe etiketat.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

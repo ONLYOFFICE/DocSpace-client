@@ -33,6 +33,186 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'transfer ownership' became 'transfer the rights'; the sibling strings speak of the role of the owner.",
+          "suggestion": "Als derzeitiger Besitzer müssen Sie den Besitz an einen anderen Benutzer übertragen, bevor Sie diesen Agenten verlassen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Leaving a room, space or agent (YouLeftTheAgent) is 退出 elsewhere, here 离开.",
+          "suggestion": "作为当前所有者，您必须在退出此智能体前将所有权转移给其他用户。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'În calitate de proprietarul actual' is ungrammatical (no article after 'în calitate de'), and cedilla ţ is used.",
+          "suggestion": "În calitate de proprietar actual, trebuie să transferați dreptul de proprietate unui alt utilizator înainte de a părăsi acest agent.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Leaving is 「退出」 in the button and sibling strings, not 「離れる」",
+          "suggestion": "現在の所有者として、このエージェントから退出する前に所有権を別のユーザーに譲渡する必要があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Převést vlastnictví' takes 'na' plus accusative, not the dative.",
+          "suggestion": "Jako současný vlastník musíte před opuštěním tohoto agenta převést vlastnictví na jiného uživatele.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Como proprietário(a) atual, deve transferir a propriedade para outro utilizador antes de deixar este agente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The owner is '소유자' everywhere else, not '소유주'.",
+          "suggestion": "현재 소유자로서, 이 에이전트에서 나가기 전에 다른 사용자에게 소유권을 이전해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the sibling leave dialogs use the singular.",
+          "suggestion": "بصفتك المالك الحالي، يجب عليك نقل الملكية إلى مستخدم آخر قبل مغادرة هذا الوكيل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The agent is turned into an agency ('agentúra'); owner is also not the settled term.",
+          "suggestion": "Ako súčasný vlastník musíte pred opustením tohto agenta previesť vlastníctvo na iného používateľa.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "No comma is allowed after the phrase 'Kot trenutni lastnik'.",
+          "suggestion": "Kot trenutni lastnik morate lastništvo prenesti na drugega uporabnika, preden zapustite tega agenta.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Ayrılmamızdan\" means \"before we leave\", and the informal \"keçirməlisən\" is used where the interface addresses the user formally.",
+          "suggestion": "Hazırkı sahib kimi agentdən ayrılmazdan əvvəl sahibliyi başqa istifadəçiyə ötürməlisiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Pārskaitīt' is used for money, not ownership, 'jūs atstājiet' is a wrong verb form, and 'Kā ... īpašnieks, jums' does not agree.",
+          "suggestion": "Jums kā pašreizējam īpašniekam pirms šī aģenta pamešanas ir jānodod īpašumtiesības citam lietotājam.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

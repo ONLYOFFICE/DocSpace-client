@@ -17,6 +17,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "<1>{{amount}}</1> de crédits promotionnels ont été ajoutés à votre portefeuille.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Cüzdanınıza <1>{{amount}}</1> məbləğində promo kredit əlavə edildi.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

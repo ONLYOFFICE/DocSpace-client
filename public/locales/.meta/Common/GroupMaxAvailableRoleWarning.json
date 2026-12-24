@@ -28,19 +28,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"With the ... role as maximum\" is ungrammatical and hard to understand.",
+          "suggestion": "The highest role a group can have when added to a room is {{roleName}}. However, you can change the role of individual users in the group after it has been successfully added.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A role is 'دور'; 'وظيفة' means a job or function. / Role is دور everywhere else; وظيفة means job or function.",
+          "suggestion": "يمكن إضافة المجموعات إلى الغرفة بدور {{roleName}} كحد أقصى. ومع ذلك، يمكنك تغيير أدوار المستخدمين الفرديين في المجموعة بعد إضافتها بنجاح.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The sentence says groups can be added to a room that has the role, instead of naming the highest role a group can get.",
+          "suggestion": "Qruplar otağa ən yüksək {{roleName}} rolu ilə əlavə edilə bilər. Bununla belə, qrup uğurla əlavə edildikdən sonra qrupdakı fərdi istifadəçilərin rolunu dəyişə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -76,7 +103,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says that the maximum number of groups can now be added; the message is that the given role is the highest one a group can have.",
+          "suggestion": "Ryhmän korkein mahdollinen rooli huoneeseen lisättäessä on {{roleName}}. Voit kuitenkin muuttaa ryhmän yksittäisten käyttäjien rooleja sen jälkeen, kun ryhmä on lisätty.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +124,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says groups can be added to a room where the maximum is the role, instead of the highest role a group can get; invisible characters are also left in.",
+          "suggestion": "Խմբերը կարող են ավելացվել սենյակ առավելագույնը {{roleName}} դերով: Այնուամենայնիվ, խումբը հաջողությամբ ավելացնելուց հետո դուք կարող եք փոխել դրա առանձին օգտատերերի դերը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,19 +145,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "「{{roleName}}役割を最大として」 is ungrammatical and hard to understand, and 「ユーザ」 differs from 「ユーザー」 / 「ユーザ」 differs from 「ユーザー」 used everywhere else",
+          "suggestion": "グループをルームに追加するときに割り当てられる最上位の役割は「{{roleName}}」です。ただし、グループの追加後に、グループ内の個々のユーザーの役割を変更することができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 방, not 룸, and the sentence does not make clear that this is the highest role a group can get. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "그룹을 방에 추가할 때 부여할 수 있는 가장 높은 역할은 {{roleName}}입니다. 그러나 그룹이 추가된 후에는 그룹에 포함된 개별 사용자의 역할을 변경할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Hard to understand (\"with the role that is only the highest\"), and the periods between and after the sentences are missing.",
+          "suggestion": "ບົດບາດສູງສຸດທີ່ກຸ່ມສາມາດມີໄດ້ເມື່ອເພີ່ມເຂົ້າຫ້ອງແມ່ນ {{roleName}}. ຢ່າງໃດກໍຕາມ, ທ່ານສາມາດປ່ຽນບົດບາດຂອງຜູ້ໃຊ້ແຕ່ລະຄົນໃນກຸ່ມໄດ້ຫຼັງຈາກທີ່ເພີ່ມກຸ່ມສຳເລັດແລ້ວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +196,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Met de X rol als maximum' is a calque that is hard to understand and has English word order.",
+          "suggestion": "Groepen kunnen aan een kamer worden toegevoegd met maximaal de rol {{roleName}}. U kunt echter de rol van individuele gebruikers in de groep wijzigen nadat deze met succes is toegevoegd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +217,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Grupos podem ser adicionados a uma sala com a função {{roleName}} no máximo. No entanto, pode alterar a função de utilizadores individuais no grupo após ele ter sido adicionado com êxito.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +238,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject lacks the article and 'cu un rol maxim' attaches to the room instead of the group.",
+          "suggestion": "Grupurile pot fi adăugate într-o sală cel mult cu rolul {{roleName}}. Cu toate acestea, puteți modifica individual rolul utilizatorilor din grup după ce grupul a fost adăugat cu succes.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +259,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Word-for-word 'with the role at the maximum' does not say that this is the highest role a group can get.",
+          "suggestion": "කණ්ඩායමක් කාමරයකට එක් කරන විට ලබා දිය හැකි ඉහළම භූමිකාව {{roleName}} වේ. කෙසේ වෙතත්, කණ්ඩායම සාර්ථකව එකතු වූ පසු එහි තනි පරිශීලකයින්ගේ භූමිකාව වෙනස් කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,19 +280,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Ko je bil uspešno dodan\" does not agree with \"skupina\" and seems to refer to nobody; \"Skupine se lahko dodaja\" is also faulty.",
+          "suggestion": "Najvišja vloga, ki jo skupina lahko dobi ob dodajanju v sobo, je {{roleName}}. Ko je skupina uspešno dodana, pa lahko spremenite vlogo posameznih uporabnikov v njej.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба', not 'просторија'.",
+          "suggestion": "Групе се могу додати у собу највише са улогом {{roleName}}. Међутим, можете променити улогу појединачних корисника у групи након успешног додавања.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Sa {{roleName}} ulogom kao maksimum' is an ungrammatical calque, and room is 'soba', not 'prostorija'. / Room is soba, not prostorija.",
+          "suggestion": "Najviša uloga koju grupa može imati kada se doda u sobu je {{roleName}}. Međutim, možete promeniti ulogu pojedinačnih korisnika u grupi nakon što se ona uspešno doda.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +343,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'最大角色' is a calque; a role is '最高', and the first sentence is hard to understand.",
+          "suggestion": "将群组添加到房间时，可分配的最高角色为{{roleName}}。但是，成功添加群组后，您可以更改群组中各个用户的角色。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

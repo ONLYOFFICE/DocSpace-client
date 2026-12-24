@@ -22,13 +22,271 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before \"current number\", and \"such users\" is awkward.",
+          "suggestion": "You wish to downgrade the team to <1>{{usersCount}}</1> admins, and the current number of admins in the workspace is <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Понизить количество участников команды до N администраторов' is a calque that confuses members with admins.",
+          "suggestion": "Вы хотите уменьшить количество администраторов до <1>{{usersCount}}</1>, а сейчас администраторов в рабочем пространстве: <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Downgrade is translated as a neutral 'cambiar', losing the reduction, and 'tales usuarios' is a calque.",
+          "suggestion": "Desea reducir el equipo a <1>{{usersCount}}</1> administradores, y el número actual de administradores en el espacio de trabajo es <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Das Team auf X Admins herabstufen' and 'Anzahl solcher Benutzer ist' are calques; a number is reduced, not downgraded.",
+          "suggestion": "Sie möchten das Team auf <1>{{usersCount}}</1> Admins reduzieren, die aktuelle Anzahl der Admins im Arbeitsbereich beträgt jedoch <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Rebaixar a equipe' means to demote the team; here the number of admins is reduced.",
+          "suggestion": "Você deseja reduzir a equipe para <1>{{usersCount}}</1> administradores, e o número atual desses usuários no espaço de trabalho é <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'să retrogradați echipa' (demote the team) is a literal calque of 'downgrade'.",
+          "suggestion": "Doriți să reduceți echipa la <1>{{usersCount}}</1> administratori, iar numărul curent de administratori din spațiul de lucru este <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The second number is of admins, not of all users, and 「したい場合、現在…です」 does not connect",
+          "suggestion": "チームを管理者<1>{{usersCount}}</1>人にダウングレードしようとしていますが、現在のワークスペースの管理者数は<1>{{currentUsersCount}}</1>人です。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Lower the team to admins' is a broken calque; the team is reduced to a number of admins.",
+          "suggestion": "Դուք ցանկանում եք թիմը կրճատել մինչև <1>{{usersCount}}</1> ադմին, սակայն աշխատանքային տարածքում ադմինների ներկայիս թիվը <1>{{currentUsersCount}}</1> է:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The colloquial 'adminów' is used instead of 'administratorów', and two sentences are joined by a comma.",
+          "suggestion": "Chcesz zmniejszyć liczbę administratorów do <1>{{usersCount}}</1>, a obecnie w przestrzeni roboczej jest ich <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Snížit úroveň týmu na X administrátorů' is a calque (lower the level of the team); it is the number of administrators that goes down.",
+          "suggestion": "Přejete si snížit počet administrátorů v týmu na <1>{{usersCount}}</1>, ale aktuální počet administrátorů v pracovním prostoru je <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Yönetici sayısına düşürmek' and 'bu tür kullanıcıların' are calques that make the sentence hard to understand.",
+          "suggestion": "Ekibi <1>{{usersCount}}</1> yöneticiye düşürmek istiyorsunuz, ancak çalışma alanında şu anda <1>{{currentUsersCount}}</1> yönetici var.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The second number is the current number of admins, but the translation calls it the number of users.",
+          "suggestion": "Bạn muốn giảm nhóm xuống còn <1>{{usersCount}}</1> quản trị viên, trong khi số quản trị viên hiện tại trong không gian làm việc là <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Понижите екипа' means to demote the team, while the English is about reducing the number of admins.",
+          "suggestion": "Искате да намалите екипа до <1>{{usersCount}}</1> администратори, а текущият брой администратори в работното пространство е <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'znížiť úroveň tímu' means lowering the level of the team instead of the number of admins, and the rest of the sentence is broken.",
+          "suggestion": "Chcete znížiť počet administrátorov na <1>{{usersCount}}</1>, ale v pracovnom priestore ich je aktuálne <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Znižati nivo ekipe na skrbnikov' is a calque; the text is about reducing the number of admins.",
+          "suggestion": "Ekipo želite zmanjšati na <1>{{usersCount}}</1> skrbnikov, trenutno število skrbnikov v delovnem prostoru pa je <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the team is demoted to admins instead of being reduced to the given number of admins.",
+          "suggestion": "Haluat pienentää tiimin <1>{{usersCount}}</1> ylläpitäjään, mutta työtilassa on tällä hetkellä <1>{{currentUsersCount}}</1> ylläpitäjää.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Admin səviyyəsinə endirmək\" says that the team is demoted to admin level instead of reducing the number of admins.",
+          "suggestion": "Siz komandadakı adminlərin sayını <1>{{usersCount}}</1> nəfərə endirmək istəyirsiniz, iş sahəsində isə hazırda <1>{{currentUsersCount}}</1> admin var.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Administratoru (-iem) lietotāju (-iem)' is an unreadable pile of case endings, and 'pazemināt darba grupu' is a calque.",
+          "suggestion": "Jūs vēlaties samazināt administratoru skaitu līdz <1>{{usersCount}}</1>, bet pašreizējais administratoru skaits darbvietā ir <1>{{currentUsersCount}}</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

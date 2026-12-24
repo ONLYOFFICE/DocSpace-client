@@ -40,7 +40,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'the paid limit of users'; it is the limit of paid users.",
+          "suggestion": "تم الوصول إلى الحد الأقصى للمستخدمين المدفوعين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -82,7 +91,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Maksettu' modifies the limit instead of the users, and the limit is said to be exceeded rather than reached.",
+          "suggestion": "Maksullisten käyttäjien enimmäismäärä on saavutettu.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,7 +112,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says 'the limit of the for-pay user has arrived' instead of 'has been reached'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Վճարովի օգտատերերի սահմանաչափը սպառվել է:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -184,13 +211,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The singular 'плаћеног корисника' says the limit of one paid user was reached instead of the limit on their number.",
+          "suggestion": "Достигнут је лимит броја плаћених корисника.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The singular 'limit plaćenog korisnika' speaks of the limit of one paid user instead of the number of paid users.",
+          "suggestion": "Limit plaćenih korisnika je dostignut.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -227,6 +272,14 @@
           "suggestion": "",
           "checked_at": "2026-04-12T03:29:22.234Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "A stray quotation mark at the end, and the limit is on users (plural), not on one user.",
+          "suggestion": "Kufiri i përdoruesve me pagesë është arritur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

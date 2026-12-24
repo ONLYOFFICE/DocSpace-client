@@ -24,6 +24,156 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'О необязательном владельце' is a calque meaning a non-mandatory owner; the filter is optional, not the owner.",
+          "suggestion": "Покажите доступные мне файлы и папки, сгруппировав их по владельцу или источнику, с кратким описанием каждого элемента. Если эта информация не указана, при необходимости спросите меня о владельце, периоде или типе файлов, чтобы сузить список.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'întrebați-mă un proprietar, interval de date sau tip' is ungrammatical; 'a cere' is needed.",
+          "suggestion": "Afișați fișierele și folderele partajate cu mine, grupate după proprietar sau sursă, cu o scurtă descriere pentru fiecare element. Dacă aceste informații nu sunt furnizate, cereți-mi, opțional, un proprietar, un interval de date sau un tip de fișier pentru a restrânge lista.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, 'folder' is not the settled 'թղթապանակ', and 'optional owner' is a calque reading 'non-mandatory owner'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Ցույց տվեք ինձ հետ կիսված ֆայլերն ու թղթապանակները՝ խմբավորված ըստ սեփականատիրոջ կամ աղբյուրի, յուրաքանչյուր տարրի կարճ նկարագրությամբ։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, ըստ ցանկության, սեփականատիրոջ, ամսաթվերի միջակայքի կամ ֆայլի տեսակի մասին՝ ցանկը նվազեցնելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Питај ме за необавезног власника' is a calque that reads as 'a non-mandatory owner'.",
+          "suggestion": "Прикажи датотеке и фолдере дељене са мном, груписане по власнику или извору, са кратким описом сваке ставке. Ако ова информација није наведена, питај ме да ли желим да сузим листу по власнику, временском периоду или типу датотеке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Необов'язковий власник\" is a calque that describes the owner as optional instead of the filter.",
+          "suggestion": "Покажіть надані мені файли та папки, згрупувавши їх за власником або джерелом, із коротким описом кожного елемента. Якщо ця інформація не вказана, запитайте мене, чи потрібно звузити список за власником, періодом або типом файлів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Neobaveznog vlasnika\" reads as \"a non-obligatory owner\"; the optional part is the filter, not the owner.",
+          "suggestion": "Prikaži datoteke i foldere deljene sa mnom, grupisane po vlasniku ili izvoru, sa kratkim opisom svake stavke. Ako ova informacija nije navedena, pitaj me, po potrebi, za vlasnika, vremenski period ili tip datoteke da bi lista bila kraća.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"partilhar\" instead of \"compartilhar\"; this string uses the other word.",
+          "suggestion": "Mostre os ficheiros e as pastas partilhados comigo, agrupados por proprietário ou origem, com uma breve descrição de cada item. Se esta informação não for fornecida, pergunte-me um proprietário, intervalo de datas ou tipo de ficheiro opcional para restringir a lista.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'각 항목에 짧은 설명과 함께' has the wrong particle; it must be '각 항목의'.",
+          "suggestion": "나와 공유된 파일과 폴더를 소유자나 공유 출처별로 묶어 각 항목의 짧은 설명과 함께 보여 주세요. 이 정보가 제공되지 않았다면 목록을 좁히기 위한 소유자, 기간, 파일 형식을 저에게 물어보세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με έναν προαιρετικό κάτοχο' reads as 'ask with an optional owner'; it must be 'ζητήστε μου'.",
+          "suggestion": "Εμφανίστε τα αρχεία και τους φακέλους που έχουν κοινοποιηθεί σε εμένα, ομαδοποιημένα κατά κάτοχο ή πηγή, με σύντομη περιγραφή για κάθε στοιχείο. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου προαιρετικά κάτοχο, χρονικό διάστημα ή τύπο αρχείου για να περιορίσετε τη λίστα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shfaqni skedarët dhe dosjet e ndara me mua, të grupuara sipas pronarit ose burimit, me një përshkrim të shkurtër për secilin element. Nëse ky informacion nuk është dhënë, më pyetni për një pronar, interval datash ose tip skedari opsional që të ngushtohet lista.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

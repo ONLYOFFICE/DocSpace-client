@@ -22,7 +22,301 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product calls it a \"workspace\", not a \"portal\", and \"portal blocking\" is unidiomatic.",
+          "suggestion": "Insufficient credits. Top up {{amount}} today to avoid your workspace being blocked after {{date}}.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product calls it \"espace de travail\", not \"portail\".",
+          "suggestion": "Crédits insuffisants. Rechargez {{amount}} aujourd'hui pour éviter le blocage de votre espace de travail après le {{date}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'spazio di lavoro' everywhere, not 'portale'.",
+          "suggestion": "Crediti insufficienti. Ricarica {{amount}} oggi per evitare il blocco dello spazio di lavoro dopo il {{date}}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product calls it 'espaço de trabalho', not 'portal'.",
+          "suggestion": "Créditos insuficientes. Recarregue {{amount}} hoje para evitar o bloqueio do espaço de trabalho após {{date}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product instance is called '工作区' everywhere else, not '门户'.",
+          "suggestion": "积分不足。请于今日充值 {{amount}}，以免 {{date}} 之后工作区被封锁。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product says 「ワークスペース」, not 「ポータル」",
+          "suggestion": "クレジットが不足しています。{{date}}以降のワークスペースのブロックを回避するため、本日中に{{amount}}をチャージしてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'радни простор', not 'портал'.",
+          "suggestion": "Недовољно кредита. Допуните {{amount}} данас да бисте избегли блокирање радног простора након {{date}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The interface calls it \"робочий простір\", not \"портал\".",
+          "suggestion": "Недостатньо кредитів. Поповніть на {{amount}} сьогодні, щоб уникнути блокування робочого простору після {{date}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called \"çalışma alanı\", not \"portal\".",
+          "suggestion": "Yetersiz kredi. {{date}} tarihinden sonra çalışma alanınızın engellenmesini önlemek için bugün {{amount}} yükleyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Credits are 'credits' (not 'tegoeden'), the portal is 'werkruimte' and top up is 'opwaarderen' in this interface. / Credits are 'credits', top up is 'opwaarderen' and the workspace is 'werkruimte' elsewhere.",
+          "suggestion": "Onvoldoende credits. Waardeer vandaag {{amount}} op om te voorkomen dat uw werkruimte na {{date}} wordt geblokkeerd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The particle 을 is wrong after amounts read with a final vowel, such as dollars, and the portal is called 워크스페이스 in the interface.",
+          "suggestion": "크레딧이 부족합니다. {{date}} 이후 워크스페이스가 차단되지 않도록 오늘 {{amount}}을(를) 충전하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The product is called 'مساحة العمل'; not 'البوابة'. / The portal is called مساحة العمل in the interface, not البوابة.",
+          "suggestion": "الرصيد غير كافٍ. اشحن {{amount}} اليوم لتجنب حظر مساحة العمل بعد {{date}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called 'không gian làm việc' in the rest of the interface.",
+          "suggestion": "Không đủ tín dụng. Hãy nạp {{amount}} ngay hôm nay để tránh bị chặn không gian làm việc sau {{date}}.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'pracovný priestor' in the interface, not 'portál'.",
+          "suggestion": "Nedostatok kreditov. Doplňte dnes {{amount}}, aby ste predišli zablokovaniu pracovného priestoru po {{date}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πύλη is not what the interface calls the workspace (χώρος εργασίας).",
+          "suggestion": "Ανεπαρκείς πιστώσεις. Φορτίστε {{amount}} σήμερα για να αποφύγετε τον αποκλεισμό του χώρου εργασίας μετά τις {{date}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product calls it 'työtila', not 'portaali'.",
+          "suggestion": "Krediittejä ei ole riittävästi. Lataa {{amount}} tänään, jotta työtilaasi ei estetä {{date}} jälkeen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is called \"iş sahəsi\" in the interface, not \"portal\".",
+          "suggestion": "Kredit kifayət deyil. {{date}} tarixindən sonra iş sahəsinin bloklanmasının qarşısını almaq üçün bu gün balansı {{amount}} artırın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called \"hapësira e punës\", not \"portal\".",
+          "suggestion": "Kredite të pamjaftueshme. Mbushni {{amount}} sot për të shmangur bllokimin e hapësirës së punës pas {{date}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Portal is transliterated instead of using the settled term for the workspace.",
+          "suggestion": "ක්‍රෙඩිට් ප්‍රමාණවත් නොවේ. {{date}} න් පසු වැඩ අවකාශය අවහිර වීම වළක්වා ගැනීමට අද {{amount}} පුරවන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Portal\" is transliterated here; the interface calls it ພື້ນທີ່ເຮັດວຽກ",
+          "suggestion": "ເຄຣດິດບໍ່ພຽງພໍ. ເຕີມ {{amount}} ໃນມື້ນີ້ ເພື່ອຫຼີກລ່ຽງການບລັອກພື້ນທີ່ເຮັດວຽກຫຼັງຈາກ {{date}}.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

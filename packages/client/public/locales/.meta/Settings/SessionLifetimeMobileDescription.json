@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'allows to set time' is ungrammatical: 'allow' needs an object.",
+          "suggestion": "Session Lifetime allows you to set the time (in minutes) before workspace users will need to enter their credentials again in order to access the workspace.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Garbled: 'the option to set the session lifetime allows you to to set the time'.",
+          "suggestion": "يتيح لك خيار مدة الجلسة تحديد الوقت (بالدقائق) قبل أن يحتاج مستخدمو مساحة العمل إلى إدخال بيانات اعتمادهم مجددًا من أجل الدخول إلى مساحة العمل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Users are told to re-enter \"workspace data\" instead of their login credentials.",
+          "suggestion": "Sessiya Müddəti iş sahəsi istifadəçilərinin iş sahəsinə daxil olmaq üçün giriş məlumatlarını yenidən daxil etməli olacağı vaxtı (dəqiqələrlə) təyin etməyə imkan verir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,13 +79,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is titled 'Lebensdauer der Sitzung', not 'Sitzungsdauer', and 'erlaubt es, die Zeit festzulegen, bevor' is a calque.",
+          "suggestion": "Mit der Lebensdauer der Sitzung können Sie die Zeit (in Minuten) festlegen, nach der die Benutzer des Arbeitsbereichs ihre Zugangsdaten erneut eingeben müssen, um auf den Arbeitsbereich zugreifen zu können.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting it refers to is named Διάρκεια ζωής συνεδρίας.",
+          "suggestion": "Η ρύθμιση «Διάρκεια ζωής συνεδρίας» επιτρέπει τον καθορισμό του χρόνου (σε λεπτά) πριν οι χρήστες του χώρου εργασίας χρειαστεί να εισαγάγουν ξανά τα διαπιστευτήριά τους για να έχουν πρόσβαση σε αυτόν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +139,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is named 「セッションの有効期間」, not 「セッションライフタイム」",
+          "suggestion": "「セッションの有効期間」では、ワークスペースのユーザーがワークスペースにアクセスするために、再度ワークスペースの認証情報を入力するまでの時間（分）を設定できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,7 +178,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Czas, zanim użytkownicy będą musieli' is a broken construction; Polish needs 'czas, po którym'.",
+          "suggestion": "Długość sesji pozwala ustawić czas (w minutach), po którym użytkownicy przestrzeni roboczej będą musieli ponownie wpisać swoje dane logowania, aby uzyskać do niej dostęp.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,25 +205,61 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "A cedilla letter in 'spaţiul' instead of the Romanian comma-below letter.",
+          "suggestion": "Durata de expirare a sesiunii permite stabilirea perioadei de timp (exprimată în minute) înainte ca utilizatorii spațiului de lucru să fie nevoiți să introducă din nou datele de autentificare pentru a accesa spațiul de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Session is 'сессия' in the rest of the interface.",
+          "suggestion": "Срок действия сессии позволяет задать время (в минутах), по истечении которого пользователям рабочего пространства потребуется заново вводить учетные данные для получения доступа к нему.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence is ungrammatical, repeats 'workspace' and leaves 'credentials' in English.",
+          "suggestion": "සැසියේ ආයු කාලය මගින්, වැඩ අවකාශයට ප්‍රවේශ වීම සඳහා පරිශීලකයින් නැවත ඔවුන්ගේ අක්තපත්‍ර ඇතුළත් කළ යුතු වන තෙක් ගත වන කාලය (මිනිත්තුවලින්) සැකසිය හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is titled 'Doba trvania relácie', not 'Čas trvania relácie', and 'za ktorý' should be 'po ktorom'.",
+          "suggestion": "Doba trvania relácie umožňuje nastaviť čas (v minútach), po ktorom budú musieť používatelia pracovného priestoru znovu zadať prihlasovacie údaje, aby získali prístup do pracovného priestoru.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +271,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"përdoruesit ... të duhet të fusin\" has the wrong case, and the setting is titled \"Jetëgjatësia e sesionit\", not \"Kohëzgjatja\".",
+          "suggestion": "Jetëgjatësia e sesionit ju lejon të caktoni kohën (në minuta) përpara se përdoruesve të hapësirës së punës t'u duhet të fusin përsëri kredencialet e tyre për të hyrë në hapësirën e punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,7 +292,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'vremena pre nego što će korisnicima ponovo biti potrebno da unesu' is a tangled calque.",
+          "suggestion": "Trajanje sesije vam omogućava da podesite vreme (u minutima) nakon kojeg će korisnici radnog prostora morati ponovo da unesu pristupne podatke da bi pristupili radnom prostoru.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +325,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is named '会话有效期', not '会话生命周期'.",
+          "suggestion": "会话有效期允许设置工作区用户需要再次输入工作区凭据才能访问工作区的时间（以分钟为单位）。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

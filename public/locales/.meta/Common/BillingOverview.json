@@ -22,7 +22,106 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Title case, while navigation labels in the interface use sentence case (\"System overview\", \"Data backup\").",
+          "suggestion": "Billing overview",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing is \"Білінг\"; \"Огляд платежів\" is an overview of payments, a separate item.",
+          "suggestion": "Огляд білінгу",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Factuuroverzicht' means a list of invoices, while the page is an overview of billing (wallet, subscription, add-ons). / 'Factuuroverzicht' means a list of invoices; the section is 'Facturering' and invoices are a separate page.",
+          "suggestion": "Factureringsoverzicht",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Billing section is called 청구 in the navigation, but its overview page is called 결제 (payment). / The Billing section is '청구', while '결제' is Payments.",
+          "suggestion": "청구 개요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"Faktura\" is the term for invoice; the Billing section is \"Ödənişlər\".",
+          "suggestion": "Ödənişlərin icmalı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing is called 'bills' instead of the settled term.",
+          "suggestion": "බිල්පත්කරණ දළ විශ්ලේෂණය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Billing section is named differently in each string; the settled term is ການຮຽກເກັບເງິນ",
+          "suggestion": "ພາບລວມການຮຽກເກັບເງິນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

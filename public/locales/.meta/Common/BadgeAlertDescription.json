@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Not available for filling in this type of room\" is ungrammatical and reads as \"filling in\"; the interface says \"fill out\".",
+          "suggestion": "Several roles are specified in this form. Forms with multiple roles cannot be filled out in this type of room",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the forms are not available 'to fill in this type of rooms' (as if the room were filled out) instead of 'cannot be filled out in this type of room'.",
+          "suggestion": "تم تحديد عدة أدوار في هذا النموذج. لا يمكن تعبئة النماذج ذات الأدوار المتعددة في هذا النوع من الغرف",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The idea of filling out is lost (forms are said to be 'not available' in the room) and the comma closing the relative clause is missing.",
+          "suggestion": "Tähän lomakkeeseen on määritelty useita rooleja. Lomakkeita, joilla on useita rooleja, ei voi täyttää tämäntyyppisessä huoneessa",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the forms are unavailable \"for filling in this type of rooms\" (rooms get filled in), and uses ձևաթուղթ next to ձև. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Այս ձևում նշված են մի քանի դերեր: Մի քանի դերով ձևերը հնարավոր չէ լրացնել այս տեսակի սենյակում",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +136,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says that multi-role forms cannot be used 'to fill the room' instead of that such forms cannot be filled out in this type of room.",
+          "suggestion": "이 양식에는 여러 역할이 지정되어 있습니다. 여러 역할이 포함된 양식은 이 유형의 방에서 작성할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +157,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the forms are not available for filling in rooms instead of cannot be filled out in this type of room.",
+          "suggestion": "Šajā veidlapā ir norādītas vairākas lomas. Veidlapas ar vairākām lomām nevar aizpildīt šāda veida telpā",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +178,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'W danym formularzu' means 'in a given form'; 'in this form' is 'w tym formularzu'.",
+          "suggestion": "W tym formularzu określono kilka ról. Formularze z wieloma rolami nie są dostępne do wypełnienia w tym rodzaju pokoju",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +205,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The subject of the second sentence needs the definite article.",
+          "suggestion": "Pentru acest formular sunt atribuite mai multe roluri. Formularele cu roluri multiple nu sunt disponibile spre completare în acest tip de sală",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses another word than the settled term for form.",
+          "suggestion": "මෙම පෝරමයේ භූමිකා කිහිපයක් දක්වා ඇත. මෙම වර්ගයේ කාමරයක භූමිකා කිහිපයක් සහිත පෝරම පිරවිය නොහැක",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +253,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the forms are not available 'for filling in this type of rooms' as if the rooms were filled in; the forms cannot be filled out inside this room type.",
+          "suggestion": "У овом обрасцу је наведено неколико улога. Обрасци са више улога не могу се попуњавати у овој врсти собе",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that rooms are being filled in ('popunjavanje ove vrste soba') instead of forms being filled out in this type of room.",
+          "suggestion": "U ovom obrascu je navedeno nekoliko uloga. Obrasci sa više uloga ne mogu se popunjavati u ovoj vrsti sobe",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +295,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The second sentence says 'there are no forms with multiple roles to fill in this type of room' instead of saying such forms cannot be filled out here.",
+          "suggestion": "Một số vai trò được chỉ định trong biểu mẫu này. Không thể điền biểu mẫu có nhiều vai trò trong loại phòng này",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -208,7 +316,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the forms are not available for filling out this type of room, as if the room were filled out.",
+          "suggestion": "Në këtë formular janë specifikuar disa role. Formularët me role të shumta nuk mund të plotësohen në këtë lloj dhome",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

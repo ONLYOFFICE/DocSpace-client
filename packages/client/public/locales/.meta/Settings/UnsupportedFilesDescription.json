@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The last sentence lacks its final period, and 'the unsupported items' has an unneeded article.",
+          "suggestion": "Some of the backup files are not supported. Click \"Check unsupported files\" to download the list of unsupported items.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,19 +49,46 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Резервните файлове' means spare files; the same page calls them 'архивни файлове'.",
+          "suggestion": "Някои от архивните файлове не се поддържат. Кликнете върху „Проверка на неподдържаните файлове“, за да изтеглите списъка с неподдържаните елементи",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A backup file is 'záložní soubor' elsewhere; 'zálohovací' means one that makes backups.",
+          "suggestion": "Některé záložní soubory nejsou podporovány. Klikněte na „Zkontrolovat nepodporované soubory“ a stáhněte si seznam nepodporovaných položek.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup file is 'Sicherungsdatei' in the import wizard, not 'Backup-Datei'.",
+          "suggestion": "Einige der Sicherungsdateien werden nicht unterstützt. Klicken Sie auf „Nicht unterstützte Dateien prüfen“, um die Liste der nicht unterstützten Elemente herunterzuladen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,13 +106,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The quoted link name does not match the real link 'Tarkista tiedostot, joita ei tueta', and 'tuettomat' is the wrong word for unsupported.",
+          "suggestion": "Joitakin varmuuskopiotiedostoja ei tueta. Napsauta \"Tarkista tiedostot, joita ei tueta\" ladataksesi luettelon kohteista, joita ei tueta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The quoted link name has no quotation marks, so it merges with the sentence and makes it unreadable.",
+          "suggestion": "Certains fichiers de sauvegarde ne sont pas pris en charge. Cliquez sur « Vérifiez les fichiers non pris en charge » pour télécharger la liste des éléments non pris en charge.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,7 +142,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quotes the link as 'Verifica file non supportati', but its label is 'Controlla i file non supportati'.",
+          "suggestion": "Alcuni file di backup non sono supportati. Fai clic su \"Controlla i file non supportati\" per scaricare l'elenco degli elementi non supportati",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -118,7 +181,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'back-upbestanden' is one word.",
+          "suggestion": "Een aantal back-upbestanden wordt niet ondersteund. Klik op \"Controleer niet-ondersteunde bestanden\" om de lijst met niet-ondersteunde items te downloaden",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +202,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"transferir\" instead of \"baixar/descarregar\"; this string uses the other word.",
+          "suggestion": "Alguns dos ficheiros de backup não são suportados. Clique em \"Verificar ficheiros não suportados\" para transferir a lista de itens não suportados",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,13 +229,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Backup files became 'файлы резервных комнат' (backup rooms); download is also rendered with the word for upload.",
+          "suggestion": "Некоторые файлы резервных копий не поддерживаются. Нажмите «Проверьте неподдерживаемые файлы», чтобы скачать список неподдерживаемых элементов.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted link name differs from the actual link label.",
+          "suggestion": "සමහර උපස්ථ ගොනු සඳහා සහාය නොදක්වයි. සහාය නොදක්වන අයිතමවල ලැයිස්තුව බාගැනීමට \"සහාය නොදක්වන ගොනු බලන්න\" ක්ලික් කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +271,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is both 'датотека' and 'фајл' here, and backup is 'резервна копија'.",
+          "suggestion": "Неке датотеке резервних копија нису подржане. Кликните \"Провери неподржане датотеке\" да бисте преузели листу неподржаних ставки.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'rezervnih datoteka' means spare files, and the quoted link is labeled 'Proveri nepodržane datoteke', not 'fajlove'. / File is datoteka, not fajl, and the button it names says datoteke.",
+          "suggestion": "Neke od datoteka rezervne kopije nisu podržane. Kliknite na \"Proveri nepodržane datoteke\" da biste preuzeli listu nepodržanih stavki.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,19 +313,46 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Một số tệp sao lưu không được hỗ trợ. Nhấp vào \"Kiểm tra các tệp không được hỗ trợ\" để tải xuống danh sách các mục không được hỗ trợ",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted link reads '检查不受支持的文件' in the interface, and the final full stop is missing.",
+          "suggestion": "部分备份文件不受支持。您可以点击“检查不受支持的文件”，下载不受支持的项目列表。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal \"Kliko\" next to the formal button name, and the final period is missing.",
+          "suggestion": "Disa nga skedarët rezervë nuk mbështeten. Klikoni \"Kontrolloni skedarët e pambështetur\" për të shkarkuar listën e artikujve të pambështetur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

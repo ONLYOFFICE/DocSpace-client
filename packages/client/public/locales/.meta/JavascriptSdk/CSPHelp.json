@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same list is called 'allow list' in Common:EmbeddingBarAllowList; also backticks are used as quotes and 'download sources' and 'with which it will work' are unclear.",
+          "suggestion": "This setting is a security mechanism that can be used to protect against content injection attacks. The CSP describes the sources from which resources can be loaded securely. Loading from resources not included in the \"allow list\" is blocked. Specify the domains (together with the protocol) that should be allowed.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'injection' is lost, 'is blocked' became 'has been blocked', loading resources reads as downloading, and the last sentence is ungrammatical.",
+          "suggestion": "هذا الإعداد عبارة عن آلية أمان يمكن استخدامها للحماية من هجمات حقن المحتوى. تحدد سياسة CSP المصادر التي يمكن تحميل الموارد منها بأمان. يُحظر التحميل من الموارد غير المدرجة في \"القائمة البيضاء\". حدد النطاقات (مع البروتوكول) التي سيعمل معها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Injection\" is lost, \"mənbə yükləmə mənbələrini\" is garbled, and \"endrilmə\" is misspelled.",
+          "suggestion": "Bu parametr məzmun inyeksiyası hücumlarından qorunmaq üçün istifadə edilə bilən təhlükəsizlik mexanizmidir. CSP resursların təhlükəsiz yüklənə biləcəyi mənbələri təsvir edir. \"Ağ siyahıya\" daxil edilməmiş mənbələrdən yükləmə bloklanır. İcazə verilən domenləri (protokolla birlikdə) göstərin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+          "suggestion": "Diese Einstellung ist ein Sicherheitsmechanismus, der zum Schutz vor Content-Injection-Angriffen verwendet werden kann. CSP beschreibt sichere Quellen für das Herunterladen von Ressourcen. Das Herunterladen von Ressourcen, die nicht in der `Weißliste` enthalten sind, wird blockiert. Geben Sie die Domains (zusammen mit dem Protokoll) an, mit denen es arbeiten soll.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'sisällön lisäyshyökkäyksiltä' does not name content injection attacks, and the comma before the relative clause is missing.",
+          "suggestion": "Tämä asetus on suojausmekanismi, jolla voidaan suojautua sisällön injektiohyökkäyksiltä. CSP kuvaa resurssien turvalliset latauslähteet. Lataaminen resursseista, jotka eivät sisälly \"sallittujen luetteloon\", on estetty. Määritä verkkotunnukset (yhdessä protokollan kanssa), joiden kanssa se toimii.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Injection' is lost, and 'secure' is attached to resources instead of loading.",
+          "suggestion": "Այս կարգավորումն անվտանգության մեխանիզմ է, որը կարող է օգտագործվել բովանդակության ներարկման հարձակումներից պաշտպանվելու համար։ CSP-ն նկարագրում է ռեսուրսների անվտանգ ներբեռնման աղբյուրները։ Սպիտակ ցուցակում չընդգրկված ռեսուրսներից ներբեռնումն արգելափակված է։ Նշեք այն տիրույթները (պրոտոկոլի հետ միասին), որոնցով այն կաշխատի։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +154,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The list is called '허용 목록' elsewhere, and 'secure resource download sources' is translated as 'secure resources'.",
+          "suggestion": "이 설정은 콘텐츠 주입 공격으로부터 보호하는 데 사용할 수 있는 보안 메커니즘입니다. CSP는 리소스를 안전하게 불러올 수 있는 출처를 정의합니다. '허용 목록'에 포함되지 않은 리소스는 불러올 수 없도록 차단됩니다. 허용할 도메인을 프로토콜과 함께 지정하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,31 +181,76 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Materiaal' is wrong for content in content injection attacks, and the text on downloading and the domains is hard to follow.",
+          "suggestion": "Deze instelling is een beveiligingsmechanisme dat kan worden gebruikt ter bescherming tegen aanvallen met contentinjectie. De CSP beschrijft veilige bronnen voor het laden van inhoud. Laden van bronnen die niet op de `witte lijst` staan, wordt geblokkeerd. Geef de domeinen op (samen met het protocol) die moeten worden toegestaan.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dane ustawienie' is a calque for 'this setting' and can be misread as 'data', and 'Białej Liście' is capitalized for no reason.",
+          "suggestion": "To ustawienie to mechanizm zabezpieczający przed atakami polegającymi na wstrzykiwaniu zawartości. Zasady zabezpieczeń zawartości (CSP) opisują bezpieczne źródła pobierania zasobów. Pobieranie z zasobów, które nie znajdują się na białej liście, jest zablokowane. Określ domeny (wraz z protokołem), z którymi będzie to działać.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The list is called 'lista de permissões' elsewhere, 'download' of resources is misleading for loading them, and the last clause is unclear.",
+          "suggestion": "Esta definição é um mecanismo de segurança que pode ser utilizado para proteger contra ataques de injeção de conteúdos. A CSP descreve as origens seguras a partir das quais os recursos podem ser carregados. O carregamento de recursos não incluídos na \"lista de permissões\" é bloqueado. Especifique os domínios (juntamente com o protocolo) que devem ser permitidos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The list is called 'lista de permissões' in the related embedding message, and 'com os quais irá funcionar' has no clear subject.",
+          "suggestion": "Essa configuração é um mecanismo de segurança que pode ser usado para proteção contra ataques de injeção de conteúdo. O CSP descreve as fontes seguras de download de recursos. O download de recursos não incluídos na lista de permissões é bloqueado. Especifique os domínios (juntamente com o protocolo) que devem ser permitidos.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'mecanizm', and 'Descărcare de la adresa care... este blocată' lacks the article and speaks of an address instead of resources.",
+          "suggestion": "Această setare reprezintă un mecanism de securitate care poate fi utilizat pentru protecția împotriva atacurilor prin injectare de conținut. CSP descrie sursele sigure de descărcare a resurselor. Descărcarea de la resurse care nu sunt incluse în lista albă este blocată. Indicați domeniile (inclusiv protocolul) cu care va funcționa.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +262,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Together with the protocol' became 'together with the draft', so the user is told to enter the wrong thing.",
+          "suggestion": "මෙම සැකසුම අන්තර්ගත එන්නත් කිරීමේ ප්‍රහාරවලින් ආරක්ෂා වීමට භාවිත කළ හැකි ආරක්ෂණ යාන්ත්‍රණයකි. CSP මගින් සම්පත් බාගැනීමේ ආරක්ෂිත මූලාශ්‍ර විස්තර කරයි. 'අනුමත ලැයිස්තුවේ' ඇතුළත් නොවන සම්පත්වලින් බාගැනීම අවහිර කරනු ලැබේ. ඉඩ දිය යුතු වසම් (ප්‍රොටෝකෝලය සමඟ) සඳහන් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +283,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word 'prenos' is doubled and 'bo delovalo' has no subject to agree with.",
+          "suggestion": "Ta nastavitev je varnostni mehanizem, ki se lahko uporablja za zaščito pred napadi z vnašanjem vsebine. CSP opisuje varne vire za prenos. Prenos iz virov, ki niso na »seznamu dovoljenih«, je blokiran. Določite domene (skupaj s protokolom), ki naj bodo dovoljene.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before the quoted 'белу листу' is missing and the verb after 'Преузимање са извора' disagrees in meaning; plural sources are meant.",
+          "suggestion": "Ово подешавање је сигурносни механизам који се може користити за заштиту од напада убацивањем садржаја. CSP (Content Security Policy) описује сигурне изворе за преузимање ресурса. Преузимање са извора који нису укључени у „белу листу“ је блокирано. Наведите домене (заједно са протоколом) с којима ће радити.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -184,7 +319,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Domain is 'alan adı' everywhere else, including the header of this very block. / Domain is 'alan adı' everywhere else, including the header of this very block. / Domain is 'alan adı' in the field this tooltip explains, not 'etki alanı'.",
+          "suggestion": "Bu ayar, içerik yerleştirme saldırılarına karşı koruma sağlamak için kullanılabilecek bir güvenlik mekanizmasıdır. CSP, kaynakların güvenli şekilde indirilebileceği yerleri tanımlar. 'İzin verilenler listesinde' yer almayan kaynaklardan indirme engellenir. Çalışmasına izin verilecek alan adlarını (protokolle birlikte) belirtin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,13 +340,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Domain is 'tên miền' elsewhere.",
+          "suggestion": "Cài đặt này là một cơ chế bảo mật có thể được sử dụng để bảo vệ chống lại các cuộc tấn công injection. CSP mô tả các nguồn tài nguyên tải xuống an toàn. Việc tải xuống từ các nguồn tài nguyên không có trong “danh sách trắng” sẽ bị chặn. Chỉ định các tên miền (cùng với giao thức) mà nó sẽ hoạt động.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'从未列在' is read as 'never listed', the last sentence loses that the domains are the allowed ones given together with their protocol, and the list is called '允许列表' elsewhere.",
+          "suggestion": "该设置是一种安全措施，可用于防范内容注入攻击。CSP 描述了安全的资源下载源。系统将阻止从“允许列表”以外的来源下载资源。请指定允许使用的域名（连同协议）。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

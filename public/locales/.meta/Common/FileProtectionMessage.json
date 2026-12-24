@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Download is 'تنزيل', not 'تحميل', and removing from the list is rendered as deleting the files. / Download is تنزيل in the interface; تحميل is also used for upload.",
+          "suggestion": "هذه الملفات محمية. يُرجى محاولة إدخال كلمة المرور لجميع الملفات. إذا كنت لا تتذكر كلمة المرور ولكنك تحتاج إلى هذه الملفات، يمكنك تنزيلها بصيغتها الأصلية أو إزالتها من القائمة. بعد ذلك يمكنك تنزيل بقية الملفات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Original format is բնօրինակ ձևաչափ in this same dialog, not օրիգինալ ֆորմատ.",
+          "suggestion": "Այս ֆայլերը պաշտպանված են: Խնդրում ենք մուտքագրել գաղտնաբառը բոլոր ֆայլերի համար: Եթե չեք հիշում գաղտնաբառը, բայց ձեզ անհրաժեշտ են այս ֆայլերը, կարող եք ներբեռնել դրանք բնօրինակ ձևաչափով կամ պարզապես հեռացնել ցանկից: Այնուհետև կարող եք ներբեռնել մնացած ֆայլերը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Password\" is the word for the encryption passphrase and \"files\" are \"documents\"; the settled terms are ລະຫັດຜ່ານ and ໄຟລ໌",
+          "suggestion": "ໄຟລ໌ເຫຼົ່ານີ້ຖືກປົກປ້ອງໄວ້. ກະລຸນາລອງໃສ່ລະຫັດຜ່ານສຳລັບໄຟລ໌ທັງໝົດ. ຖ້າທ່ານຈຳລະຫັດຜ່ານບໍ່ໄດ້ແຕ່ຕ້ອງການໄຟລ໌ເຫຼົ່ານີ້, ທ່ານສາມາດດາວໂຫຼດພວກມັນໃນຮູບແບບຕົ້ນສະບັບ ຫຼື ລຶບພວກມັນອອກຈາກລາຍຊື່. ຈາກນັ້ນທ່ານສາມາດດາວໂຫຼດໄຟລ໌ທີ່ເຫຼືອໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +157,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"transferir\" instead of \"baixar/descarregar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Estes ficheiros estão protegidos. Por favor, tente introduzir a palavra-passe para todos os ficheiros. Se não se lembrar da palavra-passe mas precisar destes ficheiros, pode transferi-los no seu formato original ou simplesmente removê-los da lista. Em seguida, pode transferir os restantes ficheiros.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,13 +178,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After 'din' the noun without a modifier takes no article: 'din listă'.",
+          "suggestion": "Aceste fișiere sunt protejate. Încercați să introduceți parola pentru toate fișierele. Dacă nu vă amintiți parola, dar aveți nevoie de aceste fișiere, le puteți descărca în formatul lor original sau pur și simplu le puteți elimina din listă. Apoi puteți descărca celelalte fișiere.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Download is 'скачать' in the interface; 'загрузить' means upload.",
+          "suggestion": "Эти файлы защищены. Попробуйте ввести пароль для всех файлов. Если вы забыли пароль, но вам нужны эти файлы, вы можете скачать их в исходном формате или удалить из списка. Затем вы сможете скачать остальные файлы.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -166,25 +220,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: Slovenian says \"s seznama\", not \"iz seznama\".",
+          "suggestion": "Te datoteke so zaščitene. Poskusite vnesti geslo za vse datoteke. Če se ne spomnite gesla, te datoteke pa potrebujete, jih lahko prenesete v izvirni obliki ali preprosto odstranite s seznama. Nato lahko prenesete preostale datoteke.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Ове датотеке су заштићене. Покушајте да унесете лозинку за све датотеке. Ако се не сећате лозинке, али су вам ове датотеке потребне, можете их преузети у оригиналном формату или једноставно уклонити са листе. Затим можете преузети остатак датотека.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Ove datoteke su zaštićene. Molimo pokušajte da unesete lozinku za sve datoteke. Ako se ne sećate lozinke, ali su vam ove datoteke potrebne, možete ih preuzeti u originalnom formatu ili jednostavno ukloniti sa liste. Zatim možete preuzeti ostatak datoteka.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Parola\" is the settled term for the encryption passphrase; a file password is \"şifre\". / Password is 'şifre' in the interface; 'parola' is used for the encryption passphrase.",
+          "suggestion": "Bu dosyalar korumalıdır. Lütfen tüm dosyalar için şifreyi girmeyi deneyin. Şifreyi hatırlamıyorsanız ancak bu dosyalara ihtiyacınız varsa, bunları orijinal formatlarında indirebilir ya da listeden kaldırabilirsiniz. Daha sonra kalan dosyaları indirebilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,7 +286,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Các tệp này được bảo vệ. Vui lòng thử nhập mật khẩu cho tất cả các tệp. Nếu bạn không nhớ mật khẩu nhưng cần những tệp này, bạn có thể tải chúng xuống ở định dạng gốc hoặc chỉ cần xóa chúng khỏi danh sách. Sau đó, bạn có thể tải các tệp còn lại xuống.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -208,7 +307,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"mund të i shkarkoni\" must contract to \"t'i\", and \"mundeni\" is misplaced.",
+          "suggestion": "Këta skedarë janë të mbrojtur. Ju lutemi provoni të vendosni fjalëkalimin për të gjithë skedarët. Nëse nuk e mbani mend fjalëkalimin, por ju nevojiten këta skedarë, mund t'i shkarkoni në formatin e tyre origjinal ose thjesht t'i hiqni nga lista. Pastaj mund të shkarkoni pjesën tjetër të skedarëve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

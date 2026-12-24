@@ -30,6 +30,141 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'The spreadsheet for {{formName}}' lost 'for', so the form name reads as the name of the spreadsheet; the sibling SpreadsheetGenerated has 'для'.",
+          "suggestion": "Электронная таблица для {{formName}} обновлена на основе всех завершенных копий",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Spreadsheet is called tableur (the application) instead of feuille de calcul.",
+          "suggestion": "La feuille de calcul pour {{formName}} est mise à jour sur la base de toutes les copies terminées",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Spreadsheet-ul' is English; the term is 'foaie de calcul'.",
+          "suggestion": "Foaia de calcul pentru {{formName}} a fost actualizată pe baza tuturor copiilor completate",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"folha de cálculo\" instead of \"planilha\"; this string uses the other word.",
+          "suggestion": "A folha de cálculo de {{formName}} foi atualizada com base em todas as cópias concluídas",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The paired message SpreadsheetGenerated says 'Preglednica' and 'izpolnjenih kopij'.",
+          "suggestion": "Preglednica za {{formName}} je posodobljena na podlagi vseh izpolnjenih kopij",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Spreadsheet is 'laskentataulukko' elsewhere, not 'taulukkolaskelma'.",
+          "suggestion": "Lomakkeen {{formName}} laskentataulukko on päivitetty kaikkien täytettyjen kopioiden perusteella",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Spreadsheet is 'izklājlapa', not 'tabula', and the form name hangs without a noun, so it reads as the name of the table.",
+          "suggestion": "Izklājlapa veidlapai {{formName}} ir atjaunināta, pamatojoties uz visām aizpildītajām kopijām",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The paired message names the spreadsheet and the completed copies differently; the spreadsheet is \"fletëllogaritëse\".",
+          "suggestion": "Fletëllogaritësja për {{formName}} është përditësuar bazuar në të gjitha kopjet e plotësuara",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Spreadsheet\" is misspelled (ສະເປະດຊີດ).",
+          "suggestion": "ສະເປຣດຊີດສຳລັບ {{formName}} ໄດ້ຖືກອັບເດດອີງຕາມທຸກໆສຳເນົາທີ່ສຳເລັດແລ້ວ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

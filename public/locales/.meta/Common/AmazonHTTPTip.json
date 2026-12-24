@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article before \"HTTP protocol\" and an unneeded comma before the second \"if\".",
+          "suggestion": "If this property is set to true, the client attempts to use the HTTP protocol if the target endpoint supports it. By default, this property is set to false.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"Deffolt\" is misspelled.",
+          "suggestion": "Bu xüsusiyyət true olaraq təyin edilərsə, hədəf son nöqtə onu dəstəklədiyi halda, müştəri HTTP protokolundan istifadə etməyə çalışacaq. Defolt olaraq, bu xüsusiyyət false olaraq təyin edilmişdir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The boolean false is glossed as 'λάθος' (mistake) instead of 'ψευδές', and the final period is missing.",
+          "suggestion": "Εάν αυτή η ιδιότητα έχει την τιμή true (αληθές), ο πελάτης προσπαθεί να χρησιμοποιήσει το πρωτόκολλο HTTP, εάν το τελικό σημείο-στόχος το υποστηρίζει. Από προεπιλογή, η ιδιότητα αυτή έχει οριστεί σε false (ψευδές).",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -90,7 +117,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'endpoint' is translated as 'վերջակետ', which is the punctuation mark full stop.",
+          "suggestion": "Եթե այս հատկությունը սահմանված է true, ապա հաճախորդը փորձում է օգտագործել HTTP արձանագրությունը, եթե նպատակային վերջնակետը աջակցում է դրան: Լռելյայն, այս հատկությունը սահմանված է false:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -114,7 +150,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The software client is translated as \"customer\", so it is the customer who tries to use HTTP",
+          "suggestion": "ຖ້າຄຸນສົມບັດນີ້ຖືກຕັ້ງເປັນ true, ໄຄລເອັນຈະພະຍາຍາມໃຊ້ໂປຣໂຕຄໍ HTTP ຖ້າຈຸດປາຍທາງສະໜັບສະໜູນ. ໂດຍຄ່າເລີ່ມຕົ້ນ, ຄຸນສົມບັດນີ້ຈະຖືກຕັ້ງເປັນ false.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -126,7 +171,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The two values of the property are given as 'waar' and 'false', one translated and one not; 'doeleindpunt' has no hyphen.",
+          "suggestion": "Als deze eigenschap is ingesteld op true, probeert de client het HTTP-protocol te gebruiken, indien het doeleindpunt dit ondersteunt. Standaard is deze eigenschap ingesteld op false.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -138,13 +192,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Ponto final do alvo\" is a literal calque of \"target endpoint\" (it reads as a full stop); the neighbouring tip uses \"endpoint\".",
+          "suggestion": "Se esta propriedade for definida como verdadeira, o cliente tenta utilizar o protocolo HTTP, se o endpoint de destino o suportar. Por predefinição, esta propriedade é definida como falsa.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Endpoint' is translated as 'terminal' while the neighbouring tip says 'endpoint', and 'verdadeiro' does not agree with 'propriedade'.",
+          "suggestion": "Se esta propriedade for definida como verdadeira, o cliente tentará usar o protocolo HTTP, se o endpoint de destino for compatível. Por padrão, esta propriedade é definida como falsa.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -162,7 +234,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says the server instead of the client, and protocol is translated as 'draft'.",
+          "suggestion": "මෙම ගුණාංගය සත්‍ය ලෙස සකසා ඇත්නම්, ඉලක්කගත අන්තය සහාය දක්වන්නේ නම්, සේවාලාභියා HTTP ප්‍රොටෝකෝලය භාවිත කිරීමට උත්සාහ කරයි. පෙරනිමි ලෙස, මෙම ගුණාංගය අසත්‍ය ලෙස සකසා ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -180,13 +261,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object of 'подржава' is missing, and 'ендпоинт' is a transliteration where other strings say 'крајња тачка'.",
+          "suggestion": "Ако је ова особина постављена на true, клијент покушава да користи HTTP протокол ако га циљна крајња тачка подржава. Ова особина је подразумевано постављена на false.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object ga is missing after \"ako\", and a technical property is svojstvo, not osobina (a trait).",
+          "suggestion": "Ako je ovo svojstvo postavljeno na true, klijent pokušava da koristi HTTP protokol, ako ga ciljni endpoint podržava. Podrazumevano, ovo svojstvo je postavljeno na false.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

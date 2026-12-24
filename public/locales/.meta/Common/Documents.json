@@ -118,7 +118,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The 'Documents' category is translated as 'files', so it cannot be told from all files. / 'Documents' is translated as 'files', so the document category cannot be told from Files; the term is مستندات.",
+          "suggestion": "المستندات",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {

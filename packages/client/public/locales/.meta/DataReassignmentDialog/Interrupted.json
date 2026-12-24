@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Interrupted' is replaced with 'we apologise', so the status of the process is lost.",
+          "suggestion": "توقفت العملية، وتعذّر تحويل بعض البيانات",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The transfer was interrupted, but the text says that the connection was lost; transfer is \"köçürmək\" in this dialog.",
+          "suggestion": "Proses yarımçıq dayandırıldı, bəzi məlumatlar köçürülə bilmədi",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -100,19 +118,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "전송 (sending) is used for the handover that the dialog calls 이전, and two sentences are joined by a comma.",
+          "suggestion": "중단되었습니다. 일부 데이터를 이전하지 못했습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"to obstruct\" instead of \"interrupted\".",
+          "suggestion": "ຖືກຂັດຈັງຫວະ, ຂໍ້ມູນບາງສ່ວນບໍ່ສາມາດໂອນໄດ້",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Daži dati nevarēja pārsūtīt' says that the data could not send something, and 'iespējams' is invented.",
+          "suggestion": "Pārtraukts, dažus datus neizdevās pārsūtīt",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -148,7 +193,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Could not be transferred' reports what has happened; 'не могут быть переданы' says that the data can never be transferred.",
+          "suggestion": "Прервано, некоторые данные не удалось передать",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -160,7 +214,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the data cannot be transferred, while the transfer of some data failed.",
+          "suggestion": "Prerušené, niektoré údaje sa nepodarilo preniesť",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

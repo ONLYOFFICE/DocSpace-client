@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Speaks of \"authentication access\" and checking app data, while the text now says: view apps authorized to access your account.",
+          "suggestion": "Hesabınıza daxil olmaq icazəsi verdiyiniz tətbiqlərə baxın və lazım olduqda girişi ləğv edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -154,7 +163,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Account is 'учетная запись' in the other OAuth strings.",
+          "suggestion": "Просматривайте приложения, которым вы предоставили доступ к своей учетной записи, и отзывайте доступ при необходимости.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {

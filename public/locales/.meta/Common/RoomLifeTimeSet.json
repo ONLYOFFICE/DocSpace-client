@@ -34,37 +34,91 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Articles are missing, and \"Set lifetime\" reads as a command instead of a history entry.",
+          "suggestion": "Lifetime of <1>{{data}}</1> set for all files in the room",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "الجميع is a typo for لجميع that breaks the sentence, and file lifetime is عمر الملف elsewhere.",
+          "suggestion": "تم تعيين عمر <1>{{data}}</1> لجميع الملفات في الغرفة",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The history entry became an instruction to the user (\"set the lifetime\").",
+          "suggestion": "Otaqdakı bütün faylların istifadə müddəti <1>{{data}}</1> olaraq təyin edildi",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The history entry about a completed change is translated as a command to set the lifetime.",
+          "suggestion": "Зададена е продължителност на живота <1>{{data}}</1> за всички файлове в стаята",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The history entry reads as a heading 'setting of the lifetime' instead of a completed event.",
+          "suggestion": "Nastavena životnost <1>{{data}}</1> pro všechny soubory v místnosti",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "This is a history entry about a finished action, but the German tells the user to set the lifetime.",
+          "suggestion": "Lebensdauer von <1>{{data}}</1> für alle Dateien im Raum festgelegt",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -76,85 +130,211 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "This is a history entry about a completed action, but the translation is a command to the user.",
+          "suggestion": "Vida útil de <1>{{data}}</1> establecida para todos los archivos de la sala",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A history entry about what was done reads as the command 'Set', and the setting is called 'ikä' instead of 'käyttöikä'.",
+          "suggestion": "Kaikille huoneen tiedostoille asetettu käyttöikä: <1>{{data}}</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "This is an entry of the room history, but the French reads as a command to set the lifetime.",
+          "suggestion": "Durée de vie de <1>{{data}}</1> définie pour tous les fichiers de la salle",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A history entry reads as a command, and lifetime is translated as 'term of service'.",
+          "suggestion": "Սենյակի բոլոր ֆայլերի համար սահմանվել է <1>{{data}}</1> գործողության ժամկետ",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A history entry about something already done is translated as a command ('Imposta').",
+          "suggestion": "Durata di <1>{{data}}</1> impostata per tutti i file nella stanza",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is named 「有効期間」 (a duration), and the history entry reads as a command",
+          "suggestion": "ルーム内のすべてのファイルの有効期間が <1>{{data}}</1> に設定されました",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as a command 'set the lifetime of 7 days' instead of a history entry, and the room is '방', not '룸'. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "방에 있는 모든 파일의 수명이 <1>{{data}}</1>(으)로 설정되었습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ກຳນົດອາຍຸ <1>{{data}}</1> ສຳລັບໄຟລ໌ທັງໝົດໃນຫ້ອງ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "This is an entry in the room history, not a command to the user.",
+          "suggestion": "Visiem telpā esošajiem failiem iestatīts kalpošanas laiks: <1>{{data}}</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The history entry reads as a command to set the lifetime instead of a record that it was set.",
+          "suggestion": "Levensduur van <1>{{data}}</1> ingesteld voor alle bestanden in de kamer",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "This is a history entry about a completed action, but the imperative 'Ustaw' reads as a command to the user.",
+          "suggestion": "Ustawiono okres ważności <1>{{data}}</1> dla wszystkich plików w pokoju",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The history entry says that the lifetime was set; \"Defina\" orders the user to set it. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Tempo de vida de <1>{{data}}</1> definido para todos os ficheiros na sala",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "This is a history entry about a completed action, but it reads as a command.",
+          "suggestion": "Vida útil de <1>{{data}}</1> definida para todos os arquivos na sala",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb 'set' is lost, and 'toate fișiere din sala' has wrong articles.",
+          "suggestion": "A fost setată o durată de viață de <1>{{data}}</1> pentru toate fișierele din sală",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,13 +346,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A history entry is translated as a command, and 'in the room' is lost.",
+          "suggestion": "කාමරයේ සියලුම ගොනු සඳහා ආයු කාලය <1>{{data}}</1> ලෙස සකසා ඇත",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "A history entry reads as the command 'Set the lifetime' instead of a completed action.",
+          "suggestion": "Pre všetky súbory v miestnosti bola nastavená doba používania <1>{{data}}</1>",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -184,37 +382,97 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The history entry is translated as the command 'Постави', while it reports a finished change; file is 'датотека'.",
+          "suggestion": "Век трајања од <1>{{data}}</1> постављен је за све датотеке у соби",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The history entry reads as a command ('Postavi') instead of saying what was done; files are also 'datoteke'. / File is datoteka, not fajl.",
+          "suggestion": "Vreme trajanja od <1>{{data}}</1> postavljeno je za sve datoteke u sobi",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A history entry about a finished action is translated as a command to set the lifetime.",
+          "suggestion": "Odadaki tüm dosyalar için <1>{{data}}</1> yaşam süresi ayarlandı",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A history entry about a finished action is phrased as a command (\"Set\"); the sibling entries use \"вимкнено\", \"змінено\".",
+          "suggestion": "Задано період існування <1>{{data}}</1> для всіх файлів у кімнаті",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Đặt thời gian tồn tại <1>{{data}}</1> cho tất cả các tệp trong phòng",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A history entry is translated as a command, and the space before the value is missing.",
+          "suggestion": "Jetëgjatësia prej <1>{{data}}</1> u caktua për të gjithë skedarët në dhomë",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

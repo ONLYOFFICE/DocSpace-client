@@ -34,25 +34,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The final question asks 'Do you want to save the room?' instead of 'restore', and shared links became 'external links'.",
+          "suggestion": "ستصبح جميع الروابط المشتركة في هذه الغرفة نشطة، وستكون محتوياتها متاحة لأي شخص لديه الرابط. هل تريد استعادة الغرفة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Shared links\" is \"paylaşılan keçidlər\"; \"xarici keçidlər\" is used for external links.",
+          "suggestion": "Bu otaqdakı bütün paylaşılan keçidlər aktiv olacaq və onun məzmunu keçidi olan hər kəs üçün əlçatan olacaq. Otağı bərpa etmək istəyirsiniz?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Shared links are called 'споделени линкове' in the interface, not 'външни'.",
+          "suggestion": "Всички споделени линкове в тази стая ще станат активни и съдържанието ѝ ще бъде достъпно за всеки с линк. Искате ли да възстановите стаята?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the contents will be available to everyone who links to the room, not to everyone who has the link; shared links are called 'externí'.",
+          "suggestion": "Všechny sdílené odkazy v této místnosti se stanou aktivními a její obsah bude dostupný všem, kdo mají odkaz. Chcete místnost obnovit?",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,25 +100,61 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Shared links are κοινόχρηστοι σύνδεσμοι elsewhere, not εξωτερικοί, and the article before δωματίου is missing.",
+          "suggestion": "Όλοι οι κοινόχρηστοι σύνδεσμοι σε αυτό το δωμάτιο θα γίνουν ενεργοί και τα περιεχόμενά του θα είναι διαθέσιμα σε όλους όσους έχουν τον σύνδεσμο. Θέλετε να γίνει επαναφορά του δωματίου;",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Shared links are called 'enlaces externos' here and 'enlaces compartidos' in the interface.",
+          "suggestion": "Todos los enlaces compartidos de esta sala se activarán, y su contenido estará disponible para todos los que tengan el enlace. ¿Desea restaurar la sala?",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Shared links are called 'external links' although the interface term is 'jaetut linkit', and 'kaikille linkin kautta' is clumsy.",
+          "suggestion": "Kaikki tämän huoneen jaetut linkit aktivoituvat, ja huoneen sisältö on kaikkien niiden saatavilla, joilla on linkki. Haluatko palauttaa huoneen?",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Shared links are called 'liens partagés' in the interface, not 'liens externes'.",
+          "suggestion": "Tous les liens partagés de cette salle deviendront actifs et son contenu sera accessible à tous les utilisateurs disposant du lien. Voulez-vous restaurer la salle ?",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,13 +166,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'shared links' became 'external links', and the same string calls a link both 'link' and 'collegamento'.",
+          "suggestion": "Tutti i link condivisi in questa stanza diventeranno attivi e i suoi contenuti saranno disponibili a chiunque abbia il link. Vuoi ripristinare la stanza?",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Shared link is 「共有リンク」, not 「外部リンク」",
+          "suggestion": "このルームの全ての共有リンクは有効になり、その内容はリンクを持つ全ての人が利用できるようになります。このルームを復元しますか？",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,19 +202,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Will become active\" is translated as \"will become a movement\"; the plural message says it correctly. / Restoring rooms and files is ກູ້ຄືນ in the rest of the interface; ຟື້ນຟູ (rehabilitate) is used for backups",
+          "suggestion": "ລິ້ງທີ່ແບ່ງປັນທັງໝົດຢູ່ໃນຫ້ອງນີ້ຈະເປີດໃຊ້ງານ, ແລະ ເນື້ອຫາຂອງມັນຈະມີໃຫ້ທຸກຄົນທີ່ມີລິ້ງ. ທ່ານຕ້ອງການກູ້ຄືນຫ້ອງບໍ?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "English says 'shared links' ('kopīgotās saites'), the translation still says 'external links'.",
+          "suggestion": "Visas kopīgotās saites šajā telpā kļūs aktīvas, un tās saturs būs pieejams ikvienam, kam ir saite. Vai vēlaties atjaunot telpu?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Shared links are 'gedeelde links', not external ones, and the room is called 'ruimte' and 'kamer' in one message. / The room is called 'ruimte' and 'kamer' in one text, and shared links are 'gedeelde', not 'externe'.",
+          "suggestion": "Alle gedeelde links in deze kamer worden actief en de inhoud is beschikbaar voor iedereen met de link. Wilt u de kamer herstellen?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,31 +253,76 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Você quer' and 'seu conteúdo' without the article; 'shared links' are 'links partilhados', not 'externos'.",
+          "suggestion": "Todos os links partilhados desta sala ficarão ativos e o seu conteúdo estará disponível para todos os que tiverem o link. Pretende restaurar a sala?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Shared links' is 'links compartilhados' in the interface; 'links externos' is a different label.",
+          "suggestion": "Todos os links compartilhados desta sala ficarão ativos e seu conteúdo estará disponível para todos que possuem o link. Você quer restaurar a sala?",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'conținutul vor fi' breaks agreement and 'tuturor pe link-ul' is ungrammatical.",
+          "suggestion": "Toate linkurile partajate din această sală vor deveni active, iar conținutul ei va fi disponibil oricui are linkul. Doriți să restaurați sala?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Shared links are 'общие ссылки'; 'их содержимое' refers to the links, while the English means the contents of the room.",
+          "suggestion": "Все общие ссылки в этой комнате станут активными, и ее содержимое будет доступно всем, у кого есть ссылка. Вы хотите восстановить комнату?",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses another word for 'restore' than the settled පුනර්ස්ථාපනය.",
+          "suggestion": "මෙම කාමරයේ සියලුම බෙදාගත් සබැඳි සක්‍රිය වනු ඇති අතර, සබැඳිය ඇති සැමට එහි අන්තර්ගතයට ප්‍රවේශ විය හැකිය. ඔබට කාමරය පුනර්ස්ථාපනය කිරීමට අවශ්‍යද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,19 +340,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letters in 'ће', and restore is 'повратити', not 'обновити'.",
+          "suggestion": "Сви дељени линкови у овој соби ће постати активни, а њен садржај ће бити доступан свима са линком. Да ли желите да повратите собу?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is povratiti or vratiti, while obnoviti means renew.",
+          "suggestion": "Svi deljeni linkovi u ovoj sobi će postati aktivni, a njen sadržaj će biti dostupan svima sa linkom. Da li želite da povratite sobu?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Restore etmek' means renovating a building; the term is 'geri yüklemek', and shared links are called external links.",
+          "suggestion": "Bu odadaki tüm paylaşılan bağlantılar etkin hale gelecek ve içeriği, bağlantıya sahip olan herkesin kullanımına açık olacaktır. Odayı geri yüklemek istiyor musunuz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,13 +391,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Still says 'external links', while the English and the SharedLinks section say 'shared links'.",
+          "suggestion": "Tất cả các liên kết được chia sẻ trong phòng này sẽ hoạt động và nội dung của nó sẽ khả dụng cho tất cả mọi người có liên kết. Bạn có muốn khôi phục phòng không?",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Shared links' became external links and restore is '还原', while the plural variant of this text says '共享链接' and '恢复'.",
+          "suggestion": "此房间的所有共享链接都会变为活动状态，所有拥有此链接的人都可以访问房间内容。您确定要恢复房间吗？",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

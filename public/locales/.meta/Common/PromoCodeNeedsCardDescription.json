@@ -15,7 +15,181 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface calls the portal \"workspace\" almost everywhere.",
+          "suggestion": "A promo code can be redeemed once the workspace has a saved card. Nothing is charged: the card is only saved to your account.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+          "suggestion": "Промокод можно активировать, когда на портале есть сохраненная карта. Деньги не списываются: карта только сохраняется в вашей учетной записи.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called 'Arbeitsbereich' in the interface.",
+          "suggestion": "Ein Promo-Code kann eingelöst werden, sobald im Arbeitsbereich eine Karte gespeichert ist. Es wird nichts abgebucht: Die Karte wird nur in Ihrem Konto gespeichert.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The portal is called 工作区 in this interface, here 门户. / The product instance is called '工作区' everywhere else, not '门户'.",
+          "suggestion": "工作区保存银行卡后即可兑换优惠码。不会扣取任何费用：银行卡仅会保存到您的账户。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product says 「ワークスペース」, not 「ポータル」",
+          "suggestion": "ワークスペースにカードが保存されると、プロモーションコードを利用できます。料金は発生しません。カードはアカウントに保存されるだけです。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace is 'werkruimte' in the interface, not 'portaal'.",
+          "suggestion": "Een promocode kan worden ingewisseld zodra de werkruimte een opgeslagen kaart heeft. Er wordt niets in rekening gebracht: de kaart wordt alleen in uw account opgeslagen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The interface calls the portal '워크스페이스'; '포털' is unknown to the user.",
+          "suggestion": "워크스페이스에 저장된 카드가 있으면 프로모션 코드를 사용할 수 있습니다. 요금은 청구되지 않으며, 카드는 계정에 저장되기만 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called مساحة العمل in the interface, not البوابة.",
+          "suggestion": "يمكن استخدام الرمز الترويجي بمجرد أن تكون لمساحة العمل بطاقة محفوظة. لن يتم خصم أي مبلغ: يتم حفظ البطاقة في حسابك فقط.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called 'không gian làm việc' in the rest of the interface.",
+          "suggestion": "Có thể sử dụng mã khuyến mãi khi không gian làm việc đã có thẻ được lưu. Không có khoản phí nào bị trừ: thẻ chỉ được lưu vào tài khoản của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The portal is called 'työtila' in the rest of the interface.",
+          "suggestion": "Kampanjakoodin voi lunastaa, kun työtilaan on tallennettu kortti. Mitään ei veloiteta: kortti vain tallennetaan tilillesi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Portal is transliterated instead of using the settled term for the workspace.",
+          "suggestion": "වැඩ අවකාශයේ සුරකින ලද කාඩ්පතක් ඇති විට ප්‍රවර්ධන කේතයක් භාවිත කළ හැක. කිසිවක් අය නොකෙරේ: කාඩ්පත ඔබේ ගිණුමට සුරැකීම පමණක් සිදු වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Portal\" is transliterated here; the interface calls it ພື້ນທີ່ເຮັດວຽກ",
+          "suggestion": "ສາມາດໃຊ້ລະຫັດໂປຣໂມຊັນໄດ້ເມື່ອພື້ນທີ່ເຮັດວຽກມີບັດທີ່ບັນທຶກໄວ້. ບໍ່ມີການເກັບເງິນ: ບັດຈະຖືກບັນທຶກໄວ້ໃນບັນຊີຂອງທ່ານເທົ່ານັ້ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

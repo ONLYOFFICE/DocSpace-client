@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "Omits that the action cannot be undone and instead claims that the user's personal documents available to others will be deleted, which the English does not say.",
+          "suggestion": "سيتم حذف {{userCaption}} <1>{{user}}</1>. لا يمكن التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "The caption already says User or Guest, so the text reads 'Χρήστης Ο χρήστης ...' or even 'Επισκέπτης Ο χρήστης ...'.",
+          "suggestion": "Ο {{userCaption}} <1>{{user}}</1> θα διαγραφεί. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "An extra 'käyttäjä' is glued to the user's name, so the word appears twice and without a space.",
+          "suggestion": "{{userCaption}} <1>{{user}}</1> poistetaan. Tätä toimintoa ei voi perua.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The first sentence ends with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "{{userCaption}} <1>{{user}}</1> կջնջվի։ Այս գործողությունը հնարավոր չէ հետարկել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "{{userCaption}} <1>{{user}}</1> será eliminado. Esta ação não pode ser desfeita.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -178,7 +223,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letter: 'ц́е' instead of 'ће'.",
+          "suggestion": "{{userCaption}} <1>{{user}}</1> ће бити обрисан. Ова радња се не може опозвати.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -196,7 +250,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The caption is inserted in the nominative (\"Гість\", \"Користувач\"), which cannot be combined with the impersonal \"буде видалено\".",
+          "suggestion": "{{userCaption}} <1>{{user}}</1> буде видалений. Цю дію неможливо скасувати.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

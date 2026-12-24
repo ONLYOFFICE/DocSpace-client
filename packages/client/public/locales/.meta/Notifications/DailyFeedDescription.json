@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "الفعاليات means organised events such as conferences; the digest is about things that happened, الأحداث.",
+          "suggestion": "احصل على ملخص يومي للأخبار والأحداث من {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -112,7 +121,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'īssavilkumu' is not a Latvian word; a digest is 'kopsavilkums'.",
+          "suggestion": "Saņemiet ikdienas kopsavilkumu ar {{organizationName}} {{productName}} jaunumiem un notikumiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -154,7 +172,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The nouns lack the genitive and 'digest' is translated as 'magazine'.",
+          "suggestion": "{{organizationName}} {{productName}} වෙතින් පුවත් සහ සිදුවීම්වල දෛනික සාරාංශයක් ලබා ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

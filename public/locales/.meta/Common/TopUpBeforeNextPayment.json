@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Alimentați {{amount}}' makes the sum the object being topped up; the wallet is topped up with the sum.",
+          "suggestion": "Alimentați portofelul cu {{amount}} înainte de {{date}} pentru a acoperi următoarea plată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up is 'opwaarderen', not 'bijvullen'. / Top up is 'opwaarderen' in most strings, not 'bijvullen'.",
+          "suggestion": "Waardeer {{amount}} op vóór {{date}} om uw volgende betaling te dekken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The particle 을 is wrong after a dollar amount.",
+          "suggestion": "다음 결제를 충당하려면 {{date}}까지 {{amount}}을(를) 충전하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Попълнете {{amount}}' reads as filling in an amount; the wallet is what is topped up with that amount.",
+          "suggestion": "Попълнете портфейла с {{amount}} преди {{date}}, за да покриете следващото си плащане.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article before the date is missing.",
+          "suggestion": "Φορτίστε {{amount}} πριν από τις {{date}} για να καλύψετε την επόμενη πληρωμή σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Dopolnite {{amount}}' makes the amount the thing being topped up; the wallet is topped up by the amount.",
+          "suggestion": "Pred {{date}} napolnite denarnico za {{amount}}, da pokrijete naslednje plačilo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says to fill the amount itself; the wallet is topped up with the amount.",
+          "suggestion": "Rimbushni portofolin me {{amount}} përpara datës {{date}} për të mbuluar pagesën tuaj të radhës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

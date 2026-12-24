@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"limiti çatdı\" is a calque; the sibling headers say \"limitinə çatıldı\".",
+          "suggestion": "Yaddaş sahəsi və administrator sayı limitinə çatıldı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage space is 'tallennustila', not memory space, and paid admins are 'ylläpitäjät'.",
+          "suggestion": "Tallennustilan ja ylläpitäjien määrän raja on saavutettu",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says 'the limit has arrived' instead of 'the limit is reached'.",
+          "suggestion": "Պահեստային տարածքի և ադմինիստրատորների քանակի սահմանաչափը սպառվել է",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Garbled and says \"almost full\", but the limit has been reached; \"admins\" is not the settled ຜູ້ດູແລລະບົບ",
+          "suggestion": "ພື້ນທີ່ເກັບຂໍ້ມູນ ແລະ ຈຳນວນຜູ້ດູແລລະບົບຮອດຂີດຈຳກັດແລ້ວ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,13 +160,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The accusative 'liczbę' says the number was reached; it must be the genitive 'liczby' governed by 'limit'.",
+          "suggestion": "Osiągnięto limit pamięci i liczby administratorów",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong tense, and 'o número' is not linked to 'limite', so the sentence says the number of admins is reached.",
+          "suggestion": "Foi atingido o limite do espaço de armazenamento e do número de administradores",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the capacity and the number of admins 'have expired' instead of 'the limit is reached'.",
+          "suggestion": "ගබඩා අවකාශය සහ පරිපාලකයින් සංඛ්‍යාව සඳහා සීමාවට ළඟා වී ඇත",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,19 +235,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The colloquial 'админа' is used instead of 'администратора', as in the other headers.",
+          "suggestion": "Достигнут је лимит за складишни простор и број администратора",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Admins are administratori in the sibling banners; 'admina' is colloquial.",
+          "suggestion": "Dostignut je limit za skladišni prostor i broj administratora",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'number of' is lost, unlike in the sibling headers. / 'number of' is lost, unlike in the sibling headers.",
+          "suggestion": "Depolama alanı ve yönetici sayısı için sınıra ulaşıldı",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

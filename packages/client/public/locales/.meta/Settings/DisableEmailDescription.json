@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"iş sahəsində məhsulunda\" is a leftover of an old replacement (\"in the workspace in the product\").",
+          "suggestion": "Bu xana işarələnərsə, {{sectionName}} istifadəçilərinin iş sahəsində ilkin avtorizasiyadan sonra e-poçtlarını doğrulamasına ehtiyac qalmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -76,19 +85,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A dash with spaces stands where the compound hyphen belongs.",
+          "suggestion": "Jos tämä valintaruutu on valittu, {{sectionName}}-käyttäjien ei tarvitse vahvistaa sähköpostiosoitettaan työtilassa tapahtuneen ensimmäisen valtuutuksen jälkeen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Email is called adresse électronique, while the setting itself says e-mail.",
+          "suggestion": "Si cette case est cochée, les utilisateurs de {{sectionName}} n'auront pas besoin de vérifier leur adresse e-mail après la première autorisation dans l'espace de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'չեն ստիպված լինի' has a broken verb form.",
+          "suggestion": "Եթե այս վանդակը նշված է, ապա {{sectionName}} օգտատերերը ստիպված չեն լինի հաստատել իրենց էլ. փոստը աշխատանքային տարածք առաջին մուտքից հետո։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +136,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Stray spaces surround 「ワークスペース」 inside the sentence, and the email address is verified, not a message.",
+          "suggestion": "このボックスがチェックされている場合、{{sectionName}}ユーザーは、ワークスペースでの最初の認証後にメールアドレスを確認する必要がありません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +157,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The box being \"checked\" is translated as \"inspected\", and \"email\" is spelled differently from the settled ອີເມວ",
+          "suggestion": "ຖ້າໝາຍຕິກໃສ່ກ່ອງນີ້, ຜູ້ໃຊ້ {{sectionName}} ຈະບໍ່ຈຳເປັນຕ້ອງຢັ້ງຢືນອີເມວຂອງເຂົາເຈົ້າຫຼັງຈາກການເຂົ້າສູ່ລະບົບຄັ້ງທຳອິດໃນພື້ນທີ່ເຮັດວຽກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,13 +184,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The variable is LDAP or SSO, not a section, and 'dane pole' misuses 'dany' for 'this'.",
+          "suggestion": "Jeśli to pole jest zaznaczone, użytkownicy {{sectionName}} nie będą musieli weryfikować swojego adresu e-mail po pierwszej autoryzacji w przestrzeni roboczej.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Email is called 'e-mail' everywhere else, not 'correio eletrónico'.",
+          "suggestion": "Se esta caixa estiver marcada, os utilizadores {{sectionName}} não terão de verificar o seu e-mail após a primeira autorização no espaço de trabalho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +232,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A doubled locative follows 'workspace' and 'authorization' reads as 'permission'.",
+          "suggestion": "මෙම කොටුව සලකුණු කළහොත්, වැඩ අවකාශයට පළමු වරට පිවිසීමෙන් පසු {{sectionName}} පරිශීලකයින්ට ඔවුන්ගේ විද්‍යුත් තැපෑල සත්‍යාපනය කිරීමට අවශ්‍ය නොවේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,19 +265,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'е-маил' is a wrong spelling of 'имејл'.",
+          "suggestion": "Ако је ова опција означена, корисници из {{sectionName}} неће морати да верификују своју имејл адресу након прве ауторизације у радном простору.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Ako je ova opcija štiklirana, korisnici iz {{sectionName}} neće morati da verifikuju svoju email adresu nakon prve autorizacije u radnom prostoru.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Çalışma alanında içinde' has a leftover duplicate locative. / Broken case after the workspace term: 'çalışma alanında içinde'.",
+          "suggestion": "Bu kutu işaretlenirse, {{sectionName}} kullanıcılarının çalışma alanındaki ilk yetkilendirmeden sonra e-posta doğrulaması yapması gerekmez.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +316,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'ủy quyền' is granting authority; the first authorization here is the first sign-in.",
+          "suggestion": "Nếu mục này được chọn, người dùng {{sectionName}} sẽ không cần xác minh email của họ sau lần đăng nhập đầu tiên vào không gian làm việc.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

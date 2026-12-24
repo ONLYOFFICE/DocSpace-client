@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The format is called 'Office Open XML', as in all other strings, and the article is missing.",
+          "suggestion": "Check the settings of the Docs service used by default in your cloud workspace to edit and convert files into the Office Open XML format.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The relative clause 'jota käytetään' is attached to 'asetukset' instead of the service.",
+          "suggestion": "Tarkista sen Docs-palvelun asetukset, jota pilvityötilasi käyttää oletuksena tiedostojen muokkaamiseen ja muuntamiseen Office Open XML -muotoon.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,7 +112,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the user checks the settings and then converts files; the service is what edits and converts them, and the clause 「編集・…に変換します」 is broken.",
+          "suggestion": "クラウドワークスペースで、ファイルの編集とOffice Open XML形式への変換にデフォルトで使用される Docs サービスの設定を確認してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "critical",
+          "description": "Ends with a cut-off half of the next sentence, which belongs to another key.",
+          "suggestion": "Verificați setările serviciului Docs, utilizat implicit în spațiul dvs. de lucru din cloud pentru editarea și conversia fișierelor în formatul Office Open XML.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

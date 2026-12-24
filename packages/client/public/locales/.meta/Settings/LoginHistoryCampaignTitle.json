@@ -34,19 +34,46 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Two-factor authentication is \"iki faktorlu autentifikasiya\" elsewhere.",
+          "suggestion": "İş sahənizi qorumaq üçün iki faktorlu autentifikasiyanı aktivləşdirin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 'Двуфакторно удостоверяване', not 'автентификация'.",
+          "suggestion": "Активирайте двуфакторно удостоверяване за защита на работното пространство",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 'Dvoufázové ověření', here 'dvoufaktorové ověřování'.",
+          "suggestion": "Povolte dvoufázové ověření a zabezpečte svůj pracovní prostor",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +91,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The banner call uses the infinitive 'Habilitar', while its header addresses the user ('Proteja') and enable is 'activar'.",
+          "suggestion": "Active la autenticación de dos factores para proteger su espacio de trabajo",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'two-factor authentication' is 'երկգործոն նույնականացում'; this string says 'two-step validation'.",
+          "suggestion": "Ակտիվացրեք երկգործոն նույնականացումը՝ Ձեր աշխատանքային տարածքն ապահովելու համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +145,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is named '이중 인증', not '2단계 인증'.",
+          "suggestion": "이중 인증을 활성화하여 워크스페이스를 보호하세요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,13 +172,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'tweefactorauthenticatie' is one word; the campaign title is a call to action. / Dutch writes 'tweefactorauthenticatie' as one word.",
+          "suggestion": "Schakel tweefactorauthenticatie in om uw werkruimte te beveiligen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting this banner leads to is called 'Weryfikacja dwuetapowa'.",
+          "suggestion": "Włącz weryfikację dwuetapową, aby zabezpieczyć swoją przestrzeń roboczą",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,7 +208,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The banner prompts the user like its neighbours 'Proteja...' and needs the imperative, and 'enable' is 'ativar' in the interface.",
+          "suggestion": "Ative a autenticação de dois fatores para proteger seu espaço de trabalho",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -184,7 +265,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'zaštitiš' while the text right below it is formal.",
+          "suggestion": "Omogućite dvofaktorsku autentifikaciju da biste zaštitili svoj radni prostor",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

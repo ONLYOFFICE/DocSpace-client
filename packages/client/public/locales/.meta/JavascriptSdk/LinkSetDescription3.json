@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Three settings need a plural verb and pronoun: 'are set', 'configure them'.",
+          "suggestion": "A {{parameter1}}, {{parameter2}}, and {{parameter3}} are set for this link. To configure them,",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Link is رابط, not ارتباط, as in the first variant of this hint.",
+          "suggestion": "تم تعيين {{parameter1}} و{{parameter2}} و{{parameter3}} لهذا الرابط. لتكوينه،",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "\"for this link\" is lost.",
+          "suggestion": "Bu keçid üçün {{parameter1}}, {{parameter2}} və {{parameter3}} təyin edilib. Onu konfiqurasiya etmək üçün,",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +73,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Masculine singular 'je nastaven' does not agree with the inserted settings (heslo, omezení), and the ending does not join the following link 'přejít do místnosti'.",
+          "suggestion": "Nastavení tohoto odkazu: {{parameter1}}, {{parameter2}} a {{parameter3}}. Pro jeho konfiguraci je třeba",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,91 +94,226 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The link is called σύνδεση ('connection'), three settings take a singular verb, and there is a comma before και.",
+          "suggestion": "Για αυτόν τον σύνδεσμο έχουν οριστεί οι εξής ρυθμίσεις: {{parameter1}}, {{parameter2}} και {{parameter3}}. Για να τις διαμορφώσετε,",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The parameters can be feminine ('contraseña', 'restricción...'), which gives 'un contraseña', and the verb and pronoun must be plural.",
+          "suggestion": "Este enlace tiene los siguientes ajustes: {{parameter1}}, {{parameter2}} y {{parameter3}}. Para configurarlos,",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'asetetaan' says the settings will be set; they are already set for the link.",
+          "suggestion": "Tälle linkille on asetettu {{parameter1}}, {{parameter2}} ja {{parameter3}}. Määrittääksesi ne,",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The verb 'configurer' is left without its object.",
+          "suggestion": "{{parameter1}}, {{parameter2}} et {{parameter3}} sont les paramètres définis pour ce lien. Pour les configurer,",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "Adds the word 'signs' although the parameters are link settings, and 'it' refers to three settings.",
+          "suggestion": "Այս հղման համար սահմանված են {{parameter1}}, {{parameter2}} և {{parameter3}}։ Դրանք կարգավորելու համար՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The pronoun in 'configurarlo' is singular while three settings are listed.",
+          "suggestion": "Per questo link sono impostati: {{parameter1}}, {{parameter2}} e {{parameter3}}. Per configurarli,",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Typo: 「設定するに、」 lacks 「は」",
+          "suggestion": "このリンクには{{parameter1}}、{{parameter2}}、{{parameter3}}が設定されています。設定するには、",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The last parameter can end in a consonant ('제한'), after which '가' is wrong.",
+          "suggestion": "이 링크에는 {{parameter1}}, {{parameter2}}, {{parameter3}}이(가) 설정되어 있습니다. 구성하려면,",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English article \"A\" is left at the start; there are also invisible characters. / The English article \"A\" is left at the start; there are also invisible characters.",
+          "suggestion": "{{parameter1}}, {{parameter2}} ແລະ {{parameter3}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອຕັ້ງຄ່າພວກມັນ,",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The singular 'ir iestatīts' and 'to' do not agree with three settings, one of which is feminine.",
+          "suggestion": "Šai saitei ir iestatīti šādi parametri: {{parameter1}}, {{parameter2}} un {{parameter3}}. Lai tos konfigurētu,",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Dutch does not put a comma before 'en' in a simple list.",
+          "suggestion": "Een {{parameter1}}, {{parameter2}} en {{parameter3}} zijn ingesteld voor deze link. Om dit te configureren,",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dla danego linku' means 'for a given link'; the hint speaks of this link.",
+          "suggestion": "Dla tego linku ustawiono parametry {{parameter1}}, {{parameter2}} i {{parameter3}}. Aby go skonfigurować,",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Um' clashes with the feminine values of the variable ('palavra-passe', 'restrição...'), and 'configurá-lo' does not agree with three settings.",
+          "suggestion": "Definições aplicadas a este link: {{parameter1}}, {{parameter2}} e {{parameter3}}. Para as configurar,",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The masculine article before the variable gives 'Um senha', and the singular 'configurá-lo' does not agree with three parameters.",
+          "suggestion": "Definidos para este link: {{parameter1}}, {{parameter2}} e {{parameter3}}. Para configurá-los,",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Parametrii' is masculine, so it must be 'setați', and 'a configura' lacks its object.",
+          "suggestion": "Parametrii {{parameter1}}, {{parameter2}} și {{parameter3}} sunt setați pentru acest link. Pentru a-i configura,",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,13 +343,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "No comma is written before 'и' in a Serbian list.",
+          "suggestion": "{{parameter1}}, {{parameter2}} и {{parameter3}} су постављени за овај линк. Да бисте их конфигурисали,",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Serbian does not put a comma before 'i' at the end of a list.",
+          "suggestion": "{{parameter1}}, {{parameter2}} i {{parameter3}} su postavljeni za ovaj link. Da biste ih konfigurisali,",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -203,6 +392,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The first letter of \"Për\" is missing. / The first letter of \"Për\" is missing.",
+          "suggestion": "Për këtë lidhje është caktuar një {{parameter1}}, {{parameter2}} dhe {{parameter3}}. Për ta konfiguruar atë,",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

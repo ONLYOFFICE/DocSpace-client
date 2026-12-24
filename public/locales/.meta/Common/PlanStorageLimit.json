@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "\"New tariff's limitation is X of storage\" and \"your current used storage\" are ungrammatical calques, and the dialog is about a plan.",
+          "suggestion": "The new plan's storage limit is <1>{{storageValue}}</1>, and you are currently using <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The plan is called التعريفة instead of الخطة/التعرفة, 'limits ... for storage' is clumsy, and there are stray spaces inside the tags.",
+          "suggestion": "حد التخزين في الخطة الجديدة هو <1>{{storageValue}}</1>، ومساحة التخزين المستخدمة حاليًا هي <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The first half has no predicate, and the fixed ending \"-dir\" does not agree with the unit in the variable.",
+          "suggestion": "Yeni tarifin yaddaş limiti <1>{{storageValue}}</1>, hazırda istifadə etdiyiniz yaddaş isə <1>{{currentStorageValue}}</1> təşkil edir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,25 +79,61 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Die Beschränkung ... ist X an Speicherplatz' is a word-for-word calque.",
+          "suggestion": "Das Speicherlimit des neuen Plans beträgt <1>{{storageValue}}</1>, und Sie nutzen derzeit <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "τιμολόγιο is the word for invoice in this section; the tariff is πρόγραμμα τιμολόγησης.",
+          "suggestion": "Το όριο του νέου προγράμματος τιμολόγησης είναι <1>{{storageValue}}</1> αποθηκευτικού χώρου, ενώ χρησιμοποιείτε ήδη <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The plan is called 'tarifa' and 'La limitación ... es X de almacenamiento' is a word-for-word calque.",
+          "suggestion": "El límite de almacenamiento del nuevo plan es de <1>{{storageValue}}</1>, y actualmente está utilizando <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage is called memory and the plan 'tariffi'.",
+          "suggestion": "Uuden tilauksen tallennustilan raja on <1>{{storageValue}}</1>, ja käytät tällä hetkellä tallennustilaa <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +145,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order, and 'used' is lost: it says 'your current storage' instead of the storage in use.",
+          "suggestion": "Նոր պլանի պահեստի սահմանաչափը <1>{{storageValue}}</1> է, իսկ դուք ներկայումս օգտագործում եք <1>{{currentStorageValue}}</1>։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,19 +178,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Tariff\" is translated as a tax rate; the text is about the storage limit of the new plan",
+          "suggestion": "ຂີດຈຳກັດບ່ອນເກັບຂໍ້ມູນຂອງແຜນໃໝ່ແມ່ນ <1>{{storageValue}}</1>, ແລະ ປັດຈຸບັນທ່ານກຳລັງໃຊ້ <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'X no krātuves' means 'X out of the storage', so the plan limit is stated wrongly and the sentence is a calque.",
+          "suggestion": "Jaunā plāna krātuves ierobežojums ir <1>{{storageValue}}</1>, un pašlaik jūs izmantojat <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Tarief' means rate, while the plan is 'tariefplan', and the sentence is a clumsy calque.",
+          "suggestion": "De opslaglimiet van het nieuwe tariefplan is <1>{{storageValue}}</1> en u gebruikt momenteel <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,73 +235,196 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Tariff' here is the subscription plan; 'tarifa' means a fee or rate.",
+          "suggestion": "O limite do novo plano é de <1>{{storageValue}}</1> de armazenamento, e seu armazenamento usado atualmente é de <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'O limită la abonamentul nou este ... de spațiu' is broken Romanian, and the plan is called 'abonament'.",
+          "suggestion": "Limita de stocare a noului plan este de <1>{{storageValue}}</1>, iar spațiul de stocare ocupat în prezent este de <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Ваше текущее используемое хранилище - 5 ГБ' is a calque, with hyphens instead of dashes and no final period.",
+          "suggestion": "Лимит хранилища в новом тарифном плане — <1>{{storageValue}}</1>, а сейчас у вас используется <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as a new limit on fees; it must say the storage limit of the new plan, and storage is not the settled term.",
+          "suggestion": "නව සැලසුමේ ගබඩා සීමාව <1>{{storageValue}}</1> ක් වන අතර, ඔබ දැනට භාවිතා කරන ගබඩා ඉඩ <1>{{currentStorageValue}}</1> කි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'New tariff's limitation' is translated as 'new speed limit'.",
+          "suggestion": "Limit nového tarifného plánu je <1>{{storageValue}}</1> úložiska a aktuálne využívate <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Your current used storage' became 'your current space', so the user cannot tell that the number is the space already used.",
+          "suggestion": "Omejitev prostora za shranjevanje v novem načrtu je <1>{{storageValue}}</1>, trenutno pa uporabljate <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says 'the new limitations of the tariff', not the limit of the new tariff, and the numbers do not agree.",
+          "suggestion": "Ограничење складишног простора нове тарифе је <1>{{storageValue}}</1>, а тренутно користите <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Nova ograničenja tarife su X prostora' speaks of new limitations instead of the limit of the new plan, and the sentence is ungrammatical.",
+          "suggestion": "Ograničenje novog plana je <1>{{storageValue}}</1> prostora za skladištenje, a trenutno koristite <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A word-for-word calque with 'sınırlaması' and a missing predicate; it does not read as Turkish.",
+          "suggestion": "Yeni planın depolama alanı limiti <1>{{storageValue}}</1>, şu anda kullandığınız depolama alanı ise <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is \"план\" in the interface; the bare \"тариф\" is a second name for it.",
+          "suggestion": "Обмеження сховища за новим планом становить <1>{{storageValue}}</1>, зараз ви використовуєте <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'mức phí mới' means a new fee rate, while the text is about the new plan ('gói cước').",
+          "suggestion": "Giới hạn dung lượng lưu trữ của gói cước mới là <1>{{storageValue}}</1>, còn dung lượng bạn đang sử dụng là <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The plan is 套餐 by the settled term, here 定价方案, and the storage limit is not named as a limit. / Plan is '套餐', not '定价方案', and the figure is the limit of the new plan.",
+          "suggestion": "新套餐的存储空间上限为 <1>{{storageValue}}</1>，而您目前已使用的存储空间为 <1>{{currentStorageValue}}</1>。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The space before the value is missing and \"është X i hapësirës ruajtëse\" is ungrammatical.",
+          "suggestion": "Kufiri i hapësirës ruajtëse të planit të ri është <1>{{storageValue}}</1>, ndërsa aktualisht po përdorni <1>{{currentStorageValue}}</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

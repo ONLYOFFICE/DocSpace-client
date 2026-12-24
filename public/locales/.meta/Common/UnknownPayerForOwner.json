@@ -27,7 +27,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Plan, cüzdan və əlavələr işləməyə davam edir. Kiminsə cüzdanı doldura və planı dəyişə bilməsi üçün Stripe-da müştəri e-poçtunu super administratorun e-poçtu ilə əvəz edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -39,19 +48,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Tarif, peněženka i doplňky fungují dál. Aby mohl někdo doplňovat peněženku a měnit tarif, změňte e-mail zákazníka ve Stripe na e-mail supersprávce.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface.",
+          "suggestion": "Plan, Wallet und Add-ons funktionieren weiter. Damit jemand das Wallet aufladen und den Plan ändern kann, ändern Sie die Kunden-E-Mail-Adresse in Stripe in die E-Mail-Adresse eines Super-Administrators.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+          "suggestion": "Το πρόγραμμα, το πορτοφόλι και οι επεκτάσεις συνεχίζουν να λειτουργούν. Για να μπορεί κάποιος να φορτίζει το πορτοφόλι και να αλλάζει το πρόγραμμα, αλλάξτε το email πελάτη στη Stripe στο email ενός υπερδιαχειριστή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -63,13 +99,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+          "suggestion": "Tilaus, lompakko ja lisäosat toimivat edelleen. Jotta joku voi ladata lompakkoa ja vaihtaa tilausta, vaihda Stripen asiakassähköposti pääjärjestelmänvalvojan sähköpostiosoitteeksi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Le plan, le portefeuille et les extensions continuent de fonctionner. Pour que quelqu'un puisse recharger le portefeuille et changer de plan, remplacez l'e-mail du client dans Stripe par l'e-mail d'un super-administrateur.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -129,7 +183,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Add-ons' is 'complementos' in the interface.",
+          "suggestion": "O plano, a carteira e os complementos continuam funcionando. Para que alguém possa recarregar a carteira e alterar o plano, altere o e-mail do cliente no Stripe para o e-mail de um superadministrador.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -177,19 +240,46 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Plan, novčanik i dodatne usluge nastavljaju da rade. Da bi neko mogao da dopunjuje novčanik i menja plan, promenite email adresu klijenta u Stripe-u na email adresu superadministratora.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+          "suggestion": "Plan, cüzdan ve ek hizmetler çalışmaya devam ediyor. Birinin cüzdana bakiye yükleyebilmesi ve planı değiştirebilmesi için Stripe'taki müşteri e-postasını bir süper yöneticinin e-postasıyla değiştirin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Add-on is \"доповнення\" and plan is \"план\" in most billing strings.",
+          "suggestion": "План, гаманець і доповнення продовжують працювати. Щоб хтось міг поповнювати гаманець і змінювати план, замініть адресу електронної пошти клієнта в Stripe на адресу суперадміністратора.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

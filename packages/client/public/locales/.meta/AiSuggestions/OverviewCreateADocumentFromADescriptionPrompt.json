@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+          "suggestion": "Erstellen Sie ein Dokument aus einer Beschreibung. Fragen Sie mich nach Zweck, Zielgruppe, Kernpunkten, Tonalität und gewünschter Länge und erstellen Sie es dann im Bereich „Dateien“.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'在文件中创建' reads as 'create inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+          "suggestion": "根据描述创建文档。请询问我用途、受众、要点、语气和期望篇幅，然后在“文件”部分中创建。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルに作成」 reads as creating inside a file",
+          "suggestion": "説明からドキュメントを作成してください。目的、対象読者、要点、トーン、希望する長さを私に尋ねた後、「ファイル」セクションに作成してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një dokument nga një përshkrim. Më pyetni për qëllimin, audiencën, pikat kryesore, tonin dhe gjatësinë e dëshiruar, pastaj krijojeni në Skedarë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

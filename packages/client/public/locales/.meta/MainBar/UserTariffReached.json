@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Permissions are الصلاحيات, as in the version of this message for admins, not أذونات.",
+          "suggestion": "سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة مسؤولين آخرين، تواصل مع المسؤول العام لترقية خطة التعرفة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -64,13 +73,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+          "suggestion": "Todos los usuarios se añadirán solo con permisos de Usuario. Para poder añadir más administradores, póngase en contacto con el superadministrador para actualizar el plan tarifario.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+          "suggestion": "Kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, ota yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'օգտատեր', as in the version of this text shown to admins, here it is 'օգտագործող'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Բոլոր օգտատերերը կավելացվեն միայն Օգտատիրոջ թույլտվություններով։ Լրացուցիչ ադմինիստրատորներ ավելացնելու համար դիմեք գերադմինիստրատորին՝ սակագնային պլանը բարելավելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,13 +142,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A tariff plan has two names; the more frequent term is ແຜນລາຄາ",
+          "suggestion": "ຜູ້ໃຊ້ທັງໝົດຈະຖືກເພີ່ມດ້ວຍສິດຜູ້ໃຊ້ເທົ່ານັ້ນ. ເພື່ອສາມາດເພີ່ມຜູ້ດູແລລະບົບອື່ນໆ, ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອຍົກລະດັບແຜນລາຄາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrading the tariff plan is 'jaunināt tarifu plānu' in the sibling banners; 'uzlabot' means to improve.",
+          "suggestion": "Visi lietotāji tiks pievienoti tikai ar Lietotāja tiesībām. Lai varētu pievienot vēl administratorus, sazinieties ar superadministratoru, lai jauninātu tarifu plānu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +178,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+          "suggestion": "Wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami Użytkownika. Aby móc dodawać kolejnych administratorów, skontaktuj się z superadministratorem w celu uaktualnienia planu taryfowego.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -166,7 +229,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Admins are called 'upravniki'; the role is 'skrbnik'.",
+          "suggestion": "Vsi uporabniki bodo dodani samo z dovoljenji Uporabnika. Za dodajanje dodatnih skrbnikov se obrnite na superskrbnika za nadgradnjo tarifnega načrta.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

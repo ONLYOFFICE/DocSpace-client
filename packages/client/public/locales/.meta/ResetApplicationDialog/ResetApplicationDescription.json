@@ -40,13 +40,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Приложението за удостоверител' means 'the application for an authenticator'; elsewhere it is 'приложение за удостоверяване'.",
+          "suggestion": "Конфигурацията на приложението за удостоверяване ще бъде нулирана.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The generic authenticator app is presented as a product called Authenticator; elsewhere it is 'aplikace pro ověřování'.",
+          "suggestion": "Konfigurace aplikace pro ověřování bude resetována.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,19 +76,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The authenticator app is called 'εφαρμογή ελέγχου ταυτότητας' elsewhere, and 'μηδενιστεί' (be zeroed) does not match 'Επαναφορά' in the dialog title.",
+          "suggestion": "Θα γίνει επαναφορά της διαμόρφωσης της εφαρμογής ελέγχου ταυτότητας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the anglicism 'resetearán' instead of 'restablecer', and 'aplicación para autenticación' lacks its article.",
+          "suggestion": "La configuración de la aplicación de autenticación se restablecerá.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "'Authenticator' is left in English; the app is 'todennussovellus' elsewhere.",
+          "suggestion": "Todennussovelluksen määritykset nollataan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +127,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'will be reset' is translated as 'will be restored', and 'authenticator' is a raw transliteration instead of 'նույնականացման հավելված'.",
+          "suggestion": "Նույնականացման հավելվածի կարգավորումները կվերակայվեն:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Resettata' is an anglicism; the action that opens this dialog says 'Reimposta'.",
+          "suggestion": "La configurazione dell'applicazione di autenticazione verrà reimpostata.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +163,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The success message and the menu item say '재설정', not '리셋'.",
+          "suggestion": "인증 앱 구성이 재설정됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,7 +190,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "English word stacking; the text does not read as Dutch.",
+          "suggestion": "De configuratie van de authenticator-app wordt gereset.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +217,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Aplicação do autenticador' is not how the interface names it; the term is 'aplicativo autenticador'.",
+          "suggestion": "A configuração do aplicativo autenticador será redefinida.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +244,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Authenticator' is translated with a wrong word (depressant) and followed by English in brackets.",
+          "suggestion": "සත්‍යාපන යෙදුමේ වින්‍යාසය යළි සකසනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +265,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The generic authenticator app is presented as an app named 'Avtentikator'; the button calls it 'aplikacija za preverjanje pristnosti'.",
+          "suggestion": "Konfiguracija aplikacije za preverjanje pristnosti bo ponastavljena.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -178,7 +286,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'će da bude resetovana' is colloquial and 'konfiguracija za autentifikacionu aplikaciju' differs from 'aplikacija za autentifikaciju' used elsewhere.",
+          "suggestion": "Konfiguracija aplikacije za autentifikaciju biće resetovana.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,7 +307,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The full sentence lost its final period, and app is \"застосунок\", as in the success message of the same dialog.",
+          "suggestion": "Буде скинуто конфігурацію застосунку автентифікації.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

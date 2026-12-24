@@ -22,25 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before \"workspace menu\".",
+          "suggestion": "Choose whether you want to display links to additional resources in the workspace menu.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Link is رابط, not ارتباط, and resources are موارد, not مصادر. / Link is رابط, not ارتباط, and resources are موارد, not مصادر.",
+          "suggestion": "اختر ما إذا كنت تريد عرض روابط لموارد إضافية في قائمة مساحة العمل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The sentence starts with a lowercase letter.",
+          "suggestion": "İş sahəsi menyusunda əlavə resurslara keçidlərin göstərilib-göstərilməməsini seçin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order: 'в работното пространство менюто' instead of 'in the workspace menu'.",
+          "suggestion": "Изберете дали искате да показвате линкове към допълнителни ресурси в менюто на работното пространство.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -64,19 +100,46 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing: it is the menu of the workspace, 'del espacio de trabajo'.",
+          "suggestion": "Elija si desea mostrar enlaces a recursos adicionales en el menú del espacio de trabajo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Menussa' is colloquial for 'valikossa', and the comma before the subordinate clause is missing.",
+          "suggestion": "Valitse, haluatko näyttää linkit lisäresursseihin työtilan valikossa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing in \"le menu de espace de travail\".",
+          "suggestion": "Indiquez si vous souhaitez afficher des liens vers des ressources supplémentaires dans le menu de l'espace de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,13 +151,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento', and the article before 'spazio di lavoro' is missing.",
+          "suggestion": "Scegli se vuoi visualizzare i link a risorse aggiuntive nel menu dello spazio di lavoro.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Description ends in the plain form without a full stop, unlike the polite style of the neighbouring texts",
+          "suggestion": "ワークスペースのメニューに、追加リソースへのリンクを表示するかどうかを選択します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +199,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'werkruimtemenu' is one word in Dutch.",
+          "suggestion": "Kies of u links naar aanvullende bronnen wilt weergeven in het werkruimtemenu.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,19 +220,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word.",
+          "suggestion": "Escolha se pretende exibir links para outros recursos no menu do espaço de trabalho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition linking 'menu' and 'espaço de trabalho' is missing.",
+          "suggestion": "Escolha se deseja exibir links para recursos adicionais no menu do espaço de trabalho.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters 'ţ' and 'ş' are mixed with the correct 'ț' and 'ș' in one sentence.",
+          "suggestion": "Alegeți dacă doriți să afișați linkurile către resurse suplimentare în meniul spațiului de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,31 +283,76 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Izberi, če želiš' uses the wrong conjunction for 'whether' and informal address, while the neighbouring text uses the formal one.",
+          "suggestion": "Izberite, ali želite v meniju delovnega prostora prikazati povezave do dodatnih virov.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The linking article is missing in \"menynë hapësirës së punës\".",
+          "suggestion": "Zgjidhni nëse dëshironi të shfaqni lidhje me burime shtesë në menynë e hapësirës së punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order and case: 'у радног простора менију'.",
+          "suggestion": "Одаберите да ли желите да прикажете линкове ка додатним ресурсима у менију радног простора.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order: \"u radnog prostora meniju\".",
+          "suggestion": "Odaberite da li želite da prikažete linkove ka dodatnim resursima u meniju radnog prostora.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The sentence starts with a lowercase letter.",
+          "suggestion": "Çalışma alanı menüsünde ek kaynakların bağlantılarını görüntülemek isteyip istemediğinizi seçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

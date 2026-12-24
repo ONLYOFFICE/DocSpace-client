@@ -27,6 +27,51 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「見当たらない」 is said about a lost object, not about a missing Internet connection",
+          "suggestion": "インターネットに接続されていないようです",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'conexão com a Internet' is Brazilian; European Portuguese says 'ligação à Internet'.",
+          "suggestion": "Parece que não há ligação à Internet",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Shkruan se\" means \"it is written that\"; \"it seems\" is \"duket se\". / \"Shkruan se\" means \"it is written that\"; \"it seems\" is \"duket se\".",
+          "suggestion": "Duket se nuk ka lidhje me internetin",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -118,7 +118,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Collect\" is translated as \"keep, preserve\"; the title says ເກັບກຳ.",
+          "suggestion": "ເກັບກຳຄຳຕອບແບບຟອມທີ່ສຳເລັດແລ້ວ ແລະ ສົ່ງອອກຂໍ້ມູນເປັນໄຟລ໌ XLSX ເພື່ອວິເຄາະຢູ່ໃນສະເປສແບບຟອມ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +139,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form responses are 'antwoorden' in the interface; 'reacties' means comments or reactions.",
+          "suggestion": "Verzamel ingevulde formulierantwoorden en exporteer de gegevens naar XLSX voor analyse in de Formulierruimte",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -166,7 +184,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Export is 'නිර්යාත' here, while the interface says 'අපනයනය'.",
+          "suggestion": "සම්පූර්ණ කරන ලද පෝරම ප්‍රතිචාර රැස් කර, පෝරම අවකාශයේ විශ්ලේෂණය සඳහා දත්ත XLSX වෙත අපනයනය කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says admins can create groups (ryhmiä) instead of rooms, and uses pääkäyttäjä for admin.",
+          "suggestion": "Lisätyt järjestelmänvalvojat voivat luoda huoneita käyttäen tätä mallia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Transliterated 'թեմփլեյտ' instead of the term 'կաղապար'. / 'template' is left as an untranslated loan; the settled term is 'կաղապար'.",
+          "suggestion": "Ավելացված ադմինիստրատորները կկարողանան ստեղծել սենյակներ այս կաղապարով։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "추가된 관리자는 이 템플릿을 사용하여 방을 생성할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian, ruler\"; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ບັນດາຜູ້ດູແລລະບົບທີ່ເພີ່ມເຂົ້າມາຈະສາມາດສ້າງຫ້ອງໂດຍໃຊ້ແມ່ແບບນີ້ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Will be able to' requires the dative subject, so the sentence is ungrammatical.",
+          "suggestion": "එක් කරන ලද පරිපාලකයින්ට මෙම සැකිල්ල භාවිතයෙන් කාමර සෑදීමට හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +241,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Without the passive 'được' it reads as the administrators who added something, not those who were added.",
+          "suggestion": "Các quản trị viên được thêm sẽ có thể tạo phòng bằng mẫu này.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

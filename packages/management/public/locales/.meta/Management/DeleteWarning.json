@@ -208,7 +208,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'完全访问工作区' is a word-for-word calque that reads as 'to fully access the workspace'.",
+          "suggestion": "无法删除最后一个具有完全访问权限的工作区",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

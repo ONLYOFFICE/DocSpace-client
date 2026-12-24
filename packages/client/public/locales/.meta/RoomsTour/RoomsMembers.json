@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "インフォメーションパネルでルームのメンバーとその役割を確認できます。メンバーを管理できる場合は、ユーザーを招待し、それぞれに必要なアクセス権を選択してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for access rights is '액세스 권한', not '접근 권한'.",
+          "suggestion": "정보 패널에서 방 멤버와 역할을 확인하세요. 멤버를 관리할 수 있다면 사람들을 초대하고 각자에게 필요한 액세스 권한을 선택하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

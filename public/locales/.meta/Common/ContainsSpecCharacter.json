@@ -100,7 +100,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "The list of forbidden characters has an extra space before the colon and an extra final quote.",
+          "suggestion": "Le titre ne peut contenir aucun des caractères suivants : *+:\"<>?|/",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -166,7 +175,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Niciun din' is ungrammatical; the pronoun is 'niciunul dintre'.",
+          "suggestion": "Numele nu poate conține niciunul dintre următoarele caractere: *+:\"<>?|/",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -196,7 +214,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "A stray quotation mark is appended to the list of forbidden characters, and 'било који' after a negation should be 'ниједан'.",
+          "suggestion": "Наслов не сме да садржи ниједан од следећих знакова: *+:\"<>?|/",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -232,7 +259,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "An extra backslash is shown in the list, as if it were one of the listed characters.",
+          "suggestion": "Titulli nuk mund të përmbajë asnjë nga karakteret e mëposhtme: *+:\"<>?|/",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

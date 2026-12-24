@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The gallery is the template gallery, named '模板库' elsewhere; a bare '库' is unclear.",
+          "suggestion": "在展示所选模板和建议名称后，将模板库中的表单添加到当前表单空间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'current' is attached to the forms instead of the space.",
+          "suggestion": "Ավելացրեք ձև պատկերասրահից ձևերի ընթացիկ տարածքում՝ նախապես ցույց տալով ընտրված կաղապարը և առաջարկվող անունը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ ծավալի, ցանկալի արդյունքի և կարևոր սահմանափակումների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Προσθέστε μια φόρμα από τη συλλογή στον τρέχοντα χώρο φορμών αφού δείξετε το επιλεγμένο πρότυπο και το προτεινόμενο όνομα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το ακριβές εύρος, το επιθυμητό αποτέλεσμα και τους σημαντικούς περιορισμούς.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shtoni një formular nga galeria në hapësirën aktuale të formularëve pasi të tregoni modelin e zgjedhur dhe emrin e propozuar. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model instead of the settled term.",
+          "suggestion": "තෝරාගත් සැකිල්ල සහ යෝජිත නම පෙන්වීමෙන් පසු ගැලරියෙන් පෝරමයක් වත්මන් පෝරම අවකාශයට එක් කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත විෂය පථය, අපේක්ෂිත ප්‍රතිඵලය සහ වැදගත් සීමා මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Gallery\" is ຄັງ (store, also the first word of the Archive section); the template gallery is called ແກລໍຣີແບບຟອມ in the interface",
+          "suggestion": "ໃຫ້ເພີ່ມແບບຟອມຈາກແກລໍຣີເຂົ້າໃສ່ສະເປສແບບຟອມປັດຈຸບັນ ຫຼັງຈາກສະແດງແມ່ແບບທີ່ເລືອກໄວ້ ແລະ ຊື່ທີ່ສະເໜີ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບຂອບເຂດທີ່ແນ່ນອນ, ຜົນລັບທີ່ຕ້ອງການ ແລະ ຂໍ້ຈຳກັດສຳຄັນໃດໆ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'used to login into' uses the noun 'login' as a verb.",
+          "suggestion": "The caption for the button used to log in to the workspace with the Single Sign-On service",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Single sign-on is named three ways (tək, birdəfəlik, vahid giriş); \"birdəfəlik\" means one-time or disposable, use \"tək giriş\".",
+          "suggestion": "Tək giriş xidməti ilə iş sahəsinə daxil olmaq üçün istifadə edilən düymənin adı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,13 +88,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Kuvateksti' is a caption of a picture, and the relative clause is attached to the text instead of the button.",
+          "suggestion": "Sen painikkeen teksti, jolla kirjaudutaan työtilaan kertakirjautumispalvelun avulla",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Légende' is a caption of a picture; the text on a button is 'libellé'.",
+          "suggestion": "Libellé du bouton utilisé pour se connecter à l’espace de travail avec le service d’authentification unique (Single Sign-On)",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,7 +124,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Didascalia' is a caption under a picture, not button text, and 'accesso' takes 'allo', not 'nello'.",
+          "suggestion": "Testo del pulsante utilizzato per effettuare l’accesso allo spazio di lavoro con il servizio Single Sign-On",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,19 +157,46 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Apraksts' is a description; the field this tooltip explains is called 'paraksts' (caption).",
+          "suggestion": "Paraksts pogai, ko izmanto, lai pieteiktos darbvietā, izmantojot vienotās pierakstīšanās pakalpojumu",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with 'dienst' needs a hyphen, and one logs in 'bij', not 'in', a workspace.",
+          "suggestion": "Het bijschrift voor de knop die wordt gebruikt om u met de Single Sign-On-dienst aan te melden bij de werkruimte",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+          "suggestion": "Podpis przycisku służącego do logowania się w przestrzeni roboczej za pomocą usługi logowania jednokrotnego",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +208,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Single Sign-On' is left in English, while the settings page calls it 'logon único'. / 'Single Sign-On' is translated as 'logon único' in the rest of this section.",
+          "suggestion": "A legenda do botão usado para fazer login no espaço de trabalho com o serviço de logon único",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'cu sistem de autentificare unică' lacks the article; also a cedilla letter.",
+          "suggestion": "Eticheta butonului pentru conectarea la spațiul de lucru cu serviciul de autentificare unică (SSO)",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,7 +256,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Enkratna prijava' means a one-time login; single sign-on is 'enotna prijava'.",
+          "suggestion": "Napis za gumb za prijavo v delovni prostor s storitvijo enotne prijave",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -196,13 +295,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"Надпис\" is a Russianism, the Ukrainian word is \"напис\".",
+          "suggestion": "Напис для кнопки, яка використовується для входу до робочого простору за допомогою служби єдиного входу",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Chú thích' is an annotation; the field sets the text on the button.",
+          "suggestion": "Nhãn của nút được sử dụng để đăng nhập vào không gian làm việc bằng dịch vụ Đăng nhập một lần",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

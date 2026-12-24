@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορας.",
+          "suggestion": "Έχει πρόσβαση στα δωμάτια στα οποία προσκαλείται και στα κοινόχρηστα αρχεία, δημιουργεί και επεξεργάζεται έγγραφα εάν του έχει εκχωρηθεί αυτός ο ρόλος και βλέπει τα κοινόχρηστα αποτελέσματα των AI πρακτόρων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI agent is written 'ԱԲ գործակալ' without a hyphen, and the results clause is clumsy.",
+          "suggestion": "Հասանելիություն ունի այն սենյակներին, որտեղ իրեն հրավիրել են, և ընդհանուր ֆայլերին, ստեղծում և խմբագրում է փաստաթղթեր, եթե տրված է այդ դերը, դիտում է ԱԲ գործակալների ընդհանուր արդյունքները:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +112,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "招待されたルームと共有ファイルにアクセスし、その役割が割り当てられていれば文書を作成・編集し、AIエージェントが出した共有結果を閲覧します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {

@@ -64,7 +64,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled \"Yadda saxlayın\", not \"Saxla\".",
+          "suggestion": "Tətbiq etmək üçün aşağıdakı <strong>Yadda saxlayın</strong> düyməsini klikləyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -76,7 +85,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Proveďte aplikaci' is a calque that does not say the changes will be applied.",
+          "suggestion": "Změny použijete kliknutím na tlačítko <strong>Uložit</strong> v dolní části.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -125,6 +143,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:44.456Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing, unlike in English and in the sibling TwoFactorAuthSave.",
+          "suggestion": "Fai clic sul pulsante <strong>Salva</strong> in basso per applicare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -168,7 +194,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"guardar\" instead of \"salvar\"; this string uses the other word.",
+          "suggestion": "Clique no botão <strong>Guardar</strong> na parte inferior para aplicar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -180,7 +215,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled 'Salvează', not 'Salvare'.",
+          "suggestion": "Faceți clic pe butonul <strong>Salvează</strong> din partea de jos pentru a aplica.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -204,19 +248,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Klikni ... uveljaviš', while the settings pages address the user formally.",
+          "suggestion": "Kliknite gumb <strong>Shrani</strong> na dnu, da uveljavite spremembe.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English word order '<Save> дугме' and a purpose clause without 'бисте'.",
+          "suggestion": "Кликните на дугме <strong>Сачувај</strong> на дну да бисте применили измене.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English word order: the noun 'dugme' must precede the button name, and 'da primenite' lacks an object.",
+          "suggestion": "Kliknite na dugme <strong>Sačuvaj</strong> na dnu da biste primenili izmene.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -246,7 +317,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled \"Ruani\", not \"Ruaj\".",
+          "suggestion": "Klikoni butonin <strong>Ruani</strong> në fund për të aplikuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

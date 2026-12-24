@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says to connect the service to Docs Connect; Docs Connect is the means of connecting it.",
+          "suggestion": "Yhdistä pilvipalveluna toimiva {{organizationName}} {{editorsName}} -palvelu Docs Connectin avulla — liitä vain sen osoite yllä olevaan kenttään. Ei asennusta, ei ylläpitoa, omat avaimesi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says to connect the service to Docs Connect, while Docs Connect is the means of connecting it.",
+          "suggestion": "Pievienojiet mākonī izvietotu {{organizationName}} {{editorsName}} pakalpojumu, izmantojot Docs Connect — vienkārši ielīmējiet tā adresi augstāk. Bez instalēšanas, bez uzturēšanas, ar savām atslēgām.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -30,6 +30,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Embeddings (vector representations) are translated as 'встраивание', the word the interface uses for embedding a workspace into a site.",
+          "suggestion": "Комнату знаний можно создать, когда заработает векторизация: настройте провайдера эмбеддингов в настройках ИИ.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Embeddings provider' is translated as 'provider of investments'. / 'embeddings' is translated as 'ներդրումներ' (financial investments), a wrong sense.",
+          "suggestion": "Գիտելիքների սենյակ կարելի է ստեղծել, երբ վեկտորացումն աշխատի՝ ԱԲ կարգավորումներում կարգավորեք էմբեդինգների մատակարարը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+          "suggestion": "Кімнату знань можна створити, коли запрацює векторизація: налаштуйте постачальника вбудовування в налаштуваннях AI.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+          "suggestion": "Soba znanja može da se kreira kada vektorizacija bude radila: konfigurišite provajdera ugrađivanja u AI podešavanjima.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Provider is مزود in the rest of the interface, including the other embeddings provider strings, not موفّر.",
+          "suggestion": "يمكن إنشاء غرفة المعرفة بعد أن يعمل التحويل إلى متجهات: قم بتكوين مزود التضمينات في إعدادات الذكاء الاصطناعي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

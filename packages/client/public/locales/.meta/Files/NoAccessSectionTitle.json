@@ -27,6 +27,171 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Formal 'non ha accesso' while the interface and the sibling room message use 'non hai'.",
+          "suggestion": "Spiacenti, non hai accesso a questa sezione",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The particle '的' before '权限' is missing, which leaves the sentence ungrammatical.",
+          "suggestion": "抱歉，您没有访问此部分的权限",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product speaks as 'I' here, while the sibling NoAccessRoomTitle says 'Ne pare rău'.",
+          "suggestion": "Ne pare rău, nu aveți acces la această secțiune",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'ձեզ մուտք չկա' is ungrammatical.",
+          "suggestion": "Ցավոք, դուք մուտք չունեք այս բաժին",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Uses the formal 'Pan/Pani', while the interface and the sibling room message address the user as 'ty'.",
+          "suggestion": "Przepraszamy, nie masz dostępu do tej sekcji",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "First person singular 'I apologize' in a system message; the sibling uses 'Je nám líto'.",
+          "suggestion": "Je nám líto, ale do této sekce nemáte přístup",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"secção\" instead of \"seção\"; this string uses the other word.",
+          "suggestion": "Lamentamos, não tem acesso a esta secção.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Sorry' is dropped and the wording differs from the sibling message about the room.",
+          "suggestion": "عذرًا، ليس لديك حق الوصول إلى هذا القسم",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'currently' instead of 'sorry' and calls the section 'del' instead of 'razdelek'.",
+          "suggestion": "Žal nimate dostopa do tega razdelka",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Më vjen keq\" (I am sorry), while the paired room message says \"Na vjen keq\". / \"Më vjen keq\" (I am sorry), while the paired room message says \"Na vjen keq\".",
+          "suggestion": "Na vjen keq, ju nuk keni akses në këtë seksion",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The apology 'Sorry' is lost, unlike in the sibling message about a room.",
+          "suggestion": "කණගාටුයි, ඔබට මෙම කොටසට ප්‍රවේශය නැත",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

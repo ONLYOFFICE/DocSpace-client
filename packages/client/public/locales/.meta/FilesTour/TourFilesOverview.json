@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Télécharger' reads as download; the settled term for upload is 'téléverser'. / Upload is translated with the word used for Download.",
+          "suggestion": "Fichiers est l'endroit où créer, téléverser et organiser vos documents. Ouvrez un fichier pour y travailler dans votre navigateur, ou partagez-le lorsque quelqu'un d'autre a besoin d'y accéder.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "File è il posto in cui creare, caricare e organizzare i documenti. Apri un file per lavorarci nel browser, oppure condividilo quando qualcun altro deve accedervi.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+          "suggestion": "“文件”是您创建、上传和整理文档的地方。打开文件即可在浏览器中处理，或在他人需要访问时共享它。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Browser is mostly spelled 「ブラウザ」",
+          "suggestion": "「ファイル」は、ドキュメントを作成、アップロード、整理するための場所です。ファイルを開いてブラウザで作業したり、他の人がアクセスする必要があるときに共有したりできます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for browser is ຕົວທ່ອງເວັບ. / The settled term for browser is ຕົວທ່ອງເວັບ.",
+          "suggestion": "ໄຟລ໌ ແມ່ນບ່ອນສຳລັບສ້າງ, ອັບໂຫຼດ ແລະ ຈັດລຽງເອກະສານຂອງທ່ານ. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນຕົວທ່ອງເວັບຂອງທ່ານ, ຫຼື ແບ່ງປັນມັນເມື່ອຄົນອື່ນຕ້ອງການສິດເຂົ້າເຖິງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

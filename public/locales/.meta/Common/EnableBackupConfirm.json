@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Yedəkləmə xidmətinin aktivləşdirilməsi cüzdan balansı kifayət etdiyi müddətdə bütün super administratorlara istənilən vaxt ehtiyat nüsxə yaratmağa imkan verəcək. Davam etmək istədiyinizə əminsiniz?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'cartera' for wallet and 'habilitar' for enable instead of the settled 'monedero' and 'activar'.",
+          "suggestion": "Al activar el servicio de copia de seguridad, todos los superadministradores podrán crear copias de seguridad en cualquier momento, siempre que el saldo del monedero sea suficiente. ¿Seguro que quiere continuar?",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -142,7 +160,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' in most of the interface.",
+          "suggestion": "Activarea serviciului de copiere de rezervă va permite tuturor superadministratorilor să creeze copii de rezervă oricând, atât timp cât soldul portofelului este suficient. Sigur doriți să continuați?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "උපස්ථ සේවාව සක්‍රිය කිරීමෙන් පසුම්බියේ ශේෂය ප්‍රමාණවත් තාක් සියලුම සුපිරි පරිපාලකයින්ට ඕනෑම වේලාවක උපස්ථ සෑදීමට හැකි වේ. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +208,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"backup-it\" is left in English next to \"kopje rezervë\".",
+          "suggestion": "Aktivizimi i shërbimit të kopjeve rezervë do t'i lejojë të gjithë superadministratorët të krijojnë kopje rezervë në çdo kohë, për sa kohë që bilanci i portofolit është i mjaftueshëm. Jeni të sigurt që dëshironi të vazhdoni?",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -190,7 +235,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken word \"yöneticilernin\".",
+          "suggestion": "Yedekleme hizmetini etkinleştirmek, cüzdan bakiyesi yeterli olduğu sürece tüm süper yöneticilerin dilediği zaman yedek oluşturmasına olanak tanır. Devam etmek istediğinizden emin misiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

@@ -22,7 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The paired renewal string and the rest of the Docs Connect page speak of a 'subscription', not a 'tariff plan'.",
+          "suggestion": "Subscription will be automatically canceled <1>on {{date}}</1>",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The tariff plan is 'tilaus/tilauspaketti', not 'hinnoittelusuunnitelma'.",
+          "suggestion": "Tilauspaketti peruuntuu automaattisesti <1>{{date}}</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Tariff' is transliterated although the interface calls it ගාස්තු සැලසුම.",
+          "suggestion": "ගාස්තු සැලසුම <1>{{date}} දින</1> ස්වයංක්‍රීයව අවලංගු කරනු ලැබේ",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

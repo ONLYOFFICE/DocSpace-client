@@ -58,7 +58,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The explanation in brackets is torn away from the address it explains.",
+          "suggestion": "Odkaz pro potvrzení operace byl odeslán na adresu {{ownerEmail}} (e-mailová adresa vlastníka pracovního prostoru).",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +79,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace owner is κάτοχος elsewhere.",
+          "suggestion": "Ένας σύνδεσμος για την επιβεβαίωση της λειτουργίας έχει σταλεί στο {{ownerEmail}} (η διεύθυνση email του κατόχου).",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +112,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The address lacks the dative, and the sentence ends with a Latin full stop.",
+          "suggestion": "Գործողությունը հաստատող հղում է ուղարկվել {{ownerEmail}} հասցեին (աշխատանքային տարածքի սեփականատիրոջ էլ. փոստի հասցեն):",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -154,7 +181,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'adresa email' lacks the preposition 'de'; also cedilla letters.",
+          "suggestion": "Linkul de confirmare a operației a fost trimis către {{ownerEmail}} (adresa de e-mail a proprietarului).",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -196,7 +232,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Link za potvrdu operacije je poslat na {{ownerEmail}} (email adresa vlasnika radnog prostora).",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -214,13 +259,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'hoạt động' is activity; an operation to confirm is 'thao tác', as in other strings.",
+          "suggestion": "Một liên kết để xác nhận thao tác đã được gửi đến {{ownerEmail}} (địa chỉ email của chủ sở hữu không gian làm việc).",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sentence lacks its final full stop.",
+          "suggestion": "操作确认链接已发送至 {{ownerEmail}}（工作区所有者的电子邮件地址）。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -28,187 +28,466 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create a blank form' instead of 'Adding your first form'.",
+          "suggestion": "جارٍ إضافة أول نموذج لك",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The progress step reads as an instruction \"Create a blank form\" instead of \"Adding your first form\".",
+          "suggestion": "İlk formanız əlavə edilir",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "A progress step is translated as a command to the user, \"Create a blank form\".",
+          "suggestion": "Добавяне на първия ви формуляр",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "A progress step reads as an order to the user 'Create a blank form'.",
+          "suggestion": "Přidávání prvního formuláře",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'create a blank form' as a command, while English is a progress step 'Adding your first form'.",
+          "suggestion": "Ihr erstes Formular wird hinzugefügt",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Reads as an instruction to create a blank form, while it is a progress step 'Adding your first form'.",
+          "suggestion": "Προσθήκη της πρώτης σας φόρμας",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create a blank form' instead of the progress label 'Adding your first form'.",
+          "suggestion": "Añadiendo su primer formulario",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Still translates the old 'Create blank form' command; the step now reports adding the user's first form.",
+          "suggestion": "Lisätään ensimmäinen lomakkeesi",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says \"Create a blank form\"; the step status now reads \"Adding your first form\".",
+          "suggestion": "Ajout de votre premier formulaire",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Says \"Create a blank form\" as a command instead of the progress step \"Adding your first form\". / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ձեր առաջին ձևի ավելացում",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create a blank form', while the progress step now reads 'Adding your first form'.",
+          "suggestion": "Aggiunta del tuo primo modulo",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create a blank form'; the progress step is now 'Adding your first form'",
+          "suggestion": "最初のフォームを追加しています",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Says 'create a blank form', while the English now says 'adding your first form'.",
+          "suggestion": "첫 번째 양식 추가 중",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says \"Create a blank form\"; the progress step is now \"Adding your first form\".",
+          "suggestion": "ກຳລັງເພີ່ມແບບຟອມທຳອິດຂອງທ່ານ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Tells the user to create a blank form, but this is a progress step that says the first form is being added.",
+          "suggestion": "Jūsu pirmās veidlapas pievienošana",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "An imperative 'Create a blank form' instead of the progress step 'Adding your first form'.",
+          "suggestion": "Uw eerste formulier toevoegen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The progress step 'Adding your first form' is translated as the command 'Create a blank form'.",
+          "suggestion": "Dodawanie pierwszego formularza",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create blank form' instead of the progress step 'Adding your first form'.",
+          "suggestion": "A adicionar o seu primeiro formulário",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It says 'Create a blank form', while the English progress step is 'Adding your first form'.",
+          "suggestion": "Adicionando seu primeiro formulário",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "A progress step reads as an instruction to create a blank form, while the English says the first form is being added.",
+          "suggestion": "Se adaugă primul dvs. formular",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The progress step says 'Create a blank form' as a command, while the English is 'Adding your first form'.",
+          "suggestion": "Добавление вашей первой формы",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The progress step 'Adding your first form' still reads as the command 'create a blank form'.",
+          "suggestion": "ඔබේ පළමු පෝරමය එක් කරමින්",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create a blank form' instead of the progress step 'Adding your first form'.",
+          "suggestion": "Pridávame váš prvý formulár",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "A progress step reads as an instruction to the user, \"Create a blank form\".",
+          "suggestion": "Dodajamo vaš prvi obrazec",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Tells the user to create a blank form, but it is a progress step the system performs.",
+          "suggestion": "Po shtohet formulari juaj i parë",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Reads as a command 'Create a blank form'; the step reports that the first form is being added.",
+          "suggestion": "Додавање вашег првог обрасца",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still says 'Create a blank form' as a command instead of the progress step 'Adding your first form'.",
+          "suggestion": "Dodavanje vašeg prvog obrasca",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "A progress step is rendered as an instruction to the user, \"Create a blank form\".",
+          "suggestion": "İlk formunuz ekleniyor",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Progress step \"Adding your first form\" is still translated as the command \"Create a blank form\".",
+          "suggestion": "Додавання вашої першої форми",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Still says 'Create a blank form' instead of the progress step 'Adding your first form'.",
+          "suggestion": "Đang thêm biểu mẫu đầu tiên của bạn",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "The step still says 'Create a blank form' instead of 'Adding your first form'.",
+          "suggestion": "正在添加您的第一个表单",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

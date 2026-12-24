@@ -100,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same filter is called ֆիլտր and զտիչ within one message. / 'filter' is the settled 'զտիչ'; this string says 'ֆիլտր'.",
+          "suggestion": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր ֆայլերը դիտելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+          "suggestion": "このフィルターに一致するファイルやフォルダはありません。別のフィルターを適用するか、フィルターを解除してすべてのファイルを表示してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" and \"filter\" have other names here, the settled terms are ໄຟລ໌ and ຕົວກອງ; the two sentences run together",
+          "suggestion": "ບໍ່ມີໄຟລ໌ ຫຼື ໂຟນເດີໃດທີ່ກົງກັບຕົວກອງນີ້. ລອງໃຊ້ຕົວກອງອື່ນ ຫຼື ລຶບຕົວກອງອອກເພື່ອເບິ່ງໄຟລ໌ທັງໝົດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog', and 'danego filtra' means 'a given filter' instead of 'this filter'.",
+          "suggestion": "Brak plików i folderów pasujących do tego filtra. Wypróbuj inny lub usuń filtr, aby zobaczyć wszystkie pliki.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -160,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Filtru' as a subject lacks the definite article; the sibling strings use 'nu corespunde acestui filtru'.",
+          "suggestion": "Niciun fișier sau folder nu corespunde acestui filtru. Încercați un alt filtru sau eliminați filtrul pentru a afișa toate fișierele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -190,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', not 'фасцикла'.",
+          "suggestion": "Ниједна датотека или фолдер не одговара овом филтеру. Покушајте са другим или уклоните филтер да бисте видели све датотеке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Nijedna datoteka ili folder ne odgovara ovom filteru. Pokušajte sa drugim ili uklonite filter da biste videli sve datoteke.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -214,7 +277,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Không có tệp hay thư mục nào khớp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các tệp.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

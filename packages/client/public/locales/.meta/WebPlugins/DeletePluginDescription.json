@@ -30,6 +30,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The circumflex is missing in 'Êtes-vous'.",
+          "suggestion": "Ce module complémentaire ne sera plus disponible pour les utilisateurs de l'espace de travail. Êtes-vous sûr de vouloir continuer ?",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dana wtyczka' is used for 'this plugin'; the personal version of the message says 'Ta wtyczka'.",
+          "suggestion": "Ta wtyczka nie będzie już dostępna dla użytkowników przestrzeni roboczej. Czy na pewno chcesz kontynuować?",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal question; the twin string for personal plugins uses the formal address.",
+          "suggestion": "Kjo shtojcë nuk do të jetë më e disponueshme për përdoruesit e hapësirës së punës. Jeni të sigurt që dëshironi të vazhdoni?",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

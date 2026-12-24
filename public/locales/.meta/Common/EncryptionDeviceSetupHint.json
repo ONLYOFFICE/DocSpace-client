@@ -58,7 +58,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The infinitive 'Verschlüsselung einrichten' cannot carry the 'um ... zuzugreifen' clause in a full sentence.",
+          "suggestion": "Sie haben noch keinen Verschlüsselungsschlüssel. <0>Richten Sie die Verschlüsselung ein</0>, um auf verschlüsselte Dateien zuzugreifen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +91,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The link is part of a sentence addressed to the user, so it needs the imperative, not the infinitive.",
+          "suggestion": "Vous n'avez pas encore de clé de chiffrement. <0>Configurez le chiffrement</0> pour accéder aux fichiers chiffrés.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,7 +112,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Formal 'Non ha' and informal 'Configura' are mixed in one message; 'Non ha' also reads as third person.",
+          "suggestion": "Non hai ancora una chiave di cifratura. <0>Configura la cifratura</0> per accedere ai file cifrati.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -190,7 +217,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Još nemate ključ za šifrovanje. <0>Podesite šifrovanje</0> za pristup šifrovanim datotekama.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +244,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Bạn chưa có khoá mã hoá. <0>Thiết lập mã hoá</0> để truy cập các tệp được mã hoá.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

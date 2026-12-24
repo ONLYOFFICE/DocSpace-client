@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+          "suggestion": "Bu keçid artıq əlçatan deyil, çünki müddəti bitib.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Срокът му' does not agree with the feminine 'връзка', and 'достъпът не е достъпен' repeats itself.",
+          "suggestion": "Достъпът чрез този линк вече не е възможен, тъй като срокът му е изтекъл.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -112,7 +130,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Cauri' does not take the accusative; 'cauri šo saiti' is ungrammatical.",
+          "suggestion": "Piekļuve, izmantojot šo saiti, vairs nav pieejama, jo tās darbības laiks ir beidzies.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +151,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dostęp ... nie jest już dostępny' is a tautology.",
+          "suggestion": "Dostęp za pomocą tego linku nie jest już możliwy, ponieważ upłynął jego okres ważności.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Não está mais disponível\" and \"seu prazo\" without the article are Brazilian.",
+          "suggestion": "O acesso através deste link já não está disponível, pois o seu prazo de validade expirou.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,19 +211,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Zugotnost' is not a word, 'cykel' is misspelled, and the sentence is unreadable.",
+          "suggestion": "Dostop prek te povezave ni več mogoč, ker je njena veljavnost potekla.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is \"lidhje\" elsewhere, not \"link\", and access is \"akses\".",
+          "suggestion": "Aksesi përmes kësaj lidhjeje nuk është më i disponueshëm pasi ka skaduar kohëzgjatja e saj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'Пристап', and link is 'линк'.",
+          "suggestion": "Приступ путем овог линка више није доступан јер је истекло његово трајање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

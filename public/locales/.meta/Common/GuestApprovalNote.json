@@ -46,19 +46,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Neuter 'bude schváleno' has nothing to agree with in the sentence, and the nominative section name needs a carrier noun after 'v'.",
+          "suggestion": "Po schválení bude sdílený host přidán do vašeho seznamu hostů v sekci {{sectionName}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'gemeinsamer Gast' means a joint guest; the guest's contact was shared with the user.",
+          "suggestion": "Nach der Genehmigung wird der mit Ihnen geteilte Gast zu Ihrer Gästeliste in {{sectionName}} hinzugefügt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "κοινόχρηστος said of a person reads 'communal guest'.",
+          "suggestion": "Μόλις δοθεί έγκριση, ο επισκέπτης θα προστεθεί στη λίστα επισκεπτών σας στο {{sectionName}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -112,7 +139,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'pievienots' needs the dative 'sarakstam', and the section name has no linking word.",
+          "suggestion": "Pēc apstiprināšanas kopīgotais viesis tiks pievienots jūsu viesu sarakstam sadaļā {{sectionName}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +160,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Współdzielony gość' (co-owned guest) is a calque, and the comma after 'Po zatwierdzeniu' is wrong.",
+          "suggestion": "Po zatwierdzeniu udostępniony Ci gość zostanie dodany do Twojej listy gości w {{sectionName}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"partilhar\" instead of \"compartilhar\"; this string uses the other word.",
+          "suggestion": "Uma vez aprovado, o convidado partilhado será adicionado à sua lista de Convidados em {{sectionName}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +202,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The shared guest became 'the guest you are communicating with'; the English means the guest whose contact was shared.",
+          "suggestion": "После одобрения гость, контактом которого с вами поделились, будет добавлен в ваш список гостей в разделе {{sectionName}}.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -172,37 +235,91 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses \"i ftuari\" and \"mysafirëve\" for guest in one sentence.",
+          "suggestion": "Pasi të miratohet, mysafiri i ndarë me ju do të shtohet në listën tuaj të mysafirëve në {{sectionName}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'твоју' in a formal interface, wrongly capitalised 'Гостију', and the section name cannot be inflected after 'у'.",
+          "suggestion": "Када буде одобрен, подељени гост ће бити додат на вашу листу гостију у одељку {{sectionName}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'tvoju', while the interface is formal, and the section name in the nominative needs a carrier noun.",
+          "suggestion": "Kada bude odobren, podeljeni gost će biti dodat na vašu listu gostiju u odeljku {{sectionName}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The section is named \"Konuklar\", so \"Misafirler listenize\" points to a list that does not exist. / Names the list 'Misafirler', but the section is called 'Konuklar'.",
+          "suggestion": "Onaylandıktan sonra, paylaşılan konuk {{sectionName}} bölümündeki Konuklar listenize eklenecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra comma after the adverbial phrase \"Після схвалення\".",
+          "suggestion": "Спільного гостя після схвалення буде додано до вашого списку гостей у {{sectionName}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'khách mời dùng chung' means a guest used jointly; the guest was shared with the user.",
+          "suggestion": "Sau khi được phê duyệt, khách được chia sẻ sẽ được thêm vào danh sách Khách của bạn trong {{sectionName}}.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

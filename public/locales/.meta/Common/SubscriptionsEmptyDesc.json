@@ -24,6 +24,156 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Tariff plan' is 'Tarifplan' in the interface, not 'Tarif'.",
+          "suggestion": "Abonnements für Tarifplan und Add-ons werden hier angezeigt",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Pretplate na tarifni plan i dodatne usluge prikazaće se ovde",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+          "suggestion": "Tarife planı ve ek hizmet abonelikleri burada görünecek",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Tariff plan is 'خطة التعرفة' in the rest of the interface, not 'خطة الأسعار'.",
+          "suggestion": "ستظهر هنا اشتراكات خطة التعرفة والإضافات",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'theo bảng giá' means 'according to the price list'; the tariff plan is 'gói cước'.",
+          "suggestion": "Gói cước và các gói đăng ký tiện ích bổ sung sẽ xuất hiện tại đây",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Predplatné tarifu' has wrong case, and tariff plan is 'tarifný plán'.",
+          "suggestion": "Tu sa zobrazí predplatné tarifného plánu a doplnkov",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετα is the word for plugins, and the tariff plan is πρόγραμμα τιμολόγησης.",
+          "suggestion": "Οι συνδρομές του προγράμματος τιμολόγησης και των επεκτάσεων θα εμφανίζονται εδώ",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tariff plan is 'tarifni načrt' in the menu and in the renewal strings, not 'cenovni načrt'.",
+          "suggestion": "Naročnine na tarifni načrt in dodatke bodo prikazane tukaj",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the variant සැලැස්ම for 'plan' instead of the settled සැලසුම.",
+          "suggestion": "ගාස්තු සැලසුම සහ ඇඩෝන දායකත්ව මෙහි දිස් වනු ඇත",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Subscription\" is translated as signing up for a membership; the settled terms are ການສະໝັກໃຊ້ and ແຜນລາຄາ",
+          "suggestion": "ການສະໝັກໃຊ້ແຜນລາຄາ ແລະ ສ່ວນເສີມ ຈະປາກົດຢູ່ບ່ອນນີ້",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

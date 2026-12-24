@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Administrator is مسؤول in the rest of the interface, not مشرف.",
+          "suggestion": "يمكنك إغلاق هذه الصفحة. عند اكتمال العملية، سيتم إعلام المسؤول المعني عبر البريد الإلكتروني.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ທ່ານສາມາດປິດໜ້ານີ້ໄດ້. ເມື່ອຂະບວນການສຳເລັດ, ຜູ້ດູແລລະບົບທີ່ຮັບຜິດຊອບຈະໄດ້ຮັບການແຈ້ງເຕືອນທາງອີເມວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The Brazilian subject pronoun 'Você' is out of register; the rest of the interface omits it.",
+          "suggestion": "Pode fechar esta página. Quando o processo for concluído, o administrador responsável será notificado por e-mail.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -172,7 +199,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letter in 'ће' and a wrong spelling of 'имејл'.",
+          "suggestion": "Можете затворити ову страницу. Када се процес заврши, одговорни администратор ће бити обавештен имејлом.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

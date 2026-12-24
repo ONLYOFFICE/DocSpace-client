@@ -64,7 +64,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same toggle says 'προηγμένων ρυθμίσεων' when it shows the settings and 'ρυθμίσεων για προχωρημένους' when it hides them.",
+          "suggestion": "Απόκρυψη προηγμένων ρυθμίσεων",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {

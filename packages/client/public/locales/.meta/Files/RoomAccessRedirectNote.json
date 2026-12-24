@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the rest of the interface uses the singular.",
+          "suggestion": "ستتم إعادة توجيهك تلقائيًا إلى قسم {{sectionName}} في غضون 5 ثوانٍ.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -118,7 +127,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'In 5 seconden' means taking five seconds; the redirect happens after five seconds ('over').",
+          "suggestion": "U wordt over 5 seconden automatisch doorgestuurd naar de sectie {{sectionName}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"secção\" instead of \"seção\"; this string uses the other word.",
+          "suggestion": "Será redirecionado para a secção {{sectionName}} automaticamente em 5 segundos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,25 +193,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition ('na razdelek') and an unnatural perfective present for a future action.",
+          "suggestion": "Čez 5 sekund boste samodejno preusmerjeni v razdelek {{sectionName}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"për 5 sekonda\" means for five seconds; the redirect happens after five seconds. / \"për 5 sekonda\" means for five seconds; the redirect happens after five seconds.",
+          "suggestion": "Do të ridrejtoheni automatikisht te seksioni {{sectionName}} pas 5 sekondash.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Бићеш' while messages address the user formally, and the word order is unnatural.",
+          "suggestion": "Бићете аутоматски преусмерени у одељак {{sectionName}} за 5 секунди.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal masculine address in a system message, next to messages in the formal register.",
+          "suggestion": "Bićete automatski preusmereni u odeljak {{sectionName}} za 5 sekundi.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +265,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'trong 5 giây' means for or within 5 seconds; a delay is 'sau 5 giây'.",
+          "suggestion": "Bạn sẽ được tự động chuyển đến phần {{sectionName}} sau 5 giây.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

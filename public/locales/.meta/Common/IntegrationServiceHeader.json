@@ -76,13 +76,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verbs do not share an object ('Erstellen, bearbeiten und gemeinsam an Office-Dateien ... arbeiten'), so the sentence is broken.",
+          "suggestion": "Office-Dateien direkt in Ihrem {{serviceName}} erstellen, bearbeiten und gemeinsam verfassen",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'συν-συντάξτε' is an invented word; Greek says συντάξτε από κοινού.",
+          "suggestion": "Δημιουργήστε, επεξεργαστείτε και συντάξτε από κοινού αρχεία γραφείου απευθείας στο {{serviceName}} σας",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -112,7 +130,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'file di office' differs from the interface term 'file per ufficio', and 'Crea, modifica e collabora sui file' forces one object on verbs with different government.",
+          "suggestion": "Crea e modifica file per ufficio, anche in collaborazione, direttamente nel tuo {{serviceName}}",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -142,7 +169,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Co-auteur' is a noun used here as a verb.",
+          "suggestion": "Maak en bewerk officebestanden, alleen of samen met anderen, rechtstreeks in uw {{serviceName}}",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -172,7 +208,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The list of verbs is broken: 'Создавайте, редактируйте' needs a conjunction before the object.",
+          "suggestion": "Создавайте и редактируйте офисные файлы, работайте над ними совместно прямо в {{serviceName}}",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -226,7 +271,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The noun 'đồng tác giả' (co-author) is used as a verb, which is ungrammatical.",
+          "suggestion": "Tạo, chỉnh sửa và cùng soạn thảo các tệp văn phòng ngay trong {{serviceName}} của bạn",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

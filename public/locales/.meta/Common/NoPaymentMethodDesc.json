@@ -30,6 +30,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+          "suggestion": "Для доступа к платным услугам, пожалуйста, привяжите способ оплаты. Пользователь, который его добавит, автоматически станет плательщиком этой учетной записи.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is called moyen de paiement instead of méthode de paiement.",
+          "suggestion": "Pour accéder aux services payants, veuillez lier une méthode de paiement. La personne qui l'ajoute sera automatiquement désignée comme payeur de ce compte.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Payer role is 付款人 by the settled term, here 付款者. / The payer is '付款人' in most strings, not '付款者'.",
+          "suggestion": "如需访问付费服务，请关联一种支付方式。添加支付方式的人将自动成为该账户的付款人。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The payer role is labelled 'Plátce', here 'platitel'.",
+          "suggestion": "Chcete-li mít přístup k placeným službám, připojte platební metodu. Osoba, která ji přidá, bude automaticky přiřazena jako plátce tohoto účtu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Payer role is 'Người thanh toán', not 'Bên thanh toán'.",
+          "suggestion": "Để truy cập các dịch vụ trả phí, vui lòng liên kết phương thức thanh toán. Người thêm phương thức sẽ tự động được chỉ định là Người thanh toán cho tài khoản này.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The '-ksesi' construction is wrongly separated by a comma, and the clumsy second sentence hides who becomes the payer.",
+          "suggestion": "Jos haluat käyttää maksullisia palveluja, liitä maksutapa. Sen lisääjästä tulee automaattisesti tämän tilin maksaja.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'maksājuma veids', and 'iecelts' does not agree with 'Persona'.",
+          "suggestion": "Lai piekļūtu maksas pakalpojumiem, lūdzu, piesaistiet maksājuma veidu. Persona, kas to pievienos, automātiski tiks iecelta par šī konta maksātāju.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"llogari\" is feminine: \"i kësaj llogarie\", not \"i këtij llogarie\".",
+          "suggestion": "Për të aksesuar shërbime me pagesë, ju lutemi lidhni një mënyrë pagese. Personi që e shton automatikisht do të caktohet si Pagues i kësaj llogarie.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

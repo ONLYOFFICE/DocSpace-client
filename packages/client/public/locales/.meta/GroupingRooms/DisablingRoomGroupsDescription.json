@@ -33,6 +33,261 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Vuelva a habilitar' lacks its object, and enable is 'activar' in the interface.",
+          "suggestion": "Los grupos se guardarán, pero estarán ocultos. Vuelva a activarlos en Perfil, Gestión de archivos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The bare infinitive without an object does not work as a sentence addressed to the user.",
+          "suggestion": "Les groupes seront enregistrés mais masqués. Vous pouvez les réactiver dans Profil, Gestion des fichiers.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The infinitive 'Riabilitare' has no object, and the section is named 'Gestione dei file', capitalized.",
+          "suggestion": "I gruppi verranno salvati ma nascosti. Puoi riabilitarli in Profilo, Gestione dei file.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A room group is '组' in this dialog, not '群组' (a group of users), and '保存但隐藏' is clumsy for groups that are kept but hidden.",
+          "suggestion": "组将会保留，但会被隐藏。请在“个人资料”>“文件管理”中重新启用。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Two words are fused into a broken one ('կպահվենայց'), and the second sentence says 'restore' instead of 're-enable'.",
+          "suggestion": "Խմբերը կպահվեն, բայց կթաքցվեն։ Կրկին միացնել կարող եք «Պրոֆիլ» > «Ֆայլերի կառավարում» բաժնում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Групе ће бити сачуване, али скривене. Поново их омогућите у Профилу, Управљање датотекама.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence is broken: it loses 're-enable' and declines section names without quotes.",
+          "suggestion": "Групи буде збережено, але приховано. Увімкнути їх знову можна в розділі «Профіль» → «Керування файлами».",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object of 'omogućite' is missing, the path to the setting is unreadable, and file is datoteka. / File is datoteka, not fajl.",
+          "suggestion": "Grupe će biti sačuvane, ali skrivene. Ponovo ih omogućite u odeljku Profil, Upravljanje datotekama.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"guardar\" instead of \"salvar\", \"gerir\" instead of \"gerenciar\"; this string uses the other word.",
+          "suggestion": "Os grupos serão guardados, mas ocultos. Reative no Perfil, Gestão de Ficheiros.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'will be saved but are hidden' does not join correctly and 'أعد التمكين' has no object.",
+          "suggestion": "سيتم حفظ المجموعات ولكن سيتم إخفاؤها. يمكنك إعادة تمكينها في الملف الشخصي، إدارة الملفات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Re-enable' is lost, so the text just says to activate something, and the section is named 'Управление на файлове'.",
+          "suggestion": "Групите ще бъдат запазени, но скрити. Можете да ги активирате отново в Профил, Управление на файлове.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence is broken: an infinitive with no object and 'riadenie súborov' in the nominative, while the section is called 'Spravovanie súborov'.",
+          "suggestion": "Skupiny budú uložené, ale skryté. Znova ich môžete zapnúť v profile v časti Spravovanie súborov.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The transitive verb Επανενεργοποιήστε has no object.",
+          "suggestion": "Οι ομάδες θα αποθηκευτούν αλλά θα είναι κρυμμένες. Μπορείτε να τις ενεργοποιήσετε ξανά στο Προφίλ, Διαχείριση αρχείων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Grupes' is misspelled, and 'Atjaunot Profili' is broken and says to restore the profile instead of re-enabling the groups there.",
+          "suggestion": "Grupas tiks saglabātas, bet paslēptas. Atkārtoti iespējot tās var sadaļā Profils, Failu pārvaldība.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"do të ruhen por të fshehura\" is ungrammatical and the second verb lacks its object. / \"do të ruhen por të fshehura\" is ungrammatical and the second verb lacks its object.",
+          "suggestion": "Grupet do të ruhen, por nuk do të shfaqen. Riaktivizojini te Profili, Menaxhimi i skedarëve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The section names 'Profile, File management' are left in English although the interface shows them in Sinhala.",
+          "suggestion": "කණ්ඩායම් සුරැකෙන නමුත් සඟවනු ඇත. පැතිකඩ, ගොනු කළමනාකරණය වෙත ගොස් නැවත සක්‍රිය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"Profile\" is left in English; the page is called ໂປຣໄຟລ໌",
+          "suggestion": "ກຸ່ມຈະຖືກບັນທຶກແຕ່ຖືກເຊື່ອງໄວ້. ກະລຸນາເປີດໃຊ້ງານຄືນໃນ ໂປຣໄຟລ໌, ການຈັດການໄຟລ໌.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

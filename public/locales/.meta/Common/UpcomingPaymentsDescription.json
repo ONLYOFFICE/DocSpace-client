@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Subscription\" is translated as signing up for a membership; the settled term is ການສະໝັກໃຊ້",
+          "suggestion": "ກວດສອບການສະໝັກໃຊ້ທີ່ໃຊ້ງານຢູ່ ແລະ ການຕໍ່ອາຍຸທີ່ຈະມາເຖິງຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"Kendi\" is Turkish; Azerbaijani is \"öz\".",
+          "suggestion": "{{organizationName}} {{productName}} əsasında öz məhsuldarlıq platformanızı yaradın və komandalar, müştərilər və tərəfdaşlarla sənədlər üzərində əməkdaşlıq edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +61,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Produktivní platforma' is a platform that is productive, not a platform for productivity.",
+          "suggestion": "Vytvořte si vlastní platformu pro produktivitu založenou na {{organizationName}} {{productName}} a spolupracujte na dokumentech s týmy, klienty a partnery.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -76,7 +94,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Yhteistyöskentele' is not a Finnish verb, and 'tuottavuusplatformi' is a calque.",
+          "suggestion": "Luo oma tuottavuusalustasi {{organizationName}} {{productName}} -palvelun pohjalta ja työskentele asiakirjojen parissa yhdessä tiimien, asiakkaiden ja kumppaneiden kanssa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -106,7 +133,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The product name ends in a vowel sound in Korean, so the object particle must be '를'.",
+          "suggestion": "{{organizationName}} {{productName}}를 기반으로 자체 생산성 플랫폼을 구축하고 팀, 고객 및 파트너와 문서를 공동 작업하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,7 +154,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "The informal 'Izveido' is mixed with the formal 'kolaborējiet', and 'kolaborējiet ar dokumentiem ar komandām' is an ungrammatical calque.",
+          "suggestion": "Izveidojiet savu produktivitātes platformu, kuras pamatā ir {{organizationName}} {{productName}}, un strādājiet ar dokumentiem kopā ar komandām, klientiem un partneriem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,7 +181,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"equipa\" instead of \"equipe\"; this string uses the other word.",
+          "suggestion": "Crie a sua própria plataforma de produtividade baseada em {{organizationName}} {{productName}} e colabore em documentos com equipas, clientes e parceiros.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,13 +214,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Business 'clients' are translated as 'servers'.",
+          "suggestion": "{{organizationName}} {{productName}} මත පදනම්ව ඔබගේම ඵලදායිතා වේදිකාව සාදා, කණ්ඩායම්, සේවාලාභීන් සහ හවුල්කරුවන් සමඟ ලේඛන මත සහයෝගයෙන් කටයුතු කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'produktívnu platformu' means a platform that is productive, not a productivity platform.",
+          "suggestion": "Vytvorte si vlastnú platformu na podporu produktivity na základe {{organizationName}} {{productName}} a spolupracujte na dokumentoch s tímami, klientmi a partnermi.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -184,7 +256,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "Half of the sentence is in Latin script.",
+          "suggestion": "Направите своју продуктивну платформу засновану на {{organizationName}} {{productName}} и сарађујте на документима са тимовима, клијентима и партнерима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

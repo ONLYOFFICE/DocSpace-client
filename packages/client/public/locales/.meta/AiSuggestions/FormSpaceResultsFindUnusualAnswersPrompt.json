@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Հայտնաբերեք պատասխանները, որոնք էապես տարբերվում են ընդհանուր պատկերից, և բացատրեք, թե ինչով են դրանք առանձնանում։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ձևի, ամսաթվերի միջակայքի, պատասխանողների հատվածի և ներառվող հարցերի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Pattern' is rendered as 'образац', the interface term for a form, so it reads 'differ from the usual form'.",
+          "suggestion": "Пронађи одговоре који значајно одступају од уобичајених и објасни зашто се издвајају. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Respondent segment' is rendered as the group of recipients (αποδεκτών) instead of those who answered; also 'ρωτήστε με τη φόρμα' reads as 'ask using the form'.",
+          "suggestion": "Εντοπίστε απαντήσεις που αποκλίνουν σημαντικά από το συνηθισμένο μοτίβο και εξηγήστε γιατί ξεχωρίζουν. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τη φόρμα, το χρονικό διάστημα, την ομάδα των ερωτηθέντων και τις ερωτήσεις που θα συμπεριληφθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Identifikoni përgjigjet që largohen dukshëm nga modeli i zakonshëm dhe shpjegoni pse dallohen. Nëse ky informacion nuk është dhënë, më pyetni për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Asks to explain how the answers stand out instead of why.",
+          "suggestion": "සාමාන්‍ය රටාවෙන් සැලකිය යුතු ලෙස වෙනස් වන පිළිතුරු හඳුනාගෙන ඒවා කැපී පෙනෙන්නේ මන්ද යන්න පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, පෝරමය, දින පරාසය, ප්‍රතිචාරක කණ්ඩායම සහ ඇතුළත් කළ යුතු ප්‍රශ්න මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

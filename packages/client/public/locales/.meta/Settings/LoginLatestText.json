@@ -76,7 +76,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Data itsessään on tallennettu' is a calque in the wrong tense, and the space in 'max.180' is missing.",
+          "suggestion": "Tällä sivulla näytetään vain viimeisin toiminta. Tietoja säilytetään alla olevassa kentässä määritetyn ajan (enintään 180 päivää).",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -89,6 +98,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:46.916Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Juste l'activité' is colloquial and wrong as a sentence subject.",
+          "suggestion": "Seule l'activité la plus récente est affichée sur cette page. Les données elles-mêmes sont conservées pendant la période spécifiée dans le champ ci-dessous (180 jours maximum).",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -128,7 +145,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The input \"field\" is translated as fieldwork (outdoors)",
+          "suggestion": "ມີພຽງການເຄື່ອນໄຫວຫຼ້າສຸດທີ່ສະແດງຢູ່ໃນໜ້ານີ້. ຂໍ້ມູນຕົວມັນເອງຖືກເກັບໄວ້ໃນໄລຍະເວລາທີ່ລະບຸໄວ້ໃນຊ່ອງຂ້າງລຸ່ມນີ້ (ສູງສຸດ 180 ມື້).",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -164,7 +190,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Pe această pagină sunt afișate doar cele mai recente activități. Datele sunt stocate pe perioada specificată în câmpul de mai jos (maximum 180 de zile).",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

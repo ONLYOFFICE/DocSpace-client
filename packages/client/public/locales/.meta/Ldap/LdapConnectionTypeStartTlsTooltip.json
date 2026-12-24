@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A network port is منفذ, not بوابة, and the adjective does not agree in gender.",
+          "suggestion": "يوفر StartTLS طريقة لترقية اتصال النص العادي إلى اتصال مشفر (TLS أو SSL) بدلاً من استخدام منفذ منفصل للاتصال المشفر.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -70,19 +79,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'sen sijaa', and 'tavallinen tekstiyhteys' does not mean an unencrypted plain text connection.",
+          "suggestion": "StartTLS tarjoaa tavan päivittää salaamaton tekstimuotoinen yhteys salatuksi (TLS- tai SSL-) yhteydeksi sen sijaan, että salattua viestintää varten käytettäisiin erillistä porttia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is 'chiffré', also used by the sibling 'Communication non chiffrée', not 'crypté'. / Encrypted is rendered as crypté instead of chiffré used everywhere else.",
+          "suggestion": "StartTLS permet de transformer une connexion en texte brut en une connexion chiffrée (TLS ou SSL) au lieu d'utiliser un port distinct pour la communication chiffrée.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence is garbled and two words are used for 'encrypted'. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "StartTLS-ը հնարավորություն է տալիս պարզ տեքստային կապը վերածել կոդավորված (TLS կամ SSL) կապի՝ կոդավորված հաղորդակցության համար առանձին պորտ օգտագործելու փոխարեն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'conexão' and 'criptografada'; the locale's terms are 'ligação' (as in the heading 'Tipo de Ligação') and 'encriptada'. / The settled European Portuguese interface term is \"encriptação\" instead of \"criptografia\"; this string uses the other word.",
+          "suggestion": "O StartTLS oferece uma forma de atualizar uma ligação de texto simples para uma ligação encriptada (TLS ou SSL) em vez de utilizar uma porta separada para comunicação encriptada.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Encrypted' is rendered as සංකේතාත්මක ('symbolic').",
+          "suggestion": "සංකේතාංකිත සන්නිවේදනය සඳහා වෙනම තොටක් භාවිතා කිරීම වෙනුවට, සරල පෙළ සම්බන්ධතාවයක් සංකේතාංකිත (TLS හෝ SSL) සම්බන්ධතාවයකට උත්ශ්‍රේණි කිරීමට StartTLS ක්‍රමයක් සපයයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +226,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encrypted is 'шифрован', not 'енкриптован'.",
+          "suggestion": "StartTLS нуди начин да се обична текстуална веза надогради на шифровану (TLS или SSL) везу уместо коришћења засебног порта за шифровану комуникацију.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is šifrovanje elsewhere.",
+          "suggestion": "StartTLS nudi način da se obična tekstualna veza nadogradi na šifrovanu (TLS ili SSL) vezu umesto korišćenja zasebnog porta za šifrovanu komunikaciju.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -203,6 +275,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The protocol name StartTLS is translated, and encrypted is \"enkriptuar\" elsewhere, not \"koduar\". / The protocol name StartTLS is translated, and encrypted is \"enkriptuar\" elsewhere, not \"koduar\".",
+          "suggestion": "StartTLS ofron një mënyrë për ta kaluar një lidhje me tekst të thjeshtë në një lidhje të enkriptuar (TLS ose SSL), në vend që të përdoret një port i veçantë për komunikimin e enkriptuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

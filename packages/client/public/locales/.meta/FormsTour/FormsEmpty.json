@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'; 'questo compare in questo elenco' is also a clumsy repetition.",
+          "suggestion": "Gli spazi di questo tour erano esempi. Quando qualcuno ti invita in uno spazio, lo trovi in questo elenco. Aprilo per trovare i moduli che puoi compilare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+          "suggestion": "本导览中的空间只是示例。当有人邀请您加入某个空间时，它会出现在此列表中。打开它即可找到您可以填写的表单。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Tour\" is translated as \"viewpoint\". / \"Tour\" is translated as \"viewpoint\".",
+          "suggestion": "ສະເປສໃນການແນະນຳການນຳໃຊ້ນີ້ເປັນພຽງຕົວຢ່າງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າສະເປສ, ມັນຈະປາກົດຢູ່ໃນລາຍການນີ້. ເປີດມັນເພື່ອຊອກຫາແບບຟອມທີ່ທ່ານສາມາດຕື່ມຂໍ້ມູນໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

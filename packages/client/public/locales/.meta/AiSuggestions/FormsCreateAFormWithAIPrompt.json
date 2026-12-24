@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք ձև համապատասխան դաշտերով, պատասխանների տեսակներով, ստուգմամբ և պարտադիր կարգավորումներով, ապա ցույց տվեք առաջարկվող կառուցվածքը մինչև ստեղծելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ձևի նպատակի, թիրախային պատասխանողների, պարտադիր դաշտերի և ստուգման կանոնների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τον...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Δημιουργήστε μια φόρμα με κατάλληλα πεδία, τύπους απαντήσεων, επικύρωση και υποχρεωτικές ρυθμίσεις και δείξτε την προτεινόμενη δομή πριν τη δημιουργήσετε. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τον στόχο της φόρμας, τους αποδέκτες, τα υποχρεωτικά πεδία και τους κανόνες επικύρωσης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"tipa përgjigjeve\" needs the indefinite genitive-ablative \"përgjigjesh\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Krijoni një formular me fusha, tipa përgjigjesh, verifikim dhe cilësime të detyrueshme të përshtatshme, më pas tregoni strukturën e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për qëllimin e formularit, të anketuarit e synuar, fushat e detyrueshme dhe rregullat e verifikimit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

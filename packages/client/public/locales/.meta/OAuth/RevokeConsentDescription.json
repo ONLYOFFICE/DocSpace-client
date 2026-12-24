@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The product does not log in itself, it logs the user in: 'stop logging into {{name}}' lacks the object.",
+          "suggestion": "Once you revoke the consent to use the {{organizationName}} {{productName}} auth data in the service {{name}}, {{organizationName}} {{productName}} will automatically stop logging you in to {{name}}. Your account in {{name}} will not be deleted.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: consent is الموافقة على, not الموافقة لـ.",
+          "suggestion": "بمجرد إلغاء الموافقة على استخدام بيانات تفويض {{organizationName}} {{productName}} في الخدمة {{name}}، سيتوقف {{organizationName}} {{productName}} تلقائيًا عن تسجيل دخولك إلى {{name}}. لن يتم حذف حسابك في {{name}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "Adds \"company\" after the product name and calls the service an address (\"ünvanındakı\"), so the sentence misdescribes both.",
+          "suggestion": "{{organizationName}} {{productName}} autentifikasiya məlumatlarının {{name}} xidmətində istifadəsinə razılığı ləğv etdikdə, {{organizationName}} {{productName}} sizi avtomatik olaraq {{name}} xidmətinə daxil etməyi dayandıracaq. {{name}} xidmətindəki hesabınız silinməyəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +73,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "A stray full stop splits the sentence and the product name in two, and the word order is broken.",
+          "suggestion": "Jakmile odvoláte souhlas s použitím autorizačních údajů {{organizationName}} {{productName}} ve službě {{name}}, {{organizationName}} {{productName}} vás přestane automaticky přihlašovat do služby {{name}}. Váš účet v {{name}} nebude smazán.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The service is called an account and then a domain name (verkkotunnus).",
+          "suggestion": "Jos peruutat suostumuksen käyttää {{organizationName}} {{productName}} -todennustietoja palvelussa {{name}}, {{organizationName}} {{productName}} lakkaa automaattisesti kirjaamasta sinua palveluun {{name}}. Tiliäsi palvelussa {{name}} ei poisteta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +133,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Delete is 'eliminare' in the interface, and 'Il vostro' breaks the 'tu' form used in the sibling text.",
+          "suggestion": "Una volta revocato il consenso all'uso dei dati di autenticazione di {{organizationName}} {{productName}} nel servizio {{name}}, {{organizationName}} {{productName}} smetterà automaticamente di accedere a {{name}}. Il tuo account in {{name}} non verrà eliminato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,37 +154,91 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period of the last sentence is missing.",
+          "suggestion": "{{name}} 서비스에서 {{organizationName}} {{productName}} 인증 데이터 사용에 대한 동의를 철회하면 {{organizationName}} {{productName}}에서 자동으로 {{name}}에 로그인하는 것을 중단합니다. {{name}}의 계정은 삭제되지 않습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Reads as auth data belonging to the service {{name}}; the consent is to use the product's auth data in that service",
+          "suggestion": "ເມື່ອທ່ານຖອນການຍິນຍອມໃຫ້ໃຊ້ຂໍ້ມູນການພິສູດຢືນຢັນຂອງ {{organizationName}} {{productName}} ໃນບໍລິການ {{name}}, {{organizationName}} {{productName}} ຈະຢຸດການເຂົ້າສູ່ລະບົບ {{name}} ໂດຍອັດຕະໂນມັດ. ບັນຊີຂອງທ່ານໃນ {{name}} ຈະບໍ່ຖືກລຶບອອກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb 'pārtrauksiet' (you will stop) does not agree with the product as subject, and 'šeit: {{name}}' breaks the sentences.",
+          "suggestion": "Kad atsauksiet piekrišanu {{organizationName}} {{productName}} autorizācijas datu izmantošanai pakalpojumā {{name}}, {{organizationName}} {{productName}} automātiski pārtrauks jūs pieteikt pakalpojumā {{name}}. Jūsu konts pakalpojumā {{name}} netiks izdzēsts.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "critical",
+          "description": "The sentence is broken: the verb 'intrekt' is missing and {{name}} is cut off by commas, so it cannot be understood.",
+          "suggestion": "Zodra u de toestemming voor het gebruik van de authenticatiegegevens van {{organizationName}} {{productName}} in de dienst {{name}} intrekt, stopt {{organizationName}} {{productName}} automatisch met het aanmelden bij {{name}}. Uw account bij {{name}} wordt niet verwijderd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The brand is split ('ONLYOFFICE for DocSpace') and reversed, and a missing comma runs the service name into the product name.",
+          "suggestion": "Po wycofaniu zgody na użycie danych autoryzacji {{organizationName}} {{productName}} w usłudze {{name}}, {{organizationName}} {{productName}} automatycznie przestanie logować Cię do {{name}}. Twoje konto w {{name}} nie zostanie usunięte.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses 'login' instead of the settled 'iniciar sessão' and lacks prepositions and articles around the product name.",
+          "suggestion": "Depois de revogar o consentimento para usar os dados de autenticação do {{organizationName}} {{productName}} no serviço {{name}}, o {{organizationName}} {{productName}} deixará automaticamente de iniciar sessão em {{name}}. A sua conta em {{name}} não será eliminada.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +250,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'utilizarea datelor ... de serviciul {{name}}' is ungrammatical, and 'dvs' lacks its period.",
+          "suggestion": "Odată ce revocați consimțământul pentru utilizarea datelor de autentificare {{organizationName}} {{productName}} în serviciul {{name}}, {{organizationName}} {{productName}} va înceta automat să vă conecteze la {{name}}. Contul dvs. din {{name}} nu va fi șters.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +271,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The English word 'revoke' is left inside a broken word, 'auth data' became 'licence' and 'account' became 'calculator'.",
+          "suggestion": "{{name}} සේවාව තුළ {{organizationName}} {{productName}} සත්‍යාපන දත්ත භාවිතා කිරීමට දුන් කැමැත්ත ඔබ අවලංගු කළ පසු, {{organizationName}} {{productName}} ඔබව {{name}} වෙත පිවිසවීම ස්වයංක්‍රීයව නවත්වනු ඇත. {{name}} හි ඔබේ ගිණුම මකනු නොලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The brand name is placed before 'autorizačných údajov' in English word order, and the object of signing in is missing.",
+          "suggestion": "Po odvolaní súhlasu na používanie autorizačných údajov {{organizationName}} {{productName}} v službe {{name}} vás {{organizationName}} {{productName}} prestane automaticky prihlasovať do služby {{name}}. Váš účet v {{name}} nebude vymazaný.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +307,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says that the product itself stops signing in, instead of that it stops signing the user in.",
+          "suggestion": "Када опозовете пристанак за коришћење {{organizationName}} {{productName}} података за ауторизацију у сервису {{name}}, {{organizationName}} {{productName}} ће аутоматски престати да вас пријављује на {{name}}. Ваш налог на {{name}} неће бити обрисан.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,19 +334,46 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Відкликаєте\" is not the future form of \"відкликати\" (\"відкличете\"), the product name is reversed, and authentication is \"автентифікація\" elsewhere.",
+          "suggestion": "Після того як ви відкличете згоду на використання даних автентифікації {{organizationName}} {{productName}} у службі {{name}}, {{organizationName}} {{productName}} припинить автоматично входити до {{name}}. Ваш обліковий запис у {{name}} не буде видалено.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "The space between {{productName}} and {{organizationName}} is missing, so the names stick together, and their order is reversed against the rest of the interface.",
+          "suggestion": "Khi bạn thu hồi sự đồng ý sử dụng dữ liệu xác thực {{organizationName}} {{productName}} trong dịch vụ {{name}}, {{organizationName}} {{productName}} sẽ tự động ngừng đăng nhập bạn vào {{name}}. Tài khoản của bạn trong {{name}} sẽ không bị xóa.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "在您撤销在服务{{name}}中使用{{organizationName}} {{productName}}身份验证数据的同意后，{{organizationName}} {{productName}}将自动停止登录{{name}}。您的{{name}}账户不会被删除。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

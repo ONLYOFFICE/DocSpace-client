@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Payments are taken from credits ('pobierane'), not 'naliczane z kredytów'.",
+          "suggestion": "Wszystkie zaplanowane płatności są automatycznie pobierane z Twoich kredytów.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "In Bulgarian payments are not 'charged' ('таксуват се'); they are deducted from the credits.",
+          "suggestion": "Всички планирани плащания се удържат автоматично от вашите кредити.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Krediteistäsi' is misspelled; the plural elative of 'krediitti' is 'krediiteistä'.",
+          "suggestion": "Kaikki aikataulutetut maksut veloitetaan automaattisesti krediiteistäsi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Charged from your credits\" became \"calculated from your credits\"; charging is \"tutulmaq\" elsewhere.",
+          "suggestion": "Bütün planlaşdırılmış ödənişlər avtomatik olaraq kreditlərinizdən tutulur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

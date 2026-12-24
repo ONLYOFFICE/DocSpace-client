@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A case ending is attached with a hyphen to a variable that holds ordinary words (\"MCP serverlər-dən\").",
+          "suggestion": "AI söhbətini məlumat çıxarma, xülasələr və ağıllı təkliflər kimi əlavə imkanlarla gücləndirmək üçün administratorunuzun qurduğu {{mcpServers}} imkanlarından istifadə edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI chat is 'chat de IA' here while the settled term is 'chat con IA'.",
+          "suggestion": "Utilice los {{mcpServers}} configurados por su administrador para potenciar el chat con IA con funciones adicionales, como la extracción de datos, resúmenes y sugerencias inteligentes",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Chat is 'զրույց', here the loanword 'չատ'. / 'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Օգտագործեք ձեր ադմինիստրատորի կողմից կարգավորված {{mcpServers}}-ը՝ ԱԲ զրույցը լրացուցիչ հնարավորություններով ուժեղացնելու համար, ինչպիսիք են տվյալների դուրսբերումը, ամփոփումները և խելացի առաջարկները",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ໃຊ້ {{mcpServers}} ທີ່ຕັ້ງຄ່າໂດຍຜູ້ດູແລລະບົບຂອງທ່ານ ເພື່ອເສີມພະລັງການສົນທະນາ AI ດ້ວຍຄວາມສາມາດເພີ່ມເຕີມ ເຊັ່ນ: ການດຶງຂໍ້ມູນ, ບົດສະຫຼຸບ, ແລະ ຄຳແນະນຳອັດສະລິຍະ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +160,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is the nominative 'Serwery MCP', but 'Użyj ... skonfigurowanych' requires the genitive.",
+          "suggestion": "{{mcpServers}} skonfigurowane przez administratora wzbogacają czat AI o dodatkowe funkcje, takie jak wyodrębnianie danych, podsumowania i inteligentne sugestie",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'a alimenta chat-ul IA cu capacități' is a calque of 'to power', and 'chat-ul' with a hyphen is not standard.",
+          "suggestion": "Folosiți {{mcpServers}} configurate de administratorul dvs. pentru a oferi chatului IA capacități suplimentare, precum extragerea datelor, rezumate și sugestii inteligente",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -190,7 +244,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The specific servers set up by the admin are the object of 'kullanın' but carry no accusative ending; a construction with 'ile' avoids the suffix on the variable.",
+          "suggestion": "Yöneticiniz tarafından kurulan {{mcpServers}} ile AI sohbetini veri çıkarma, özetler ve akıllı öneriler gibi ek yeteneklerle güçlendirin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI chat is AI 对话 by the settled term, not AI 聊天. / AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+          "suggestion": "使用管理员设置的 {{mcpServers}}，为 AI 对话提供数据提取、摘要生成、智能建议等额外功能。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

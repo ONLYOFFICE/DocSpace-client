@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"admin\" is \"admin\" elsewhere, here it is \"idarəçi\".",
+          "suggestion": "Yeni ödənişli istifadəçiləri əlavə etmək mümkün deyil, çünki cari planınıza daxil edilmiş adminlərin sayı limitə çatıb.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Paid admins are 'ylläpitäjät' in billing texts, and 'maksettujen käyttäjien' means users who have been paid.",
+          "suggestion": "Uusien maksullisten käyttäjien lisääminen ei ole mahdollista, koska tilaukseesi kuuluvien ylläpitäjien määrän raja on saavutettu.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo: '유로' (euro) instead of '유료' (paid).",
+          "suggestion": "현재 사용 중인 요금제에 포함된 관리자 수가 한도에 도달했기 때문에 새로운 유료 사용자를 추가할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian, ruler\", the settled word is ຜູ້ດູແລ; the phrase about the reached limit is garbled",
+          "suggestion": "ບໍ່ສາມາດເພີ່ມຜູ້ໃຊ້ແບບຊຳລະເງິນໃໝ່ໄດ້ ເນື່ອງຈາກຮອດຂີດຈຳກັດຈຳນວນຜູ້ດູແລລະບົບທີ່ລວມຢູ່ໃນແຜນປັດຈຸບັນຂອງທ່ານແລ້ວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word for 'plan' is broken and the text says the limit is exceeded, not reached.",
+          "suggestion": "ඔබගේ වත්මන් සැලසුමට ඇතුළත් පරිපාලකයින් සංඛ්‍යාවේ සීමාවට ළඟා වී ඇති බැවින් නව ගෙවන පරිශීලකයින් එක් කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +217,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Colloquial 'админа' while the interface says 'администратора'.",
+          "suggestion": "Додавање нових плаћених корисника није могуће јер је достигнут лимит за број администратора укључених у ваш тренутни план.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +256,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is '套餐', not '费用版本'.",
+          "suggestion": "由于当前套餐的管理员数量已达上限，因此无法添加新的付费用户。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: a feature is available to someone, as in \"available to admins only\".",
+          "suggestion": "AI Arbiter is available to administrators only. Ask the Full admin to set it up.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -52,13 +61,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'KI-Arbiter' needs a hyphen.",
+          "suggestion": "KI-Arbiter ist nur für Administratoren verfügbar. Bitten Sie den Super-Administrator, ihn einzurichten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The abbreviation is AI in the interface, not ΤΝ.",
+          "suggestion": "Ο Διαιτητής AI είναι διαθέσιμος μόνο για διαχειριστές. Ζητήστε από τον υπερδιαχειριστή να τον ρυθμίσει.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Asettamaan se' means to place it; setting up a feature is 'määrittää'.",
+          "suggestion": "AI-välimies on käytettävissä vain järjestelmänvalvojille. Pyydä pääjärjestelmänvalvojaa määrittämään se.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +124,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' must be 'superamministratore'; 'amministratore dello spazio di lavoro' is a different role.",
+          "suggestion": "L'arbitro IA è disponibile solo per gli amministratori. Chiedi al superamministratore di configurarlo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' must be 'superadministrator', not 'workspace administrator', which is a different role.",
+          "suggestion": "Arbiter AI jest dostępny tylko dla administratorów. Poproś superadministratora o jego skonfigurowanie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,19 +208,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin is called 'office administrator' and arbiter 'officer' instead of the settled terms.",
+          "suggestion": "AI බේරුම්කරු පරිපාලකයන් සඳහා පමණක් ලබා ගත හැකිය. එය සකසන ලෙස සුපිරි පරිපාලකගෙන් ඉල්ලන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The Slovak nominative is 'arbiter' ('arbitr' is Czech), and admin is 'administrátor' in most of the interface.",
+          "suggestion": "AI Arbiter je dostupný len pre administrátorov. Požiadajte supersprávcu, aby ho nastavil.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The Slovenian nominative is 'arbiter'; 'arbitr' is not a word.",
+          "suggestion": "AI arbiter je na voljo samo skrbnikom. Prosite superskrbnika, da ga nastavi.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,7 +271,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+          "suggestion": "AI Hakemi yalnızca yöneticiler için kullanılabilir. Kurmak için süper yöneticiye başvurun.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

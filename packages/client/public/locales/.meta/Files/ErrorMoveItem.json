@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The case ending \"-ni\" is glued to a variable name and is wrong for most titles.",
+          "suggestion": "<2>{{title}}</2> elementini <1>{{folderName}}</1> qovluğuna köçürmə xətası",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The English 'to' is left in and the accusative is put on the folder instead of the item.",
+          "suggestion": "Չհաջողվեց <2>{{title}}</2>-ը տեղափոխել <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Error\" is rendered with a nonsensical phrase \"defective result\". / \"Error\" is rendered with a nonsensical phrase \"defective result\".",
+          "suggestion": "ເກີດຂໍ້ຜິດພາດໃນການຍ້າຍ <2>{{title}}</2> ໄປຍັງ <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'la deplasare a' is ungrammatical; the noun needs the article: 'la deplasarea'.",
+          "suggestion": "Eroare la deplasarea <2>{{title}}</2> în <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The sentence is garbled and says the item 'was moved again' with a broken ending instead of reporting a moving error.",
+          "suggestion": "<2>{{title}}</2> <1>{{folderName}}</1> වෙත ගෙන යාමේදී දෝෂයකි",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -203,6 +248,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Moving files is \"zhvendos\" in dialogs and notifications, not \"lëviz\".",
+          "suggestion": "Gabim gjatë zhvendosjes së <2>{{title}}</2> në <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

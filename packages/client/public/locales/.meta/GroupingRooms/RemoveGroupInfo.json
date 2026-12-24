@@ -22,11 +22,215 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before 'group'; the section is also named 'All rooms' in the interface, not 'All Rooms'.",
+          "suggestion": "The rooms included in the group will be displayed in the <strong>All rooms</strong> section.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms is translated as 'habitaciones' (hotel rooms) instead of 'salas', and the section name All Rooms is left in English.",
+          "suggestion": "Las salas incluidas en el grupo se mostrarán en la sección <strong>Todas las salas</strong>.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The section is named 'Toate sălile' in the interface, so 'Toate camerele' points to a name that does not exist.",
+          "suggestion": "Sălile incluse în grup vor fi afișate în secțiunea <strong>Toate sălile</strong>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 「ルーム」 everywhere else, not 「部屋」",
+          "suggestion": "グループに含まれるルームは、<strong>すべてのルーム</strong>セクションに表示されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The section name is left in English; it is 'Све собе' in the interface, and section is 'одељак'.",
+          "suggestion": "Собе укључене у групу биће приказане у одељку <strong>Све собе</strong>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Sobovi and Svi sobi are not Serbian words for rooms, and section is odeljak elsewhere.",
+          "suggestion": "Sobe uključene u grupu biće prikazane u odeljku <strong>Sve sobe</strong>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Pokoj' instead of 'místnost', with the non-existent form 'Pokojí' and a wrong section name.",
+          "suggestion": "Místnosti zahrnuté ve skupině budou zobrazeny v sekci <strong>Všechny místnosti</strong>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"secção\" instead of \"seção\"; this string uses the other word.",
+          "suggestion": "As salas incluídas no grupo serão exibidas na secção <strong>Todas as Salas</strong>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms are called 'izby' (bedrooms) instead of 'miestnosti', and the section is named 'Všetky miestnosti'. / Room is 'miestnosť'; the section is called 'Všetky miestnosti', not 'Všetky izby'.",
+          "suggestion": "Miestnosti zahrnuté v skupine sa zobrazia v sekcii <strong>Všetky miestnosti</strong>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The section name All Rooms is left in English, while the section is called Όλα τα δωμάτια.",
+          "suggestion": "Τα δωμάτια που περιλαμβάνονται στην ομάδα θα εμφανίζονται στην ενότητα <strong>Όλα τα δωμάτια</strong>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Soby' is not Slovenian; it should be 'Sobe'.",
+          "suggestion": "Sobe, vključene v skupino, bodo prikazane v razdelku <strong>Vse sobe</strong>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'näetään' (are seen) is the wrong verb; the rooms are displayed, as in the sibling string for spaces.",
+          "suggestion": "Ryhmään kuuluvat huoneet näytetään <strong>Kaikki huoneet</strong> -osiossa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'telpa', not 'istaba', and 'Nogrupējošie' does not say that the rooms are included in the group.",
+          "suggestion": "Grupā iekļautās telpas tiks rādītas sadaļā <strong>Visas telpas</strong>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The section name is left in English and stray backticks around the tag are shown to the user.",
+          "suggestion": "කණ්ඩායමෙහි ඇතුළත් කාමර <strong>සියලු කාමර</strong> කොටසේ ප්‍රදර්ශනය කරනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

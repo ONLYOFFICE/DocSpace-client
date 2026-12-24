@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "All the other AI suggestions call this output 'report', only this pair says 'rapporto'.",
+          "suggestion": "Crea un report dal modulo allegato: che cosa raccoglie, che cosa dicono le risposte e quali conclusioni ne derivano. Mostra la struttura proposta prima di salvare qualsiasi cosa. Se queste informazioni non sono disponibili, chiedimi il pubblico di riferimento e la lunghezza preferita.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'附加的表单' reads as 'an additional form'; the source means the form attached to the chat.",
+          "suggestion": "请根据所附表单生成一份报告：它收集了什么、答案说明了什么，以及由此得出的结论。在保存任何内容之前，请先展示拟定的结构。如果未提供这些信息，请询问我目标读者和期望的篇幅。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք հաշվետվություն կցված ձևից՝ ինչ է այն հավաքում, ինչ են ասում պատասխանները և ինչ եզրակացություններ են բխում։ Որևէ բան պահպանելուց առաջ ցույց տվեք առաջարկվող կառուցվածքը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ լսարանի և նախընտրելի ծավալի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Звіт за формою\" reads as a report drawn up in a prescribed form, not a report based on the attached form.",
+          "suggestion": "Створіть звіт на основі прикріпленої форми: що вона збирає, про що говорять відповіді та які висновки з цього випливають. Перш ніж щось зберігати, покажіть запропоновану структуру. Якщо ця інформація не вказана, запитайте мене про аудиторію та бажаний обсяг.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling prompts call the document 'report'; here it is 'zpráva', which also means a message.",
+          "suggestion": "Vytvořte z přiloženého formuláře report: co formulář shromažďuje, co odpovědi říkají a jaké závěry z nich plynou. Před uložením čehokoli ukažte navrhovanou strukturu. Pokud tyto údaje nejsou k dispozici, zeptejte se mě na cílové publikum a preferovaný rozsah.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Comprimento\" is physical length; the length of a text is \"extensão\", as in all sibling prompts.",
+          "suggestion": "Crie um relatório a partir do formulário anexado: o que recolhe, o que dizem as respostas e as conclusões que daí resultam. Mostre a estrutura proposta antes de guardar seja o que for. Se esta informação não for fornecida, pergunte-me qual é o público e a extensão preferida.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një raport nga formulari i bashkëngjitur: çfarë mbledh, çfarë tregojnë përgjigjet dhe cilat përfundime dalin prej tyre. Tregoni strukturën e propozuar përpara se të ruani ndonjë gjë. Nëse ky informacion nuk është dhënë, më pyetni për audiencën dhe gjatësinë e preferuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

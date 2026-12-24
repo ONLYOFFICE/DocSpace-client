@@ -160,7 +160,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Žiadosť o odstránenie bola úspešne odoslaná na e-mailovú adresu vlastníka <1>{{email}}</1>",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,7 +199,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The address is wedged after the already inflected 'adresine', and 'sahibinin' has no possessor. / The address is wedged after the already inflected 'adresine', and 'sahibinin' has no possessor.",
+          "suggestion": "Silme isteği, sahibin <1>{{email}}</1> e-posta adresine başarıyla gönderildi",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

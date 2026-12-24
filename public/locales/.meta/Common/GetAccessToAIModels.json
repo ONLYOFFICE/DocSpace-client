@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+          "suggestion": "Αποκτήστε πρόσβαση σε ένα ευρύ φάσμα μοντέλων AI, αναζήτηση στο Web και εργαλεία βάσης γνώσης μέσω των ενσωματώσεων OpenRouter και Exa.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Tietokantatyökaluja' means database tools; knowledge base is 'tietämyskanta'.",
+          "suggestion": "Saat käyttöösi laajan valikoiman AI-malleja, verkkohaun ja tietämyskantatyökaluja OpenRouter- ja Exa-integraatioiden kautta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 지식 기반, not 지식 베이스. / Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+          "suggestion": "OpenRouter 및 Exa 통합을 통해 다양한 AI 모델, 웹 검색, 지식 기반 도구에 액세스하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "An AI model has another name here; the settled term is ໂມເດລ",
+          "suggestion": "ຮັບການເຂົ້າເຖິງໂມເດລ AI ທີ່ຫຼາກຫຼາຍ, ການຄົ້ນຫາເວັບ, ແລະເຄື່ອງມືຖານຄວາມຮູ້ຜ່ານການເຊື່ອມໂຍງ OpenRouter ແລະ Exa.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -166,7 +202,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A knowledge base is \"zbirka znanja\" in the AI Chat section, not \"baza znanja\". / Knowledge base is 'zbirka znanja' in the interface, here 'baza znanja'.",
+          "suggestion": "Pridobite dostop do širokega nabora modelov AI, iskanja po spletu in orodij zbirke znanja prek integracij OpenRouter in Exa.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,7 +223,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Веб' is capitalised in mid-sentence, and 'кроз' for 'through' is a calque.",
+          "suggestion": "Добијте приступ широком спектру АИ модела, веб-претрази и алатима базе знања путем OpenRouter и Exa интеграција.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

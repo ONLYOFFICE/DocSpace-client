@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface spells the term 'plugin', not 'plug-in'.",
+          "suggestion": "Crie um plugin que conecte este espaço de trabalho a um serviço externo. Pergunte-me qual é o serviço e o que o plugin deve fazer com ele e, em seguida, crie o plugin.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք փլագին, որն այս աշխատանքային տարածքը միացնում է արտաքին ծառայության։ Հարցրեք ինձ, թե որ ծառայությունն է դա և ինչ պետք է փլագինն անի դրա հետ, ապա կառուցեք փլագինը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"plugin\" instead of \"plug-in\"; this string uses the other word.",
+          "suggestion": "Crie um plugin que ligue este espaço de trabalho a um serviço externo. Pergunte-me de que serviço se trata e o que o plugin deve fazer com ele e, em seguida, crie o plugin.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një shtojcë që e lidh këtë hapësirë pune me një shërbim të jashtëm. Më pyetni se cili është shërbimi dhe çfarë duhet të bëjë shtojca me të, pastaj ndërtoni shtojcën.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,7 +22,136 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "British spelling \"synthesises\"; the sibling string has \"Synthesizes\" and the product uses American English.",
+          "suggestion": "Multiple AI experts answer your question in parallel; an arbiter synthesizes their answers into a single weighted reply.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+          "suggestion": "Birden fazla AI uzmanı sorunuza paralel olarak yanıt verir; hakem, yanıtlarını tek bir ağırlıklı yanıtta sentezler.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI. / 'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI.",
+          "suggestion": "يجيب عدة خبراء ذكاء اصطناعي على سؤالك بالتوازي؛ ويقوم المحكّم بتوليف إجاباتهم في رد واحد موزون.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The Slovak nominative is 'arbiter'; 'arbitr' is Czech.",
+          "suggestion": "Viac AI expertov odpovedá na vašu otázku paralelne; arbiter syntetizuje ich odpovede do jedinej váženej odpovede.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The abbreviation is AI in the interface, not ΤΝ.",
+          "suggestion": "Πολλοί ειδικοί AI απαντούν στην ερώτησή σας παράλληλα· ένας διαιτητής συνθέτει τις απαντήσεις τους σε μία σταθμισμένη απάντηση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The Slovenian nominative is 'arbiter' (genitive 'arbitra'); 'arbitr' is not a word.",
+          "suggestion": "Več AI strokovnjakov vzporedno odgovori na vaše vprašanje; arbiter združi njihove odgovore v en tehtani odgovor.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The clitic must agree with the singular \"pyetjes\": \"i përgjigjen\", not \"u përgjigjen\".",
+          "suggestion": "Disa ekspertë të IA i përgjigjen pyetjes suaj paralelisht; një arbitër sintetizon përgjigjet e tyre në një përgjigje të vetme të peshuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Arbiter is translated as 'officer' and 'weighted' is garbled.",
+          "suggestion": "AI විශේෂඥයන් කිහිප දෙනෙකු ඔබේ ප්‍රශ්නයට සමාන්තරව පිළිතුරු දෙයි; බේරුම්කරු ඔවුන්ගේ පිළිතුරු බරිත තනි පිළිතුරකට සංශ්ලේෂණය කරයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Single\" is attached to the weight, so it reads as \"an answer with a single weight\"",
+          "suggestion": "ຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນຕອບຄຳຖາມຂອງທ່ານພ້ອມກັນ; ຜູ້ຕັດສິນສັງລວມຄຳຕອບຂອງພວກເຂົາເຂົ້າເປັນຄຳຕອບດຽວທີ່ຖ່ວງນ້ຳໜັກແລ້ວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

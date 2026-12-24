@@ -34,25 +34,61 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Dəyişdirilmiş cədvəl\" means \"changed schedule\" instead of \"a change is scheduled\".",
+          "suggestion": "Dəyişiklik planlaşdırılıb: Abunəliyin ləğvi, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Промяна на графика\" means \"change of the schedule\"; the message says that a change is scheduled.",
+          "suggestion": "Планирана промяна: Отмяна на абонамента, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Změna plánu' means a change of plan, not a scheduled change; sibling strings say 'Naplánovaná změna'.",
+          "suggestion": "Naplánovaná změna: Zrušení předplatného, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'changed schedule' instead of 'scheduled change'; the sibling string says 'Geplante Änderung'.",
+          "suggestion": "Geplante Änderung: Kündigung des Abonnements, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,13 +106,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Muutettu aikataulutettu' (changed scheduled) is broken; the sibling strings say 'Muutos ajoitettu'.",
+          "suggestion": "Muutos ajoitettu: Tilauksen peruutus, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling strings all say \"Changement planifié\", and \"Annulation d'abonnement\" lacks the article for the user's own subscription.",
+          "suggestion": "Changement planifié : Annulation de l'abonnement, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,7 +142,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Cancelling a subscription is 'annullare' everywhere else; 'cancellazione' means erasure.",
+          "suggestion": "Annullamento programmato dell'abbonamento: {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,25 +169,61 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Subscription\" is translated as signing up for a membership and \"change scheduled\" is turned into \"schedule change\"",
+          "suggestion": "ກຳນົດການປ່ຽນແປງແລ້ວ: ການຍົກເລີກການສະໝັກໃຊ້, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Mainīgota grafiks' and 'Abonamenta' are broken words.",
+          "suggestion": "Ieplānotas izmaiņas: abonementa atcelšana, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Wijziging van gepland' is ungrammatical and 'Abonnement opzegging' is a broken compound.",
+          "suggestion": "Wijziging gepland: Abonnementsopzegging, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Zmiana harmonogramu' means a change of the schedule, while the text says that a change is scheduled; siblings use 'Zaplanowana zmiana'.",
+          "suggestion": "Zaplanowana zmiana: Anulowanie subskrypcji, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,7 +235,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "All the other 'Change scheduled' strings say 'Alteração agendada' with a lowercase word after the colon.",
+          "suggestion": "Alteração agendada: cancelamento de assinatura, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,13 +268,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Zmena plánu' means 'change of plan', not 'change scheduled'.",
+          "suggestion": "Naplánovaná zmena: Zrušenie predplatného, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Zamenjana zakajanje\" is meaningless, and \"Prekliči naročnino\" reads as a command instead of the scheduled cancellation.",
+          "suggestion": "Načrtovana sprememba: preklic naročnine, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -196,19 +322,46 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Зміна заплановано\" breaks agreement; sibling strings say \"Заплановано зміну\".",
+          "suggestion": "Заплановано зміну: скасування підписки, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Thay đổi lịch trình' means 'change the schedule'; the text says a change has been scheduled, as in TariffUserAdjustmentScheduled.",
+          "suggestion": "Thay đổi đã lên lịch: Hủy gói đăng ký, {{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'更改计划' reads as 'change the plan', while the text says that a change has been scheduled; sibling strings use '已安排更改'.",
+          "suggestion": "已安排更改：订阅取消，{{fromSize}} → {{toSize}}",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

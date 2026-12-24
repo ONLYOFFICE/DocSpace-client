@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'թղթապանակ', here it is 'պանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Ստեղծեք և կառավարեք մետատվյալների կաղապարներ՝ տիպավորված դաշտերի (Տեքստ, Թիվ, Ամսաթիվ, Միակ և Բազմակի ընտրություն) անվանված հավաքածուներ, որոնք նշանակվում են ֆայլերին, թղթապանակներին և սենյակներին։ Դաշտերի արժեքներն ապահովում են ցուցակների զտումը, համընդհանուր որոնումը և ԱԲ-ի միջոցով ինքնալրացումը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'türlü alan' means 'various fields'; typed fields are fields that have a type. / 'türlü alan' means 'various fields'; typed fields are fields that have a type.",
+          "suggestion": "Meta veri şablonları oluşturun ve yönetin — dosyalara, klasörlere ve odalara atanan, belirli türde alanlardan (Metin, Sayı, Tarih, Tekli ve Çoklu seçim) oluşan adlandırılmış kümeler. Alan değerleri liste filtrelemeyi, genel aramayı ve AI ile otomatik doldurmayı destekler.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"modelo\" instead of \"template\"; this string uses the other word.",
+          "suggestion": "Crie e faça a gestão de modelos de metadados — conjuntos nomeados de campos com tipo (Texto, Número, Data, Seleção única e Seleção múltipla) atribuídos a ficheiros, pastas e salas. Os valores dos campos permitem a filtragem de listas, a pesquisa global e o preenchimento automático com IA.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+          "suggestion": "أنشئ قوالب البيانات الوصفية وأدِرها — وهي مجموعات مسماة من الحقول ذات الأنواع المحددة (نص، رقم، التاريخ، اختيار واحد واختيار متعدد) تُعيَّن للملفات والمجلدات والغرف. تُستخدم قيم الحقول في تصفية القوائم والبحث الشامل والتعبئة التلقائية باستخدام الذكاء الاصطناعي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

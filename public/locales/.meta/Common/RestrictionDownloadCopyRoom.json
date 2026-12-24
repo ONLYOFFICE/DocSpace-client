@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the interface uses the singular.",
+          "suggestion": "لا يمكنك تعطيل قيود التنزيل والنسخ لأن هذا الإعداد مفروض على مستوى الغرفة لجميع الملفات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Məlumatların endirilməsi və kopyalanması məhdudiyyətini deaktiv etmək olmaz, çünki bu parametr bütün fayllar üçün otaq səviyyəsində tətbiq edilir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The English word '(room)' is left in the text.",
+          "suggestion": "데이터 다운로드 및 복사 제한을 해제할 수 없습니다. 이 설정은 모든 파일에 대해 방 수준에서 적용되기 때문입니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Invisible characters split words, and in \"file\" one separates a mark from its letter",
+          "suggestion": "ທ່ານບໍ່ສາມາດປິດການຈຳກັດການດາວໂຫຼດ ແລະ ການສຳເນົາຂໍ້ມູນ ເນື່ອງຈາກການຕັ້ງຄ່ານີ້ຖືກບັງຄັບໃຊ້ໃນລະດັບຫ້ອງສຳລັບໄຟລ໌ທັງໝົດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -119,6 +155,14 @@
           "suggestion": "Jūs nevarat atspējot ierobežojumu datu lejupielādei un kopēšanai, jo šis iestatījums tiek noteikts telpas līmenī visiem failiem. (or: ...jo šis iestatījums ir spēkā telpas līmenī visiem failiem.)",
           "checked_at": "2026-04-13T09:08:57.486Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Tiek ievadīts' means the setting is typed in; it is enforced at the room level.",
+          "suggestion": "Jūs nevarat atspējot datu lejupielādes un kopēšanas ierobežojumu, jo šis iestatījums ir noteikts telpas līmenī visiem failiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -138,25 +182,61 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Arquivos\" and \"configuração\" are Brazilian, \"no nível da sala\" is a calque, and the settled word for \"download\" is \"transferência\". / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "Não é possível desativar a restrição de transferência e cópia de dados, pois esta definição é aplicada ao nível da sala a todos os ficheiros.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The dominant pair in the interface is 'ativar/desativar', not 'desabilitar'.",
+          "suggestion": "Não é possível desativar a restrição de download e cópia de dados porque essa configuração é aplicada no nível da sala para todos os arquivos.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'la nivelul de sală' is wrong; the genitive is needed.",
+          "suggestion": "Nu puteți dezactiva restricția privind descărcarea și copierea datelor deoarece această setare este aplicată la nivelul sălii pentru toate fișierele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Download is 'скачивание' in the interface; 'загрузка' means upload.",
+          "suggestion": "Вы не можете отключить ограничение на скачивание и копирование данных, поскольку эта настройка применяется на уровне комнаты для всех файлов.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -174,7 +254,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Prisiljena' means that the setting itself is forced to do something; an enforced setting is 'uveljavljena'.",
+          "suggestion": "Omejitve prenosa in kopiranja podatkov ni mogoče onemogočiti, ker je ta nastavitev uveljavljena na ravni sobe za vse datoteke.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -200,6 +289,14 @@
           "suggestion": "Change 'за sve фајлове' to 'за све фајлове'",
           "checked_at": "2026-04-13T09:10:27.430Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'не можеш' in a formal interface, 'намећено' is misspelled, and file is 'датотека'.",
+          "suggestion": "Не можете онемогућити ограничење преузимања и копирања података јер је ово подешавање наметнуто на нивоу собе за све датотеке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -207,7 +304,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Ne možeš' in a formal interface; files are also 'datoteke'. / File is datoteka, not fajl.",
+          "suggestion": "Ne možete onemogućiti ograničenje na preuzimanje i kopiranje podataka jer je ovo podešavanje nametnuto na nivou sobe za sve datoteke.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -219,7 +325,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disabling a feature is \"вимкнути\" everywhere else.",
+          "suggestion": "Ви не можете вимкнути обмеження на завантаження та копіювання даних, оскільки це налаштування застосовується на рівні кімнати для всіх файлів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

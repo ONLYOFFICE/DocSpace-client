@@ -106,7 +106,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An encryption key is ຄີ or ກະແຈ here; the settled term is ກຸນແຈ",
+          "suggestion": "ກຸນແຈຂອງທ່ານຈະຢູ່ໃນສະຖານະປົດລັອກໃນອຸປະກອນນີ້ເປັນເວລາ 30 ວັນ. ຢ່າໃຊ້ຕົວເລືອກນີ້ໃນຄອມພິວເຕີທີ່ໃຊ້ຮ່ວມກັນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,7 +163,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Device is not named with the settled term.",
+          "suggestion": "ඔබගේ යතුර දින 30ක් මෙම උපාංගයේ අගුළු හැර පවතී. හවුල් පරිගණකයක මෙම විකල්පය භාවිත නොකරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +208,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive is missing: 'anahtarınız ... kilidi açık kalır' has two competing subjects.",
+          "suggestion": "Anahtarınızın kilidi bu cihazda 30 gün boyunca açık kalır. Bu seçeneği paylaşılan bir bilgisayarda kullanmayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

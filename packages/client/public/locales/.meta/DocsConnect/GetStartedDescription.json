@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Совместные и совместимые' is an awkward calque: editors are not 'совместные', they support collaboration.",
+          "suggestion": "Встраивайте облачные редакторы документов, таблиц, презентаций и PDF — с поддержкой совместной работы, совместимые с MS Office и с вашими собственными ключами. Устанавливать сервер не нужно.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "PDF is written in Latin script elsewhere, MS Office is a product name, and file is 'датотека'.",
+          "suggestion": "Уградите уређиваче докумената, табела, презентација и PDF датотека хостоване у облаку — колаборативне и компатибилне са MS Office пакетом, са сопственим кључевима. Без потребе за инсталацијом сервера.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Edytory współpracujące' means that the editors cooperate; collaborative editing is meant.",
+          "suggestion": "Osadź hostowane w chmurze edytory dokumentów, arkuszy kalkulacyjnych, prezentacji i plików PDF — z funkcją współpracy, zgodne z MS Office i z własnymi kluczami. Bez konieczności instalowania serwera.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'İşbirlikçi' means a collaborator (traitor), not software made for collaborative work.",
+          "suggestion": "Bulutta barındırılan Belge, E-Tablo, Sunum ve PDF düzenleyicilerini gömün — ortak çalışmaya uygun, MS Office uyumlu ve kendi anahtarlarınızla. Kurulacak sunucu yok.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The adjectives describe the object επεξεργαστές and must be in the accusative, and the last sentence is a calque.",
+          "suggestion": "Ενσωματώστε επεξεργαστές εγγράφων, υπολογιστικών φύλλων, παρουσιάσεων και PDF που φιλοξενούνται στο cloud — συνεργατικούς και συμβατούς με το MS Office, με τα δικά σας κλειδιά. Δεν απαιτείται εγκατάσταση διακομιστή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"të pritur në cloud\" means expected in the cloud, not hosted.",
+          "suggestion": "Integroni redaktues dokumentesh, fletëllogaritësesh, prezantimesh dhe PDF të strehuar në cloud — bashkëpunues dhe të përputhshëm me MS Office, me çelësat tuaj. Pa server për instalim.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Spreadsheet' is translated as 'leaflets' instead of the settled පැතුරුම්පත්.",
+          "suggestion": "ක්ලවුඩ්-සත්කාරක ලේඛන, පැතුරුම්පත්, ඉදිරිපත් කිරීම් සහ PDF සංස්කාරක කාවද්දන්න — සහයෝගී සහ MS Office-අනුකූල, ඔබේම යතුරු සමඟ. ස්ථාපනය කිරීමට සේවාදායකයක් අවශ්‍ය නොවේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

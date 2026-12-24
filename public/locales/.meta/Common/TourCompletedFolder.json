@@ -34,43 +34,106 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Təqdimat\" means presentation, not submission, and the AI Chat button name is left in English.",
+          "suggestion": "Hər bir tamamlanmış fayl bir nömrə, göndərənin adı və göndərilmə tarixi ilə adlandırılır. Göndərişlər haqqında suallar vermək və ya xülasələr almaq üçün AI söhbəti düyməsindən istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Submissions are paraphrased as 'подадения материал'; elsewhere they are 'подавания'.",
+          "suggestion": "Името на всеки завършен файл включва номер, име на подателя и дата на подаване. Използвайте бутона ИИ Чат, за да задавате въпроси или да получавате резюмета относно подаванията.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Shrnutí o odeslání' is a summary about the act of sending; the summaries are about the submitted forms.",
+          "suggestion": "Název každého dokončeného souboru obsahuje číslo, jméno odesílatele a datum odeslání. Pomocí tlačítka AI Chat můžete klást otázky nebo získat shrnutí odeslaných formulářů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'KI Chat Button' needs hyphens, and buttons are 'Schaltfläche' in the interface.",
+          "suggestion": "Jede abgeschlossene Datei ist mit einer Nummer, dem Namen des Einreichenden und dem Einreichungsdatum benannt. Nutzen Sie die Schaltfläche „KI-Chat“, um Fragen zu stellen oder Zusammenfassungen zu Einreichungen zu erhalten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The button name is broken off: 'Συνομιλία με' ('Chat with') without AI, so the sentence makes no sense.",
+          "suggestion": "Κάθε ολοκληρωμένο αρχείο ονομάζεται με έναν αριθμό, το όνομα του υποβάλλοντος και την ημερομηνία υποβολής. Χρησιμοποιήστε το κουμπί «Συνομιλία AI» για να κάνετε ερωτήσεις ή να λάβετε συνόψεις σχετικά με τις υποβολές.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Names the button 'Chat IA', a third variant of 'Chat con IA', and has 'o obtener' instead of 'u obtener'.",
+          "suggestion": "Cada archivo completado tiene un nombre que incluye un número, el nombre del remitente y la fecha de envío. Utilice el botón Chat con IA para hacer preguntas u obtener resúmenes sobre los envíos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The tour names the button 'AI Chat', but the button is labelled 'AI-keskustelu'.",
+          "suggestion": "Jokainen valmis tiedosto on nimetty numerolla, lähettäjän nimellä ja lähetyspäivämäärällä. Käytä AI-keskustelu-painiketta kysyäksesi kysymyksiä tai saadaksesi yhteenvetoja lähetyksistä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +145,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "the button is 'ԱԲ-զրույց'.",
+          "suggestion": "Յուրաքանչյուր լրացված ֆայլի անվանումը բաղկացած է համարից, ներկայացնողի անունից և ներկայացման ամսաթվից: Օգտագործեք «ԱԲ զրույց» կոճակը հարցեր տալու կամ ներկայացումների ամփոփումներ ստանալու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The infinitive 'Utilizzare' breaks the direct address used in the sibling tour steps, and the person who submits a form is not a 'mittente' of a letter.",
+          "suggestion": "Ogni modulo compilato è denominato con un numero, il nome di chi lo ha inviato e la data di invio. Utilizza il pulsante Chat IA per porre domande o ottenere riepiloghi sui moduli inviati.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,115 +181,286 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The button name 'AI Chat' is left in English although the button is labelled AI 채팅. / The button is labelled 'AI 채팅', the text calls it 'AI Chat'.",
+          "suggestion": "완료된 파일은 번호, 제출자 이름, 그리고 제출 날짜로 이름이 지정됩니다. 제출물에 대한 질문을 하거나 요약을 얻으려면 AI 채팅 버튼을 사용하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The button is quoted in English, while its label in the interface is ການສົນທະນາດ້ວຍ AI.",
+          "suggestion": "ແຕ່ລະໄຟລ໌ທີ່ສຳເລັດແລ້ວຈະຖືກຕັ້ງຊື່ດ້ວຍເລກ, ຊື່ຂອງຜູ້ສົ່ງ ແລະ ວັນທີທີ່ສົ່ງ. ໃຊ້ປຸ່ມ \"ການສົນທະນາດ້ວຍ AI\" ເພື່ອຖາມຄຳຖາມ ຫຼື ຮັບບົດສະຫຼຸບກ່ຽວກັບການສົ່ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'MI Čat pogu' lacks the ending; the button is 'MI čats'.",
+          "suggestion": "Katra aizpildītā faila nosaukumā ir numurs, iesniedzēja vārds un iesniegšanas datums. Izmantojiet pogu MI čats, lai uzdotu jautājumus vai saņemtu kopsavilkumus par iesniegumiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'AI Chat knop' follows English word order with loose words. / The button is 'AI-Chat' elsewhere, and the compound with 'knop' needs hyphens.",
+          "suggestion": "Elk voltooid bestand krijgt een naam met een nummer, de naam van de inzender en de indieningsdatum. Gebruik de knop AI-Chat om vragen te stellen of samenvattingen te krijgen over inzendingen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The button is labelled 'Czat AI' in Polish, but the text tells the user to look for 'AI Chat'.",
+          "suggestion": "Każdy ukończony plik jest nazwany numerem, nazwiskiem osoby zgłaszającej i datą zgłoszenia. Użyj przycisku Czat AI, aby zadać pytania lub uzyskać podsumowania dotyczące zgłoszeń.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Cada ficheiro concluído é nomeado com um número, o nome do submissor e a data de submissão. Use o botão Chat de IA para fazer perguntas ou obter resumos sobre as submissões.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button is called 'Chat de IA', not 'AI Chat', and 'submissor' does not fit the term 'envio'.",
+          "suggestion": "Cada arquivo concluído é nomeado com um número, o nome de quem enviou e a data de envio. Use o botão Chat de IA para fazer perguntas ou obter resumos sobre os envios.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is called 'Chat cu IA', not 'IA Chat'.",
+          "suggestion": "Fiecare fișier finalizat este numit cu un număr, numele celui care a trimis și data trimiterii. Folosiți butonul Chat cu IA pentru a pune întrebări sau a primi rezumate despre trimiteri.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Submissions are 'отправленные формы'; 'предоставленные материалы' hides that these are forms.",
+          "suggestion": "В названии каждого заполненного файла указаны номер, имя отправителя и дата отправки. Используйте кнопку «ИИ-чат», чтобы задать вопросы или получить сводки об отправленных формах.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button name AI Chat is left in English although it is translated in the interface.",
+          "suggestion": "සම්පූර්ණ කරන ලද සෑම ගොනුවක්ම අංකයක්, ඉදිරිපත් කරන්නාගේ නම සහ ඉදිරිපත් කිරීමේ දිනය සමඟ නම් කර ඇත. ඉදිරිපත් කිරීම් පිළිබඳ ප්‍රශ්න ඇසීමට හෝ සාරාංශ ලබා ගැනීමට AI කතාබහ බොත්තම භාවිතා කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Submission is confused with uploading ('nahrávanie', 'nahrávateľ').",
+          "suggestion": "Názov každého dokončeného súboru obsahuje číslo, meno odosielateľa a dátum odoslania. Pomocou tlačidla AI Chat môžete klásť otázky alebo získať súhrny o odoslaných formulároch.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken cases after 'z', non-word 'predajanjih', and the button is called 'AI klepet', not 'AI Chat'.",
+          "suggestion": "Vsaka dokončana datoteka je poimenovana s številko, imenom pošiljatelja in datumom oddaje. Z gumbom AI klepet lahko postavljate vprašanja ali pridobite povzetke o oddajah.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled \"Bisedë IA\", not \"IA Chat\".",
+          "suggestion": "Çdo skedar i përfunduar emërtohet me një numër, emrin e dorëzuesit dhe datën e dorëzimit. Përdorni butonin Bisedë IA për të bërë pyetje ose për të marrë përmbledhje mbi dorëzimet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Submissions became 'tasks', 'пошаљаоца' is misspelled, and chat and file terms deviate.",
+          "suggestion": "Свака завршена датотека је именована бројем, именом пошиљаоца и датумом слања. Користите дугме АИ ћаскање да поставите питања или добијете резиме предатих образаца.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl; chat is ćaskanje and submission is predaja elsewhere.",
+          "suggestion": "Svaka popunjena datoteka je nazvana brojem, imenom pošiljaoca i datumom slanja. Koristite dugme AI ćaskanje za postavljanje pitanja ili dobijanje sažetaka o predajama.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "Names the button 'AI Chat' in English, but the button is translated.",
+          "suggestion": "Her tamamlanmış dosya, bir numara, gönderenin adı ve gönderim tarihi ile adlandırılır. Gönderimlerle ilgili sorular sormak veya özet almak için AI Sohbeti düğmesini kullanın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"подавача\" is an unnatural word for the person who submitted the form, and the button is labelled \"Чат AI\". / The button is labelled \"Чат AI\"; the tour must quote the real label.",
+          "suggestion": "Назва кожного заповненого файлу містить номер, ім'я відправника та дату надсилання. Використовуйте кнопку «Чат AI», щоб поставити запитання або отримати стислий виклад надісланих форм.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The AI Chat button is labelled 'Trò chuyện AI', and submissions are 'lượt gửi', not 'tài liệu đã nộp'.",
+          "suggestion": "Mỗi tệp hoàn thành được đặt tên theo một số, tên người gửi và ngày gửi. Sử dụng nút Trò chuyện AI để đặt câu hỏi hoặc nhận bản tóm tắt về các lượt gửi.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button name is left in English, while the button itself is translated.",
+          "suggestion": "每个已完成的文件都以编号、提交者姓名和提交日期命名。使用“AI 对话”按钮提问或获取关于提交内容的摘要。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+          "suggestion": "Aktivləşdirmə e-məktubunda göndərilən keçiddən istifadə edin. Aktivləşdirmə keçidi olan e-məktub almamısınız?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,7 +97,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same activation link is called 'collegamento' and then 'link' in one string. / The same string calls the activation link both 'collegamento' and 'link'.",
+          "suggestion": "Utilizza il link fornito nell’e-mail di attivazione. Non hai ricevuto un’e-mail con il link di attivazione?",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Utilize o link fornecido no e-mail de ativação. Ainda não recebeu um e-mail com o link de ativação?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,25 +193,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Email is 'e-pošta' in the settled terms.",
+          "suggestion": "Uporabite povezavo v aktivacijskem e-poštnem sporočilu. Niste prejeli e-poštnega sporočila z aktivacijsko povezavo?",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is both 'веза' and 'линк' here, and 'емаил' is a misspelling of 'имејл'.",
+          "suggestion": "Користите линк дат у имејлу за активацију. Нисте добили имејл са линком за активацију?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is link, not veza.",
+          "suggestion": "Koristite link dat u email-u za aktivaciju. Niste dobili email sa linkom za aktivaciju?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Activation is called 'aktivasyon' and 'etkinleştirme' in two neighbouring sentences. / Activation is called 'aktivasyon' and 'etkinleştirme' in two neighbouring sentences.",
+          "suggestion": "Etkinleştirme e-postasında verilen bağlantıyı kullanın. Etkinleştirme bağlantısını içeren bir e-posta almadınız mı?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

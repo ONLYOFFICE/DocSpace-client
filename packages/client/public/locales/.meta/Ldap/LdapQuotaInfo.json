@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An LDAP attribute is سمة in the settled wording, not خاصية.",
+          "suggestion": "لتتمكن من استخدام هذه السمة، قم بتمكين حصة المستخدم في <0>إعدادات إدارة مساحة التخزين</0>",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"funksiya\" (function) is used for \"attribute\", and settings are \"parametrlər\". / \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "Bu atributdan istifadə etmək üçün <0>Yaddaş idarəetmə parametrlərində</0> istifadəçi kvotasını aktiv edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +70,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 'Kontingent' in the interface, and 'per Benutzer' is a calque.",
+          "suggestion": "Um dieses Attribut nutzen zu können, aktivieren Sie das Kontingent pro Benutzer in den <0>Speicherverwaltungseinstellungen</0>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,31 +91,76 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'Administración de almacenamiento' in the settings and in the other messages, and the article is missing.",
+          "suggestion": "Para poder utilizar este atributo, active la cuota de usuarios en la <0>Configuración de administración de almacenamiento</0>",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called memory management here and differently in the menu; storage is 'tallennustila'.",
+          "suggestion": "Voidaksesi käyttää tätä attribuuttia, ota käyttäjäkiintiö käyttöön <0>Tallennustilan hallinta -asetuksissa</0>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Quota d'utilisateurs' is a limit on the number of users; a storage quota per user is meant. / Quota d'utilisateurs means a limit on the number of users, while this is each user's storage quota.",
+          "suggestion": "Pour pouvoir utiliser cet attribut, activez le quota par utilisateur dans les <0>Paramètres de gestion du stockage</0>.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'օգտատեր' in the interface, here it is 'օգտվող'. / 'storage' is the settled 'պահեստ'; 'պահպանում' means preservation; 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Որպեսզի կարողանաք օգտագործել այս հատկանիշը, միացրեք օգտատիրոջ քվոտան <0>Պահեստի կառավարման կարգավորումներում</0>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "English 'storage' is left in, while the same link is 'Impostazioni di gestione dello spazio di archiviazione' in other strings.",
+          "suggestion": "Per poter utilizzare questo attributo, abilita la quota utente nelle <0>Impostazioni di gestione dello spazio di archiviazione</0>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +178,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"User quota\" is \"setting user rights\" and \"storage management\" is \"document management\", so the section cannot be found",
+          "suggestion": "ເພື່ອໃຫ້ສາມາດໃຊ້ຄຸນລັກສະນະນີ້ໄດ້, ກະລຸນາເປີດໃຊ້ໂຄຕ້າຜູ້ໃຊ້ໃນ <0>ການຕັ້ງຄ່າການຈັດການບ່ອນເກັບຂໍ້ມູນ</0>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,13 +205,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Limit użytkowników' reads as a limit on the number of users, while a per-user storage quota is meant.",
+          "suggestion": "Aby móc korzystać z tego atrybutu, włącz limit użytkownika w sekcji <0>Ustawienia zarządzania pamięcią</0>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"definições\" instead of \"configurações\", \"ativar\" instead of \"habilitar\", \"cota\" instead of \"quota\"; this string uses the other word.",
+          "suggestion": "Para poder utilizar este atributo, ative a cota do utilizador nas <0>definições de gestão de armazenamento</0>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +241,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing: 'activați cota de stocare'.",
+          "suggestion": "Pentru a putea folosi acest atribut, activați cota de stocare pentru utilizatori în secțiunea <0>Setările de gestionare a spațiului de stocare</0>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +268,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is called 'Správa úložiska'.",
+          "suggestion": "Ak chcete používať tento atribút, zapnite kvóty používateľov v <0>nastaveniach správy úložiska</0>",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,13 +289,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Омогућите у' needs the locative, and there is a stray space before the closing tag.",
+          "suggestion": "Да бисте могли да користите овај атрибут, омогућите корисничку квоту у <0>подешавањима управљања складиштем</0>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The locative is needed after 'u' for a place.",
+          "suggestion": "Da biste mogli da koristite ovaj atribut, omogućite korisničku kvotu u <0>podešavanjima upravljanja skladištem</0>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +337,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings page is named '存储空间管理', not '存储管理'.",
+          "suggestion": "要使用此属性，请在<0>存储空间管理设置</0>中开启用户配额",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

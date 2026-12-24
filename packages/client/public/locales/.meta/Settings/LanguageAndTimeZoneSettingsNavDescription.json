@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "حيث ('where') is used instead of بحيث ('so that').",
+          "suggestion": "إعدادات اللغة والمنطقة الزمنية هي طريقة لتغيير لغة مساحة العمل بأكملها لجميع مستخدمي مساحة العمل ولتهيئة المنطقة الزمنية بحيث تُعرض جميع أحداث مساحة العمل بالتاريخ والوقت الصحيحين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Sprache- und Zeitzoneneinstellungen ist' has a wrong compound form and a singular verb with a plural subject.",
+          "suggestion": "Mit den Sprach- und Zeitzoneneinstellungen können Sie die Sprache des gesamten Arbeitsbereichs für alle Benutzer ändern und die Zeitzone so konfigurieren, dass alle Ereignisse des Arbeitsbereichs mit dem richtigen Datum und der richtigen Uhrzeit angezeigt werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Լեզվի և ժամային գոտու կարգավորումները աշխատանքային տարածքի բոլոր օգտատերերի համար ամբողջ աշխատանքային տարածքի լեզուն փոխելու և ժամային գոտին այնպես կարգավորելու միջոց է, որպեսզի աշխատանքային տարածքի բոլոր իրադարձությունները ցուցադրվեն ճիշտ ամսաթվով և ժամով:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -178,13 +205,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Settings is 'подешавања', not 'поставке'.",
+          "suggestion": "Подешавања језика и временске зоне омогућавају промену језика целог радног простора за све кориснике радног простора и конфигурацију временске зоне тако да ће сви догађаји у радном простору бити приказани са тачним датумом и временом.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Settings are 'podešavanja', not 'postavke'.",
+          "suggestion": "Podešavanja jezika i vremenske zone omogućavaju promenu jezika celog radnog prostora za sve korisnike radnog prostora i konfiguraciju vremenske zone tako da svi događaji u radnom prostoru budu prikazani sa tačnim datumom i vremenom.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

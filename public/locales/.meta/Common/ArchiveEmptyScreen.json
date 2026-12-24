@@ -36,6 +36,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters are mixed with comma-below ones, and 'puteți arhiva ... şi le restaurați' breaks the parallel construction.",
+          "suggestion": "Puteți arhiva sălile pe care nu le folosiți și le puteți restaura în spațiul de lucru în orice moment sau le puteți șterge definitiv. Aceste săli vor apărea aici.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma closing the clause 'których nie używasz' is missing.",
+          "suggestion": "Możesz archiwizować pokoje, których nie używasz, i przywracać je w przestrzeni roboczej w dowolnej chwili lub usuwać na stałe. Pokoje te pojawią się tutaj.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Rooms are called 'ruimtes' and then 'kamers' in one text.",
+          "suggestion": "U kunt kamers die u niet gebruikt archiveren en op elk moment in de werkruimte herstellen of definitief verwijderen. Deze kamers worden hier weergegeven.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Перманентно' is a calque; permanent deletion is 'окончателно' in the interface.",
+          "suggestion": "Можете да архивирате стаи, които не използвате, и да ги възстановите в работното пространство по всяко време или да ги изтриете окончателно. Тези стаи ще се появят тук.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Palauttaa' needs the illative 'työtilaan', not 'työtilassa'.",
+          "suggestion": "Voit arkistoida huoneita, joita et käytä, ja palauttaa ne työtilaan milloin tahansa tai poistaa ne lopullisesti. Nämä huoneet ilmestyvät tähän.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Restore uses another word than the settled term, and the verb construction is broken.",
+          "suggestion": "ඔබට භාවිත නොකරන කාමර සංරක්ෂණය කර, ඕනෑම මොහොතක වැඩ අවකාශයේ ඒවා පුනර්ස්ථාපනය කිරීමට හෝ ස්ථිරවම මැකීමට හැකිය. එවැනි කාමර මෙහි දිස් වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

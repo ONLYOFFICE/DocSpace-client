@@ -17,6 +17,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "Saa vastauksia omista tiedostoistasi tietämyskantojen avulla",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The case ending is wrongly separated from the word for files.",
+          "suggestion": "දැනුම් පදනම් සමඟ ඔබේම ගොනුවලින් පිළිතුරු ලබා ගන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

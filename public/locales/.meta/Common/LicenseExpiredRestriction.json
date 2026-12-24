@@ -28,7 +28,241 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After \"cannot\" the two forbidden actions must be joined with \"or\", not \"and\".",
+          "suggestion": "Cannot add new users or create new rooms. License has expired.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală', not 'cameră'; the first-person 'Nu pot' also reads as if the app speaks about itself.",
+          "suggestion": "Nu se pot adăuga utilizatori noi și nu se pot crea săli noi. Licența a expirat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence is broken ('the license the term has passed') and 'օգտատերների' is a wrong plural.",
+          "suggestion": "Նոր օգտատերեր ավելացնելը կամ նոր սենյակներ ստեղծելը հնարավոր չէ։ Լիցենզիայի ժամկետն ավարտվել է։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The string is mostly Ukrainian, not Serbian.",
+          "suggestion": "Није могуће додати нове кориснике ни креирати нове собе. Лиценца је истекла.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Perfective \"додати\" and imperfective \"створювати\" are mixed in one list, and \"Не вдається\" describes a failed attempt rather than a restriction.",
+          "suggestion": "Неможливо додавати нових користувачів і створювати нові кімнати. Ліцензія закінчилася.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Licenca' is feminine, so the participle must be 'istekla'; two forbidden actions are joined with 'ni'.",
+          "suggestion": "Nije moguće dodati nove korisnike ni kreirati nove sobe. Licenca je istekla.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+          "suggestion": "Nie można dodawać nowych użytkowników ani tworzyć nowych pokoi. Licencja wygasła.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The message speaks in the first person ('I cannot add') and joins the forbidden actions with 'a' instead of 'ani'.",
+          "suggestion": "Nelze přidávat nové uživatele ani vytvářet nové místnosti. Platnost licence vypršela.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Não é possível adicionar novos utilizadores e criar novas salas. A licença expirou.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Rooms are 'kamers', not 'ruimtes' (spaces).",
+          "suggestion": "Kan geen nieuwe gebruikers toevoegen en nieuwe kamers aanmaken. Licentie is verlopen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After the negation the two forbidden actions must be joined with 'or'; with 'and' it reads as if only doing both were forbidden.",
+          "suggestion": "لا يمكن إضافة مستخدمين جدد أو إنشاء غرف جديدة. لقد انتهت صلاحية الترخيص.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Лицензиране' is the act of licensing; the license itself is 'лиценз', as in the sibling strings.",
+          "suggestion": "Не е възможно да се добавят нови потребители и да се създават нови стаи. Лицензът е изтекъл.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'vypršla' instead of 'vypršala'.",
+          "suggestion": "Nie je možné pridať nových používateľov ani vytvoriť nové miestnosti. Licencia vypršala.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Rooms are translated as αποστάσεων ('distances').",
+          "suggestion": "Δεν είναι δυνατή η προσθήκη νέων χρηστών και η δημιουργία νέων δωματίων. Η άδεια έχει λήξει.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Nisem mogoče' ('I am not possible') is broken; it must be 'Ni mogoče'.",
+          "suggestion": "Ni mogoče dodajati novih uporabnikov in ustvarjati novih sob. Licenca je potekla.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'telpa', not 'istaba', and 'expirējušusi' is not a Latvian word.",
+          "suggestion": "Nevar pievienot jaunus lietotājus un izveidot jaunas telpas. Licences derīguma termiņš ir beidzies.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

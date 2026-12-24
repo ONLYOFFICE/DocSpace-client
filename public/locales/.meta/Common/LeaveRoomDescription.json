@@ -52,19 +52,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One text calls the same role both 'majitel' and 'vlastník'.",
+          "suggestion": "Jste vlastníkem této místnosti. Než místnost opustíte, musíte roli vlastníka převést na jiného uživatele.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The room owner is 'Besitzer' in the interface; 'Verantwortlicher' does not name the role.",
+          "suggestion": "Sie sind der Besitzer dieses Raums. Sie müssen die Rolle des Besitzers auf einen anderen Benutzer übertragen, bevor Sie den Raum verlassen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is κάτοχος in the role list.",
+          "suggestion": "Είστε ο κάτοχος αυτού του δωματίου. Πριν φύγετε από το δωμάτιο, πρέπει να μεταβιβάσετε τον ρόλο του κατόχου σε άλλον χρήστη.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +109,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A role is named without the article in French: 'le rôle de propriétaire', not 'le rôle du propriétaire'.",
+          "suggestion": "Vous êtes le propriétaire de cette salle. Avant de quitter la salle, vous devez transférer le rôle de propriétaire à un autre utilisateur.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,7 +142,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The role 'owner' is called '주인' here, while the next sentence and the interface use '소유자'.",
+          "suggestion": "이 방의 소유자입니다. 방을 나가기 전에 소유자 역할을 다른 사용자에게 이전해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -136,13 +181,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"proprietário\" instead of \"dono\"; this string uses the other word.",
+          "suggestion": "É o proprietário desta sala. Antes de sair da sala, deve transferir a função de proprietário para outro utilizador.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The owner is called 'dono' and 'proprietário' in one message; the interface term is 'proprietário'.",
+          "suggestion": "Você é o proprietário desta sala. Antes de sair da sala, você deve transferir a função de proprietário para outro usuário.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,13 +223,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for 'user' is misspelled.",
+          "suggestion": "ඔබ මෙම කාමරයේ හිමිකරු වේ. ඔබ කාමරය හැරයාමට පෙර, හිමිකරුගේ භූමිකාව වෙනත් පරිශීලකයෙකුට මාරු කළ යුතුය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One string uses both 'majiteľ' and 'vlastník' for owner, and role is 'rola', not 'úloha' (task).",
+          "suggestion": "Ste vlastníkom tejto miestnosti. Skôr ako miestnosť opustíte, musíte odovzdať rolu vlastníka inému používateľovi.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

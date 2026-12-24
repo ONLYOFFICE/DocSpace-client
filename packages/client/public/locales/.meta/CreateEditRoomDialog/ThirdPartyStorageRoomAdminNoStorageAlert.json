@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Storage' is uncountable here, so 'a third-party storage' is wrong.",
+          "suggestion": "To connect third-party storage, you need to add the corresponding service in the Integration section of workspace settings. Contact the owner or Full admin to enable the integration.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is called 'Ինտեգրացիա', not 'Ինտեգրում', and 'storage' is the settled 'պահեստ'. / 'storage' is the settled 'պահեստ'; this string says 'պահոց'.",
+          "suggestion": "Երրորդ կողմի պահեստ միացնելու համար անհրաժեշտ է ավելացնել համապատասխան ծառայությունը աշխատանքային տարածքի կարգավորումների «Ինտեգրացիա» բաժնում։ Դիմեք սեփականատիրոջը կամ գերադմինիստրատորին՝ ինտեգրումը միացնելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +118,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Storage' is 스토리지 in this language and in this dialog, not 저장소. / The same dialog calls the third-party storage '스토리지', not '저장소'.",
+          "suggestion": "타사 스토리지를 연결하려면 워크스페이스 설정의 통합 섹션에서 해당 서비스를 추가해야 합니다. 통합을 활성화하려면 소유자 또는 슈퍼 관리자에게 문의하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +151,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Third-party storage is 'pamięć' in the rest of the dialog, not 'magazyn'.",
+          "suggestion": "Aby podłączyć pamięć podmiotu trzeciego, musisz dodać odpowiednią usługę w sekcji Integracja w ustawieniach przestrzeni roboczej. Skontaktuj się z właścicielem lub superadministratorem, aby włączyć integrację.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,7 +172,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word 'do' is repeated.",
+          "suggestion": "Para conectar um armazenamento de terceiros, você precisa adicionar o serviço correspondente na seção Integração das configurações do espaço de trabalho. Entre em contato com o proprietário ou o superadministrador para ativar a integração.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +205,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Ak chcete pripojiť úložisko tretej strany, musíte pridať príslušnú službu v sekcii Integrácia v nastaveniach pracovného priestoru. Obráťte sa na vlastníka alebo supersprávcu, aby integráciu zapnul.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,7 +244,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The possessive 'sahibiyle' has no noun it belongs to and reads as the owner of the integration.",
+          "suggestion": "Üçüncü taraf bir depolama bağlamak için çalışma alanı ayarlarının Entegrasyon bölümünde ilgili hizmeti eklemeniz gerekir. Entegrasyonu etkinleştirmek için çalışma alanı sahibiyle veya süper yöneticiyle iletişime geçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There are stray spaces around '工作区' in the middle of the sentence.",
+          "suggestion": "要连接第三方存储，您需要在工作区设置的“集成”部分中添加相应服务。请联系所有者或超级管理员以启用该集成。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A reflexive passive ('se usan') is combined with an agent introduced by 'por'.",
+          "suggestion": "Una sala para habilidades de IA. Los agentes de IA y los chats que hacen referencia a esta sala usan como instrucciones los archivos Markdown añadidos aquí.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The words 'on the' are missing before the link, so the sentence is broken; the sibling UpgradeToProBannerInformationAboutShort has them.",
+          "suggestion": "Learn more about {{organizationName}} {{license}} on the <1>official website</1>",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {

@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A verbal-noun calque where the sibling option descriptions address the user with a verb.",
+          "suggestion": "Odešlete zvací dopis a přidejte nové členy do pracovního prostoru",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -82,13 +91,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'հրավեր նամակ' lacks the genitive and 'add to the workspace' needs the dative.",
+          "suggestion": "Ուղարկեք հրավերի նամակ՝ աշխատանքային տարածքին նոր անդամներ ավելացնելու համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Noun phrase 'Invio di' instead of the imperative used in all other quick action descriptions.",
+          "suggestion": "Invia una lettera di invito per aggiungere nuovi membri allo spazio di lavoro",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -130,13 +157,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'carta convite' lacks its preposition.",
+          "suggestion": "Enviar uma carta de convite para adicionar novos membros ao espaço de trabalho",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Carta-convite' is a paper letter and the infinitive differs from the sibling descriptions; the same action elsewhere is 'Envie um convite'.",
+          "suggestion": "Envie um convite para adicionar novos membros ao espaço de trabalho",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "එවන්න means 'send to me/here'; sending to others is යවන්න.",
+          "suggestion": "වැඩ අවකාශයට නව සාමාජිකයන් එක් කිරීම සඳහා ආරාධනා ලිපියක් යවන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

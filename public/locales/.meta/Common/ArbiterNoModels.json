@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The abbreviation is AI in the interface, not ΤΝ.",
+          "suggestion": "Δεν έχει ρυθμιστεί κανένα μοντέλο AI για αυτόν τον χώρο εργασίας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "An AI model is called \"format, pattern\"; the settled term is ໂມເດລ",
+          "suggestion": "ບໍ່ມີໂມເດລ AI ຖືກຕັ້ງຄ່າສຳລັບພື້ນທີ່ເຮັດວຽກນີ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +142,16 @@
     "pl": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+          "suggestion": "Dla tej przestrzeni roboczej nie skonfigurowano żadnego modelu AI.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Workspace is translated as 'office'.",
+          "suggestion": "මෙම වැඩ අවකාශය සඳහා AI ආකෘතියක් වින්‍යාස කර නොමැත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,13 +226,31 @@
     "tr": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI models are 'AI modelleri' in other strings, not 'yapay zeka modeli'.",
+          "suggestion": "Bu çalışma alanı için yapılandırılmış bir AI modeli bulunmuyor.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI model is \"модель AI\" in all other strings.",
+          "suggestion": "Для цього робочого простору не налаштовано жодної моделі AI.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

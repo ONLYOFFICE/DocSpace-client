@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The compound modifier needs a hyphen: \"path-style addressing\".",
+          "suggestion": "When true, requests will always use path-style addressing.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'عندما يكون صحيحًا' reads as 'when it is correct' instead of the setting value true, which the sibling tip writes as \"true\". / 'عندما يكون صحيحًا' reads as 'when it is correct' instead of the setting value true, which the sibling tip writes as \"true\".",
+          "suggestion": "عند تعيين القيمة \"true\"، ستستخدم الطلبات دائمًا العنونة بنمط المسار.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"yol tərzi ünvandan\" is an unreadable calque and says \"address\" instead of \"addressing\".",
+          "suggestion": "True olduqda, sorğular həmişə yol üslublu (path-style) ünvanlamadan istifadə edəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Kun totta' is a broken word-for-word fragment without a subject or a verb.",
+          "suggestion": "Kun arvo on tosi, pyynnöissä käytetään aina polkutyylistä osoitusta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'When true' is translated as 'if correct' instead of referring to the option value true.",
+          "suggestion": "Եթե սահմանված է true, հարցումները միշտ կօգտագործեն ուղու ոճի հասցեավորում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +151,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that requests will \"specify the path format\"; the meaning is that they use path-style addresses",
+          "suggestion": "ເມື່ອເປັນ true, ການຮ້ອງຂໍຈະໃຊ້ການລະບຸທີ່ຢູ່ແບບເສັ້ນທາງ (path-style) ສະເໝີ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -126,7 +180,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'path-stijl adressering' is a half-translated split compound; the option itself is called 'padstijl'.",
+          "suggestion": "Indien ingeschakeld, gebruiken verzoeken altijd adressering in padstijl.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -156,7 +219,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Адресацию стиля пути' is a word-for-word calque that does not make sense in Russian.",
+          "suggestion": "Если установлено значение \"true\", в запросах всегда будет использоваться адресация в стиле пути (path-style).",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -168,19 +240,46 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'path-štýle adresovanie' is a broken mix of English and Slovak.",
+          "suggestion": "Pri nastavení na hodnotu true budú požiadavky vždy používať adresovanie v štýle cesty (path-style).",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The setting value 'true' is translated as the noun 'truth'; the sibling tip keeps true.",
+          "suggestion": "Če je vrednost true, bodo zahteve vedno uporabljale naslavljanje v slogu poti.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Када је тачно' reads as 'when it is correct' and 'адресирање путање' as 'addressing of the path' instead of path-style addressing.",
+          "suggestion": "Када је вредност true, захтеви ће увек користити адресирање у стилу путање (path-style).",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -198,7 +297,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Addressing\" is a method (адресація), not an address (адреса).",
+          "suggestion": "Якщо вказано значення true, у запитах завжди використовуватиметься адресація в стилі шляху.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -210,13 +318,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Path-style addressing' is a way of addressing (寻址), not a 'path type address'.",
+          "suggestion": "为 True 时，请求将始终使用路径样式寻址。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Kur është e vërtetë\" (when it is a truth) hides that the setting value is true, and \"adresimin e stilit\" means addressing of the style.",
+          "suggestion": "Kur vlera është true, kërkesat do të përdorin gjithmonë adresimin sipas stilit të rrugës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

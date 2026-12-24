@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Instance is στιγμιότυπο in the other Docs Connect strings, not εγκατάσταση ('installation').",
+          "suggestion": "Συνδέστε αυτό το στιγμιότυπο {{service}} με το {{organizationName}} {{editorsName}} σας με ένα κλικ. Όλες οι απαιτούμενες ρυθμίσεις θα εφαρμοστούν και θα αποθηκευτούν αυτόματα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Instance is 'ilmentymä' in the rest of Docs Connect, not 'instanssi'.",
+          "suggestion": "Yhdistä tämä {{service}}-ilmentymä {{organizationName}} {{editorsName}} -tuotteeseesi yhdellä napsautuksella. Kaikki tarvittavat asetukset otetaan käyttöön ja tallennetaan automaattisesti.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The word \"instance\" is lost, so it speaks about connecting the service itself.",
+          "suggestion": "ເຊື່ອມຕໍ່ອິນສະແຕນ {{service}} ນີ້ກັບ {{organizationName}} {{editorsName}} ຂອງທ່ານ ດ້ວຍການຄລິກດຽວ. ການຕັ້ງຄ່າທີ່ຈຳເປັນທັງໝົດຈະຖືກນຳໃຊ້ ແລະ ບັນທຶກໂດຍອັດຕະໂນມັດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Credits are called الرصيد everywhere else; 'رصيد الاعتمادات' introduces a second word.",
+          "suggestion": "أدخل المبلغ الذي تريد إضافته إلى رصيدك. في الخطوة التالية، ستُطلب منك إضافة طريقة دفع بشكل آمن عبر Stripe.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Ще трябва сигурно да добавите' reads as 'you will surely have to add', and payment method is 'начин на плащане' in the interface.",
+          "suggestion": "Въведете сумата, която искате да добавите към баланса си с кредити. На следващата стъпка ще трябва да добавите начин на плащане чрез защитената система на Stripe.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The whole text uses the informal 'tú' while the interface uses 'usted'.",
+          "suggestion": "Introduzca el importe que desea añadir a su saldo de créditos. En el siguiente paso, deberá añadir un método de pago de forma segura a través de Stripe.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -112,7 +139,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+          "suggestion": "Ievadiet summu, ko vēlaties pievienot kredītu bilancei. Nākamajā solī jums būs droši jāpievieno maksājuma veids, izmantojot Stripe.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -172,7 +208,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is \"mënyrë pagese\" elsewhere, here \"metodë\".",
+          "suggestion": "Shkruani shumën që dëshironi të shtoni në bilancin e krediteve tuaja. Në hapin tjetër, do t'ju duhet të shtoni një mënyrë pagese me siguri nëpërmjet Stripe.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

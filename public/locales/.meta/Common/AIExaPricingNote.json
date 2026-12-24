@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article \"an\" is fixed before a variable number and is wrong for most values (\"an 10%\").",
+          "suggestion": "<1>Exa pricing</1>, plus a service fee of {{percent}}%",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Ценообразуване' means price formation; the parallel OpenRouter note correctly says 'Цените на'.",
+          "suggestion": "<1>Цените на Exa</1>, плюс {{percent}}% такса за услугата",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -124,7 +142,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as a percentage of the service fee instead of a service fee of that percentage.",
+          "suggestion": "<1>Cennik Exa</1> plus opłata za usługę w wysokości {{percent}}%",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Service fee is 'comision de serviciu' everywhere else, and the sibling OpenRouter note uses the definite 'Prețurile'.",
+          "suggestion": "<1>Prețurile Exa</1>, plus un comision de serviciu de {{percent}}%",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Pricing' is a calque meaning the act of setting prices; the interface says 'prices' elsewhere.",
+          "suggestion": "<1>Exa මිල ගණන්</1> සහ {{percent}}% සේවා ගාස්තුවක්",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,7 +229,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Cene Exa\" leaves the name uninflected after the noun; the sibling string says \"OpenRouter cene\".",
+          "suggestion": "<1>Exa cene</1>, plus naknada za uslugu od {{percent}}%",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+          "suggestion": "Găsiți un fișier sau un folder șters în coșul de gunoi. Întrebați numele, tipul, locația inițială sau data aproximativă a ștergerii.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+          "suggestion": "ゴミ箱から削除されたファイルまたはフォルダを探してください。名前、種類、元の場所、おおよその削除日を尋ねてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'folder' is not the settled 'թղթապանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Գտեք ջնջված ֆայլ կամ թղթապանակ աղբարկղում։ Հարցրեք դրա անունը, տեսակը, սկզբնական գտնվելու վայրը կամ ջնջման մոտավոր ամսաթիվը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' must be 'Super-Administrator'; 'einloggen' deviates from 'anmelden'.",
+          "suggestion": "Wenn Sie sich mit Ihrem vorhandenen Konto nicht anmelden können oder als neuer Benutzer registriert werden möchten, wenden Sie sich an den Super-Administrator.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Log in is 'conectarse' here and 'iniciar sesión' in the rest of the interface.",
+          "suggestion": "Si no puede iniciar sesión con su cuenta actual o quiere registrarse como nuevo usuario, póngase en contacto con el superadministrador.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' became 'workspace administrator', a different role; there are also invisible characters after 'Եթե'. / 'Full admin' must be 'գերադմինիստրատոր', not 'workspace administrator'; 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Եթե դուք չեք կարող մուտք գործել ձեր գոյություն ունեցող հաշիվ կամ ցանկանում եք գրանցվել որպես նոր օգտատեր, կապվեք գերադմինիստրատորի հետ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Full admin\" is translated as \"workspace administrator\"; the settled term is ຜູ້ດູແລລະບົບສູງສຸດ",
+          "suggestion": "ຖ້າທ່ານບໍ່ສາມາດເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີທີ່ມີຢູ່ ຫຼື ຕ້ອງການລົງທະບຽນເປັນຜູ້ໃຊ້ໃໝ່, ໃຫ້ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +160,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There must be no comma before 'lub'.",
+          "suggestion": "Jeśli nie możesz się zalogować za pomocą istniejącego konta lub chcesz zarejestrować się jako nowy użytkownik, skontaktuj się z superadministratorem.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its full stop.",
+          "suggestion": "Dacă nu puteți să vă conectați la contul dvs. curent sau doriți să vă înregistrați ca utilizator nou, contactați superadministratorul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +214,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "User is 'používateľ' throughout the interface, not 'užívateľ'.",
+          "suggestion": "Ak sa nemôžete prihlásiť so svojím existujúcim kontom alebo sa chcete zaregistrovať ako nový používateľ, kontaktujte supersprávcu.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

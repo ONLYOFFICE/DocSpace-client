@@ -41,6 +41,14 @@
           "suggestion": "Nəzərdən keçmə",
           "checked_at": "2026-04-13T09:01:22.996Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The label names an access level, but \"Nəzərdən keçirilir\" says that the document is under review now; the sibling is \"Şərh etmə\".",
+          "suggestion": "Nəzərdən keçirmə",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -48,13 +56,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The reviewing access level is translated as 'viewing'.",
+          "suggestion": "Рецензиране",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The access right is called 'revize' in all role descriptions, here it is 'prověřování' (verification).",
+          "suggestion": "Revize",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -73,6 +99,14 @@
           "suggestion": "Ανασκόπηση",
           "checked_at": "2026-04-13T09:01:40.505Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'a check is in progress' instead of naming the access right to review.",
+          "suggestion": "Αναθεώρηση",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -116,13 +150,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'검토 중' means 'under review now'; this is the name of an access right.",
+          "suggestion": "검토",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Reviewing\" is \"check back\" here and ທົບທວນ in the descriptions of the same right",
+          "suggestion": "ທົບທວນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -183,6 +235,14 @@
           "suggestion": "Preskúmanie",
           "checked_at": "2026-04-13T09:02:36.210Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The access level 'reviewing' is translated as 'prehliadanie' (viewing), which is a different permission.",
+          "suggestion": "revidovanie",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -196,25 +256,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The access right 'reviewing' is translated as 'преглед' (viewing); the term is 'рецензирање'.",
+          "suggestion": "рецензирање",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Pregledanje' is the word for viewing, so the review access level looks like read-only access.",
+          "suggestion": "recenziranje",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "This is an access level, but the translation says 'is being reviewed', like a progress status.",
+          "suggestion": "gözden geçirme",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The reviewing right is \"рецензування\" in the role descriptions; \"перевірка\" means a check.",
+          "suggestion": "рецензування",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "διαγράψτε το πεδίο means 'delete the field' instead of clearing it.",
+          "suggestion": "Κανένα πρότυπο μεταδεδομένων δεν ταιριάζει με την αναζήτησή σας. Δοκιμάστε διαφορετικό όνομα ή καθαρίστε το πεδίο αναζήτησης για να δείτε όλα τα πρότυπα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -130,7 +139,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"modelo\" instead of \"template\"; this string uses the other word.",
+          "suggestion": "Nenhum modelo de metadados corresponde à sua pesquisa. Experimente outro nome ou limpe o campo de pesquisa para ver todos os modelos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {

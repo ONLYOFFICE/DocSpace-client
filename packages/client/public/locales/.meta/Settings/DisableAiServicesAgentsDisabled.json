@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'will remain preserved' is redundant.",
+          "suggestion": "AI agents will be hidden for all users (interaction history will be preserved).",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Interaction history is \"qarşılıqlı əlaqə tarixçəsi\" in the setting itself; \"interaksiya tarixi\" reads as a date.",
+          "suggestion": "AI agentləri bütün istifadəçilər üçün gizlədiləcək (qarşılıqlı əlaqə tarixçəsi qorunub saxlanılacaq).",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Interakční historie' (an interactive history) is called 'historie interakcí' in the settings description.",
+          "suggestion": "AI agenti budou skryti pro všechny uživatele (historie interakcí zůstane zachována).",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Οι AI πράκτορες θα είναι κρυμμένοι για όλους τους χρήστες (το ιστορικό αλληλεπίδρασης θα διατηρηθεί).",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -160,7 +196,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'interakčná história' is a calque; the related setting says 'história interakcií'.",
+          "suggestion": "AI agenti budú skrytí pre všetkých používateľov (história interakcií zostane zachovaná).",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +217,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Interaction history is a log, \"historiku\", not \"historia\".",
+          "suggestion": "Agjentët IA do të fshihen për të gjithë përdoruesit (historiku i ndërveprimeve do të ruhet).",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

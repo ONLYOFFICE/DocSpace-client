@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The reflexive 'své' is required instead of 'vaší' when the subject is the owner, and 'zůstatek' is repeated.",
+          "suggestion": "Vaše peněženka má nedostatečný zůstatek. <1>Doplňte prosím svou peněženku</1> a zkuste nákup zopakovat.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Top up is φορτίζω; φορτώστε means 'load'.",
+          "suggestion": "Το πορτοφόλι σας έχει ανεπαρκή κεφάλαια. Παρακαλούμε <1>φορτίστε το πορτοφόλι σας</1> και δοκιμάστε ξανά την αγορά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +94,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Votre portefeuille dispose de fonds insuffisants. Veuillez <1>recharger votre portefeuille</1> et réessayer l'achat.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,43 +133,106 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Mixes the informal ເຈົ້າ with ທ່ານ, misspells \"wallet\", and does not use the settled term for \"top up\". / \"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ກະເປົ໋າເງິນຂອງທ່ານມີເງິນບໍ່ພຽງພໍ. ກະລຸນາ <1>ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ</1> ແລະລອງຊື້ອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Jūsu maksa' means 'your fee'; it must be 'in your wallet', and a comma is missing after 'Lūdzu'.",
+          "suggestion": "Jūsu makā nepietiek līdzekļu. Lūdzu, <1>papildiniet savu maku</1> un mēģiniet iegādāties vēlreiz.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is 'opwaarderen', and the link leaves the verb outside the tag. / Top up is 'opwaarderen' in most strings.",
+          "suggestion": "Uw portemonnee heeft onvoldoende saldo. <1>Waardeer uw portemonnee op</1> en probeer de aankoop opnieuw.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Proszę doładuj' is ungrammatical without a comma, and 'na portfelu' should be 'w portfelu'.",
+          "suggestion": "W Twoim portfelu brakuje środków. <1>Doładuj swój portfel</1> i spróbuj ponownie dokonać zakupu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'recargue' is a misspelling of 'recarregue', and the possessives lack the article required in European Portuguese.",
+          "suggestion": "A sua carteira tem fundos insuficientes. Por favor, <1>recarregue a sua carteira</1> e tente efetuar a compra novamente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Top up' is 'recarregar' everywhere, while 'carregar' is used for uploading.",
+          "suggestion": "Sua carteira não tem fundos suficientes. Por favor, <1>recarregue sua carteira</1> e tente comprar novamente.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period, and what to retry is lost.",
+          "suggestion": "Fondurile din portofelul dvs. sunt insuficiente. Vă rugăm să <1>vă alimentați portofelul</1> și să încercați din nou achiziția.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +244,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The wallet is 'මුදල් පසුම්බිය' instead of the settled 'පසුම්බිය'.",
+          "suggestion": "ඔබේ පසුම්බියේ ප්‍රමාණවත් අරමුදල් නොමැත. කරුණාකර <1>ඔබේ පසුම්බිය පුරවා</1> නැවත මිලදී ගැනීමට උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +265,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "\"Nakladite denar na denarnico\" (load money onto the wallet) is a wrong calque; topping up is \"napolniti denarnico\". / 'Nakladite denar na denarnico' (load money onto) is not Slovenian usage; elsewhere 'napolnite denarnico'.",
+          "suggestion": "V vaši denarnici ni dovolj sredstev. <1>Napolnite denarnico</1> in poskusite z nakupom znova.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,19 +286,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Доплати' means to pay extra; top up is 'допунити'. The message also uses the informal 'ти' address.",
+          "suggestion": "Ваш новчаник нема довољно средстава. <1>Допуните новчаник</1> и покушајте поново да извршите куповину.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Doplati novčanik' means to pay extra for the wallet, not to top it up; the address is also informal.",
+          "suggestion": "Vaš novčanik nema dovoljno sredstava. <1>Dopunite novčanik</1> i pokušajte ponovo da izvršite kupovinu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"şarj edin\" means charging a battery; topping up is \"para yüklemek\". / 'Şarj edin' (charge a battery) is used only here; top up is 'para yükle'.",
+          "suggestion": "Cüzdanınızda yetersiz bakiye bulunmaktadır. Lütfen <1>cüzdanınıza para yükleyin</1> ve satın almayı tekrar deneyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

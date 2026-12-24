@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Authorization' is translated as authentication; in the OAuth section it is التفويض.",
+          "suggestion": "من خلال إنشاء رمز وصول للمطور، ستتمكن من إجراء استدعاءات API لحسابك دون الحاجة إلى تفويض. للحصول على رموز وصول لمستخدمين آخرين، استخدم تدفق OAuth القياسي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"API zəngləri\" are phone calls, and \"icazə olmadan\" says \"without permission\" instead of \"without authorization\".",
+          "suggestion": "Tərtibatçı giriş tokeni yaratmaqla, hesabınız üçün avtorizasiya olmadan API sorğuları göndərə biləcəksiniz. Digər istifadəçilər üçün giriş tokenlərini əldə etmək üçün standart OAuth axınından istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Без разрешение' says the calls are made without permission instead of without authorization, 'токен за програмен достъп' is not a developer token, and API calls are 'извиквания' in the neighbouring text.",
+          "suggestion": "Чрез генериране на токен за достъп за разработчици ще можете да правите API извиквания за вашия профил без оторизация. За да получите токени за достъп за други потребители, приложете стандартния OAuth поток.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'API calls' is rendered as phone calls and 'without authorization' as 'without permission'; 'token' is left in Latin script.",
+          "suggestion": "Ստեղծելով մշակողի մուտքի տոքեն՝ դուք կկարողանաք API հարցումներ կատարել ձեր հաշվի համար՝ առանց լիազորման: Այլ օգտատերերի մուտքի տոքենները ստանալու համար կիրառեք ստանդարտ OAuth հոսքը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,19 +142,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Developer access token\", \"API calls\" and \"OAuth flow\" are unreadable word salad",
+          "suggestion": "ເມື່ອສ້າງໂທເຄັນການເຂົ້າເຖິງສຳລັບນັກພັດທະນາ, ທ່ານຈະສາມາດເອີ້ນໃຊ້ API ສຳລັບບັນຊີຂອງທ່ານໄດ້ໂດຍບໍ່ຕ້ອງມີການອະນຸຍາດ. ເພື່ອຮັບໂທເຄັນການເຂົ້າເຖິງສຳລັບຜູ້ໃຊ້ອື່ນ, ໃຫ້ໃຊ້ຂັ້ນຕອນ OAuth ມາດຕະຖານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'API zvanus' means phone calls; API calls are 'API izsaukumi'.",
+          "suggestion": "Ģenerējot izstrādātāja piekļuves marķieri, jūs varēsiet veikt API izsaukumus savam kontam bez autorizācijas. Lai iegūtu piekļuves marķierus citiem lietotājiem, izmantojiet standarta OAuth plūsmu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'API calls' and 'OAuth stroom' are compounds that need a hyphen, and 'stroom' is a literal rendering of 'flow'.",
+          "suggestion": "Door een toegangstoken voor ontwikkelaars te genereren, kunt u zonder autorisatie API-calls doen voor uw account. Om toegangstokens voor andere gebruikers te krijgen, past u de standaard OAuth-flow toe.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"programador\" instead of \"desenvolvedor\"; this string uses the other word.",
+          "suggestion": "Ao gerar um token de acesso de programador, poderá fazer chamadas de API para a sua conta sem autorização. Para obter tokens de acesso para outros utilizadores, aplique o fluxo OAuth padrão.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'receive API calls ... without permission' instead of making calls without going through authorization.",
+          "suggestion": "සංවර්ධක ප්‍රවේශ ටෝකනයක් ජනනය කිරීමෙන්, අවසර දීමේ ක්‍රියාවලියකින් තොරව ඔබගේ ගිණුම සඳහා API ඇමතුම් සිදු කිරීමට ඔබට හැකි වනු ඇත. අනෙකුත් පරිශීලකයින් සඳහා ප්‍රවේශ ටෝකන ලබා ගැනීමට, සම්මත OAuth ප්‍රවාහය යොදන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +253,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The genitive chains are garbled: 'токена за приступ програмера' and 'токене за приступ других корисника' do not say whose tokens are meant.",
+          "suggestion": "Генерисањем приступног токена за програмере моћи ћете да упућујете API позиве за свој налог без ауторизације. Да бисте добили приступне токене за друге кориснике, примените стандардни OAuth ток.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -184,7 +274,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same token is called both 'belirteç' and 'token' in one text; the OAuth pages use 'token'. / One message calls the same thing both 'token' and 'belirteç'.",
+          "suggestion": "Bir geliştirici erişim tokeni oluşturarak, hesabınız için yetkilendirme olmadan API çağrıları yapabileceksiniz. Diğer kullanıcılar için erişim tokenleri almak üzere standart OAuth akışını uygulayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +301,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "通过生成开发者访问令牌，您能够在不需要授权的情况下对您的账户进行 API 调用。要为其他用户获取访问令牌，请应用标准 OAuth 流程。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The field is named \"Tokeni\"; \"shenjë\" means sign or mark.",
+          "suggestion": "Duke gjeneruar një token aksesi zhvilluesi, do të jeni në gjendje të bëni thirrje API për llogarinë tuaj pa autorizim. Për të marrë tokenë aksesi për përdoruesit e tjerë, përdorni rrjedhën standarde të OAuth.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

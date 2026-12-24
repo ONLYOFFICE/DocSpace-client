@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Password is كلمة المرور in the rest of the interface, not كلمة السر, and بريدًا alone reads as 'mail'.",
+          "suggestion": "ستتم إعادة تعيين جميع كلمات المرور الحالية، وسيتلقى المستخدمون رسالة بريد إلكتروني تحتوي على رابط لاستعادة الوصول.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -64,7 +73,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The genitive plural is accented τρεχόντων, not τρέχοντων.",
+          "suggestion": "Θα γίνει επαναφορά όλων των τρεχόντων κωδικών πρόσβασης και οι χρήστες θα λάβουν ένα email με σύνδεσμο για την επαναφορά της πρόσβασης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +112,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "Tutte le password attuali verranno reimpostate e gli utenti riceveranno un'e-mail con un link per ripristinare l'accesso.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -136,19 +163,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"palavra-passe\" instead of \"senha\", \"e-mail\" instead of \"email\"; this string uses the other word.",
+          "suggestion": "Todas as palavras-passe atuais serão redefinidas, e os utilizadores receberão um e-mail com um link para restaurar o acesso.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface spells the word 'e-mail', which is also the standard spelling.",
+          "suggestion": "Todas as senhas atuais serão redefinidas, e os usuários receberão um e-mail com um link para restaurar o acesso.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'link-ul' with a hyphen is not standard and differs from 'linkul' used elsewhere.",
+          "suggestion": "Toate parolele curente vor fi resetate. Utilizatorii spațiului de lucru vor primi prin email un mesaj cu linkul pentru restaurarea accesului.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +214,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says a link to 'replace access' instead of to restore it.",
+          "suggestion": "සියලුම වත්මන් මුරපද යළි පිහිටුවනු ලැබෙන අතර, පරිශීලකයින්ට ප්‍රවේශය නැවත ලබා ගැනීමේ සබැඳියක් සහිත විද්‍යුත් තැපෑලක් ලැබෙනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

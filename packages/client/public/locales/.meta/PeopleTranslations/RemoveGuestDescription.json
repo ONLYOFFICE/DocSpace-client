@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Rooms you have invited them to' became 'rooms they were invited to', which widens the effect, and one guest is referred to in the plural.",
+          "suggestion": "ستتم إزالة الضيف <strong>{{userName}}</strong> من جميع الغرف التي دعوته إليها. لا يمكن التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -88,7 +97,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Drops that only the rooms the current user invited the guest to are affected, so it reads as removal from every room.",
+          "suggestion": "L'ospite <strong>{{userName}}</strong> sarà rimosso da tutte le stanze in cui lo hai invitato. Questa azione non può essere annullata.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +118,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "<strong>{{userName}}</strong> 게스트가 귀하가 초대한 모든 방에서 제거됩니다. 이 작업은 취소할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,7 +145,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'ze' refers to a single guest.",
+          "suggestion": "Gast <strong>{{userName}}</strong> wordt verwijderd uit alle kamers waarvoor u deze gast hebt uitgenodigd. Deze actie kan niet ongedaan worden gemaakt.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'você' in a European Portuguese interface.",
+          "suggestion": "O convidado <strong>{{userName}}</strong> será removido de todas as salas para as quais o convidou. Esta ação não pode ser desfeita.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Says the guest leaves all rooms they were invited to by anyone, while only the rooms 'you' invited them to are meant.",
+          "suggestion": "Invitatul <strong>{{userName}}</strong> va fi eliminat din toate sălile în care l-ați invitat. Această acțiune nu poate fi anulată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'You have invited them to' is lost and the sentence reads as if the rooms were invited.",
+          "suggestion": "අමුත්තෙකු වන <strong>{{userName}}</strong> ඔබ ඔවුන්ට ආරාධනා කළ සියලු කාමරවලින් ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба', not 'просторија'.",
+          "suggestion": "Гост <strong>{{userName}}</strong> биће уклоњен из свих соба у које сте га позвали. Ова радња се не може опозвати.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Gost <strong>{{userName}}</strong> biće uklonjen iz svih soba u koje ste ga pozvali. Ova radnja se ne može opozvati.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +289,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural \"i keni ftuar\" (them) refers to one guest.",
+          "suggestion": "Mysafiri <strong>{{userName}}</strong> do të hiqet nga të gjitha dhomat ku e keni ftuar. Ky veprim nuk mund të zhbëhet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

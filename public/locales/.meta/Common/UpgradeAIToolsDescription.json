@@ -154,7 +154,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Sheets' is translated as 'leaflets/newspapers' and 'writing assistance' as 'document assistance'.",
+          "suggestion": "ලේඛන සාරාංශ කරන්න, පෙළ ජනනය කර වැඩිදියුණු කරන්න, අන්තර්ගතය පරිවර්තනය කරන්න, සහ ඔබේ ලේඛන, පැතුරුම්පත්, ස්ලයිඩ සහ PDF තුළටම ගොඩනඟන ලද බුද්ධිමත් ලිවීමේ සහාය ලබා ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,19 +187,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека' in the interface, not 'фајл'.",
+          "suggestion": "Сажимајте документе, генеришите и дорађујте текст, преводите садржај и добијте паметну помоћ при писању уграђену директно у ваше документе, табеле, презентације и PDF датотеке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Sažimajte dokumente, generišite i doterujte tekst, prevodite sadržaj i koristite pametnu pomoć pri pisanju ugrađenu direktno u vaše dokumente, tabele, prezentacije i PDF datoteke.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Document is both 'doküman' and 'belge' in one sentence, and sheets are translated as pages.",
+          "suggestion": "Belgelerinize, e-tablolarınıza, slaytlarınıza ve PDF'lerinize yerleşik akıllı yazma yardımıyla belgeleri özetleyin, metin oluşturup iyileştirin ve içerik çevirin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

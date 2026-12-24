@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Themes are called قوالب, which means templates; an interface theme is سمة.",
+          "suggestion": "يمكنك إنشاء 3 سمات مخصصة فقط. لإنشاء سمة جديدة، يجب عليك حذف إحدى السمات السابقة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Interface \"theme\" is \"tema\" elsewhere, \"mövzu\" means topic.",
+          "suggestion": "Siz yalnız 3 fərdi tema yarada bilərsiniz. Yenisini yaratmaq üçün əvvəlki temalardan birini silməlisiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +64,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Starts with 'motivy' and goes on with 'témata', so 'nové' and 'jedno' do not agree.",
+          "suggestion": "Můžete vytvořit pouze 3 vlastní motivy. Chcete-li vytvořit nový, musíte odstranit jeden z předchozích motivů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Themen' means topics; an interface theme is 'Design'.",
+          "suggestion": "Sie können nur 3 benutzerdefinierte Designs erstellen. Um ein neues Design zu erstellen, müssen Sie eines der vorherigen Designs löschen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"custom\" is left in English and the word order is broken",
+          "suggestion": "ທ່ານສາມາດສ້າງຮູບແບບສີສັນກຳນົດເອງໄດ້ພຽງ 3 ຮູບແບບເທົ່ານັ້ນ. ເພື່ອສ້າງອັນໃໝ່, ທ່ານຕ້ອງລຶບຮູບແບບກ່ອນໜ້ານີ້ອອກອັນໜຶ່ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Puteți crea doar 3 teme particularizate. Pentru a crea o temă nouă, trebuie să ștergeți una dintre temele anterioare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,13 +226,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'креитрали' is a typo, and 'само' is misplaced so it limits creating instead of the number.",
+          "suggestion": "Можете креирати само 3 прилагођене теме. Да бисте креирали нову, морате обрисати једну од претходних.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'samo' is attached to the verb, so it says themes can only be created, not that only 3 are allowed.",
+          "suggestion": "Možete kreirati samo 3 prilagođene teme. Da biste kreirali novu, morate obrisati jednu od prethodnih.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +268,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'theme' is left in English; the term is 'chủ đề'.",
+          "suggestion": "Bạn chỉ có thể tạo 3 chủ đề tùy chỉnh. Để tạo một chủ đề mới, bạn phải xóa một trong các chủ đề trước đó.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

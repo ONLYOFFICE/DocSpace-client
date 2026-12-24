@@ -17,6 +17,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Auto doładowanie' is not a correct Polish compound; the other strings say 'Automatyczne doładowanie'.",
+          "suggestion": "Kredyty promocyjne są wykorzystywane w pierwszej kolejności i nie podlegają zwrotowi. Automatyczne doładowanie uwzględnia tylko zakupione kredyty.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature name should match 'Automatisch opwaarderen'.",
+          "suggestion": "Promocredits worden als eerste gebruikt en kunnen niet worden terugbetaald. Automatisch opwaarderen houdt alleen rekening met gekochte credits.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "ανανέωση means 'renewal'; auto top-up is αυτόματη φόρτιση.",
+          "suggestion": "Οι πιστώσεις προσφοράς χρησιμοποιούνται πρώτες και δεν επιστρέφονται. Η αυτόματη φόρτιση λαμβάνει υπόψη μόνο τις αγορασμένες πιστώσεις.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

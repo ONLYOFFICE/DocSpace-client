@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The input placeholder ends with a full stop that the English does not have.",
+          "suggestion": "Задайте какъвто и да е въпрос или опишете какво ви е необходимо",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,25 +61,61 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Informal 'du' in an interface that uses formal 'Sie'.",
+          "suggestion": "Stellen Sie eine beliebige Frage oder beschreiben Sie, was Sie brauchen",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Ρωτήστε οποιαδήποτε ερώτηση' is a calque; in Greek one makes a question ('κάντε ερώτηση').",
+          "suggestion": "Κάντε οποιαδήποτε ερώτηση ή περιγράψτε τι χρειάζεστε",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Haz', 'describe' and 'necesitas' in an interface that uses 'usted', plus a final period that English does not have.",
+          "suggestion": "Haga cualquier pregunta o describa lo que necesita",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Kysy mitä tahansa kysymystä' is an ungrammatical calque, and the placeholder has an extra final period.",
+          "suggestion": "Kysy mitä tahansa tai kuvaile, mitä tarvitset",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,19 +133,46 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Chiedi qualsiasi domanda' is a wrong collocation: a question is 'fatta' in Italian; the final period is also not in the English.",
+          "suggestion": "Fai qualsiasi domanda o descrivi cosa ti serve",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken sentence: 「何か質問があれば、または」 joins a condition to an alternative and never says to ask",
+          "suggestion": "何でも質問するか、必要なことを説明してください",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence is broken: 'if you have a question or explain what you need'; the verb 'ask' is lost.",
+          "suggestion": "궁금한 점을 질문하거나 필요한 사항을 설명해 주세요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,13 +184,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Uzvāciet' (clean up) is a wrong word that makes the sentence nonsense, and the final period is not in the source.",
+          "suggestion": "Uzdodiet jebkuru jautājumu vai aprakstiet, kas jums nepieciešams",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'je' where the interface addresses the user as 'u', 'elke vraag' is a calque, and the placeholder has no final period in English.",
+          "suggestion": "Stel een vraag of beschrijf wat u nodig hebt",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +220,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Pergunte qualquer questão\" is a calque, \"o que você precisa\" lacks \"de\" and is Brazilian, and English has no final period.",
+          "suggestion": "Faça qualquer pergunta ou descreva aquilo de que precisa",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,49 +241,121 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'descrie ce ai nevoie' lacks the preposition 'de', 'întreabă orice întrebare' is a calque, the tone is informal, and a period was added to the placeholder.",
+          "suggestion": "Puneți orice întrebare sau descrieți de ce aveți nevoie",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The input placeholder ends with a period that the English does not have.",
+          "suggestion": "Задайте любой вопрос или опишите, что вам нужно",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Or' is lost, so two alternatives read as two orders, and a period is added.",
+          "suggestion": "ඕනෑම ප්‍රශ්නයක් අසන්න හෝ ඔබට අවශ්‍ය දේ විස්තර කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The input placeholder has a full stop that English and other placeholders do not have.",
+          "suggestion": "Zadajte akúkoľvek otázku alebo popíšte, čo potrebujete",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Vprašajte vprašanje' is a calque; a question is 'zastavite'. The final period is not in the source.",
+          "suggestion": "Zastavite poljubno vprašanje ali opišite, kaj potrebujete",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Pytni\" is a typo, and \"ask a question\" is \"bëj një pyetje\".",
+          "suggestion": "Bëni çdo pyetje ose përshkruani se çfarë ju nevojitet",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra final period in a placeholder, absent in English.",
+          "suggestion": "Поставите било које питање или опишите шта вам је потребно",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Mixes the informal pitaj with the formal opišite, uses the calque \"pitaj pitanje\" and adds a period.",
+          "suggestion": "Postavite bilo koje pitanje ili opišite šta vam je potrebno",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +367,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Задайте питання\" is a Russianism, other strings say \"Поставте запитання\"; the final period is not in the English.",
+          "suggestion": "Поставте будь-яке запитання або опишіть, що вам потрібно",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The input placeholder has a final period that the English and the other placeholders do not have.",
+          "suggestion": "Hỏi bất kỳ câu hỏi nào hoặc mô tả những gì bạn cần",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'which page to start displaying' lacks the preposition 'from', and the final period is missing.",
+          "suggestion": "You can specify the number of files / folders displayed on one page, as well as which page to start displaying from.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Коя страница да започне да се показва' is a clumsy calque that does not say from which page the display starts.",
+          "suggestion": "Можете да посочите броя файлове/папки, които да се показват на една страница, както и от коя страница да започне показването",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The end literally says 'which page will begin to be displayed' instead of from which page the display starts.",
+          "suggestion": "Μπορείτε να καθορίσετε τον αριθμό των αρχείων/φακέλων που εμφανίζονται σε μια σελίδα, καθώς και τη σελίδα από την οποία θα ξεκινά η εμφάνιση",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -88,7 +115,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Loses that the display starts from the chosen page, and 'visualizzate' does not agree with 'file/cartelle'.",
+          "suggestion": "È possibile specificare il numero di file/cartelle visualizzati in una pagina, nonché la pagina da cui iniziare la visualizzazione",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +136,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'디스플레이 되는' is wrongly spaced, and the transliteration is unnatural for displaying a list.",
+          "suggestion": "한 페이지에 표시되는 파일 / 폴더 수와 표시를 시작할 페이지를 지정할 수 있습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Możesz wybrać liczbę plików/folderów wyświetlanych na stronie oraz zdecydować, od której strony rozpocząć wyświetlanie",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +190,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Especificar qual página começar a exibir' lacks the sense 'from which page' and is ungrammatical.",
+          "suggestion": "Você pode especificar o número de arquivos/pastas exibidos em uma página, bem como a partir de qual página começar a exibição",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The end 'număr de pagină de început afișaj' is a heap of words, not a sentence.",
+          "suggestion": "Puteți indica numărul de fișiere / foldere afișate pe o pagină, precum și pagina de la care să înceapă afișarea.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Folder is බහාලුම් instead of ෆෝල්ඩර, and the sentence switches from 'you can' to an imperative.",
+          "suggestion": "ඔබට එක් පිටුවක පෙන්වන ගොනු / ෆෝල්ඩර ගණන මෙන්ම පෙන්වීම ආරම්භ කළ යුතු පිටුව ද සඳහන් කළ හැකිය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +253,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken in 'ће', and the end says that the page itself will start being displayed.",
+          "suggestion": "Можете да одредите број датотека / фолдера приказаних на једној страници, као и страницу од које почиње приказ",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "It says which page 'will begin to be displayed' instead of the page the display starts from.",
+          "suggestion": "Možete da odredite broj datoteka / foldera prikazanih na jednoj stranici, kao i od koje stranice počinje prikaz",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +295,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Bạn có thể chỉ định số lượng tệp / thư mục được hiển thị trên một trang, cũng như chỉ định trang nào sẽ bắt đầu hiển thị",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chat is 'chat de IA' here, while the settled term is 'chat con IA'.",
+          "suggestion": "Un chat con IA integrado en cada editor y en todas las aplicaciones. Pregunte sobre el documento en el que está trabajando, redacte texto u obtenga explicaciones, sin cambiar de pestaña.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+          "suggestion": "在每个编辑器和各个应用中内置的 AI 对话。无需切换标签页，即可询问您正在处理的文档、起草文本或获取解释。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Ներկառուցված ԱԲ զրույց յուրաքանչյուր խմբագրիչում և բոլոր հավելվածներում: Հարցրեք այն փաստաթղթի մասին, որի վրա աշխատում եք, կազմեք տեքստ կամ ստացեք բացատրություններ՝ առանց ներդիրներ փոխելու:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+          "suggestion": "Her düzenleyicide ve uygulamalar arasında yerleşik bir AI sohbeti. Üzerinde çalıştığınız belge hakkında soru sorun, metin taslağı oluşturun veya açıklamalar alın — sekme değiştirmeden.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+          "suggestion": "Một cuộc trò chuyện AI tích hợp sẵn trong mọi trình chỉnh sửa và trên các ứng dụng. Hỏi về tài liệu bạn đang làm việc, soạn thảo văn bản hoặc nhận giải thích — mà không cần chuyển tab.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'tērzētājs' is a person who chats; chat is 'čats'.",
+          "suggestion": "Iebūvēts MI čats katrā redaktorā un visās lietotnēs. Uzdodiet jautājumus par dokumentu, ar ko strādājat, veidojiet teksta melnrakstus vai saņemiet skaidrojumus — bez cilņu pārslēgšanas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Pyesni\" is not the imperative (\"Pyetni\"), and \"editor\" and \"tab-e\" are left in English while the terms are \"redaktues\" and \"skedë\".",
+          "suggestion": "Një bisedë IA e integruar në çdo redaktues dhe nëpër aplikacione. Pyetni rreth dokumentit me të cilin po punoni, hartoni tekst ose merrni shpjegime — pa ndërruar skeda.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

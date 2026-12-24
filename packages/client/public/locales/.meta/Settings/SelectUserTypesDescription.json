@@ -46,7 +46,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article before 'User role'.",
+          "suggestion": "Select workspace roles for the imported users: <1>Full admin</1>, <1>Room admin</1> or <1>User</1>. By default, the User role is selected for each user. You can manage the roles after the import.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -106,7 +115,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ընտրեք ներմուծված օգտատերերի դերերը աշխատանքային տարածքում՝ <1>Գերադմինիստրատոր</1>, <1>Սենյակի ադմին</1> կամ <1>Օգտատեր</1>։ Լռելյայն յուրաքանչյուր օգտատիրոջ համար ընտրված է Օգտատեր դերը։ Դերերը կարող եք կառավարել ներմուծումից հետո։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -124,7 +142,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is labelled '방 관리자', not '룸 관리자'.",
+          "suggestion": "가져온 사용자의 워크스페이스 역할을 선택하세요: <1>슈퍼 관리자</1>, <1>방 관리자</1> 또는 <1>사용자</1>. 기본적으로 각 사용자에게는 사용자 역할이 선택됩니다. 가져오기 후에 역할을 관리할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -166,7 +193,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room admin is 'administrator de sală'.",
+          "suggestion": "Selectați rolurile în spațiul de lucru pentru utilizatorii importați: <1>Superadministrator</1>, <1>Administrator de sală</1> sau <1>Utilizator</1>. În mod implicit, rolul Utilizator este selectat pentru fiecare utilizator. Puteți gestiona rolurile după import.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

@@ -28,19 +28,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'from the list of the available ones' is wordy and has a wrong article; there is also a stray trailing space.",
+          "suggestion": "Embed a room selector to allow users to access any room from the list of available rooms.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Describes embedding a public room to view documents; the string is about a room selector that gives access to any available room.",
+          "suggestion": "قم بتضمين محدد الغرف للسماح للمستخدمين بالوصول إلى أي غرفة من قائمة الغرف المتاحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative \"İstifadəçilərə\" has no verb to govern it, and \"embed\" became \"add\".",
+          "suggestion": "İstifadəçilərin mövcud otaqlar siyahısından istənilən otağa daxil olmasına imkan vermək üçün otaq seçici yerləşdirin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +79,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A verbal noun where the sibling preset descriptions say 'Vložte'.",
+          "suggestion": "Vložte selektor místností, který uživatelům umožní přístup k libovolné místnosti ze seznamu dostupných místností.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -82,13 +118,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The infinitive and the missing full stop differ from the sibling preset descriptions, which use the imperative.",
+          "suggestion": "Intégrez le sélecteur de salles pour permettre aux utilisateurs d'accéder à toute salle à partir de la liste des salles disponibles.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' and 'user' differ from the terms used on the same page. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ներկառուցեք սենյակների ընտրիչ, որպեսզի օգտատերերը կարողանան մուտք գործել հասանելի սենյակների ցանկի ցանկացած սենյակ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,13 +172,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says that rooms are chosen from the list of available files.",
+          "suggestion": "Ieguliet telpu atlasītāju, lai ļautu lietotājiem piekļūt jebkurai telpai no pieejamo telpu saraksta.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'kamerselectie' is one word, and embed is 'insluiten'.",
+          "suggestion": "Sluit een kamerselectie in zodat gebruikers een willekeurige kamer uit de lijst met beschikbare kamers kunnen openen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +208,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Incorpore um seletor de salas para permitir que os utilizadores acedam a qualquer sala da lista de salas disponíveis.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,19 +229,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'selector'.",
+          "suggestion": "Încorporați un selector de sală pentru a permite utilizatorilor să acceseze orice sală din lista sălilor disponibile.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+          "suggestion": "Встройте селектор комнат, чтобы пользователи могли получить доступ к любой комнате из списка доступных.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "පරිශ්‍රීලකයින්ට is misspelled and 'from the list of available rooms' reads as 'from the existing list'.",
+          "suggestion": "පවතින කාමර ලැයිස්තුවේ ඕනෑම කාමරයකට ප්‍රවේශ වීමට පරිශීලකයින්ට ඉඩ දීමට කාමර තෝරනයක් කාවද්දන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +286,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is both 'соба' and 'просторија' in one sentence, and 'омогућили' contains a broken letter.",
+          "suggestion": "Уградите селектор собе да бисте корисницима омогућили приступ било којој соби са листе доступних.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Ugradite selektor sobe da biste korisnicima omogućili pristup bilo kojoj sobi sa liste dostupnih.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +334,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'允许列表' is an allow list, while the text means any room from the list of available rooms.",
+          "suggestion": "嵌入房间选择器，让用户能够访问可用房间列表中的任意房间。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Access is \"akses\" in most strings, not \"qasje\".",
+          "suggestion": "Vendosni një përzgjedhës dhomash për t'i lejuar përdoruesit të kenë akses në çdo dhomë nga lista e atyre të disponueshme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

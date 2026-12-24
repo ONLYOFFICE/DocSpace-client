@@ -64,7 +64,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Mixes 'Habilite' and 'desactívela' for the two states of one switch.",
+          "suggestion": "Active esta opción para permitir que las personas envíen invitaciones a través de la sección {{sectionName}}, o desactívela si desea que las invitaciones se realicen únicamente a través de LDAP.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {

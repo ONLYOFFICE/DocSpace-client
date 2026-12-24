@@ -27,6 +27,201 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uploaded is 'subido' here while the upload commands use 'Cargar'.",
+          "suggestion": "Seleccione la carpeta donde se almacenará el contenido cargado.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Téléchargé' reads as downloaded; the settled term for upload is 'téléverser'. / Uploaded content is called downloaded content.",
+          "suggestion": "Sélectionnez le dossier où le contenu téléversé sera stocké.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Folder is 'folder', not 'dosar', and the verb does not agree with 'conținutul'.",
+          "suggestion": "Selectați folderul în care va fi stocat conținutul încărcat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "アップロードされたコンテンツを保存するフォルダを選択してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Content' is uncountable and must not be plural.",
+          "suggestion": "Ընտրեք թղթապանակը, որտեղ կպահվի վերբեռնված բովանդակությունը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla; upload is otpremiti elsewhere.",
+          "suggestion": "Izaberite folder u kom će se čuvati otpremljeni sadržaj.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Uploaded' is 'przesłany' in this section, and 'w którym zostanie przechowywana' is ungrammatical.",
+          "suggestion": "Wybierz folder, w którym będzie przechowywana przesłana zawartość.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Nahazen' (thrown in) is a wrong word, and 'uploaded' is lost.",
+          "suggestion": "Vyberte složku, do které se bude ukládat nahraný obsah.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uploaded content is المرفوع; المُحمَّل also means downloaded.",
+          "suggestion": "حدد المجلد الذي سيتم فيه تخزين المحتوى المرفوع.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The masculine 'прикаченият' does not agree with the neuter 'съдържание', and the content is uploaded, not attached.",
+          "suggestion": "Изберете папката, където ще се съхранява каченото съдържание.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'složku' is Czech, 'nahradené' means replaced instead of uploaded, and the agreement with 'obsah' is wrong. / 'složku' is Czech, 'nahradené' means replaced instead of uploaded, and the agreement is broken.",
+          "suggestion": "Vyberte priečinok, do ktorého sa uloží nahraný obsah.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Vgrajeni' means embedded, not uploaded, and the agreement is broken.",
+          "suggestion": "Izberite mapo, v kateri bo shranjena naložena vsebina.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'aplokātu' and 'augslainots' are not words for folder and uploaded.",
+          "suggestion": "Atlasiet mapi, kurā tiks glabāts augšupielādētais saturs.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

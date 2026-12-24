@@ -76,7 +76,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The uploaded file is called downloaded and the user is told to download it again.",
+          "suggestion": "« {{fileName}} » est ouvert en modification et ne peut pas recevoir de nouvelle version pour le moment ; le fichier téléversé est donc enregistré comme copie distincte. Pour mettre à jour le fichier lui-même, téléversez-le à nouveau une fois la modification terminée.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -166,7 +175,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Posodobiti samo datoteko' reads as 'update only the file' instead of 'update the file itself'.",
+          "suggestion": "»{{fileName}}« je odprt za urejanje in trenutno ne more dobiti nove različice, zato se naložena datoteka shrani kot ločena kopija. Če želite posodobiti izvirno datoteko, jo po končanem urejanju naložite znova.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +196,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Датотека „{{fileName}}“ је отворена за уређивање и тренутно не може да добије нову верзију, па се отпремљена датотека чува као засебна копија. Да бисте ажурирали саму датотеку, отпремите је поново након завршетка уређивања.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "„{{fileName}}“ je otvorena za uređivanje i trenutno ne može da dobije novu verziju, pa se otpremljena datoteka čuva kao zasebna kopija. Da biste ažurirali samu datoteku, otpremite je ponovo nakon završetka uređivanja.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

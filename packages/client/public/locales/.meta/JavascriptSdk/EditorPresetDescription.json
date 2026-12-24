@@ -34,13 +34,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'corresponding room' became 'similar room'.",
+          "suggestion": "قم بتضمين محرر للسماح للمستخدمين بتحرير ملف من الغرفة المعنية.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative \"İstifadəçilərə\" has no verb to govern it, and \"embed\" became \"add\".",
+          "suggestion": "İstifadəçilərin müvafiq otaqdakı faylı redaktə etməsinə imkan vermək üçün redaktor yerləşdirin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +70,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A verbal noun where the sibling preset descriptions say 'Vložte'.",
+          "suggestion": "Vložte editor, který uživatelům umožní upravovat soubor z příslušné místnosti.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -88,7 +115,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The editor app is called by the word for a person ('խմբագիր'), 'embed' became 'install', and 'user' is 'օգտվող'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ներկառուցեք խմբագրիչ, որը թույլ կտա օգտատերերին խմբագրել համապատասխան սենյակի ֆայլը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,13 +154,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The infinitive 'Iegult' differs from the sibling descriptions, which address the user with 'Ieguliet'.",
+          "suggestion": "Ieguliet redaktoru, lai ļautu lietotājiem rediģēt failu no attiecīgās telpas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Embed is 'insluiten' in this section, not 'integreren'.",
+          "suggestion": "Sluit een editor in zodat gebruikers een bestand vanuit de bijbehorende kamer kunnen bewerken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +190,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Incorpore um editor para permitir que os utilizadores editem um ficheiro da sala correspondente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,19 +211,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'editor'.",
+          "suggestion": "Încorporați un editor pentru a permite utilizatorilor să editeze un fișier din sala corespunzătoare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+          "suggestion": "Встройте редактор, чтобы пользователи могли редактировать файл из соответствующей комнаты.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "පරිශ්‍රීලකයින්ට is misspelled and the editor is සංස්කාරකය, not සංස්කරකය.",
+          "suggestion": "අදාළ කාමරයේ ගොනුවක් සංස්කරණය කිරීමට පරිශීලකයින්ට ඉඩ දීමට සංස්කාරකයක් කාවද්දන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +268,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken ('ц' with a combining accent) in two words.",
+          "suggestion": "Уградите уређивач да бисте омогућили корисницима да уређују датотеку из одговарајуће собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +301,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Nhúng trình chỉnh sửa để cho phép người dùng chỉnh sửa tệp từ phòng tương ứng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

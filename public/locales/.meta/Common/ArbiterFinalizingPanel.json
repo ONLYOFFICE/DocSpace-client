@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Bảng điều khiển' is a control panel or dashboard; the expert panel is 'bảng' in the sibling strings.",
+          "suggestion": "Đang hoàn thiện bảng chuyên gia của bạn...",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "ສຳເລັດ is used as a transitive verb, which is ungrammatical",
+          "suggestion": "ກຳລັງຈັດກຽມແຜງຂອງທ່ານຂັ້ນສຸດທ້າຍ...",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

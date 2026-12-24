@@ -64,13 +64,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+          "suggestion": "Puede archivar las salas que no necesite o ponerse en contacto con el superadministrador para actualizar el plan tarifario.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+          "suggestion": "Voit arkistoida tarpeettomat huoneet tai ottaa yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,19 +118,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and archiving is '아카이브' in the interface.",
+          "suggestion": "불필요한 방을 아카이브하거나 슈퍼 관리자에게 문의하여 요금제를 업그레이드할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A tariff plan has two names, the more frequent term is ແຜນລາຄາ; \"archive\" is only \"keep\"",
+          "suggestion": "ທ່ານສາມາດຈັດເກັບຫ້ອງທີ່ບໍ່ຈຳເປັນ ຫຼື ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອຍົກລະດັບແຜນລາຄາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrading the tariff plan is 'jaunināt tarifu plānu' in the sibling banners; 'uzlabot' means to improve.",
+          "suggestion": "Jūs varat arhivēt nevajadzīgās telpas vai sazināties ar superadministratoru, lai jauninātu tarifu plānu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+          "suggestion": "Możesz zarchiwizować niepotrzebne pokoje lub skontaktować się z superadministratorem, aby uaktualnić plan taryfowy.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -208,7 +262,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Archive is '存档' in the section name and buttons, not '归档'.",
+          "suggestion": "您可以存档不需要的房间，或联系超级管理员升级资费套餐。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Vyžaduje' says the app demands access, while it only asks for it.",
+          "suggestion": "<1>{{nameApp}}</1> žádá o možnost přistupovat k následujícím údajům ve <strong>vašem účtu {{organizationName}} {{productName}}</strong>:",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The hyphen before the word for account is missing, the case is wrong, and stray spaces are inside the tag.",
+          "suggestion": "<1>{{nameApp}}</1> haluaa käyttää seuraavia tietoja <strong>{{organizationName}} {{productName}} -tililläsi</strong>:",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'մուտք գործել հետևյալ տվյալներ' lacks the case ending, and the sentence ends with a dot although a list follows.",
+          "suggestion": "<1>{{nameApp}}</1>-ը ցանկանում է մուտք ունենալ <strong>ձեր {{organizationName}} {{productName}} հաշվի</strong> հետևյալ տվյալներին՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "「データにアクセスを要求します」 has the wrong particle; it must be 「データへのアクセス」.",
+          "suggestion": "<1>{{nameApp}}</1>が、<strong>お客様の{{organizationName}} {{productName}}アカウント</strong>の以下のデータへのアクセスを求めています：",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with 'account' needs a hyphen.",
+          "suggestion": "<1>{{nameApp}}</1> wil toegang tot de volgende gegevens in <strong>uw {{organizationName}} {{productName}}-account</strong>:",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"your ... account\" was left in English, and \"acessar\" is Brazilian for \"aceder a\".",
+          "suggestion": "<1>{{nameApp}}</1> gostaria de ter a capacidade de aceder aos seguintes dados na <strong>sua conta {{organizationName}} {{productName}}</strong>:",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "'dvs.' lacks its period, a stray space stands before the colon, and 'să aibă accesul' has a wrong article.",
+          "suggestion": "<1>{{nameApp}}</1> ar dori să aibă acces la următoarele date din <strong>contul dvs. {{organizationName}} {{productName}}</strong>:",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Would like the ability' is copied word by word as 'likes the ability', which nobody would write.",
+          "suggestion": "<1>{{nameApp}}</1> <strong>ඔබේ {{organizationName}} {{productName}} ගිණුමේ</strong> පහත දත්ත වෙත ප්‍රවේශ වීමට අවසර ඉල්ලයි:",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +244,31 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"do të dëshironte aftësinë për të hyrë\" is a word-for-word calque.",
+          "suggestion": "<1>{{nameApp}}</1> kërkon akses në të dhënat e mëposhtme në <strong>llogarinë tuaj të {{organizationName}} {{productName}}</strong>:",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra spaces inside the tags give a leading space and a double space.",
+          "suggestion": "<1>{{nameApp}}</1> жели да приступи следећим подацима у <strong>вашем налогу {{organizationName}} {{productName}}</strong>:",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"plugin\" is spelled \"plagin\" elsewhere.",
+          "suggestion": "Plagin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıdakı siyahıdan plagini aktivləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is titled 'SDK de plugins' but the text says 'Plugin SDK', and enable is 'activar'.",
+          "suggestion": "Use el SDK de plugins para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Active un plugin de la lista a continuación. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,7 +94,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is titled 'SDK de modules complémentaires' but the text says 'Plugin SDK'.",
+          "suggestion": "Utilisez le SDK de modules complémentaires pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Activez un module complémentaire dans la liste ci-dessous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +127,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is titled '플러그인 SDK', but its description leaves 'Plugin SDK' in English.",
+          "suggestion": "플러그인 SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래 목록에서 플러그인을 활성화하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -136,7 +172,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is 'SDK de plugins', but the English 'Plugin SDK' is left.",
+          "suggestion": "Use o SDK de plugins para adicionar novas funcionalidades, conectar serviços de terceiros ou melhorar a experiência existente. Ative um plugin da lista abaixo. Os plugins de exemplo vêm com código-fonte no {{github}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -178,7 +223,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'Plugin SDK' in the interface, not 'Плагин СДК'.",
+          "suggestion": "Користите Plugin SDK да бисте додали нову функционалност, повезали услуге трећих страна или унапредили постојеће искуство. Омогућите додатак са листе испод. Примери додатака долазе са изворним кодом на {{github}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

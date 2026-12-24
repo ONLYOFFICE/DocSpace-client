@@ -58,13 +58,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The date and the price details stand after the participle, copying English word order.",
+          "suggestion": "Das Abonnement wird <1>am {{finalDate}}</1> automatisch mit aktualisierten Preisen und Spezifikationen verlängert — <1>{{price}}/Monat ({{amount}})</1>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After the slash the month must be in the accusative, as in all other prices (/μήνα).",
+          "suggestion": "Η συνδρομή θα ανανεωθεί αυτόματα <1>στις {{finalDate}}</1> με ενημερωμένες τιμές και προδιαγραφές — <1>{{price}}/μήνα ({{amount}})</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +94,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'the space (tila) renews' instead of the subscription (tilaus), with a typo in 'päivitetyeen'.",
+          "suggestion": "Tilaus uusiutuu automaattisesti <1>{{finalDate}}</1> päivitetyillä hinnoilla ja tiedoilla — <1>{{price}}/kk ({{amount}})</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +115,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'ամս' is a cut-off 'ամիս', and the renewal wording differs from the sibling strings ('կերկարաձգվի').",
+          "suggestion": "Բաժանորդագրությունն ավտոմատ կերպով կերկարաձգվի <1>{{finalDate}}-ին</1>՝ թարմացված գներով և տեխնիկական բնութագրերով — <1>{{price}}/ամիս ({{amount}})</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,19 +148,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Subscription\" is ການສະໝັກໃຊ້; the bare ການສະໝັກ means \"application, sign-up\".",
+          "suggestion": "ການສະໝັກໃຊ້ຈະຕໍ່ອາຍຸໂດຍອັດຕະໂນມັດ <1>ໃນວັນທີ {{finalDate}}</1> ດ້ວຍລາຄາ ແລະ ຂໍ້ກຳນົດທີ່ອັບເດດ — <1>{{price}}/ເດືອນ ({{amount}})</1>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Atjaunoti' does not agree with 'abonements', 'datā' is wrong before a date, and '/mēnesis' must be '/mēnesī'.",
+          "suggestion": "Abonements tiks automātiski atjaunots <1>{{finalDate}}</1> ar atjauninātām cenām un specifikācijām — <1>{{price}}/mēnesī ({{amount}})</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Bijgewijzigde' is not a Dutch word; the sibling strings say 'bijgewerkte'.",
+          "suggestion": "Het abonnement wordt automatisch verlengd <1>op {{finalDate}}</1> met bijgewerkte prijzen en specificaties — <1>{{price}}/maand ({{amount}})</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -172,7 +235,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Ažuriranjem' is Serbian or Croatian usage and changes the sense, and 'na' with a date is a calque.",
+          "suggestion": "Naročnina se bo samodejno obnovila <1>dne {{finalDate}}</1> s posodobljenimi cenami in specifikacijami — <1>{{price}}/mesec ({{amount}})</1>",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -184,7 +256,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A date takes no preposition 'на' in Serbian; the sibling renewal strings have the bare date.",
+          "suggestion": "Претплата ће бити аутоматски обновљена <1>{{finalDate}}</1> са ажурираним ценама и спецификацијама — <1>{{price}}/месец ({{amount}})</1>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -197,6 +278,14 @@
           "suggestion": "A pretplata će biti automatski obnovljena <1>dana {{finalDate}}</1> sa ažuriranim cenama i specifikacijama — <1>{{price}}/mesečno ({{amount}})</1>",
           "checked_at": "2026-04-12T16:57:21.863Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A stray 'A' opens the sentence (an English article or a leftover).",
+          "suggestion": "Pretplata će biti automatski obnovljena <1>{{finalDate}}</1> sa ažuriranim cenama i specifikacijama — <1>{{price}} mesečno ({{amount}})</1>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

@@ -64,19 +64,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Nominative after από; the accusative υπερδιαχειριστή is required.",
+          "suggestion": "Η ενσωμάτωση θα λειτουργεί μόνο για τις διευθύνσεις URL που καθορίζονται από τον υπερδιαχειριστή στις ρυθμίσεις του JavaScript SDK.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin is garbled as 'administrador de superadministrador'.",
+          "suggestion": "La incrustación solo funcionará para las URL especificadas por el superadministrador en la configuración del SDK de JavaScript.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive ending of the agent is missing ('pääjärjestelmänvalvoja määrittämien') and the settings are attached to the wrong part of the sentence.",
+          "suggestion": "Upottaminen toimii vain niillä URL-osoitteilla, jotka pääjärjestelmänvalvoja on määrittänyt JavaScript SDK -asetuksissa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,19 +115,46 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive ending is missing in \"գերադմինիստրատոր կողմից\". / the agent of 'կողմից' must be in the genitive: 'գերադմինիստրատորի կողմից'.",
+          "suggestion": "Ներկառուցումը կաշխատի միայն JavaScript SDK-ի կարգավորումներում գերադմինիստրատորի կողմից նշված URL-ների համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'amministratore di superamministratore' is a garbled rendering of 'Full admin'.",
+          "suggestion": "L'incorporamento funzionerà solo per gli URL specificati dal superamministratore nelle impostazioni dell'SDK JavaScript.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin is written with a doubled word 「スーパー管理者管理者」",
+          "suggestion": "埋め込みは、JavaScript SDKの設定でスーパー管理者が指定したURLに対してのみ機能します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,7 +178,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'JavaScript SDK-instellingen' lacks its hyphen.",
+          "suggestion": "Insluiten werkt alleen voor de URL's die door de superbeheerder zijn opgegeven in de JavaScript SDK-instellingen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,19 +199,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"administrator of the super administrator\"; the role is just \"superadministrador\", and settings are \"definições\".",
+          "suggestion": "A incorporação só funcionará para os URLs especificados pelo superadministrador nas definições do SDK JavaScript.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' became the nonsensical 'administrador do superadministrador'.",
+          "suggestion": "A incorporação só funcionará para as URLs especificadas pelo superadministrador nas configurações do SDK JavaScript.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Wrong diacritic: 'Încorporarea', not 'Incorporarea'.",
+          "suggestion": "Încorporarea este posibilă numai pentru adresele URL pe care superadministratorul le-a indicat în setările JavaScript SDK.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +250,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Embedding is rendered as 'including' instead of 'කාවැද්දීම', and 'පරිපාලකා' is misspelled.",
+          "suggestion": "කාවැද්දීම ක්‍රියාත්මක වන්නේ සුපිරි පරිපාලක විසින් JavaScript SDK සැකසුම්වල දක්වන ලද URL සඳහා පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +277,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"URL-në r\" and the doubled \"administratori i superadministratori\" are broken, and embedding is \"ngulitje\" in the same bar.",
+          "suggestion": "Ngulitja do të funksionojë vetëm për URL-të e specifikuara nga superadministratori në cilësimet e JavaScript SDK.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -208,13 +316,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "The role is doubled: 'quản trị viên siêu quản trị viên'.",
+          "suggestion": "Việc nhúng sẽ chỉ hoạt động đối với các URL do siêu quản trị viên chỉ định trong cài đặt SDK JavaScript.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'管理员' is doubled in the role name: '超级管理员管理员'.",
+          "suggestion": "嵌入仅适用于 JavaScript SDK 设置中超级管理员指定的 URL。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

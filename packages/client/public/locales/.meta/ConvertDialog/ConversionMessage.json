@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is rendered as 'تحميل', which reads as download; the term is رفع.",
+          "suggestion": "سيتم تحويل جميع المستندات التي ترفعها إلى تنسيق Office Open XML (docx أو xlsx أو pptx) للتحرير بشكل أسرع.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,13 +61,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'hochgeladenden', and the compound 'Office-Open-XML-Format' is written without hyphens.",
+          "suggestion": "Alle hochgeladenen Dokumente werden für eine schnellere Bearbeitung in das Office-Open-XML-Format (DOCX, XLSX oder PPTX) konvertiert.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The format name Office Open XML is taken apart into 'Office format with open XML format'.",
+          "suggestion": "Όλα τα έγγραφα που ανεβάζετε θα μετατραπούν σε μορφή Office Open XML (docx, xlsx ή pptx) για ταχύτερη επεξεργασία.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +103,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is rendered as transférer here, and the English conjunction or is left in the format list.",
+          "suggestion": "Tous les documents téléversés seront convertis au format Office Open XML (docx, xlsx ou pptx) pour garantir une édition rapide.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,7 +124,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing in 'per modifica più rapida'; the sibling string has 'per una modifica più rapida'.",
+          "suggestion": "Tutti i documenti caricati verranno convertiti nel formato Office Open XML (docx, xlsx o pptx) per una modifica più rapida.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "Adds faster viewing, which the English does not promise.",
+          "suggestion": "Wszystkie wgrane przez Ciebie dokumenty zostaną przekonwertowane do formatu Office Open XML (docx, xlsx lub pptx), aby umożliwić szybszą edycję.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The format name Office Open XML is half translated, while the sibling message keeps it; 'all' is misspelled.",
+          "suggestion": "ඔබ උඩුගත කරන සියලුම ලේඛන වේගයෙන් සංස්කරණය කිරීම සඳහා Office Open XML ආකෘතියට (docx, xlsx හෝ pptx) හරවනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +229,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Prenešene' means downloaded (and is misspelled); the text is about uploaded documents.",
+          "suggestion": "Vsi dokumenti, ki jih naložite, bodo pretvorjeni v format Office Open XML (docx, xlsx ali pptx) za hitrejše urejanje.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letter: 'биц́е' instead of 'биће'.",
+          "suggestion": "Сви документи које отпремите биће конвертовани у Office Open XML формат (docx, xlsx или pptx) ради бржег уређивања.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,7 +271,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+          "suggestion": "Усі документи, які ви завантажуєте, буде конвертовано в формат Office Open XML (docx, xlsx або pptx) для більш швидкого редагування.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -203,6 +293,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"ndarkoni\" is a typo for \"ngarkoni\" (upload).",
+          "suggestion": "Të gjitha dokumentet që ngarkoni do të konvertohen në formatin Office Open XML (docx, xlsx ose pptx) për redaktim më të shpejtë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

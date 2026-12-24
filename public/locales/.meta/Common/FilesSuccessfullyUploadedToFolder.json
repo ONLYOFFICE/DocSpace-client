@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The genitive plural is wrong for 2-4 items; use a form that does not depend on the number.",
+          "suggestion": "<2>Элементы ({{qty}})</2> успешно загружены в <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Elementów' is wrong for 1 to 4 items; the sibling copy and move messages give the variants.",
+          "suggestion": "Pomyślnie przesłano <2>{{qty}} element(-y/-ów)</2> do <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Files and folders are 'mục', not 'phần tử'.",
+          "suggestion": "<2>{{qty}} mục</2> đã được tải lên thành công vào <1>{{folderName}}</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

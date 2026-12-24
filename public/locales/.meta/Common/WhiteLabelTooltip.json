@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The articles before 'Retina displays' and 'displays' are wrong, 'resolutions' should be singular, and a comma is missing after the introductory phrase.",
+          "suggestion": "The sizes are shown for Retina displays. For displays with standard resolution, the logo width and height will be resized accordingly upon upload.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload must be رفع, width is mistakable in 'حجم عرض الشعار', and there is a space before the comma.",
+          "suggestion": "يتم عرض الأحجام لشاشات Retina. بالنسبة لشاشات العرض ذات الدقة القياسية، سيتم تغيير عرض الشعار وارتفاعه وفقًا لذلك عند الرفع.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'το πλάτος και το ύψος θα αλλάξουν ανάλογα το μέγεθος' is not a grammatical sentence.",
+          "suggestion": "Τα μεγέθη εμφανίζονται για οθόνες Retina. Για οθόνες με τυπική ανάλυση, το πλάτος και το ύψος του λογότυπου θα προσαρμοστούν ανάλογα κατά τη μεταφόρτωση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,19 +97,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "A compound with the brand name Retina needs a hyphen, and the second sentence is hard to parse.",
+          "suggestion": "Koot näytetään Retina-näytöille. Vakioresoluution näyttöjä varten logon leveys ja korkeus muutetaan vastaavasti latauksen yhteydessä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upon upload is translated as upon download.",
+          "suggestion": "Les tailles sont indiquées pour les écrans Retina. Pour les écrans de résolution standard, la largeur et la hauteur du logo seront redimensionnées en conséquence lors du téléversement.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'լուծումներ' are solutions; screen resolution is 'լուծաչափ'. The resize happens upon upload, and the logo is 'լոգո' in the sibling strings.",
+          "suggestion": "Չափերը ցուցադրվում են Retina էկրանների համար: Ստանդարտ լուծաչափով էկրանների համար լոգոյի լայնությունը և բարձրությունը համապատասխանաբար կչափափոխվեն վերբեռնելիս:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +160,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Resized accordingly upon upload\" became \"resized according to the upload\".",
+          "suggestion": "ຂະໜາດທີ່ສະແດງແມ່ນສຳລັບຈໍສະແດງຜົນ Retina. ສຳລັບຈໍສະແດງຜົນທີ່ມີຄວາມລະອຽດມາດຕະຖານ, ຄວາມກວ້າງ ແລະ ຄວາມສູງຂອງໂລໂກ້ຈະຖືກປັບໃຫ້ເໝາະສົມເມື່ອອັບໂຫຼດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +181,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Retina-schermen' needs a hyphen and no article.",
+          "suggestion": "De afmetingen zijn weergegeven voor Retina-schermen. Voor beeldschermen met standaardresoluties worden de breedte en hoogte van het logo bij het uploaden dienovereenkomstig aangepast.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Wyświetlane dla wyświetlaczy' is a clumsy repetition; the sizes are given for Retina displays.",
+          "suggestion": "Podane rozmiary dotyczą wyświetlaczy Retina. W przypadku wyświetlaczy o standardowej rozdzielczości szerokość i wysokość logo zostaną odpowiednio dostosowane po wgraniu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +217,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Accordingly upon upload' became 'according to the upload'; the logo is resized proportionally when it is uploaded.",
+          "suggestion": "Os tamanhos são mostrados para telas Retina. Para telas com resolução padrão, a largura e a altura do logotipo serão redimensionadas proporcionalmente durante o upload.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The labels this tooltip explains say 'logo', not 'siglă'.",
+          "suggestion": "Dimensiunile sunt specificate pentru ecranele Retina. Pentru ecranele cu rezoluție standard, lățimea și înălțimea logo-ului se redimensionează corespunzător la încărcare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The active verb 'shows' has no subject; the sizes are shown, so the passive is needed.",
+          "suggestion": "ප්‍රමාණ පෙන්වා ඇත්තේ රෙටිනා සංදර්ශක සඳහා ය. සම්මත විභේදන සහිත සංදර්ශක සඳහා උඩුගත කිරීමේදී ලාංඡනයේ පළල සහ උස ඊට අනුරූපව යළි ප්‍රමාණනය කෙරේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +298,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+          "suggestion": "Розміри вказані для дисплеїв Retina. Для дисплеїв зі стандартною роздільною здатністю ширина та висота логотипа будуть відповідно змінені після завантаження.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -202,7 +319,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says the size will be displayed for Retina screens, while the text explains that the sizes given are those for Retina displays.",
+          "suggestion": "所示尺寸适用于 Retina 显示屏。对于标准分辨率的显示屏，徽标的宽度和高度将在上传时相应调整。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

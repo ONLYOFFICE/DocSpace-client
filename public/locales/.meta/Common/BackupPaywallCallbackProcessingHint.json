@@ -24,6 +24,186 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English, while the sibling processing hints say portefeuille.",
+          "suggestion": "Recharge de votre portefeuille et activation des sauvegardes supplémentaires en cours. Cela prend généralement quelques secondes.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+          "suggestion": "Stiamo ricaricando il tuo portafoglio e attivando i backup aggiuntivi. Di solito richiede solo pochi secondi.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' and top up is 'a alimenta' in most of the interface.",
+          "suggestion": "Se alimentează portofelul dvs. și se activează copiile de rezervă suplimentare. Acest lucru durează de obicei câteva secunde.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'top up' is the settled 'լիցքավորել'; this string says 'համալրել'.",
+          "suggestion": "Ձեր դրամապանակի լիցքավորում և լրացուցիչ պահուստային պատճենների ակտիվացում։ Սա սովորաբար պահանջում է մի քանի վայրկյան։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service is 'Dodatečné zálohy' in the settings, here 'další zálohy', which reads as merely more backups.",
+          "suggestion": "Doplňujeme vaši peněženku a aktivujeme dodatečné zálohy. Obvykle to trvá jen několik sekund.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Cüzdanınız yükleniyor' means the wallet is loading, not that money is being added; the service is also 'ek yedeklemeler' elsewhere.",
+          "suggestion": "Cüzdanınıza para yükleniyor ve ek yedeklemeler etkinleştiriliyor. Bu genellikle birkaç saniye sürer.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up the wallet is 'doplniť' in the interface, not 'dobiť'.",
+          "suggestion": "Dopĺňame vašu peňaženku a aktivujeme ďalšie zálohy. Zvyčajne to trvá niekoľko sekúnd.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up is 'φόρτιση', not 'επαναφόρτιση'.",
+          "suggestion": "Φόρτιση του πορτοφολιού σας και ενεργοποίηση των πρόσθετων αντιγράφων ασφαλείας. Αυτό συνήθως διαρκεί λίγα δευτερόλεπτα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Cüzdanınız doldurulur və əlavə ehtiyat nüsxələr aktivləşdirilir. Bu adətən bir neçə saniyə çəkir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+          "suggestion": "Po mbushim portofolin tuaj dhe po aktivizojmë kopjet rezervë shtesë. Kjo zakonisht zgjat vetëm pak sekonda.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "ඔබේ පසුම්බිය පුරවමින් සහ අතිරේක උපස්ථ සක්‍රිය කරමින්. මෙයට සාමාන්‍යයෙන් තත්පර කිහිපයක් ගතවේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ກຳລັງເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ ແລະ ເປີດໃຊ້ງານການສຳຮອງຂໍ້ມູນເພີ່ມເຕີມ. ໂດຍປົກກະຕິແລ້ວຈະໃຊ້ເວລາພຽງບໍ່ເທົ່າໃດວິນາທີ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

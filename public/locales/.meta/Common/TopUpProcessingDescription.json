@@ -17,6 +17,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Les crédits seront ajoutés à votre portefeuille une fois le paiement effectué. Attendez qu'il soit effectué ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface.",
+          "suggestion": "Das Guthaben wird Ihrem Wallet gutgeschrieben, sobald die Zahlung abgeschlossen ist. Warten Sie die Zahlung ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up is 'doplnit' in the interface, here 'dobít'.",
+          "suggestion": "Kredity budou přidány do vaší peněženky po dokončení platby. Vyčkejte na ni, nebo peněženku doplňte znovu, jen pokud potřebujete více kreditů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up is 'recarregar' in the interface; 'carregue' without an object reads as 'upload'.",
+          "suggestion": "Os créditos serão adicionados à sua carteira assim que o pagamento for concluído. Aguarde a conclusão ou faça uma nova recarga apenas se precisar de mais créditos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Ödəniş tamamlandıqdan sonra kreditlər cüzdanınıza əlavə olunacaq. Onun tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, cüzdanı yenidən doldurun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

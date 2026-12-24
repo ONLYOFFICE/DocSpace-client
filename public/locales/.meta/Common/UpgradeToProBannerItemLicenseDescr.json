@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"subscription\" is \"abunəlik\" elsewhere.",
+          "suggestion": "+ Funksionallıq və təhlükəsizlik yeniləmələri üçün 1 illik abunəlik.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says 'subscription for functionality, and security updates' instead of updates of both functionality and security.",
+          "suggestion": "+ 1-годишен абонамент за актуализации на функционалността и сигурността.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Subscription\" is worded as \"application for the right to use\", and \"functionality updates\" became \"updates of work\".",
+          "suggestion": "+ ການສະໝັກໃຊ້ 1 ປີສຳລັບການອັບເດດຟັງຊັນ ແລະ ຄວາມປອດໄພ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -180,7 +207,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as 'a subscription for functionality, and security updates'; both words qualify the updates, and '1-годишња' is not idiomatic.",
+          "suggestion": "+ једногодишња претплата на функционална и безбедносна ажурирања.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -204,7 +240,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as 'register for 1 year in order to update'; it is a subscription to functionality and security updates.",
+          "suggestion": "+ Gói đăng ký 1 năm cho các bản cập nhật chức năng và bảo mật.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

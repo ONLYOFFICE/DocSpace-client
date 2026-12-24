@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": true,
       "ai_model": "claude-opus-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Permissions are 'الصلاحيات' in the interface, not 'الأذونات'.",
+          "suggestion": "تواصل مع المسؤول العام للحصول على الصلاحيات المطلوبة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {

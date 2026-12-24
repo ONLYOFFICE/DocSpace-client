@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chats are دردشات الذكاء الاصطناعي in the interface, not محادثات.",
+          "suggestion": "فعّل البحث على الويب لجلب معلومات فورية من الإنترنت إلى دردشات الذكاء الاصطناعي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chats are 'chats de IA' here, while the settled term is 'chat con IA'.",
+          "suggestion": "Active la búsqueda web para incorporar información en tiempo real de internet a los chats con IA.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -148,13 +166,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chat is 'ИИ-чат' everywhere else, not 'чат ИИ'.",
+          "suggestion": "Включите веб-поиск, чтобы получать актуальную информацию из интернета в ИИ-чатах.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The word for 'enable' is misspelled and chats use another word than the settled term.",
+          "suggestion": "අන්තර්ජාලයෙන් තත්කාලීන තොරතුරු AI කතාබහ වෙත ගෙන ඒම සඳහා වෙබ් සෙවුම සක්‍රිය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,7 +220,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Veb is capitalized in the middle of the sentence.",
+          "suggestion": "Omogućite veb pretragu da biste u AI ćaskanja unosili informacije u realnom vremenu sa interneta.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +253,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+          "suggestion": "启用网络搜索，将互联网上的实时信息引入 AI 对话。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

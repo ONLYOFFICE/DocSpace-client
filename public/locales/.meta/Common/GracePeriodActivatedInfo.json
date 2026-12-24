@@ -64,7 +64,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says 'the paid period' instead of the grace period after a missed payment, which is the opposite.",
+          "suggestion": "Die Übergangsfrist gilt <1>vom {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +91,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Grace period is 'armoaika' elsewhere, and the dash between the two dates is missing.",
+          "suggestion": "Armoaika on voimassa <1>{{fromDate}}–{{byDate}}</1> (päivää jäljellä: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,13 +112,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"արդյունավետ է\" means efficient, not in effect; \"to\" is lost and the punctuation is Latin.",
+          "suggestion": "Արտոնյալ ժամանակահատվածը գործում է <1>{{fromDate}}-ից մինչև {{byDate}}</1> (մնացած օրեր՝ {{delayDaysCount}})։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'periodo di grazia' in the related banners, but 'periodo di tolleranza' here.",
+          "suggestion": "Il periodo di grazia è valido <1>dal {{fromDate}} al {{byDate}}</1> (giorni rimanenti: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -124,19 +160,46 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There is a double space around the opening tag, 'no' is outside it, and 'atlikušas' should be definite.",
+          "suggestion": "Pagarinājuma periods ir spēkā <1>no {{fromDate}} līdz {{byDate}}</1> (atlikušās dienas: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled term is 'respijtperiode'; 'wachtperiode' means a waiting period. / 'Wachtperiode' means waiting period; the grace period is 'respijtperiode'.",
+          "suggestion": "De respijtperiode is van kracht <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Grace period' is 'okres karencji' in most strings, not 'okres prolongaty'.",
+          "suggestion": "Okres karencji obowiązuje <1>od {{fromDate}} do {{byDate}}</1> (pozostało dni: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -148,13 +211,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Grace period' is 'período de carência' in all other strings, not 'período de tolerância'.",
+          "suggestion": "O período de carência está em vigor <1>de {{fromDate}} a {{byDate}}</1> (dias restantes: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The first letters of 'Perioada' are cut off, a cedilla letter is used and the range should start with 'de la'.",
+          "suggestion": "Perioada de grație este în vigoare <1>de la {{fromDate}} până la {{byDate}}</1> (zile rămase: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,13 +253,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the grace period will be active, while it is already in effect.",
+          "suggestion": "Doba odkladu platby je aktívna <1>od {{fromDate}} do {{byDate}}</1> (zostávajúce dni: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The grace period is \"obdobje odloga\", not \"odložno obdobje\".",
+          "suggestion": "Obdobje odloga velja <1>od {{fromDate}} do {{byDate}}</1> (preostalo dni: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,13 +289,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English 'from' is left in Cyrillic letters as 'фром'.",
+          "suggestion": "Грејс период важи <1>од {{fromDate}} до {{byDate}}</1> (преостало дана: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The English word 'from' is left in the sentence.",
+          "suggestion": "Grejs period važi <1>od {{fromDate}} do {{byDate}}</1> (preostalo dana: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -214,13 +331,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Thời gian gia hạn' means a renewal or extension period; grace period is 'thời gian ân hạn' in all other strings, and 'số ngày còn' is unfinished.",
+          "suggestion": "Thời gian ân hạn có hiệu lực <1>từ {{fromDate}} đến {{byDate}}</1> (số ngày còn lại: {{delayDaysCount}}).",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'将于…间生效' says that the grace period will start in the future, while it is already in effect.",
+          "suggestion": "宽限期有效期为 <1>{{fromDate}} 至 {{byDate}}</1>（剩余天数：{{delayDaysCount}}）。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

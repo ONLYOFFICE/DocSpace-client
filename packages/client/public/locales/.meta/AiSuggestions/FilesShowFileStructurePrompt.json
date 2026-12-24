@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The section name in 'в разделе Файлы' needs quotation marks in Russian.",
+          "suggestion": "Покажите файлы и папки в разделе «Файлы» и кратко объясните, как они организованы. Если эта информация не указана, спросите меня об охвате, периоде и желаемом уровне детализации.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'folder' is not the settled 'թղթապանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Ցույց տվեք Ֆայլեր բաժնի ֆայլերն ու թղթապանակները և հակիրճ բացատրեք, թե ինչպես են դրանք կազմակերպված։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ծավալի, ժամանակահատվածի և ցանկալի մանրամասնության մակարդակի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εμφανίστε τα αρχεία και τους φακέλους στην ενότητα «Αρχεία» και εξηγήστε σύντομα πώς είναι οργανωμένα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το εύρος, τη χρονική περίοδο και το επιθυμητό επίπεδο λεπτομέρειας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shfaqni skedarët dhe dosjet në seksionin Skedarë dhe shpjegoni shkurt si janë organizuar. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, periudhën kohore dhe nivelin e dëshiruar të detajeve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

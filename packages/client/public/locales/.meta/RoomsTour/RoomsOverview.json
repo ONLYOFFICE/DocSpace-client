@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "ルームは、プロジェクトやタスクを中心にファイルと人をまとめます。ルームの種類とメンバーの役割によって、各自がファイルをどのように扱えるかが決まります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

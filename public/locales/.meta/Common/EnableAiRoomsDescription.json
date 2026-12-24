@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Access rights are 'حقوق الوصول' per the term list, not 'أذونات الوصول'.",
+          "suggestion": "مساحات عمل قابلة للتخصيص لتنظيم الملفات والتعاون مع الفرق أو العملاء. حدد حقوق الوصول والبيئات المخصصة لكل مشروع.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"özəlləşdirilə bilən\" means \"that can be privatized\" in Azerbaijani; customizable is \"fərdiləşdirilə bilən\".",
+          "suggestion": "Faylları təşkil etmək və komandalar və ya müştərilərlə əməkdaşlıq etmək üçün fərdiləşdirilə bilən iş sahələri. Hər layihə üçün xüsusi giriş hüquqları və mühitlər təyin edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Access rights are մուտքի իրավունքներ, not մատչման. / 'access rights' is 'մուտքի իրավունքներ' elsewhere.",
+          "suggestion": "Հարմարեցվող աշխատանքային տարածքներ՝ ֆայլերը կազմակերպելու և թիմերի կամ հաճախորդների հետ համագործակցելու համար։ Սահմանեք յուրաքանչյուր նախագծի համար հարմարեցված մուտքի իրավունքներ և միջավայրեր։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ພື້ນທີ່ເຮັດວຽກທີ່ສາມາດປັບແຕ່ງໄດ້ສຳລັບການຈັດການໄຟລ໌ ແລະ ການເຮັດວຽກຮ່ວມກັນກັບທີມ ຫຼື ລູກຄ້າ. ກຳນົດສິດການເຂົ້າເຖິງ ແລະ ສະພາບແວດລ້ອມທີ່ເໝາະສົມສຳລັບແຕ່ລະໂຄງການ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +160,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Workspaces' is 'przestrzenie robocze', as in the title of the same dialog.",
+          "suggestion": "Konfigurowalne przestrzenie robocze do organizowania plików i współpracy z zespołami lub klientami. Ustaw dostosowane prawa dostępu i środowiska dla każdego projektu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Clients' became 'servers' (සේවාදායකයින්), and workspaces are 'කාර්ය ඉඩ' instead of 'වැඩ අවකාශ'.",
+          "suggestion": "ගොනු සංවිධානය කිරීමට සහ කණ්ඩායම් හෝ සේවාලාභීන් සමඟ සහයෝගයෙන් වැඩ කිරීමට අභිරුචිකරණය කළ හැකි වැඩ අවකාශ. එක් එක් ව්‍යාපෘතිය සඳහා ගැළපෙන ප්‍රවේශ අයිතිවාසිකම් සහ පරිසර සකසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

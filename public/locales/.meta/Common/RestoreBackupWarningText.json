@@ -82,7 +82,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Une fois terminé, toutes les modifications' has no matching subject; it is the process that is finished.",
+          "suggestion": "Votre espace de travail sera indisponible pendant le processus de restauration. Une fois celui-ci terminé, toutes les modifications effectuées après le point de restauration sélectionné seront perdues.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +109,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is 「復元」 everywhere, also in the next sentence, not 「リストア」",
+          "suggestion": "ワークスペースは復元中に使用できなくなります。復元が完了すると、選択した復元ポイント以降に行われたすべての変更が失われます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -142,7 +160,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Concluída' does not agree with 'processo de restauração', which is masculine.",
+          "suggestion": "Seu espaço de trabalho ficará indisponível durante o processo de restauração. Assim que ele for concluído, todas as alterações feitas após o ponto de restauração selecionado serão perdidas.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +187,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Restore is not named with the settled term used on the rest of the page.",
+          "suggestion": "පුනර්ස්ථාපන ක්‍රියාවලිය අතරතුර ඔබගේ වැඩ අවකාශය ලබා ගත නොහැකි වනු ඇත. එය අවසන් වූ පසු, තෝරාගත් පුනර්ස්ථාපන ලක්ෂ්‍යයෙන් පසුව සිදු කළ සියලුම වෙනස්කම් අහිමි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

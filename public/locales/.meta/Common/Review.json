@@ -76,13 +76,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The string names a room type and an access level, but the translation is a command to the user.",
+          "suggestion": "Nəzərdən keçirmə",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The reviewing permission is labelled 'Преглед', the same word as for viewing, so the two access levels cannot be told apart.",
+          "suggestion": "Рецензиране",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -95,6 +113,14 @@
           "suggestion": "Kontrola or Recenze",
           "checked_at": "2026-04-13T09:06:41.373Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface calls reviewing 'revize', not 'prověření'; the word stands next to infinitives (Upravit, Okomentovat) and is inserted after 'možnost', so it must stay a verb.",
+          "suggestion": "Revidovat",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -102,13 +128,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "English is left in; the word is also inserted in lower case into 'kann {{accessRights}}', where the siblings are verbs such as 'Kommentieren'.",
+          "suggestion": "Überprüfen",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Αξιολόγηση means 'evaluation' or 'rating'; reviewing documents is αναθεώρηση and the role is Αναθεωρητής.",
+          "suggestion": "Αναθεώρηση",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -120,7 +164,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The review permission is 'tarkistaminen' in the role texts; 'tarkastelu' is used for viewing.",
+          "suggestion": "Tarkistaminen",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -150,13 +203,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The review permission is '검토' in the rest of the interface (검토자, 보기, 검토), not '리뷰'.",
+          "suggestion": "검토",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Review\" is \"check back\" here and ທົບທວນ in the descriptions of the same right",
+          "suggestion": "ທົບທວນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -175,6 +246,14 @@
           "suggestion": "Beoordeling",
           "checked_at": "2026-04-13T09:07:33.342Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The imperative 'Beoordeel' is a command, while the label names a room type and an access right.",
+          "suggestion": "Beoordelen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -220,7 +299,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The single word of the label is misspelled.",
+          "suggestion": "සමාලෝචනය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -246,13 +334,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The access right 'Review' is translated as 'Преглед' (view), so it cannot be told from viewing; the term is 'рецензирање'.",
+          "suggestion": "Рецензирање",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Pregled' means viewing or preview, so the Review access right looks like read-only access; the interface uses 'recenziranje' for it.",
+          "suggestion": "Recenziranje",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -264,7 +370,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The access right is reviewing a document; \"Огляд\" is the word used for \"Overview\".",
+          "suggestion": "Рецензування",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

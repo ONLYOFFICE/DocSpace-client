@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "بصمة الأصبع is a human finger's print, not a key fingerprint, and the list in brackets mixes adverbs with a bare noun.",
+          "suggestion": "عند الشك، تحقق من بصمة المفتاح الجديدة مع المستخدم عبر قناة موثوقة أخرى (شخصياً أو هاتفياً أو عبر بريد إلكتروني موقّع) قبل الوثوق بها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Vahvista käyttäjältä' has the wrong verb for checking with someone, and the listed channels are in mismatched forms.",
+          "suggestion": "Epäselvässä tilanteessa varmista uusi sormenjälki käyttäjältä toisen luotetun kanavan kautta (kasvokkain, puhelimitse, allekirjoitetulla sähköpostilla), ennen kuin luotat siihen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -112,7 +130,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Pirms' cannot govern an infinitive ('pirms tam uzticēties'); a finite verb is needed.",
+          "suggestion": "Ja rodas šaubas, pirms uzticaties jaunajam nospiedumam, pārbaudiet to kopā ar lietotāju, izmantojot citu uzticamu kanālu (klātienē, pa tālruni, ar parakstītu e-pastu).",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -178,13 +205,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Пре него што му поверите' means 'before you entrust to him' instead of 'before trusting it', and the key fingerprint is called a human one.",
+          "suggestion": "У случају сумње, проверите нови отисак кључа са корисником путем другог поузданог канала (лично, телефоном, потписаним имејлом) пре него што му верујете.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "U slučaju sumnje, verifikujte novi otisak sa korisnikom putem drugog pouzdanog kanala (lično, telefonom, potpisanim email-om) pre davanja poverenja.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

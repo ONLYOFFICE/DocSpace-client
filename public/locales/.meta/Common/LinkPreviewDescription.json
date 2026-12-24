@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+          "suggestion": "تعاون في الغرف، واجمع البيانات عبر النماذج، وأدر الملفات، وأتمت سير عمل المستندات باستخدام الذكاء الاصطناعي دون تبديل الأدوات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+          "suggestion": "Otaqlarda birgə işləyin, formalarla məlumat toplayın, faylları idarə edin və sənəd iş axınlarını AI ilə avtomatlaşdırın, alətlər arasında keçid etmədən.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -154,7 +172,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses a rejected word for forms, and the 'without switching tools' phrase dangles after the sentence.",
+          "suggestion": "මෙවලම් මාරු නොකරම කාමරවල සහයෝගයෙන් කටයුතු කරන්න, පෝරම මගින් දත්ත රැස් කරන්න, ගොනු කළමනාකරණය කරන්න සහ AI ආධාරයෙන් ලේඛන කාර්ය ප්‍රවාහ ස්වයංක්‍රීය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

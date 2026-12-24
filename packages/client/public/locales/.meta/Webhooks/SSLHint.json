@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Qiyabi olaraq\" means \"in absentia\", not \"by default\", and \"payloadları\" is left in English.",
+          "suggestion": "Defolt olaraq, məlumat yüklərini çatdırarkən SSL sertifikatlarını yoxlayırıq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Полезни товари' is a literal calque of 'payloads' that suggests cargo; the section uses 'данни'.",
+          "suggestion": "По подразбиране проверяваме SSL сертификатите при доставяне на данните.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,13 +100,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "'payload' is left in English with an Armenian plural ending; the field label says 'օգտակար բեռ'.",
+          "suggestion": "Լռելյայնորեն մենք ստուգում ենք SSL վկայականները օգտակար բեռն առաքելիս:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Carichi utili' is a freight term; Italian developers say 'payload', as the button 'Visualizza payload grezzo' does.",
+          "suggestion": "Per impostazione predefinita, verifichiamo i certificati SSL durante la consegna dei payload.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -124,25 +160,61 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Ładunki danych' is a calque of 'payload' used nowhere else; the section says 'dane właściwe'.",
+          "suggestion": "Domyślnie weryfikujemy certyfikaty SSL podczas dostarczania danych właściwych.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'payloads' is left in English although it is 'carga útil' in the other webhook strings, and 'Por padrão' is Brazilian.",
+          "suggestion": "Por predefinição, verificamos os certificados SSL ao entregar cargas úteis.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Payload' is 'carga útil' in the other webhook strings on this page.",
+          "suggestion": "Por padrão, verificamos os certificados SSL ao entregar cargas úteis.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'certificate' needs the article, and 'livrării de sarcină' reads as delivery of a task (or childbirth).",
+          "suggestion": "În mod implicit, certificatele SSL sunt verificate la livrarea payload-urilor.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -184,7 +256,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The payload is 'payload' in the neighbouring strings; 'yükleri teslim etmek' reads as delivering cargo.",
+          "suggestion": "Varsayılan olarak, payload'ları teslim ederken SSL sertifikalarını doğruluyoruz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,7 +277,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The English plural 'payloads' is kept, while other strings use 'payload'.",
+          "suggestion": "Theo mặc định, chúng tôi xác minh chứng chỉ SSL khi gửi payload.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

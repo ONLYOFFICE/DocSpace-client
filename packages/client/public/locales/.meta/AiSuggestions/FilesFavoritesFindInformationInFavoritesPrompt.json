@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք որոշակի տեղեկություն իմ նախընտրելի ֆայլերում։ Հարցրեք ինձ, թե ինչ եմ փնտրում, ապա ցույց տվեք համապատասխան ֆայլերը և ամփոփեք գտածը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Estar à procura\" requires \"de\", so \"o que estou à procura\" is ungrammatical.",
+          "suggestion": "Procure informação específica nos meus ficheiros favoritos. Pergunte-me o que procuro e, em seguida, mostre os ficheiros relevantes e resuma o que encontrou.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni një informacion të caktuar në skedarët e mi të preferuar. Më pyetni çfarë kërkoj, më pas shfaqni skedarët përkatës dhe përmblidhni atë që gjetët.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

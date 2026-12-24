@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the interface uses the singular.",
+          "suggestion": "لا يوجد وكلاء يطابقون الفلتر الحالي. قم بتعديل الفلتر أو مسحه لرؤية جميع الوكلاء المتاحين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Üstə düşən\" is a broken form of \"üst-üstə düşən\", and \"silin\" suggests deleting the filter.",
+          "suggestion": "Cari filtrinizə uyğun agent yoxdur. Bütün mövcud agentləri görmək üçün filtri dəyişin və ya təmizləyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Filter is 'զտիչ', here 'ֆիլտր'. / 'filter' is the settled 'զտիչ'; this string says 'ֆիլտր'.",
+          "suggestion": "Ձեր ներկայիս զտիչին համապատասխանող գործակալներ չկան: Կարգավորեք զտիչը կամ մաքրեք այն՝ բոլոր հասանելի գործակալները տեսնելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,7 +145,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence is a fragment without a main verb.",
+          "suggestion": "Er zijn geen agenten die overeenkomen met uw huidige filter. Pas het filter aan of wis het om alle beschikbare agenten te zien.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +178,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Filtru dvs' lacks the definite article and the period of the abbreviation; 'Configurați' is the wrong verb for adjusting a filter.",
+          "suggestion": "Niciun agent nu corespunde filtrului dvs. actual. Modificați sau goliți filtrul pentru a afișa toți agenții disponibili.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +205,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'neodpovedajú' means 'do not answer'; matching is 'nezodpovedajú', and the filter is singular.",
+          "suggestion": "Vášmu aktuálnemu filtru nezodpovedajú žiadni agenti. Upravte filter alebo ho vymažte, aby ste videli všetkých dostupných agentov.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

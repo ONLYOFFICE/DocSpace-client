@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Please specify Login user who has' lacks an article and does not make clear that a login is expected.",
+          "suggestion": "Please specify the login of a user who has read access rights to the LDAP server.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'تحديد دخول للمستخدم' does not say that a login name is expected, and server became directory.",
+          "suggestion": "يرجى تحديد اسم تسجيل الدخول للمستخدم الذي لديه حقوق القراءة من خادم LDAP.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"LDAP server oxumaq hüququ\" lacks the case ending, and \"Giriş istifadəçisi\" does not say that a login is expected.",
+          "suggestion": "Lütfən, LDAP serverindən oxumaq hüququna malik olan istifadəçinin giriş adını göstərin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +73,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Asks to enter the 'signing-in of the user' instead of the login name.",
+          "suggestion": "Zadejte prosím přihlašovací jméno uživatele, který má práva ke čtení ze serveru LDAP.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +94,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'the user of Sign-in' does not tell the administrator that a login name must be entered.",
+          "suggestion": "Καθορίστε το όνομα σύνδεσης ενός χρήστη που έχει δικαιώματα πρόσβασης ανάγνωσης στον διακομιστή LDAP.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,13 +127,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Login user' became a meaningless 'user of the entry', and 'rights to enter to read' is garbled.",
+          "suggestion": "Խնդրում ենք նշել այն օգտատիրոջ մուտքանունը, ով ունի LDAP սերվերը կարդալու իրավունք։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "English 'Login user' is left in brackets, the infinitive breaks the style, and it is unclear that a login is expected.",
+          "suggestion": "Specifica il login di un utente con diritti di accesso in lettura al server LDAP.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,13 +163,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The field expects the login of a user, while '로그인 사용자' reads as a logged-in user.",
+          "suggestion": "LDAP 서버 읽기 액세스 권한이 있는 사용자의 로그인을 지정하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Server\" is spelled ເຊີເວີ here; the settled spelling is ເຊີບເວີ",
+          "suggestion": "ກະລຸນາລະບຸຜູ້ໃຊ້ເຂົ້າສູ່ລະບົບທີ່ມີສິດໃນການອ່ານເຊີບເວີ LDAP.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,31 +199,76 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'een Login gebruiker' is not Dutch and hides that the login name of a user is expected.",
+          "suggestion": "Geef de login op van een gebruiker die leestoegang heeft tot de LDAP-server.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Użytkownika loginu' is meaningless; the field expects the login of a user with read access.",
+          "suggestion": "Podaj login użytkownika, który ma uprawnienia do odczytu z serwera LDAP.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'usuário de login' and 'direitos de acesso de leitura do servidor' are calques; the field takes the login of a user with read access to the server. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Especifique o login de um utilizador com direitos de acesso de leitura ao servidor LDAP.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Usuário de login' is a calque, and rights to read the server need 'ao servidor', not 'do servidor'.",
+          "suggestion": "Especifique o login de um usuário com direitos de acesso de leitura ao servidor LDAP.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Access rights is 'drepturi de acces', and 'nume de utilizator' lacks the article.",
+          "suggestion": "Indicați numele de utilizator al unui cont cu drepturi de acces pentru citire pe serverul LDAP.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +280,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "critical",
+          "description": "The sentence has no verb and ends in a broken word, so it does not say what to enter.",
+          "suggestion": "LDAP සේවාදායකය කියවීමේ ප්‍රවේශ අයිතිය ඇති පරිශීලකයෙකුගේ පිවිසුම් නාමය සඳහන් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,25 +301,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Asks to 'determine a user for sign-in'; the field expects the login of a user who can read the LDAP server.",
+          "suggestion": "Vnesite prijavno ime uporabnika, ki ima pravice za branje iz strežnika LDAP.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Корисника за Пријаву' is an unclear calque with a stray capital, 'читање LDAP сервера' lacks a preposition, and the full stop is missing.",
+          "suggestion": "Наведите корисничко име корисника који има права читања са LDAP сервера.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'korisnika za Prijavu' is a calque, and the access to the server is expressed with a broken genitive.",
+          "suggestion": "Navedite korisničko ime za prijavu korisnika koji ima prava čitanja sa LDAP servera",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Login' is left in English and it is unclear that a login name is expected. / 'Login' is left in English and it is unclear that a login name is expected.",
+          "suggestion": "Lütfen LDAP sunucusunda okuma erişim haklarına sahip bir kullanıcının oturum açma adını belirtin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,13 +367,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'người dùng Đăng nhập' is meaningless; the field needs the login name of a user with read access.",
+          "suggestion": "Vui lòng chỉ định tên đăng nhập của người dùng có quyền truy cập đọc máy chủ LDAP.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The field expects the login of a user, not a 'login user', and there is a stray space after '服务器'.",
+          "suggestion": "请指定具有 LDAP 服务器读取权限的用户的登录名。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

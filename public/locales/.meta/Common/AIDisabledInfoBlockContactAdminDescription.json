@@ -20,25 +20,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin is المسؤول العام, not المشرف العام. / Full admin is المسؤول العام, not المشرف العام. / Full admin must be المسؤول العام according to the glossary, not المشرف العام.",
+          "suggestion": "تواصل مع المسؤول العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتنفيذ المهام عبر تطبيقاتك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Two purpose clauses with \"üçün\" in a row make the sentence hard to read.",
+          "suggestion": "AI-ni aktivləşdirmək üçün super administratorla əlaqə saxlayın: bundan sonra agentlərinizlə söhbət edə, onların bilik bazasına daxil ola və tətbiqləriniz arasında tapşırıqlar yerinə yetirmələrinə icazə verə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the user activates AI after contacting the admin, while the Full admin has to do it.",
+          "suggestion": "Свържете се със суперадминистратора, за да активира ИИ, така че да можете да чатите с агентите си, да получавате достъп до тяхната база знания и да им позволявате да изпълняват задачи в приложенията ви.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken sentence structure: nouns after 'pro' are joined with the imperative 'a umožněte jim'.",
+          "suggestion": "Kontaktujte supersprávce, aby aktivoval AI a vy jste mohli chatovat se svými agenty, přistupovat k jejich znalostní bázi a nechat je plnit úkoly napříč vašimi aplikacemi.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -50,19 +86,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for knowledge base is 'βάση γνώσης', not 'βάση γνώσεων'.",
+          "suggestion": "Επικοινωνήστε με τον υπερδιαχειριστή για να ενεργοποιήσετε το AI και να συνομιλείτε με τους πράκτορές σας, να αποκτάτε πρόσβαση στη βάση γνώσης τους και να τους αφήνετε να εκτελούν εργασίες στις εφαρμογές σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+          "suggestion": "Póngase en contacto con el superadministrador para activar la IA y chatear con sus agentes, acceder a su base de conocimientos y permitirles ejecutar tareas en sus aplicaciones.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and agents are referred to with the human pronoun 'heidän'.",
+          "suggestion": "Ota yhteyttä pääjärjestelmänvalvojaan aktivoidaksesi AI:n ja keskustellaksesi agenttiesi kanssa, käyttääksesi niiden tietämyskantaa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -74,7 +137,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence addressed to the user starts with an infinitive instead of the polite imperative.",
+          "suggestion": "Կապվեք գերադմինիստրատորի հետ՝ ԱԲ-ն ակտիվացնելու և ձեր գործակալների հետ զրուցելու, նրանց գիտելիքների բազա մտնելու և թույլ տալու, որ նրանք առաջադրանքներ կատարեն ձեր հավելվածներում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -92,13 +164,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Loses that the agents run the tasks and own the knowledge base; also '지식 베이스' must be '지식 기반' and '슈퍼관리자' must be '슈퍼 관리자'. / Knowledge base is '지식 기반' and Full admin is '슈퍼 관리자' elsewhere.",
+          "suggestion": "AI를 활성화하여 에이전트와 채팅하고, 에이전트의 지식 기반에 액세스하고, 에이전트가 앱 전반에서 작업을 실행하도록 하려면 슈퍼 관리자에게 문의하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Full admin\" is transliterated; the settled term in 60 other strings is ຜູ້ດູແລລະບົບສູງສຸດ",
+          "suggestion": "ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອເປີດໃຊ້ AI ແລະ ສົນທະນາກັບຕົວແທນຂອງທ່ານ, ເຂົ້າເຖິງຖານຄວາມຮູ້ຂອງພວກເຂົາ, ແລະ ໃຫ້ພວກເຂົາດຳເນີນວຽກງານຂ້າມແອັບຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -146,19 +236,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Access their knowledge base' needs the dative case.",
+          "suggestion": "AI සක්‍රිය කර ඔබේ නියෝජිතයන් සමඟ කතාබහ කිරීමට, ඔවුන්ගේ දැනුම් පදනමට ප්‍රවේශ වීමට සහ ඔබේ යෙදුම් හරහා ඔවුන්ට කාර්යයන් ධාවනය කිරීමට ඉඩ දීමට සුපිරි පරිපාලක සම්බන්ධ කර ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'aktivoval AI na chat..., prístup... a umožnenie spúšťania' is a noun-chain calque, and it no longer says that the agents run the tasks.",
+          "suggestion": "Kontaktujte supersprávcu, aby aktivoval AI, a potom môžete chatovať so svojimi agentmi, pristupovať k ich znalostnej báze a nechať ich vykonávať úlohy vo vašich aplikáciách.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'zbirka znanja', here 'baza znanja'; the clauses also do not fit together.",
+          "suggestion": "Obrnite se na superskrbnika, da aktivira AI, nato pa boste lahko klepetali s svojimi agenti, dostopali do njihove zbirke znanja in jim prepustili izvajanje nalog v vaših aplikacijah.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -182,19 +299,46 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'AI' in the settled terms, and 'chat' is translated as 'communicate' instead of 'sohbet'.",
+          "suggestion": "AI'yı etkinleştirmek ve ajanlarınızla sohbet etmek, bilgi tabanlarına erişmek ve uygulamalarınızda görevler yürütmelerini sağlamak için süper yöneticiyle iletişime geçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "App is \"застосунок\" in the rest of the interface, and the sentence needs an imperative.",
+          "suggestion": "Зверніться до суперадміністратора для активації AI та спілкування з агентами, доступу до їхньої бази знань та виконання завдань у ваших застосунках.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The personal pronoun 'họ' is used for AI agents; sibling strings use 'chúng'.",
+          "suggestion": "Liên hệ với siêu quản trị viên để kích hoạt AI và trò chuyện với các tác nhân của bạn, truy cập cơ sở kiến thức của chúng và cho phép chúng chạy các tác vụ trên các ứng dụng của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

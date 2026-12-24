@@ -24,6 +24,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The second part tells the user what to do, so the bare infinitive without an article reads as broken.",
+          "suggestion": "Backups adicionais indisponíveis — recarregue a carteira",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The informal 'alimentează' addresses the user as 'tu' in a sentence, while the interface uses the polite form.",
+          "suggestion": "Copii de rezervă suplimentare indisponibile — alimentați portofelul",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'допуни' in a message sentence, while messages address the user formally.",
+          "suggestion": "Додатне резервне копије нису доступне — допуните новчаник",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The infinitive \"поповнити гаманець\" does not connect to the status; the user is told to top up, so the imperative is needed.",
+          "suggestion": "Додаткові резервні копії недоступні — поповніть гаманець",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Cüzdanı yükle' means 'upload the wallet'; money is loaded into the wallet.",
+          "suggestion": "Ek yedeklemeler kullanılamıyor — cüzdana para yükleyin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is 'opwaarderen' in most strings, not 'bijladen'.",
+          "suggestion": "Extra back-ups niet beschikbaar — waardeer portemonnee op",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is φόρτιση/φορτίζω, not συμπληρώνω ('fill in').",
+          "suggestion": "Πρόσθετα αντίγραφα ασφαλείας μη διαθέσιμα — φορτίστε το πορτοφόλι",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Ylimääräiset' suggests superfluous, and the same service is 'lisävarmuuskopiot' in the price and activation texts.",
+          "suggestion": "Lisävarmuuskopiot eivät ole käytettävissä — lataa lompakko",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Əlavə ehtiyat nüsxələr mövcud deyil — cüzdanı doldurun",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same service is 'dublējumkopijas' in the sibling strings, not 'atsargkopijas'.",
+          "suggestion": "Papildu dublējumkopijas nav pieejamas — papildiniet maku",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is \"kopje rezervë\" elsewhere, and \"mbush\" is informal.",
+          "suggestion": "Kopjet rezervë shtesë nuk janë në dispozicion — mbushni portofolin",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

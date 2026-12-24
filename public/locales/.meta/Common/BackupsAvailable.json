@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Arxiv\" is the term for the room archive; backups are \"ehtiyat nüsxələr\".",
+          "suggestion": "Ehtiyat nüsxələr mövcuddur — hər ehtiyat nüsxə üçün {{currency}}",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Singular \"one backup available\" instead of the plural, and an unclear price phrase.",
+          "suggestion": "Налични резервни копия — {{currency}} за резервно копие",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Vähentämättä saatavilla' (available without deducting) does not mention backups and makes no sense. / 'Vähentämättä saatavilla' (available without deducting) does not mention backups and makes no sense.",
+          "suggestion": "Varmuuskopioita saatavilla — {{currency}} per varmuuskopio",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"արգակումներ\" is not a word for backups (nonsense); the term is պահուստ. / 'backups' is translated with a non-existent word; the settled term is 'պահուստ'.",
+          "suggestion": "Պահուստները հասանելի են — {{currency}} մեկ պահուստի համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Ieglabāšanas kopijas' is not a term; backups are 'dublējumkopijas'.",
+          "suggestion": "Dublējumkopijas pieejamas — {{currency}} par dublējumkopiju",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'zapaszy' is not a Polish word; it must be 'zapasowe' and 'zapasową'.",
+          "suggestion": "Kopie zapasowe dostępne — {{currency}} za kopię zapasową",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "උපස්ථ ලබා ගත හැක — උපස්ථයකට {{currency}}",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +229,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "\"Zasnimi\" and \"zasni\" are not Slovenian words, so the string is unreadable; it must say \"varnostne kopije\". / 'Zasnimi' and 'zasni' are meaningless; backups are 'varnostne kopije'.",
+          "suggestion": "Varnostne kopije so na voljo — {{currency}} na varnostno kopijo",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"Arkivimet\" means archivings, a different function; a backup is \"kopje rezervë\".",
+          "suggestion": "Kopje rezervë të disponueshme — {{currency}} për kopje rezervë",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,7 +265,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling string and the rest of the interface say 'rezervne kopije', not 'backupi'.",
+          "suggestion": "Dostupne rezervne kopije — {{currency}} po rezervnoj kopiji",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

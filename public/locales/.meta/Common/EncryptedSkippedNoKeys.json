@@ -58,7 +58,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The capitalised 'Sie haben noch keinen ...' reads as 'you have no key yet', while the other users have none.",
+          "suggestion": "Verschlüsselte Dateien wurden {{users}} nicht zugänglich gemacht: Diese Benutzer haben noch keinen Verschlüsselungsschlüssel eingerichtet. Bitten Sie sie, einen Schlüssel in ihrem Profil zu erstellen, und versuchen Sie es erneut.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,7 +103,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal infinitives, and 'Chiedere di creare' does not say who has to be asked.",
+          "suggestion": "I file cifrati non sono stati resi disponibili a {{users}}: non hanno ancora configurato una chiave di cifratura. Chiedi loro di creare una chiave nel proprio profilo e riprova.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -148,7 +166,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'La dispoziția' needs a genitive, which inserted names cannot take.",
+          "suggestion": "Fișierele criptate nu au fost puse la dispoziția următorilor utilizatori: {{users}}. Aceștia nu și-au configurat încă o cheie de criptare. Rugați-i să creeze o cheie în profilul lor și încercați din nou.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -190,7 +217,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Šifrovane datoteke nisu učinjene dostupnim za {{users}}: oni još uvek nisu podesili ključ za šifrovanje. Zamolite ih da naprave ključ u svom profilu i pokušajte ponovo.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +244,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Tệp được mã hoá chưa được cung cấp cho {{users}}: họ chưa thiết lập khoá mã hoá. Hãy yêu cầu họ tạo khoá trong hồ sơ cá nhân và thử lại.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

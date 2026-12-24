@@ -30,6 +30,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'plugin' is the settled 'փլագին'; this string says 'պլագին'.",
+          "suggestion": "<1>Կարդացեք հրահանգները</1>՝ ձեր սեփական փլագիններ ստեղծելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The purpose clause lacks 'бисте'.",
+          "suggestion": "<1>Прочитајте упутства</1> да бисте направили сопствене додатке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugin is 'zásuvný modul' on the same page, here 'plugin'.",
+          "suggestion": "<1>Přečtěte si pokyny</1> a vytvořte si vlastní zásuvné moduly.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Spelled 'plug-in' in the rest of the interface.",
+          "suggestion": "<1>Lees de instructies</1> om uw eigen plug-ins te bouwen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugins are called الإضافات, the word for the paid Add-ons; the plugin term is المكونات الإضافية.",
+          "suggestion": "<1>اقرأ التعليمات</1> لإنشاء المكونات الإضافية الخاصة بك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugins are called 'lisäosat' (add-ons) instead of 'liitännäiset'.",
+          "suggestion": "<1>Lue ohjeet</1> luodaksesi omia liitännäisiä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"plugin\" is spelled \"plagin\" elsewhere.",
+          "suggestion": "Öz plaginlərinizi yaratmaq üçün <1>təlimatları oxuyun</1>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Plugins' is misspelled with a long vowel.",
+          "suggestion": "ඔබගේම ප්ලගින තැනීමට <1>උපදෙස් කියවන්න</1>.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

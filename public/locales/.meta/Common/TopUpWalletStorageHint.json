@@ -22,7 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is capitalized here, while the parallel hint TopUpAndUpgradeHint writes 'Your wallet will be topped up'.",
+          "suggestion": "Your wallet will be topped up by <1>{{currency}}</1>. Return after the funds arrive to purchase additional storage. Top-up amounts are rounded up to the next whole dollar.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'storage' is the settled 'պահեստ'; this string says 'պահոց'.",
+          "suggestion": "Ձեր դրամապանակը կլիցքավորվի <1>{{currency}}</1>-ով։ Վերադարձեք միջոցները ստանալուց հետո՝ լրացուցիչ պահեստ ձեռք բերելու համար։ Լիցքավորման գումարները կլորացվում են դեպի վեր՝ մինչև ամբողջ դոլար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Says amounts are rounded to the nearest dollar, but they are always rounded up.",
+          "suggestion": "سيتم شحن محفظتك بمبلغ <1>{{currency}}</1>. عد بعد وصول الأموال لشراء مساحة تخزين إضافية. يتم تقريب مبالغ الشحن لأعلى إلى أقرب دولار كامل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Cüzdanınız <1>{{currency}}</1> məbləğində doldurulacaq. Əlavə yaddaş almaq üçün vəsait daxil olduqdan sonra qayıdın. Doldurma məbləğləri növbəti tam dollara yuvarlaqlaşdırılır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

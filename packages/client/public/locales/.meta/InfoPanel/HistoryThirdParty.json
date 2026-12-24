@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'storage' is uncountable, and 'History display is not available' is stilted.",
+          "suggestion": "History is not available for public rooms with connected third-party storage",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,13 +43,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Tarixçə ekranı\" is a \"history screen\", and \"saxlama vahidləri\" (storage units) is not the term for storage.",
+          "suggestion": "Üçüncü tərəf yaddaşlarının qoşulduğu ümumi otaqlarda tarixçə əlçatan deyil",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Public room type is 'Публична стая', not 'обществена стая'. / The Public room type is 'Публична стая', not 'обществена стая'.",
+          "suggestion": "Показването на историята не е налично за публични стаи със свързани хранилища на трети страни",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'warehouses of third-party manufacturers' instead of third-party storage.",
+          "suggestion": "Η εμφάνιση του ιστορικού δεν είναι διαθέσιμη για δημόσια δωμάτια με συνδεδεμένο αποθηκευτικό χώρο τρίτων",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Third-party storages are called memories (muisteihin) instead of 'tallennustila'.",
+          "suggestion": "Historian näyttö ei ole saatavilla julkisissa huoneissa, joihin on yhdistetty kolmannen osapuolen tallennustila",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Storage' is 'պահեստ' in the interface, here it is 'պահեստարան'.",
+          "suggestion": "Պատմության ցուցադրումը հասանելի չէ երրորդ կողմի միացված պահեստներով հանրային սենյակների համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,19 +154,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "연결된 타사 스토리지가 포함된 공개 방의 경우 기록 표시를 사용할 수 없습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"the history of displaying data\" instead of \"displaying the history\". / Says \"the history of displaying data\" instead of \"displaying the history\".",
+          "suggestion": "ການສະແດງປະຫວັດບໍ່ສາມາດໃຊ້ໄດ້ສຳລັບຫ້ອງສາທາລະນະທີ່ເຊື່ອມຕໍ່ກັບບ່ອນເກັບຂໍ້ມູນຂອງພາກສ່ວນທີສາມ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'displejs' is a screen, not showing the history, and a public room is 'publiska telpa', not 'sabiedriska'.",
+          "suggestion": "Vēstures rādīšana nav pieejama publiskajām telpām ar pievienotām trešo pušu krātuvēm",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "පාර්ශව is a misspelling of පාර්ශ්ව, and 'does not exist' is used for 'is not available'.",
+          "suggestion": "සම්බන්ධිත තෙවන පාර්ශ්ව ගබඩා සහිත පොදු කාමර සඳහා ඉතිහාසය ලබා ගත නොහැක",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,19 +262,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба', not 'просторија'.",
+          "suggestion": "Приказ историје није доступан за јавне собе са повезаним складиштима треће стране",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Prikaz istorije nije dostupan za javne sobe sa povezanim skladištima treće strane",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Public rooms are 'herkese açık odalar', and 'geçmiş ekranı' (history screen) and 'depoları' (warehouses) are the wrong words. / Public rooms are 'herkese açık odalar', and 'geçmiş ekranı' (history screen) and 'depoları' (warehouses) are the wrong words. / The room type is called 'Herkese açık oda', not 'genel oda'.",
+          "suggestion": "Geçmiş, bağlı üçüncü taraf depolama alanları olan herkese açık odalarda görüntülenemez",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -203,6 +320,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storages are \"depo\" only here; elsewhere \"hapësira ruajtëse\".",
+          "suggestion": "Shfaqja e historikut nuk ofrohet për dhoma publike me hapësira ruajtëse të lidhura të palëve të treta",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

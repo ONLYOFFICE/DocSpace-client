@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is called mode de paiement instead of méthode de paiement.",
+          "suggestion": "Le montant minimum requis pour couvrir le paiement en retard est de <1>{{price}}</1>. Le montant saisi sera débité après l'association de votre méthode de paiement.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+          "suggestion": "支付逾期款项所需的最低金额为 <1>{{price}}</1>。输入的金额将在您绑定支付方式后扣除。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'начин на плащане' in the interface, not 'метод за плащане'.",
+          "suggestion": "Минималната сума, необходима за покриване на просроченото плащане, е <1>{{price}}</1>. Въведената сума ще бъде удържана, след като добавите своя начин на плащане.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "An amount is charged ('zaračunan'), not debited itself ('bremenjen'), and 'priložite' means to enclose a file.",
+          "suggestion": "Najmanjši znesek, potreben za pokritje zapadlega plačila, je <1>{{price}}</1>. Vneseni znesek bo zaračunan, ko dodate način plačila.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Will be charged\" is translated as \"will be deleted\".",
+          "suggestion": "Gecikmiş ödənişi ödəmək üçün tələb olunan minimum məbləğ <1>{{price}}</1> təşkil edir. Daxil edilən məbləğ ödəniş üsulunuzu əlavə etdikdən sonra tutulacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+          "suggestion": "Minimālā summa, kas nepieciešama nokavētā maksājuma segšanai, ir <1>{{price}}</1>. Ievadītā summa tiks iekasēta pēc maksājuma veida pievienošanas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is \"mënyrë pagese\" elsewhere, here \"metodë\".",
+          "suggestion": "Shuma minimale e nevojshme për të mbuluar pagesën e vonuar është <1>{{price}}</1>. Shuma e futur do të tarifohet pasi të lidhni mënyrën tuaj të pagesës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

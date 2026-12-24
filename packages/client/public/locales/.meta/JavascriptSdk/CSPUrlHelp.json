@@ -28,7 +28,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+          "suggestion": "Bitte geben Sie nur den Domainnamen an und vermeiden Sie URL-Pfade oder zusätzliche Zeichen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -46,7 +55,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Domain' is 'տիրույթ' in the interface, here it is 'դոմեն'.",
+          "suggestion": "Խնդրում ենք նշել միայն տիրույթի անունը՝ առանց URL ուղիների կամ լրացուցիչ նիշերի։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -70,7 +88,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "It says 'without URL addresses' instead of 'without URL paths'.",
+          "suggestion": "Vă rugăm să introduceți numai numele de domeniu, fără căi URL sau caractere suplimentare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -82,7 +109,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"duke u shmangur shtjellime rrugësh\" is meaningless and \"ofrojeni\" has a double object. / \"duke u shmangur shtjellime rrugësh\" is meaningless and \"ofrojeni\" has a double object.",
+          "suggestion": "Ju lutem jepni vetëm emrin e domenit, pa shtigje URL ose karaktere shtesë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -101,6 +137,81 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The ban on URL paths and extra characters is lost, and the sentence repeats '제공' without sense.",
+          "suggestion": "URL 경로나 추가 문자 없이 도메인 이름만 입력해 주세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'cestných trás' means road routes; URL paths are meant, and the settled term is 'názov domény'. / 'cestných trás' means road routes; also domain name is 'názov domény'.",
+          "suggestion": "Uveďte iba názov domény bez ciest URL a ďalších znakov.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says \"don't bother\" and \"do not avoid URL paths or extra characters\", the opposite of the instruction.",
+          "suggestion": "Zəhmət olmasa, URL yolları və əlavə simvollar olmadan yalnız domen adını göstərin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Domain is transliterated instead of using the settled term.",
+          "suggestion": "කරුණාකර URL මාර්ග හෝ අමතර අක්ෂර භාවිත නොකර, වසම් නාමය පමණක් ලබා දෙන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Asks for a \"domain company\" instead of the domain name. / Asks for a \"domain company\" instead of the domain name.",
+          "suggestion": "ກະລຸນາໃສ່ສະເພາະຊື່ໂດເມນເທົ່ານັ້ນ, ໂດຍບໍ່ມີເສັ້ນທາງ URL ຫຼືຕົວອັກສອນເພີ່ມເຕີມ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

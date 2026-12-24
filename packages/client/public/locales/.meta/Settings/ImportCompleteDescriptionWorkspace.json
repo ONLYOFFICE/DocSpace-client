@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The product name Workspace is translated as 'workspace of', and the brand and product name are swapped at the end.",
+          "suggestion": "اكتمل استيراد البيانات من {{organizationName}} Workspace إلى {{organizationName}} {{productName}}!",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+          "suggestion": "Импортирането на данни от {{organizationName}} Workspace към {{organizationName}} {{productName}} е завършено!",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -76,13 +94,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive ending on the product name does not express 'to'.",
+          "suggestion": "Tietojen tuonti {{organizationName}} Workspacesta kohteeseen {{organizationName}} {{productName}} on suoritettu!",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The full sentence starts without the article.",
+          "suggestion": "L'importation des données de {{organizationName}} Workspace vers {{organizationName}} {{productName}} est terminée !",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -148,7 +184,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'Import date' lacks the article and the preposition.",
+          "suggestion": "Importul de date din {{organizationName}} Workspace în {{organizationName}} {{productName}} este finalizat!",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -208,13 +253,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Workspace here is the name of another product; '工作区' makes it look like the current workspace.",
+          "suggestion": "从 {{organizationName}} Workspace 到 {{organizationName}} {{productName}} 的数据导入已完成！",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The product name Workspace is translated as a common noun, which breaks the sentence.",
+          "suggestion": "Importimi i të dhënave nga {{organizationName}} Workspace në {{organizationName}} {{productName}} ka përfunduar!",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

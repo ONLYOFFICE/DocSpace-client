@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before the quoted role name is missing, and the instruction 'enable' is turned into a noun.",
+          "suggestion": "فعّل هذا الإعداد لتعطيل التنزيل ونسخ المحتوى للمستخدمين الذين لديهم دور \"{{role}}\".",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -106,13 +115,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Role\" is cut off (ບົດບ instead of ບົດບາດ).",
+          "suggestion": "ເປີດການຕັ້ງຄ່ານີ້ເພື່ອປິດການດາວໂຫຼດ ແລະ ການສຳເນົາເນື້ອຫາສຳລັບຜູ້ໃຊ້ທີ່ມີບົດບາດ \"{{role}}\".",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before the opening quote is missing.",
+          "suggestion": "Iespējojiet šo iestatījumu, lai atspējotu lejupielādes un satura kopēšanu lietotājiem ar lomu \"{{role}}\".",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +151,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dane ustawienie' means 'the given setting' and can be read as 'data'; 'this setting' is 'to ustawienie'.",
+          "suggestion": "Włącz to ustawienie, aby uniemożliwić użytkownikom o roli \"{{role}}\" pobieranie i kopiowanie zawartości.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'Habilite essa configuração', 'desabilitar', the misspelled 'utilizadors', and 'downloads' instead of 'transferências'. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"definições\" instead of \"configurações\", \"ativar\" instead of \"habilitar\"; this string uses the other word.",
+          "suggestion": "Ative esta definição para desativar as transferências e a cópia de conteúdo para utilizadores com a função \"{{role}}\".",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +193,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The description reads as disabling uploads; download is 'скачивание'.",
+          "suggestion": "Включите эту настройку, чтобы отключить скачивание и копирование контента для пользователей с ролью \"{{role}}\".",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -172,7 +226,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Setting is 'подешавање', not 'поставка'.",
+          "suggestion": "Омогућите ово подешавање да бисте онемогућили преузимања и копирање садржаја за кориснике са улогом \"{{role}}\".",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +265,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The variable is a role, but the text calls it '权限' (permission).",
+          "suggestion": "启用此设置，可禁止具有“{{role}}”角色的用户下载和复制内容。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

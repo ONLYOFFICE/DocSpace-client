@@ -22,7 +22,226 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The path names \"AI Search\", while the item itself is labeled \"AI search\".",
+          "suggestion": "Detailed transaction history, usage statistics, and service management are available in Billing > Add-ons > AI search.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The path names a section 'Оплата' that does not exist; the section is called 'Биллинг'.",
+          "suggestion": "Подробная история транзакций, статистика использования и управление сервисом доступны в разделе Биллинг > Дополнения > ИИ-поиск.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Add-ons' is 'complementos' in the interface.",
+          "suggestion": "O histórico detalhado de transações, as estatísticas de uso e o gerenciamento do serviço estão disponíveis em Cobrança > Complementos > Pesquisa com IA.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The path names the section 'Վճարումներ', but Billing is called 'Հաշվագրություն' in the interface.",
+          "suggestion": "Գործարքների մանրամասն պատմությունը, օգտագործման վիճակագրությունը և ծառայությունների կառավարումը հասանելի են Հաշվագրություն > Հավելումներ > ԱԲ որոնում բաժնում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The menu path must repeat the real labels: Billing is \"Білінг\", add-ons are \"доповнення\".",
+          "suggestion": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Білінг > Доповнення > AI-пошук.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Detaljna istorija transakcija, statistika korišćenja i upravljanje uslugama dostupni su u Naplata > Dodatne usluge > AI pretraga.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The Billing section is called 'Rozliczenia', not 'Płatności', so the path cannot be followed.",
+          "suggestion": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Rozliczenia > Dodatki > Wyszukiwanie AI.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin; the path must name the add-ons section.",
+          "suggestion": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Ek hizmetler > AI araması bölümünde mevcuttur.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The navigation path names the section '결제', but it is labelled '청구'.",
+          "suggestion": "자세한 거래 내역, 사용 통계 및 서비스 관리는 청구 > 애드온 > AI 검색에서 확인할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The path names the section 'Плащане', but it is called 'Плащания'. / The path names the section 'Плащане', but the section is called 'Плащания'.",
+          "suggestion": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащания > Добавки > ИИ търсене.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The path must match the menu: Billing is Χρεώσεις, and add-ons need a word other than the one for plugins.",
+          "suggestion": "Το λεπτομερές ιστορικό συναλλαγών, τα στατιστικά χρήσης και η διαχείριση υπηρεσιών είναι διαθέσιμα στο Χρεώσεις > Επεκτάσεις > Αναζήτηση AI.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The path names the section 'Zaračunavanje', but the Billing section is called 'Obračunavanje'.",
+          "suggestion": "Podrobna zgodovina transakcij, statistika uporabe in upravljanje storitev so na voljo v razdelku Obračunavanje > Dodatki > Iskanje z AI.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+          "suggestion": "Ətraflı əməliyyat tarixçəsi, istifadə statistikası və xidmət idarəçiliyi Ödənişlər > Əlavələr > AI axtarışı bölməsində mövcuddur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The path names the Billing section with another word than its settled name.",
+          "suggestion": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත්කරණය > ඇඩෝන > AI සෙවීම තුළ ලබා ගත හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Billing\" is ການເກັບເງິນ here; the settled term is ການຮຽກເກັບເງິນ",
+          "suggestion": "ປະຫວັດການເຮັດທຸລະກຳລະອຽດ, ສະຖິຕິການໃຊ້ງານ ແລະ ການຈັດການບໍລິການແມ່ນມີຢູ່ໃນ ການຮຽກເກັບເງິນ > ສ່ວນເສີມ > ການຄົ້ນຫາ AI.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

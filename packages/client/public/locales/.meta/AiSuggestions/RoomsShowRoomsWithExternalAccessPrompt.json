@@ -22,7 +22,181 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Faulty parallel structure: \"accessible to guests, external users, or through public links\" mixes \"to\" and \"through\" in one list.",
+          "suggestion": "Show rooms accessible to guests or external users, or through public links. Ask whether I want all rooms or a specific room type.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+          "suggestion": "Zeigen Sie Räume, die für Gäste, externe Benutzer oder über öffentliche Links zugänglich sind. Fragen Sie, ob ich alle Räume oder einen bestimmten Raumtyp sehen möchte.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Public link is '公共链接' in the menus, not '公开链接'.",
+          "suggestion": "显示访客、外部用户或通过公共链接可以访问的房间。询问我需要全部房间还是某一种特定类型的房间。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ցույց տվեք սենյակները, որոնք հասանելի են հյուրերին, արտաքին օգտատերերին կամ հրապարակային հղումներով։ Հարցրեք՝ ինձ պետք են բոլոր սենյակները, թե որոշակի տեսակի սենյակները։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is 'линк', not 'веза'.",
+          "suggestion": "Прикажи собе доступне гостима, спољним корисницима или преко јавних линкова. Питај да ли желим све собе или одређени тип собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is link, not veza.",
+          "suggestion": "Prikaži sobe dostupne gostima, spoljnim korisnicima ili preko javnih linkova. Pitaj da li želim sve sobe ili određeni tip sobe.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that links themselves can access the rooms instead of rooms accessible through links; public link is also 'genel bağlantı' elsewhere.",
+          "suggestion": "Konukların veya harici kullanıcıların erişebildiği ya da genel bağlantılar üzerinden erişilebilen odaları gösterin. Tüm odaları mı yoksa belirli bir oda türünü mü istediğimi sorun.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Mostre as salas acessíveis a convidados, utilizadores externos ou através de links públicos. Pergunte se quero todas as salas ou um tipo de sala específico.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A public link is 'публичен линк' in the interface, not 'публична връзка'.",
+          "suggestion": "Покажете стаите, достъпни за гости, външни потребители или чрез публични линкове. Попитайте дали искам всички стаи или определен тип стая.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says that public links themselves have access to the rooms, instead of access being given through public links.",
+          "suggestion": "Εμφανίστε τα δωμάτια στα οποία έχουν πρόσβαση επισκέπτες ή εξωτερικοί χρήστες ή στα οποία παρέχεται πρόσβαση μέσω δημόσιων συνδέσμων. Ρωτήστε αν θέλω όλα τα δωμάτια ή έναν συγκεκριμένο τύπο δωματίου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that public links themselves get into the rooms instead of rooms being accessible through public links.",
+          "suggestion": "Näytä huoneet, joihin vieraat tai ulkoiset käyttäjät pääsevät tai joihin pääsee julkisten linkkien kautta. Kysy, haluanko kaikki huoneet vai tietyn huonetyypin.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Guest type is \"Mysafir\", not \"të ftuar\".",
+          "suggestion": "Shfaqni dhomat që janë të aksesueshme për mysafirë, përdorues të jashtëm ose përmes lidhjeve publike. Pyetni nëse dua të gjitha dhomat apo një tip të caktuar dhome.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

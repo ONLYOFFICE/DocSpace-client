@@ -100,7 +100,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Third-party is '타사' in most strings, not '제3자'.",
+          "suggestion": "타사 서비스의 데이터를 {{organizationName}} {{productName}}로 가져옵니다. 데이터 가져오기를 통해 모든 사용자와 그들의 개인 및 공유 문서와 같은 데이터를 전송할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +121,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition 'uz' is missing, so the product reads as the service the data comes from.",
+          "suggestion": "Importējiet datus no cita pakalpojuma uz {{organizationName}} {{productName}}, tostarp visus lietotājus un viņu personīgos un kopīgotos dokumentus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {

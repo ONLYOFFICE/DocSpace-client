@@ -28,55 +28,136 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The first sentence is broken: 'ستحتفظ بـ {{amount}} وصولك الكامل' has no valid syntax.",
+          "suggestion": "ستحتفظ بإمكانية الوصول الكامل إلى {{amount}} حتى نهاية فترة الفوترة المدفوعة. إذا تجاوزت مساحة التخزين المستخدمة الحد الجديد في بداية الفترة التالية، فسيتم تحصيل رسوم مقابل الاستخدام الفعلي، مقربًا إلى أقرب {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says the storage \"reaches\" the limit instead of exceeding it, \"həcməniz\" is misspelled and \"storage\" is \"yaddaş\" elsewhere.",
+          "suggestion": "Tam {{amount}} girişiniz ödənişli dövrünüzün sonuna qədər saxlanılacaq. Növbəti dövrün əvvəlində yaddaşınız yeni limiti aşarsa, faktiki istifadəyə görə ən yaxın {{storageUnit}} vahidinə yuvarlaqlaşdırılmaqla ödəniş tutulacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Действителната използвана сума' is a sum of money, while the user is charged for the actual storage usage.",
+          "suggestion": "Ще запазите пълния си достъп до {{amount}} до края на платения си период на фактуриране. Ако вашето хранилище надхвърли новия лимит в началото на следващия период, ще бъдете таксувани за действително използвания обем, закръглен до най-близкия {{storageUnit}}.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case in 'do konce placené fakturační období', and the single limit became plural.",
+          "suggestion": "Plný přístup k {{amount}} vám zůstane až do konce placeného fakturačního období. Pokud vaše úložiště na začátku dalšího období překročí nový limit, bude vám účtována skutečná spotřeba zaokrouhlená na nejbližší {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Units such as GB are neuter, so 'die nächste GB' is wrong, and 'rounded to the nearest' is not 'aufgerundet' (rounded up).",
+          "suggestion": "Sie behalten Ihren vollen {{amount}}-Zugriff bis zum Ende Ihres bezahlten Abrechnungszeitraums. Überschreitet Ihr Speicherplatz zu Beginn des nächsten Zeitraums das neue Limit, wird Ihnen der tatsächliche Verbrauch, gerundet auf das nächste {{storageUnit}}, in Rechnung gestellt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'πρόσβασή σας {{amount}}' has no connection, αποθήκευση means the act of saving, the feminine στην πλησιέστερη does not agree with GB, and 'paid billing period' is lost.",
+          "suggestion": "Θα διατηρήσετε πλήρη πρόσβαση στα {{amount}} μέχρι το τέλος της πληρωμένης περιόδου χρέωσης. Εάν ο αποθηκευτικός χώρος που χρησιμοποιείτε υπερβαίνει το νέο όριο κατά την έναρξη της επόμενης περιόδου, θα χρεωθείτε για την πραγματική χρήση, με στρογγυλοποίηση στο πλησιέστερο {{storageUnit}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is always 'GB', which is masculine, so 'a la GB más cercana' is wrong.",
+          "suggestion": "Podrá mantener su acceso completo a {{amount}} hasta el final del periodo de facturación pagado. Si su almacenamiento supera el nuevo límite al inicio del siguiente periodo, se le cobrará el uso real, redondeado al {{storageUnit}} más cercano.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Full 10 GB access' is rendered as 'full 10 GB access rights'; it is about the amount of storage that stays available.",
+          "suggestion": "Täysi {{amount}} tallennustilasi säilyy käytössäsi maksetun laskutusjakson loppuun asti. Jos tallennustilan käyttösi ylittää uuden rajan seuraavan jakson alussa, sinulta veloitetaan todellisen käytön mukaisesti, pyöristettynä lähimpään {{storageUnit}}.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The unit (Go) is masculine and lacks its article ('arrondie à Go la plus proche'), and 'votre 250 Go' has the wrong number.",
+          "suggestion": "Vous garderez l'accès à la totalité de vos {{amount}} jusqu'à la fin de votre période de facturation payée. Si votre stockage dépasse la nouvelle limite au début de la période suivante, vous serez facturé pour l'utilisation réelle, arrondie au {{storageUnit}} le plus proche.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,49 +175,121 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The usage is rounded to the nearest unit, but the translation rounds the amount of money to a gigabyte.",
+          "suggestion": "有料請求期間が終了するまで、{{amount}}の容量をすべて引き続き利用できます。次の期間の開始時にストレージ使用量が新しい上限を超えている場合は、最も近い{{storageUnit}}単位に丸めた実際の使用量に基づいて請求されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'{{amount}}만큼 전체 액세스는' is ungrammatical and does not say that access to the full amount is kept.",
+          "suggestion": "{{amount}} 전체에 대한 액세스는 유료 청구 기간이 끝날 때까지 유지됩니다. 다음 기간 시작 시 저장 공간이 새 제한을 초과하면, 가장 가까운 {{storageUnit}} 단위로 반올림하여 실제 사용량에 따라 요금이 부과됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The first sentence is garbled (\"continue to use the use of access\"), and \"rounded to the nearest\" is written with a meaningless word that says \"down\".",
+          "suggestion": "ທ່ານຈະຍັງໃຊ້ງານພື້ນທີ່ {{amount}} ໄດ້ຢ່າງເຕັມທີ່ຈົນກວ່າຈະສິ້ນສຸດຮອບການຮຽກເກັບເງິນທີ່ທ່ານຈ່າຍແລ້ວ. ຖ້າບ່ອນເກັບຂໍ້ມູນຂອງທ່ານເກີນຂີດຈຳກັດໃໝ່ໃນຕອນເລີ່ມຕົ້ນຮອບຕໍ່ໄປ, ທ່ານຈະຖືກຄິດຄ່າບໍລິການຕາມການໃຊ້ງານຕົວຈິງ, ໂດຍປັດເປັນ {{storageUnit}} ທີ່ໃກ້ທີ່ສຸດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing period is 'norēķinu periods' in the interface, not 'rēķina periods'.",
+          "suggestion": "Jūs saglabāsiet pilnu {{amount}} piekļuvi līdz apmaksātā norēķinu perioda beigām. Ja jūsu krātuves apjoms nākamā perioda sākumā pārsniegs jauno limitu, no jums tiks iekasēta maksa par faktisko lietojumu, noapaļotu līdz tuvākajam {{storageUnit}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Word je in rekening gebracht' says the user is charged as an item, and the informal 'je' breaks the formal register.",
+          "suggestion": "U behoudt uw volledige toegang tot {{amount}} tot het einde van uw betaalde factuurperiode. Als uw opslag aan het begin van de volgende periode de nieuwe limiet overschrijdt, wordt het daadwerkelijke gebruik in rekening gebracht, afgerond naar de dichtstbijzijnde {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Okresu płatnego rozliczenia' is garbled for 'paid billing period', and 'pełny dostęp {{amount}}' lacks a preposition.",
+          "suggestion": "Zachowasz dostęp do pełnych {{amount}} do końca opłaconego okresu rozliczeniowego. Jeśli Twoje zużycie pamięci przekroczy nowy limit na początku kolejnego okresu, zostaniesz obciążony za rzeczywiste zużycie, zaokrąglone do najbliższej jednostki {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Brazilian text ('Você manterá seu acesso', 'você será cobrado') in the European Portuguese locale.",
+          "suggestion": "Manterá o seu acesso total de {{amount}} até ao final do seu período de cobrança pago. Se o seu armazenamento exceder o novo limite no início do período seguinte, ser-lhe-á cobrada a utilização real, arredondada para o {{storageUnit}} mais próximo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Billing period' is 'período de faturamento' in the other strings.",
+          "suggestion": "Você manterá seu acesso total de {{amount}} até o final do seu período de faturamento pago. Se o seu armazenamento exceder o novo limite no início do próximo período, você será cobrado pelo uso real, arredondado para o {{storageUnit}} mais próximo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,13 +313,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The gender before the unit is wrong ('najbližšiu GB'), 'plný prístup {{amount}}' lacks a preposition and 'limit' is rendered as 'obmedzenie'.",
+          "suggestion": "Plný prístup k {{amount}} vám zostane až do konca plateného fakturačného obdobia. Ak vaše úložisko na začiatku nasledujúceho obdobia presiahne nový limit, bude vám účtované skutočné využitie zaokrúhlené na najbližší {{storageUnit}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Boste zaračunani' says the user is what gets charged, and 'plačljivega' means payable, not paid.",
+          "suggestion": "Poln dostop do {{amount}} boste ohranili do konca plačanega obračunskega obdobja. Če bo vaša shramba na začetku naslednjega obdobja presegla novo omejitev, vam bomo zaračunali dejansko porabo, zaokroženo na najbližjo enoto {{storageUnit}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,25 +349,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Бићете наплаћени' is a wrong calque (a person cannot be 'наплаћен'), and 'најближу вредност у {{storageUnit}}' garbles the rounding.",
+          "suggestion": "Задржаћете пун приступ простору од {{amount}} до краја плаћеног обрачунског периода. Ако заузети простор премаши нови лимит на почетку наредног периода, биће вам наплаћена стварна употреба, заокружена на најближи {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Bićete naplaćeni' is a calque that says the user is being collected; the usage is what gets charged.",
+          "suggestion": "Zadržaćete pun pristup od {{amount}} do kraja plaćenog obračunskog perioda. Ako vaš prostor premaši novi limit na početku narednog perioda, biće vam naplaćena stvarna upotreba, zaokružena na najbližu vrednost u {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Tamamen ... erişiminiz' is not a possible phrase for 'full access', and 'limite aşarsa' has the wrong case.",
+          "suggestion": "{{amount}} alanın tamamına erişiminiz, ücretli faturalandırma döneminizin sonuna kadar devam edecektir. Bir sonraki dönemin başlangıcında depolama kullanımınız yeni limiti aşarsa, en yakın {{storageUnit}} değerine yuvarlanmış gerçek kullanımınız için ücretlendirileceksiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"повний доступ {{amount}}\" lacks any link between the words, and the billing period is \"розрахунковий період\" elsewhere. / Billing period is \"розрахунковий період\" in other strings; several names are used for it.",
+          "suggestion": "Ви збережете повний доступ до {{amount}} до кінця вашого оплаченого розрахункового періоду. Якщо ваш обсяг сховища перевищить новий ліміт на початку наступного періоду, вам буде нараховано оплату за фактичне використання, округлене до найближчого {{storageUnit}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +415,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says the fee is rounded to the nearest storage unit, while the actual usage is rounded; '付费计费周期' and '{{amount}}访问权限' are also calques.",
+          "suggestion": "在已付费的结算周期结束前，您仍可使用全部 {{amount}} 存储空间。若下一周期开始时您的存储用量超过新限额，系统将按实际用量收费，用量将四舍五入至最接近的 {{storageUnit}}。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

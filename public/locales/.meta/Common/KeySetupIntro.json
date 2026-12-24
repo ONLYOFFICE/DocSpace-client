@@ -130,7 +130,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Demorar\" is used with time, not with steps; the word for the setup process stays \"configuração\", since \"definição\" means a single setting. / The settled European Portuguese interface term is \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "As salas encriptadas têm encriptação de ponta a ponta: a sua chave encripta os ficheiros no seu dispositivo e o servidor armazena-os apenas encriptados. A configuração é feita em dois passos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +163,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is named with another word than the settled one used for the key itself.",
+          "suggestion": "සංකේතිත කාමර අන්ත-සිට-අන්ත සංකේතාංකනය කර ඇත: ඔබගේ යතුර ගොනු ඔබගේ උපාංගයේදී සංකේතාංකනය කරන අතර, සේවාදායකය ඒවා ගබඩා කරන්නේ සංකේතිත ආකාරයෙන් පමණි. එය සැකසීමට පියවර දෙකක් ගත වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +184,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Nastavitev traja dva koraka' is a calque: 'trajati' is used for time, not for steps.",
+          "suggestion": "Šifrirane sobe so zaščitene s šifriranjem od konca do konca: vaš ključ šifrira datoteke v vaši napravi, strežnik pa jih hrani samo v šifrirani obliki. Nastavitev poteka v dveh korakih.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"ato ... të enkriptuara\" is feminine but refers to the masculine \"skedarët\".",
+          "suggestion": "Dhomat e enkriptuara janë të enkriptuara nga skaji në skaj: çelësi juaj enkripton skedarët në pajisjen tuaj, dhe serveri i ruan ata vetëm të enkriptuar. Konfigurimi kërkon dy hapa.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -202,7 +238,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Phòng mã hoá được mã hoá đầu cuối: khoá của bạn mã hoá tệp trên thiết bị của bạn, và máy chủ chỉ lưu trữ chúng ở dạng đã mã hoá. Thiết lập gồm hai bước.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

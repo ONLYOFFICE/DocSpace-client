@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is \"Yadda saxlayın\", not \"Saxla\", and \"yararsız\" plus the added \"domen\" obscure \"will stop working\".",
+          "suggestion": "<strong>Qeyd:</strong> \"Yadda saxlayın\" düyməsini kliklədikdən sonra köhnə ünvanınız yeni istifadəçilər üçün işləməyəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Вашият стар адрес на пространство' is ungrammatical and drops 'работно' from the settled name of the workspace.",
+          "suggestion": "<strong>Забележка:</strong> След като кликнете върху Запази, старият ви адрес ще спре да работи за нови потребители.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Ojo' is colloquial and differs from 'Nota' used elsewhere.",
+          "suggestion": "<strong>Nota:</strong> En cuanto haga clic en Guardar, su dirección antigua dejará de funcionar para los nuevos usuarios.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'your old address' became 'the address of your old space', and 'user' must be 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "<strong>Նշում։</strong> Երբ սեղմեք «Պահպանել» կոճակը, ձեր հին հասցեն կդադարի աշխատել նոր օգտատերերի համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,13 +130,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "「スペースアドレス」 is a leftover of the old product wording.",
+          "suggestion": "<strong>ご注意：</strong>「保存」をクリックすると、以前のアドレスは新しいユーザーには利用できなくなります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'공간' is the outdated word for the workspace and now means a form space; English says just 'your old address'.",
+          "suggestion": "<strong>참고:</strong> 저장 버튼을 클릭하면 신규 사용자가 이전 주소를 사용할 수 없게 됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,13 +172,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Note:' is left in English and followed by its own translation 'Let op:'.",
+          "suggestion": "<strong>Let op:</strong> Zodra u op Opslaan klikt, werkt uw oude adres niet meer voor nieuwe gebruikers.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+          "suggestion": "<strong>Uwaga:</strong> po kliknięciu przycisku Zapisz Twój stary adres przestrzeni roboczej przestanie działać dla nowych użytkowników.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled 'Salvează', not 'Salvare'.",
+          "suggestion": "<strong>Notă:</strong> Odată ce faceți clic pe Salvează, vechea adresă nu va mai funcționa pentru utilizatorii noi.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button name 'Save' is left in English while the button is translated.",
+          "suggestion": "<strong>සටහන:</strong> ඔබ 'සුරකින්න' ක්ලික් කළ පසු, ඔබගේ පැරණි ලිපිනය නව පරිශීලකයින් සඳහා ක්‍රියා කිරීම නවතිනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +262,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled \"Ruani\", not \"Ruaj\".",
+          "suggestion": "<strong>Shënim:</strong> Sapo të klikoni Ruani, adresa juaj e vjetër do të pushojë së funksionuari për përdoruesit e rinj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -208,7 +307,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Workspace is '工作区'; '空间' is the word for form spaces and storage.",
+          "suggestion": "<strong>注意：</strong>点击“保存”后，新用户将无法通过旧地址访问您的工作区。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

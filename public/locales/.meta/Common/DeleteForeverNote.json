@@ -76,7 +76,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before '-osion' is wrong after a one-word section name; other strings write '{{sectionName}}-osio'.",
+          "suggestion": "Kaikki {{sectionName}}-osion kohteet poistetaan lopullisesti. Niitä ei voida palauttaa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,13 +103,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong preposition: 'gli elementi dalla sezione' must be 'della sezione'.",
+          "suggestion": "Tutti gli elementi della sezione {{sectionName}} verranno eliminati definitivamente. Non potrai ripristinarli.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Permanent deletion is 「完全に」 or 「永久に」 elsewhere, not 「永遠に」",
+          "suggestion": "{{sectionName}}セクションのすべてのアイテムは完全に削除されます。復元することはできません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,19 +139,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Restore\" is translated as a patient recovering; the settled term is ກູ້ຄືນ",
+          "suggestion": "ລາຍການທັງໝົດຈາກພາກສ່ວນ {{sectionName}} ຈະຖືກລຶບອອກຢ່າງຖາວອນ. ທ່ານຈະບໍ່ສາມາດກູ້ຄືນພວກມັນໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name is inserted in the nominative before 'sadaļas' ('Visi Miskaste sadaļas elementi').",
+          "suggestion": "Visi sadaļas {{sectionName}} elementi tiks neatgriezeniski dzēsti. Jūs nevarēsiet tos atjaunot.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English word order 'de X sectie'; Dutch puts the name after the noun.",
+          "suggestion": "Alle items uit de sectie {{sectionName}} worden definitief verwijderd. U kunt ze niet meer herstellen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -148,7 +202,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Letters with a cedilla are mixed with the correct ș, ț.",
+          "suggestion": "Toate elementele din secțiunea {{sectionName}} vor fi șterse pentru totdeauna. Nu le veți putea restaura.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

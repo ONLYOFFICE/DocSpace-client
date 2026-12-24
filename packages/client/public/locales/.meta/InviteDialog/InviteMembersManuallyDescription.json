@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "A leftover \"məhsuluna\" makes it \"to the workspace product\".",
+          "suggestion": "E-poçt vasitəsilə iş sahəsinə yeni üzvləri şəxsən dəvət edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says to send an email from the workspace instead of inviting members to the workspace by email, with a stray space",
+          "suggestion": "メールで新しいメンバーを個別にワークスペースに招待します",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Email\" is spelled in several ways; the settled spelling is ອີເມວ",
+          "suggestion": "ເຊີນສະມາຊິກໃໝ່ເຂົ້າສູ່ ພື້ນທີ່ເຮັດວຽກ ດ້ວຍອີເມວໂດຍສ່ວນຕົວ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'spațiul de lucru personal' means 'personal workspace', while 'personally' describes the way of inviting.",
+          "suggestion": "Invitați personal membri noi în spațiul de lucru prin email",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The verb 'invite' requires the dative of the invited people.",
+          "suggestion": "ඊමේල් ඔස්සේ වැඩ අවකාශය වෙත නව සාමාජිකයන්ට පෞද්ගලිකව ආරාධනා කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +211,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Email is 'e-pošta' in the settled terms.",
+          "suggestion": "Po e-pošti osebno povabite nove člane v delovni prostor",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,7 +244,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "'çalışma alanı ürününe' (to the workspace product) is a leftover of a product name; members are invited to the workspace. / 'çalışma alanı ürününe' (to the workspace product) is a leftover of a product name; members are invited to the workspace.",
+          "suggestion": "Yeni üyeleri çalışma alanına e-posta yoluyla kişisel olarak davet edin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'亲自' means that the inviter does it in person, while the text means inviting members individually.",
+          "suggestion": "通过电子邮件逐个邀请新成员加入工作区",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

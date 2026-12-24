@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written in Latin letters and the AI chat is called محادثة AI instead of دردشة الذكاء الاصطناعي.",
+          "suggestion": "صف المكون الإضافي الذي تحتاجه وسيقوم الذكاء الاصطناعي بإنشائه لك في دردشة الذكاء الاصطناعي، أو ارفع مكونك الإضافي الخاص كملف ZIP. قم بتمكين المكونات الإضافية من القائمة أدناه. تتوفر الشيفرة المصدرية للمكونات الإضافية النموذجية على {{github}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+          "suggestion": "Sizə lazım olan plagini təsvir edin və AI onu sizin üçün AI söhbətində yaradacaq, və ya öz plagininizi ZIP faylı kimi yükləyin. Aşağıdakı siyahıdan plaginləri aktivləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'chat de IA' and 'Habilite' instead of the settled 'chat con IA' and 'activar'.",
+          "suggestion": "Describa el plugin que necesita y la IA lo generará por usted en el chat con IA, o cargue el suyo propio como archivo ZIP. Active plugins de la lista a continuación. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,13 +103,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload is 'téléverser' in the interface; 'importer' is used for data import.",
+          "suggestion": "Décrivez le module complémentaire dont vous avez besoin et l'IA le générera pour vous dans le chat IA, ou téléversez le vôtre sous forme de fichier ZIP. Activez des modules complémentaires dans la liste ci-dessous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Նկարագրեք Ձեզ անհրաժեշտ փլագինը, և ԱԲ-ն այն կստեղծի Ձեզ համար ԱԲ զրույցում, կամ վերբեռնեք Ձեր սեփականը որպես ZIP ֆայլ։ Միացրեք փլագինները ստորև ներկայացված ցանկից։ Փլագինների նմուշներն իրենց սկզբնական կոդով հասանելի են {{github}} հարթակում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'AI chat' does not use the settled term.",
+          "suggestion": "ඔබට අවශ්‍ය ප්ලගිනය විස්තර කරන්න, AI කතාබහ තුළ AI එය ඔබ වෙනුවෙන් ජනනය කරනු ඇත, නැතහොත් ඔබගේම ප්ලගිනය ZIP ගොනුවක් ලෙස උඩුගත කරන්න. පහත ලැයිස්තුවෙන් ප්ලගින සක්‍රිය කරන්න. ආදර්ශ ප්ලගින {{github}} හි මූලාශ්‍ර කේතය සමඟ ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,19 +226,46 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"AI\" is \"IA\" in the rest of the interface.",
+          "suggestion": "Përshkruani shtojcën që ju nevojitet dhe IA do ta gjenerojë për ju në bisedën IA, ose ngarkoni shtojcën tuaj si skedar ZIP. Aktivizoni shtojcat nga lista më poshtë. Mostrat e shtojcave vijnë me kodin burimor në {{github}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI chat is 'АИ ћаскање', not 'АИ разговор'.",
+          "suggestion": "Опишите додатак који вам је потребан и АИ ће га генерисати за вас у АИ ћаскању или отпремите сопствени као ZIP датотеку. Омогућите додатке са листе испод. Примери додатака долазе са изворним кодом на {{github}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is ćaskanje in most strings.",
+          "suggestion": "Opišite dodatak koji vam je potreban i AI će ga generisati za vas u AI ćaskanju ili otpremite sopstveni kao ZIP datoteku. Omogućite dodatke sa liste ispod. Primeri dodataka dolaze sa izvornim kodom na {{github}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

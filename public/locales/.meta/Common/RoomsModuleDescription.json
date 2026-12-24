@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Ehtiyat nüsxəni məhz bunun üçün yaradılmış yeni otaqda, mövcud otaqlardan birində və ya sizin {{roomName}} otağınızda saxlayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,19 +67,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Backup' is 'Backup' in the interface, not 'Sicherung'.",
+          "suggestion": "Speichern Sie das Backup in einem eigens dafür erstellten Raum, einem vorhandenen Raum oder Ihrem {{roomName}}.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The variable is the Files section, which is not a room, but the text calls it 'your room'.",
+          "suggestion": "Αποθηκεύστε το αντίγραφο ασφαλείας σε ένα νέο δωμάτιο που δημιουργείται ειδικά γι' αυτό, σε ένα υπάρχον δωμάτιο ή στην ενότητα {{roomName}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "The variable is the name of the Files section, not a room, but the translation calls it 'su sala'.",
+          "suggestion": "Guarde la copia de seguridad en una nueva sala creada específicamente para ello, en una sala existente o en su sección {{roomName}}.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -100,7 +136,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The three places are not parallel: 「作成するか、選択するか、…に保存できます」 does not say the backup is saved to the first two",
+          "suggestion": "バックアップは、専用に作成する新しいルーム、既存のルーム、または{{roomName}}に保存できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +163,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The variable is the section name 'Faili' in the nominative, so 'savā Faili' is ungrammatical.",
+          "suggestion": "Saglabājiet dublējumu jaunā telpā, kas izveidota tieši šim nolūkam, kādā no esošajām telpām vai savā sadaļā {{roomName}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +184,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is the nominative plural 'Pliki', so 'w Twoim Pliki' has the wrong case and number.",
+          "suggestion": "Zapisz kopię zapasową w nowym pokoju utworzonym specjalnie w tym celu, w jednym z istniejących pokoi lub w sekcji {{roomName}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"backup\" instead of \"cópia de segurança\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Pode criar uma nova sala especificamente para o backup, escolher uma das salas existentes, ou guardar a cópia na sua sala {{roomName}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -184,13 +256,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "{{roomName}} is the Files section, not a room, so 'у вашој Датотеке соби' is wrong and ungrammatical.",
+          "suggestion": "Сачувајте резервну копију у новој соби направљеној само за то, у постојећој соби или у свом одељку {{roomName}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is the section name 'Datoteke', so 'u vašoj Datoteke' is ungrammatical; it needs the carrier noun 'odeljku'.",
+          "suggestion": "Sačuvajte rezervnu kopiju u novoj sobi kreiranoj samo za nju, u postojećoj sobi ili u svom odeljku {{roomName}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +292,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted section name is \"Файли\", so \"вашій Файли\" is ungrammatical.",
+          "suggestion": "Збережіть резервну копію в новій кімнаті, створеній спеціально для цього, в наявній кімнаті або у своєму розділі «{{roomName}}».",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

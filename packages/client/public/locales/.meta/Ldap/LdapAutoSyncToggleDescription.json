@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Contradicts the feature: syncing brings user data from the LDAP server, it does not pull in 'all your workspace data' when settings change.",
+          "suggestion": "Syncing pulls in user data from your LDAP server and keeps it updated in the workspace — run it anytime you have new user data to bring in.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Repeats the English mistake that syncing pulls in all workspace data; it brings user data from the LDAP server.",
+          "suggestion": "تجلب المزامنة بيانات المستخدمين من خادم LDAP الخاص بك وتُبقيها محدثة في مساحة العمل — نفّذها في أي وقت تكون لديك فيه بيانات مستخدمين جديدة لإضافتها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +58,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that syncing refreshes all workspace data, while it only brings in user data from the LDAP server.",
+          "suggestion": "Синхронизирането извлича потребителските данни от вашия LDAP сървър и ги поддържа актуални в работното пространство — стартирайте го винаги, когато имате нови потребителски данни за добавяне.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,43 +79,106 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the wrong English: syncing brings user data from the LDAP server, it does not take over all workspace data when settings change.",
+          "suggestion": "Die Synchronisierung übernimmt Benutzerdaten von Ihrem LDAP-Server und hält sie im Arbeitsbereich aktuell – führen Sie sie aus, sobald Sie neue Benutzerdaten übernehmen möchten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Repeats the English mistake and tells the user that all workspace data is pulled in, while only user data comes from the LDAP server.",
+          "suggestion": "Ο συγχρονισμός εισάγει τα δεδομένα χρηστών από τον διακομιστή LDAP και τα διατηρεί ενημερωμένα στον χώρο εργασίας — εκτελέστε τον όποτε έχετε νέα δεδομένα χρηστών προς εισαγωγή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: says that syncing brings in all workspace data when settings change, while it brings user data from the LDAP server.",
+          "suggestion": "La sincronización importa los datos de los usuarios desde su servidor LDAP y los mantiene actualizados en el espacio de trabajo; ejecútela siempre que tenga nuevos datos de usuarios que incorporar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake and tells the admin that all workspace data is pulled in, while only user data comes from the LDAP server.",
+          "suggestion": "Synkronointi tuo käyttäjätiedot LDAP-palvelimeltasi ja pitää ne ajan tasalla työtilassa – suorita se aina, kun sinulla on uusia käyttäjätietoja tuotavana.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Like the English, it says that syncing fetches all workspace data, while it brings user data from the LDAP server.",
+          "suggestion": "La synchronisation récupère les données des utilisateurs depuis votre serveur LDAP et les tient à jour dans l'espace de travail. Exécutez-la dès que vous avez de nouvelles données utilisateur à importer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Repeats the wrong English: syncing brings user data from the LDAP server, not all the data of the workspace.",
+          "suggestion": "Սինխրոնիզացումը ներմուծում է օգտատերերի տվյալները ձեր LDAP սերվերից և թարմացնում դրանք աշխատանքային տարածքում. գործարկեք այն ամեն անգամ, երբ ունեք օգտատերերի նոր տվյալներ ներմուծելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Copies the English mistake that syncing imports all workspace data, while it brings user data from the LDAP server.",
+          "suggestion": "La sincronizzazione importa i dati degli utenti dal tuo server LDAP e li mantiene aggiornati nello spazio di lavoro: eseguila ogni volta che hai nuovi dati utente da importare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +190,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says that all workspace data is pulled in, while syncing brings user data from the LDAP server.",
+          "suggestion": "동기화하면 LDAP 서버에서 사용자 데이터를 가져와 워크스페이스에서 최신 상태로 유지합니다. 가져올 새로운 사용자 데이터가 있을 때는 언제든지 동기화를 실행하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,31 +211,76 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It repeats the English mistake that syncing loads all the workspace data when settings change; it brings user data from the LDAP server.",
+          "suggestion": "Sinhronizācija ielādē lietotāju datus no jūsu LDAP servera un uztur tos atjauninātus darbvietā — palaidiet to ikreiz, kad ir jauni lietotāju dati, kas jāievieš.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says that syncing pulls in the workspace data; in fact it brings user data from the LDAP server into the workspace.",
+          "suggestion": "Synchroniseren haalt gebruikersgegevens op van uw LDAP-server en houdt ze bijgewerkt in de werkruimte — voer het uit wanneer u nieuwe gebruikersgegevens wilt importeren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Following the wrong English, it says that all data is pulled from the workspace, while user data comes from the LDAP server.",
+          "suggestion": "Synchronizacja pobiera dane użytkowników z serwera LDAP i aktualizuje je w przestrzeni roboczej — uruchom ją, kiedy tylko pojawią się nowe dane użytkowników do zaimportowania.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the wrong English: syncing brings user data from the LDAP server, not all workspace data whenever settings change.",
+          "suggestion": "A sincronização importa os dados dos utilizadores do seu servidor LDAP e mantém-nos atualizados no espaço de trabalho — execute-a sempre que tiver novos dados de utilizadores para importar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Synchronisation brings user data from the LDAP server, but the text says that it brings all the workspace data; a hyphen also replaces the dash.",
+          "suggestion": "A sincronização traz os dados de usuários do seu servidor LDAP e os mantém atualizados no espaço de trabalho — execute-a sempre que tiver novos dados de usuários para importar.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -148,37 +292,91 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: synchronization brings user data from the LDAP server, not all the workspace data on every settings change.",
+          "suggestion": "Синхронизация загружает данные пользователей с сервера LDAP и поддерживает их в актуальном состоянии в рабочем пространстве — запускайте её всякий раз, когда нужно подтянуть новые данные о пользователях.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that data is uploaded from the workspace, the opposite direction: syncing brings user data from the LDAP server.",
+          "suggestion": "සමමුහුර්තකරණය මඟින් ඔබේ LDAP සේවාදායකයෙන් පරිශීලක දත්ත ලබාගෙන වැඩ අවකාශයේ ඒවා යාවත්කාලීනව තබා ගනී — ඔබට ගෙන ඒමට නව පරිශීලක දත්ත ඇති ඕනෑම විටක එය ක්‍රියාත්මක කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake and tells the user that all data is pulled from the workspace, while user data comes from the LDAP server.",
+          "suggestion": "Synchronizácia načíta údaje o používateľoch z vášho servera LDAP a udržiava ich v pracovnom priestore aktuálne — spustite ju kedykoľvek, keď potrebujete pridať nové údaje o používateľoch.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that all workspace data is pulled in when settings change; syncing brings user data from the LDAP server.",
+          "suggestion": "Sinhronizacija prenese podatke o uporabnikih iz strežnika LDAP in jih v delovnem prostoru ohranja posodobljene — zaženite jo kadar koli, ko imate nove uporabniške podatke za uvoz.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: syncing brings user data from the LDAP server, not all workspace data. / Copies the English mistake: syncing brings user data from the LDAP server, not all workspace data.",
+          "suggestion": "Sinkronizimi merr të dhënat e përdoruesve nga serveri juaj LDAP dhe i mban të përditësuara në hapësirën e punës — ekzekutojeni sa herë që keni të dhëna të reja përdoruesish për të sjellë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that all data is pulled out of the workspace; syncing brings user data from the LDAP server into it.",
+          "suggestion": "Синхронизација преузима корисничке податке са вашег LDAP сервера и одржава их ажурним у радном простору — покрените је кад год имате нове корисничке податке за увоз.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,7 +388,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Copies the English mistake: users read that all data of their workspace is imported, while syncing brings user data from the LDAP server. / Copies the English mistake: users read that all data of their workspace is imported, while syncing brings user data from the LDAP server.",
+          "suggestion": "Senkronizasyon, kullanıcı verilerini LDAP sunucunuzdan içe aktarır ve çalışma alanında güncel tutar — içe aktarılacak yeni kullanıcı verileriniz olduğunda dilediğiniz zaman çalıştırabilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,13 +409,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Follows the wrong English and says that all workspace data is pulled in, while the sync brings user data from the LDAP server.",
+          "suggestion": "Đồng bộ hóa sẽ lấy dữ liệu người dùng từ máy chủ LDAP của bạn và luôn cập nhật dữ liệu đó trong không gian làm việc — hãy chạy đồng bộ hóa bất cứ khi nào bạn có dữ liệu người dùng mới cần đưa vào.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Like the English, it says syncing pulls in all the workspace data, while it brings user data from the LDAP server.",
+          "suggestion": "同步会从您的 LDAP 服务器拉取用户数据，并在设置发生更改时保持更新——只要有新的用户数据需要导入，随时运行同步即可。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

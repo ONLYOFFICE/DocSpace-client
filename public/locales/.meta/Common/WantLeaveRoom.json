@@ -28,19 +28,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing before 'new invitation', and an invitation comes 'from', not 'by', a person.",
+          "suggestion": "Do you really want to leave this room? You will be able to join it again via a new invitation from a room admin.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room admin is spelled مسئول here and مسؤول everywhere else.",
+          "suggestion": "هل تريد حقاً مغادرة هذه الغرفة؟ سيمكنك الانضمام مجدداً للغرفة من خلال دعوة جديدة من مسؤول الغرفة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "The first sentence addresses the user informally (\"əminsən\") and the second formally.",
+          "suggestion": "Bu otağı tərk etmək istədiyinizə əminsiniz? Otaq admininin yeni dəvəti ilə ona yenidən qoşula biləcəksiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,13 +79,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admin is called 'správce místnosti', which is the Room manager role.",
+          "suggestion": "Opravdu chcete opustit tuto místnost? Budete se do ní moci znovu připojit prostřednictvím nového pozvání od administrátora místnosti.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Informal 'du' in an interface that uses formal 'Sie'; the role is 'Raum-Admin' elsewhere.",
+          "suggestion": "Möchten Sie diesen Raum wirklich verlassen? Sie können ihn wieder betreten, wenn Sie eine neue Einladung von einem Raum-Admin erhalten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,13 +139,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A room is called 'sala' at the end of the string although the term is 'stanza', used in the same sentence.",
+          "suggestion": "Vuoi lasciare questa stanza? Potrai unirti nuovamente tramite un nuovo invito da parte di un amministratore della stanza.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "「退室の手続きしても」 lacks the particle を, and the question about leaving the room is turned into one about a procedure.",
+          "suggestion": "このルームから退出してもよろしいですか？ルーム管理者からの新しい招待により再び参加することができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,13 +175,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The user is addressed with two different pronouns in one message, and the room admin role is ຜູ້ດູແລຫ້ອງ. / Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ທ່ານຕ້ອງການອອກຈາກຫ້ອງນີ້ແທ້ໆບໍ? ທ່ານຈະສາມາດເຂົ້າຮ່ວມໄດ້ອີກຄັ້ງຜ່ານການເຊີນໃໝ່ຈາກຜູ້ດູແລຫ້ອງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Invitation is 'uzaicinājums' in most strings, not 'ielūgums'.",
+          "suggestion": "Vai tiešām vēlaties pamest šo telpu? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu telpas administratora uzaicinājumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,7 +217,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian phrasing with the repeated subject 'Você'.",
+          "suggestion": "Pretende mesmo sair desta sala? Poderá voltar a juntar-se a ela através de um novo convite de um administrador de sala.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -209,6 +299,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while the confirmation dialogs are formal.",
+          "suggestion": "Dëshironi vërtet të largoheni nga kjo dhomë? Do të mund t'i bashkoheni sërish me një ftesë të re nga një administrator i dhomës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

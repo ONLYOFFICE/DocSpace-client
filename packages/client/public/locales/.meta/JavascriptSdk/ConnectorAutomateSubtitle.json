@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The particle '과' is wrong after a product name ending in a vowel sound.",
+          "suggestion": "{{organizationName}} {{productName}}와(과) {{serviceName}} 간의 문서 워크플로를 자동화하세요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The adjective \"automatic\" is used as the verb \"automate\". / The adjective \"automatic\" is used as the verb \"automate\".",
+          "suggestion": "ເຮັດໃຫ້ຂັ້ນຕອນການເຮັດວຽກກັບເອກະສານລະຫວ່າງ {{organizationName}} {{productName}} ແລະ {{serviceName}} ເປັນອັດຕະໂນມັດ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

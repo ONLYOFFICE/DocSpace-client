@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Dangling participle: the changes do not disable AI, the user does.",
+          "suggestion": "If you disable {{organizationName}} AI, the following changes will take effect:",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A comma splits the sentence, the word order is English and 'platí' does not say that the changes will take effect.",
+          "suggestion": "Po deaktivaci {{organizationName}} AI se projeví následující změny:",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,13 +88,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Dangling 'Poistamalla ..., muutokset tulevat voimaan': the changes do not disable AI.",
+          "suggestion": "Jos poistat {{organizationName}} AI:n käytöstä, seuraavat muutokset tulevat voimaan:",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English word order in '{{organizationName}} IA' and a dangling gerund: the changes do not disable the AI.",
+          "suggestion": "Si vous désactivez l'IA {{organizationName}}, les changements suivants prendront effet :",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -89,6 +125,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:49:05.124Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The line introduces a list but ends with a full stop, and 'ԱԲ' takes the article '-ն' as in the other strings.",
+          "suggestion": "{{organizationName}} ԱԲ-ն անջատելու դեպքում ուժի մեջ կմտնեն հետևյալ փոփոխությունները՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -128,7 +172,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'tiks veikti grozījumi' is said of amendments to laws; the text must say that the changes take effect.",
+          "suggestion": "Ja atspējosiet {{organizationName}} MI, stāsies spēkā šādas izmaiņas:",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -158,7 +211,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'IA-ului' is a form nobody writes: the abbreviation is feminine and is not declined this way.",
+          "suggestion": "Dacă dezactivați IA {{organizationName}}, vor intra în vigoare următoarele modificări:",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -176,19 +238,46 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The singular 'vstúpi' does not agree with 'zmeny', and 'AI pre {{organizationName}}' distorts the name.",
+          "suggestion": "Po vypnutí {{organizationName}} AI vstúpia do platnosti tieto zmeny:",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Z onemogočenjem' is not a normal Slovenian noun, and 'bodo v veljavi' does not say that the changes take effect.",
+          "suggestion": "Če onemogočite AI {{organizationName}}, bodo začele veljati naslednje spremembe:",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disable is \"çaktivizoj\", not \"fik\", and the participle has no subject.",
+          "suggestion": "Nëse çaktivizoni IA-në e {{organizationName}}, do të hyjnë në fuqi ndryshimet e mëposhtme:",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -206,19 +295,46 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The converb 'bırakarak' has a different subject from the main clause, so the changes appear to disable AI.",
+          "suggestion": "{{organizationName}} AI'yı devre dışı bıraktığınızda aşağıdaki değişiklikler yürürlüğe girecektir:",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Dangling participle: the changes do not disable AI, the user does.",
+          "suggestion": "Якщо вимкнути {{organizationName}} AI, набудуть чинності такі зміни:",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Dangling 'Bằng cách vô hiệu hóa': the changes do not disable AI; a feature is also 'tắt'.",
+          "suggestion": "Nếu bạn tắt AI của {{organizationName}}, các thay đổi sau sẽ có hiệu lực:",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

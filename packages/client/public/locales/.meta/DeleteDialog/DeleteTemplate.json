@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing, the object is called \"room template\" in the sibling strings, not \"template room\", and guillemets are not used in American English.",
+          "suggestion": "Do you really want to delete the room template <1>\"{{templateName}}\"</1>? The template cannot be restored.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "هل أنت متأكد من رغبتك في حذف قالب الغرفة <1>«{{templateName}}»</1>؟ لا يمكن استعادة هذا القالب بعد الحذف.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,31 +58,76 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Шаблонна стая' means a stereotyped room; the object is 'шаблон за стая', as in the plural string.",
+          "suggestion": "Наистина ли искате да изтриете шаблона за стая <1>«{{templateName}}»</1>? Шаблонът не може да бъде възстановен.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that a room of the template is deleted; the object is a room template.",
+          "suggestion": "Opravdu chcete odstranit šablonu místnosti <1>\"{{templateName}}\"</1>? Šablonu nelze obnovit.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The object is called 'Raumvorlage' in the sibling strings, not 'Vorlagenraum'.",
+          "suggestion": "Möchten Sie die Raumvorlage <1>«{{templateName}}»</1> wirklich löschen? Die Vorlage kann nicht wiederhergestellt werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'πρότυπο δωμάτιο' means 'model room'; the object is a room template, πρότυπο δωματίου.",
+          "suggestion": "Θέλετε πραγματικά να διαγράψετε το πρότυπο δωματίου <1>«{{templateName}}»</1>; Δεν είναι δυνατή η επαναφορά του προτύπου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The object is called 'plantilla de sala' in the rest of the interface, not 'sala de plantilla'.",
+          "suggestion": "¿Realmente desea eliminar la plantilla de sala <1>«{{templateName}}»</1>? La plantilla no se podrá restaurar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +145,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'աղապար' lost its first letter, the noun has no case ending, and the question mark and article hang after the tag.",
+          "suggestion": "Դուք իսկապե՞ս ցանկանում եք ջնջել սենյակի <1>«{{templateName}}»</1> կաղապարը։ Կաղապարը հնարավոր չէ վերականգնել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +172,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, not 룸. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "정말로 <1>«{{templateName}}»</1> 방 템플릿을 삭제하시겠습니까? 템플릿을 삭제하면 복원할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,19 +199,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Sjabloon kamer' is written as loose words in the wrong order and lacks an article.",
+          "suggestion": "Wilt u het kamersjabloon <1>“{{templateName}}”</1> echt verwijderen? Het sjabloon kan niet hersteld worden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The object is a room template ('szablon pokoju'), not 'a room of a template'.",
+          "suggestion": "Czy na pewno chcesz usunąć szablon pokoju <1>«{{templateName}}»</1>? Szablonu nie można będzie przywrócić.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"modelo\" instead of \"template\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Pretende mesmo eliminar o modelo de sala <1>“{{templateName}}”</1>? O modelo não pode ser restaurado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,13 +262,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Transliterates 'template' instead of using the settled term, and uses another word for restore.",
+          "suggestion": "ඔබට ඇත්තටම සැකිලි කාමරය <1>«{{templateName}}»</1> මැකීමට අවශ්‍යද? සැකිල්ල පුනර්ස්ථාපනය කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'šablónová miestnosť' is a calque; the object is called 'šablóna miestnosti' elsewhere.",
+          "suggestion": "Naozaj chcete odstrániť šablónu miestnosti <1>«{{templateName}}»</1>? Šablónu nebude možné obnoviť.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -196,13 +322,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'phòng mẫu' is a sample room; a room template is 'mẫu phòng' everywhere else.",
+          "suggestion": "Bạn có thực sự muốn xóa mẫu phòng <1>«{{templateName}}»</1> không? Không thể khôi phục mẫu.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"fshani\" is a wrong form of \"fshini\", and \"dhomën e modelit\" (the template's room) is not a room template.",
+          "suggestion": "Dëshironi vërtet të fshini modelin e dhomës <1>«{{templateName}}»</1>? Modeli nuk mund të rivendoset.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

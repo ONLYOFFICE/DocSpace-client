@@ -30,6 +30,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'tamamlamak' needs an object; 'AI zamanında tamamlayamadı' sounds unfinished. / 'tamamlamak' needs an object; 'AI zamanında tamamlayamadı' sounds unfinished.",
+          "suggestion": "AI işlemi zamanında tamamlayamadı. Daha sonra tekrar deneyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong tense: the run has already failed, so the past tense is needed.",
+          "suggestion": "AI was niet op tijd klaar. Probeer het later opnieuw.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+          "suggestion": "لم يُنهِ الذكاء الاصطناعي المعالجة في الوقت المحدد. حاول مرة أخرى لاحقًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The transitive verb ολοκλήρωσε has no object.",
+          "suggestion": "Το AI δεν ολοκλήρωσε την εργασία εγκαίρως. Δοκιμάστε ξανά αργότερα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

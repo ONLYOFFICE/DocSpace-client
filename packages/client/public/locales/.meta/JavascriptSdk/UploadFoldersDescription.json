@@ -27,6 +27,186 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+          "suggestion": "Los usuarios pueden cargar carpetas completas con su estructura.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Télécharger' reads as download; the settled term for upload is 'téléverser'. / Upload is translated with the word used for Download.",
+          "suggestion": "Les utilisateurs peuvent téléverser des dossiers entiers en conservant leur structure.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'прегледнике' does not mean folders, and upload is 'отпремити'.",
+          "suggestion": "Корисници могу отпремити целе фолдере са њиховом структуром.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is otpremiti elsewhere.",
+          "suggestion": "Korisnici mogu otpremiti cele foldere sa njihovom strukturom.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Swoją' refers to the users, so the structure becomes that of the users instead of the folders.",
+          "suggestion": "Użytkownicy mogą przesyłać całe foldery wraz z ich strukturą.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Os utilizadores podem carregar pastas inteiras com a sua estrutura.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload is رفع; 'users can تحميل folders' reads as download.",
+          "suggestion": "يمكن للمستخدمين رفع مجلدات بالكامل مع هيكلها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Folder is 'priečinok' in the interface, not 'adresár'. / Folder is 'priečinok' everywhere else, not 'adresár'.",
+          "suggestion": "Používatelia môžu nahrávať celé priečinky aj s ich štruktúrou.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'niiden rakenteellaan' has the wrong possessive and case.",
+          "suggestion": "Käyttäjät voivat ladata kokonaisia kansioita rakenteineen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'karaktāru' is not a word for folders; the term is 'mapes'.",
+          "suggestion": "Lietotāji var augšupielādēt veselas mapes ar to struktūru.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"tërë dosje\" is ungrammatical for \"entire folders\". / \"tërë dosje\" is ungrammatical for \"entire folders\".",
+          "suggestion": "Përdoruesit mund të ngarkojnë dosje të tëra me strukturën e tyre.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "ඔවුන්ගේ refers to people, so it reads as 'the users' structure' instead of the folders' structure.",
+          "suggestion": "පරිශීලකයින්ට සම්පූර්ණ ෆෝල්ඩර ඒවායේ ව්‍යුහය සමඟ උඩුගත කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

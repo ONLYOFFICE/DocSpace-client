@@ -22,7 +22,166 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The label and the price run together without a colon, so the sentence reads as broken.",
+          "suggestion": "Additional backups: {{currency}} per backup. <1>Details</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The label and the price run together without a colon, and 'pro 1 Backup' is unidiomatic (the sibling title says 'pro Backup').",
+          "suggestion": "Zusätzliche Backups: {{currency}} pro Backup. <1>Details</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+          "suggestion": "Backup aggiuntivi {{currency}} per 1 backup. <1>Dettagli</1>.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The label and the price run together, so '额外备份每 1 次备份' reads as broken.",
+          "suggestion": "额外备份：每次备份 {{currency}}。<1>详情</1>。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' in most of the interface.",
+          "suggestion": "Copii de rezervă suplimentare {{currency}} pentru 1 copie de rezervă. <1>Detalii</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The label and the price run together without a colon, so the sentence reads as broken.",
+          "suggestion": "Dodatkowe kopie zapasowe: {{currency}} za 1 kopię zapasową. <1>Szczegóły</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service is 'Dodatečné zálohy' in its title and status, here 'Další zálohy', and the price lacks a colon.",
+          "suggestion": "Dodatečné zálohy: {{currency}} za 1 zálohu. <1>Podrobnosti</1>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The label and the price run together without a colon, so the sentence reads as broken; the service is also 'Ek yedeklemeler' elsewhere.",
+          "suggestion": "Ek yedeklemeler: yedekleme başına {{currency}}. <1>Ayrıntılar</1>.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Əlavə ehtiyat nüsxələr 1 ehtiyat nüsxə üçün {{currency}}. <1>Təfərrüatlar</1>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is \"kopje rezervë\" elsewhere, and the label runs into the price without a colon.",
+          "suggestion": "Kopje rezervë shtesë: {{currency}} për 1 kopje rezervë. <1>Detajet</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "අතිරේක උපස්ථ: උපස්ථ 1කට {{currency}}. <1>විස්තර</1>.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

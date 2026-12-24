@@ -22,7 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A space is missing between the number and the unit.",
+          "suggestion": "Maximum number of bytes that can be downloaded (e.g., 104857600 = 100 MB)",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Downloaded' is translated as 'загрузить', the word used for upload.",
+          "suggestion": "Максимальное количество байт, которое можно скачать (например, 104857600 = 100 МБ)",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Endirilə bilən maksimum bayt sayı (məsələn, 104857600 = 100MB)",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

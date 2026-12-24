@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Məlumat bazası\" means database; the feature is \"bilik bazası\", and AI is named twice.",
+          "suggestion": "Bu faylı AI-nin bilik bazasının bir hissəsi kimi istifadə edə bilməsi üçün təhlil edir və emal edirik. Hazırlıq başa çatdıqdan sonra fayl axtarış, xülasələr və digər AI funksiyaları üçün əlçatan olacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is spelled out twice, while the rest of the interface uses 'ИИ'.",
+          "suggestion": "Анализираме и обработваме този файл, за да може да бъде използван от ИИ като част от базата знания. След като подготовката приключи, файлът ще бъде достъпен за търсене, резюмета и други функции, задвижвани от ИИ.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+          "suggestion": "Αναλύουμε και επεξεργαζόμαστε αυτό το αρχείο ώστε να μπορεί να χρησιμοποιηθεί από την τεχνητή νοημοσύνη ως μέρος της βάσης γνώσης. Μόλις ολοκληρωθεί η προετοιμασία, το αρχείο θα είναι διαθέσιμο για αναζήτηση, περιλήψεις και άλλες λειτουργίες που υποστηρίζονται από την τεχνητή νοημοσύνη.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'tietopohja' instead of 'tietämyskanta'.",
+          "suggestion": "Analysoimme ja käsittelemme tätä tiedostoa, jotta tekoäly voi käyttää sitä osana tietämyskantaa. Kun valmistelu on valmis, tiedosto on käytettävissä hakuun, tiivistelmiin ja muihin tekoälypohjaisiin ominaisuuksiin.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,13 +124,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same string uses both 'AI' and 'IA'.",
+          "suggestion": "Stiamo analizzando ed elaborando questo file affinché possa essere utilizzato dall’IA come parte della base di conoscenza. Una volta completata la preparazione, il file sarà disponibile per la ricerca, i riepiloghi e altre funzionalità basate sull'IA.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+          "suggestion": "このファイルは、ナレッジベースの一部としてAIが利用できるよう分析・処理中です。準備が完了次第、検索、要約、その他のAI機能で利用可能になります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -130,7 +184,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The text is Brazilian (\"Estamos analisando\", \"arquivo\", \"recursos\"), and \"uma vez que\" is a calque of \"once\". / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Estamos a analisar e a processar este ficheiro para que possa ser utilizado pela IA como parte da base de conhecimento. Assim que a preparação estiver concluída, o ficheiro estará disponível para pesquisa, resumos e outras funcionalidades de IA.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,19 +217,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is written in a different form than the settled term.",
+          "suggestion": "අපි මෙම ගොනුව විශ්ලේෂණය කර සකසමින් සිටින අතර එමඟින් එය AI විසින් දැනුම් පදනමේ කොටසක් ලෙස භාවිතා කළ හැකිය. සකස් කිරීම අවසන් වූ පසු, ගොනුව සෙවීම, සාරාංශ සහ අනෙකුත් AI-බලගැන්වූ විශේෂාංග සඳහා ලබා ගත හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Knowledge base is translated as plain 'database'; the feature is 'znalostná báza'.",
+          "suggestion": "Analyzujeme a spracovávame tento súbor, aby ho AI mohla využívať ako súčasť znalostnej bázy. Po dokončení prípravy bude súbor dostupný na vyhľadávanie, vytváranie súhrnov a ďalšie funkcie využívajúce AI.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'zbirka znanja' in the interface, here 'baza znanja'.",
+          "suggestion": "Analiziramo in obdelujemo to datoteko, da bi jo lahko umetna inteligenca uporabila kot del zbirke znanja. Ko bo priprava končana, bo datoteka na voljo za iskanje, povzetke in druge funkcije, ki jih poganja umetna inteligenca.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,7 +268,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'АИ' in the interface; the same text uses both forms.",
+          "suggestion": "Анализирамо и обрађујемо ову датотеку како би АИ могао да је користи као део базе знања. Када припрема буде завршена, датотека ће бити доступна за претрагу, сажетке и друге функције засноване на АИ.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,19 +289,46 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+          "suggestion": "Bu dosyayı, AI tarafından bilgi tabanı içinde kullanılabilmesi için analiz ediyor ve işliyoruz. Hazırlık tamamlandığında, dosya arama, özetleme ve diğer AI destekli özellikler için kullanılabilir hale gelecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is not spelled out in the rest of the interface.",
+          "suggestion": "Ми аналізуємо та обробляємо цей файл, щоб AI міг використовувати його як частину бази знань. Після завершення підготовки файл буде доступний для пошуку, резюме та інших функцій, що працюють на основі AI.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'cơ sở kiến thức' in all other strings.",
+          "suggestion": "Chúng tôi đang phân tích và xử lý tệp này để có thể sử dụng cho AI như một phần của cơ sở kiến thức. Khi quá trình chuẩn bị hoàn tất, tệp sẽ có sẵn để tìm kiếm, tóm tắt và các tính năng hỗ trợ bởi AI khác.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

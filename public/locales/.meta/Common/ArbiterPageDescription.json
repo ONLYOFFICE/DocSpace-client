@@ -24,6 +24,231 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'sie zu einem Urteil abwägen' is a calque that German grammar does not allow.",
+          "suggestion": "Stellen Sie eine Frage, erhalten Sie unabhängige Antworten von mehreren KI-Experten und lassen Sie den Arbiter sie gegeneinander abwägen und zu einem einzigen begründeten Urteil zusammenführen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Reasoned verdict' is a conclusion backed by reasons, not a 'reasonable court judgment', and '将其权衡为…判决' is ungrammatical.",
+          "suggestion": "提出问题，获取多位 AI 专家的独立回答，再由仲裁者权衡这些回答，得出一个有理有据的结论。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "「判定に評価します」 is a wrong construction: answers are weighed and combined into a verdict",
+          "suggestion": "質問をして複数のAIエキスパートから独立した回答を受け取り、アービターがそれらを評価して1つの根拠ある判定にまとめます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The AI experts are 'փորձագետներ' in the other strings of this feature; this one says 'մասնագետներ'.",
+          "suggestion": "Տվեք հարց, ստացեք անկախ պատասխաններ բազմաթիվ ԱԲ փորձագետներից, և թողեք արբիտրին կշռել դրանք մեկ հիմնավորված եզրակացության:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Да их одмери у вердикт' is a literal calque of 'weigh them into a verdict' and is not Serbian.",
+          "suggestion": "Поставите питање, добијте независне одговоре од више АИ стручњака и пустите арбитра да их одмери и обједини у један образложен закључак.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The accusative singular of arbitar is arbitra, not arbitara, and \"odmeri u verdikt\" is a calque.",
+          "suggestion": "Postavite pitanje, dobijte nezavisne odgovore od više AI stručnjaka i pustite arbitra da ih odmeri i donese jedinstven, obrazložen verdikt.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+          "suggestion": "Bir soru sorun, birden fazla AI uzmanından bağımsız yanıtlar alın ve hakemin bunları tek bir gerekçeli karara dönüştürmesine izin verin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'판결로 평가하도록 합니다' is a calque with a court word and a broken collocation.",
+          "suggestion": "질문을 하고 여러 AI 전문가의 독립적인 답변을 받은 다음, 중재자가 이를 검토하여 근거 있는 하나의 결론을 내리도록 하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI. / 'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI.",
+          "suggestion": "اطرح سؤالاً، واحصل على إجابات مستقلة من عدة خبراء ذكاء اصطناعي، ودع المحكّم يوازنها للوصول إلى حكم واحد مبرر.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'nechajte arbitra ich zvážiť pre jediný zdôvodnený verdikt' is a word-for-word calque.",
+          "suggestion": "Položte otázku, získajte nezávislé odpovede od viacerých AI expertov a nechajte arbitra, aby ich zvážil a vyniesol jediný odôvodnený verdikt.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The abbreviation is AI in the interface, not ΤΝ.",
+          "suggestion": "Υποβάλετε μια ερώτηση, λάβετε ανεξάρτητες απαντήσεις από πολλούς ειδικούς AI και αφήστε τον διαιτητή να τις σταθμίσει σε μια μοναδική αιτιολογημένη απόφαση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Izvērtēt vienam pamatotam spriedumam' has a dative that makes no sense; the answers are weighed into one verdict.",
+          "suggestion": "Uzdodiet jautājumu, saņemiet neatkarīgas atbildes no vairākiem MI ekspertiem un ļaujiet arbitram tās izvērtēt un apvienot vienā pamatotā spriedumā.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The Albanian spelling is \"verdikt\", not \"verdict\".",
+          "suggestion": "Bëni një pyetje, merrni përgjigje të pavarura nga disa ekspertë të IA dhe lëreni arbitrin t'i peshojë ato për një verdikt të vetëm të arsyetuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Arbiter is translated as 'officer'.",
+          "suggestion": "ප්‍රශ්නයක් අසන්න, AI විශේෂඥයන් කිහිප දෙනෙකුගෙන් ස්වාධීන පිළිතුරු ලබා ගන්න, සහ ඒවා කිරා බලා හේතු සහිත තනි තීරණයක් දීමට බේරුම්කරුට ඉඩ දෙන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last clause is garbled: \"weigh\" is cut off and what the arbiter weighs is missing",
+          "suggestion": "ຖາມຄຳຖາມ, ຮັບຄຳຕອບທີ່ເປັນເອກະລາດຈາກຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນ, ແລະ ໃຫ້ຜູ້ຕັດສິນຊັ່ງນ້ຳໜັກຄຳຕອບເຫຼົ່ານັ້ນເປັນຄຳຕັດສິນດຽວທີ່ມີເຫດຜົນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'начин на плащане' in the interface, including the sibling message, not 'метод на плащане'.",
+          "suggestion": "Плащането беше отхвърлено и портфейлът не беше зареден. Проверете начина на плащане и опитайте отново.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "ανανεώθηκε means 'was renewed/refreshed', not 'was topped up'.",
+          "suggestion": "Η πληρωμή σας απορρίφθηκε και το πορτοφόλι δεν φορτίστηκε. Ελέγξτε τον τρόπο πληρωμής και δοκιμάστε ξανά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Payment method' is 결제 수단 in the sibling strings, not 결제 방법.",
+          "suggestion": "결제가 거부되어 지갑이 충전되지 않았습니다. 결제 수단을 확인하고 다시 시도하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ການຊຳລະເງິນຂອງທ່ານຖືກປະຕິເສດ ແລະ ບໍ່ໄດ້ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນ. ກວດສອບວິທີການຊຳລະເງິນຂອງທ່ານ ແລ້ວລອງໃໝ່ອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {

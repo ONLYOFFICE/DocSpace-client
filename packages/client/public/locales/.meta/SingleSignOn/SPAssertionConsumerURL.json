@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'support POST and Redirect binding' lacks agreement: the URL supports two bindings.",
+          "suggestion": "Service provider assertion consumer URL (supports POST and Redirect bindings)",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Консуматорски URL на твърденията' and 'байдинг' are unreadable calques; the page itself uses 'асерции' and 'обвързване'.",
+          "suggestion": "URL адрес на доставчика на услуги за приемане на асерции (поддържа POST и Redirect обвързване)",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,13 +70,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Unconnected nouns in English word order; German needs the genitive and hyphenated compounds, as in the sibling labels.",
+          "suggestion": "Assertion-Consumer-URL des Dienstanbieters (unterstützt POST- und Redirect-Bindung)",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are 'βεβαιώσεις' in the tooltip of this field but 'ισχυρισμός' (claim) in its label.",
+          "suggestion": "Διεύθυνση URL καταναλωτή βεβαιώσεων του παρόχου υπηρεσιών (υποστήριξη δεσμεύσεων POST και Redirect)",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -88,7 +124,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'URL consumatore asserzione' is unconnected words, and the SAML binding is rendered as 'collegamento' (link) although the setting is labelled 'Binding'.",
+          "suggestion": "URL del consumer di asserzioni del fornitore di servizi (supporta i binding POST e Redirect)",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +151,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "English word order: reads \"the service provider Assertion Consumer URL\" with no link between the parts, and \"support\" is not the technical ຮອງຮັບ",
+          "suggestion": "Assertion Consumer URL ຂອງຜູ້ໃຫ້ບໍລິການ (ຮອງຮັບ POST ແລະ Redirect binding)",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +172,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Redirect-binding' needs a hyphen to match 'POST-'.",
+          "suggestion": "Service provider assertion consumer URL (ondersteunt POST- en Redirect-binding)",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are 'asercje' in the tooltip of this field and in the other strings, not 'potwierdzenia'.",
+          "suggestion": "Adres URL odbiorcy asercji usługodawcy (obsługa powiązań POST i Redirect)",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Adresa URL a serviciului consumator pentru aserțiuni al furnizorului de servicii (acceptă metodele de legătură POST și Redirect)",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +241,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "SAML assertions are 'tvrdenia' in the other SSO strings, and the binding is 'väzba', not a connection.",
+          "suggestion": "URL spotrebiteľa tvrdení poskytovateľa služieb (podporuje väzby POST a Redirect)",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,13 +280,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertion is named three ways ('bildirim', 'iddia', 'onay'), and 'bildirim' means notification in this product.",
+          "suggestion": "Hizmet sağlayıcı onay tüketici URL'si (POST ve Yönlendirme bağlamayı destekler)",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+          "suggestion": "URL-адреса служби обробника тверджень постачальника послуг (підтримуються зв’язування POST та Redirect)",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

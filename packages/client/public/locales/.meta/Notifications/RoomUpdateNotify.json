@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Δραστηριότητα σε {{files}}, {{rooms}}, {{forms}} και AI πράκτορες",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -124,7 +133,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Section names are inserted in the nominative right after 'w', giving 'Aktywność w Pliki, Pokoje'; a carrier noun is needed.",
+          "suggestion": "Aktywność w sekcjach {{files}}, {{rooms}}, {{forms}} i Agenci AI",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,19 +172,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'AI agents activity' lacks the genitive ending on 'agents'.",
+          "suggestion": "{{files}}, {{rooms}}, {{forms}} සහ AI නියෝජිතයන්ගේ ක්‍රියාකාරකම්",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The inserted section names stay in the nominative after 'v', so a noun that carries the case is needed.",
+          "suggestion": "Aktivita v sekciách {{files}}, {{rooms}}, {{forms}} a AI agenti",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Section names are inserted in the nominative directly after 'v', which needs the locative; a carrier noun is required.",
+          "suggestion": "Dejavnost v razdelkih {{files}}, {{rooms}}, {{forms}} in AI agenti",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

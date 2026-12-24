@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Backup' is 'Backup' in the interface, and 'before deleting' became 'before you continue', which repeats the next sentence.",
+          "suggestion": "Warnung: Das Löschen dieses Verschlüsselungsschlüssels macht Dateien, die mit diesem Schlüssel verschlüsselt wurden, unzugänglich. Stellen Sie vor dem Löschen sicher, dass Sie über ein Backup verfügen. Möchten Sie wirklich fortfahren?",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -88,7 +97,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal infinitives (Assicurarsi, Continuare?) in an interface that addresses the user as 'tu'.",
+          "suggestion": "Avviso: l'eliminazione di questa chiave di cifratura renderà inaccessibili i file cifrati con essa. Assicurati di disporre di un backup prima di procedere. Sei sicuro di voler continuare?",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says 'check the backup' instead of 'make sure you have a backup'.",
+          "suggestion": "경고: 이 암호화 키를 삭제하면 해당 키로 암호화된 파일에 접근할 수 없게 됩니다. 삭제하기 전에 백업이 있는지 확인하세요. 계속하시겠습니까?",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"You have a backup\" uses the verb phrase \"to back up data\" instead of the noun.",
+          "suggestion": "ຄຳເຕືອນ: ການລຶບກຸນແຈເຂົ້າລະຫັດນີ້ຈະເຮັດໃຫ້ໄຟລ໌ທີ່ເຂົ້າລະຫັດດ້ວຍກຸນແຈນີ້ບໍ່ສາມາດເຂົ້າເຖິງໄດ້. ກວດໃຫ້ແນ່ໃຈວ່າທ່ານມີຂໍ້ມູນສຳຮອງກ່ອນທີ່ຈະລຶບ. ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການສືບຕໍ່?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"backup\" instead of \"cópia de segurança\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Aviso: Eliminar esta chave de encriptação tornará os ficheiros encriptados com esta chave inacessíveis. Certifique-se de que possui um backup antes de eliminar. Tem a certeza de que pretende continuar?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -184,13 +229,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Upozorenje: Brisanjem ovog ključa za šifrovanje, datoteke šifrovane ovim ključem postaju nedostupne. Proverite da li imate rezervnu kopiju pre brisanja. Da li ste sigurni da želite da nastavite?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case: \"dosyalara erişilemez hale getirecektir\" must take the accusative \"dosyaları\".",
+          "suggestion": "Uyarı: Bu şifreleme anahtarını silmek, bu anahtarla şifrelenmiş dosyaları erişilemez hale getirecektir. Silmeden önce bir yedeğiniz olduğundan emin olun. Devam etmek istediğinizden emin misiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +265,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Cảnh báo: Việc xoá khoá mã hoá này sẽ khiến các tệp được mã hoá bằng khoá đó không thể truy cập được. Hãy đảm bảo bạn đã có bản sao lưu trước khi xoá. Bạn có chắc chắn muốn tiếp tục không?",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -24,6 +24,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "In the list of permissions 'View and manage' is 'Exibir e gerenciar' for contacts, files and profile, but 'visualizar' here.",
+          "suggestion": "Conversar com a IA, exibir e gerenciar os chats de IA e as configurações de IA",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI chats are AI 对话 by the settled term, not AI 聊天. / AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+          "suggestion": "与 AI 对话，查看和管理 AI 对话和设置",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'chat-urilor' with a hyphen is not standard and differs from 'chaturile' used elsewhere.",
+          "suggestion": "Chat cu IA, vizualizarea și gestionarea chaturilor IA și a setărilor IA",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Chat is 'զրույց', here the loanword 'չաթ'. / 'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Զրուցել ԱԲ-ի հետ, դիտել և կառավարել ԱԲ զրույցները և կարգավորումները",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses both 'ћаскај' and 'чатовима' for chat.",
+          "suggestion": "Ћаскај са АИ, прикажи АИ ћаскања и подешавања и управљај њима",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is ćaskanje in most strings.",
+          "suggestion": "Ćaskaj sa AI, prikaži i upravljaj AI ćaskanjima i podešavanjima",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The permission is an infinitive, while most items of the same list are nouns ('Zobrazení a správa ...').",
+          "suggestion": "Chatování s AI, zobrazení a správa AI chatů a nastavení AI",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The permission of the application is translated as a command to the user.",
+          "suggestion": "Чат с ИИ, преглед и управление на ИИ чатовете и настройките на ИИ",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "AI ilə söhbət edin, AI söhbətlərinə və parametrlərinə baxın və onları idarə edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"AI\" is \"IA\" in the rest of the interface.",
+          "suggestion": "Bisedoni me IA, shikoni dhe menaxhoni bisedat me IA dhe cilësimet e IA",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is called 'dialogue' instead of the settled term.",
+          "suggestion": "AI සමඟ කතාබහ කරන්න, AI කතාබහ සහ සැකසුම් බලන්න සහ කළමනාකරණය කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

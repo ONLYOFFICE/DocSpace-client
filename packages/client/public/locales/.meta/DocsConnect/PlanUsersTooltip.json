@@ -30,6 +30,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Widz' is a spectator; the settled word for a viewer is 'przeglądający'.",
+          "suggestion": "Obejmuje {{count}} unikalnych edytorów i {{count}} unikalnych przeglądających miesięcznie. Użytkownik zajmuje miejsce przy pierwszym otwarciu dokumentu i zachowuje je do końca okresu rozliczeniowego.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Viewer is عارض in the interface, not مشاهد.",
+          "suggestion": "يشمل {{count}} محررًا فريدًا و{{count}} عارضًا فريدًا شهريًا. يشغل المستخدم مقعدًا عند فتح مستند لأول مرة ويحتفظ به حتى نهاية الفترة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Viewers are 'зрители' in the interface, not 'читатели'.",
+          "suggestion": "Включва {{count}} уникални редактори и {{count}} уникални зрители на месец. Потребителят заема място при първото отваряне на документ и го запазва до края на периода.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Unique viewers are people, but 'prehliadačov' means browsers.",
+          "suggestion": "Zahŕňa {{count}} jedinečných editorov a {{count}} jedinečných čitateľov za mesiac. Používateľ obsadí miesto pri prvom otvorení dokumentu a ponechá si ho do konca obdobia.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"viewer\" is \"izləyici\" on the neighbouring labels, here it is \"baxıcı\".",
+          "suggestion": "Ayda {{count}} unikal redaktoru və {{count}} unikal izləyicini əhatə edir. İstifadəçi ilk dəfə sənəd açdıqda yer tutur və dövrün sonuna qədər onu saxlayır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Unique\" is translated as \"specific\" and a licence \"seat\" as a chair to sit on.",
+          "suggestion": "ລວມຜູ້ແກ້ໄຂທີ່ບໍ່ຊ້ຳກັນ {{count}} ຄົນ ແລະ ຜູ້ຊົມທີ່ບໍ່ຊ້ຳກັນ {{count}} ຄົນ ຕໍ່ເດືອນ. ຜູ້ໃຊ້ຈະໃຊ້ໜຶ່ງສິດນຳໃຊ້ເມື່ອເປີດເອກະສານຄັ້ງທຳອິດ ແລະ ຮັກສາສິດນັ້ນໄວ້ຈົນສິ້ນສຸດໄລຍະເວລາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

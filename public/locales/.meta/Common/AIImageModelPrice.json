@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"/М ввід зображень\" is not a grammatical price unit; the sibling token price uses \"вхідних / вихідних\" in the genitive.",
+          "suggestion": "{{inputPrice}}/М вхідних зображень | {{imagePrice}}/М вихідних зображень",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

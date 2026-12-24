@@ -27,6 +27,156 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'là-bas' is a calque of 'there' that no French writer would use for a notification channel.",
+          "suggestion": "{{serviceName}} a été déconnecté avec succès en tant que canal de notification. Les notifications n'y seront plus envoyées.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "A notification channel is 'canal', not 'mod' (manner), and 'ca modul' wrongly takes the article.",
+          "suggestion": "Canalul de notificare {{serviceName}} a fost deconectat cu succes. Notificările nu vor mai fi trimise acolo.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The neuter 'zostało odłączone' does not agree with service names such as Telegram; a carrier noun fixes the agreement.",
+          "suggestion": "Usługa {{serviceName}} została pomyślnie odłączona jako kanał powiadomień. Powiadomienia nie będą już tam wysyłane.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notifications are 'oznámení' in the interface, here 'notifikace'.",
+          "suggestion": "{{serviceName}} byl úspěšně odpojen jako kanál oznámení. Oznámení tam již nebudou odesílána.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject has no genitive link to 'bağlantısı', so the first sentence is ungrammatical, and the second has unnatural word order.",
+          "suggestion": "{{serviceName}} bildirim kanalının bağlantısı başarıyla kesildi. Bildirimler artık oraya gönderilmeyecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Er worden ... meer naar toe gestuurd' is ungrammatical, and notifications are 'meldingen'.",
+          "suggestion": "{{serviceName}} is succesvol losgekoppeld als meldingskanaal. Er worden geen meldingen meer naartoe gestuurd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'hủy kết nối thành công như một kênh' reads 'disconnected like a channel'; also 'ngắt kết nối' is used elsewhere.",
+          "suggestion": "Đã ngắt kết nối thành công kênh thông báo {{serviceName}}. Thông báo sẽ không còn được gửi đến đó.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'kanal za obveščanja. Obveščanja ne bodo poslana' uses the act of notifying instead of notifications, and 'izklopljen' does not pair with 'povezan'.",
+          "suggestion": "{{serviceName}} je bil uspešno odklopljen kot kanal za obveščanje. Obvestila ne bodo več poslana tja.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the service itself managed to detach something as a notification channel, instead of saying that it was disconnected.",
+          "suggestion": "{{serviceName}} on poistettu ilmoituskanavista. Ilmoituksia ei enää lähetetä sinne.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "\"as a notification channel\" is lost, although the paired \"connected\" message has it.",
+          "suggestion": "{{serviceName}} u shkëput me sukses si kanal njoftimi. Njoftimet nuk do të dërgohen më atje.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

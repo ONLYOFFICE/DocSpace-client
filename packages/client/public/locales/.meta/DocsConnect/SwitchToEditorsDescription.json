@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"assinatura\" instead of \"subscrição\"; this string uses the other word.",
+          "suggestion": "O {{organizationName}} {{editorsName}} passará a utilizar os editores incluídos na sua assinatura do {{service}}. As suas definições atuais do Serviço de documentos serão substituídas e as novas definições guardadas automaticamente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

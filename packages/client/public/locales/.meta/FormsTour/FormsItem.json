@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Ogni riga è uno spazio moduli. Aprine uno per gestirne moduli e risposte, fissalo per un accesso rapido o usa i tre puntini per invitare persone, copiare un link condiviso e salvare lo spazio come modello.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are called '回复' in the interface, not '答复'.",
+          "suggestion": "每一行都是一个表单空间。打开它来管理其中的表单和回复，将其置顶以便快速访问，或使用三点菜单邀请用户、复制共享链接以及将空间另存为模板。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+          "suggestion": "Fiecare rând este un spațiu de formulare. Deschideți unul pentru a-i gestiona formularele și răspunsurile, fixați-l pentru acces rapid sau folosiți cele trei puncte pentru a invita persoane, a copia un link partajat și a salva spațiul ca șablon.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Cada linha é um espaço de formulários. Abra um para gerir os respetivos formulários e respostas, afixe-o para acesso rápido ou utilize os três pontos para convidar pessoas, copiar um link partilhado e guardar o espaço como modelo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+          "suggestion": "Hər sətir bir form sahəsidir. Formalarını və cavablarını idarə etmək üçün birini açın, sürətli giriş üçün sabitləyin və ya insanları dəvət etmək, paylaşılan keçidi kopyalamaq və sahəni şablon kimi saxlamaq üçün üç nöqtədən istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

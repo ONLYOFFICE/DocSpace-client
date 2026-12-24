@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Fərdi istifadə edin\" reads as \"use individually\"; the mode name needs a noun and the ablative.",
+          "suggestion": "Təklif olunan rejimlərdən birini seçin və ya bütün parametrləri əl ilə konfiqurasiya etmək üçün Fərdi rejimindən istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The mode name 'Custom' is left in English although its tile is called 'Անհատական'.",
+          "suggestion": "Ընտրեք առաջարկվող ռեժիմներից մեկը կամ օգտագործեք «Անհատական»՝ բոլոր պարամետրերը ձեռքով կարգավորելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +118,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Custom mode is labelled '사용자 지정', not '맞춤화'.",
+          "suggestion": "제안된 모드 중 하나를 선택하거나 '사용자 지정'을 이용하여 모든 매개변수를 수동으로 구성하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +139,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Altasiet' is a typo for 'Atlasiet'.",
+          "suggestion": "Atlasiet vienu no ieteiktajiem režīmiem vai izmantojiet Pielāgots, lai manuāli konfigurētu visus parametrus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -203,6 +239,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "\"Custom\" is left in English; the option is \"Personalizuar\". / \"Custom\" is left in English; the option is \"Personalizuar\".",
+          "suggestion": "Zgjidhni një nga mënyrat e sugjeruara ose përdorni Personalizuar për të konfiguruar manualisht të gjithë parametrat.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

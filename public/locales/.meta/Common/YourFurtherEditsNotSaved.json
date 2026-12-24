@@ -46,7 +46,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "A double negative gives the opposite meaning: \"your edits cannot fail to be saved\".",
+          "suggestion": "Sonrakı redaktələriniz yadda saxlanılmaya bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,7 +97,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+          "suggestion": "Vos modifications ultérieures pourraient ne pas être enregistrées.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -124,7 +142,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Rediģēšanu var nesaglabāt' says that one is allowed not to save the editing; the risk of losing changes is meant.",
+          "suggestion": "Jūsu turpmākie labojumi var netikt saglabāti.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -137,6 +164,14 @@
           "suggestion": "Uw verdere wijzigingen worden mogelijk niet opgeslagen.",
           "checked_at": "2026-04-12T08:04:46.801Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says the edits cannot be saved, while the source warns that they may not be saved.",
+          "suggestion": "Uw verdere wijzigingen worden mogelijk niet opgeslagen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -150,7 +185,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"guardar\" instead of \"salvar\"; this string uses the other word.",
+          "suggestion": "As suas alterações adicionais podem não ser guardadas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -195,7 +239,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Urejevanje' is a non-standard form of 'urejanje', and what is not saved are the changes.",
+          "suggestion": "Vaše nadaljnje spremembe morda ne bodo shranjene.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:18:15.441Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -222,7 +275,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "'Daljnje' is the Croatian form; Serbian uses 'dalje'.",
+          "suggestion": "Vaše dalje izmene možda neće biti sačuvane.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:18:29.490Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",

@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "An S3 bucket is translated with \"səbət\" (basket), which is the name of Trash in the interface.",
+          "suggestion": "Ehtiyat nüsxələrinizi saxlamaq istədiyiniz Amazon S3 konteynerinin (bucket) unikal adını daxil edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The storage term is translated literally as 'кофа' (a pail), while the neighbouring region tip keeps 'Amazon bucket'.",
+          "suggestion": "Въведете уникалното име на Amazon S3 bucket, в който искате да съхранявате резервните си копия.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The space is on the wrong side of the hyphen: it must be 'Amazon S3 -säiliön'.",
+          "suggestion": "Syötä sen Amazon S3 -säiliön yksilöllinen nimi, johon haluat tallentaa varmuuskopiosi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'backup' is the settled 'պահուստ'; this string says 'կրկնօրինակ'.",
+          "suggestion": "Մուտքագրեք Amazon S3 bucket-ի եզակի անունը, որտեղ ցանկանում եք պահել ձեր պահուստները:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -119,6 +155,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:19.682Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Kopne' is a data bus, not a storage bucket (the region tip says 'krātuve'), and the final period is missing.",
+          "suggestion": "Ievadiet tās Amazon S3 krātuves unikālo nosaukumu, kurā vēlaties glabāt dublējumkopijas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -126,7 +170,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound needs a hyphen before 'bucket', as in 'Amazon-bucket' in the region tip.",
+          "suggestion": "Voer de unieke naam in van de Amazon S3-bucket waar u uw back-ups wilt opslaan.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -138,7 +191,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"backup\" instead of \"cópia de segurança\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Introduza o nome único do bucket Amazon S3 onde pretende guardar os seus backups.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -150,7 +212,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Uses cedilla letters 'ţ' instead of the correct 'ț'.",
+          "suggestion": "Introduceți numele unic al bucket-ului Amazon S3 unde doriți să stocați copiile de rezervă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -180,13 +251,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Корпа' is the interface term for Trash; the sibling region hint keeps the S3 term 'bucket'.",
+          "suggestion": "Унесите јединствено име Amazon S3 bucket-а у којем желите да чувате своје резервне копије.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Bucket is translated as korpa, the interface's word for Trash; the sibling string keeps the Amazon term bucket.",
+          "suggestion": "Unesite jedinstveni naziv Amazon S3 bucket-a u kojem želite da čuvate svoje rezervne kopije.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

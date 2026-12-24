@@ -24,6 +24,291 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The domain is the subject area named after this text; 'домен' is understood as an internet domain.",
+          "suggestion": "Я создам {{count}} агента-эксперта и 1 арбитра для предметной области",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The domain name is appended after the string, so '该领域' in the middle leaves the name hanging at the end.",
+          "suggestion": "我将创建 {{count}} 个专家智能体和 1 个仲裁者，适用领域：",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'for the domain', followed by the domain name, became 'for you', and 'expert agent' became 'professional agent'.",
+          "suggestion": "Ես կստեղծեմ {{count}} փորձագետ գործակալ և 1 արբիտր հետևյալ ոլորտի համար՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Домен\" is an internet domain here; the sentence is followed by the experts' subject area.",
+          "suggestion": "Я створю {{count}} агента-експерта та 1 арбітра для предметної області",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The accusative singular of arbitar is arbitra; arbitara is the genitive plural.",
+          "suggestion": "Napraviću {{count}} stručnog agenta i 1 arbitra za domen",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Domena' reads as an internet domain, while the sentence ends with the name of a field of knowledge.",
+          "suggestion": "Stworzę {{count}} agenta-eksperta i 1 arbitra w dziedzinie",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Doména' reads as an internet domain, while the subject field that follows is meant.",
+          "suggestion": "Vytvořím {{count}} agenta-experta a 1 arbitra pro oblast",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Capital letter inside the word 'expertAgent'.",
+          "suggestion": "Ik maak {{count}} expertagent en 1 arbiter voor het domein",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The domain name is appended after the string, so '해당 도메인에 … 생성합니다' leaves it hanging; '도메인' also reads as a web domain.",
+          "suggestion": "전문가 에이전트 {{count}}명과 중재자 1명을 생성합니다. 분야:",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'{{count}} وكيل خبير و1 محكّم' ignores Arabic number syntax and case. / '{{count}} وكيل خبير و1 محكّم' ignores Arabic number syntax and case.",
+          "suggestion": "سأنشئ وكيلاً خبيرًا (العدد: {{count}}) ومحكّمًا واحدًا للمجال",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Tên miền' is an internet domain name; here the domain is a field of expertise.",
+          "suggestion": "Tôi sẽ tạo {{count}} tác nhân chuyên gia và 1 trọng tài cho lĩnh vực",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Домейн' is an internet domain; here a field of expertise follows the text.",
+          "suggestion": "Ще създам {{count}} агент-експерт и 1 арбитър за областта",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The domain here is a field of expertise, while 'doména' in this interface is an internet domain.",
+          "suggestion": "Vytvorím {{count}} agenta-experta a 1 arbitra pre oblasť",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Domena' is an internet domain in this interface; here the field of expertise follows.",
+          "suggestion": "Ustvaril bom {{count}} strokovnega agenta in 1 arbitra za področje",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Toimialue' is a network domain; here the domain is the subject area named after the text.",
+          "suggestion": "Luon {{count}} asiantuntija-agentin ja 1 välimiehen aihealueelle",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The name of the subject area is printed right after this text, so it hangs after the verb; \"domen\" means an internet domain.",
+          "suggestion": "{{count}} ekspert agent və 1 arbitr yaradacağam. Mövzu sahəsi:",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Domēns' reads as an internet domain; the text means the subject area that follows.",
+          "suggestion": "Es izveidošu {{count}} eksperta aģentu un 1 arbitru jomai",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Arbiter is translated as 'officer'.",
+          "suggestion": "මම ක්ෂේත්‍රය සඳහා විශේෂඥ නියෝජිතයන් {{count}} ක් සහ එක් බේරුම්කරුවෙකු සාදන්නෙමි",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Domain\" is the internet domain; here it is the field of knowledge named right after the text",
+          "suggestion": "ຂ້ອຍຈະສ້າງຕົວແທນຜູ້ຊ່ຽວຊານ {{count}} ຄົນ ແລະ ຜູ້ຕັດສິນ 1 ຄົນສຳລັບຂົງເຂດ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

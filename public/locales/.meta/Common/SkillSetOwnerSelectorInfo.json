@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same sentence about a room says κάτοχος.",
+          "suggestion": "Μόνο ένας διαχειριστής δωματίου ή υπερδιαχειριστής μπορεί να γίνει κάτοχος του συνόλου δεξιοτήτων",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The ellipsis 'huoneen tai pääjärjestelmänvalvoja' does not work because the shared word is inside a compound; it reads 'the room's or full admin'.",
+          "suggestion": "Vain huoneen järjestelmänvalvoja tai pääjärjestelmänvalvoja voi tulla taitokokoelman omistajaksi",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The noun after 'սենյակի' is missing: 'գերադմինիստրատոր' is one word and cannot supply it, so it reads 'only the room's or Full admin'.",
+          "suggestion": "Միայն սենյակի ադմինիստրատորը կամ գերադմինիստրատորը կարող է դառնալ հմտությունների հավաքածուի սեփականատեր",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +127,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room admin' is 방 관리자, not 룸 관리자. / The role is labelled '방 관리자', not '룸 관리자'.",
+          "suggestion": "방 관리자 또는 슈퍼 관리자만 스킬 세트의 소유자가 될 수 있습니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'telpas vai superadministrators' reads as 'rooms or a super admin'; the role is 'telpas administrators'.",
+          "suggestion": "Tikai telpas administrators vai superadministrators var kļūt par prasmju kopas īpašnieku",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing before 'superadministrator', and the role is called 'administrator de sală'.",
+          "suggestion": "Doar un administrator de sală sau un superadministrator poate deveni proprietarul setului de abilități",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +214,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Vlastníkom sady zručností sa môže stať iba administrátor miestnosti alebo supersprávca",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

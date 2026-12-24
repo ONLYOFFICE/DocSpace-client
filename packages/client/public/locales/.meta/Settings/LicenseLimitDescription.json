@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The preposition is missing: 'have a workspace account' reads as حساب مساحة العمل instead of an account in it.",
+          "suggestion": "يتكون عداد حد الترخيص من: الحسابات الموجودة بالفعل في مساحة العمل والمستخدمين الجدد الذين تريد استيرادهم. إذا قمت باستيراد مستخدمين لديهم حساب في مساحة العمل بالفعل، فلن يتم احتسابهم مرة أخرى في العداد. يسمح لك ترخيص {{organizationName}} {{productName}} الخاص بك بالحصول على {{maxLimit}} مستخدم كحد أقصى.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"iş sahəsində-də\" has a doubled case ending left from replacing the product name.",
+          "suggestion": "Lisenziya limiti sayğacı aşağıdakılardan ibarətdir: iş sahəsində artıq mövcud olan hesablar və idxal etmək istədiyiniz yeni istifadəçilər. Artıq iş sahəsində hesabı olan istifadəçiləri idxal etsəniz, onlar sayğacda bir daha sayılmayacaq. {{organizationName}} {{productName}} lisenziyanız maksimum {{maxLimit}} istifadəçiyə imkan verir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Входирам' means to register incoming documents, not to import, and nouns for people take the plural 'потребители' after a number. / 'Входирам' means to register incoming documents; importing users is 'импортирам'.",
+          "suggestion": "Броячът за ограничение на лиценза се състои от: вече съществуващи профили в работното пространство и нови потребители, които искате да импортирате. Ако импортирате потребители, които вече имат профил в работното пространство, те няма да бъдат преброени отново в брояча. Вашият лиценз за {{organizationName}} {{productName}} ви позволява да имате максимум {{maxLimit}} потребители.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing in 'in Arbeitsbereich'.",
+          "suggestion": "Der Lizenzlimitzähler besteht aus: bereits vorhandenen Konten im Arbeitsbereich und neuen Benutzern, die Sie importieren möchten. Wenn Sie Benutzer importieren, die bereits über ein Arbeitsbereichskonto verfügen, werden diese im Zähler nicht erneut gezählt. Mit Ihrer {{organizationName}} {{productName}}-Lizenz können Sie maximal {{maxLimit}} Benutzer haben.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,31 +100,76 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Una cuenta de el espacio de trabajo' is ungrammatical and must be 'en el espacio de trabajo'.",
+          "suggestion": "El contador de límite de licencias consta de: cuentas ya existentes en el espacio de trabajo y nuevos usuarios que desea importar. Si importa usuarios que ya tienen una cuenta en el espacio de trabajo, no volverán a contarse en el contador. Su licencia de {{organizationName}} {{productName}} le permite tener un máximo de {{maxLimit}} usuarios.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken words 'työtilassa-n', 'työtilassa-tili', 'uusistä' and 'enintaan'.",
+          "suggestion": "Lisenssirajan laskuri koostuu työtilassa jo olevista tileistä ja uusista käyttäjistä, jotka haluat tuoda. Jos tuot käyttäjiä, joilla on jo tili työtilassa, heitä ei lasketa uudelleen. {{organizationName}} {{productName}} -lisenssilläsi voi olla enintään {{maxLimit}} käyttäjää.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The space before the colon is missing, and 'de nouveaux utilisateurs' and 'un compte de l'espace de travail' use wrong articles and prepositions.",
+          "suggestion": "Le compteur de la limite de licence inclut : les comptes existants dans l'espace de travail et les nouveaux utilisateurs que vous souhaitez importer. Si vous importez des utilisateurs qui ont déjà un compte dans l'espace de travail, ils ne seront pas comptés une nouvelle fois. Votre licence {{organizationName}} {{productName}} vous permet d'avoir {{maxLimit}} utilisateurs au maximum.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The locative ending is doubled ('տարածքում-ում'), 'counter' is lost, and 'user' must be 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Լիցենզիայի սահմանաչափի հաշվիչը բաղկացած է աշխատանքային տարածքում արդեն գոյություն ունեցող հաշիվներից և նոր օգտատերերից, որոնց ցանկանում եք ներմուծել: Եթե ներմուծում եք օգտատերեր, ովքեր արդեն ունեն հաշիվ աշխատանքային տարածքում, նրանք կրկին չեն հաշվվի հաշվիչում: Ձեր {{organizationName}} {{productName}} լիցենզիան թույլ է տալիս ունենալ առավելագույնը {{maxLimit}} օգտատեր:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'in spazio di lavoro' lacks the article and 'un account spazio di lavoro' lacks the preposition.",
+          "suggestion": "Il contatore del limite di licenza è composto da: account già esistenti nello spazio di lavoro e nuovi utenti che desideri importare. Se importi utenti che dispongono già di un account nello spazio di lavoro, questi non verranno contati nuovamente nel contatore. La tua licenza {{organizationName}} {{productName}} ti consente di avere un massimo di {{maxLimit}} utenti.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,13 +181,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing space between sentences, invalid verb form '가져오기하려는' and the misspelling '라이센스'.",
+          "suggestion": "라이선스 한도 카운터는 워크스페이스의 기존 계정과 가져오려는 새 사용자로 구성됩니다. 이미 워크스페이스 계정이 있는 사용자를 가져오면 해당 사용자는 카운터에 다시 계산되지 않습니다. {{organizationName}} {{productName}} 라이선스를 사용하면 최대 {{maxLimit}}명의 사용자를 보유할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Counter\" is transliterated as a shop counter, and the phrase about users with a workspace account is broken",
+          "suggestion": "ຕົວນັບຂີດຈຳກັດໃບອະນຸຍາດປະກອບມີ: ບັນຊີທີ່ມີຢູ່ແລ້ວໃນພື້ນທີ່ເຮັດວຽກ ແລະ ຜູ້ໃຊ້ໃໝ່ທີ່ທ່ານຕ້ອງການນຳເຂົ້າ. ຖ້າທ່ານນຳເຂົ້າຜູ້ໃຊ້ທີ່ມີບັນຊີໃນພື້ນທີ່ເຮັດວຽກຢູ່ແລ້ວ, ພວກເຂົາຈະບໍ່ຖືກນັບອີກໃນຕົວນັບ. ໃບອະນຸຍາດ {{organizationName}} {{productName}} ຂອງທ່ານອະນຸຍາດໃຫ້ທ່ານມີຜູ້ໃຊ້ສູງສຸດ {{maxLimit}} ຄົນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +217,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'al een de werkruimte-account hebben' is broken, and 'licentielimiet teller' is a split compound.",
+          "suggestion": "De teller van de licentielimiet bestaat uit: reeds bestaande accounts in de werkruimte en nieuwe gebruikers die u wilt importeren. Als u gebruikers importeert die al een account in de werkruimte hebben, worden zij niet opnieuw meegeteld. Met uw {{organizationName}} {{productName}}-licentie kunt u maximaal {{maxLimit}} gebruikers hebben.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +238,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "O contador de limite de licenças é composto por: contas já existentes no espaço de trabalho e novos utilizadores que deseja importar. Caso importe utilizadores que já possuem conta no espaço de trabalho, eles não serão contabilizados novamente no contador. A sua licença {{organizationName}} {{productName}} permite que tenha no máximo {{maxLimit}} utilizadores.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,73 +259,181 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Duplicated 'spațiu spațiul', missing preposition, wrong gender ('le', 'înregistrate') and 'de contorul din nou'.",
+          "suggestion": "Contorul limitei de licență este format din: conturile deja existente în spațiul de lucru și utilizatorii noi pe care doriți să îi importați. Dacă importați utilizatori care au deja un cont în spațiul de lucru, aceștia nu vor fi numărați din nou. Licența dvs. {{organizationName}} {{productName}} vă permite să aveți maximum {{maxLimit}} utilizatori.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition is missing in 'учетная запись рабочем пространстве', and 'больше не будут учитываться' says they stop being counted instead of not being counted twice.",
+          "suggestion": "Счетчик лимита лицензий включает уже существующие учетные записи в рабочем пространстве и новых пользователей, которых вы хотите импортировать. Если вы импортируете пользователей, у которых уже есть учетная запись в рабочем пространстве, они не будут учитываться в счетчике повторно. Ваша лицензия {{organizationName}} {{productName}} позволяет вам иметь максимум {{maxLimit}} пользователей.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'User' is misspelled throughout and 'workspace' has a doubled case ending.",
+          "suggestion": "බලපත්‍ර සීමා ගණකයට ඇතුළත් වන්නේ වැඩ අවකාශයේ දැනටමත් පවතින ගිණුම් සහ ඔබට ආයාත කිරීමට අවශ්‍ය නව පරිශීලකයින් ය. වැඩ අවකාශයේ දැනටමත් ගිණුමක් ඇති පරිශීලකයින් ඔබ ආයාත කළහොත්, ඔවුන් නැවත ගණන් නොගැනේ. ඔබගේ {{organizationName}} {{productName}} බලපත්‍රය උපරිම වශයෙන් පරිශීලකයින් {{maxLimit}} දෙනෙකුට ඉඩ දෙයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'nové používatelia' has wrong agreement, and the first sentence does not connect with its list.",
+          "suggestion": "Do limitu licencie sa započítavajú už existujúce účty v pracovnom priestore a noví používatelia, ktorých chcete importovať. Ak importujete používateľov, ktorí už majú účet v pracovnom priestore, znova sa nezapočítajú. Vaša licencia {{organizationName}} {{productName}} vám umožňuje mať maximálne {{maxLimit}} používateľov.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition 'v' is missing in 'imajo račun delovnem prostoru'.",
+          "suggestion": "Števec omejitve licence sestavljajo: že obstoječi računi v delovnem prostoru in novi uporabniki, ki jih želite uvoziti. Če uvozite uporabnike, ki že imajo račun v delovnem prostoru, ne bodo ponovno šteti v števcu. Vaša licenca {{organizationName}} {{productName}} vam omogoča, da imate največ {{maxLimit}} uporabnikov.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"llogari të hapësirën e punës\" has the wrong case; the preposition \"në\" is missing.",
+          "suggestion": "Numëruesi i kufirit të licencës përbëhet nga: llogaritë tashmë ekzistuese në hapësirën e punës dhe përdoruesit e rinj që dëshironi të importoni. Nëse importoni përdorues që tashmë kanë një llogari në hapësirën e punës, ata nuk do të numërohen përsëri në numërues. Licenca juaj e {{organizationName}} {{productName}} ju lejon të keni një maksimum prej {{maxLimit}} përdoruesish.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A leftover suffix '-у' is attached to 'радном простору' twice, and 'бројани у бројачу' is redundant.",
+          "suggestion": "Бројач ограничења лиценце обухвата: већ постојеће налоге у радном простору и нове кориснике које желите да увезете. Ако увезете кориснике који већ имају налог у радном простору, они неће бити поново урачунати. Ваша {{organizationName}} {{productName}} лиценца вам дозвољава да имате највише {{maxLimit}} корисника.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'radnom prostoru-u' has a leftover case ending twice.",
+          "suggestion": "Brojač ograničenja licence obuhvata već postojeće naloge u radnom prostoru i nove korisnike koje želite da uvezete. Ako uvezete korisnike koji već imaju nalog u radnom prostoru, oni neće biti ponovo uračunati. Vaša {{organizationName}} {{productName}} licenca vam dozvoljava da imate najviše {{maxLimit}} korisnika.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Çalışma alanında’de' carries a leftover second locative suffix, and 'bir çalışma alanında' speaks of some workspace instead of this one. / Broken case ending: 'çalışma alanında’de'.",
+          "suggestion": "Lisans limiti sayacı, çalışma alanında zaten var olan hesaplardan ve içe aktarmak istediğiniz yeni kullanıcılardan oluşur. Çalışma alanında zaten hesabı olan kullanıcıları içe aktarırsanız, bunlar sayaçta tekrar sayılmayacaktır. {{organizationName}} {{productName}} lisansınız en fazla {{maxLimit}} kullanıcıya sahip olmanıza izin verir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken phrases \"у просторі робочому просторі\" and \"обліковий запис робочому просторі\" (preposition lost).",
+          "suggestion": "Лічильник ліцензійних обмежень враховує облікові записи, що вже існують у робочому просторі, та нових користувачів, яких ви хочете імпортувати. Якщо ви імпортуєте користувачів, які вже мають обліковий запис у робочому просторі, лічильник не буде враховувати їх повторно. Ваша ліцензія {{organizationName}} {{productName}} дозволяє мати максимум {{maxLimit}} користувачів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A license is 'giấy phép', not 'bản quyền' (copyright), and the counter is rendered as an unclear 'số lượng giới hạn'.",
+          "suggestion": "Bộ đếm giới hạn giấy phép bao gồm: các tài khoản đã tồn tại trong không gian làm việc và người dùng mới mà bạn muốn nhập. Nếu bạn nhập người dùng đã có tài khoản trong không gian làm việc, họ sẽ không được tính lại trong bộ đếm. Giấy phép {{organizationName}} {{productName}} của bạn cho phép có tối đa {{maxLimit}} người dùng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "许可证限制计数器包括：工作区中已存在的账户和您要导入的新用户。如果您导入已拥有工作区账户的用户，则不会再次将其计入计数器。您的{{organizationName}} {{productName}}许可证允许您最多拥有 {{maxLimit}} 个用户。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

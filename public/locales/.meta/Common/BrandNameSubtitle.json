@@ -94,7 +94,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Stray spaces around 「ワークスペース」 in the middle of the sentence",
+          "suggestion": "あなたのブランド名は、招待状、通知、およびワークスペースの名前が参照されるその他の場所に表示されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -142,7 +151,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Numele dvs. spațiului de lucru' is ungrammatical.",
+          "suggestion": "Numele de marcă dvs. va fi afișat în invitații, notificări și în alte locuri în care apare numele spațiului dvs. de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,13 +178,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notification is 'upozornenie' elsewhere.",
+          "suggestion": "Názov vašej značky sa bude zobrazovať v pozvánkach, upozorneniach a na ďalších miestach, kde sa uvádza názov vášho pracovného priestoru.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The possessive is attached to the wrong noun: \"your workspace name\" is \"ime vašega delovnega prostora\".",
+          "suggestion": "Ime vaše blagovne znamke bo prikazano v vabilih, obvestilih in povsod drugod, kjer je navedeno ime vašega delovnega prostora.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -202,7 +238,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Says 'places where your workspace is referenced' instead of 'anywhere your workspace name appears', and capitalizes 'Thương' mid-phrase.",
+          "suggestion": "Tên thương hiệu của bạn sẽ được hiển thị trong lời mời, thông báo và mọi nơi khác có tên không gian làm việc của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

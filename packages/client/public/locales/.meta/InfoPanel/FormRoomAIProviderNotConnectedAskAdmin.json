@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'insights' became الأفكار ('ideas'); the sibling cards say الرؤى.",
+          "suggestion": "اطلب من <1>المسؤول العام</1> توصيل مزود ذكاء اصطناعي وتفعيله في إعدادات مساحة العمل لتحليل بيانات النماذج باستخدام «Ask AI» وإنشاء المخططات واكتشاف الرؤى.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"administratorndan\" is misspelled, and \"form\" is \"forma\" elsewhere.",
+          "suggestion": "Forma məlumatlarını \"AI-dən soruşun\" funksiyası ilə təhlil etmək, qrafiklər yaratmaq və dəyərli nəticələr əldə etmək üçün <1>super administratordan</1> iş sahəsi parametrlərində AI provayderini qoşmasını və aktivləşdirməsini xahiş edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Enable is 'activar' in the rest of the interface, 'habilite' here.",
+          "suggestion": "Pida al <1>superadministrador</1> que conecte y active un proveedor de IA en la configuración del espacio de trabajo para analizar los datos de los formularios con \"Ask AI\", crear gráficos y descubrir información.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,19 +103,46 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'À le' must contract to 'au'.",
+          "suggestion": "Demandez au <1>super-administrateur</1> de connecter et d'activer un fournisseur d'IA dans les paramètres de l'espace de travail afin d'analyser les données des formulaires avec « Ask AI », de créer des graphiques et de découvrir des informations.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Form' is 'ձև' in the interface, here it is 'ձևաթուղթ'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Խնդրեք <1>գերադմինիստրատորին</1> միացնել և ակտիվացնել ԱԲ մատակարար աշխատանքային տարածքի կարգավորումներում, որպեսզի կարողանաք վերլուծել ձևերի տվյալները «Ask AI»-ի միջոցով, ստեղծել գծապատկերներ և բացահայտել օգտակար տեղեկություններ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for 'AI provider' is 'fornitore di IA', as the settings label says. / The setting is called 'Fornitore di IA', but 'provider IA' here.",
+          "suggestion": "Chiedi al <1>superamministratore</1> di collegare e abilitare un fornitore di IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni utili.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +154,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI provider is labelled 'AI 제공업체' in the settings.",
+          "suggestion": "\"Ask AI\"로 양식 데이터를 분석하고 차트를 만들고 인사이트를 발견하려면 <1>슈퍼 관리자</1>에게 워크스페이스 설정에서 AI 제공업체를 연결하고 활성화하도록 요청하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +175,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Lūdziet' takes the accusative, and AI provider is 'MI pakalpojumu sniedzējs' in the sibling text.",
+          "suggestion": "Lūdziet <1>superadministratoru</1> pievienot un iespējot MI pakalpojumu sniedzēju darbvietas iestatījumos, lai analizētu veidlapu datus ar \"Jautāt MI\", izveidotu diagrammas un atklātu ieskatus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -148,13 +220,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI provider is 'ИИ-провайдер' as in the label Common:AIProvider.",
+          "suggestion": "Попросите <1>суперадминистратора</1> подключить и включить ИИ-провайдера в настройках рабочего пространства, чтобы анализировать данные форм с помощью «Ask AI», создавать диаграммы и находить полезную информацию.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Uncover insights' became 'find sharp intelligence'; the sibling strings say අවබෝධය.",
+          "suggestion": "\"Ask AI\" සමඟ පෝරම දත්ත විශ්ලේෂණය කිරීමට, ප්‍රස්තාර නිර්මාණය කිරීමට සහ අවබෝධය සොයා ගැනීමට, වැඩ අවකාශයේ සැකසුම්වල AI සපයන්නෙකු සම්බන්ධ කර සක්‍රිය කරන ලෙස <1>සුපිරි පරිපාලකගෙන්</1> ඉල්ලා සිටින්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,19 +274,46 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Provider is provajder elsewhere.",
+          "suggestion": "Zamolite <1>superadministratora</1> da poveže i uključi AI provajdera u podešavanjima radnog prostora kako biste analizirali podatke iz obrazaca pomoću „Pitaj AI“, kreirali grafikone i otkrili uvide.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'yöneticinden' means 'from your (informal) admin', clashing with the formal 'isteyin'. / 'yöneticinden' means 'from your (informal) admin', clashing with the formal 'isteyin'.",
+          "suggestion": "Form verilerini \"Ask AI\" ile analiz etmek, grafikler oluşturmak ve içgörüler elde etmek için <1>süper yöneticiden</1> çalışma alanı ayarlarında bir AI sağlayıcısı bağlamasını ve etkinleştirmesini isteyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is 'постачальник AI', and the jargon 'інсайти' differs from 'корисну інформацію' in the sibling string. / Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+          "suggestion": "Попросіть <1>суперадміністратора</1> підключити та увімкнути постачальника AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The Turkish word \"Kendi\" is used, \"iş sahəsində içərisində\" is broken, and the first sentence is ungrammatical.",
+          "suggestion": "İş sahəsində qabaqcıl funksiyaları açmaq üçün öz AI xidmətinizi qoşun. Əlavə edildikdən sonra o, {{aiChats}} daxilində bütün istifadəçilər üçün əlçatan olacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "προσβάσιμο is neuter but refers to the feminine υπηρεσία; the inserted section name 'Συνομιλίες AI' is feminine plural, so 'στο' does not agree.",
+          "suggestion": "Συνδέστε τη δική σας υπηρεσία AI για να ξεκλειδώσετε προηγμένες λειτουργίες στον χώρο εργασίας. Μόλις προστεθεί, θα είναι προσβάσιμη σε όλους τους χρήστες στις {{aiChats}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +94,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Tekoälypalvelimesi' is an AI server, not an AI service, and the ending ':ssa' does not fit the inserted plural section name.",
+          "suggestion": "Liitä oma tekoälypalvelusi avataksesi edistyneitä ominaisuuksia työtilassa. Kun se on lisätty, se on kaikkien käyttäjien käytettävissä kohdassa {{aiChats}}.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -118,7 +145,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "An ending is glued to the variable, which gives 'MI čatiā'.",
+          "suggestion": "Pievienojiet savu MI pakalpojumu, lai atbloķētu papildu funkcijas darbvietā. Pēc pievienošanas tas būs pieejams visiem lietotājiem sadaļā {{aiChats}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +166,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'It' is the AI service, but the plural 'będą one dostępne' refers to the features; the comma after 'Po dodaniu' is also wrong.",
+          "suggestion": "Podłącz własną usługę AI, aby odblokować zaawansowane funkcje w przestrzeni roboczej. Po dodaniu będzie ona dostępna dla wszystkich użytkowników w {{aiChats}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Ligue o seu próprio serviço de IA para desbloquear funcionalidades avançadas no espaço de trabalho. Uma vez adicionado, estará acessível a todos os utilizadores em {{aiChats}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,13 +208,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is inserted as 'ИИ-чаты', giving 'в ИИ-чаты' where the prepositional case is required.",
+          "suggestion": "Подключите собственный ИИ-сервис, чтобы использовать расширенные возможности в рабочем пространстве. После добавления он будет доступен всем пользователям в разделе «{{aiChats}}».",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'වැඩ අවකාශයේ තුළ' has a wrong case before 'තුළ'.",
+          "suggestion": "වැඩ අවකාශය තුළ උසස් විශේෂාංග අගුළු ඇරීමට ඔබේම AI සේවාව සම්බන්ධ කරන්න. එකතු කළ පසු, {{aiChats}} තුළ සියලුම පරිශීලකයින්ට එයට ප්‍රවේශ විය හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +244,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Bo bila dostopna vseh uporabnikom\" has a wrong future form and wrong case, and \"vašo\" must be \"svojo\".",
+          "suggestion": "Povežite svojo AI storitev, da odklenete napredne funkcije v delovnem prostoru. Ko bo dodana, bo dostopna vsem uporabnikom v {{aiChats}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -196,13 +277,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Doubled locative \"çalışma alanında içinde\" is broken, and the settled term is \"AI\". / Broken phrase 'çalışma alanında içinde', and AI is 'AI' in the settled terms.",
+          "suggestion": "Çalışma alanında gelişmiş özelliklerin kilidini açmak için kendi AI hizmetinizi bağlayın. Eklendikten sonra tüm kullanıcılar {{aiChats}} içinde bu hizmete erişebilecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra comma after the adverbial phrase \"Після додавання\".",
+          "suggestion": "Підключіть власну службу AI, щоб розблокувати розширені функції у робочому просторі. Після додавання вона буде доступна всім користувачам у {{aiChats}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

@@ -34,67 +34,166 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Starts with a lowercase letter, loses \"from the workspace\" and calls the service \"Servisi\" instead of \"Xidməti\".",
+          "suggestion": "İş sahəsindən daxili sorğular üçün Sənəd Xidmətinin ünvanı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word 'internal' is lost, which is the whole point of this address field.",
+          "suggestion": "Адрес на услугата за документи за вътрешни заявки от работното пространство",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Internal' is lost, although it is what distinguishes this address.",
+          "suggestion": "Adresa služby Document Service pro interní požadavky z pracovního prostoru",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'von Arbeitsbereich' lacks the article, and the service is spelled 'Dokumentenservice' in the section title.",
+          "suggestion": "Adresse des Dokumentenservices für interne Anfragen vom Arbeitsbereich",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case and article: 'από το χώρου εργασίας' must be 'από τον χώρο εργασίας'; requests are 'αιτήματα' in the sibling label.",
+          "suggestion": "Διεύθυνση υπηρεσίας εγγράφων για εσωτερικά αιτήματα από τον χώρο εργασίας",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Internal' is lost, although it distinguishes this address field from the main one.",
+          "suggestion": "Dirección del Servicio de Documentos para peticiones internas desde el espacio de trabajo",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken word 'työtilan sta', and 'internal' is missing.",
+          "suggestion": "Asiakirjapalvelun osoite työtilan sisäisille pyynnöille",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing in 'de espace de travail', and the word 'internal' is lost.",
+          "suggestion": "Adresse du service de documents pour les demandes internes provenant de l'espace de travail",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The word order is broken and 'internal' is lost.",
+          "suggestion": "Փաստաթղթերի ծառայության հասցեն աշխատանքային տարածքի ներքին հարցումների համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong contraction: before 'spazio' it must be 'dallo', not 'dal'.",
+          "suggestion": "Indirizzo del Document Service per le richieste interne dallo spazio di lavoro",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The word internal is lost, though the sibling field has it.",
+          "suggestion": "ワークスペースからの内部リクエスト用のドキュメントサービスのアドレス",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +211,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'apkalpošana' means maintenance, not a software service, and the sibling string uses yet another name.",
+          "suggestion": "Dokumentu pakalpojuma adrese iekšējiem pieprasījumiem no darbvietas",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,25 +232,61 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word 'internal' is lost, although it is what tells this address from the public one.",
+          "suggestion": "Adres Document Service dla wewnętrznych żądań z przestrzeni roboczej",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word 'internal' is lost, and Document Service is left in English although it is called 'Serviço de documentos'.",
+          "suggestion": "Endereço do Serviço de documentos para pedidos internos do espaço de trabalho",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word 'internal' is lost, although it is what distinguishes this address field, and the article in 'do serviço' is missing.",
+          "suggestion": "Endereço do serviço de documentos para solicitações internas do espaço de trabalho",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'de la spațiului de lucru' has a wrong case, and the service is named 'Serviciul de Documente'.",
+          "suggestion": "Adresa Serviciului de Documente pentru solicitări interne de la spațiul de lucru",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +298,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Internal' is lost and 'workspace' has a doubled case ending.",
+          "suggestion": "වැඩ අවකාශයෙන් එන අභ්‍යන්තර ඉල්ලීම් සඳහා ලේඛන සේවාවේ ලිපිනය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'internal' is lost, and the service is called 'Dokumentová služba' in the section title.",
+          "suggestion": "Adresa dokumentovej služby pre interné požiadavky z pracovného priestoru",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,31 +334,76 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"nga hapësirës\" has the wrong case after \"nga\", and the service is \"Shërbimi i Dokumenteve\".",
+          "suggestion": "Adresa e Shërbimit të Dokumenteve për kërkesat e brendshme nga hapësira e punës",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'internal' is lost, unlike in the sibling field, and 'Документ сервиса' is an ungrammatical noun pair.",
+          "suggestion": "Адреса сервиса за документе за интерне захтеве из радног простора",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'internal' is lost, and 'Dokument Servis' is an ungrammatical variant of 'Servis za dokumente'.",
+          "suggestion": "Adresa servisa za dokumente za interne zahteve iz radnog prostora",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Çalışma alanı gelen talepler' lacks the ablative, 'internal' is lost, the label starts in lower case, and the service is named differently from its section title 'Belge Servisi'.",
+          "suggestion": "Çalışma alanından gelen dahili talepler için Belge Servisi adresi",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word \"internal\" is lost, although it is what distinguishes this field.",
+          "suggestion": "Адреса служби документів для внутрішніх запитів із робочого простору",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +415,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word 'internal' is lost, though it distinguishes this address from the main one.",
+          "suggestion": "用于来自工作区的内部请求的文档服务地址",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

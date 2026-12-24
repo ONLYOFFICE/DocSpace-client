@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is κάτοχος in the role list.",
+          "suggestion": "Είστε ο κάτοχος αυτής της βάσης γνώσης. Πριν φύγετε από αυτήν, πρέπει να μεταβιβάσετε τον ρόλο του κατόχου σε άλλον χρήστη.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +85,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A role is named without the article in French: 'le rôle de propriétaire', not 'le rôle du propriétaire'.",
+          "suggestion": "Vous êtes le propriétaire de cette base de connaissances. Avant de la quitter, vous devez transférer le rôle de propriétaire à un autre utilisateur.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -130,13 +148,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"proprietário\" instead of \"dono\"; this string uses the other word.",
+          "suggestion": "É o proprietário desta base de conhecimento. Antes de sair dela, deve transferir a função de proprietário para outro utilizador.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The owner is called 'dono' and 'proprietário' in one message; the interface term is 'proprietário'.",
+          "suggestion": "Você é o proprietário desta base de conhecimento. Antes de sair dela, você deve transferir a função de proprietário para outro usuário.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +196,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One string uses both 'majiteľ' and 'vlastník' for owner, and role is 'rola', not 'úloha' (task).",
+          "suggestion": "Ste vlastníkom tejto znalostnej bázy. Skôr ako ju opustíte, musíte odovzdať rolu vlastníka inému používateľovi.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

@@ -24,6 +24,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is named 「統合」, not 「インテグレーション」",
+          "suggestion": "フォームデータを「Ask AI」で分析し、グラフを作成してインサイトを発見するには、「統合」でデータベースを接続してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Uncover insights' became 'discover notions', and the section name must match the settings section 'Ինտեգրացիա'.",
+          "suggestion": "Ձևի տվյալները «Ask AI»-ի միջոցով վերլուծելու, գծապատկերներ ստեղծելու և օգտակար տեղեկություններ բացահայտելու համար «Ինտեգրացիա» բաժնում միացրեք տվյալների բազա։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is called 'Integracja', not 'Integracje'; a database is 'podłączana', and the Ask AI button is left in English.",
+          "suggestion": "Podłącz bazę danych w sekcji \"Integracja\", aby analizować dane z formularzy za pomocą \"Zapytaj AI\", tworzyć wykresy i odkrywać nowe spostrzeżenia.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'Conecte um banco de dados'; the sibling string says 'ligar uma base de dados'. / The settled European Portuguese interface term is \"base de dados\" instead of \"banco de dados\"; this string uses the other word.",
+          "suggestion": "Ligue uma base de dados em \"Integrações\" para analisar dados de formulários com \"Perguntar à IA\", criar gráficos e descobrir insights.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The particle after 'Ask AI' must be '로'.",
+          "suggestion": "양식 데이터를 \"Ask AI\"로 분석하고, 차트를 만들고, 인사이트를 발견하려면 \"통합\"에서 데이터베이스를 연결하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Insights' is translated as 'prehľady' (overviews), while the sibling strings use 'poznatky'.",
+          "suggestion": "Pripojte databázu v sekcii \"Integrácie\", aby ste mohli analyzovať údaje formulárov pomocou \"Ask AI\", vytvárať grafy a získavať poznatky.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"anlayışlar\" means \"concepts\", not insights.",
+          "suggestion": "Forma məlumatlarını \"AI-dən soruşun\" funksiyası ilə təhlil etmək, qrafiklər yaratmaq və dəyərli nəticələr əldə etmək üçün İnteqrasiyalar bölməsində verilənlər bazası qoşun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Database is written 'datubāze' in the sibling strings.",
+          "suggestion": "Pievienojiet datubāzi sadaļā \"Integrācijas\", lai analizētu veidlapu datus ar \"Jautāt MI\", izveidotu diagrammas un atklātu vērtīgu informāciju.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is named \"Integrimi\" in the interface.",
+          "suggestion": "Lidhni një bazë të dhënash te \"Integrimi\" për të analizuar të dhënat e formularit me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Integration section should be named ඒකාබද්ධ කිරීම, not ඒකාබද්ධතා, and the word order is broken.",
+          "suggestion": "\"Ask AI\" සමඟ පෝරම දත්ත විශ්ලේෂණය කිරීමට, ප්‍රස්තාර නිර්මාණය කිරීමට සහ අවබෝධය සොයා ගැනීමට «ඒකාබද්ධ කිරීම» හි දත්ත සමුදායක් සම්බන්ධ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Charts\" is translated as \"tables\", and the Integrations section has another name in the interface (ການເຊື່ອມໂຍງ). / \"Charts\" is translated as \"tables\", and the Integrations section has another name in the interface (ການເຊື່ອມໂຍງ).",
+          "suggestion": "ເຊື່ອມຕໍ່ຖານຂໍ້ມູນໃນ «ການເຊື່ອມໂຍງ» ເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

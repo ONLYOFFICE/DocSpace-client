@@ -34,7 +34,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"the agent with whom you want to chat with AI\" doubles the companion and does not parse.",
+          "suggestion": "Ընտրեք գործակալը, որտեղ ցանկանում եք զրուցել ԱԲ-ի հետ ընտրված ֆայլի վերաբերյալ: Կարող եք ընտրել առկա գործակալ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -46,13 +55,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'الدردشة معه مع الذكاء الاصطناعي' (chat with it with AI) is a broken construction.",
+          "suggestion": "حدد الوكيل الذي تريد استخدامه للدردشة مع الذكاء الاصطناعي حول الملف المحدد. يمكنك اختيار وكيل موجود.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written \"AI\" in the rest of the interface, here it is spelled out as \"süni intellekt\".",
+          "suggestion": "Seçilmiş fayl haqqında AI ilə söhbət etmək istədiyiniz agenti seçin. Mövcud agentlərdən birini seçə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +91,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Double 's': 'agenta, se kterým chcete chatovat s AI' says to chat with the agent with AI.",
+          "suggestion": "Vyberte agenta, se kterým chcete chatovat o vybraném souboru. Můžete si vybrat existujícího agenta.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -82,13 +118,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'chat with the selected file with AI'; the chat is with AI about the file.",
+          "suggestion": "Valitse agentti, jossa haluat keskustella tekoälyn kanssa valitusta tiedostosta. Voit valita olemassa olevan agentin.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"l'agent avec lequel vous souhaitez discuter avec l'IA\" doubles the complement and is broken; the agent is the place of the chat.",
+          "suggestion": "Sélectionnez l'agent dans lequel vous souhaitez discuter avec l'IA au sujet du fichier sélectionné. Vous pouvez choisir un agent existant.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +166,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'saņemt MI sarunu' means receive an AI conversation instead of chatting with AI.",
+          "suggestion": "Atlasiet aģentu, kurā vēlaties tērzēt ar MI par atlasīto failu. Varat izvēlēties esošu aģentu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Selecione o agente onde quer conversar com a IA sobre o ficheiro selecionado. Pode escolher um agente existente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while the interface addresses the user formally.",
+          "suggestion": "Selectați agentul cu care doriți să discutați cu IA despre fișierul selectat. Puteți alege un agent existent.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,25 +259,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Изаберите агента у којем желите да ћаскате са АИ о одабраној датотеци. Можете изабрати постојећег агента.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Sa kojim želite da razgovarate sa AI' has a doubled object, and file is 'datoteka'. / File is datoteka, not fajl.",
+          "suggestion": "Izaberite agenta sa kojim želite da ćaskate o izabranoj datoteci. Možete izabrati postojećeg agenta.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is \"AI\", not \"yapay zeka\". / AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+          "suggestion": "Seçtiğiniz dosya hakkında AI ile sohbet etmek istediğiniz ajanı seçin. Mevcut bir ajanı seçebilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"З яким ... поспілкуватися з AI\" doubles the preposition phrase and makes the sentence incoherent.",
+          "suggestion": "Виберіть агента, з яким ви хочете обговорити вибраний файл. Ви можете вибрати наявного агента.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

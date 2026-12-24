@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Literal calque: 'the sum the AI services may cost this user' reads unnaturally in Russian.",
+          "suggestion": "Укажите максимальную сумму, которую этот пользователь может потратить на ИИ-сервисы за период.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Սահմանեք առավելագույն գումարը, որը ԱԲ ծառայությունները կարող են արժենալ այս օգտատիրոջ համար յուրաքանչյուր ժամանակահատվածում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative, while the sibling limit strings address the user in the singular.",
+          "suggestion": "عيّن الحد الأقصى لما قد تكلّفه خدمات الذكاء الاصطناعي لهذا المستخدم في كل فترة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence is broken: it says \"set the highest expense that the AI services can happen\".",
+          "suggestion": "ກຳນົດຈຳນວນເງິນສູງສຸດທີ່ຜູ້ໃຊ້ນີ້ສາມາດໃຊ້ກັບບໍລິການ AI ຕໍ່ໄລຍະເວລາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

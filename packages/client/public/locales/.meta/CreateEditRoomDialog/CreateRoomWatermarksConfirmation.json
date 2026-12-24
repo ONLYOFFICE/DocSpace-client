@@ -100,13 +100,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, and 계속하다 is split by a space. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "이 방의 문서에 적용할 워터마크를 설정하지 않았습니다. 방 편집 설정에서 언제든지 워터마크를 추가할 수 있습니다. 워터마크 없이 계속하시겠습니까?",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Always\" is replaced by the greeting ສະບາຍດີ (\"hello\"), and the English \"watermark\" is left in brackets.",
+          "suggestion": "ທ່ານຍັງບໍ່ໄດ້ກຳນົດເຄື່ອງໝາຍນ້ຳທີ່ຈະນຳໃຊ້ກັບເອກະສານໃນຫ້ອງນີ້. ທ່ານສາມາດເພີ່ມເຄື່ອງໝາຍນ້ຳໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າການແກ້ໄຂຫ້ອງ. ດຳເນີນການຕໍ່ໂດຍບໍ່ມີເຄື່ອງໝາຍນ້ຳບໍ?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian phrasing: 'Você não definiu', 'Você sempre pode' and 'configurações'. / The settled European Portuguese interface term is \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "Não definiu uma marca d'água para ser aplicada aos documentos nesta sala. Pode sempre adicionar uma marca d'água nas definições de edição da sala. Continuar sem marca d'água?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Misspelled three times: 'incripționare' instead of 'inscripționare'.",
+          "suggestion": "Nu ați definit o inscripționare de adăugat la documentele din această sală. Puteți adăuga o inscripționare în orice moment în setările de editare a sălii. Doriți să continuați fără inscripționare?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Watermark is transliterated, a word is misspelled and the closing question is wrong.",
+          "suggestion": "මෙම කාමරයේ ලේඛනවලට යෙදීමට ඔබ ජල සලකුණක් සකසා නැත. කාමරය සංස්කරණය කිරීමේ සැකසුම් තුළ ඔබට ඕනෑම විටක ජල සලකුණක් එක් කළ හැකිය. ජල සලකුණක් නොමැතිව ඉදිරියට යන්නද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +217,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Settings is 'подешавања', not 'поставке'.",
+          "suggestion": "Нисте поставили водени жиг који ће се применити на документе у овој соби. Увек можете додати водени жиг у подешавањима уређивања собе. Наставити без воденог жига?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

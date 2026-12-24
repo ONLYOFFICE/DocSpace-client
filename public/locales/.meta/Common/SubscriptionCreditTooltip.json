@@ -17,6 +17,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Il s'agit d'un crédit d'abonnement : la valeur inutilisée de votre abonnement, ajoutée au portefeuille lorsque vous êtes passé à celui-ci. Aucune facture n'est émise pour ce crédit.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface, and the sentence is hard to follow.",
+          "suggestion": "Dies ist ein Abonnementguthaben: der nicht genutzte Wert Ihres Abonnements, der dem Wallet bei Ihrer Umstellung gutgeschrieben wurde. Dafür wird keine Rechnung ausgestellt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Bu, abunəlik kreditidir: abunəliyinizin istifadə olunmamış dəyəri cüzdana keçdiyiniz zaman ora əlavə edilib. Bunun üçün faktura verilmir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The size in brackets is placed at the start of the sentence, unlike the sibling knowledge base message, and the full stop is missing.",
+          "suggestion": "تم تجاوز حصة مساحة الغرفة ({{size}}).",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The error message is a noun phrase ('exceeding of the quota') instead of a statement that the quota is exceeded.",
+          "suggestion": "Kvóta místa v místnosti byla překročena ({{size}}).",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -71,6 +89,14 @@
           "suggestion": "",
           "checked_at": "2026-04-13T07:50:43.630Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing, unlike in the source and in the same message for knowledge bases.",
+          "suggestion": "Se ha superado la cuota de espacio de la sala ({{size}}).",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -78,7 +104,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Huonetilakiintiö' reads as a quota of room space; the sibling messages use the genitive with 'tilakiintiö'.",
+          "suggestion": "Huoneen tilakiintiö ylitetty ({{size}}).",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -90,13 +125,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quota is 'քվոտա', here 'չափաբաժին'. / 'quota' is the settled 'քվոտա'; this string says 'չափաբաժին' (dose).",
+          "suggestion": "Սենյակի տարածքի քվոտան գերազանցվել է ({{size}}):",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Number agreement error: 'delle stanza' must be 'della stanza'.",
+          "suggestion": "È stata superata la quota di spazio della stanza ({{size}}).",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -114,7 +167,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Quota\" is replaced by an unreadable word; the settled term is ໂຄຕ້າ",
+          "suggestion": "ໂຄຕ້າພື້ນທີ່ຂອງຫ້ອງເກີນແລ້ວ ({{size}}).",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -127,6 +189,14 @@
           "suggestion": "",
           "checked_at": "2026-04-13T07:50:58.109Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing, unlike the identical knowledge base message.",
+          "suggestion": "Pārsniegta telpas vietas kvota ({{size}}).",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -134,7 +204,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Three separate nouns do not form a Dutch phrase; the sibling strings say 'Ruimtequota van de ...'.",
+          "suggestion": "Ruimtequota van de kamer overschreden ({{size}}).",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -153,6 +232,14 @@
           "suggestion": "",
           "checked_at": "2026-04-13T07:51:07.762Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing; the sibling message about the knowledge base has it.",
+          "suggestion": "Cota de espaço da sala excedida ({{size}}).",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -167,6 +254,14 @@
           "suggestion": "",
           "checked_at": "2026-04-13T07:51:10.604Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final full stop is missing, unlike the English and the same message for knowledge bases.",
+          "suggestion": "Cota de espaço da sala excedida ({{size}}).",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -174,19 +269,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The quota (cotă) is lost and the grammar is broken; sibling strings say 'Cota de spațiu a ... a fost depășită'.",
+          "suggestion": "Cota de spațiu a sălii a fost depășită ({{size}}).",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Квота пространства на комнату' is a calque; the settled term for storage quota is 'квота хранилища'.",
+          "suggestion": "Превышена квота хранилища комнаты ({{size}}).",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Room and quota are lost.",
+          "suggestion": "කාමරයේ ඉඩ කෝටාව ඉක්මවා ඇත ({{size}}).",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

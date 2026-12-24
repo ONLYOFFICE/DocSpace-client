@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Version history' is 'Versionshistorie' in the interface, not 'Versionsverlauf'.",
+          "suggestion": "Gemeinsam bearbeiten mit Kommentaren, Erwähnungen, Überprüfung, Versionshistorie und integriertem Chat.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Համատեղ խմբագրեք մեկնաբանություններով, նշումներով, դիտարկմամբ, տարբերակների պատմությամբ և ներկառուցված զրույցով:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative among singular sibling texts, and chat is دردشة in the interface.",
+          "suggestion": "حرّر المستندات مع الآخرين باستخدام التعليقات والإشارات والمراجعة وسجل الإصدارات ودردشة مدمجة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Преглед' is viewing; the review feature is 'рецензиране', as in the role 'рецензент'.",
+          "suggestion": "Редактирайте съвместно с коментари, споменавания, рецензиране, история на версиите и вграден чат.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Qeydlər\" reads as notes, not mentions, and \"baxış\" is viewing, not reviewing.",
+          "suggestion": "Şərhlər, istifadəçiləri qeyd etmə, rəy vermə, versiya tarixçəsi və daxili söhbətlə birgə redaktə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Version history is \"historiku i versioneve\", not \"histori versionesh\" (story).",
+          "suggestion": "Bashkëredaktoni me komente, përmendje, rishikim, historik versionesh dhe një bisedë të integruar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

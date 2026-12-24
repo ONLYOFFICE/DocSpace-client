@@ -46,7 +46,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Да бъдат автоматично излезли' is an impossible passive of an intransitive verb.",
+          "suggestion": "Задайте колко дълго потребителите да остават в системата, преди автоматично да излязат от нея. Запазването на настройката ще доведе до излизане на всички потребители.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -88,7 +97,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'դուրս կգրվեն' means 'will be discharged/struck off', not 'will be logged out'.",
+          "suggestion": "Սահմանեք, թե որքան ժամանակ օգտատերերը մնան համակարգում մինչև ավտոմատ դուրս գալը: Սա պահպանելուց հետո բոլոր օգտատերերը դուրս կգան համակարգից:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,7 +136,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'atteikti' means refused and 'izlogoti' is jargon; log out is 'izrakstīt'.",
+          "suggestion": "Iestatiet, cik ilgi lietotāji paliek pierakstījušies, pirms tiek automātiski izrakstīti. Pēc saglabāšanas visi lietotāji tiks izrakstīti.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +157,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Workspace' is 'przestrzeń robocza', not 'obszar', and 'czas ... czas przed wylogowaniem' is clumsy.",
+          "suggestion": "Ustaw, po jakim czasie użytkownicy będą automatycznie wylogowywani. Po zapisaniu wszyscy użytkownicy zostaną wylogowani z przestrzeni roboczej.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,13 +190,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Session is 'сессия' in the rest of the interface; the sentence also repeats 'выход из системы' twice.",
+          "suggestion": "Настройте срок действия сессии: по его истечении пользователи автоматически выйдут из системы. После сохранения этой настройки будет выполнен выход для всех пользователей.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Signed in' and 'log out' do not use the settled terms.",
+          "suggestion": "ස්වයංක්‍රීයව නික්මීමට පෙර පරිශීලකයින් පිවිසී සිටින කාලය සකසන්න. මෙය සුරැකීමෙන් සියලු දෙනා ගිණුම්වලින් නික්මෙනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,7 +238,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A setting is 'подешавање' elsewhere, not 'поставка'.",
+          "suggestion": "Подесите колико дуго корисници остају пријављени пре аутоматског одјављивања. Чување овог подешавања ће одјавити све кориснике.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -196,7 +259,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence is ungrammatical: 'kullanıcıların ... oturum açık kalacağını' has a broken genitive chain.",
+          "suggestion": "Kullanıcı oturumlarının otomatik olarak kapatılmadan önce ne kadar süre açık kalacağını ayarlayın. Bunu kaydetmek herkesin oturumunu kapatacaktır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -214,7 +286,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'注销所有用户' is widely understood as cancelling all user accounts; signing out is '退出登录'.",
+          "suggestion": "设置用户在自动退出登录前保持登录状态的时长。保存后，所有用户都将退出登录。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

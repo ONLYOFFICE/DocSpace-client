@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'الخطة {{planName}}' should be the construct 'خطة {{planName}}' used elsewhere, and the tag must include the word plan.",
+          "suggestion": "أنت على وشك التبديل إلى <1>خطة {{planName}}</1>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -115,6 +124,14 @@
           "suggestion": "이제 <1>{{planName}} 요금제</1>로 전환됩니다.",
           "checked_at": "2026-04-12T16:17:13.814Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "missing_tag",
+          "severity": "minor",
+          "description": "The bold tag wraps the verb and the period instead of only the plan name.",
+          "suggestion": "이제 <1>{{planName}} 요금제</1>로 전환됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -129,6 +146,14 @@
           "suggestion": "ທ່ານກຳລັງຈະປ່ຽນໄປສູ່<1>{{planName}} ແຜນ</1>.",
           "checked_at": "2026-04-12T16:17:29.003Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A stray word \"single\" ends the sentence and the word \"plan\" is left outside the highlighted tag.",
+          "suggestion": "ທ່ານກຳລັງຈະປ່ຽນໄປໃຊ້ <1>ແຜນ {{planName}}</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -142,7 +167,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'je' breaks the formal register, and the compound with 'plan' needs a hyphen.",
+          "suggestion": "U staat op het punt over te stappen naar het <1>{{planName}}-plan</1>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,7 +188,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The Brazilian subject pronoun 'Você' is out of register; the rest of the interface omits it.",
+          "suggestion": "Está prestes a mudar para o plano <1>{{planName}}</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +209,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+          "suggestion": "Sunteți pe cale să treceți la <1>planul {{planName}}</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -185,6 +237,14 @@
           "suggestion": "ඔබ දැන් <1>{{planName}} සැලසුමට</1> මාරුවෙමින් සිටිති.",
           "checked_at": "2026-04-12T16:18:04.651Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb is third person plural and does not agree with 'you', it says the switch is already going on, and the tag leaves out the word 'plan'.",
+          "suggestion": "ඔබ <1>{{planName}} සැලසුමට</1> මාරු වීමට සූදානම්.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -192,7 +252,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Čoskoro prejdete' says the switch will happen soon by itself, not that the user is about to make it.",
+          "suggestion": "Chystáte sa prejsť na plán <1>{{planName}}</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -217,6 +286,14 @@
           "suggestion": "Управо прелазите на <1>{{planName}} пакет</1>.",
           "checked_at": "2026-04-12T16:18:23.640Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is 'план', not 'пакет', and it belongs inside the tag.",
+          "suggestion": "Управо прелазите на <1>план {{planName}}</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -231,6 +308,14 @@
           "suggestion": "Upravo prelazite na <1>{{planName}} paket</1>.",
           "checked_at": "2026-04-12T16:18:32.868Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is called paket here and plan elsewhere.",
+          "suggestion": "Upravo prelazite na <1>{{planName}} plan</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

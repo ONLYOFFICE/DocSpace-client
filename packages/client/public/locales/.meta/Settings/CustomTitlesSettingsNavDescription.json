@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Welcome page is named in two ways in one sentence, neither matching its menu title \"Qarşılama səhifəsi\".",
+          "suggestion": "Qarşılama səhifəsi parametrləri iş sahənizin Qarşılama səhifəsində göstəriləcək standart iş sahəsi başlığını dəyişmək üçün bir yoldur. Eyni ad iş sahəsi e-poçt bildirişlərinizin Kimdən sahəsi üçün də istifadə olunur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Email is 「メール」 in the interface, not 「電子メール」",
+          "suggestion": "ウェルカムページ設定は、ワークスペースのウェルカムページに表示されるデフォルトのワークスペース名を変更する方法です。同じ名前は、ワークスペースのメール通知の差出人フィールドにも使用されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,13 +130,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One string names the same page 'Sveiciena lapa' and 'Laipni lūdzam lapa'.",
+          "suggestion": "Sveiciena lapas iestatījumi ir veids, kā mainīt noklusējuma darbvietas nosaukumu, kas tiek rādīts jūsu darbvietas sveiciena lapā. Tas pats nosaukums tiek izmantots arī jūsu darbvietas e-pasta paziņojumu laukā \"No\".",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Without quotes 'het veld Van van' reads as a doubled word, and 'Instellingen welkomstpagina is een manier' does not agree.",
+          "suggestion": "Met de instellingen van de welkomstpagina kunt u de standaardtitel wijzigen die op de welkomstpagina van uw werkruimte wordt weergegeven. Dezelfde naam wordt ook gebruikt voor het veld \"Van\" van de e-mailmeldingen van uw werkruimte.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,13 +178,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Setările ... este' breaks the agreement, and 'in câmpul' lacks the diacritic.",
+          "suggestion": "Setările paginii de întâmpinare vă permit să schimbați titlul implicit al spațiului de lucru care va fi afișat pe pagina de întâmpinare a acestuia. Același nume este folosit și în câmpul De la din notificările prin e-mail ale spațiului dvs. de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "English single quotes around 'От'; the sibling string writes «От».",
+          "suggestion": "Настройки страницы приветствия позволяют изменить заголовок рабочего пространства по умолчанию, который будет отображаться на странице приветствия вашего рабочего пространства. Это же имя используется для поля «От» электронных уведомлений рабочего пространства.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -160,7 +214,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notification is 'upozornenie' elsewhere.",
+          "suggestion": "Nastavenia uvítacej stránky umožňujú zmeniť predvolený názov pracovného priestoru, ktorý sa má zobrazovať na uvítacej stránke vášho pracovného priestoru. Rovnaký názov sa používa aj v poli Od v e-mailových upozorneniach vášho pracovného priestoru.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,13 +241,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notification is 'обавештење', not 'нотификација'.",
+          "suggestion": "Подешавања странице добродошлице су начин да промените подразумевани наслов радног простора који ће бити приказан на страници добродошлице вашег радног простора. Исто име се такође користи за поље „Од“ у имејл обавештењима вашег радног простора.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notification is obaveštenje elsewhere, and the prevailing spelling is email.",
+          "suggestion": "Podešavanja stranice dobrodošlice su način da promenite podrazumevani naslov radnog prostora koji će biti prikazan na stranici dobrodošlice vašeg radnog prostora. Isto ime se takođe koristi za polje „Od“ u email obaveštenjima vašeg radnog prostora.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +277,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is called \"Сторінка привітання\" in its own title and in the success message.",
+          "suggestion": "Параметри сторінки привітання — це спосіб змінити заголовок робочого простору за замовчуванням, який буде відображатися на сторінці привітання вашого робочого простору. Ця ж сама назва використовується у полі «Від» сповіщень робочого простору, що надсилаються електронною поштою.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Tên tương tự' means a similar name; the source says the same name.",
+          "suggestion": "Cài đặt Trang Chào mừng là một cách để thay đổi tiêu đề không gian làm việc mặc định sẽ được hiển thị trên Trang Chào mừng của không gian làm việc của bạn. Chính tên này cũng được sử dụng cho trường Từ trong thông báo email của không gian làm việc của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

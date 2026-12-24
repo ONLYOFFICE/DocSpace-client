@@ -172,7 +172,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while messages to the user are formal.",
+          "suggestion": "Ndryshimi i planifikuar nuk mund të anulohej. Provoni sërish më vonë ose kontaktoni mbështetjen.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

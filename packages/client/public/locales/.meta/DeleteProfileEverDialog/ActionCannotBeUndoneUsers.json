@@ -36,6 +36,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disabled users are 'disabilitati' in the parallel string for guests and in the term list, but 'disattivati' here.",
+          "suggestion": "Gli utenti disabilitati selezionati verranno rimossi dallo spazio di lavoro. Questa azione non può essere annullata.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest version of the same message says 'desativados'.",
+          "suggestion": "Os usuários desativados selecionados serão removidos do espaço de trabalho. Essa ação não pode ser desfeita.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ընտրված անջատված օգտատերերը կհեռացվեն աշխատանքային տարածքից: Այս գործողությունը հնարավոր չէ հետարկել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest version of the same text says \"деактивовані\".",
+          "suggestion": "Вибрані деактивовані користувачі будуть видалені з робочого простору. Цю дію не можна скасувати.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A disabled person is 'dezaktywowany' or 'nieaktywny' in the interface, not 'wyłączony'.",
+          "suggestion": "Wybrani dezaktywowani użytkownicy zostaną usunięci z przestrzeni roboczej. Nie będziesz w stanie cofnąć tego działania.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Zakázaní uživatelé' (forbidden users) while the status is 'Deaktivováno'.",
+          "suggestion": "Vybraní deaktivovaní uživatelé budou odstraněni z pracovního prostoru. Tuto akci nelze vrátit zpět.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The verb must be feminine before 'إزالة'.",
+          "suggestion": "ستتم إزالة المستخدمين المعطلين المحددين من مساحة العمل. لا يمكن التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Disabled' is අබල instead of the settled අක්‍රිය.",
+          "suggestion": "තෝරාගත් අක්‍රිය කළ පරිශීලකයින් වැඩ අවකාශයෙන් ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

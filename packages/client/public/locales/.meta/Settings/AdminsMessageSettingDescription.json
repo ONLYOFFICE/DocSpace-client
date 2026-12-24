@@ -28,7 +28,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is written 'Full admin' with a capital letter in the rest of the interface.",
+          "suggestion": "Show a form on the Sign In page that lets people contact your Full admins.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Full admin\" must be \"super administrator\" per the glossary.",
+          "suggestion": "Giriş səhifəsində istifadəçilərin super administratorlarınızla əlaqə saxlaya bilməsi üçün forma göstərin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,7 +76,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'full admins' must be 'Super-Administratoren'.",
+          "suggestion": "Zeigen Sie auf der Anmeldeseite ein Formular an, über das Personen Ihre Super-Administratoren kontaktieren können.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -142,7 +169,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The role 'Full admin' is 'superadministrador', not 'administrador completo', and the possessive 'your' is lost. / 'Full admins' must be 'superadministradores', not 'administradores completos'.",
+          "suggestion": "Exiba um formulário na página de login que permite que as pessoas entrem em contato com seus superadministradores.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +196,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Sign In' uses a different word from the rest of the interface.",
+          "suggestion": "පිවිසුම් පිටුවේ, පුද්ගලයින්ට ඔබේ සුපිරි පරිපාලකයින් සම්බන්ධ කර ගැනීමට ඉඩ දෙන පෝරමයක් පෙන්වන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +217,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admins must be 'superskrbniki', not 'polni skrbniki'.",
+          "suggestion": "Na prijavni strani prikažite obrazec, ki uporabnikom omogoča stik z vašimi superskrbniki.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,7 +244,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin must be superadministrator, not puni administrator.",
+          "suggestion": "Prikažite obrazac na stranici za prijavu koji korisnicima omogućava da kontaktiraju vaše superadministratore.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +265,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin must be \"суперадміністратор\" by the glossary.",
+          "suggestion": "Показуйте на сторінці входу форму, яка дозволяє звернутися до ваших суперадміністраторів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

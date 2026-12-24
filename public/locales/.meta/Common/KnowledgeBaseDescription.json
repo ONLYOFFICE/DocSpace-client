@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Comma splice joins two independent clauses in the last sentence.",
+          "suggestion": "Give AI agents access to a knowledge base. Your documents are indexed using the text-embedding-3-small model, so agents can search and answer questions based on your data. This feature is built for finding relevant information; it doesn't generate summaries or perform broader analysis.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+          "suggestion": "Δώστε στους AI πράκτορες πρόσβαση σε μια βάση γνώσης. Τα έγγραφά σας ευρετηριάζονται χρησιμοποιώντας το μοντέλο text-embedding-3-small, ώστε οι πράκτορες να μπορούν να αναζητούν και να απαντούν σε ερωτήσεις με βάση τα δεδομένα σας. Αυτή η λειτουργία είναι σχεδιασμένη για την εύρεση σχετικών πληροφοριών, δεν δημιουργεί περιλήψεις ούτε εκτελεί ευρύτερη ανάλυση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "Anna AI-agenteille pääsy tietämyskantaan. Asiakirjasi indeksoidaan text-embedding-3-small-mallilla, jotta agentit voivat hakea ja vastata kysymyksiin tietojesi perusteella. Tämä ominaisuus on suunniteltu olennaisen tiedon löytämiseen, eikä se luo yhteenvetoja tai suorita laajempaa analyysiä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,13 +127,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+          "suggestion": "AI 에이전트에 지식 기반에 대한 액세스 권한을 부여하세요. 문서는 text-embedding-3-small 모델을 사용하여 색인화되므로 에이전트가 데이터를 기반으로 검색하고 질문에 답변할 수 있습니다. 이 기능은 관련 정보를 찾는 데 최적화되어 있으며 요약을 생성하거나 광범위한 분석을 수행하지는 않습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Index\" is misspelled as ດັດສະນີ, \"model\" is not the settled ໂມເດລ, and the last sentence is a comma splice / An AI model has another name here; the settled term is ໂມເດລ",
+          "suggestion": "ໃຫ້ຕົວແທນ AI ເຂົ້າເຖິງຖານຄວາມຮູ້. ເອກະສານຂອງທ່ານຈະຖືກສ້າງດັດຊະນີໂດຍໃຊ້ໂມເດລ text-embedding-3-small, ເພື່ອໃຫ້ຕົວແທນສາມາດຄົ້ນຫາ ແລະ ຕອບຄຳຖາມໂດຍອີງໃສ່ຂໍ້ມູນຂອງທ່ານ. ຄຸນສົມບັດນີ້ຖືກອອກແບບມາເພື່ອຄົ້ນຫາຂໍ້ມູນທີ່ກ່ຽວຂ້ອງ; ມັນບໍ່ໄດ້ສ້າງບົດສະຫຼຸບ ຫຼື ດຳເນີນການວິເຄາະທີ່ກວ້າງກວ່າ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Recurso\" for a product feature is Brazilian usage; European Portuguese says \"funcionalidade\".",
+          "suggestion": "Dê aos agentes de IA acesso a uma base de conhecimento. Os seus documentos são indexados utilizando o modelo text-embedding-3-small, para que os agentes possam pesquisar e responder a perguntas com base nos seus dados. Esta funcionalidade foi criada para encontrar informações relevantes; não gera resumos nem realiza análises mais amplas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +220,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'zbirka znanja' in the interface, here 'baza znanja'.",
+          "suggestion": "AI agentom omogočite dostop do zbirke znanja. Vaši dokumenti so indeksirani z modelom text-embedding-3-small, tako da lahko agenti iščejo in odgovarjajo na vprašanja na podlagi vaših podatkov. Ta funkcija je namenjena iskanju ustreznih informacij, ne ustvarja pa povzetkov niti ne izvaja širše analize.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

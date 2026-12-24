@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Single logout became 'individual logout'; its pair single sign-on is الموحد.",
+          "suggestion": "عنوان URL لنقطة نهاية تسجيل الخروج الموحد لمزود الهوية",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"birdəfəlik çıxış\" means a one-time exit; the sibling tooltip says \"tək çıxış\" for single logout.",
+          "suggestion": "İdentifikasiya provayderinin tək çıxış son nöqtəsi URL-i",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The label says 'изход' and 'самоличност', while its tooltip says 'отписване' and the page uses 'идентичност'.",
+          "suggestion": "URL адрес на крайна точка за единично отписване на доставчика на идентичност",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,19 +97,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Yksittäinen uloskirjautuminen' means an individual logout, not single logout from all services.",
+          "suggestion": "Identiteetintarjoajan kertauloskirjautumisen päätepisteen URL-osoite",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'point final' means a full stop; an endpoint is 'point de terminaison', as in the other strings.",
+          "suggestion": "URL du point de terminaison de déconnexion unique du fournisseur d'identité",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'single logout' is translated as 'one-time logout'; it is a common logout from all services.",
+          "suggestion": "Ինքնության մատակարարի միասնական ելքի վերջնակետի URL",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,13 +166,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'vienas atteikšanās' reads as one refusal; single logout is 'vienotā izrakstīšanās'.",
+          "suggestion": "Identitātes nodrošinātāja vienotās izrakstīšanās galapunkta vietrādis URL",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'eindpunt-URL' needs a hyphen.",
+          "suggestion": "Eindpunt-URL voor single logout van identity provider",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -166,7 +238,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Končna točka URL' reverses the relation: the field holds the URL of the endpoint.",
+          "suggestion": "URL končne točke ponudnika identitete za enotno odjavo",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +259,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'једнострано одјављивање' means unilateral logout; single logout is 'јединствено одјављивање'.",
+          "suggestion": "URL крајње тачке за јединствено одјављивање Идентитетског пружаоца",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'jednostrano' means unilateral; single logout is 'jedinstveno odjavljivanje', matching 'Jedinstvena prijava'.",
+          "suggestion": "URL krajnje tačke identitetskog pružaoca za jedinstveno odjavljivanje",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'附加表单' reads as 'an additional form'; the source means the form attached to the chat.",
+          "suggestion": "请将所附表单中的答案汇总成表格：每个字段一列，每条回复一行，并告诉我哪些值无法读取。如果未提供这些信息，请询问我需要包含哪些字段以及排列顺序。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Հավաքեք կցված ձևի պատասխանները աղյուսակում՝ մեկ սյունակ յուրաքանչյուր դաշտի և մեկ տող յուրաքանչյուր պատասխանի համար, և ասեք ինձ, թե որ արժեքները չկարողացաք կարդալ։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե որ դաշտերը ներառել և ինչ հերթականությամբ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Mblidhni përgjigjet e formularit të bashkëngjitur në një tabelë: një kolonë për secilën fushë, një rresht për secilën përgjigje, dhe më tregoni cilat vlera nuk arritët t'i lexoni. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha duhen përfshirë dhe në çfarë rendi.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

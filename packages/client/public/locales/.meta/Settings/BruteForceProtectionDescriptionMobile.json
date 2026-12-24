@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Brute-force attacks' became a general 'hacking', unlike the title and the sibling description.",
+          "suggestion": "لحماية مساحة العمل من هجمات القوة الغاشمة، يمكنك تحديد عدد محاولات تسجيل الدخول غير الناجحة من قبل المستخدم.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"kobud güc\" (rough strength) is a literal calque; the sibling description says \"brute-force hücumları\".",
+          "suggestion": "İş sahəsini brute-force hücumlarından qorumaq üçün istifadəçinin uğursuz giriş cəhdlərinə məhdudiyyətlər qoya bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'brute-force' is translated literally as 'rough force' while the title of this setting says 'Brute-force'.",
+          "suggestion": "Աշխատանքային տարածքը brute-force հարձակումներից պաշտպանելու համար կարող եք սահմանել օգտատիրոջ կողմից մուտքի անհաջող փորձերի սահմանաչափը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+          "suggestion": "ブルートフォース攻撃からワークスペースを保護するために、ユーザーが失敗したログイン試行の制限を設定することができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'brute-force-aanvallen' is split, and 'aanmeldpogingen' is the form used elsewhere.",
+          "suggestion": "Om de werkruimte tegen brute-force-aanvallen te beschermen, kunt u het aantal mislukte aanmeldpogingen door de gebruiker beperken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -166,7 +211,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'napadi z vdorom' (break-in attacks) is not the brute-force attack and differs from the section title.",
+          "suggestion": "Za zaščito delovnega prostora pred napadi z grobo silo lahko nastavite omejitve uporabnikovih neuspešnih poskusov prijave.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -196,7 +250,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Атак грубою силою\" is a calque; the title of this setting says \"перебір паролів\".",
+          "suggestion": "Щоб захистити робочий простір від атак методом перебору паролів, можна встановити ліміти невдалих спроб входу користувача.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'暴力攻击' is a violent attack; the title of the same section uses the correct term '暴力破解'.",
+          "suggestion": "为保护工作区免遭暴力破解攻击，您可以设置用户登录失败次数限制。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

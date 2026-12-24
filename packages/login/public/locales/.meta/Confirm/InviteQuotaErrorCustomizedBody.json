@@ -26,7 +26,92 @@
       "approved_at": null
     },
     "ru": {
-      "approved_at": "2026-05-15T15:04:54.629887Z"
+      "approved_at": "2026-05-15T15:04:54.629887Z",
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'На страницу Войти' puts a button verb where a noun is needed; other strings call it 'страница входа'.",
+          "suggestion": "Вы будете перенаправлены на страницу <1>входа</1> через 10 секунд",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ]
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is 'Anmeldeseite' elsewhere, not 'Login-Seite'.",
+          "suggestion": "In 10 Sekunden werden Sie zur <1>Anmeldeseite</1> weitergeleitet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The page is called 'pagina de conectare' in the other strings, not 'Login'.",
+          "suggestion": "Veți fi redirecționat(ă) către pagina de <1>conectare</1> în 10 secunde.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The Brazilian subject pronoun 'Você' is out of register; the rest of the interface omits it.",
+          "suggestion": "Será redirecionado para a página de <1>Início de sessão</1> em 10 segundos",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'In 10 seconden' describes a duration instead of 'after 10 seconds', and 'Login pagina' is a compound written as loose words.",
+          "suggestion": "U wordt over 10 seconden doorgestuurd naar de <1>aanmeldpagina</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Pieejšanās' is not a word, and '10 sekundēs' needs 'pēc'. / 'Pieejšanās' is not a word; the login page is 'Pieteikšanās' lapa.",
+          "suggestion": "Pēc 10 sekundēm jūs tiksiet novirzīts uz <1>pieteikšanās</1> lapu",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

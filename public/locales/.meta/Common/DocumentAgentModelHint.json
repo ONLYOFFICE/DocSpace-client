@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+          "suggestion": "Sənəd agentinin hər tapşırığının işlədiyi model. Uzun tapşırıqlar baha başa gəlir, ona görə söhbətdəkindən daha ucuz model uyğun ola bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Long tasks are expensive\" loses the comparison \"cost more\".",
+          "suggestion": "Մոդելը, որով կատարվում է փաստաթղթերի գործակալի յուրաքանչյուր առաջադրանք։ Երկար առաջադրանքներն ավելի թանկ են, ուստի զրույցի մոդելից ավելի էժան մոդելը կարող է հարմար լինել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "An AI model has another name here; the settled term is ໂມເດລ",
+          "suggestion": "ໂມເດລທີ່ທຸກໜ້າວຽກຂອງຕົວແທນເອກະສານໃຊ້. ໜ້າວຽກຍາວມີຄ່າໃຊ້ຈ່າຍສູງກວ່າ, ສະນັ້ນໂມເດລທີ່ຖືກກວ່າໂມເດລຂອງການສົນທະນາອາດເໝາະສົມ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +151,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Może pasować tańszy model niż w czacie' is a literal calque of 'may suit'.",
+          "suggestion": "Model, na którym działa każde zadanie agenta dokumentów. Długie zadania kosztują więcej, więc warto rozważyć model tańszy niż w czacie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -148,7 +184,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Дешевле чатовой' is slang unsuitable for a settings hint.",
+          "suggestion": "Модель, на которой выполняется каждая задача Документ-агента. Длинные задачи стоят дороже, поэтому может подойти более дешевая модель, чем в чате.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -208,7 +253,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The comparison is illogical: 'a model cheaper than the chat' instead of 'cheaper than the chat's model'; chat is also '对话'.",
+          "suggestion": "文档智能体的每个任务所运行的模型。长任务成本更高，因此可以选择比对话所用模型更便宜的模型。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

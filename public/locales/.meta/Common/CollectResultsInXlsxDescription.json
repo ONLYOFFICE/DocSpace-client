@@ -64,7 +64,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Spreadsheets are rendered as worksheets (φύλλα εργασίας), and αντιγραφές means acts of copying rather than copies.",
+          "suggestion": "Οι απαντήσεις της φόρμας αποθηκεύονται αυτόματα σε υπολογιστικά φύλλα. Τα υπολογιστικά φύλλα δημιουργούνται στον ίδιο φάκελο όπου αποθηκεύονται τα συμπληρωμένα αντίγραφα της φόρμας. Δημιουργείται ένα ξεχωριστό αρχείο XLSX για κάθε φόρμα. Κάθε γραμμή αντιπροσωπεύει μία συμπληρωμένη φόρμα και οι στήλες αντιστοιχούν στα πεδία της φόρμας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,13 +85,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Spreadsheets are called spreadsheet programs (taulukkolaskentaohjelma), so programs 'are created in the folder'.",
+          "suggestion": "Lomakkeiden vastaukset tallennetaan automaattisesti laskentataulukoihin. Laskentataulukot luodaan samaan kansioon, johon täytetyt lomakekopiot tallennetaan. Jokaiselle lomakkeelle luodaan erillinen XLSX-tiedosto. Jokainen rivi edustaa yhtä täytettyä lomaketta, ja sarakkeet vastaavat lomakekenttiä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"dans le même dossier où\" is incorrect; \"même\" requires \"que\".",
+          "suggestion": "Les réponses des formulaires sont automatiquement enregistrées dans des feuilles de calcul. Les feuilles de calcul sont créées dans le même dossier que les copies de formulaires remplies. Un fichier XLSX séparé est généré pour chaque formulaire. Chaque ligne représente un formulaire rempli, et les colonnes correspondent aux champs du formulaire.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -112,19 +139,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ການຕອບແບບຟອມຈະຖືກບັນທຶກເຂົ້າແຜ່ນຂໍ້ມູນໂດຍອັດຕະໂນມັດ. ແຜ່ນຂໍ້ມູນເຫຼົ່ານີ້ຈະຖືກສ້າງໃນໂຟນເດີດຽວກັນກັບບ່ອນເກັບສຳເນົາແບບຟອມທີ່ຕື່ມແລ້ວ. ໄຟລ໌ XLSX ແຍກຕ່າງຫາກຈະຖືກສ້າງຂຶ້ນສຳລັບແຕ່ລະແບບຟອມ. ແຕ່ລະແຖວເປັນຕົວແທນຂອງແບບຟອມທີ່ຕື່ມແລ້ວໜຶ່ງອັນ, ແລະຄໍລຳຕ່າງໆກໍສອດຄ່ອງກັບຊ່ອງຂໍ້ມູນຂອງແບບຟອມ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa', not 'forma', and the text has misspelled words ('izvekotas', 'mappē').",
+          "suggestion": "Veidlapu atbildes tiek automātiski saglabātas izklājlapās. Izklājlapas tiek izveidotas tajā pašā mapē, kurā tiek glabātas aizpildīto veidlapu kopijas. Katrai veidlapai tiek ģenerēts atsevišķs XLSX fails. Katra rinda atbilst vienai aizpildītai veidlapai, un kolonnas atbilst veidlapas laukiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Werkbladen' are sheets inside a file, while separate spreadsheets are created; form responses are 'antwoorden'. / 'Werkblad' is a sheet inside a file; spreadsheet is 'spreadsheet' everywhere else, and form responses are 'antwoorden'.",
+          "suggestion": "Formulierantwoorden worden automatisch opgeslagen in spreadsheets. Spreadsheets worden aangemaakt in dezelfde map waar de ingevulde formulierkopieën worden opgeslagen. Er wordt een apart XLSX-bestand gegenereerd voor elk formulier. Elke rij vertegenwoordigt een enkel ingevuld formulier, en de kolommen corresponderen met de velden van het formulier.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +190,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"folha de cálculo\" instead of \"planilha\"; this string uses the other word.",
+          "suggestion": "As respostas dos formulários são guardadas automaticamente em folhas de cálculo. As folhas de cálculo são criadas na mesma pasta onde as cópias de formulário preenchidas são armazenadas. Um ficheiro XLSX separado é gerado para cada formulário. Cada linha representa um formulário preenchido, e as colunas correspondem aos campos do formulário.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +211,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Spreadsheet is 'foaie de calcul', not 'fișier de calcul'.",
+          "suggestion": "Răspunsurile formularului sunt salvate automat în foi de calcul. Foile de calcul sunt create în același folder în care sunt stocate copiile completate ale formularului. Pentru fiecare formular este generat un fișier XLSX separat. Fiecare rând reprezintă un singur formular completat, iar coloanele corespund câmpurilor formularului.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +232,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Spreadsheet is transliterated as 'ස්ප්‍රෙඩ්ෂීට්', while the interface calls it 'පැතුරුම්පත'.",
+          "suggestion": "පෝරම ප්‍රතිචාර ස්වයංක්‍රීයව පැතුරුම්පත් වෙත සුරැකේ. පැතුරුම්පත් පුරවන ලද පෝරම පිටපත් ගබඩා කර ඇති ෆෝල්ඩරය තුළම නිර්මාණය වේ. සෑම පෝරමයක් සඳහාම වෙනම XLSX ගොනුවක් ජනනය කෙරේ. සෑම පේළියක්ම තනි පුරවන ලද පෝරමයක් නියෝජනය කරන අතර, තීරු පෝරම ක්ෂේත්‍රවලට අනුරූප වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +253,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Spreadsheets are \"preglednice\" and filled forms are \"izpolnjeni\" (not \"zapolnjeni\") in the rest of the interface; there is also a wrong comma before \"in\".",
+          "suggestion": "Odgovori na obrazce se samodejno shranijo v preglednice. Preglednice se ustvarijo v isti mapi, v kateri so shranjene kopije izpolnjenih obrazcev. Za vsak obrazec se ustvari ločena datoteka XLSX. Vsaka vrstica predstavlja en izpolnjen obrazec, stolpci pa ustrezajo poljem obrazca.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"me fusha të formularit\" must be definite: the columns correspond to the form's fields; also \"fletë pune\" is a worksheet, a spreadsheet is \"fletëllogaritëse\".",
+          "suggestion": "Përgjigjet e formularëve ruhen automatikisht në fletëllogaritëse. Fletëllogaritëset krijohen në të njëjtën dosje ku ruhen kopjet e plotësuara të formularëve. Krijohet një skedar XLSX i veçantë për çdo formular. Çdo rresht përfaqëson një formular të plotësuar dhe kolonat korrespondojnë me fushat e formularit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -190,7 +289,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac and folder is folder, not forma and mapa; spreadsheet is tabela elsewhere.",
+          "suggestion": "Odgovori na obrazac se automatski čuvaju u tabelama. Tabele se kreiraju u istom folderu u kom se čuvaju kopije popunjenog obrasca. Za svaki obrazac generiše se zasebna XLSX datoteka. Svaki red predstavlja jedan popunjeni obrazac, a kolone odgovaraju poljima obrasca.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -214,7 +322,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form responses are called '回复', not '结果'.",
+          "suggestion": "表单回复会自动保存到电子表格中。电子表格将创建在存储已填写表单副本的同一文件夹中。每个表单都会生成一个独立的 XLSX 文件。每一行代表一个已填写的表单，而列则对应表单字段。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

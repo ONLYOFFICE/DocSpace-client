@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Scoped apps' became 'selected apps'; the meaning is apps limited by access scopes.",
+          "suggestion": "بالنسبة للتطبيقات ذات النطاقات المحددة، سيكون للرمز نفس نطاق التطبيق.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Scoped apps' are apps with defined access scopes, not 'limited apps', and scope is 'Zugriffsbereich' in this section, not 'Umfang'.",
+          "suggestion": "Bei Apps mit festgelegten Zugriffsbereichen hat das Token dieselben Zugriffsbereiche wie die App.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,19 +88,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Soveltamisalaan kuuluvissa sovelluksissa' means apps that fall within a field of application; scopes are 'laajuudet' in this section.",
+          "suggestion": "Jos sovelluksen käyttöoikeuksien laajuus on rajattu, tunnuksella on samat laajuudet kuin sovelluksella.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'applications à portée' is unclear and scope is called 'champs d'application' in the rest of the OAuth settings.",
+          "suggestion": "Pour les applications dotées de champs d'application, le jeton aura les mêmes champs d'application que l'application.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'scope' is translated as 'area' (the word for workspace), while access scopes are 'շրջանակներ' elsewhere; 'token' is left in Latin script.",
+          "suggestion": "Սահմանված շրջանակներ ունեցող հավելվածների համար տոքենը կունենա նույն շրջանակները, ինչ հավելվածը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,19 +151,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Apps\" is a garbled word and \"token\" is misspelled",
+          "suggestion": "ສຳລັບແອັບທີ່ກຳນົດຂອບເຂດ, ໂທເຄັນຈະມີຂອບເຂດດຽວກັນກັບແອັບ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Tvēruma lietotnēm' is a calque that does not say the apps have a limited scope.",
+          "suggestion": "Lietotnēm ar ierobežotu tvērumu marķierim būs tāds pats tvērums kā lietotnei.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'gescoped apps' is neither inflected nor Dutch.",
+          "suggestion": "Voor apps met een scope krijgt het token dezelfde scope als de app.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +202,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\", \"âmbito\" instead of \"escopo\"; this string uses the other word.",
+          "suggestion": "Para aplicações com âmbito, o token terá o mesmo âmbito da aplicação.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +223,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'aplicații din domeniu de aplicare' is ungrammatical and does not say that the app has scopes that the token shares.",
+          "suggestion": "Pentru aplicațiile cu domenii de aplicare definite, token-ul va avea aceleași domenii de aplicare ca aplicația.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +244,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "English is left in brackets and 'apps' is transliterated instead of using the settled word.",
+          "suggestion": "පරාසයන් සහිත යෙදුම් සඳහා, ටෝකනයට යෙදුමේ පරාසයම ලැබෙනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,19 +265,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'aplikacije v okvirju' (apps in a frame) does not convey apps with a limited scope.",
+          "suggestion": "Pri aplikacijah z omejenim obsegom bo imel žeton enak obseg kot aplikacija.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "OAuth scope is 'опсег приступа' in this section; 'обим' means volume.",
+          "suggestion": "За апликације са ограниченим опсегом приступа, токен ће имати исти опсег као и апликација.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "OAuth scopes are opsezi elsewhere.",
+          "suggestion": "Za aplikacije sa opsezima, token će imati isti opseg kao i aplikacija.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,19 +316,52 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "OAuth scope is an area of permissions; \"ділянкові застосунки\" makes no sense.",
+          "suggestion": "Для застосунків з обмеженими областями дії маркер матиме ті самі області дії, що й застосунок.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'ứng dụng trong phạm vi' means 'apps within the scope', not apps that have scopes set.",
+          "suggestion": "Đối với các ứng dụng được giới hạn phạm vi, mã token sẽ có cùng phạm vi với ứng dụng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The field is named \"Tokeni\"; here it is called \"kodi\" (code), and \"të njëjtin shtrirje\" has the wrong gender.",
+          "suggestion": "Për aplikacionet me shtrirje, tokeni do të ketë të njëjtën shtrirje si aplikacioni.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

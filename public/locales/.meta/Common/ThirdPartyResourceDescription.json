@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Service brand names are transliterated here, while the rest of the interface keeps them in Latin script.",
+          "suggestion": "احفظ النسخة الاحتياطية في حساب طرف ثالث: Dropbox أو Box أو OneDrive أو Google Drive. ما عليك سوى توصيل الحساب أولاً، ثم اختيار مجلد هناك أو إنشاؤه لتخزين نسختك الاحتياطية.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Backup is 'резервно копие' in the interface, not 'архивно копие', which is confused with the archive.",
+          "suggestion": "Запазете резервното копие в акаунт на трета страна: Dropbox, Box, OneDrive или Google Drive. Просто първо свържете акаунта, след което изберете или създайте папка в него, където да се съхранява резервното копие.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +76,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses both 'Sicherungskopie' and 'Backup' for the same thing in one string.",
+          "suggestion": "Speichern Sie das Backup in einem Konto bei einem Drittanbieter: Dropbox, Box, OneDrive oder Google Drive. Verbinden Sie einfach zuerst das Konto und wählen oder erstellen Sie dann dort einen Ordner, um Ihr Backup zu speichern.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -136,7 +163,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"backup\" instead of \"cópia de segurança\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Guarde o backup numa conta de terceiros: Dropbox, Box, OneDrive ou Google Drive. Basta conectar a conta primeiro e, depois, escolher ou criar uma pasta aí para guardar o seu backup.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -184,7 +220,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Направите фолдер тамо где ћете чувати' loses the sense: the folder is chosen or created in the connected account to store the backup.",
+          "suggestion": "Сачувајте резервну копију на налогу треће стране: Dropbox, Box, OneDrive или Google Drive. Само прво повежите налог, а затим тамо изаберите или направите фолдер за чување резервне копије.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The space between صيغة and Office is missing, so the words run together.",
+          "suggestion": "سيتم تحويل ملف المستند الذي تفتحه إلى صيغة Office Open XML لعرضه وتحريره بسرعة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Файлът с документи' means a file with several documents, and 'гледане' is used for watching rather than viewing a document.",
+          "suggestion": "Документът, който отваряте, ще бъде преобразуван във формат Office Open XML за бърз преглед и редактиране.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -76,13 +94,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The hyphen joining the format name to 'muotoon' is missing.",
+          "suggestion": "Avaamasi asiakirja muunnetaan Office Open XML -muotoon nopeaa katselua ja muokkausta varten.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Rapide' must refer to both viewing and editing, and 'le fichier du document' is a calque.",
+          "suggestion": "Le document que vous ouvrez sera converti au format Office Open XML pour un affichage et une édition rapides.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,13 +136,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "「表示、編集するように」 is ungrammatical for the purpose clause",
+          "suggestion": "開いた文書ファイルは、すばやく表示・編集できるようにOffice Open XML形式に変換されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken sentence: '문서 파일을 ... 변환됩니다' has an object with a passive verb, the particle '로' stands apart and is wrong, and '당신' is rude.",
+          "suggestion": "빠르게 보고 편집할 수 있도록, 여는 문서 파일이 Office Open XML 형식으로 변환됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,13 +172,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The relative clause lost its connector: 'Dokumentu fails jūs atverat tiks konvertēts'.",
+          "suggestion": "Dokumenta fails, ko atverat, tiks konvertēts Office Open XML formātā ātrākai apskatei un rediģēšanai.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The format is called Office Open XML, not 'Open Office XML', and the informal 'je' breaks the formal register.",
+          "suggestion": "Het documentbestand dat u opent, wordt geconverteerd naar het Office Open XML-formaat zodat u het snel kunt bekijken en bewerken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +208,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The past tense \"abriu\" is wrong for a file that is going to be opened and converted, and the article before \"formato\" is missing.",
+          "suggestion": "O documento que abrir será convertido para o formato Office Open XML para uma visualização e edição rápidas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +229,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters ş and ţ are used instead of comma-below ș and ț.",
+          "suggestion": "Fișierul pe care îl deschideți va fi convertit în formatul Office Open XML pentru vizualizare și editare rapidă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,13 +250,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The format name Office Open XML is translated word for word, so it reads as 'office opened XML'.",
+          "suggestion": "ඔබ විවෘත කරන ලේඛන ගොනුව ඉක්මනින් බැලීම සහ සංස්කරණය සඳහා Office Open XML ආකෘතියට පරිවර්තනය කෙරේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The commas around the relative clause are missing.",
+          "suggestion": "Dokument, ktorý otvoríte, sa na rýchle prezeranie a úpravu prekonvertuje do formátu Office Open XML.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,7 +286,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'биц́е' is a broken word with a wrong letter and a combining accent; it must be 'биће'.",
+          "suggestion": "Датотека документа коју отворите биће конвертована у Office Open XML формат ради брзог прегледа и уређивања.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is \"AI\", not \"yapay zeka\". / AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+          "suggestion": "Çalışma alanında {{aiChat}} kullanmaya başlamak için kendi AI hizmetinizi bağlayın. Bağlandıktan sonra {{aiChat}} tüm kullanıcılar tarafından kullanılabilir olacak.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Käyttää' needs a partitive object, but the inserted name stays in the nominative.",
+          "suggestion": "Liitä oma tekoälypalvelusi, jotta {{aiChat}} voidaan ottaa käyttöön työtilassa. Kun se on liitetty, {{aiChat}} on kaikkien käyttäjien käytettävissä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

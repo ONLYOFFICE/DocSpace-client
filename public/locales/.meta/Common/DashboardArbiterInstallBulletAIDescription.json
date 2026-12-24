@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'التصويت الأغلبي' is a calque; majority vote is 'تصويت الأغلبية'.",
+          "suggestion": "يزن المحكّم كل إجابة خبير بحسب جودة التفكير — لا بتصويت الأغلبية — ويقدم استنتاجًا واحدًا موثوقًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Mehrheitsvoting' is a half-English compound; the German word is 'Mehrheitsentscheid'.",
+          "suggestion": "Der Arbiter gewichtet jede Expertenantwort nach Begründungsqualität — nicht per Mehrheitsentscheid — und liefert ein einziges verlässliches Fazit.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"ձայնարկությամբ\" is a wrong word (vocalization); majority vote is meant.",
+          "suggestion": "Արբիտրը գնահատում է յուրաքանչյուր փորձագետի պատասխանը հիմնավորման որակի հիման վրա — ոչ թե ձայների մեծամասնությամբ — և ներկայացնում է մեկ վստահելի եզրակացություն:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The AI experts are 「エキスパート」 elsewhere, not 「専門家」",
+          "suggestion": "アービターは多数決ではなく、推論の質によって各エキスパートの回答を評価し、単一の信頼できる結論を提供します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,19 +142,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The arbiter is called a court judge (ຕຸລາການ) here, but ຜູ້ຕັດສິນ in the name of the app.",
+          "suggestion": "ຜູ້ຕັດສິນຊັ່ງນ້ຳໜັກຄຳຕອບຂອງຜູ້ຊ່ຽວຊານທຸກຄົນດ້ວຍຄຸນນະພາບຂອງການໃຫ້ເຫດຜົນ — ບໍ່ແມ່ນດ້ວຍການລົງຄະແນນສຽງຂ້າງຫຼາຍ — ແລະ ໃຫ້ຂໍ້ສະຫຼຸບດຽວທີ່ໜ້າເຊື່ອຖືໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The arbiter is 'arbitrs' everywhere else, not 'šķīrējs'.",
+          "suggestion": "Arbitrs novērtē katra eksperta atbildi pēc argumentācijas kvalitātes — ne ar balsu vairākumu — un sniedz vienu uzticamu secinājumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken word 'deskundigenantwer'.",
+          "suggestion": "De arbiter weegt elk antwoord van de experts op basis van de kwaliteit van de redenering — niet op basis van een meerderheidsstemming — en levert één betrouwbare conclusie.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +205,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "It reads as every answer of one expert, while several experts answer; 'livrează o concluzie' is a calque.",
+          "suggestion": "Arbitrul cântărește răspunsul fiecărui expert după calitatea raționamentului — nu prin votul majorității — și oferă o singură concluzie de încredere.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Arbiter' is left in English.",
+          "suggestion": "බේරුම්කරු බහුතර ඡන්දයෙන් නොව, තර්කනයේ ගුණාත්මකභාවය අනුව සෑම විශේෂඥ පිළිතුරක්ම කිරා මැන, විශ්වාසනීය එකම නිගමනයක් ලබා දෙයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,7 +265,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Odmjerava' is an ijekavian form; this locale is ekavian ('odmerava').",
+          "suggestion": "Arbitar odmerava svaki odgovor stručnjaka prema kvalitetu argumentacije — ne glasanjem većine — i daje jedinstven pouzdan zaključak.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

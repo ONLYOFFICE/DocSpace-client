@@ -88,7 +88,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The room name must stand before the declined noun, as in the parallel agent invitation.",
+          "suggestion": "<1>{{displayName}}</1>-ը հրավիրում է ձեզ միանալ <1>{{roomName}}</1> սենյակին՝ փաստաթղթերի անվտանգ համագործակցության համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -136,7 +145,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Brazilian 'convida você para participar da', and 'colaboração segura de documentos' is a calque of 'document collaboration'.",
+          "suggestion": "<1>{{displayName}}</1> convida-o(a) a participar na sala <1>{{roomName}}</1> para colaborar em documentos de forma segura.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -178,13 +196,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Документ сарадњу' puts two nouns together as in English, which is ungrammatical in Serbian.",
+          "suggestion": "<1>{{displayName}}</1> вас позива да приступите соби <1>{{roomName}}</1> за безбедну сарадњу на документима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Sigurnu dokument saradnju' copies the English noun stack and is ungrammatical.",
+          "suggestion": "<1>{{displayName}}</1> vas poziva da pristupite sobi <1>{{roomName}}</1> radi bezbedne saradnje na dokumentima.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -214,7 +250,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"bashkëpunim të sigurt të dokumenteve\" says the documents collaborate; collaboration is on documents.",
+          "suggestion": "<1>{{displayName}}</1> ju fton të bashkoheni në dhomën <1>{{roomName}}</1> për bashkëpunim të sigurt në dokumente.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

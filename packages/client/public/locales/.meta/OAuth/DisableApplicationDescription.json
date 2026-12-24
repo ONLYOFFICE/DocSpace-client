@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'all active consents and authorization' should be plural, as in ResetDescription.",
+          "suggestion": "If you disable this application, all active consents and authorizations will be revoked. If necessary, you can enable the disabled application later.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Authorizations are translated as authentication and consents as permissions, unlike the reset description (الموافقات والتفويضات).",
+          "suggestion": "إذا قمت بتعطيل هذا التطبيق، فسيتم إلغاء جميع الموافقات والتفويضات النشطة. إذا لزم الأمر، يمكنك إعادة تفعيل التطبيق المعطل لاحقًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -112,7 +130,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Pieteikums' is a request; the second sentence already says 'lietojumprogramma'.",
+          "suggestion": "Ja atspējosiet šo lietojumprogrammu, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja nepieciešams, atspējoto lietojumprogrammu varat iespējot vēlāk.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +157,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Se desativar esta aplicação, todos os consentimentos ativos e autorizações serão revogados. Se necessário, pode ativar a aplicação desativada mais tarde.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Disable/enable' are 'desativar/ativar' in the interface, as in the toasts of the same action. / The success messages for these actions say 'ativado' and 'desativado'.",
+          "suggestion": "Se você desativar este aplicativo, todos os consentimentos e autorizações ativos serão revogados. Se necessário, você pode ativar o aplicativo desativado mais tarde.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The plural of 'consent' is not a real word, 'later' is misspelled and modifies the wrong verb.",
+          "suggestion": "ඔබ මෙම යෙදුම අක්‍රිය කළහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. අවශ්‍ය නම්, අක්‍රිය කළ යෙදුම ඔබට පසුව නැවත සක්‍රිය කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +226,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The plural of 'пристанак' is 'пристанци', not 'пристанаци', and 'ауторизација' must be plural too.",
+          "suggestion": "Ако онемогућите ову апликацију, сви активни пристанци и ауторизације биће опозвани. По потреби можете касније омогућити онемогућену апликацију.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'pristanaci' is not a word; the plural of 'pristanak' is 'pristanci'.",
+          "suggestion": "Ako onemogućite ovu aplikaciju, svi aktivni pristanci i autorizacije biće opozvani. Po potrebi možete kasnije omogućiti onemogućenu aplikaciju.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -203,6 +275,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal \"e çaktivizon\" is mixed with formal \"mund ta aktivizoni\" in one string.",
+          "suggestion": "Nëse e çaktivizoni këtë aplikacion, të gjitha pëlqimet dhe autorizimet aktive do të revokohen. Nëse është e nevojshme, mund ta aktivizoni aplikacionin e çaktivizuar më vonë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

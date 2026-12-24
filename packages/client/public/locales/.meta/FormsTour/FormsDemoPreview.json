@@ -30,6 +30,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Questo tour usa uno spazio moduli di esempio per mostrare il modulo e dove finiscono le bozze e le copie inviate. L'esempio è separato dai tuoi spazi.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+          "suggestion": "本导览使用一个示例表单空间来展示表单，以及草稿和已提交副本的去向。此示例与您自己的空间相互独立。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form space is 'spațiu de formulare'; 'un spațiu formulare exemplu' is ungrammatical.",
+          "suggestion": "Acest tur folosește un exemplu de spațiu de formulare pentru a arăta formularul și unde ajung ciornele și copiile trimise. Exemplul este separat de spațiile dumneavoastră.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Tour\" is translated as \"viewpoint\". / \"Tour\" is translated as \"viewpoint\".",
+          "suggestion": "ການແນະນຳການນຳໃຊ້ນີ້ໃຊ້ສະເປສແບບຟອມຕົວຢ່າງເພື່ອສະແດງແບບຟອມ ແລະ ບ່ອນທີ່ສະບັບຮ່າງ ແລະ ສຳເນົາທີ່ສົ່ງແລ້ວໄປຢູ່. ຕົວຢ່າງນີ້ແຍກຕ່າງຫາກຈາກສະເປສຂອງທ່ານເອງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

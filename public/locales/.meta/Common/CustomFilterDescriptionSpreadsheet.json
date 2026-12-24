@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Filtrlər tətbiq edilib göstərilir\" says that the filters are shown, not that the file is viewed with filters applied.",
+          "suggestion": "Tətbiq edilmiş filtrlərlə baxış. Digər bütün redaktə seçimləri mövcuddur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Describes an access right but reads 'It is displayed with filters used'; siblings use the noun 'Zobrazení/Prohlížení'.",
+          "suggestion": "Prohlížení s použitými filtry. Všechny ostatní možnosti úprav jsou k dispozici.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "εφαρμοζόμενα means 'being applied / applicable'; already applied filters are εφαρμοσμένα.",
+          "suggestion": "Προβολή με εφαρμοσμένα φίλτρα. Όλες οι άλλες επιλογές επεξεργασίας είναι διαθέσιμες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Suodatukset käytössä näytössä' (filterings in use on the display) is unintelligible; the right is viewing with filters applied.",
+          "suggestion": "Katselu suodattimet käytössä. Kaikki muut muokkausvaihtoehdot ovat käytettävissä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,7 +130,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "An access right description is phrased as a current state ('is being displayed with filters')",
+          "suggestion": "フィルターを適用した状態での閲覧。その他のすべての編集オプションが利用可能です。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +151,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Describes a permission, but says \"is viewing now\".",
+          "suggestion": "ການເບິ່ງດ້ວຍຕົວກອງທີ່ນຳໃຊ້. ຕົວເລືອກການແກ້ໄຂອື່ນໆທັງໝົດແມ່ນມີໃຫ້ໃຊ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +184,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The Brazilian gerund 'Visualizando' differs from the sibling access descriptions, which use the noun 'Visualização'.",
+          "suggestion": "Visualização com filtros aplicados. Todas as outras opções de edição estão disponíveis.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -190,7 +253,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The access right is rendered as an ongoing process (\"is being viewed\") instead of the noun used in sibling descriptions.",
+          "suggestion": "Uygulanan filtrelerle görüntüleme. Diğer tüm düzenleme seçenekleri kullanılabilir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +280,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'使用应用的筛选条件' is ambiguous, as '应用' also means 'app'.",
+          "suggestion": "在已应用筛选条件的情况下查看。其他所有编辑选项均可用。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

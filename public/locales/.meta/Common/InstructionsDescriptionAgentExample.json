@@ -26,7 +26,152 @@
       "approved_at": null
     },
     "ru": {
-      "approved_at": "2026-06-02T14:55:40.201651Z"
+      "approved_at": "2026-06-02T14:55:40.201651Z",
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Keep the text concise' is lost: 'выразительно' means expressively.",
+          "suggestion": "Пример: «Вы — PR-ассистент на основе искусственного интеллекта, который помогает писать и редактировать пресс-релизы. Сохраняйте профессиональный, уверенный и доброжелательный по отношению к СМИ тон. Четко выделяйте ключевые сообщения, избегайте жаргонизмов и пишите кратко и увлекательно».",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ]
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word 'selbstbewussten' is cut off to 'selbstbewus'.",
+          "suggestion": "Beispiel: „Sie sind ein KI-PR-Assistent, der beim Schreiben und Bearbeiten von Pressemitteilungen hilft. Behalten Sie einen professionellen, selbstbewussten und medienfreundlichen Ton bei. Heben Sie Kernbotschaften klar hervor, vermeiden Sie Fachjargon und halten Sie den Text prägnant und ansprechend.“",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is \"AI\", not \"yapay zeka\". / AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+          "suggestion": "Örnek: \"Basın bültenleri yazıp düzenlemeye yardımcı olan bir AI PR asistanısınız. Profesyonel, kendinden emin ve medyaya uygun bir ton koruyun. Ana mesajları açıkça vurgulayın, jargon kullanmaktan kaçının ve metni öz ve ilgi çekici tutun.\"",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is the European spelling; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Exemplo: “É um assistente de RP de IA que ajuda a escrever e editar comunicados de imprensa. Mantenha um tom profissional, confiante e adequado à comunicação social. Destaque as mensagens-chave de forma clara, evite jargões e mantenha o texto conciso e envolvente.”",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The verb 'تساعد' does not agree with 'مساعد ... يعمل'; it must be 'يساعد'.",
+          "suggestion": "مثال: \"أنت مساعد علاقات عامة يعمل بالذكاء الاصطناعي ويساعد في كتابة البيانات الصحفية وتحريرها. حافظ على نبرة مهنية، وواثقة، ومناسبة لوسائل الإعلام. أبرز الرسائل الرئيسية بوضوح، وتجنب المصطلحات المعقدة، واجعل النص موجزًا وجذابًا.\"",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The example mixes the formal plural (Είστε) with the informal singular (Διατήρησε, απέφυγε).",
+          "suggestion": "Παράδειγμα: \"Είσαι βοηθός δημοσίων σχέσεων με τεχνητή νοημοσύνη που βοηθά στη σύνταξη και επεξεργασία δελτίων τύπου. Διατήρησε έναν επαγγελματικό, σίγουρο και φιλικό προς τα μέσα ενημέρωσης τόνο. Επισήμανε τα βασικά μηνύματα με σαφήνεια, απόφυγε την ορολογία και κράτησε το κείμενο συνοπτικό και ελκυστικό.\"",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Samozloben\" is a garbled word (close to \"malicious\") instead of \"samozavesten\" (confident).",
+          "suggestion": "Primer: \"Ste AI pomočnik za odnose z javnostmi, ki pomaga pri pisanju in urejanju sporočil za javnost. Ohranjajte profesionalen, samozavesten in medijem prijazen ton. Jasno izpostavite ključna sporočila, izogibajte se žargonu ter poskrbite, da bo besedilo jedrnato in privlačno.\"",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Skaidri izcelt' is an infinitive among imperatives, and 'saīsinātu' means abridged, not concise.",
+          "suggestion": "Piemērs: \"Jūs esat MI PR asistents, kas palīdz rakstīt un rediģēt preses paziņojumus. Saglabājiet profesionālu, pārliecinātu un plašsaziņas līdzekļiem draudzīgu toni. Skaidri izceliet galvenos vēstījumus, izvairieties no žargona un rakstiet kodolīgi un saistoši.\"",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "\"concise\" became \"clear\", and \"asistent IA PR\" keeps English word order.",
+          "suggestion": "Shembull: “Ju jeni një asistent IA për marrëdhënie me publikun që ndihmon në shkrimin dhe redaktimin e komunikatave për media. Mbani një ton profesional, të sigurt dhe miqësor për mediat. Nxirrni qartë në pah mesazhet kryesore, shmangni zhargonin dhe mbajeni tekstin të përmbledhur dhe tërheqës.”",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Avoid jargon' became 'avoid vocabulary', 'confident' became 'trustworthy', and 'ආකර්ශනීය' is misspelled.",
+          "suggestion": "උදාහරණය: \"ඔබ මාධ්‍ය නිවේදන ලිවීමට සහ සංස්කරණය කිරීමට උපකාරී වන AI PR සහායකයෙකි. වෘත්තීය, ආත්මවිශ්වාසයෙන් යුත් සහ මාධ්‍ය-හිතකාමී ස්වරයක් පවත්වා ගන්න. ප්‍රධාන පණිවිඩ පැහැදිලිව ඉස්මතු කරන්න, දුරවබෝධ පාරිභාෂික වචනවලින් වළකින්න, සහ පෙළ සංක්ෂිප්ත හා ආකර්ෂණීය ලෙස තබා ගන්න.\"",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -27,6 +27,261 @@
     },
     "ru": {
       "approved_at": "2026-05-15T15:04:54.629887Z"
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The app is called 'Authentifizierungs-App' in the next steps and in the settings.",
+          "suggestion": "Scannen Sie den bereitgestellten QR-Code mit Ihrer Authentifizierungs-App. Alternativ können Sie den angegebenen geheimen Schlüssel manuell in Ihre App eingeben: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "critical",
+          "description": "The beginning 'Scan the ... code' is lost, so the first sentence has no verb and the instruction is unclear.",
+          "suggestion": "Escaneie o código QR fornecido usando seu aplicativo autenticador. Como alternativa, insira manualmente a chave secreta fornecida no seu aplicativo: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says to enter the key 'from your app' instead of 'into your app'; also 'In' without its diacritic and 'dvs' without its period.",
+          "suggestion": "Scanați codul QR cu ajutorul aplicației de autentificare. În mod alternativ, introduceți manual cheia secretă furnizată în aplicația dvs.: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'մանուալ' is a colloquial loanword; written Armenian uses 'ձեռքով', as elsewhere in the interface.",
+          "suggestion": "Սքանավորեք տրամադրված QR կոդը ձեր նույնականացման հավելվածով։ Կամ ձեռքով մուտքագրեք տրամադրված գաղտնի բանալին ձեր հավելվածում՝ <1>{{ secretKey }}</1>։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Обезбеђени' reads as 'secured' instead of 'provided', and the text uses informal imperatives.",
+          "suggestion": "Скенирајте приказани QR код помоћу своје апликације за аутентификацију. Можете и ручно да унесете дати тајни кључ у апликацију: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address in an interface that addresses the user formally, and 'obezbeđeni' is a calque of 'provided'.",
+          "suggestion": "Skenirajte prikazani QR kod pomoću svoje aplikacije za autentifikaciju. Alternativno, ručno unesite dati tajni ključ u aplikaciju: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Secret key' is 'sekretny klucz' in the settled terms, not 'klucz tajny'.",
+          "suggestion": "Zeskanuj podany kod QR za pomocą aplikacji uwierzytelniającej. Alternatywnie ręcznie wprowadź podany sekretny klucz do aplikacji: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The authenticator app is called 'provider app'.",
+          "suggestion": "Kimlik doğrulama uygulamanızla verilen QR kodunu tarayın. Alternatif olarak, verilen gizli anahtarı uygulamanıza manuel olarak girin: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Digitalize o código QR fornecido usando a sua aplicação de autenticação. Alternativamente, insira manualmente a chave secreta fornecida na sua aplicação: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Alternatief, voer ... in' is a word-for-word calque of 'Alternatively' and is not Dutch.",
+          "suggestion": "Scan de verstrekte QR-code met uw authenticator-app. U kunt ook de gegeven geheime sleutel handmatig in uw app invoeren: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Secret key' is 시크릿 키 in this language, not 비밀 키. / Secret key is '시크릿 키' in most of the interface, not '비밀 키'.",
+          "suggestion": "제공된 QR 코드를 인증 앱으로 스캔하세요. 또는, 주어진 시크릿 키를 수동으로 앱에 입력하세요: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "امسح رمز الاستجابة السريعة (QR) المقدم باستخدام تطبيق المصادقة الخاص بك. بدلاً من ذلك، أدخل المفتاح السري يدويًا في تطبيقك: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "'Alternatívne,' with a comma is an English construction.",
+          "suggestion": "Naskenujte poskytnutý QR kód pomocou svojej autentifikačnej aplikácie. Prípadne zadajte do aplikácie ručne tento tajný kľúč: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Priložen QR kodo' does not agree in gender and case, and the reflexive 'svojo' is needed.",
+          "suggestion": "Skenirajte priloženo QR kodo s svojo aplikacijo za preverjanje pristnosti. Lahko pa v aplikacijo ročno vnesete ta skrivni ključ: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The authenticator app is 'todennussovellus' elsewhere, not 'tunnistussovellus'.",
+          "suggestion": "Skannaa annettu QR-koodi todennussovelluksellasi. Vaihtoehtoisesti voit syöttää annetun salaisen avaimen manuaalisesti sovellukseesi: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Authenticator app\" is \"doğrulama tətbiqi\" elsewhere, and a QR code is scanned, not read aloud.",
+          "suggestion": "Təqdim olunan QR kodunu autentifikasiya tətbiqinizlə skan edin. Alternativ olaraq, verilmiş gizli açarı tətbiqinizə əl ilə daxil edin: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A secret key is named with the word for passphrase or with ກະແຈ; the settled term is ຄີລັບ",
+          "suggestion": "ສະແກນລະຫັດ QR ທີ່ສະໜອງໃຫ້ໂດຍໃຊ້ແອັບ authenticator ຂອງທ່ານ. ອີກທາງເລືອກ, ປ້ອນຄີລັບທີ່ໃຫ້ໄວ້ໃນແອັບຯຂອງທ່ານດ້ວຍຕົນເອງ: <1>{{ secretKey }}</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Οι φακέλες' is not a Greek word form (φάκελοι), and size is μέγεθος, not χωρητικότητα.",
+          "suggestion": "Οι φάκελοι είναι πολύ μεγάλοι. Το μέγιστο μέγεθος είναι {{maxSize}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -106,13 +115,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ໂຟນເດີມີຂະໜາດໃຫຍ່ເກີນໄປ. ຂະໜາດສູງສຸດແມ່ນ {{maxSize}}.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Pasta katloši' is meaningless; folders are 'mapes'.",
+          "suggestion": "Mapes ir pārāk lielas. Maksimālais lielums ir {{maxSize}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +157,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'estão muito grandes' uses the wrong verb for size; the singular string says 'é'.",
+          "suggestion": "As pastas são muito grandes. O tamanho máximo é {{maxSize}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Size is expressed with 'ser', as in the singular string 'A pasta é muito grande'.",
+          "suggestion": "As pastas são muito grandes. O tamanho máximo é {{maxSize}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,19 +199,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The plural of folder is written 'ෆෝල්ඩර්' instead of 'ෆෝල්ඩර'.",
+          "suggestion": "ෆෝල්ඩර ඉතා විශාලයි. උපරිම ප්‍රමාණය {{maxSize}} වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Složky' is Czech and the settled term is 'priečinok'.",
+          "suggestion": "Priečinky sú príliš veľké. Maximálna veľkosť je {{maxSize}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Folders are called \"zbirke\" (collections), which here names knowledge bases; the term is \"mapa\". / Folders are called 'zbirke' (collections) instead of 'mape'.",
+          "suggestion": "Mape so prevelike. Največja velikost je {{maxSize}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -184,7 +256,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject is in the accusative ('Foldere') instead of the nominative.",
+          "suggestion": "Folderi su preveliki. Maksimalna veličina je {{maxSize}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

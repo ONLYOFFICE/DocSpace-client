@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is 'линк', not 'веза'.",
+          "suggestion": "Да би сачувао радни простор и његове податке, власник радног простора може да га деблокира помоћу линка из наше е-поруке или да пре датума брисања контактира подршку.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Link is link, not veza.",
+          "suggestion": "Da bi sačuvao radni prostor i njegove podatke, vlasnik radnog prostora može da ga deblokira pomoću linka iz našeg email-a ili da pre datuma brisanja kontaktira podršku.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word.",
+          "suggestion": "Para o manter juntamente com os seus dados, o proprietário do espaço de trabalho pode desbloqueá-lo através do link do nosso e-mail ou contactar o apoio antes da data de eliminação.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled word for a link is \"линк\", not \"връзка\".",
+          "suggestion": "За да запази работното пространство и данните в него, собственикът на работното пространство може да го отблокира чрез линка от нашия имейл или да се свърже с поддръжката преди датата на изтриване.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

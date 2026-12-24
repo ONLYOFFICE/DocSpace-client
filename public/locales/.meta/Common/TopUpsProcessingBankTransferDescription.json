@@ -17,6 +17,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Les virements bancaires peuvent prendre plusieurs jours ouvrés. Les crédits seront ajoutés à votre portefeuille une fois les paiements effectués. Attendez qu'ils soient effectués ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface.",
+          "suggestion": "Banküberweisungen können mehrere Werktage dauern. Das Guthaben wird Ihrem Wallet gutgeschrieben, sobald die Zahlungen abgeschlossen sind. Warten Sie die Zahlungen ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up is 'doplnit' in the interface, here 'dobít'.",
+          "suggestion": "Bankovní převody mohou trvat několik pracovních dnů. Kredity budou přidány do vaší peněženky po dokončení plateb. Vyčkejte na ně, nebo peněženku doplňte znovu, jen pokud potřebujete více kreditů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up is 'recarregar' in the interface; 'carregue' without an object reads as 'upload'.",
+          "suggestion": "As transferências bancárias podem demorar vários dias úteis. Os créditos serão adicionados à sua carteira assim que os pagamentos forem concluídos. Aguarde a conclusão ou faça uma nova recarga apenas se precisar de mais créditos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Bank köçürmələri bir neçə iş günü çəkə bilər. Ödənişlər tamamlandıqdan sonra kreditlər cüzdanınıza əlavə olunacaq. Onların tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, cüzdanı yenidən doldurun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

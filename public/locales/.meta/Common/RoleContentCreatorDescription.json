@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Superfluous comma before \"or\" splits a two-part predicate.",
+          "suggestion": "Content creators can create and edit files in the room, but can't manage users or access settings.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is named 'Inhaltsersteller', not 'Content-Ersteller'.",
+          "suggestion": "Inhaltsersteller können Dateien im Raum erstellen und bearbeiten, jedoch keine Benutzer verwalten oder auf Einstellungen zugreifen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "콘텐츠 작성자는 방에서 파일을 만들고 편집할 수 있지만, 사용자를 관리하거나 설정에 액세스할 수는 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ຜູ້ສ້າງເນື້ອຫາສາມາດສ້າງ ແລະ ແກ້ໄຂໄຟລ໌ໃນຫ້ອງໄດ້, ແຕ່ບໍ່ສາມາດຈັດການຜູ້ໃຊ້ ຫຼື ເຂົ້າເຖິງການຕັ້ງຄ່າໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is 'kamer', not 'ruimte', and the role is one word: 'contentmaker'.",
+          "suggestion": "Contentmakers kunnen bestanden in de kamer aanmaken en bewerken, maar kunnen geen gebruikers beheren of instellingen openen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"definições\" instead of \"configurações\", \"gerir\" instead of \"gerenciar\", \"aceder\" instead of \"acessar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Os criadores de conteúdo podem criar e editar ficheiros na sala, mas não podem gerir utilizadores ou aceder às definições.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject needs the definite article: 'Creatorii', as in the agent role description.",
+          "suggestion": "Creatorii de conținut pot crea și edita fișiere în sală, dar nu pot gestiona utilizatorii sau accesa setările.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Content creators are called 'publishers', which does not match the role name.",
+          "suggestion": "අන්තර්ගත නිර්මාණකරුවන්ට කාමරයේ ගොනු සෑදීමට සහ සංස්කරණය කිරීමට හැකි නමුත් පරිශීලකයින් කළමනාකරණය කිරීමට හෝ සැකසුම් වෙත ප්‍රවේශ වීමට නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +244,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба' and file is 'датотека' in the rest of the interface.",
+          "suggestion": "Креатори садржаја могу креирати и уређивати датотеке у соби, али не могу управљати корисницима нити приступити подешавањима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl; room is soba, not prostorija.",
+          "suggestion": "Kreatori sadržaja mogu kreirati i uređivati datoteke u sobi, ali ne mogu upravljati korisnicima niti pristupiti podešavanjima.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +286,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Người tạo nội dung có thể tạo và chỉnh sửa các tệp trong phòng, nhưng không thể quản lý người dùng hoặc truy cập cài đặt.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -208,7 +307,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Access is \"akses\" and edit is \"redaktoj\" in the sibling role descriptions.",
+          "suggestion": "Krijuesit e përmbajtjes mund të krijojnë dhe redaktojnë skedarë në dhomë, por nuk mund të menaxhojnë përdoruesit ose të kenë akses te cilësimet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

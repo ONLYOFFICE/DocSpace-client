@@ -33,6 +33,111 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dominant term is 'chave de API'.",
+          "suggestion": "A chave de API é exibida apenas uma vez ao salvar e, em seguida, é ocultada por motivos de segurança.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"guardar\" instead of \"salvar\"; this string uses the other word.",
+          "suggestion": "A chave da API é exibida apenas uma vez ao guardar e, em seguida, é ocultada por motivos de segurança.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'API key' is left in English; the term is 'khóa API' in all other strings.",
+          "suggestion": "Khóa API chỉ hiển thị một lần khi lưu và sau đó sẽ bị ẩn để đảm bảo an toàn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'За целите на сигурността' is a calque, and the key is called 'API ключ' in the interface.",
+          "suggestion": "API ключът се показва само веднъж при запазване и след това се скрива от съображения за сигурност.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Misspelled 'Kluč'.",
+          "suggestion": "Ključ API se prikaže samo enkrat ob shranjevanju in je nato skrit iz varnostnih razlogov.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Gizlədir\" is active (\"it hides\") where the passive is needed, and saving is \"yadda saxlamaq\", not \"qeyd etmək\".",
+          "suggestion": "API açarı yalnız bir dəfə, yadda saxlanarkən göstərilir və sonra təhlükəsizlik məqsədilə gizlədilir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An API key has another word here; the settled term, used on the API keys page, is ຄີ API",
+          "suggestion": "ຄີ API ຈະສະແດງພຽງຄັ້ງດຽວຫຼັງຈາກບັນທຶກແລ້ວ ແລະ ຫຼັງຈາກນັ້ນຈະຖືກເຊື່ອງໄວ້ເພື່ອຈຸດປະສົງດ້ານຄວາມປອດໄພ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

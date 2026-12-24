@@ -118,7 +118,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is mostly spelled 「エディタ」",
+          "suggestion": "暗号化ルームを作成できません: このワークスペースに接続されているエディタは暗号化されたファイルを扱えません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -214,7 +223,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+          "suggestion": "Şifreli odalar oluşturulamaz: bu çalışma alanına bağlı düzenleyiciler şifrelenmiş dosyalarla çalışamaz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -226,13 +244,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' and an editor is 'trình chỉnh sửa' in the interface.",
+          "suggestion": "Không thể tạo phòng mã hoá: các trình chỉnh sửa kết nối với không gian làm việc này không thể làm việc với tệp được mã hoá.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The workspace is 工作区 by the settled term, here 工作空间. / Workspace is '工作区' everywhere else, not '工作空间'.",
+          "suggestion": "无法创建加密房间：连接到此工作区的编辑器无法处理加密文件。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

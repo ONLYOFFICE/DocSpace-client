@@ -22,7 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is capitalized here, while most messages write 'your wallet balance'.",
+          "suggestion": "SEPA transfer sent. Funds can take several business days to arrive. Your wallet balance will update automatically after the funds arrive. You can still top up again, including by card.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Kartla dahil olmak üzere' is ungrammatical, and 'still' is lost.",
+          "suggestion": "SEPA havalesi gönderildi. Paranın hesaba geçmesi birkaç iş günü sürebilir. Para hesaba geçtikten sonra cüzdan bakiyeniz otomatik olarak güncellenir. Bu sırada, kartla ödeme dahil olmak üzere yeniden para yükleyebilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Можете да попълните отново' has no object and reads as filling something in again; 'still' is lost as well.",
+          "suggestion": "SEPA преводът е изпратен. Постъпването на средствата може да отнеме няколко работни дни. Балансът на портфейла ви ще се актуализира автоматично след постъпването им. Все още можете да попълните портфейла отново, включително с карта.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "SEPA köçürməsi göndərildi. Vəsaitin daxil olması bir neçə iş günü çəkə bilər. Vəsait daxil olduqdan sonra cüzdanınızın balansı avtomatik yenilənəcək. Siz yenidən, o cümlədən kartla, balansı artıra bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

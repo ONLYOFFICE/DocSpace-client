@@ -52,25 +52,61 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrading a plan is 'надстройвам' in the rest of the interface, not 'надграждам'.",
+          "suggestion": "Надвишена е квотата за съхранение. Освободете място или надстройте плана си и опитайте отново.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Kvóta úložiště překročena. Uvolněte místo nebo upgradujte svůj tarif a poté to zkuste znovu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The storage quota is exceeded, not the storage space itself.",
+          "suggestion": "Speicherkontingent überschritten. Geben Sie Speicherplatz frei oder upgraden Sie Ihren Plan, und versuchen Sie es dann erneut.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Υπερβλήθηκε is a wrong passive form for 'was exceeded', and quota is ποσόστωση.",
+          "suggestion": "Υπέρβαση της ποσόστωσης αποθηκευτικού χώρου. Ελευθερώστε χώρο ή αναβαθμίστε το πρόγραμμά σας και δοκιμάστε ξανά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,25 +118,61 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+          "suggestion": "Tallennustilan kiintiö ylitetty. Vapauta tilaa tai päivitä tilauksesi ja yritä uudelleen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrade your plan is rendered as améliorer l'abonnement instead of the settled wording.",
+          "suggestion": "Quota de stockage dépassé. Libérez de l'espace ou mettez à niveau votre plan, puis réessayez.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Կրկնակի փորձեք' means 'try doubly'; 'again' is 'կրկին'. / 'quota' is the settled 'քվոտա'; this string says 'limit'.",
+          "suggestion": "Պահեստի քվոտան գերազանցվել է: Ազատեք տարածք կամ արդիականացրեք ձեր պլանը, ապա կրկին փորձեք:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Infinitive instructions instead of the 'tu' imperative used across the interface.",
+          "suggestion": "Quota di archiviazione superata. Libera spazio o aggiorna il piano, quindi riprova.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,7 +184,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plan is '요금제' and the storage quota is '스토리지 할당량' elsewhere.",
+          "suggestion": "스토리지 할당량을 초과했습니다. 공간을 확보하거나 요금제를 업그레이드한 후 다시 시도하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -130,7 +211,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plan is 'tariefplan' in the other upgrade texts; 'abonnement' is subscription.",
+          "suggestion": "Opslagquotum overschreden. Maak ruimte vrij of upgrade uw tariefplan en probeer het opnieuw.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +232,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"cota\" instead of \"quota\"; this string uses the other word.",
+          "suggestion": "Cota de armazenamento excedida. Liberte espaço ou atualize o seu plano e tente novamente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +265,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The verb in 'free up space' is not a Sinhala word, and plan is not the settled term.",
+          "suggestion": "ගබඩා කෝටාව ඉක්මවා ඇත. ඉඩ නිදහස් කරන්න හෝ ඔබගේ සැලසුම උත්ශ්‍රේණි කර නැවත උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -208,13 +316,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upgrading a plan is \"підвищити план\"; \"оновити\" means update and is used for \"plan updated\".",
+          "suggestion": "Перевищено квоту сховища. Звільніть місце або підвищте план, а потім повторіть спробу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+          "suggestion": "Đã vượt quá hạn mức lưu trữ. Hãy giải phóng dung lượng hoặc nâng cấp gói, rồi thử lại.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

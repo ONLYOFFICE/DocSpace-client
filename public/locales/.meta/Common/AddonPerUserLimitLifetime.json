@@ -16,6 +16,381 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'De por vida' is a calque for a spending limit that never resets, and the limit settings call this period 'en total'.",
+          "suggestion": "Límite por usuario: {{amount}} en total. El gasto por usuario está en <1>Contactos</1>.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Limite à vie\" is a calque of lifetime, while the limit options themselves say \"au total\".",
+          "suggestion": "Limite par utilisateur : {{amount}} au total. Les dépenses par utilisateur sont disponibles dans <1>Contacts</1>.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Lebenslanges Limit' is a calque for a limit that never resets; the limit options say 'insgesamt'.",
+          "suggestion": "Limit pro Benutzer: {{amount}} insgesamt. Die Ausgaben pro Benutzer finden Sie unter <1>Kontakte</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'a vita' means for a person's lifetime; the limit selector calls this period 'in totale'.",
+          "suggestion": "Limite totale per utente: {{amount}}. La spesa per utente è in <1>Contatti</1>.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same limit period is 'no total' in the limit selector; 'vitalício' does not fit a spending limit.",
+          "suggestion": "Limite por usuário: {{amount}} no total. Os gastos por usuário estão em <1>Contatos</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The lifetime limit period is '总计' in the limit settings; '永久限额' reads as a limit that cannot be changed.",
+          "suggestion": "每用户限额：总计 {{amount}}。每位用户的支出可在<1>联系人</1>中查看。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'pe viață' means for a person's whole life; the other AI limit strings say 'în total'.",
+          "suggestion": "Limită totală per utilizator: {{amount}}. Cheltuielile per utilizator sunt în <1>Contacte</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The lifetime period of an AI limit is 「全期間」 in the limit dialog and lists, not 「無期限」",
+          "suggestion": "ユーザーごとの全期間の上限：{{amount}}。ユーザーごとの支出は<1>連絡先</1>で確認できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Անժամկետ սահմանաչափ մեկ օգտատիրոջ համար՝ {{amount}}։ Ծախսերն ըստ օգտատերերի <1>Կոնտակտներ</1> բաժնում են։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Доживотни' means 'for a person's whole life'; the same limit is called 'за све време' elsewhere.",
+          "suggestion": "Лимит по кориснику за све време: {{amount}}. Потрошња по кориснику је у одељку <1>Контакти</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Doživotni means for a person's whole life; the same limit period is called \"za sve vreme\" elsewhere.",
+          "suggestion": "Limit po korisniku za sve vreme: {{amount}}. Potrošnja po korisniku je u odeljku <1>Kontakti</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Dożywotni' means for a person's whole life; the limit is a total that never resets, called 'łącznie' in the limit options.",
+          "suggestion": "Łączny limit na użytkownika: {{amount}}. Wydatki poszczególnych użytkowników znajdziesz w sekcji <1>Kontakty</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Doživotní' means for a person's whole life; the period of the limit is called 'celkem' elsewhere.",
+          "suggestion": "Celkový limit na uživatele: {{amount}}. Útrata jednotlivých uživatelů je v sekci <1>Kontakty</1>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Ömür boyu' refers to a person's whole life; the same limit period is called 'toplam' in the limit settings.",
+          "suggestion": "Kullanıcı başına toplam limit: {{amount}}. Kullanıcı başına harcamalar <1>Kişiler</1> bölümündedir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The section is misspelled \"Contatos\" for European Portuguese, and \"vitalício\" differs from \"no total\" used for this limit period elsewhere. / The settled European Portuguese interface term is \"contacto\" instead of \"contato\"; this string uses the other word.",
+          "suggestion": "Limite por utilizador: {{amount}} no total. Os gastos por utilizador estão em <1>Contactos</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Levenslang' means lifelong; the same limit is shown as 'in totaal' in the AI limit settings.",
+          "suggestion": "Totale limiet per gebruiker: {{amount}}. Uitgaven per gebruiker staan in <1>Contacten</1>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The lifetime limit period is called '전체 기간' in the limit settings, not '평생'.",
+          "suggestion": "사용자당 전체 기간 한도: {{amount}}. 사용자별 지출은 <1>연락처</1>에서 확인할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Доживотен' means for a person's lifetime; the limit period itself is called 'за цялото време' in the AI limit settings.",
+          "suggestion": "Лимит на потребител: {{amount}} за цялото време. Разходите на всеки потребител са в <1>Контакти</1>.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Doživotný' means for the rest of one's life (as of a sentence); the limit is a total one that never resets.",
+          "suggestion": "Celkový limit na používateľa: {{amount}}. Výdavky jednotlivých používateľov nájdete v sekcii <1>Kontakty</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'εφ' όρου ζωής' means for a person's whole life; the limit options say 'συνολικά' for lifetime.",
+          "suggestion": "Συνολικό όριο ανά χρήστη: {{amount}}. Οι δαπάνες ανά χρήστη βρίσκονται στις <1>Επαφές</1>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Elinikäinen' means lasting for a person's life; the limit covers the user's total spending.",
+          "suggestion": "Käyttäjäkohtainen kokonaisraja: {{amount}}. Käyttäjäkohtaiset kulut löytyvät kohdasta <1>Yhteystiedot</1>.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Ömürlük\" means for life; the same limit period is \"bütün müddət üçün\" in the limit settings.",
+          "suggestion": "İstifadəçi başına bütün müddət üçün limit: {{amount}}. Hər istifadəçinin xərcləri <1>Əlaqələr</1> bölməsindədir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Mūža limits' is a calque about a person's life; the limit option itself is labelled 'kopā'.",
+          "suggestion": "Kopējais limits vienam lietotājam visam laikam: {{amount}}. Izdevumi pa lietotājiem ir sadaļā <1>Kontakti</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "\"Kufiri përgjithmonë\" (limit forever) is a broken word-for-word calque; lifetime is \"gjithsej\" elsewhere.",
+          "suggestion": "Kufiri gjithsej për përdorues: {{amount}}. Shpenzimet për përdorues janë te <1>Kontaktet</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Lifetime\" of a limit is ຕະຫຼອດຊີບ (for a person's whole life) here; the limit option itself is called ຕະຫຼອດເວລາ",
+          "suggestion": "ຂີດຈຳກັດຕະຫຼອດເວລາຕໍ່ຜູ້ໃຊ້: {{amount}}. ການໃຊ້ຈ່າຍຂອງແຕ່ລະຜູ້ໃຊ້ຢູ່ໃນ <1>ລາຍຊື່ຜູ້ຕິດຕໍ່</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

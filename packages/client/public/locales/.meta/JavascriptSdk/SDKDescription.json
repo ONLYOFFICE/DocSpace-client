@@ -22,13 +22,217 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'the whole workspace or its part' is not idiomatic, 'it' disagrees with 'parameters', and the article before 'SDK' is missing.",
+          "suggestion": "Embed SDK allows you to embed the whole workspace or a part of it into your web interface. Select a ready-to-use mode with predefined parameters or the custom one to configure them manually. To learn more about the SDK, refer to the ",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The link that follows reads 'la biblioteca de API', which gives 'consulte el la biblioteca'; the tool is also called 'SDK de incrustación' in the settings.",
+          "suggestion": "El SDK de incrustación le permite incrustar todo el espacio de trabajo o parte de él en su interfaz web. Seleccione un modo listo para usar con parámetros predefinidos o el personalizado para configurarlos manualmente. Para obtener más información sobre el SDK, consulte ",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'verweisen Sie auf die' tells the user to point others to the library instead of consulting it, and 'es' does not agree with the parameters.",
+          "suggestion": "Das Embed SDK ermöglicht es Ihnen, den gesamten Arbeitsbereich oder einen Teil davon in Ihre Web-Oberfläche einzubetten. Wählen Sie einen fertigen Modus mit vordefinierten Parametern oder den benutzerdefinierten, um sie manuell zu konfigurieren. Weitere Informationen zum SDK finden Sie in der ",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Uses 'voi' and then an infinitive while the page uses 'tu', and 'fare riferimento a' does not join with the link 'libreria dell'API' that follows.",
+          "suggestion": "L'SDK di incorporamento consente di incorporare l'intero spazio di lavoro o una sua parte nella tua interfaccia web. Seleziona una modalità pronta all'uso con parametri predefiniti o quella personalizzata per configurarli manualmente. Per saperne di più sull'SDK, consulta la ",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The text is followed by the link 'biblioteca de APIs' (feminine), so 'consulte o' is wrong; 'configurá-lo' does not agree with 'parâmetros', and 'pré-definidos' is spelled 'predefinidos'.",
+          "suggestion": "O SDK de Incorporação permite que você incorpore todo o espaço de trabalho ou parte dele em sua interface web. Selecione modos prontos para uso com parâmetros predefinidos ou um modo personalizado para configurá-los manualmente. Para saber mais sobre o SDK, consulte a ",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Обратите се за' before the link means 'apply for'; the reader must be referred to the linked page.",
+          "suggestion": "Embed SDK вам омогућава да уградите цео радни простор или његов део у ваш веб интерфејс. Одаберите готове режиме са предефинисаним параметрима или прилагођени режим како бисте га ручно конфигурисали. Да бисте сазнали више о SDK-у, погледајте ",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'predodređenim' means predestined, not predefined, and 'SDK' needs a case ending after 'o'.",
+          "suggestion": "Embed SDK vam omogućava da ugradite ceo radni prostor ili njegov deo u svoj veb interfejs. Izaberite gotove režime sa unapred definisanim parametrima ili prilagođeni režim za ručnu konfiguraciju. Da biste saznali više o SDK-u, pogledajte ",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'hotově použitelné režimy' is a calque that is not Czech.",
+          "suggestion": "Embed SDK vám umožňuje vložit celý pracovní prostor nebo jeho část do vašeho webového rozhraní. Vyberte režim připravený k použití s předdefinovanými parametry nebo vlastní režim pro ruční konfiguraci. Pro více informací o SDK se podívejte na ",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The text continues with the link 'biblioteca API', which is feminine, so 'consulte o' is a gender error; 'configurá-lo' also refers to nothing clear.",
+          "suggestion": "O SDK de Incorporação permite incorporar todo o espaço de trabalho ou parte dele na sua interface web. Selecione modos prontos a usar com parâmetros predefinidos ou um modo personalizado para os configurar manualmente. Para saber mais sobre o SDK, consulte a ",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Embed is 'insluiten' in this section, not 'inbedden', and 'deze' does not make clear that the parameters are configured.",
+          "suggestion": "Met de Embed SDK kunt u de gehele werkruimte of een deel ervan in uw webinterface insluiten. Selecteer een kant-en-klare modus met vooraf gedefinieerde parameters of de aangepaste modus om de parameters handmatig te configureren. Voor meer informatie over de SDK verwijzen wij u naar de ",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The masculine προκαθορισμένους does not agree with the feminine παραμέτρους.",
+          "suggestion": "Το Embed SDK σας επιτρέπει να ενσωματώσετε ολόκληρο τον χώρο εργασίας ή μέρος του στη διαδικτυακή διεπαφή σας. Επιλέξτε έτοιμες για χρήση λειτουργίες με προκαθορισμένες παραμέτρους ή την προσαρμοσμένη για να τις ρυθμίσετε χειροκίνητα. Για να μάθετε περισσότερα για το SDK, ανατρέξτε στο ",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'viittaa seuraavaan' is a calque of 'refer to' and means 'make a reference to'.",
+          "suggestion": "Embed SDK mahdollistaa koko työtilan tai sen osan upottamisen verkkoliittymääsi. Valitse käyttövalmis tila esimääritetyillä parametreilla tai mukautettu tila, jos haluat määrittää parametrit manuaalisesti. Lisätietoja SDK:sta: ",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Manual configuration is attached to the ready-made modes, and \"özəl bir mod\" is Turkish; \"mode\" is \"rejim\".",
+          "suggestion": "Embed SDK iş sahəsini tamamilə və ya onun bir hissəsini veb interfeysinizə yerləşdirməyə imkan verir. Əvvəlcədən təyin edilmiş parametrləri olan hazır rejimlərdən birini və ya əl ilə konfiqurasiya etmək üçün fərdi rejimi seçin. SDK haqqında ətraflı məlumat üçün baxın: ",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Modes are called \"modele\", the term for templates, and \"model personal\" means a private one. / Modes are called \"modele\", the term for templates, and \"model personal\" means a private one.",
+          "suggestion": "Embed SDK ju lejon të ngulitni të gjithë hapësirën e punës ose një pjesë të saj në ndërfaqen tuaj të internetit. Zgjidhni një mënyrë të gatshme me parametra të paracaktuar ose mënyrën e personalizuar për t'i konfiguruar manualisht. Për të mësuar më shumë rreth SDK-së, referojuni ",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

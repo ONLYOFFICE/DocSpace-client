@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+          "suggestion": "Xidmət provayderi sertifikatları xidmət provayderindən gələn sorğuları və cavabları imzalamaq və şifrələmək üçün istifadə olunur",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for encryption is 'կոդավորում'; this string says 'գաղտնագրել'.",
+          "suggestion": "Ծառայությունների մատակարարի վկայականներն օգտագործվում են Ծառայությունների մատակարարից ստացված հարցումներն ու պատասխանները ստորագրելու և կոդավորելու համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -142,7 +160,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Certificatele furnizorului de servicii utilizate pentru a semna și a cripta solicitările și răspunsurile din partea furnizorului de servicii",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,13 +205,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is 'шифровање', not 'енкрипција'.",
+          "suggestion": "Сертификати пружаоца услуга који се користе за потписивање и шифровање захтева и одговора од пружаоца услуга",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is šifrovanje elsewhere.",
+          "suggestion": "Sertifikati pružaoca usluga koji se koriste za potpisivanje i šifrovanje zahteva i odgovora od pružaoca usluga",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

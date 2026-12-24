@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The object is called a 'form space' and the roles 'Form admins' and 'Form managers' in the rest of the interface, not 'forms room', 'Form Admins' and 'Form Managers'.",
+          "suggestion": "Manage who can access this form space. Add Form admins and Form managers to control permissions.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,91 +43,226 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The object is called \"form sahəsi\" and the roles \"Forma administratorları\" and \"Forma menecerləri\" elsewhere, not \"formlar otağı\" and \"Form ...\". / \"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Bu form sahəsinə kimin giriş edə biləcəyini idarə edin. İcazələri idarə etmək üçün Forma administratorları və Forma menecerləri əlavə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'формуляр' in the interface, not 'форма'.",
+          "suggestion": "Управлявайте кой може да има достъп до тази стая за формуляри. Добавете Администратори на формуляри и Мениджъри на формуляри, за да контролирате разрешенията.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The forms room is called a 'section', and Form managers are 'Správci formulářů' in the interface.",
+          "suggestion": "Spravujte, kdo má přístup k tomuto prostoru pro formuláře. Přidejte administrátory a správce formulářů, abyste mohli řídit oprávnění.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The first sentence is an infinitive without 'Sie', while the second and the rest of the tour use the imperative.",
+          "suggestion": "Verwalten Sie, wer auf diesen Formularraum zugreifen kann. Fügen Sie Formular-Admins und Formular-Manager hinzu, um die Berechtigungen zu steuern.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The form space is χώρος φορμών everywhere else, not δωμάτιο φορμών.",
+          "suggestion": "Διαχειριστείτε ποιος έχει πρόσβαση σε αυτόν τον χώρο φορμών. Προσθέστε Διαχειριστές Φορμών και Υπεύθυνους Φορμών για τον έλεγχο των δικαιωμάτων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Tour text uses infinitives instead of the formal imperative used in the other steps, and the role names are capitalised unlike in the interface.",
+          "suggestion": "Gestione quién puede acceder a este espacio de formularios. Añada administradores de formularios y gestores de formularios para controlar los permisos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A form space is 'lomaketila', and Form admins are called 'Lomakkeen ylläpitäjät' in the interface.",
+          "suggestion": "Hallinnoi, kenellä on pääsy tähän lomaketilaan. Lisää lomakkeen ylläpitäjiä ja lomakkeiden hallinnoijia hallitsemaan käyttöoikeuksia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The form space is called espace des formulaires instead of espace de formulaires.",
+          "suggestion": "Gérez qui peut accéder à cet espace de formulaires. Ajoutez des Administrateurs de formulaires et des Gestionnaires de formulaires pour contrôler les permissions.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "the role 'Form admins' is 'Ձևերի ադմինիստրատորներ'; 'վարչակազմ' means an administration or government; 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Կառավարեք, թե ով է մուտք գործում այս ձևերի տարածքը։ Ավելացրեք «Ձևերի ադմինիստրատորներին» և «Ձևերի մենեջերներին»՝ թույլտվությունները վերահսկելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'area moduli' and 'Manager dei Moduli' deviate from the interface terms 'spazio moduli' and 'Gestori di moduli', and the infinitives break the 'tu' form.",
+          "suggestion": "Gestisci chi può accedere a questo spazio moduli. Aggiungi amministratori e gestori di moduli per controllare i permessi.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The object is called 「フォームスペース」 in the interface, not 「フォームルーム」.",
+          "suggestion": "このフォームスペースへのアクセス権限を管理します。権限を制御するには、フォーム管理者とフォームマネージャーを追加してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Form' is 양식 and 'form space' is 양식 공간; the text uses 폼 throughout. / '폼' and '매니저' are used where the interface says '양식' and '관리자'.",
+          "suggestion": "이 양식 공간에 액세스할 수 있는 사용자를 관리합니다. 권한을 제어하려면 양식 관리자 및 양식 담당자를 추가하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The object is called \"form space\" (ສະເປສແບບຟອມ) in the interface, not \"form room\".",
+          "suggestion": "ຈັດການຜູ້ທີ່ສາມາດເຂົ້າເຖິງສະເປສແບບຟອມນີ້. ເພີ່ມຜູ້ດູແລແບບຟອມ ແລະ ຜູ້ຈັດການແບບຟອມ ເພື່ອຄວບຄຸມສິດການເຂົ້າເຖິງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The role names are left in English, and form is 'veidlapa', not 'forma'.",
+          "suggestion": "Pārvaldiet, kurš var piekļūt šai veidlapu telpai. Pievienojiet veidlapu administratorus un veidlapu pārvaldniekus, lai kontrolētu atļaujas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Forms-ruimte', 'Form Admins' and 'Form Managers' were left in English. / 'forms', 'Form Admins' and 'Form Managers' are left in English.",
+          "suggestion": "Beheer wie toegang heeft tot deze formulierruimte. Voeg formulierbeheerders en formuliermanagers toe om de rechten te beheren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +274,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"gerir\" instead of \"gerenciar\", \"gestor\" instead of \"gerente\", \"aceder\" instead of \"acessar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Faça a gestão de quem pode aceder a este espaço de formulários. Adicione Administradores de Formulário e Gestores de Formulário para controlar as permissões.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +295,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'acest spațiul' is ungrammatical.",
+          "suggestion": "Gestionați cine poate accesa acest spațiu de formulare. Adăugați Administratori de formulare și Manageri de formulare pentru a controla permisiunile.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,43 +316,106 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'forms', 'Form Admins' and 'Form Managers' are left in English.",
+          "suggestion": "මෙම පෝරම කාමරයට ප්‍රවේශ විය හැකි අයව කළමනාකරණය කරන්න. අවසර පාලනය කිරීමට පෝරම පරිපාලකයින් සහ පෝරම කළමනාකරුවන් එක් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The forms room is called a 'section of forms' instead of 'priestor pre formuláre'.",
+          "suggestion": "Spravujte, kto má prístup k tomuto priestoru pre formuláre. Pridajte administrátorov formulárov a manažérov formulárov na riadenie oprávnení.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Admins and managers use other words than the roles elsewhere (skrbnik, upravljalec), and 'pristopi v' is wrong for access.",
+          "suggestion": "Upravljajte, kdo lahko dostopa do tega prostora za obrazce. Dodajte skrbnike obrazcev in upravljalce obrazcev za nadzor dovoljenj.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The object is a form space (\"hapësirë formularësh\"), not a room, and the informal \"Shto\" clashes with \"Menaxhoni\".",
+          "suggestion": "Menaxhoni kush mund të ketë akses në këtë hapësirë formularësh. Shtoni administratorë dhe menaxherë të formularëve për të kontrolluar lejet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац'; the role names must match 'Администратори образаца' and 'Менаџери образаца'.",
+          "suggestion": "Управљајте тиме ко може да приступи овом простору образаца. Додајте администраторе образаца и менаџере образаца како бисте контролисали дозволе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The role names are left in English, and forma is used instead of obrazac.",
+          "suggestion": "Upravljajte time ko može da pristupi ovom prostoru obrazaca. Dodajte administratore obrazaca i menadžere obrazaca da biste kontrolisali dozvole.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form Managers are called 'form editors', a different role.",
+          "suggestion": "Bu form alanına kimlerin erişebileceğini yönetin. İzinleri kontrol etmek için Form Yöneticilerini ve Form Sorumlularını ekleyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,13 +427,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The place is called 'không gian biểu mẫu' elsewhere, not 'khu vực biểu mẫu'.",
+          "suggestion": "Quản lý người có thể truy cập không gian biểu mẫu này. Thêm Quản trị viên Biểu mẫu và Quản lý Biểu mẫu để kiểm soát quyền hạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form Managers are called '表单经理' here; the role needs one name in line with '房间负责人'.",
+          "suggestion": "管理谁可以访问此表单空间。添加表单管理员和表单负责人来控制权限。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

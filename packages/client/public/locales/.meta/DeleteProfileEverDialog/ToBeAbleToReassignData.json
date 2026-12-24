@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "\"One user at a time\" is lost: the text says to delete one user in order to reassign data.",
+          "suggestion": "Məlumatları yenidən təyin edə bilmək üçün istifadəçiləri bir-bir silin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'at a time' is lost, so it reads as an instruction to delete one user; 'reassign' is 'վերահանձնարարել' on the related link.",
+          "suggestion": "Տվյալները վերահանձնարարելու հնարավորություն ունենալու համար ջնջեք օգտատերերին մեկ առ մեկ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'exclua um usuário por vez'; European Portuguese says 'elimine um utilizador de cada vez'. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "Para poder reatribuir dados, elimine um utilizador de cada vez.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'reafectaa'; the verb used elsewhere in this dialog is 'a reatribui'.",
+          "suggestion": "Pentru a putea reatribui datele, ștergeți utilizatorii unul câte unul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word for 'user' is misspelled, and the instruction reads as a statement.",
+          "suggestion": "දත්ත යළි පැවරීමට හැකි වීම සඳහා, වරකට එක් පරිශීලකයෙකු බැගින් මකන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -203,6 +248,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"në të njëjtën kohë\" means simultaneously; users must be deleted one at a time.",
+          "suggestion": "Për të qenë në gjendje të ricaktoni të dhënat, fshini përdoruesit një nga një.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

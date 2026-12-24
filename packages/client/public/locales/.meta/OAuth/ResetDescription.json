@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before 'client secret'.",
+          "suggestion": "If you reset the client secret, all active consents and authorizations will be revoked. To apply the next consent, you need to use a new client secret. Note that all users will again be required to complete the consent screen.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Client secret' is rendered as the nonsensical السر السري ('secret secret'); elsewhere it is سر العميل.",
+          "suggestion": "إذا قمت بإعادة تعيين سر العميل، فسيتم إلغاء جميع الموافقات والتفويضات النشطة. لتطبيق الموافقة التالية، يجب استخدام سر عميل جديد. لاحظ أنه سيتعين على جميع المستخدمين إكمال شاشة الموافقة مرة أخرى.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The client secret has two names in one text ('klientské tajemství', 'důvěrný klientský klíč').",
+          "suggestion": "Pokud resetujete tajný klíč klienta, budou zrušeny všechny aktivní souhlasy a autorizace. Pro použití dalšího souhlasu je třeba použít nový tajný klíč klienta. Mějte na paměti, že všichni uživatelé budou muset znovu vyplnit obrazovku souhlasu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'uuttaa' for 'uutta', and 'consent' is translated as authorization in the second sentence.",
+          "suggestion": "Jos nollaat client secretin, kaikki aktiiviset suostumukset ja valtuutukset peruutetaan. Seuraavaa suostumusta varten sinun tulee käyttää uutta client secretiä. Huomaa, että kaikkien käyttäjien on täytettävä suostumusnäyttö uudelleen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +118,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'reset' is translated as 'restore', and the condition uses a bare infinitive ('Եթե վերականգնել').",
+          "suggestion": "Եթե վերակայեք հաճախորդի գաղտնի բանալին, բոլոր ակտիվ համաձայնությունները և թույլտվությունները կչեղարկվեն: Հաջորդ համաձայնությունը կիրառելու համար անհրաժեշտ է օգտագործել հաճախորդի նոր գաղտնի բանալին: Նկատի ունեցեք, որ բոլոր օգտատերերից կրկին կպահանջվի լրացնել համաձայնության ձևը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'segreto del cliente' is a customer's secret and 'ripristina' means restore; the interface says 'segreto del client' and 'reimpostare'.",
+          "suggestion": "Se si reimposta il segreto del client, tutti i consensi e le autorizzazioni attivi saranno revocati. Per applicare il prossimo consenso è necessario utilizzare il nuovo segreto del client. Si noti che a tutti gli utenti sarà nuovamente richiesto di completare la schermata di consenso.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,37 +154,91 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Resetting a key is '재설정' elsewhere, not '리셋'.",
+          "suggestion": "클라이언트 시크릿을 재설정하면 유효한 모든 동의 및 인증이 철회됩니다. 다음 동의를 적용하려면 새 클라이언트 시크릿을 사용해야 합니다. 모든 사용자는 다시 동의 화면을 완료해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The client secret is called \"the user's secret\", sentences run together and the ending about the consent screen is garbled",
+          "suggestion": "ຖ້າທ່ານຣີເຊັດຄີລັບຂອງລູກຄ້າ, ການຍິນຍອມ ແລະ ການອະນຸຍາດທີ່ກຳລັງໃຊ້ງານທັງໝົດຈະຖືກຍົກເລີກ. ເພື່ອນຳໃຊ້ການຍິນຍອມຄັ້ງຕໍ່ໄປ, ທ່ານຕ້ອງໃຊ້ຄີລັບຂອງລູກຄ້າອັນໃໝ່. ກະລຸນາຮັບຊາບວ່າຜູ້ໃຊ້ທັງໝົດຈະຕ້ອງຜ່ານໜ້າຈໍການຍິນຍອມອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'pieteiktos nākamajai piekrišanai' means signing up for a consent, and 'Ņem vērā' is informal while the rest is formal.",
+          "suggestion": "Ja atiestatīsiet klienta noslēpumu, visas aktīvās piekrišanas un autorizācijas tiks atsauktas. Lai piemērotu nākamo piekrišanu, jāizmanto jauns klienta noslēpums. Ņemiet vērā, ka visiem lietotājiem atkal būs jāaizpilda piekrišanas ekrāns.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing, and 'client secret' lacks its article.",
+          "suggestion": "Als u het client secret opnieuw instelt, worden alle actieve toestemmingen en autorisaties ingetrokken. Voor het toepassen van de volgende instemming moet u een nieuw client secret gebruiken. Houd er rekening mee dat alle gebruikers opnieuw het instemmingsscherm moeten invullen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The final period is missing and 'authorizations' must be plural.",
+          "suggestion": "Jeśli zresetujesz sekret klienta, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. Aby zastosować kolejną zgodę, należy użyć nowego sekretu klienta. Należy pamiętać, że wszyscy użytkownicy będą musieli ponownie wypełnić ekran zgody.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'precisa usar novo segredo' lacks the preposition and the article, and the text uses Brazilian 'você' and 'tela'. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"ecrã\" instead of \"tela\"; this string uses the other word.",
+          "suggestion": "Se redefinir o segredo do cliente, todos os consentimentos ativos e autorizações serão revogados. Para aplicar o próximo consentimento, precisa de usar um novo segredo do cliente. Tenha em atenção que todos os utilizadores terão de preencher novamente o ecrã de consentimento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +250,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'toți utilizatori' lacks the definite article.",
+          "suggestion": "Dacă resetați cheia secretă a clientului, toate consimțămintele și autorizațiile active vor fi revocate. Pentru a aplica următorul consimțământ, trebuie să utilizați o nouă cheie secretă a clientului. Rețineți că toți utilizatorii vor fi obligați să completeze din nou pagina de consimțământ.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +271,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "OAuth client is translated as 'consumer' and the plural of 'consent' is not a real word.",
+          "suggestion": "ඔබ සේවාලාභී රහස යළි සැකසුවහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. ඊළඟ කැමැත්ත යෙදීමට, ඔබ නව සේවාලාභී රහසක් භාවිතා කළ යුතුය. සියලු පරිශීලකයින්ට කැමැත්ත ලබා දීමේ තිරය නැවත සම්පූර්ණ කිරීමට සිදු වන බව සලකන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,19 +298,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The plural of 'пристанак' is 'пристанци', not 'пристаници', and 'authorizations' is plural.",
+          "suggestion": "Ако ресетујете тајни кључ клијента, сви активни пристанци и ауторизације биће опозвани. За примену следећег пристанка потребно је користити нови тајни кључ клијента. Имајте на уму да ће сви корисници поново морати да заврше екран пристанка.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'pristanici' is a misspelling of 'pristanci', and the authorizations are plural.",
+          "suggestion": "Ako resetujete tajni ključ klijenta, svi aktivni pristanci i autorizacije biće opozvani. Za primenu sledećeg pristanka potrebno je koristiti novi tajni ključ klijenta. Imajte na umu da će svi korisnici ponovo morati da popune ekran pristanka.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Consent and the consent screen are 'izin' and 'izin ekranı' in all sibling OAuth texts, but 'onay' here.",
+          "suggestion": "İstemci sırrını sıfırlarsanız, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir sonraki izni uygulamak için yeni bir istemci sırrı kullanmanız gerekir. Tüm kullanıcıların izin ekranını tekrar tamamlaması gerekeceğini unutmayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,7 +349,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'hoàn thành đồng ý cho màn hình' is garbled for 'complete the consent screen'.",
+          "suggestion": "Nếu bạn đặt lại client secret, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Để áp dụng sự đồng ý tiếp theo, bạn cần sử dụng client secret mới. Lưu ý rằng tất cả người dùng sẽ phải hoàn tất lại màn hình đồng ý.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

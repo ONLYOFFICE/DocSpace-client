@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Stray space inside the compound 'OAuth- uudelleenohjaussuojausta'.",
+          "suggestion": "Tähän lisättyjä URL-osoitteita käytetään parantamaan OAuth-uudelleenohjauksen suojausta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -118,7 +127,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Compound with an abbreviation needs a hyphen.",
+          "suggestion": "URL's die hier worden toegevoegd, worden gebruikt om de beveiliging van OAuth-doorverwijzingen te verbeteren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +154,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'URL' is feminine in most of the interface ('a URL'), but masculine here.",
+          "suggestion": "As URLs adicionadas aqui são usadas para melhorar a segurança do redirecionamento do OAuth.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'OAuth' is lost and the redirect wording is clumsy and redundant.",
+          "suggestion": "OAuth යළි-යොමුකිරීමේ ආරක්ෂාව වැඩිදියුණු කිරීම සඳහා මෙහි එක් කරන URL භාවිතා කෙරේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +232,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The English plural 'URLs' is kept; Vietnamese marks the plural with 'các'.",
+          "suggestion": "Các URL được thêm vào đây được sử dụng để cải thiện bảo mật chuyển hướng OAuth.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

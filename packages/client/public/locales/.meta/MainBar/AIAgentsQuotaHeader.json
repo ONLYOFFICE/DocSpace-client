@@ -22,7 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number; the combined storage headers correctly say 'The limit ... is about to be exceeded'.",
+          "suggestion": "The limit for the number of agents, skill sets and knowledge bases is about to be exceeded: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number; the sibling headers say 'Лимит ... скоро будет превышен'.",
+          "suggestion": "Лимит количества агентов, наборов навыков и баз знаний скоро будет превышен: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number; the sibling headers say 'Das Limit ... wird bald überschritten'.",
+          "suggestion": "Das Limit für die Anzahl der Agenten, Skill-Sets und Wissensdatenbanken wird bald überschritten: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'sắp vượt quá' has no object, so it does not say that a limit is about to be exceeded, as the sibling headers do.",
+          "suggestion": "Sắp vượt quá giới hạn số lượng tác nhân, bộ kỹ năng và cơ sở kiến thức: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

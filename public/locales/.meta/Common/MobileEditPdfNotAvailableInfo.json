@@ -88,19 +88,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Superfluous article in \"the desktop mode\".",
+          "suggestion": "Unsupported action. Please switch to desktop mode to be able to edit PDFs or create PDF forms.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "غير معتمد means 'not approved'; the sibling message says غير مدعوم for unsupported.",
+          "suggestion": "إجراء غير مدعوم. يرجى التبديل إلى وضع سطح المكتب لتتمكن من تحرير ملفات PDF أو إنشاء نماذج PDF.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Desktop\" is \"masaüstü\" in the rest of the interface, here it is \"iş masası\".",
+          "suggestion": "Dəstəklənməyən əməliyyat. Lütfən, PDF sənədlərini redaktə edə və ya PDF formaları yarada bilmək üçün masaüstü rejiminə keçin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -124,7 +151,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Κατάσταση εργασίας means 'working mode', not desktop mode, so the user does not learn where to switch.",
+          "suggestion": "Μη υποστηριζόμενη ενέργεια. Μεταβείτε σε κατάσταση επιφάνειας εργασίας για να μπορείτε να επεξεργαστείτε PDF ή να δημιουργήσετε φόρμες PDF.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -136,19 +172,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Editing PDF files is lost: it speaks only of editing or creating PDF forms.",
+          "suggestion": "Tätä toimintoa ei tueta. Vaihda työpöytätilaan, jotta voit muokata PDF-tiedostoja tai luoda PDF-lomakkeita.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Desktop' is left in English; the sibling message says 'mode bureau'.",
+          "suggestion": "Action non prise en charge. Veuillez passer en mode bureau pour pouvoir éditer des PDF ou créer des formulaires PDF.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Switch to' needs the form 'ռեժիմի' as in the sibling string, and form is 'ձև'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Չաջակցվող գործողություն: Խնդրում ենք անցնել համակարգչային ռեժիմի՝ PDF ֆայլերը խմբագրելու կամ PDF ձևեր ստեղծելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -160,13 +223,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The first sentence is a bare noun phrase with a full stop; the sibling message says 「操作です」",
+          "suggestion": "サポートされていない操作です。PDFを編集したり、PDFフォームを作成したりするには、デスクトップモードに切り替えてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The standard spelling is '데스크톱', as used in the sibling string.",
+          "suggestion": "지원되지 않는 작업입니다. PDF를 편집하거나 PDF 양식을 만들려면 데스크톱 모드로 전환하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -184,13 +265,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'PDF-formulieren' needs a hyphen, as in the sibling string.",
+          "suggestion": "Niet-ondersteunde handeling. Schakel over naar de desktopmodus om PDF's te bewerken of PDF-formulieren te maken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Desktop mode is 'tryb pulpitu' here and 'tryb desktopowy' in the sibling message; other strings say 'wersja na komputer'.",
+          "suggestion": "Nieobsługiwane działanie. Przejdź do wersji na komputer, aby móc edytować pliki PDF lub tworzyć formularze PDF.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -202,7 +301,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Desktop mode' is 'modo desktop' in the sibling message; 'área de trabalho' is the computer desktop.",
+          "suggestion": "Ação não suportada. Mude para o modo desktop para poder editar PDFs ou criar formulários PDF.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -220,13 +328,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Forms are called models, 'support' is misspelled, the tone differs from the sibling message and an English gloss is left in brackets.",
+          "suggestion": "සහාය නොදක්වන ක්‍රියාවකි. PDF සංස්කරණය කිරීමට හෝ PDF පෝරම සෑදීමට කරුණාකර ඩෙස්ක්ටොප් මාදිලියට මාරු වන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Desktop mode is rendered as 'work desktop mode', while the sibling message says 'režim pre stolné počítače'.",
+          "suggestion": "Nepodporovaná akcia. Prepnite do režimu pre stolné počítače, aby ste mohli upravovať súbory PDF alebo vytvárať PDF formuláre.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -262,7 +388,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Hành động không được hỗ trợ. Vui lòng chuyển sang chế độ máy tính để có thể chỉnh sửa tệp PDF hoặc tạo biểu mẫu PDF.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

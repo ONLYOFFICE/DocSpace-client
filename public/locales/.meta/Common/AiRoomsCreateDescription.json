@@ -112,7 +112,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Tērzēšana' is the activity of chatting and cannot search; the feature is 'čats'.",
+          "suggestion": "Prasmju kopa, zināšanu bāze, kurā meklē čats, vai aģents, kas tās apvieno",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {

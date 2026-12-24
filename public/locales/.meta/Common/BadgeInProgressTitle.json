@@ -22,37 +22,91 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Keep follow up of form\" is broken English and \"your completion is recorded\" is unclear.",
+          "suggestion": "Your part has been recorded. Follow the progress of the form.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'تم تسجيل إكمالكم' is a literal calque nobody would write, and the user is addressed in the plural.",
+          "suggestion": "تم تسجيل الجزء الخاص بك، يُرجى متابعة تقدم النموذج.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Tamamlamağınız qeydə alınır\" is an unclear literal calque in the wrong tense; the user's part has already been recorded.",
+          "suggestion": "Sizin hissəniz qeydə alındı. Formanın gedişatını izləyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Завършването ви се записва\" reads as if the user's own completion is being recorded right now; the user's part has already been recorded.",
+          "suggestion": "Вашата част е записана. Следете напредъка на формуляра.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Word-for-word calque of broken English; 'vaše vyplnění je zaznamenáno, sledujte formulář' is not natural Czech and does not say what to follow.",
+          "suggestion": "Vaše část byla zaznamenána. Sledujte průběh vyplňování formuláře.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as if the act of filling out were being recorded, instead of saying that the user's part has been saved and the form's progress can be followed.",
+          "suggestion": "Ihr Teil wurde gespeichert. Verfolgen Sie den Fortschritt des Formulars.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,13 +118,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Su finalización ha sido registrada' is a calque of broken English that no Spanish speaker would write, and it joins two sentences with a comma.",
+          "suggestion": "Su parte se ha registrado. Realice el seguimiento del formulario.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'your performance is being saved, follow the form'; the user's part has already been recorded and they can follow the form's progress.",
+          "suggestion": "Osuutesi on tallennettu. Seuraa lomakkeen etenemistä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,19 +160,46 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Word-for-word calque of broken English: 'il tuo completamento è stato registrato' does not say that the user's part of the form was recorded.",
+          "suggestion": "La tua parte è stata registrata. Segui l'avanzamento del modulo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「フォームのフォローアップを引き続きご確認ください」 is a calque of the broken English; the user is asked to follow the progress of the form",
+          "suggestion": "あなたの入力内容が記録されました。引き続きフォームの進行状況をご確認ください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "팔로우업하세요 is a transliterated calque and the first sentence does not say that it is the user's part that was recorded.",
+          "suggestion": "내 작성 내용이 기록되었습니다. 양식 진행 상황을 계속 확인하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,25 +217,61 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong tense ('wordt geregistreerd' for something already recorded) and two sentences joined with a comma.",
+          "suggestion": "Uw deel is geregistreerd. Volg de voortgang van het formulier.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Clumsy sentence that says the completion is still being recorded instead of already recorded.",
+          "suggestion": "Twoja część została zapisana. Śledź postęp wypełniania formularza.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Literal rendering of broken English: 'your conclusion is registered, keep the follow-up' does not tell the user that their part was recorded and that they can follow the form.",
+          "suggestion": "A sua parte foi registada. Acompanhe o progresso do formulário.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Word-for-word calque of broken English that does not tell the user that their part is recorded and they can follow the progress.",
+          "suggestion": "Sua parte foi registrada. Acompanhe o andamento do formulário.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -148,7 +283,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Ваше заполнение сохранено' is a calque nobody would write, and the advice is to follow the form's progress, not changes in it.",
+          "suggestion": "Ваша часть формы сохранена. Следите за ходом заполнения.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -184,7 +328,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the completion of the whole form was recorded, while only this user's part is done and the form is still in progress.",
+          "suggestion": "Doldurduğunuz bölüm kaydedildi, formun ilerleyişini takip edin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +361,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Mixes informal \"yt\" with formal \"vazhdoni\" and copies the broken English phrasing.",
+          "suggestion": "Pjesa juaj u regjistrua. Ndiqni ecurinë e formularit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

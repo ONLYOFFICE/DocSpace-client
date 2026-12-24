@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled spelling is 'plugin', used on the same page. / The interface spells the term 'plugin', not 'plug-in'.",
+          "suggestion": "Quero criar um plugin para este espaço de trabalho. Pergunte-me o que ele deve fazer e, em seguida, crie-o.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sentences end with Latin full stops instead of the Armenian ones.",
+          "suggestion": "Ես ուզում եմ փլագին ստեղծել այս աշխատանքային տարածքի համար։ Հարցրեք ինձ, թե ինչ պետք է այն անի, ապա ստեղծեք այն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"plugin\" instead of \"plug-in\"; this string uses the other word.",
+          "suggestion": "Quero criar um plugin para este espaço de trabalho. Pergunte-me o que deve fazer e, em seguida, crie-o.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Pyetni mua\" is a calque; the clitic form is required.",
+          "suggestion": "Dua të krijoj një shtojcë për këtë hapësirë pune. Më pyetni se çfarë duhet të bëjë, pastaj ndërtojeni.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Without a dash 'all in one place' attaches to 'busywork' instead of summing up the whole list.",
+          "suggestion": "Create documents, collaborate in rooms, collect data with forms, and let AI handle the busywork — all in one place. Ready for a quick tour?",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"AI həvalə edin\" lacks the dative ending, and \"bir yerdən\" means \"from one place\".",
+          "suggestion": "Sənədlər yaradın, otaqlarda birgə işləyin, formalarla məlumat toplayın və rutin işləri AI-yə həvalə edin — hamısı bir yerdə. Qısa səyahətə hazırsınız?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -154,7 +172,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses another word than the settled term for form.",
+          "suggestion": "ලේඛන සාදන්න, කාමරවල එකට වැඩ කරන්න, පෝරම සමඟ දත්ත එකතු කරන්න, සහ එදිනෙදා කාර්යයන් AI වෙත භාර දෙන්න — සියල්ල එකම තැනකින්. කෙටි සංචාරයකට සූදානම්ද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +205,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The tour is called 'тура' in the other tour strings, not 'демонстрација'.",
+          "suggestion": "Правите документе, сарађујте у собама, прикупљајте податке помоћу образаца и препустите АИ-у досадне послове — све на једном месту. Да ли сте спремни за кратку туру?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,7 +226,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative suffix of 'AI' is missing, so it says 'leave AI' instead of 'leave it to AI'.",
+          "suggestion": "Belgeler oluşturun, odalarda birlikte çalışın, formlarla veri toplayın ve sıkıcı işleri AI'ya bırakın — hepsi tek bir yerde. Hızlı bir tura hazır mısınız?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

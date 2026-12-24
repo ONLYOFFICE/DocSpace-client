@@ -28,7 +28,271 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Portal wallet\" is used where the interface says \"workspace\"; the sibling strings say \"workspace\" or just \"wallet\".",
+          "suggestion": "There are not enough funds in the workspace wallet. Contact your Payer to top it up",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The workspace is called \"portail\", while the interface says espace de travail.",
+          "suggestion": "Le portefeuille de l'espace de travail ne dispose pas de fonds suffisants. Contactez votre payeur pour le recharger",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The interface says 'Arbeitsbereich', not 'Portal'.",
+          "suggestion": "Das Wallet des Arbeitsbereichs hat nicht genügend Guthaben. Wenden Sie sich an Ihren Zahler, um es aufzuladen",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'portale' is used for what the interface calls 'spazio di lavoro'.",
+          "suggestion": "Il portafoglio dello spazio di lavoro non ha fondi sufficienti. Contatta il tuo pagatore per ricaricarlo",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface calls it 'espaço de trabalho', not 'portal'.",
+          "suggestion": "Não há fundos suficientes na carteira do espaço de trabalho. Entre em contato com o pagador para recarregá-la",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product instance is called '工作区' everywhere else; '门户' is an unknown term to the user.",
+          "suggestion": "工作区钱包余额不足。请联系您的付款人充值",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface calls it 'spațiu de lucru', not 'portal'.",
+          "suggestion": "Nu există fonduri suficiente în portofelul spațiului de lucru. Contactați plătitorul dvs. pentru a-l alimenta",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product says 「ワークスペース」, not 「ポータル」, and the Payer label is 「支払人」",
+          "suggestion": "ワークスペースのウォレットの残高が不足しています。支払人に連絡してチャージしてください",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Щоб поповнити його\" grammatically refers to the payer and makes the reader the one who tops up; the payer tops up the wallet.",
+          "suggestion": "На гаманці робочого простору недостатньо коштів. Зверніться до платника, щоб він поповнив гаманець",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace is 'werkruimte' in the interface, not 'portaal', and top up is 'opwaarderen'.",
+          "suggestion": "Er is niet genoeg tegoed in de portemonnee van de werkruimte. Neem contact op met uw betaler om deze op te waarderen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses '포털' where the interface calls it '워크스페이스'.",
+          "suggestion": "워크스페이스 지갑 잔액이 부족합니다. 지불자에게 연락하여 충전해 주십시오",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The portal is called مساحة العمل everywhere in the interface, not البوابة. / The portal is called مساحة العمل everywhere in the interface, not البوابة. / The portal is called مساحة العمل in the interface, not البوابة.",
+          "suggestion": "لا يوجد رصيد كافٍ في محفظة مساحة العمل. تواصل مع الدافع لشحنها",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called 'không gian làm việc' in the rest of the interface.",
+          "suggestion": "Ví của không gian làm việc không đủ tiền. Hãy liên hệ với người thanh toán để nạp tiền",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The role is 'платец', not 'плащащия', and the interface says 'работно пространство', not 'портал'. / Payer is 'плащащия' here, but the role is named 'платец'.",
+          "suggestion": "В портфейла на работното пространство няма достатъчно средства. Свържете се с платеца, за да го зареди",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses 'πύλη' (portal) for what the interface calls 'χώρος εργασίας'; topping up is φορτίζω, while φορτώσει means 'load'.",
+          "suggestion": "Δεν υπάρχουν αρκετά χρήματα στο πορτοφόλι του χώρου εργασίας. Επικοινωνήστε με τον πληρωτή σας για να το φορτίσει",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The workspace is 'delovni prostor' in the interface, not 'portal'.",
+          "suggestion": "V denarnici delovnega prostora ni dovolj sredstev. Obrnite se na svojega plačnika, da jo napolni",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Portal is translated as 'gateway' instead of the settled term for the workspace.",
+          "suggestion": "වැඩ අවකාශයේ පසුම්බියේ ප්‍රමාණවත් මුදල් නැත. එය පිරවීම සඳහා ඔබේ ගෙවන්නා අමතන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Portal\" is transliterated and \"wallet\" is misspelled; the settled terms are ພື້ນທີ່ເຮັດວຽກ and ກະເປົ໋າເງິນ",
+          "suggestion": "ກະເປົ໋າເງິນຂອງພື້ນທີ່ເຮັດວຽກມີເງິນບໍ່ພຽງພໍ. ຕິດຕໍ່ຜູ້ຈ່າຍເງິນຂອງທ່ານເພື່ອເຕີມເງິນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

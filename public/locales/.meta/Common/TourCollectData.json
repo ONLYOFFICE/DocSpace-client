@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Tamamlanmış formalardan avtomatik məlumat toplanmasını qurun. Nəticələri XLSX-ə ixrac edin və ya MySQL verilənlər bazasına qoşun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Připojte k databázi' lacks an object; the user connects a database.",
+          "suggestion": "Nastavte automatický sběr dat z vyplněných formulářů. Exportujte výsledky do XLSX nebo připojte databázi MySQL.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,13 +76,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Completed forms are translated as 'completed details', and the article τη needs a final ν.",
+          "suggestion": "Ρυθμίστε την αυτόματη συλλογή δεδομένων από συμπληρωμένες φόρμες. Εξαγάγετε τα αποτελέσματα σε XLSX ή συνδέστε μια βάση δεδομένων MySQL.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal imperatives while the neighbouring tour steps use 'usted'.",
+          "suggestion": "Configure la recopilación automática de datos de formularios completados. Exporte los resultados a XLSX o conecte una base de datos MySQL.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa' in the interface, not 'anketa'.",
+          "suggestion": "Iestatiet automātisku datu vākšanu no aizpildītajām veidlapām. Eksportējiet rezultātus uz XLSX vai pievienojiet MySQL datubāzi.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,19 +175,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'coleta' and 'banco de dados', and infinitives where the other tour steps address the user in the imperative. / The settled European Portuguese interface term is \"base de dados\" instead of \"banco de dados\", \"recolher\" instead of \"coletar\"; this string uses the other word.",
+          "suggestion": "Configure a recolha automática de dados de formulários preenchidos. Exporte os resultados para XLSX ou conecte uma base de dados MySQL.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The other steps of the tour address the user with the imperative; this one uses infinitives in full sentences.",
+          "suggestion": "Configure a coleta automática de dados de formulários preenchidos. Exporte os resultados para XLSX ou conecte um banco de dados MySQL.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal imperatives, while all other steps of the same tour address the user formally.",
+          "suggestion": "Configurați colectarea automată a datelor din formularele completate. Exportați rezultatele în XLSX sau conectați o bază de date MySQL.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,19 +226,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word for 'export' is misspelled, and the case of 'database' does not fit 'connect a database'.",
+          "suggestion": "සම්පූර්ණ කරන ලද පෝරමවලින් ස්වයංක්‍රීය දත්ත එකතු කිරීම සකසන්න. ප්‍රතිඵල XLSX වෙත අපනයනය කරන්න, නැතහොත් MySQL දත්ත සමුදායක් සම්බන්ධ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'connect (the results) to a MySQL database' without a valid object, instead of 'connect a MySQL database'.",
+          "suggestion": "Nastavte automatické zhromažďovanie údajov z vyplnených formulárov. Exportujte výsledky do XLSX alebo pripojte databázu MySQL.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Završenih' and 'bazom podatkov' are Serbian or Croatian forms.",
+          "suggestion": "Nastavite samodejno zbiranje podatkov iz izpolnjenih obrazcev. Izvozite rezultate v XLSX ali povežite bazo podatkov MySQL.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,19 +277,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'формулар'.",
+          "suggestion": "Подесите аутоматско прикупљање података из завршених образаца. Извезите резултате у XLSX или повежите MySQL базу података.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not formular.",
+          "suggestion": "Podesite automatsko prikupljanje podataka iz popunjenih obrazaca. Izvezite rezultate u XLSX ili povežite MySQL bazu podataka.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says to configure the feature from completed forms and to connect the results to a database, instead of collecting data from forms and connecting a database.",
+          "suggestion": "Tamamlanmış formlardan otomatik veri toplamayı ayarlayın. Sonuçları XLSX'e aktarın veya bir MySQL veritabanı bağlayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

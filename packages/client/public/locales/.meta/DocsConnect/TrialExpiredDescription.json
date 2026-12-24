@@ -30,6 +30,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The active participle makes the license the one who pays; a paid license is meant.",
+          "suggestion": "සියලුම විශේෂාංග දිගටම භාවිතා කිරීමට ගෙවුම් බලපත්‍රයකට උත්ශ්‍රේණි කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

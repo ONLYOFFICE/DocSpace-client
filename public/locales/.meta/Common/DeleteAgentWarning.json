@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'I understand the consequences, therefore I need to delete', which distorts the consent, and it is in colloquial register.",
+          "suggestion": "මම ප්‍රතිවිපාක තේරුම් ගෙන ඇති අතර නියෝජිතයා මකා දැමීමට මට අවශ්‍යයි",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

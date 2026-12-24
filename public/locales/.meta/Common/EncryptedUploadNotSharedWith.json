@@ -58,7 +58,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Nebyl důvěryhodný' says the key was untrustworthy, while the user did not mark it as trusted.",
+          "suggestion": "Nesdíleno s {{names}}: jejich šifrovací klíč se změnil a nebyl označen jako důvěryhodný.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -124,7 +133,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'nav uzticēta' means 'was not entrusted', not 'is not trusted'.",
+          "suggestion": "Nav kopīgots ar {{names}}: viņu šifrēšanas atslēga ir mainīta un nav atzīta par uzticamu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,7 +154,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Nie był zaufany' reads as if the key had not been trusted before; the new key was not accepted as trusted.",
+          "suggestion": "Nie udostępniono osobom {{names}}: klucz szyfrowania tych osób uległ zmianie i nie został uznany za zaufany.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -148,13 +175,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Não foi confiada' is a wrong passive of 'confiar em'.",
+          "suggestion": "Não compartilhado com {{names}}: a chave de criptografia deles mudou e não foi marcada como confiável.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Nu a fost de încredere' says the key was unreliable, not that nobody accepted it as trusted.",
+          "suggestion": "Nepartajat cu {{names}}: cheia lor de criptare s-a schimbat și nu a fost acceptată ca fiind de încredere.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,7 +223,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Ni bil zaupan\" means \"was not entrusted\", not \"was not trusted\".",
+          "suggestion": "Ni deljeno z uporabniki {{names}}: njihov šifrirni ključ se je spremenil in ni bil potrjen kot zaupanja vreden.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,13 +244,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Није поверен' means 'was not entrusted'; the key was not accepted as trusted.",
+          "suggestion": "Није подељено са {{names}}: њихов кључ за шифровање је промењен и није прихваћен као поуздан.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Nije bio pouzdan' says that the key was unreliable, not that it was not trusted.",
+          "suggestion": "Nije podeljeno sa {{names}}: njihov ključ za šifrovanje se promenio i nije potvrđen kao pouzdan.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

@@ -36,6 +36,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'collegamento' and 'manager' where the interface says 'link' and 'gestore'.",
+          "suggestion": "L'indirizzo del link non può essere aperto con la tua chiave di cifratura attuale. Chiedi a un altro gestore della stanza di copiare il link oppure creane uno nuovo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room manager is rendered with the name of another role, Room admin 「ルーム管理者」",
+          "suggestion": "現在の暗号化キーではリンクのアドレスを開けません。別のルームマネージャーにリンクのコピーを依頼するか、新しいリンクを作成してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while other strings about encrypted rooms are formal.",
+          "suggestion": "Адреса линка не може да се отвори вашим тренутним кључем за шифровање. Замолите другог менаџера собе да копира линк или направите нови.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address in a formal interface; room manager is 'menadžer sobe'. / Manager is menadžer elsewhere.",
+          "suggestion": "Adresa linka ne može da se otvori vašim trenutnim ključem za šifrovanje. Zamolite drugog menadžera sobe da kopira link ili napravite novi.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "O endereço do link não pode ser aberto com a sua chave de encriptação atual. Peça a outro gestor de sala para copiar o link ou crie um novo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room manager must differ from Room admin, which is 'kamerbeheerder'.",
+          "suggestion": "Het linkadres kan niet worden geopend met uw huidige versleutelingssleutel. Vraag een andere kamermanager om de link te kopiëren of maak een nieuwe.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is labelled '방 관리자', not '룸 관리자'.",
+          "suggestion": "현재 암호화 키로는 링크 주소를 열 수 없습니다. 다른 방 관리자에게 링크 복사를 요청하거나 새 링크를 만드세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the other encrypted room strings use the singular.",
+          "suggestion": "لا يمكن فتح عنوان الرابط بمفتاح التشفير الحالي لديك. اطلب من مدير غرفة آخر نسخ الرابط، أو أنشئ رابطًا جديدًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'връзка', 'ключ за шифроване' and 'управител' instead of the settled 'линк', 'ключ за криптиране' and 'мениджър'.",
+          "suggestion": "Адресът на линка не може да бъде отворен с текущия ви ключ за криптиране. Помолете друг мениджър на стая да копира линка или създайте нов.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room manager is named like the different role Room admin.",
+          "suggestion": "Η διεύθυνση του συνδέσμου δεν μπορεί να ανοίξει με το τρέχον κλειδί κρυπτογράφησής σας. Ζητήστε από άλλον υπεύθυνο δωματίου να αντιγράψει τον σύνδεσμο ή δημιουργήστε έναν νέο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Manager is misspelled.",
+          "suggestion": "ඔබගේ වත්මන් සංකේතාංකන යතුරෙන් සබැඳියේ ලිපිනය විවෘත කළ නොහැක. සබැඳිය පිටපත් කරන ලෙස වෙනත් කාමර කළමනාකරුවෙකුගෙන් ඉල්ලන්න, නැතහොත් නව එකක් සාදන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

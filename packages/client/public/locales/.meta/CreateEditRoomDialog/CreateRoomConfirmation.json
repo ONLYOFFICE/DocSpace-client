@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There is a space before the Arabic comma.",
+          "suggestion": "هل تريد المتابعة بدون توصيل وحدة التخزين؟\nلقد حددت خيار تخزين لجهة خارجية غير متصل بعد. إذا تابعت دون توصيل الخدمة، فلن تتم إضافة هذا الخيار.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Üçüncü tərəfin yaddaş seçimini etmisiniz\" is broken, and \"qoşulmadan\" says the user joins the storage instead of connecting it.",
+          "suggestion": "Yaddaşı qoşmadan davam edilsin?\nSiz hələ qoşulmamış üçüncü tərəf yaddaşını seçmisiniz. Xidməti qoşmadan davam etsəniz, bu seçim əlavə edilməyəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The question is written as an imperative ('Продължете ...?') and 'свързвате' has no object.",
+          "suggestion": "Искате ли да продължите, без да свържете хранилището?\nИзбрали сте хранилище на трета страна, което все още не е свързано. Ако продължите без свързване на услугата, тази опция няма да бъде добавена.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Weiterfahren' means to drive on in standard German, and 'anschließen' suggests plugging in hardware; the rest of the text says 'fortfahren' and 'verbinden'.",
+          "suggestion": "Möchten Sie fortfahren, ohne den Speicher zu verbinden?\nSie haben eine Speicheroption eines Drittanbieters ausgewählt, die noch nicht verbunden ist. Wenn Sie fortfahren, ohne den Dienst zu verbinden, wird diese Option nicht hinzugefügt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,19 +106,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Et voi alentaa' (you cannot lower) replaces 'You have selected', and storage is called memory (muisti).",
+          "suggestion": "Jatketaanko yhdistämättä tallennustilaa?\nOlet valinnut kolmannen osapuolen tallennustilan, jota ei ole vielä yhdistetty. Jos jatkat yhdistämättä palvelua, tätä vaihtoehtoa ei lisätä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Third-party storage is called 'stockage tiers' everywhere else, not 'stockage de tiers'.",
+          "suggestion": "Poursuivre sans connecter le stockage ?\nVous avez sélectionné une option de stockage tiers qui n’est pas encore connectée. Si vous continuez sans connecter le service, cette option ne sera pas ajoutée.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ծառայությանը միացնելու' has the wrong case; the object of 'միացնել' is 'ծառայությունը'.",
+          "suggestion": "Շարունակե՞լ առանց պահեստը միացնելու:\nԴուք ընտրել եք երրորդ կողմի պահեստավորման տարբերակ, որը դեռ միացված չէ: Եթե շարունակեք առանց ծառայությունը միացնելու, այս տարբերակը չի ավելացվի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +163,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Third-party' is 타사 in this language, not 제3자. / Third-party is '타사' in most strings, not '제3자'.",
+          "suggestion": "스토리지를 연결하지 않고 계속하시겠습니까?\n아직 연결되지 않은 타사 스토리지 옵션을 선택했습니다. 서비스를 연결하지 않고 진행하면 이 옵션은 추가되지 않습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -142,43 +214,106 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Articles are missing in 'a conecta serviciu' and 'selectat serviciu', and a cedilla letter is used.",
+          "suggestion": "Continuați fără a conecta serviciul de stocare?\nAți selectat un serviciu terț de stocare care nu este încă conectat. Dacă continuați fără a conecta serviciul, această opțiune nu va fi adăugată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Service' is 'сервис', not 'услуга', and 'сторонний вариант хранения' does not name the third-party storage.",
+          "suggestion": "Продолжить без подключения хранилища?\nВы выбрали стороннее хранилище, которое еще не подключено. Если вы продолжите без подключения сервиса, этот вариант не будет добавлен.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses ආචයනය for 'storage' instead of the settled ගබඩාව.",
+          "suggestion": "ගබඩාව සම්බන්ධ නොකර ඉදිරියට යනවාද?\nඔබ තවමත් සම්බන්ධ කර නැති තෙවන පාර්ශ්ව ගබඩා විකල්පයක් තෝරාගෙන ඇත. ඔබ සේවාව සම්බන්ධ නොකර ඉදිරියට ගියහොත්, මෙම විකල්පය එකතු නොවේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The question that the user has to answer ('Continue without connecting the storage?') is missing.",
+          "suggestion": "Pokračovať bez pripojenia úložiska?\nVybrali ste úložisko tretej strany, ktoré ešte nie je pripojené. Ak budete pokračovať bez pripojenia služby, táto možnosť nebude pridaná.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Pomnilnik' is computer memory; third-party storage is 'shramba tretje osebe'. The question also lacks its question form.",
+          "suggestion": "Želite nadaljevati brez povezave shrambe?\nIzbrali ste možnost shrambe tretje osebe, ki še ni povezana. Če nadaljujete brez povezave s storitvijo, ta možnost ne bo dodana.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letters in 'треће' and 'неће', and storage is 'складиште', not 'меморијски простор'.",
+          "suggestion": "Желите ли да наставите без повезивања складишта?\nИзабрали сте опцију складишта треће стране која још увек није повезана. Ако наставите без повезивања услуге, ова опција неће бити додата.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage is skladište elsewhere; 'memorijski prostor' suggests device memory.",
+          "suggestion": "Želite li da nastavite bez povezivanja skladišta?\nIzabrali ste opciju skladišta treće strane koja još uvek nije povezana. Ako nastavite bez povezivanja usluge, ova opcija neće biti dodata.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -203,6 +338,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"ruaajtëse\" is a typo for \"ruajtëse\".",
+          "suggestion": "Të vazhdohet pa e lidhur hapësirën ruajtëse?\nJu keni zgjedhur një opsion ruajtjeje të palëve të treta që nuk është lidhur ende. Nëse vazhdoni pa e lidhur shërbimin, ky opsion nuk do të shtohet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

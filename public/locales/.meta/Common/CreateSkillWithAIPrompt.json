@@ -165,7 +165,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Pyetni mua se çfarë\" is a word-for-word calque; Albanian uses the clitic \"më\".",
+          "suggestion": "Dua të krijoj një aftësi për këtë grup aftësish. Më pyetni se çfarë duhet të bëjë, pastaj krijojeni.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

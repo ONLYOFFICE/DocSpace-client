@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The date of upload is rendered as 'تاريخ تحميل', which reads as the download date; the term is رفع.",
+          "suggestion": "عيّن عمر الملف لحذف الملفات في هذه الغرفة تلقائيًا بعد فترة محددة. يبدأ العمر من تاريخ رفع الملف أو إنشائه.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -76,13 +85,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The lifetime starts at upload, but the French says at download, which changes the meaning.",
+          "suggestion": "Définissez la durée de vie des fichiers pour supprimer automatiquement les fichiers de cette salle après une période définie. La durée de vie commence à la date de téléversement/création du fichier.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "A Latin 'n' stands inside 'ֆայլերn', and 'Կյանքի տևողությունը' (life span) is a calque that differs from 'ժամկետ' in the first sentence.",
+          "suggestion": "Սահմանեք ֆայլի պահպանման ժամկետը, որպեսզի որոշակի ժամանակահատվածից հետո այս սենյակի ֆայլերն ավտոմատ կերպով ջնջվեն: Ժամկետը սկսվում է ֆայլի վերբեռնման/ստեղծման ամսաթվից:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,19 +121,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 「有効期間」, and an expiry date (有効期限) cannot \"start\".",
+          "suggestion": "このルーム内のファイルを、定義した期間後に自動的に削除するようにファイルの有効期間を設定します。有効期間は、ファイルのアップロード日または作成日から始まります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, not 룸. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "정해진 기간 후에 이 방의 파일을 자동으로 삭제하도록 파일 수명을 설정하세요. 수명은 파일을 업로드/생성한 날짜부터 시작됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ກຳນົດອາຍຸຂອງໄຟລ໌ເພື່ອລຶບໄຟລ໌ໃນຫ້ອງນີ້ໂດຍອັດຕະໂນມັດຫຼັງຈາກໄລຍະເວລາທີ່ກຳນົດໄວ້. ອາຍຸເລີ່ມນັບຈາກວັນທີອັບໂຫຼດ/ສ້າງໄຟລ໌.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +172,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A room is 'kamer', not 'ruimte', and 'bestands levensduur' is a broken compound. / Room is 'kamer', not 'ruimte', and 'bestands levensduur' is not a Dutch compound.",
+          "suggestion": "Stel de levensduur van bestanden in om de bestanden in deze kamer automatisch na een bepaalde periode te verwijderen. De levensduur begint op de datum van het uploaden/aanmaken van het bestand.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,19 +193,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"eliminar\" instead of \"excluir\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Defina o tempo de vida do ficheiro para eliminar automaticamente os ficheiros nesta sala após um período definido. O tempo de vida começa na data de carregamento/criação do ficheiro.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 'Vida útil do arquivo', and the text uses two names for it in neighbouring sentences.",
+          "suggestion": "Defina a vida útil do arquivo para excluir automaticamente os arquivos desta sala após um período definido. A vida útil começa na data de upload/criação do arquivo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'din sala' is ungrammatical and 'this' is lost.",
+          "suggestion": "Stabiliți durata de viață a fișierului pentru a șterge automat fișierele din această sală după o anumită perioadă. Durata de viață începe la data încărcării/creării fișierului.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +244,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Lifetime' is translated with a word that means 'time ratio', and the sentence structure is broken.",
+          "suggestion": "නියමිත කාලයකට පසු මෙම කාමරයේ ගොනු ස්වයංක්‍රීයව මැකීමට ගොනු ආයු කාලය සකසන්න. ආයු කාලය ගොනුව උඩුගත කළ/නිර්මාණය කළ දිනයෙන් ආරම්භ වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'dátumom odoslania' is the date of sending, not of uploading.",
+          "suggestion": "Nastavte dobu používania súborov na automatické odstránenie súborov v tejto miestnosti po uplynutí definovaného obdobia. Doba používania sa začína dátumom nahrania/vytvorenia súboru.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,13 +280,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека' and upload is 'отпремање'.",
+          "suggestion": "Поставите век трајања датотека за аутоматско брисање датотека у овој соби након дефинисаног периода. Век почиње од датума отпремања/креирања датотеке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl; upload is otpremiti elsewhere.",
+          "suggestion": "Postavite vek trajanja datoteke za automatsko brisanje datoteka u ovoj sobi nakon definisanog perioda. Vek počinje od datuma otpremanja/kreiranja datoteke.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,13 +316,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+          "suggestion": "Задайте період існування файлів, щоб автоматично видаляти файли в цій кімнаті після закінчення заданого періоду. Період існування починається в день завантаження/створення файлу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Đặt thời gian tồn tại của tệp để tự động xóa các tệp trong phòng này sau một khoảng thời gian xác định. Thời gian tồn tại bắt đầu vào ngày tạo/tải tệp lên.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

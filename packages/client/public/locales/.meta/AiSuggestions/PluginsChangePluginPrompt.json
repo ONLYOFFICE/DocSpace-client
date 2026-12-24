@@ -24,6 +24,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface spells the term 'plugin', not 'plug-in'.",
+          "suggestion": "Quero alterar um plugin que você criou anteriormente. Pergunte-me qual é e o que alterar e, em seguida, crie-o novamente a partir do arquivo compactado do código-fonte.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The prompt addresses the assistant with formal '您', while the other prompts use '你'.",
+          "suggestion": "我想更改你之前构建的一个插件。询问我是哪一个插件以及需要更改什么，然后根据其源代码压缩包重新构建。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ես ուզում եմ փոխել փլագինը, որը դուք ավելի վաղ եք կառուցել։ Հարցրեք ինձ, թե որն է այն և ինչ պետք է փոխել, ապա նորից կառուցեք այն դրա սկզբնական կոդի արխիվից։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"plugin\" instead of \"plug-in\"; this string uses the other word.",
+          "suggestion": "Quero alterar um plugin que criou anteriormente. Pergunte-me qual é e o que alterar e, em seguida, crie-o de novo a partir do arquivo do seu código-fonte.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the assistant with formal 'u', while every other prompt, and 'Vraag me' in this one, uses 'je'.",
+          "suggestion": "Ik wil een plug-in wijzigen die je eerder hebt gemaakt. Vraag me welke het is en wat er moet veranderen, en bouw hem daarna opnieuw vanuit het archief met de broncode.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Unvocalized 'أنشأته سابقًا' reads as 'I built earlier', while the plugin was built by the assistant. / Unvocalized 'أنشأته سابقًا' reads as 'I built earlier', while the plugin was built by the assistant.",
+          "suggestion": "أريد تغيير مكون إضافي سبق أن أنشأتَه لي. اسألني أي مكون هو وما الذي يجب تغييره، ثم أنشئه من جديد من أرشيف الشيفرة المصدرية الخاص به.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Dua të ndryshoj një shtojcë që e keni ndërtuar më parë. Më pyetni se cila është dhe çfarë duhet ndryshuar, pastaj ndërtojeni përsëri nga arkivi i kodit të saj burimor.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Sources archive\" became \"permanent storage file\" instead of a compressed file, and the assistant is addressed with informal ເຈົ້າ while the other prompts use ທ່ານ",
+          "suggestion": "ຂ້ອຍຕ້ອງການປ່ຽນປລັກອິນທີ່ທ່ານສ້າງໄວ້ກ່ອນໜ້ານີ້. ໃຫ້ຖາມຂ້ອຍວ່າແມ່ນປລັກອິນໃດ ແລະ ຕ້ອງປ່ຽນຫຍັງ ແລ້ວຈຶ່ງສ້າງມັນຄືນໃໝ່ຈາກໄຟລ໌ບີບອັດຂອງໂຄດຕົ້ນສະບັບ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

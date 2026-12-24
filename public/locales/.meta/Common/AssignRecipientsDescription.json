@@ -28,25 +28,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural (عينوا, ترغبون), while the interface uses the singular. / Addresses the user in the plural (عينوا, ترغبون), while the interface uses the singular.",
+          "suggestion": "تم إرسال النموذج بنجاح إلى {{roomName}}. عيّن أدوار المستلمين للمستخدمين المختارين لتمكينهم من ملء النموذج. هل ترغب في المتابعة الآن أم العودة لاحقًا؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A case ending is glued to the variable and is wrong for most names, and the last question ends with a hanging infinitive.",
+          "suggestion": "Forma {{roomName}} sahəsinə uğurla göndərildi. Formanın doldurulması üçün seçilmiş istifadəçilərə alıcı rollarını təyin edin. İndi davam etmək, yoxsa buna sonra qayıtmaq istəyirsiniz?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A form to fill in is 'формуляр' in the interface; 'форма' means a shape. / Form is 'формуляр' in the interface, not 'форма'.",
+          "suggestion": "Формулярът беше успешно изпратен към {{roomName}}. Присвоете роли на получатели на избраните потребители, за да позволите попълване на формуляра. Искате ли да продължите сега или да се върнете по-късно?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'assign to users the chosen recipient roles' instead of assigning recipient roles to the chosen users; 'k němu' also points to the form.",
+          "suggestion": "Formulář byl úspěšně odeslán do {{roomName}}. Přiřaďte vybraným uživatelům role příjemců, abyste umožnili vyplňování formuláře. Chcete pokračovat nyní, nebo se k tomu vrátit později?",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +94,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Ανάθετε' is not a correct imperative; it must be 'Αναθέστε'.",
+          "suggestion": "Η φόρμα υποβλήθηκε επιτυχώς στο {{roomName}}. Αναθέστε ρόλους παραλήπτη στους επιλεγμένους χρήστες για να επιτρέψετε τη συμπλήρωση της φόρμας. Θέλετε να προχωρήσετε τώρα ή να επιστρέψετε σε αυτήν αργότερα;",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,19 +127,46 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ձևը հաջողությամբ ուղարկվել է {{roomName}}: Ընտրված օգտատերերին նշանակեք ստացողի դերեր՝ ձևի լրացումը հնարավոր դարձնելու համար: Շարունակե՞լ հիմա, թե՞ ավելի ուշ վերադառնալ դրան:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'tornare più tardi' means 'come back later' and loses the reference to the assignment.",
+          "suggestion": "Il modulo è stato inviato con successo a {{roomName}}. Assegna i ruoli dei destinatari agli utenti selezionati per abilitare la compilazione del modulo. Vuoi procedere ora o farlo più tardi?",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence does not connect (\"by assigning, filling is possible\" instead of \"assign to enable\"), and role is 「役割」, not 「ロール」 / Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "フォームは{{roomName}}に正常に送信されました。フォームに入力できるようにするには、選択したユーザーに受信者の役割を割り当ててください。今すぐ続行しますか、それとも後で行いますか？",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,25 +184,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa' in the interface, not 'forma', and recipient roles became access rights.",
+          "suggestion": "Veidlapa ir veiksmīgi iesniegta telpā {{roomName}}. Piešķiriet izvēlētajiem lietotājiem saņēmēju lomas, lai iespējotu veidlapas aizpildīšanu. Vai vēlaties turpināt tūlīt vai atgriezties pie tā vēlāk?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition ('indienen naar' does not exist), and 'het later nog eens bekijken' means look at it again rather than return to it later.",
+          "suggestion": "Het formulier is succesvol ingediend in {{roomName}}. Wijs ontvangersrollen toe aan de gekozen gebruikers om het invullen van het formulier mogelijk te maken. Wilt u nu verdergaan of er later op terugkomen?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Speaks of 'recipient permissions', while roles are assigned, as in 'Przypisz role odbiorców' elsewhere.",
+          "suggestion": "Formularz został pomyślnie przesłany do {{roomName}}. Przypisz role odbiorców wybranym użytkownikom, aby umożliwić im wypełnianie formularza. Czy chcesz kontynuować teraz, czy wrócić do tego później?",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Brazilian \"usuários\", \"papéis\" instead of the settled \"funções\" for roles, and the calque \"retornar a ele mais tarde\". / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "O formulário foi enviado com sucesso para {{roomName}}. Atribua funções de destinatário aos utilizadores escolhidos para permitir o preenchimento do formulário. Pretende continuar agora ou voltar a isto mais tarde?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,19 +256,46 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Two invisible zero-width characters are left after 'отправлена'.",
+          "suggestion": "Форма успешно отправлена в {{roomName}}. Назначьте роли получателей выбранным пользователям, чтобы разрешить заполнение формы. Продолжить сейчас или вернуться позже?",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for 'enable' is spelled differently from the settled form.",
+          "suggestion": "පෝරමය {{roomName}} වෙත සාර්ථකව ඉදිරිපත් කරන ලදී. පෝරමය පිරවීම සක්‍රිය කිරීම සඳහා තෝරාගත් පරිශීලකයින්ට ලබන්නාගේ භූමිකාවන් පවරන්න. ඔබට දැන් ඉදිරියට යාමට අවශ්‍යද නැතහොත් පසුව එයට ආපසු යාමට අවශ්‍යද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural of 'rola' is 'roly', and form filling is 'vypĺňanie' in the name of the space.",
+          "suggestion": "Úspešne ste odoslali formulár do {{roomName}}. Priraďte používateľom, ktorých ste vybrali, roly príjemcov, aby ste umožnili vypĺňanie formulára. Chcete pokračovať teraz alebo sa k tomu vrátiť neskôr?",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,25 +313,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'форма'.",
+          "suggestion": "Образац је успешно послат у {{roomName}}. Доделите улоге прималаца изабраним корисницима да бисте омогућили попуњавање обрасца. Да ли желите да то урадите сада или касније?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not forma.",
+          "suggestion": "Obrazac je uspešno poslat u {{roomName}}. Dodelite uloge primalaca izabranim korisnicima da biste omogućili popunjavanje obrasca. Da li želite da to uradite sada ili kasnije?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The suffix fixed after the variable breaks vowel harmony for most room names; a noun has to carry the ending.",
+          "suggestion": "Form başarıyla {{roomName}} alanına gönderildi. Form doldurmayı etkinleştirmek için seçilen kullanıcılara alıcı rolleri atayın. Şimdi devam etmek ister misiniz yoksa daha sonra mı geri dönmek istersiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+          "suggestion": "Форма успішно надіслана до {{roomName}}. Призначте ролі одержувача обраним користувачам, щоб дозволити заповнення форми. Ви хочете продовжити зараз чи повернутися до цього пізніше?",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

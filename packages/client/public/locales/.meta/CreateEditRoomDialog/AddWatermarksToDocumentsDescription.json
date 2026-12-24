@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative, while the interface addresses the user in the singular.",
+          "suggestion": "احمِ جميع المستندات في هذه الغرفة بعلامات مائية.\nإذا كان المستند يحتوي بالفعل على علامة مائية، فلن يتم استبدالها.\nعند تفعيل هذا الإعداد، لا يمكن تنزيل المستندات إلا بصيغة PDF لضمان بقاء العلامة المائية سليمة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Bu otaqda olan bütün sənədləri su nişanları ilə qoruyun.\nƏgər sənəddə artıq su nişanı varsa, o dəyişdirilməyəcək.\nBu parametr aktivləşdirildikdə, su nişanının toxunulmaz qalması üçün sənədlər yalnız PDF kimi endirilə bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'watermark' is the settled 'ջրանշան'; this string says 'ջրանիշ'.",
+          "suggestion": "Պաշտպանեք այս սենյակի բոլոր փաստաթղթերը ջրանշաններով։\nԵթե փաստաթուղթն արդեն պարունակում է ջրանշան, այն չի փոխարինվի։\nԵրբ այս կարգավորումը միացված է, փաստաթղթերը կարող են ներբեռնվել միայն որպես PDF ֆայլեր՝ ջրանշանն անփոփոխ մնալու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,19 +145,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A room is 'kamer', not 'ruimte', and 'deze' does not agree with 'het watermerk'. / Room is 'kamer', not 'ruimte' (space).",
+          "suggestion": "Bescherm alle documenten in deze kamer met watermerken.\nAls een document al een watermerk bevat, wordt dit niet vervangen.\nWanneer deze instelling is ingeschakeld, kunnen documenten alleen als PDF's worden gedownload om ervoor te zorgen dat het watermerk intact blijft.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+          "suggestion": "Zabezpiecz wszystkie dokumenty w tym pokoju znakami wodnymi.\nJeśli dokument już zawiera znak wodny, nie zostanie on zastąpiony.\nPo włączeniu tego ustawienia dokumenty można pobierać tylko w formacie PDF, aby zapewnić, że znak wodny pozostanie nienaruszony.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"definições\" instead of \"configurações\", \"transferir\" instead of \"baixar/descarregar\", \"ativar\" instead of \"habilitar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Proteja todos os documentos nesta sala com marcas d'água.\nSe um documento já contiver uma marca d'água, esta não será substituída.\nQuando esta definição estiver ativada, os documentos só podem ser transferidos como PDFs para garantir que a marca d'água permaneça intacta.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,13 +196,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Inscripționare' is misspelled twice and 'această' and 'documente' have wrong forms.",
+          "suggestion": "Protejați toate documentele din această sală cu inscripționări.\nDacă documentul conține deja o inscripționare, aceasta nu va fi înlocuită.\nDacă această funcție este activată, documentele pot fi descărcate numai în format PDF pentru a asigura că inscripționarea rămâne intactă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Downloaded' is translated as 'загружать', the word used for upload, so the text says that only PDFs can be uploaded.",
+          "suggestion": "Защитите все документы в этой комнате водяными знаками.\nЕсли документ уже содержит водяной знак, он не будет заменен.\nЕсли эта настройка включена, документы можно будет скачивать только в формате PDF, чтобы гарантировать сохранение водяного знака.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -160,13 +232,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Watermark is rendered as 'vodové známky' and as 'vodovoz' (a water tanker) instead of 'vodoznak'.",
+          "suggestion": "Chráňte všetky dokumenty v tejto miestnosti vodoznakmi.\nAk dokument už obsahuje vodoznak, nebude nahradený.\nKeď je toto nastavenie zapnuté, dokumenty je možné sťahovať len vo formáte PDF, aby vodoznak zostal zachovaný.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Voden' means guided or watery; a watermark is 'vodni žig'.",
+          "suggestion": "Zaščitite vse dokumente v tej sobi z vodnimi žigi.\nČe dokument že vsebuje vodni žig, ta ne bo zamenjan.\nKo je ta nastavitev omogočena, je mogoče dokumente prenesti samo kot PDF, da vodni žig ostane nespremenjen.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +268,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба' and setting is 'подешавање' elsewhere.",
+          "suggestion": "Заштитите све документе у овој соби воденим жиговима.\nАко документ већ садржи водени жиг, он неће бити замењен.\nКада је ово подешавање омогућено, документи се могу преузети само као PDF датотеке како би водени жиг остао нетакнут.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Zaštitite sve dokumente u ovoj sobi vodenim žigovima.\nAko dokument već sadrži vodeni žig, on neće biti zamenjen.\nKada je ovo podešavanje omogućeno, dokumenti se mogu preuzeti samo kao PDF datoteke kako bi vodeni žig ostao netaknut.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +310,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is called 'watermark' in all neighbouring strings, and 'hình mờ nước' is a calque.",
+          "suggestion": "Bảo vệ tất cả các tài liệu trong phòng này bằng watermark.\nNếu một tài liệu đã chứa watermark, nó sẽ không được thay thế.\nKhi cài đặt này được bật, tài liệu chỉ có thể được tải xuống dưới dạng tệp PDF để đảm bảo watermark vẫn còn nguyên vẹn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

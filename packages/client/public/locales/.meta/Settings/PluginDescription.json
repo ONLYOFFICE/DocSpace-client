@@ -36,6 +36,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'povežite sa eksternim servisima' has no object, and third-party services are 'usluge trećih strana'.",
+          "suggestion": "Proširite funkcionalnost svog radnog prostora, povežite usluge trećih strana ili poboljšajte postojeće korisničko iskustvo.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'užívateľské skúsenosti' is a calque of 'user experience' and the interface uses 'používateľ'.",
+          "suggestion": "Rozšírte funkčnosť svojho pracovného priestoru, pripojte služby tretích strán alebo vylepšite existujúce používateľské prostredie.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'savienojiet ar trešo pušu pakalpojumiem' lacks an object, and 'lietotāja pieredzi' should be 'lietošanas pieredzi'.",
+          "suggestion": "Paplašiniet savas darbvietas funkcionalitāti, pievienojiet trešo pušu pakalpojumus vai uzlabojiet esošo lietošanas pieredzi.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

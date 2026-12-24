@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "أنت على وشك إزالة <1>{{title}}</1> من القائمة. هل أنت متأكد من رغبتك في المتابعة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Siyahidan\" and \"hazırıqsınız\" are broken words.",
+          "suggestion": "Siz <1>{{title}}</1> elementini siyahıdan silmək üzrəsiniz. Davam etmək istədiyinizə əminsiniz?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +70,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Sie werden ... entfernen' reads as a prediction or an order; 'you are about to' is 'Sie sind dabei' in the other dialogs.",
+          "suggestion": "Sie sind dabei, <1>{{title}}</1> aus der Liste zu entfernen. Sind Sie sicher, dass Sie fortfahren möchten?",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -100,7 +127,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The fixed particle 을 is wrong after titles that end in a vowel.",
+          "suggestion": "목록에서 <1>{{title}}</1>을(를) 삭제하려고 합니다. 계속 진행하시겠습니까?",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,25 +148,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The item is only removed from the list ('noņemt'), not deleted.",
+          "suggestion": "Jūs gatavojaties noņemt <1>{{title}}</1> no saraksta. Vai tiešām vēlaties turpināt?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The idiom is 'op het punt staan', and 'Bent u zeker dat' differs from the usual 'Weet u zeker dat'.",
+          "suggestion": "U staat op het punt om <1>{{title}}</1> uit de lijst te verwijderen. Weet u zeker dat u door wilt gaan?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'you will mark for removal', while the item is removed from the list at once.",
+          "suggestion": "Zamierzasz usunąć <1>{{title}}</1> z listy. Czy na pewno chcesz kontynuować?",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian phrasing: 'Você está prestes' and 'Tem certeza'.",
+          "suggestion": "Está prestes a remover <1>{{title}}</1> da lista. Tem a certeza de que pretende continuar?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,13 +232,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'istý/á' is used only here; the interface says 'Ste si istí'.",
+          "suggestion": "Chystáte sa odstrániť <1>{{title}}</1> zo zoznamu. Ste si istí, že chcete pokračovať?",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The imperative 'Odstranite' orders the user to remove the item instead of saying what is about to happen.",
+          "suggestion": "S seznama boste odstranili <1>{{title}}</1>. Ste prepričani, da želite nadaljevati?",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,7 +280,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the item will be deleted, while it is only removed from the list; the list is not mentioned.",
+          "suggestion": "<1>{{title}}</1> öğesini listeden kaldırmak üzeresiniz. Devam etmek istediğinizden emin misiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

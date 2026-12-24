@@ -36,6 +36,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letter instead of the Romanian comma-below letter.",
+          "suggestion": "Dacă întâmpinați probleme de accesare a acestui spațiu de lucru, vă rugăm să contactați administratorul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Invisible zero-width characters stand after 'Եթե'.",
+          "suggestion": "Եթե այս աշխատանքային տարածք մուտք գործելու հետ կապված խնդիրներ ունեք, դիմեք ադմինիստրատորին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Administrator is called 'pääkäyttäjä' instead of 'järjestelmänvalvoja'.",
+          "suggestion": "Jos sinulla on ongelmia tämän työtilan käytössä, ota yhteyttä järjestelmänvalvojaan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Access is \"akses\" in most strings, not \"qasje\".",
+          "suggestion": "Nëse keni probleme me aksesin në këtë hapësirë pune, ju lutemi kontaktoni administratorin.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຖ້າທ່ານມີບັນຫາໃນການເຂົ້າເຖິງພື້ນທີ່ເຮັດວຽກນີ້, ກະລຸນາຕິດຕໍ່ຜູ້ດູແລລະບົບ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

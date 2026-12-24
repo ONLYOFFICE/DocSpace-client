@@ -28,43 +28,106 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "على جانب أي تطبيق is a calque of the old English 'on the side of', and جميع ويب هوك الخاصة بك is ungrammatical.",
+          "suggestion": "استخدم ويب هوك لتشغيل إجراءات مخصصة في تطبيقات أو مواقع ويب أخرى عند وقوع أحداث معينة في {{organizationName}} {{productName}}.\nأنشئ الويب هوك وأدره من هنا، وقم بتكوينه حسب الحاجة، وراجع السجل لمتابعة أدائه.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows the old English \"on the side of any application\" as \"alongside the program\", so it no longer says that actions run in other apps.",
+          "suggestion": "{{organizationName}} {{productName}}-də müəyyən hadisələr baş verdikdə digər tətbiqlərdə və ya veb-saytlarda fərdi əməliyyatları işə salmaq üçün webhook-lardan istifadə edin.\nBurada webhook-larınızı yaradın və idarə edin, lazım olduqda konfiqurasiya edin və hər birinin necə işlədiyini izləmək üçün tarixçə jurnalını yoxlayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhook is 'уеб кука' in the section, and the first sentence is a clumsy calque that is hard to read.",
+          "suggestion": "Използвайте уеб куки, за да задействате персонализирани действия в други приложения или сайтове, когато настъпят определени събития в {{organizationName}} {{productName}}.\nТук можете да създавате и управлявате уеб куките си, да ги конфигурирате според нуждите си и да преглеждате хронологията, за да следите как работи всяка от тях.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The English plural 'webhooks' is left in the text, and 'audit výkonnosti' is a calque.",
+          "suggestion": "Pomocí webhooků můžete spouštět vlastní akce v jiných aplikacích nebo na webových stránkách, kdykoli v {{organizationName}} {{productName}} nastanou určité události.\nZde můžete webhooky vytvářet a spravovat, podle potřeby je konfigurovat a v historii sledovat, jak jednotlivé webhooky fungují.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows the older English text: 'auf der Seite jeder ... Anwendung' is a calque, 'Events' is left in English, and tracking performance is described as searching the history.",
+          "suggestion": "Verwenden Sie Webhooks, um benutzerdefinierte Aktionen in anderen Apps oder auf Websites auszulösen, sobald bestimmte Ereignisse in {{organizationName}} {{productName}} eintreten.\nErstellen und verwalten Sie hier Ihre Webhooks, konfigurieren Sie sie nach Bedarf und prüfen Sie im Verlauf, wie jeder einzelne funktioniert.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows the old English with the calque 'στην πλευρά οποιασδήποτε εφαρμογής' (on the side of any application), and 'τους' does not agree with 'κάθε webhook'.",
+          "suggestion": "Χρησιμοποιήστε webhooks για να ενεργοποιείτε προσαρμοσμένες ενέργειες σε άλλες εφαρμογές ή ιστότοπους όταν συμβαίνουν συγκεκριμένα συμβάντα στο {{productName}} του {{organizationName}}.\nΔημιουργήστε και διαχειριστείτε τα webhooks σας εδώ, ρυθμίστε τα όπως χρειάζεται και ελέγξτε το ιστορικό για να παρακολουθείτε την απόδοση του καθενός.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Basado en' agrees with nothing, 'en el lado de cualquier aplicación' is a calque, and the text follows an older English wording.",
+          "suggestion": "Utilice webhooks para activar acciones personalizadas en otras aplicaciones o sitios web cuando se produzcan determinados eventos en {{organizationName}} {{productName}}.\nCree y gestione aquí sus webhooks, configúrelos según sus necesidades y consulte el historial para supervisar el rendimiento de cada uno.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,37 +139,91 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The text follows an older English version: it promises to download the history, and 'sur le côté de n'importe quelle application' is a calque.",
+          "suggestion": "Utilisez les webhooks pour déclencher des actions personnalisées dans d'autres applications ou sites web lorsque des événements spécifiques se produisent dans {{organizationName}} {{productName}}.\nCréez et gérez vos webhooks ici, configurez-les selon vos besoins et consultez l'historique pour suivre le fonctionnement de chacun d'eux.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'webhook' is translated literally as 'web hook'; the page title uses 'վեբհուկ'.",
+          "suggestion": "Օգտագործեք վեբհուկներ՝ ձեր կողմից օգտագործվող ցանկացած հավելվածի կամ կայքի վրա հատուկ գործողություններ կատարելու համար՝ հիմնված {{organizationName}} {{productName}}-ի տարբեր իրադարձությունների վրա:\nԱյստեղ դուք կարող եք ստեղծել և կառավարել ձեր բոլոր վեբհուկները, կարգավորել դրանք և թերթել յուրաքանչյուր վեբհուկի պատմությունը՝ դրանց կատարողականությունը ստուգելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows an older English text: 'trigger in other apps whenever specific events happen' and the history log are not rendered.",
+          "suggestion": "Utilizza i webhook per attivare azioni personalizzate in altre app o siti web ogni volta che si verificano eventi specifici in {{organizationName}} {{productName}}.\nCrea e gestisci qui i tuoi webhook, configurali in base alle tue esigenze e consulta la cronologia per verificare il funzionamento di ciascuno.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「側で」 is a calque, and the second sentence is tangled with 「すべてのウェブフック」 and 「パフォーマンスを監査」.",
+          "suggestion": "ウェブフックを使用すると、{{organizationName}} {{productName}}で特定のイベントが発生したときに、他のアプリやウェブサイトでカスタムアクションを実行できます。\nここでウェブフックを作成・管理し、必要に応じて設定し、履歴ログで各ウェブフックの動作状況を確認できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows the old English with calques: '웹 사이트 측면에서' and '성능을 감사' (audit performance) instead of tracking how each webhook works.",
+          "suggestion": "웹훅을 사용하면 {{organizationName}} {{productName}}에서 특정 이벤트가 발생할 때마다 다른 앱이나 웹사이트에서 사용자 지정 작업을 트리거할 수 있습니다.\n여기에서 웹훅을 생성 및 관리하고, 필요에 맞게 구성하고, 기록 로그에서 각 웹훅의 작동 상태를 확인하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The first letter is lost (ຊ້ instead of ໃຊ້), the text follows an older English version and \"history\" is history as a science",
+          "suggestion": "ໃຊ້ webhooks ເພື່ອກະຕຸ້ນການດຳເນີນການທີ່ກຳນົດເອງໃນແອັບ ຫຼື ເວັບໄຊທ໌ອື່ນ ທຸກຄັ້ງທີ່ມີເຫດການສະເພາະເກີດຂຶ້ນໃນ {{organizationName}} {{productName}}.\nສ້າງ ແລະ ຈັດການ webhooks ຂອງທ່ານທີ່ນີ້, ຕັ້ງຄ່າພວກມັນຕາມຄວາມຕ້ອງການ, ແລະ ກວດເບິ່ງບັນທຶກປະຫວັດເພື່ອຕິດຕາມການເຮັດວຽກຂອງແຕ່ລະອັນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,31 +235,76 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Renders an older English text: 'aan de kant van elke toepassing of website die u gebruikt' instead of other apps, and 'whenever specific events happen' is lost.",
+          "suggestion": "Gebruik webhooks om aangepaste acties in andere apps of websites te activeren wanneer er specifieke gebeurtenissen plaatsvinden in {{organizationName}} {{productName}}.\nMaak en beheer hier uw webhooks, configureer ze naar wens en bekijk het geschiedenislogboek om te volgen hoe elke webhook presteert.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows an older English text and lacks the comma closing 'z której korzystasz', so the sentence reads wrongly.",
+          "suggestion": "Używaj webhooków, aby wyzwalać niestandardowe działania w innych aplikacjach lub witrynach, gdy w {{organizationName}} {{productName}} wystąpią określone zdarzenia.\nTutaj możesz tworzyć webhooki i nimi zarządzać, konfigurować je zgodnie z potrzebami oraz sprawdzać w historii, jak działa każdy z nich.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\", \"gerir\" instead of \"gerenciar\"; this string uses the other word.",
+          "suggestion": "Use webhooks para executar ações personalizadas em qualquer aplicação ou site que esteja a usar com base em vários eventos no {{organizationName}} {{productName}}.\nAqui, pode criar e gerir todos os seus webhooks, configurá-los e navegar no histórico de cada webhook para auditar o seu desempenho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows the old English wording ('any application you are using based on various events', 'audit their performance') instead of the current text.",
+          "suggestion": "Use webhooks para acionar ações personalizadas em outros aplicativos ou sites sempre que eventos específicos ocorrerem no {{organizationName}} {{productName}}.\nCrie e gerencie seus webhooks aqui, configure-os conforme necessário e consulte o histórico para acompanhar o desempenho de cada um.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows an older English text with the calque 'pe partea oricărei aplicații' and the odd 'a le audita performanța'.",
+          "suggestion": "Utilizați webhook-uri pentru a declanșa acțiuni personalizate în alte aplicații sau site-uri web ori de câte ori au loc anumite evenimente în {{organizationName}} {{productName}}.\nCreați și gestionați aici webhook-urile, configurați-le după cum este necesar și consultați istoricul pentru a urmări cum funcționează fiecare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +316,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows an older English text, with the calque 'on the side of any application'.",
+          "suggestion": "{{organizationName}} {{productName}} හි නිශ්චිත සිදුවීම් සිදු වන සෑම විටම වෙනත් යෙදුම් හෝ වෙබ් අඩවිවල අභිරුචි ක්‍රියා ක්‍රියාරම්භ කිරීමට webhooks භාවිතා කරන්න.\nඔබගේ webhooks මෙහි නිර්මාණය කර කළමනාකරණය කරන්න, අවශ්‍ය පරිදි ඒවා වින්‍යාස කරන්න, සහ එක් එක් webhook එකේ ක්‍රියාකාරිත්වය නිරීක්ෂණය කිරීමට ඉතිහාස ලොගය පරීක්ෂා කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,19 +349,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text, has a Latin 'w' inside 'wеб', and joins 'креирати' and 'управљати' to one object in the wrong case.",
+          "suggestion": "Користите webhook-ове да бисте покретали прилагођене радње у другим апликацијама или на веб-сајтовима кад год се одређени догађаји десе у {{organizationName}} {{productName}}-у.\nОвде креирајте webhook-ове и управљајте њима, конфигуришите их по потреби и прегледајте историју да бисте пратили како сваки од њих ради.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows the old English text, leaves 'webhooks' uninflected in English, and 'izvedbu' is not the word for how a webhook performs. / The plural of webhook is inflected (webhookovi) elsewhere.",
+          "suggestion": "Koristite webhookove da biste pokrenuli prilagođene akcije u drugim aplikacijama ili na veb-sajtovima kad god se dogode određeni događaji u {{organizationName}} {{productName}}.\nOvde kreirajte webhookove i upravljajte njima, konfigurišite ih po potrebi i pregledajte istoriju da biste pratili kako svaki od njih radi.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows the old English ('at the side of any website you use'), and 'webhook’larını' has the wrong possessive person.",
+          "suggestion": "{{organizationName}} {{productName}} üzerinde belirli olaylar gerçekleştiğinde diğer uygulamalarda veya web sitelerinde özel eylemleri tetiklemek için webhook'ları kullanın.\nWebhook'larınızı buradan oluşturup yönetin, gerektiği gibi yapılandırın ve her birinin nasıl çalıştığını izlemek için geçmiş günlüğüne göz atın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

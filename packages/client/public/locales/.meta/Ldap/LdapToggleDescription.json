@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+          "suggestion": "Aktivieren Sie diese Option, um Benutzer von Ihrem LDAP-Server automatisch zum Arbeitsbereich hinzuzufügen. Sie können sich mit ihren LDAP-Anmeldedaten anmelden: Passwörter werden nicht lokal gespeichert, und die Anmeldung wird direkt mit dem LDAP-Server überprüft.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,19 +103,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Keeps the old wording with a garbled last sentence, stray spaces and the spellings 「ユーザ」 and 「サーバ」 / Mixes 「ユーザ」 and 「サーバ」 with 「ユーザー」 and 「サーバー」",
+          "suggestion": "オンにすると、LDAPサーバーからワークスペースにユーザーが自動的に追加されます。ユーザーはLDAPの認証情報を使用してサインインできます。パスワードはローカルに保存されず、サインインはLDAPサーバーで直接検証されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The last sentence follows an older text and says that the workspace authenticates users who send their login to the LDAP server.",
+          "suggestion": "LDAP 서버의 사용자를 워크스페이스에 자동으로 추가하려면 이 옵션을 활성화하세요. 추가된 사용자는 LDAP 자격 증명으로 로그인할 수 있습니다. 비밀번호는 로컬에 저장되지 않으며, 로그인은 LDAP 서버에서 직접 확인됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for server is ເຊີບເວີ. / The settled term for server is ເຊີບເວີ.",
+          "suggestion": "ເປີດໃຊ້ຕົວເລືອກນີ້ເພື່ອເພີ່ມຜູ້ໃຊ້ຈາກເຊີບເວີ LDAP ຂອງທ່ານເຂົ້າສູ່ພື້ນທີ່ເຮັດວຽກໂດຍອັດຕະໂນມັດ. ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບໄດ້ໂດຍໃຊ້ຂໍ້ມູນຮັບຮອງ LDAP ຂອງເຂົາເຈົ້າ: ລະຫັດຜ່ານຈະບໍ່ຖືກເກັບໄວ້ໃນເຄື່ອງ, ແລະ ການເຂົ້າສູ່ລະບົບຈະຖືກກວດສອບໂດຍກົງກັບເຊີບເວີ LDAP.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"palavra-passe\" instead of \"senha\"; this string uses the other word.",
+          "suggestion": "Ative esta opção para adicionar automaticamente utilizadores do seu servidor LDAP ao espaço de trabalho. Eles poderão iniciar sessão com as suas credenciais LDAP: as palavras-passe não são armazenadas localmente, e os inícios de sessão são verificados diretamente com o servidor LDAP.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -190,7 +235,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Password is 'şifre'; 'parola' is reserved for the passphrase. / Password is 'şifre'; 'parola' is reserved for the passphrase.",
+          "suggestion": "LDAP sunucunuzdaki kullanıcıları çalışma alanına otomatik olarak eklemek için bunu açın. Kullanıcılar LDAP kimlik bilgileriyle oturum açabilecek: şifreler yerel olarak saklanmaz ve oturum açma işlemleri doğrudan LDAP sunucusuyla doğrulanır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

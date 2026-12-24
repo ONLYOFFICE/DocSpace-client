@@ -17,6 +17,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"recarga\" instead of \"carregamento\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "A sua recarga de {{amount}} de {{date}} ainda está a ser processada",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article before the date is missing.",
+          "suggestion": "Η φόρτισή σας ποσού {{amount}} από τις {{date}} βρίσκεται ακόμη υπό επεξεργασία",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Papildinājums' is the term for an add-on; a wallet top-up is 'papildināšana'.",
+          "suggestion": "Jūsu {{date}} veiktā maka papildināšana par {{amount}} joprojām tiek apstrādāta",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

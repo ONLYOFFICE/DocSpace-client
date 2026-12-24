@@ -28,19 +28,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "minor",
+          "description": "A limit is exceeded, not an amount; 'Storage space amount' is also unidiomatic.",
+          "suggestion": "The storage space limit is about to be exceeded: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The pronoun in تجاوزها does not agree with the subject حجم, and it is the limit that is exceeded.",
+          "suggestion": "مساحة التخزين على وشك تجاوز الحد الأقصى: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the volume is about to pass; it is the limit that is about to be exceeded.",
+          "suggestion": "Yaddaş sahəsi limiti keçmək üzrədir: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +79,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "An extra period after the numbers, unlike the sibling banners; also a limit is exceeded, not an amount.",
+          "suggestion": "Limit úložného prostoru bude brzy překročen: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +100,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "ποσό is used of money, and it is the limit that is about to be exceeded; storage is αποθηκευτικός χώρος.",
+          "suggestion": "Το όριο για τον αποθηκευτικό χώρο πρόκειται να ξεπεραστεί: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -88,7 +133,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Colloquial 'the quantity almost gets exceeded' in broken grammar; the limit is what is exceeded.",
+          "suggestion": "Պահեստային տարածքի սահմանաչափը շուտով կգերազանցվի՝ {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +160,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage space is '스토리지 공간' in the sibling banners, and the limit is not mentioned.",
+          "suggestion": "스토리지 공간이 곧 한도를 초과할 예정입니다: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -136,7 +199,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'capacidade de armazenamento do espaço' reads as the storage capacity of a form space; the workspace storage limit is meant.",
+          "suggestion": "O limite do espaço de armazenamento está prestes a ser excedido: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,13 +226,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling banners say 'лимит объема хранилища'; the volume itself is not exceeded, its limit is.",
+          "suggestion": "Лимит объема хранилища скоро будет превышен: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage uses another word than most of the interface.",
+          "suggestion": "ගබඩා ඉඩ ප්‍රමාණය ඉක්මවීමට ආසන්නයි: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +268,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letter in 'ће', and storage is 'складишни простор'.",
+          "suggestion": "Количина складишног простора ће ускоро бити прекорачена: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage space is 'skladišni prostor' in the sibling banners; 'memorijski prostor' suggests memory.",
+          "suggestion": "Količina skladišnog prostora će uskoro biti prekoračena: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,13 +310,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'sắp vượt quá' has no object, so the limit is not mentioned, and the space after the colon is missing.",
+          "suggestion": "Sắp vượt quá giới hạn dung lượng lưu trữ: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'存储空间数量' (number of storage spaces) is wrong usage; storage space has a size, not a count.",
+          "suggestion": "存储空间即将超出限制：{{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

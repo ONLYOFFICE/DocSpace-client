@@ -43,6 +43,14 @@
         {
           "type": "variable_mismatch",
           "description": "Expected variables {{success}}, {{total}} but got {{total}}"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Համայնված' does not mean 'synchronized'.",
+          "suggestion": "Սինխրոնացված է {{success}}՝ {{total}}-ից",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -65,6 +73,14 @@
         {
           "type": "variable_mismatch",
           "description": "Expected variables {{success}}, {{total}} but got {{success}}"
+        },
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "The word is corrupted: 'Синхзировано'.",
+          "suggestion": "Синхронизировано: {{success}} из {{total}}",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -76,6 +92,149 @@
         {
           "type": "variable_mismatch",
           "description": "Expected variables {{success}}, {{total}} but got {{total}}"
+        },
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Out of' is lost, so two bare numbers stand side by side.",
+          "suggestion": "Sinhronizirano: {{success}} od {{total}}",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Synchron' is a truncated word and the spaces round the colon are wrong.",
+          "suggestion": "Synchronisés : {{success}} sur {{total}}",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word is cut to 'Sincron' and the space after the variable is missing.",
+          "suggestion": "Sincronizado: {{success}} de {{total}}",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'Sinhronov' is not a word, and the spaces around the number are missing.",
+          "suggestion": "Sinhronizovano: {{success}} od {{total}}",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The counter '개' must be attached to the number.",
+          "suggestion": "동기화됨: {{total}}개 중 {{success}}개",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo: 'Synronoitu' instead of 'Synkronoitu'.",
+          "suggestion": "Synkronoitu: {{success}} / {{total}}",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The ending \"-dən\" on a variable number breaks vowel harmony for many values (10-dan, 6-dan).",
+          "suggestion": "Sinxronlaşdırıldı: {{success}} / {{total}}",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Sinchronizēts' is misspelled.",
+          "suggestion": "Sinhronizēts: {{success}} no {{total}}",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Synchronized' is misspelled and the 'out of' relation between the two numbers is lost.",
+          "suggestion": "සමමුහුර්ත කර ඇත: {{total}} න් {{success}}ක්",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Out of\" is translated as \"exit from\", and the word for synchronized is garbled. / \"Out of\" is translated as \"exit from\", and the word for synchronized is garbled.",
+          "suggestion": "ຊິງຄ໌ແລ້ວ: {{success}} ຈາກທັງໝົດ {{total}}",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

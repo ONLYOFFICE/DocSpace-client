@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Προσθέστε αρχεία από {{files}}, {{rooms}}, {{forms}} ή από άλλους AI πράκτορες",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -124,7 +133,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section names are inserted in the nominative, giving 'z Pliki, Pokoje, Formularze'; a carrier noun is needed.",
+          "suggestion": "Dodaj pliki z sekcji {{files}}, {{rooms}}, {{forms}} lub od innych agentów AI",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -160,13 +178,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section names are inserted in the nominative after 'z', so the case is wrong; a carrier noun is needed.",
+          "suggestion": "Pridajte súbory zo sekcií {{files}}, {{rooms}}, {{forms}} alebo od iných AI agentov",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section names are inserted in the nominative after 'iz', which gives 'iz Datoteke, Sobe, Obrazci'.",
+          "suggestion": "Dodajte datoteke iz razdelkov {{files}}, {{rooms}}, {{forms}} ali iz drugih AI agentov",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

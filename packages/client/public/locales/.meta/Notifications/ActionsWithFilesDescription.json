@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uploads are called التحميلات, which Arabic interfaces commonly use for downloads; the term for upload is رفع.",
+          "suggestion": "تُبرز الشارات أنشطة الملفات مثل عمليات الرفع والتعديل والمشاركة في تطبيقات {{files}} و{{rooms}} و{{forms}} ووكلاء الذكاء الاصطناعي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -58,13 +67,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Τα εμβλήματα επισημαίνουν τις δραστηριότητες αρχείων, όπως μεταφορτώσεις, επεξεργασίες και κοινοποιήσεις, στις εφαρμογές {{files}}, {{rooms}}, {{forms}} και AI πράκτορες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uploads is 'subidas' while the settled term is 'cargar / carga'.",
+          "suggestion": "Los distintivos resaltan las actividades de archivos, como cargas, ediciones y comparticiones, en las aplicaciones {{files}}, {{rooms}}, {{forms}} y agentes de IA.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Badges' (notification marks) is translated as 'information cards'.",
+          "suggestion": "Ծանուցման նշաններն ընդգծում են ֆայլերի գործողությունները՝ վերբեռնումները, խմբագրումները և կիսումները, {{files}}, {{rooms}}, {{forms}} և ԱԲ գործակալներ հավելվածներում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -160,7 +196,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Menovky' are name tags; notification badges are 'odznaky'.",
+          "suggestion": "Odznaky zvýrazňujú aktivitu súborov, ako sú nahrávania, úpravy a zdieľania, v aplikáciách {{files}}, {{rooms}}, {{forms}} a AI agenti.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -184,7 +229,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Značke ističu aktivnosti nad datotekama, kao što su otpremanja, uređivanja i deljenja, u aplikacijama {{files}}, {{rooms}}, {{forms}} i AI agenti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +256,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Danh hiệu' is an honorary title, not a notification badge.",
+          "suggestion": "Huy hiệu làm nổi bật các hoạt động tệp như tải lên, chỉnh sửa và chia sẻ trong các ứng dụng {{files}}, {{rooms}}, {{forms}} và tác nhân AI.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

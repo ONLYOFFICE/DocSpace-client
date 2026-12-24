@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Virtual Data Room is called 'tietohuone', which is the term for a Knowledge room; the room type is 'virtuaalinen datahuone'.",
+          "suggestion": "Jakaaksesi lomakkeen ja määrätäksesi rooleja huoneen osallistujille lomakkeen täyttöä varten, luo virtuaalinen datahuone.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +91,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'կիսվել' governs the instrumental case, so 'Ձևը կիսվելու' is ungrammatical; it must be 'Ձևով կիսվելու'.",
+          "suggestion": "Ձևով կիսվելու և սենյակի մասնակիցներին այն լրացնելու դերեր նշանակելու համար խնդրում ենք ստեղծել Վիրտուալ Տվյալների Սենյակ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type the user has to pick is labelled 'Virtual Data Room', not 'Stanza di dati virtuale'.",
+          "suggestion": "Per condividere il modulo e assegnare ruoli ai partecipanti della stanza per la compilazione, crea una Virtual Data Room.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,13 +127,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room participants' uses 룸 instead of the settled 방 (compare the sibling SelectorInfoBarOfVDRDescription). / Room participants are '방 참가자' in the sibling string, not '룸 참여자'.",
+          "suggestion": "양식을 공유하고 양식 작성을 위해 방 참가자에게 역할을 할당하려면 가상 데이터 룸을 생성하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Contains meaningless words: ກາບແບ່ງ for \"share\" and \"room if data\" for \"data room\", so the sentence cannot be understood; the English name is also left in brackets.",
+          "suggestion": "ເພື່ອແບ່ງປັນແບບຟອມຂອງທ່ານ ແລະ ມອບໝາຍບົດບາດໃຫ້ຜູ້ເຂົ້າຮ່ວມຫ້ອງສຳລັບການຕື່ມຂໍ້ມູນ, ກະລຸນາສ້າງຫ້ອງຂໍ້ມູນດິຈິຕອນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Data Kamer' is a compound and must be written as one word. / The compound 'datakamer' is one word in Dutch.",
+          "suggestion": "Maak een virtuele datakamer om uw formulier te delen en rollen toe te wijzen aan de deelnemers in de kamer voor het invullen ervan.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The string calls the same room both 'camerei' and 'Sala'.",
+          "suggestion": "Pentru a partaja formularul și a atribui roluri participanților la sală pentru completarea acestuia, creați o Sală virtuală de date.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses another word for 'form' and another name for Virtual Data Room than the rest of the interface.",
+          "suggestion": "ඔබේ පෝරමය බෙදා ගැනීමට සහ එය පිරවීම සඳහා කාමරයේ සහභාගිවන්නන්ට භූමිකා පැවරීමට, කරුණාකර අතථ්‍ය දත්ත කාමරයක් සාදන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +250,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is written 'virtuelna soba za podatke' elsewhere; here 'Sobu' is capitalised in the middle of the name.",
+          "suggestion": "Da biste podelili svoj obrazac i dodelili uloge učesnicima sobe da ga popune, molimo kreirajte virtuelnu sobu za podatke.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +283,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is named '虚拟数据室' (the industry term), not '虚拟数据房间'.",
+          "suggestion": "要共享表单并为房间成员分配填写角色，请创建虚拟数据室。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

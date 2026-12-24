@@ -22,7 +22,151 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong preposition: permissions are changed for people, not \"to\" them.",
+          "suggestion": "Change user permissions for the invited people.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Permisiuni' lacks the article, 'invitaților' reads as the Guest role and a cedilla letter is used.",
+          "suggestion": "Schimbați permisiunile acordate persoanelor invitate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Change user's permissions to the invited people\" is ungrammatical, and the final mark is a Latin period.",
+          "suggestion": "Փոխեք հրավիրված մարդկանց թույլտվությունները։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Změňte oprávnění na pozvané osoby' means changing the permissions into invited people; the permissions of the invited people are meant.",
+          "suggestion": "Změňte uživatelská oprávnění pozvaných osob.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A full-sentence hint telling the user what to do is in the infinitive; it needs the polite imperative.",
+          "suggestion": "Altere as permissões de utilizador das pessoas convidadas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Permissions are 'الصلاحيات' in the interface, not 'أذونات'.",
+          "suggestion": "غيّر صلاحيات المستخدم للأشخاص المدعوين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Permissions are changed 'of' people in Greek; στα copies the wrong English preposition.",
+          "suggestion": "Αλλάξτε τα δικαιώματα χρήστη των προσκεκλημένων ατόμων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Vaihda käyttäjäoikeudet kutsutuille ihmisille' is a calque that reads as swapping permissions to people.",
+          "suggestion": "Muuta kutsuttujen henkilöiden käyttöoikeuksia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as 'change user permissions into the invited people'; it should be 'for the invited people'.",
+          "suggestion": "ආරාධිත පුද්ගලයින් සඳහා පරිශීලක අවසර වෙනස් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"The invited people\" is translated as \"those who invite\".",
+          "suggestion": "ປ່ຽນສິດຜູ້ໃຊ້ຂອງຜູ້ທີ່ຖືກເຊີນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

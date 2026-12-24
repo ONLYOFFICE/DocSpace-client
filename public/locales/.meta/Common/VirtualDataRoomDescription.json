@@ -28,25 +28,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The list of three actions has no 'and' before the last one.",
+          "suggestion": "Use VDR for advanced file security and transparency. Set watermarks, automatically index and track all content, and restrict downloading and copying.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Index is rendered as the bare verb 'number', while the feature is called الفهرسة everywhere.",
+          "suggestion": "استخدم غرفة البيانات الافتراضية لأمان متقدم للملفات وشفافية. ضع علامات مائية، وفهرس كل المحتوى وتتبعه تلقائيًا، وقيّد التنزيل والنسخ.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Təkmilləşdirilmiş fayl təhlükəsizliyi və şəffaflıq üçün VDR-dən istifadə edin. Su nişanlarını təyin edin, bütün məzmunu avtomatik indeksləşdirib izləyin, endirməni və kopyalamağı məhdudlaşdırın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The second sentence switches from imperatives to a list of verbal nouns without a verb.",
+          "suggestion": "Използвайте VDR за разширена сигурност и прозрачност на файловете. Задавайте водни знаци, автоматично индексирайте и проследявайте цялото съдържание, ограничавайте изтеглянето и копирането.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -100,7 +136,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plain dictionary forms where the interface addresses the user in the polite form.",
+          "suggestion": "高度なファイルセキュリティと透明性のためにVDRを使用します。透かしを設定し、すべてのコンテンツを自動的にインデックス化して追跡し、ダウンロードとコピーを制限できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,13 +157,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ໃຊ້ VDR ເພື່ອຄວາມປອດໄພຂອງໄຟລ໌ ແລະ ຄວາມໂປ່ງໃສຂັ້ນສູງ. ກຳນົດເຄື່ອງໝາຍນ້ຳ, ສ້າງດັດຊະນີ ແລະ ຕິດຕາມເນື້ອຫາທັງໝົດໂດຍອັດຕະໂນມັດ, ຈຳກັດການດາວໂຫຼດ ແລະ ການສຳເນົາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Papildu failu drošībai' reads as security of additional files; 'advanced security' is meant.",
+          "suggestion": "Izmantojiet VDR uzlabotai failu drošībai un pārredzamībai. Iestatiet ūdenszīmes, automātiski indeksējiet un izsekojiet visu saturu, ierobežojiet lejupielādi un kopēšanu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +193,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Ograniczaj pobierania' has the wrong case and number.",
+          "suggestion": "VDR zapewnia zaawansowane zabezpieczenia i przejrzystość plików. Dodawaj znaki wodne, automatycznie indeksuj i śledź całą zawartość, a także ograniczaj pobieranie i kopiowanie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'arquivos', 'download' instead of the settled 'transferência', and no 'e' before the last action. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Use a VDR para segurança e transparência avançadas de ficheiros. Defina marcas d'água, indexe e acompanhe automaticamente todo o conteúdo e restrinja a transferência e a cópia.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,19 +229,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Watermark is 'inscripționare' elsewhere, and the abbreviation CVD comes from 'cameră', while the room is 'Sală virtuală de date (VDR)'.",
+          "suggestion": "Folosiți VDR pentru securitate și transparență avansată a fișierelor. Setați inscripționări, indexați și urmăriți automat tot conținutul, restricționați descărcarea și copierea.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restricts downloading, but 'загрузка' is the interface word for upload.",
+          "suggestion": "Используйте виртуальную комнату данных, чтобы обеспечить эффективный контроль и прозрачность при работе с документами. Добавьте водяные знаки, индексируйте и отслеживайте весь контент автоматически, ограничьте скачивание и копирование.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Set watermarks' became 'writing in seals' and 'track' became 'finding'.",
+          "suggestion": "වඩාත් දියුණු ගොනු ආරක්ෂාවක් සහ විනිවිදභාවයක් සඳහා VDR භාවිතා කරන්න. ජල සලකුණු සකසන්න, සියලුම අන්තර්ගතය ස්වයංක්‍රීයව සූචිගත කර නිරීක්ෂණය කරන්න, බාගැනීම සහ පිටපත් කිරීම සීමා කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +286,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Користите VDR за напредну сигурност и транспарентност датотека. Поставите водене жигове, аутоматски индексирајте и пратите сав садржај, ограничите преузимање и копирање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Koristite VDR za naprednu sigurnost i transparentnost datoteka. Postavite vodene žigove, automatski indeksirajte i pratite sav sadržaj, ograničite preuzimanje i kopiranje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +328,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Sử dụng VDR để minh bạch và bảo mật tệp nâng cao. Đặt watermark, tự động lập chỉ mục và theo dõi tất cả nội dung, hạn chế tải xuống và sao chép.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Заполненные ответы' is not said in Russian: forms are filled in, answers are received.",
+          "suggestion": "Кратко изложите полученные ответы в текущем пространстве форм и выделите ключевые выводы, общие закономерности, различия и практические рекомендации. Если эта информация не указана, спросите меня о форме, периоде, сегменте респондентов и вопросах, которые нужно включить.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'current' is attached to the forms instead of the space.",
+          "suggestion": "Ամփոփեք ձևերի ընթացիկ տարածքի լրացված պատասխանները և առանձնացրեք հիմնական եզրահանգումները, ընդհանուր օրինաչափությունները, տարբերություններն ու գործնական դիտարկումները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ձևի, ամսաթվերի միջակայքի, պատասխանողների հատվածի և ներառվող հարցերի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Patterns' is rendered as 'шаблоне', the interface term for templates.",
+          "suggestion": "Сажми завршене одговоре у тренутном простору образаца и истакни кључне налазе, уобичајене тенденције, разлике и примењиве увиде. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Заповнені відповіді\" is a wrong collocation: forms are filled in, answers are received.",
+          "suggestion": "Стисло опишіть отримані відповіді в поточному просторі форм і виділіть ключові висновки, загальні закономірності, відмінності та практичні рекомендації. Якщо ця інформація не вказана, запитайте мене про форму, період, сегмент респондентів і питання, які потрібно включити.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Respondent segment' is rendered as the group of recipients (αποδεκτών) instead of those who answered; also 'ρωτήστε με τη φόρμα' reads as 'ask using the form'.",
+          "suggestion": "Συνοψίστε τις ολοκληρωμένες απαντήσεις του τρέχοντος χώρου φορμών και επισημάνετε τα βασικά ευρήματα, τα κοινά μοτίβα, τις διαφορές και τα αξιοποιήσιμα συμπεράσματα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τη φόρμα, το χρονικό διάστημα, την ομάδα των ερωτηθέντων και τις ερωτήσεις που θα συμπεριληφθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Përmblidhni përgjigjet e përfunduara në hapësirën aktuale të formularëve dhe theksoni konstatimet kryesore, modelet e përbashkëta, ndryshimet dhe përfundimet e zbatueshme. Nëse ky informacion nuk është dhënë, më pyetni për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

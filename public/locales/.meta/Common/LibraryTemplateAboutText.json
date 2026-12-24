@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The word template is lost ('ready-made form') and AI agents is written with Latin AI instead of وكلاء الذكاء الاصطناعي.",
+          "suggestion": "هذا قالب نموذج جاهز يمكنك استخدامه كنقطة بداية لمستندك. اختره، وخصّص الحقول وفقًا لاحتياجاتك، ثم شاركه للتعبئة. يتم حفظ النماذج المكتملة في «نماذجي»، حيث يمكنك مراجعتها أو تنزيلها أو معالجتها باستخدام وكلاء الذكاء الاصطناعي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Bu, sənədiniz üçün başlanğıc nöqtəsi kimi istifadə edə biləcəyiniz hazır forma şablonudur. Onu seçin, sahələri ehtiyaclarınıza uyğunlaşdırın, sonra doldurulması üçün paylaşın. Tamamlanmış formalar «Mənim formalarım»da saxlanılır, orada onları nəzərdən keçirə, endirə və ya AI agentləri ilə emal edə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,25 +64,61 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The closing quotation mark is wrong for Czech, and the section name needs a carrier noun after 'do'.",
+          "suggestion": "Toto je hotová šablona formuláře, kterou můžete použít jako výchozí bod pro svůj dokument. Vyberte ji, přizpůsobte pole svým potřebám a pak ji sdílejte k vyplnění. Vyplněné formuláře se ukládají do sekce „Moje formuláře“, kde je můžete zkontrolovat, stáhnout nebo zpracovat pomocí AI agentů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The closing quotation mark is the English one instead of the German one.",
+          "suggestion": "Dies ist eine fertige Formularvorlage, die Sie als Ausgangspunkt für Ihr Dokument verwenden können. Wählen Sie sie aus, passen Sie die Felder an Ihre Bedürfnisse an und teilen Sie sie dann zum Ausfüllen. Ausgefüllte Formulare werden in „Meine Formulare“ gespeichert, wo Sie sie überprüfen, herunterladen oder mit KI-Agenten verarbeiten können.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The accusative article στις is followed by a section name in the nominative ('στις «Οι Φόρμες μου»').",
+          "suggestion": "Αυτό είναι ένα έτοιμο πρότυπο φόρμας που μπορείτε να χρησιμοποιήσετε ως αφετηρία για το έγγραφό σας. Επιλέξτε το, προσαρμόστε τα πεδία στις ανάγκες σας και μετά μοιραστείτε το για συμπλήρωση. Οι συμπληρωμένες φόρμες αποθηκεύονται στην ενότητα «Οι φόρμες μου», όπου μπορείτε να τις ελέγξετε, να τις κατεβάσετε ή να τις επεξεργαστείτε με AI πράκτορες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The whole text uses informal 'tú' while the interface uses 'usted', and 'compártela para rellenar' lacks an object.",
+          "suggestion": "Esta es una plantilla de formulario lista para usar como punto de partida para su documento. Selecciónela, personalice los campos según sus necesidades y luego compártala para que la rellenen. Los formularios completados se guardan en «Mis formularios», donde puede revisarlos, descargarlos o procesarlos con agentes de IA.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,13 +136,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Gallery template is 'ձևանմուշ' in the title above this text, and 'share' has no object.",
+          "suggestion": "Սա պատրաստի ձևանմուշ է, որը կարող եք օգտագործել որպես ձեր փաստաթղթի մեկնարկային կետ: Ընտրեք այն, հարմարեցրեք դաշտերը ձեր կարիքներին, ապա կիսվեք դրանով՝ լրացնելու համար: Լրացված ձևերը պահվում են «Իմ ձևեր»-ում, որտեղ կարող եք վերանայել, ներբեռնել կամ մշակել դրանք ԱԲ գործակալների միջոցով:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'agenti AI' deviates from the settled term 'agenti IA'.",
+          "suggestion": "Questo è un modello di modulo pronto all'uso che puoi utilizzare come punto di partenza per il tuo documento. Selezionalo, personalizza i campi in base alle tue esigenze, poi condividilo per la compilazione. I moduli completati vengono salvati in «I miei moduli», dove puoi esaminarli, scaricarli o elaborarli con agenti IA.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -142,13 +214,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI agents are 'agenți IA', not 'agenți AI'.",
+          "suggestion": "Acesta este un șablon de formular gata de utilizat ca punct de plecare pentru documentul dumneavoastră. Selectați-l, personalizați câmpurile în funcție de nevoile dumneavoastră, apoi partajați-l pentru completare. Formularele completate sunt salvate în «Formularele mele», unde le puteți examina, descărca sau procesa cu agenți IA.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Download is translated as 'загрузить', which means upload in the interface, and 'сохраняются в раздел' has the wrong case.",
+          "suggestion": "Это готовый шаблон формы, который вы можете использовать в качестве отправной точки для вашего документа. Выберите его, настройте поля в соответствии с вашими потребностями, а затем поделитесь им для заполнения. Заполненные формы сохраняются в разделе «Мои формы», где вы можете просмотреть, скачать или обработать их с помощью ИИ-агентов.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -172,7 +262,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Template is \"model\" in most strings, not \"shabllon\".",
+          "suggestion": "Ky është një model formulari i gatshëm që mund ta përdorni si pikënisje për dokumentin tuaj. Zgjidheni, personalizoni fushat sipas nevojave tuaja, pastaj ndajeni për plotësim. Formularët e plotësuar ruhen te «Formularët e mi», ku mund t'i rishikoni, shkarkoni ose përpunoni me agjentë IA.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -208,7 +307,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Straight ASCII quotes are used in Chinese text where the rest of the interface uses “”.",
+          "suggestion": "这是一个现成的表单模板，您可以将其作为文档的起点使用。选择它，根据您的需求自定义字段，然后共享以供填写。填写完成的表单保存在“我的表单”中，您可以在那里查看、下载或使用 AI 智能体进行处理。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

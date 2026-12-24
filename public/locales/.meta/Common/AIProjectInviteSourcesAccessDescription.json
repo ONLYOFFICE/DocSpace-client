@@ -82,7 +82,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "the role 'Viewer' is 'Դիտող' in the other strings; this one says 'observer'.",
+          "suggestion": "Այս գործակալին հրավիրված յուրաքանչյուր ոք ստանում է Դիտողի դերը նրա բոլոր հմտությունների հավաքածուներում և գիտելիքների բազաներում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Role is 「役割」 in the interface, not 「ロール」",
+          "suggestion": "このエージェントに招待されたユーザーは全員、エージェントのすべてのスキルセットとナレッジベースで閲覧者の役割を得ます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -136,7 +154,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Todos os convidados' reads as 'all guests', which is a user type; everyone who is invited is meant.",
+          "suggestion": "Todas as pessoas convidadas para este agente recebem a função de Visualizador em todos os seus conjuntos de habilidades e bases de conhecimento.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,13 +181,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Viewer role is named differently from the rest of the interface.",
+          "suggestion": "මෙම නියෝජිතයාට ආරාධනා කරන සෑම කෙනෙකුටම එහි සියලුම කුසලතා කට්ටල සහ දැනුම් පදනම් තුළ නරඹන්නා භූමිකාව ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The Viewer role is named with the word for a viewer application or browser.",
+          "suggestion": "Každý, kto je pozvaný k tomuto agentovi, získa rolu Čitateľ vo všetkých jeho sadách zručností a znalostných bázach.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +217,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The role name after \"rolin\" must be indefinite, \"Shikues\".",
+          "suggestion": "Kushdo që ftohet në këtë agjent merr rolin Shikues në të gjitha grupet e tij të aftësive dhe bazat e njohurive.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface spells the term 'plugin', not 'plug-in'.",
+          "suggestion": "Crie um plugin que adicione um item ao menu de contexto de um arquivo. Pergunte-me o que o item deve fazer com o arquivo e, em seguida, crie o plugin.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք փլագին, որը տարր է ավելացնում ֆայլի համատեքստային ընտրացանկում։ Հարցրեք ինձ, թե ինչ պետք է տարրն անի ֆայլի հետ, ապա կառուցեք փլագինը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"plugin\" instead of \"plug-in\"; this string uses the other word.",
+          "suggestion": "Crie um plugin que adicione um item ao menu de contexto de um ficheiro. Pergunte-me o que o item deve fazer com o ficheiro e, em seguida, crie o plugin.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një shtojcë që shton një element në menynë e kontekstit të një skedari. Më pyetni se çfarë duhet të bëjë elementi me skedarin, pastaj ndërtoni shtojcën.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

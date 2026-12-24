@@ -27,6 +27,216 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Such a space' lost 'such', so the instruction seems to apply to any space.",
+          "suggestion": "A criação com base em vários arquivos e pastas não está disponível para este tipo de espaço. Para criar um espaço desse tipo, acesse a seção {{sectionName}} ou use um dos formulários em PDF.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "このタイプのスペースでは、複数のファイルやフォルダに基づく作成は利用できません。そのようなスペースを作成するには、{{sectionName}}セクションに移動するか、PDFフォームのいずれかを使用してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац' and file is 'датотека'; the informal address also differs from the rest.",
+          "suggestion": "Креирање на основу више датотека и фолдера није доступно за ову врсту простора. Да бисте креирали такав простор, идите у одељак {{sectionName}} или користите један од PDF образаца.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The predicate 'недоступне' is written as one word; 'форм PDF' should be 'PDF-форм' as elsewhere.",
+          "suggestion": "Створення на основі кількох файлів і папок недоступне для цього типу простору. Щоб створити такий простір, перейдіть до розділу {{sectionName}} або скористайтеся однією з PDF-форм.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address in a full message, English word order in '{{sectionName}} odeljak', and unsettled terms for file and form. / File is datoteka, not fajl; form is obrazac, not formular.",
+          "suggestion": "Kreiranje na osnovu više datoteka i foldera nije dostupno za ovu vrstu prostora. Da biste kreirali takav prostor, idite u odeljak {{sectionName}} ili koristite jedan od PDF obrazaca.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"secção\" instead of \"seção\"; this string uses the other word.",
+          "suggestion": "A criação baseada em vários ficheiros e pastas não está disponível para este tipo de espaço. Para criar um espaço como este, vá para a secção {{sectionName}} ou use um dos formulários PDF.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'de {{sectionName}} sectie' is English word order, and the bare imperative after 'Om ... te maken' is wrong.",
+          "suggestion": "Creatie op basis van meerdere bestanden en mappen is niet beschikbaar voor dit type ruimte. Om een dergelijke ruimte te maken, gaat u naar de sectie {{sectionName}} of gebruikt u een van de PDF-formulieren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the rest of the interface uses the singular.",
+          "suggestion": "إنشاء مساحة بناءً على عدة ملفات ومجلدات غير متاح لهذا النوع من المساحات. لإنشاء مثل هذه المساحة، انتقل إلى قسم {{sectionName}} أو استخدم أحد نماذج PDF.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong gender: 'eno od obrazcev' should be 'enega od obrazcev'.",
+          "suggestion": "Ustvarjanje na podlagi več datotek in map ni na voljo za tovrstni prostor. Za ustvarjanje takega prostora pojdite v razdelek {{sectionName}} ali uporabite enega od obrazcev PDF.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'yhtä PDF-lomakkeita' is ungrammatical; 'one of the PDF forms' needs the elative plural.",
+          "suggestion": "Luominen useista tiedostoista ja kansioista ei ole mahdollista tämän tyyppiselle tilalle. Luo tällainen tila siirtymällä {{sectionName}}-osioon tai käyttämällä yhtä PDF-lomakkeista.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Bir neçə fayl və qovluğa əsaslanan yaratma bu sahə növü üçün mövcud deyil. Belə bir sahə yaratmaq üçün {{sectionName}} bölməsinə keçin və ya PDF formalarından birindən istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa' in the interface, not 'forma'.",
+          "suggestion": "Izveide, pamatojoties uz vairākiem failiem un mapēm, šāda veida telpai nav pieejama. Lai izveidotu šādu telpu, dodieties uz sadaļu {{sectionName}} vai izmantojiet vienu no PDF veidlapām.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"one of the PDF formats\" instead of forms.",
+          "suggestion": "Krijimi bazuar në disa skedarë dhe dosje nuk është i disponueshëm për këtë lloj hapësire. Për të krijuar një hapësirë të tillë, shkoni te seksioni {{sectionName}} ose përdorni një nga formularët PDF.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ການສ້າງໂດຍອີງໃສ່ຫຼາຍໄຟລ໌ ແລະໂຟນເດີບໍ່ສາມາດໃຊ້ໄດ້ສຳລັບສະເປສປະເພດນີ້. ເພື່ອສ້າງສະເປສດັ່ງກ່າວ, ໃຫ້ໄປທີ່ພາກສ່ວນ {{sectionName}} ຫຼືໃຊ້ແບບຟອມ PDF ໃດນຶ່ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,91 +22,226 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "Shown when several applications are deleted, but the text speaks of one application; it is a copy of the singular string, unlike DisableApplicationsDescription. It also uses 'authorization' in the singular and the outdated 'document space'.",
+          "suggestion": "If you delete these applications, all active consents and authorizations will be revoked. If a user tries to open the consent screen for any of these apps, an error will occur in the workspace and the user will be redirected to the specified redirect URL.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Authorizations are translated as authentication, consents as permissions, the workspace as 'documents space', and the text switches from several applications to one.",
+          "suggestion": "إذا قمت بحذف هذه التطبيقات، فسيتم إلغاء جميع الموافقات والتفويضات النشطة. إذا حاول المستخدم فتح شاشة الموافقة لأي من هذه التطبيقات، فسيحدث خطأ في مساحة العمل وسيتم توجيه المستخدم إلى عنوان إعادة التوجيه المحدد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"sənəd sahəsi\" is the outdated \"document space\" instead of \"iş sahəsi\", and the second sentence switches from several applications to one.",
+          "suggestion": "Bu tətbiqləri silsəniz, bütün aktiv razılıqlar və avtorizasiyalar ləğv ediləcək. Əgər istifadəçi bu tətbiqlərdən hər hansı birinin razılıq ekranını açmağa çalışarsa, iş sahəsində xəta baş verəcək və istifadəçi göstərilən yönləndirmə URL-inə yönləndiriləcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Пространството на документа' is wrong for the workspace, and the text switches from 'these applications' to 'this application'.",
+          "suggestion": "Ако изтриете тези приложения, всички активни съгласия и оторизации ще бъдат отменени. Ако потребител се опита да отвори екрана за съгласие за някое от тези приложения, ще възникне грешка в работното пространство и потребителят ще бъде пренасочен към посочения URL адрес за пренасочване.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses 'prostor pro dokumenty' instead of 'pracovní prostor' and switches from several applications to 'this application'.",
+          "suggestion": "Pokud tyto aplikace odstraníte, budou zrušeny všechny aktivní souhlasy a oprávnění. Pokud se uživatel pokusí otevřít obrazovku souhlasu pro některou z těchto aplikací, dojde v pracovním prostoru k chybě a uživatel bude přesměrován na zadanou adresu URL přesměrování.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "'Dokumentenbereich' is an outdated name for 'Arbeitsbereich', and the text switches from several applications to 'diese App'.",
+          "suggestion": "Wenn Sie diese Anwendungen löschen, werden alle aktiven Zustimmungen und Autorisierungen widerrufen. Wenn ein Benutzer versucht, den Zustimmungsbildschirm für eine dieser Apps zu öffnen, tritt ein Fehler im Arbeitsbereich auf und der Benutzer wird zur angegebenen Weiterleitungs-URL umgeleitet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The text starts with 'these applications' and then switches to 'this application' in the singular.",
+          "suggestion": "Εάν διαγράψετε αυτές τις εφαρμογές, όλες οι ενεργές συναινέσεις και εξουσιοδοτήσεις θα ανακληθούν. Εάν ένας χρήστης προσπαθήσει να ανοίξει την οθόνη συγκατάθεσης για οποιαδήποτε από αυτές τις εφαρμογές, θα εμφανιστεί σφάλμα στον χώρο εργασίας και ο χρήστης θα ανακατευθυνθεί στην καθορισμένη διεύθυνση URL ανακατεύθυνσης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses the outdated 'espacio de documentos' and switches from several applications to 'esta app'.",
+          "suggestion": "Si elimina estas aplicaciones, se revocarán todos los consentimientos y autorizaciones activos. Si un usuario intenta abrir la pantalla de consentimiento de alguna de estas aplicaciones, se producirá un error en el espacio de trabajo y el usuario será redirigido a la URL de redirección especificada.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Speaks of several applications and then of 'this application', calls the workspace 'asiakirjatila' and loses 'redirect' in 'redirect URL'.",
+          "suggestion": "Jos poistat nämä sovellukset, kaikki aktiiviset suostumukset ja valtuutukset peruutetaan. Jos käyttäjä yrittää avata jonkin näistä sovelluksista suostumusnäytön, työtilassa tapahtuu virhe ja käyttäjä ohjataan määritettyyn uudelleenohjauksen URL-osoitteeseen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The text starts with several applications and then speaks of 'cette application', and 'espace documentaire' is an outdated name for 'espace de travail'.",
+          "suggestion": "Si vous supprimez ces applications, tous les consentements et autorisations actifs seront révoqués. Si un utilisateur tente d'ouvrir l'écran de consentement pour l'une de ces applications, une erreur se produira dans l'espace de travail et l'utilisateur sera redirigé vers l'URL de redirection spécifiée.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'document space' (the workspace) is rendered as 'the area of the document', and the second sentence speaks of one application although several are deleted.",
+          "suggestion": "Եթե ջնջեք այս հավելվածները, բոլոր ակտիվ համաձայնությունները և թույլտվությունները կչեղարկվեն: Եթե օգտատերը փորձի բացել այս հավելվածներից որևէ մեկի համաձայնության ձևը, աշխատանքային տարածքում սխալ կառաջանա, և օգտատերը կվերահղվի նշված վերահղման URL-ին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'spazio documenti' is not the name of the workspace ('spazio di lavoro'), and the text switches from several applications to 'questa applicazione'.",
+          "suggestion": "Se si eliminano queste applicazioni, tutti i consensi e le autorizzazioni attivi verranno revocati. Se un utente tenta di aprire la schermata di consenso per una di queste applicazioni, si verificherà un errore nello spazio di lavoro e l'utente verrà reindirizzato all'URL di reindirizzamento specificato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "minor",
+          "description": "「ドキュメントスペース」 copies an outdated name of the workspace, and the second sentence speaks of one application although several are deleted.",
+          "suggestion": "これらのアプリケーションを削除すると、すべてのアクティブな同意および承認が取り消されます。ユーザーがこれらのアプリケーションの同意画面を開こうとすると、ワークスペースでエラーが発生し、ユーザーは指定のリダイレクトURLにリダイレクトされます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'문서 공간' is an outdated name of the workspace; the interface says '워크스페이스'.",
+          "suggestion": "이러한 애플리케이션을 삭제하면 유효한 모든 동의 및 인증이 철회됩니다. 사용자가 이러한 앱에 대한 동의 화면을 열려고 시도할 경우 워크스페이스에서 오류가 발생하고 사용자는 지정된 리디렉션 URL로 리디렉션됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The workspace is rendered as a meaningless \"document row zone\", sentences run together, and the text speaks of one application although several are deleted",
+          "suggestion": "ຖ້າທ່ານລຶບແອັບພລິເຄຊັນເຫຼົ່ານີ້, ການຍິນຍອມ ແລະ ການອະນຸຍາດທີ່ກຳລັງໃຊ້ງານທັງໝົດຈະຖືກຍົກເລີກ. ຖ້າຜູ້ໃຊ້ພະຍາຍາມເປີດໜ້າຈໍການຍິນຍອມສຳລັບແອັບໃດໜຶ່ງໃນນີ້, ຈະເກີດຂໍ້ຜິດພາດໃນພື້ນທີ່ເຮັດວຽກ ແລະ ຜູ້ໃຊ້ຈະຖືກນຳທາງໄປຫາ URL ປ່ຽນເສັ້ນທາງທີ່ລະບຸໄວ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,43 +253,106 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Documentruimte' names nothing in the interface; the workspace is 'werkruimte'.",
+          "suggestion": "Als u deze toepassingen verwijdert, worden alle actieve toestemmingen en autorisaties ingetrokken. Als een gebruiker het instemmingsscherm voor een van deze apps probeert te openen, zal er een fout optreden in de werkruimte en wordt de gebruiker doorverwezen naar de opgegeven redirect-URL.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Document space' became 'the working area of the document', and the text switches from several applications to one.",
+          "suggestion": "Jeśli usuniesz te aplikacje, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. Jeżeli użytkownik spróbuje otworzyć ekran zgody dla którejkolwiek z tych aplikacji, w przestrzeni roboczej wystąpi błąd, a użytkownik zostanie przekierowany do określonego adresu URL przekierowania.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'espaço do documento' should be the workspace, the second sentence speaks of one application while several are deleted, and the wording is Brazilian. / The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\", \"aplicação\" instead of \"aplicativo\", \"ecrã\" instead of \"tela\"; this string uses the other word.",
+          "suggestion": "Se eliminar estas aplicações, todos os consentimentos ativos e autorizações serão revogados. Se um utilizador tentar abrir o ecrã de consentimento para qualquer uma destas aplicações, ocorrerá um erro no espaço de trabalho e o utilizador será redirecionado para o URL de redirecionamento especificado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The text starts with several applications and then switches to 'este aplicativo', and 'espaço do documento' should be 'espaço de trabalho'.",
+          "suggestion": "Se você excluir esses aplicativos, todos os consentimentos e autorizações ativos serão revogados. Se um usuário tentar abrir a tela de consentimento de qualquer um desses aplicativos, ocorrerá um erro no espaço de trabalho e o usuário será redirecionado para a URL de redirecionamento especificada.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Switches from several applications to one, and 'spațiul documente' is ungrammatical and is not the name of the workspace.",
+          "suggestion": "Dacă ștergeți aceste aplicații, toate consimțămintele și autorizațiile active vor fi revocate. Dacă un utilizator încearcă să deschidă pagina de consimțământ pentru oricare dintre aceste aplicații, va apărea o eroare în spațiul de lucru, iar utilizatorul va fi redirecționat către URL-ul de redirecționare specificat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'в пространстве документа' is a meaningless rendering of workspace, and the text switches from several applications to 'этого приложения'.",
+          "suggestion": "Если вы удалите эти приложения, все активные согласия и авторизации будут отозваны. Если пользователь попытается открыть экран согласия для любого из этих приложений, в рабочем пространстве возникнет ошибка, и пользователь будет перенаправлен на указанный URL-адрес перенаправления.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Shown for several apps but speaks of one, and 'workspace' is called 'document space'.",
+          "suggestion": "ඔබ මෙම යෙදුම් මැකුවහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. පරිශීලකයෙකු මෙම යෙදුම්වලින් ඕනෑම එකක කැමැත්ත ලබා දීමේ තිරය විවෘත කිරීමට උත්සාහ කළහොත්, වැඩ අවකාශයේ දෝෂයක් ඇති වන අතර පරිශීලකයා නියමිත යළි-යොමුකිරීමේ URL වෙත යොමු කරනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,43 +364,121 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'v prostoru dokumenta' is meaningless (the workspace is meant), and the text switches from several applications to one.",
+          "suggestion": "Če izbrišete te aplikacije, bodo vsa aktivna soglasja in pooblastila preklicana. Če uporabnik poskuša odpreti zaslon za soglasje za katero od teh aplikacij, se bo v delovnem prostoru pojavila napaka in uporabnik bo preusmerjen na podani preusmeritveni URL.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The plural of 'пристанак' is 'пристанци', the singular 'ауторизација' does not agree with 'опозвани', and the workspace is 'радни простор'.",
+          "suggestion": "Ако обришете ове апликације, сви активни пристанци и ауторизације биће опозвани. Ако корисник покуша да отвори екран пристанка за неку од ових апликација, доћи ће до грешке у радном простору и корисник ће бити преусмерен на наведени URL за преусмеравање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'pristanaci' is not a word (plural of 'pristanak' is 'pristanci'), the verb does not agree with the plural subject, and 'prostor za dokumente' is an outdated name of the workspace.",
+          "suggestion": "Ako obrišete ove aplikacije, svi aktivni pristanci i autorizacije biće opozvani. Ako korisnik pokuša da otvori ekran pristanka za neku od ovih aplikacija, doći će do greške u radnom prostoru i korisnik će biti preusmeren na navedeni URL za preusmeravanje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Belge alanı' is an outdated name for the workspace, and the second sentence switches to one application although several are deleted.",
+          "suggestion": "Bu uygulamaları silerseniz, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir kullanıcı bu uygulamalardan biri için izin ekranını açmaya çalışırsa, çalışma alanında bir hata oluşur ve kullanıcı belirtilen yönlendirme URL’sine yönlendirilir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The text starts with several applications and then speaks of \"this application\"; the workspace also has an outdated name.",
+          "suggestion": "Якщо ви видалите ці застосунки, усі активні згоди та авторизації буде скасовано. Якщо користувач намагатиметься відкрити екран згоди для будь-якого з цих застосунків, в робочому просторі з'явиться помилка і користувача буде перенаправлено на вказану URL-адресу переадресації.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'mở đồng ý cho màn hình cho ứng dụng' is garbled for 'open the consent screen', it speaks of one app, and 'không gian tài liệu' is an outdated name of the workspace.",
+          "suggestion": "Nếu bạn xóa các ứng dụng này, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Nếu người dùng cố gắng mở màn hình đồng ý của bất kỳ ứng dụng nào trong số này, sẽ xảy ra lỗi trong không gian làm việc và người dùng sẽ được chuyển hướng đến URL chuyển hướng được chỉ định.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'文档空间' should be '工作区', and the second sentence speaks of one app although several are being deleted.",
+          "suggestion": "如果您删除这些应用，所有活动的同意和授权将被撤销。如果用户尝试打开其中任一应用的同意界面，工作区中将出现错误，并且用户将被重定向到指定的重定向 URL。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Starts with several applications and goes on about one, and \"hapësirën e dokumentit\" is not the name of the workspace.",
+          "suggestion": "Nëse i fshini këto aplikacione, të gjitha pëlqimet dhe autorizimet aktive do të revokohen. Nëse një përdorues përpiqet të hapë ekranin e pëlqimit për ndonjë nga këto aplikacione, do të ndodhë një gabim në hapësirën e punës dhe përdoruesi do të ridrejtohet në URL-në e specifikuar të ridrejtimit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

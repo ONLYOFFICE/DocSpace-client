@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the interface uses the singular.",
+          "suggestion": "لاستيراد {{importSectionName}}، قم بتمكين الخيار \"<1>{{sectionName}}</1>\" أولاً.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"seçiminə aktiv etməlisiniz\" uses the wrong case, and \"sekciya\" is a misspelt Russianism for \"bölmə\".",
+          "suggestion": "{{importSectionName}} bölməsini idxal etmək üçün əvvəlcə \"<1>{{sectionName}}</1>\" seçimini aktivləşdirin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Pro import' needs a genitive, but the inserted section name is in the nominative.",
+          "suggestion": "Chcete-li importovat {{importSectionName}}, nejprve povolte možnost \"<1>{{sectionName}}</1>\".",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The singular article 'το' stands before the inserted plural 'κοινόχρηστα αρχεία και φάκελοι'.",
+          "suggestion": "Για να εισαγάγετε την ενότητα «{{importSectionName}}», ενεργοποιήστε πρώτα την επιλογή \"<1>{{sectionName}}</1>\".",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Import is translated as download/upload (ladata); elsewhere it is 'tuoda'.",
+          "suggestion": "Jos haluat tuoda kohteen {{importSectionName}}, ota ensin käyttöön \"<1>{{sectionName}}</1>\"-vaihtoehto.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,7 +145,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is '공유 파일 및 폴더', which needs the particle '를', not '을'.",
+          "suggestion": "{{importSectionName}}를 가져오려면 먼저 \"<1>{{sectionName}}</1>\" 옵션을 활성화하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,7 +172,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English word order: the option name must follow 'optie'.",
+          "suggestion": "Om {{importSectionName}} te importeren, schakelt u eerst de optie \"<1>{{sectionName}}</1>\" in.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -160,13 +223,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Na import' needs the genitive, but the inserted section name is in the nominative.",
+          "suggestion": "Ak chcete importovať {{importSectionName}}, najprv povoľte možnosť \"<1>{{sectionName}}</1>\".",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The comma after the opening phrase is wrong, and the section name is uninflected after 'Za uvoz'.",
+          "suggestion": "Če želite uvoziti razdelek {{importSectionName}}, najprej omogočite možnost \"<1>{{sectionName}}</1>\".",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,7 +271,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The suffix 'yi does not fit the inserted name 'Paylaşılan dosyalar ve klasörler'.",
+          "suggestion": "{{importSectionName}} bölümünü içe aktarmak için öncelikle \"<1>{{sectionName}}</1>\" seçeneğini etkinleştirin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

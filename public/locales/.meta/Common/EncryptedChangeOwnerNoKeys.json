@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The ending \"-ə\" does not fit most names, and the plural \"onlar\" is a calque of singular \"they\" for one user.",
+          "suggestion": "Sahibliyi {{user}} adlı istifadəçiyə ötürmək mümkün deyil: o, hələ şifrələmə açarlarını qurmayıb. Ondan profilində açar yaratmasını xahiş edin, sonra yenidən cəhd edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'nemají', 'požádejte je' is used of one person (calque of singular 'they').",
+          "suggestion": "Nelze převést vlastnictví na {{user}}: tento uživatel dosud nemá nastaveny šifrovací klíče. Požádejte ho, aby vygeneroval klíče ve svém profilu, a zkuste to znovu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "One user is named, but the rest of the text speaks of several people in the plural.",
+          "suggestion": "Δεν είναι δυνατή η μεταβίβαση ιδιοκτησίας στον/στην {{user}}: δεν έχει ρυθμίσει ακόμα κλειδιά κρυπτογράφησης. Ζητήστε του/της να δημιουργήσει κλειδιά στο προφίλ του/της και δοκιμάστε ξανά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'He' and 'heitä' are plural but refer to one user; the sibling string uses 'hän'.",
+          "suggestion": "Omistajuutta ei voi siirtää käyttäjälle {{user}}: hän ei ole vielä ottanut salausavaimia käyttöön. Pyydä häntä luomaan avaimet profiilissaan ja yritä sitten uudelleen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +118,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"կրկնակի փորձեք\" means \"try doubly\"; try again is կրկին փորձեք.",
+          "suggestion": "Հնարավոր չէ փոխանցել սեփականությունը {{user}}-ին. նա դեռ չի կարգավորել կոդավորման բանալիները: Խնդրեք նրան ստեղծել բանալիներ իր պրոֆիլում, ապա կրկին փորձեք:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal infinitives, and 'Chiedere di generare' does not say who has to be asked.",
+          "suggestion": "Impossibile trasferire la proprietà a {{user}}: non ha ancora configurato le chiavi di cifratura. Chiedi a questo utente di generare le chiavi nel proprio profilo, quindi riprova.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,7 +166,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "One user is referred to in the plural ('viņi', 'viņiem'), a calque of the English singular 'they'.",
+          "suggestion": "Nevar nodot īpašumtiesības lietotājam {{user}}: viņš vēl nav iestatījis šifrēšanas atslēgas. Palūdziet viņam ģenerēt atslēgas savā profilā, pēc tam mēģiniet vēlreiz.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,13 +199,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The plural 'eles' is used for one user.",
+          "suggestion": "Não é possível transferir a propriedade para {{user}}: essa pessoa ainda não configurou chaves de criptografia. Peça a ela para gerar chaves no perfil e tente novamente.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The message is about one user, but the text switches to the plural 'aceștia', 'Rugați-i', 'lor'.",
+          "suggestion": "Nu se poate transfera proprietatea către {{user}}: acest utilizator nu și-a configurat încă cheile de criptare. Rugați-l să genereze chei în profilul său, apoi încercați din nou.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,19 +235,46 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Ask them' became 'ask for those things' (ඒවා ඉල්ලා), so the instruction is broken.",
+          "suggestion": "{{user}} වෙත හිමිකාරිත්වය මාරු කළ නොහැක: ඔවුන් තවම සංකේතාංකන යතුරු සකසා නැත. ඔවුන්ගේ පැතිකඩෙහි යතුරු ජනනය කරන ලෙස ඔවුන්ගෙන් ඉල්ලා, පසුව නැවත උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural verbs and pronouns copy the English singular 'they' for one user.",
+          "suggestion": "Nie je možné preniesť vlastníctvo na používateľa {{user}}: ešte nemá nastavené šifrovacie kľúče. Požiadajte ho, aby si vygeneroval kľúče vo svojom profile, a potom to skúste znova.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Prosim jih\" means \"I ask them\" instead of the instruction \"ask\", and the plural is wrong for one user.",
+          "suggestion": "Lastništva ni mogoče prenesti na uporabnika {{user}}: šifrirnih ključev še ni nastavil. Prosite ga, naj ustvari ključe v svojem profilu, in poskusite znova.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,25 +286,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Yet' is lost, and the message speaks in the first person ('I cannot').",
+          "suggestion": "Није могуће пренети власништво на {{user}}: овај корисник још није подесио кључеве за шифровање. Замолите га да генерише кључеве у свом профилу, па покушајте поново.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "English singular 'they' is copied as plural 'oni ... nisu podesili' for one user.",
+          "suggestion": "Nije moguće preneti vlasništvo na korisnika {{user}}: ovaj korisnik još uvek nije podesio ključeve za šifrovanje. Zamolite ga da generiše ključeve u svom profilu, pa pokušajte ponovo.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "One user is referred to in the plural (\"Profillerinde ... oluşturmalarını\").",
+          "suggestion": "Sahiplik {{user}} kullanıcısına aktarılamıyor: henüz şifreleme anahtarlarını oluşturmamış. Profilinde anahtar oluşturmasını isteyin, ardından tekrar deneyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Singular \"they\" is copied as the plural \"у них\", \"їх\" although one user is named.",
+          "suggestion": "Неможливо передати право власності користувачу {{user}}: у нього ще не налаштовані ключі шифрування. Попросіть його згенерувати ключі в профілі, а потім спробуйте знову.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

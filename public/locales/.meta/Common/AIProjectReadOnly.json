@@ -24,6 +24,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Agent managers are called administrators, which is a different role.",
+          "suggestion": "Acest agent este doar în citire pentru dvs.: puteți discuta cu el, dar doar managerii de agent îi pot modifica setările.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Agent manager is 「エージェントマネージャー」 in the role description",
+          "suggestion": "このエージェントはあなたには読み取り専用です。チャットはできますが、設定を変更できるのはエージェントマネージャーのみです。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The manager role is 'sorumlu' for rooms, while 'yönetici' is the word for admin.",
+          "suggestion": "Bu ajan sizin için salt okunurdur: onunla sohbet edebilirsiniz, ancak ayarlarını yalnızca ajan sorumluları değiştirebilir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"gestor\" instead of \"gerente\"; this string uses the other word.",
+          "suggestion": "Este agente é só de leitura para si: pode conversar com ele, mas só os gestores de agentes podem alterar as suas definições.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Chỉ cho phép bạn đọc' is a calque that says the agent only lets the user read, contradicting the next clause; the mode is 'chỉ đọc'.",
+          "suggestion": "Tác nhân này ở chế độ chỉ đọc đối với bạn: bạn có thể trò chuyện với tác nhân, nhưng chỉ người quản lý tác nhân mới có thể thay đổi cài đặt của nó.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Agent managers should be υπεύθυνοι, since διαχειριστής is used for admin roles.",
+          "suggestion": "Αυτός ο πράκτορας είναι μόνο για ανάγνωση για εσάς: μπορείτε να συνομιλείτε μαζί του, αλλά μόνο οι υπεύθυνοι πράκτορα μπορούν να αλλάξουν τις ρυθμίσεις του.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The manager role is 'upravljalec' in the role lists.",
+          "suggestion": "Ta agent je za vas samo za branje: z njim lahko klepetate, njegove nastavitve pa lahko spreminjajo le upravljalci agenta.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Hallitsijat' means rulers; the role is 'agentin hallinnoija'.",
+          "suggestion": "Tämä agentti on sinulle vain luku -tilassa: voit keskustella sen kanssa, mutta vain agentin hallinnoijat voivat muuttaa sen asetuksia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

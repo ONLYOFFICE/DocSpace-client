@@ -34,11 +34,245 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing before 'storage limit'.",
+          "suggestion": "Storage quota set per agent. You can change this value or turn off the storage limit.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Quota' is 'cota' everywhere, including the sibling strings.",
+          "suggestion": "Cota de armazenamento definida por agente. Você pode alterar esse valor ou desativar o limite de armazenamento.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+          "suggestion": "エージェントごとに設定されたストレージ容量制限です。この値を変更するか、ストレージ制限を無効にすることができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'storage quota' is 'պահեստի քվոտա'; this string uses 'պահպանման'/'պահեստավորման', a different word for storage.",
+          "suggestion": "Պահեստի քվոտա սահմանված է յուրաքանչյուր գործակալի համար: Դուք կարող եք փոխել այս արժեքը կամ անջատել պահեստի սահմանաչափը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+          "suggestion": "Встановлено квоту сховища для кожного агента. Ви можете змінити це значення або вимкнути обмеження сховища.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Storage quota' is 'limit pamięci'; 'Przydział limitu przestrzeni dyskowej' doubles the noun.",
+          "suggestion": "Limit pamięci ustalany dla każdego agenta. Możesz zmienić tę wartość lub wyłączyć limit pamięci.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Você pode'; the parallel strings for spaces and knowledge bases say 'Pode alterar este valor'.",
+          "suggestion": "Cota de armazenamento definida por agente. Pode alterar este valor ou desativar o limite de armazenamento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Storage quota' is 스토리지 할당량, as in the sibling text for rooms, not 저장 용량 제한. / The storage quota is '스토리지 할당량' elsewhere, here '저장 용량 제한'.",
+          "suggestion": "에이전트당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the room and space versions of this text use the singular.",
+          "suggestion": "تم تعيين حصة التخزين لكل وكيل. يمكنك تغيير هذه القيمة أو إيقاف تشغيل حد التخزين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+          "suggestion": "Hạn mức lưu trữ được thiết lập cho mỗi tác nhân. Bạn có thể thay đổi giá trị này hoặc tắt giới hạn lưu trữ.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Prístrojové kvóty' (device quotas) is nonsense; the sibling strings say 'Kvóta úložiska je nastavená pre ...'.",
+          "suggestion": "Kvóta úložiska je nastavená pre každého agenta. Túto hodnotu môžete zmeniť alebo limit úložiska vypnúť.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word quota is lost: it says storage space is set per agent.",
+          "suggestion": "Ορίζεται ποσόστωση αποθηκευτικού χώρου ανά πράκτορα. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 'kvota' in the sibling descriptions, not 'limit prostora'.",
+          "suggestion": "Kvota prostora za shranjevanje je nastavljena za posameznega agenta. To vrednost lahko spremenite ali izklopite omejitev prostora za shranjevanje.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Varastokvota' is a warehouse quota; storage quota is 'tallennuskiintiö'.",
+          "suggestion": "Tallennuskiintiö asetettu agenttikohtaisesti. Voit muuttaa tätä arvoa tai poistaa tallennusrajan käytöstä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+          "suggestion": "Hər agent üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya yaddaş limitini söndürmək olar.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage quota is 'krātuves kvota' everywhere else.",
+          "suggestion": "Krātuves kvota ir iestatīta katram aģentam. Varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

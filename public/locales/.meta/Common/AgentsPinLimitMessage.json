@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Sblocca' means unlock; the unpin action is called 'Rimuovi pin'.",
+          "suggestion": "Non puoi fissare più di 10 agenti in alto. Rimuovi il pin da alcuni degli agenti attualmente fissati.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Mixes the informal \"gozhdosh\" with the formal \"Zhgozhdoni\".",
+          "suggestion": "Nuk mund të gozhdoni më shumë se 10 agjentë në krye. Zhgozhdoni disa nga ata që janë të gozhduar aktualisht.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Transliterates 'pin', while the Pin action and its messages use a Sinhala verb.",
+          "suggestion": "ඔබට නියෝජිතයන් 10කට වඩා මුදුනට ඇමිණිය නොහැක. දැනට අමුණා ඇති කිහිපයක් ගළවන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -88,7 +88,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Formal 'Lei' forms (Inserisca, ne crei) in an interface that uses 'tu', and 'ri-cifrata' is an awkward coinage.",
+          "suggestion": "Inserisci la passphrase corrente e creane una nuova. La tua chiave di cifratura verrà cifrata nuovamente con la nuova passphrase.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -136,13 +145,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The prefix 're-' is written without a hyphen before a consonant: 'recriptografada'.",
+          "suggestion": "Digite sua senha de acesso atual e crie uma nova. Sua chave de criptografia será recriptografada com a nova senha de acesso.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The prefix re- is written without a hyphen: 'recriptată', as in 'Recriptarea fișierelor'.",
+          "suggestion": "Introduceți fraza de acces curentă și creați una nouă. Cheia de criptare va fi recriptată cu noua frază de acces.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,7 +199,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The prefix \"ri\" is written together with the verb: \"rienkriptohet\".",
+          "suggestion": "Vendosni frazëkalimin tuaj aktual dhe krijoni një të ri. Çelësi juaj i enkriptimit do të rienkriptohet me frazëkalimin e ri.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,7 +220,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Passphrase is called lozinka, the same as the account password.",
+          "suggestion": "Unesite svoju trenutnu pristupnu frazu i kreirajte novu. Vaš ključ za šifrovanje biće ponovo šifrovan novom pristupnom frazom.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

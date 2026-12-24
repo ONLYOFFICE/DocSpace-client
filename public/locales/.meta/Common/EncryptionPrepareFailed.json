@@ -94,7 +94,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encrypt is կոդավորել in the interface, not գաղտնագրել. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Չհաջողվեց կոդավորել ֆայլը վերբեռնելուց առաջ։ Ֆայլը չի ուղարկվել։ Կրկին փորձեք կամ դիմեք աջակցության ծառայությանը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -166,7 +175,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encrypt is 'සංකේතනය' (encoding) here instead of the settled 'සංකේතාංකනය'.",
+          "suggestion": "උඩුගත කිරීමට පෙර ගොනුව සංකේතාංකනය කළ නොහැකි විය. ගොනුව යවා නැත. කරුණාකර නැවත උත්සාහ කරන්න හෝ සහාය අමතන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

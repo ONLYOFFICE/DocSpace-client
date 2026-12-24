@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number; the combined storage headers correctly say 'The limit ... is about to be exceeded'.",
+          "suggestion": "The limit for the number of admins is about to be exceeded: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,37 +43,91 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the number is about to pass; the limit is lost, and the final period is extra.",
+          "suggestion": "Admin sayı limiti keçmək üzrədir: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The full article 'броят' is used for an object, and there is an extra period after the numbers.",
+          "suggestion": "Лимитът за броя администратори е на път да бъде надвишен: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "An extra period after the numbers, unlike the sibling banners; also a limit is exceeded, not a number.",
+          "suggestion": "Limit počtu administrátorů bude brzy překročen: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number, and the header has an extra final period unlike its siblings.",
+          "suggestion": "Das Limit für die Anzahl der Administratoren wird bald überschritten: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Says that the number is about to be exceeded instead of the limit, and ends with a period unlike the sibling headers.",
+          "suggestion": "Το όριο για τον αριθμό των διαχειριστών πρόκειται να ξεπεραστεί: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A period is added after the numbers, unlike in the source and the sibling headers.",
+          "suggestion": "El número de administradores está a punto de excederse: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,13 +145,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Says 'The number of admins is preparing to exceed', without saying what.",
+          "suggestion": "Ադմինիստրատորների քանակը շուտով կգերազանցի սահմանաչափը՝ {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number; the sibling headers say 'il limite', and the final period is extra.",
+          "suggestion": "Sta per essere superato il limite di amministratori: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,67 +181,166 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The limit that is about to be exceeded is not mentioned, unlike in the sibling banners.",
+          "suggestion": "관리자 수가 곧 한도를 초과할 예정입니다: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian, ruler\"; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຈຳນວນຜູ້ດູແລລະບົບໃກ້ຈະເກີນ: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space after the colon is missing, and the header ends with an extra period.",
+          "suggestion": "Drīzumā tiks pārsniegts administratoru skaita ierobežojums: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Het aantal ... staan' has a plural verb with a singular subject, and there is an extra period.",
+          "suggestion": "De limiet voor het aantal beheerders wordt bijna overschreden: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb 'zostanie' is missing, it is the limit that will be exceeded, and there is an extra period after the numbers.",
+          "suggestion": "Limit liczby administratorów zostanie wkrótce przekroczony: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A full stop follows the numbers, unlike the English and the sibling headings; also a limit is exceeded, not a number.",
+          "suggestion": "O limite do número de administradores está prestes a ser excedido: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The header ends with a period that is absent from the source and from the parallel headers.",
+          "suggestion": "O limite do número de administradores está prestes a ser excedido: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A full stop replaces the colon before the numbers, and another one follows them, unlike all sibling headers.",
+          "suggestion": "Numărul maxim de administratori este pe punctul de a fi depășit: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "A limit is exceeded, not a number, and there is an extra full stop that the sibling headers do not have.",
+          "suggestion": "Лимит количества администраторов скоро будет превышен: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "ඉක්මවියමින් is a broken verb form, and it says the number is already being exceeded.",
+          "suggestion": "පරිපාලකයින් සංඛ්‍යාව සඳහා සීමාව ඉක්මවීමට ආසන්නයි: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A header should not end with a period, and the sibling headers have none.",
+          "suggestion": "Maximálny počet administrátorov bude čoskoro prekročený: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,37 +352,97 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "An extra full stop after the numbers in a heading.",
+          "suggestion": "Број администратора ће ускоро бити прекорачен: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A full stop is added after the values, unlike the sibling banners.",
+          "suggestion": "Broj administratora će uskoro biti prekoračen: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "An extra period after the numbers, unlike in the sibling headers. / An extra period after the numbers, unlike in the sibling headers.",
+          "suggestion": "Yönetici sayısı sınırı aşılmak üzere: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra full stop at the end of a header; the sibling headers have none.",
+          "suggestion": "Кількість адміністраторів скоро буде перевищено: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Spaces after the colon and around the slash are missing, a full stop is added, and the limit is not mentioned.",
+          "suggestion": "Sắp vượt quá giới hạn số lượng quản trị viên: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "\"About to\" is lost, unlike in the sibling headers. / \"About to\" is lost, unlike in the sibling headers.",
+          "suggestion": "Numri i administratorëve është gati të tejkalohet: {{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

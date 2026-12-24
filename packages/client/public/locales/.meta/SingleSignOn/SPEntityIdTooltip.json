@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Both providers are named differently from the field labels (\"təminatçı\", \"şəxsiyyət provayderi\") and the sentence lacks connection. / \"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+          "suggestion": "Xidmət provayderini birmənalı şəkildə müəyyən etmək üçün identifikasiya provayderi tərəfindən endirilə və istifadə edilə bilən xidmət provayderi XML URL ünvanı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Poskytovatele služeb XML' attaches XML to the provider instead of the address.",
+          "suggestion": "Adresa URL souboru XML poskytovatele služeb, který může poskytovatel identit stáhnout a použít k jednoznačné identifikaci poskytovatele služeb",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The field labels of this page say 'proveedor de identidad', this tooltip 'proveedor de identidades'.",
+          "suggestion": "La dirección URL del XML del proveedor de servicios que el proveedor de identidad puede descargar y utilizar para identificar inequívocamente al proveedor de servicios",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Identity provider' is 'Ինքնության մատակարար' in the sibling fields; this string says 'authentication provider'.",
+          "suggestion": "Ծառայությունների մատակարարի XML URL հասցեն, որը կարող է ներբեռնվել և օգտագործվել Ինքնության մատակարարի կողմից՝ Ծառայությունների մատակարարին միանշանակ նույնականացնելու համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One string names the same party 'dienstverlener' and 'Service provider', and 'XML URL-adres' lacks a hyphen.",
+          "suggestion": "Het XML-URL-adres van de Service provider dat door de Identity provider kan worden gedownload en gebruikt om de Service provider eenduidig te identificeren",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"transferir\" instead of \"baixar/descarregar\"; this string uses the other word.",
+          "suggestion": "O endereço URL XML do fornecedor de serviços que pode ser transferido e utilizado pelo fornecedor de identidade para identificar inequivocamente o fornecedor de serviços.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Adresa URL a fișierului XML al furnizorului de servicii care poate fi descărcat și utilizat de către furnizorul de identitate pentru a identifica fără echivoc furnizorul de servicii",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "URL is an obscure abbreviation, the identity provider is named differently and the clause order is garbled.",
+          "suggestion": "සේවා ප්‍රතිපාදකයා නිසැකවම හඳුනා ගැනීමට අනන්‍යතා සපයන්නාට බාගෙන භාවිතා කළ හැකි සේවා ප්‍රතිපාදකයාගේ XML URL ලිපිනය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

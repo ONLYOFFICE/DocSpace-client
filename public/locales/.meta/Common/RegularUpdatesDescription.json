@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'one full year of access' became 'full access for a year', and the word order is clumsy.",
+          "suggestion": "Erhalten Sie ein ganzes Jahr lang Zugang zu allen Funktionsverbesserungen und Sicherheitsupdates",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -88,7 +97,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Infinitive in a benefit description addressed to the user, where the interface uses the 'tu' form.",
+          "suggestion": "Ricevi un anno completo di accesso a tutti i miglioramenti funzionali e agli aggiornamenti di sicurezza",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"All\" is attached to \"access\" instead of the enhancements and updates, and the word order is English",
+          "suggestion": "ເຂົ້າເຖິງການປັບປຸງດ້ານການເຮັດວຽກ ແລະ ການອັບເດດດ້ານຄວາມປອດໄພທັງໝົດເປັນເວລາໜຶ່ງປີເຕັມ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +157,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Aprimoramentos\" is Brazilian usage; European Portuguese says \"melhorias\".",
+          "suggestion": "Receba um ano completo de acesso a todas as melhorias funcionais e atualizações de segurança",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +202,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Prejemajte eno celo leto dostopa' is a calque that is ungrammatical in Slovenian.",
+          "suggestion": "Pridobite celoletni dostop do vseh funkcionalnih izboljšav in varnostnih posodobitev",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,7 +223,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Приступ ... свих унапређења' has the wrong case and broken word order.",
+          "suggestion": "Добијте приступ свим функционалним унапређењима и безбедносним ажурирањима током целе године",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

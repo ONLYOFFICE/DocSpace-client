@@ -26,7 +26,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The service name is \"AI agentləri və alətlər\"; its accusative is \"alətləri\", while \"alətlərini\" gives another name.",
+          "suggestion": "AI agentlərini və alətləri aktiv et",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {

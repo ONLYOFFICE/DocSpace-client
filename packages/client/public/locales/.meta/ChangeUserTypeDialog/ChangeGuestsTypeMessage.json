@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'وتعيينه كنوع مستخدم' says the guest is appointed 'as a kind of user' instead of being assigned the User type. / 'وتعيينه كنوع مستخدم' says the guest is appointed 'as a kind of user' instead of being assigned the User type.",
+          "suggestion": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع \"مستخدم\" له. لدى المستخدمين قسم {{documentsSection}} خاص بهم، ويمكنهم إنشاء الملفات وتعديلها، ولكن لا يمكنهم إنشاء غرف.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"ona\" is missing, so it is not said who gets the User type; the last clause has no subject.",
+          "suggestion": "Qonaq <strong>{{userName}}</strong> {{membersSection}} bölməsinə köçürüləcək və ona İstifadəçi növü təyin ediləcək. İstifadəçilərin öz {{documentsSection}} bölməsi var, onlar fayllar yarada və redaktə edə bilər, lakin otaqlar yarada bilməz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same string calls a section both 'секция' and 'раздел'; the sibling strings say 'раздел'.",
+          "suggestion": "Гост <strong>{{userName}}</strong> ще бъде преместен в раздел {{membersSection}} и ще му бъде назначен тип потребител. Потребителите имат свой собствен раздел {{documentsSection}} и могат да създават и редактират файлове, но не могат да създават стаи.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The noun 'bereich' is lowercase and detached after the variable, and the type name 'User' is left in English instead of 'Benutzer'.",
+          "suggestion": "Gast <strong>{{userName}}</strong> wird in den Bereich {{membersSection}} verschoben und erhält den Typ \"Benutzer\". Benutzer haben ihren eigenen Bereich {{documentsSection}}, können Dateien erstellen und bearbeiten, jedoch keine Räume erstellen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the guest is assigned 'a user type' instead of the type called User, so the new type is not named.",
+          "suggestion": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään tyyppi Käyttäjä. Käyttäjillä on oma {{documentsSection}}-osio, he voivat luoda ja muokata tiedostoja, mutta eivät voi luoda huoneita.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'կնշանակվի Օգտատիրոջ տեսակը' says the type will be appointed, not that the guest gets the User type.",
+          "suggestion": "Հյուր <strong>{{userName}}</strong>-ը կտեղափոխվի {{membersSection}} բաժին և կստանա «Օգտատեր» տեսակը: Օգտատերերն ունեն իրենց սեփական {{documentsSection}} բաժինը, կարող են ստեղծել և խմբագրել ֆայլեր, բայց չեն կարող ստեղծել սենյակներ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +154,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 사용자 유형이 할당됩니다. 사용자는 자신의 {{documentsSection}} 섹션을 갖게 되고 파일을 만들고 편집할 수 있지만, 방을 만들 수는 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,19 +181,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'de {{x}} sectie' is English word order; Dutch, and other strings, say 'de sectie {{x}}'.",
+          "suggestion": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de sectie {{membersSection}} en krijgt het type Gebruiker toegewezen. Gebruikers hebben hun eigen sectie {{documentsSection}}, kunnen bestanden maken en bewerken, maar kunnen geen kamers maken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Assigned the User type' became 'assigned a user type', so the new type is not named.",
+          "suggestion": "Gość <strong>{{userName}}</strong> zostanie przeniesiony do sekcji {{membersSection}} i zostanie mu przypisany rodzaj Użytkownik. Użytkownicy mają własną sekcję {{documentsSection}}, mogą tworzyć i edytować pliki, ale nie mogą tworzyć pokoi.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Misspelled \"utilizadors\", Brazilian \"seção\" and \"arquivos\", and \"receberá o tipo de utilizador\" does not clearly name the User type. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\", \"secção\" instead of \"seção\"; this string uses the other word.",
+          "suggestion": "O convidado <strong>{{userName}}</strong> será movido para a secção {{membersSection}} e ser-lhe-á atribuído o tipo Utilizador. Os utilizadores têm a sua própria secção {{documentsSection}} e podem criar e editar ficheiros, mas não podem criar salas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'îi se va stabili tip de utilizator' and 'propria lor secțiunea' are ungrammatical.",
+          "suggestion": "Invitatul <strong>{{userName}}</strong> va fi mutat în secțiunea {{membersSection}} și i se va atribui tipul Utilizator. Utilizatorii au propria lor secțiune {{documentsSection}}, pot crea și modifica fișiere, dar nu pot crea săli.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The type name 'User' is left in English, while the plural variant of the string translates it.",
+          "suggestion": "අමුත්තා <strong>{{userName}}</strong> {{membersSection}} කොටසට ගෙන යන අතර පරිශීලක වර්ගය පවරනු ලැබේ. පරිශීලකයින්ට ඔවුන්ගේම {{documentsSection}} කොටසක් ඇති අතර, ගොනු නිර්මාණය කිරීමට සහ සංස්කරණය කිරීමට හැකියාව ඇත, නමුත් කාමර නිර්මාණය කිරීමට ඔවුන්ට නොහැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,25 +274,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Razdelek za {{documentsSection}}' puts the section name after a preposition in the wrong case; the name must directly follow 'razdelek'.",
+          "suggestion": "Gost <strong>{{userName}}</strong> bo premaknjen v razdelek {{membersSection}} in dodeljen mu bo tip Uporabnik. Uporabniki imajo svoj razdelek {{documentsSection}}, lahko ustvarjajo in urejajo datoteke, ne morejo pa ustvarjati sob.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Гост <strong>{{userName}}</strong> ће бити премештен у одељак {{membersSection}} и добиће тип Корисника. Корисници имају сопствени одељак {{documentsSection}}, могу креирати и уређивати датотеке, али не могу креирати собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Odeljak za {{documentsSection}}\" puts a nominative section name after a preposition, and file is datoteka, not fajl. / File is datoteka, not fajl.",
+          "suggestion": "Gost <strong>{{userName}}</strong> će biti premešten u odeljak {{membersSection}} i dobiće tip „Korisnik“. Korisnici imaju sopstveni odeljak {{documentsSection}}, mogu kreirati i uređivati datoteke, ali ne mogu kreirati sobe.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Stray guillemets with a space before the closing one around the section name, unlike the sibling strings.",
+          "suggestion": "Konuk <strong>{{userName}}</strong>, {{membersSection}} bölümüne taşınacak ve Kullanıcı türüne atanacaktır. Kullanıcıların kendi {{documentsSection}} bölümü vardır, dosya oluşturabilir ve düzenleyebilirler fakat oda oluşturamazlar.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,13 +340,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Without a comma it says only users who have their own section can create files; also user type is 'loại', not 'kiểu', and file is 'tệp'. / Without a comma it says only users who have their own section can create files; a file is 'tệp'.",
+          "suggestion": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại Người dùng. Người dùng có phần {{documentsSection}} riêng, có thể tạo và chỉnh sửa tệp, nhưng không thể tạo phòng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative clitic is missing: the text says the User type is assigned, not that it is assigned to the guest.",
+          "suggestion": "Mysafiri <strong>{{userName}}</strong> do të zhvendoset në seksionin {{membersSection}} dhe do t'i caktohet tipi Përdorues. Përdoruesit kanë seksionin e tyre {{documentsSection}}, mund të krijojnë dhe redaktojnë skedarë, por nuk mund të krijojnë dhoma.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Veb axtarışı və tarama Exa tərəfindən təmin edilir — Exa hesabı və ya qurulum tələb olunmur. İstifadə Cüzdanınızdan hesablanır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -76,7 +85,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "La recherche et l'exploration du Web sont assurées par Exa : aucun compte Exa ni aucune configuration n'est nécessaire. L'utilisation est facturée via votre portefeuille.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ການຄົ້ນຫາເວັບ ແລະ ການເກັບກ່ຽວຂໍ້ມູນເວັບແມ່ນຂັບເຄື່ອນໂດຍ Exa - ບໍ່ຈຳເປັນຕ້ອງມີບັນຊີ Exa ຫຼືການຕັ້ງຄ່າໃດໆ. ຄ່າໃຊ້ຈ່າຍຈະຖືກຫັກຜ່ານກະເປົ໋າເງິນຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -148,7 +175,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface writes 'учетная' and 'кошелек' without 'ё', and 'кошелек' is not capitalised in mid-sentence.",
+          "suggestion": "Веб-поиск и веб-краулинг работают на базе Exa — учетная запись Exa и дополнительная настройка не требуются. Использование оплачивается через ваш кошелек.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -196,7 +232,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "By the current orthography \"вебпошук\" is written as one word.",
+          "suggestion": "Вебпошук і краулінг працюють на базі Exa — не потрібен обліковий запис Exa чи додаткове налаштування. Оплата стягується з вашого Гаманця.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

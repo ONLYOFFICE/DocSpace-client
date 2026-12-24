@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the sibling room string uses the singular.",
+          "suggestion": "قم بتمكين هذا الإعداد لتعطيل تنزيل الملفات والمجلدات من هذا المجلد المشترك عبر رابط",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Bu qovluqdan keçid vasitəsilə paylaşılan faylların və qovluqların endirilməsini qadağan etmək üçün bu parametri aktiv edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,13 +76,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The final ν of την is dropped before ρ, as in the sibling string, and the final period is not in the source.",
+          "suggestion": "Ενεργοποιήστε αυτήν τη ρύθμιση για να απενεργοποιήσετε τη λήψη αρχείων και φακέλων από αυτόν τον φάκελο που κοινοποιείται μέσω συνδέσμου",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'habilitar/deshabilitar' while the sibling string and the interface use 'activar/desactivar'.",
+          "suggestion": "Active esta opción para desactivar la descarga de archivos y carpetas de esta carpeta compartida a través de un enlace",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is named with two different words in one sentence. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Միացրեք այս կարգավորումը՝ հղումով կիսված թղթապանակից ֆայլերի և թղթապանակների ներբեռնումը անջատելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +157,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'šī mapes' does not agree, and 'saites formātā' does not mean via a link.",
+          "suggestion": "Iespējojiet šo iestatījumu, lai atspējotu failu un mapju lejupielādi no šīs ar saiti kopīgotās mapes",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +184,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Arquivos\" and \"compartilhada\" are Brazilian, the settled word for \"download\" is \"transferência\", and the final period is not in the English. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"partilhar\" instead of \"compartilhar\", \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "Ative esta definição para desativar a transferência de ficheiros e pastas desta pasta partilhada através de um link",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling string for files and folders says 'Ative esta configuração para desativar'.",
+          "suggestion": "Ative esta configuração para desativar o download de arquivos e pastas desta pasta compartilhada por meio de um link",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -148,19 +220,46 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Загрузка' means upload in the interface; the setting forbids downloading.",
+          "suggestion": "Включите этот параметр, чтобы запретить скачивание файлов и папок из этой папки, доступной по ссылке",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Wrong vowel length in the word for 'enable'.",
+          "suggestion": "සබැඳියක් හරහා බෙදාගත් මෙම ෆෝල්ඩරයෙන් ගොනු සහ ෆෝල්ඩර බාගැනීම අක්‍රිය කිරීමට මෙම සැකසුම සක්‍රිය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One string calls folders both 'priečinok' and 'zložka'.",
+          "suggestion": "Zapnite toto nastavenie, aby ste zablokovali sťahovanie súborov a priečinkov z tohto priečinka zdieľaného cez odkaz",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,19 +277,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal, masculine-only address in a formal interface, and file is 'датотека'.",
+          "suggestion": "Омогућите ово подешавање да бисте онемогућили преузимање датотека и фолдера из овог фолдера дељених путем линка",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal, masculine-only address ('da bi onemogućio') in a formal interface; file is also 'datoteka'. / File is datoteka, not fajl.",
+          "suggestion": "Omogućite ovo podešavanje da biste onemogućili preuzimanje datoteka i foldera iz ovog foldera deljenog putem linka.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'This' is attached to the link instead of the folder, and the ending is passive unlike the sibling setting.",
+          "suggestion": "Bu ayarı etkinleştirerek, bir bağlantı üzerinden paylaşılan bu klasördeki dosya ve klasörlerin indirilmesini devre dışı bırakabilirsiniz",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +328,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'này' is attached to the link instead of the folder: it says 'a folder shared via this link'.",
+          "suggestion": "Bật cài đặt này để tắt việc tải xuống các tệp và thư mục từ thư mục này được chia sẻ qua liên kết",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

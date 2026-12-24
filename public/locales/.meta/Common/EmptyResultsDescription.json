@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A chat is 'دردشة' in the interface, not 'محادثة', and 'whenever' replaced the instructions to start a chat.",
+          "suggestion": "تظهر الملفات التي تم إنشاؤها في {{aiChat}} هنا تلقائيًا. ابدأ دردشة، أو أنشئ محتوى، أو أرسل رسالة ينتج عنها ملف، وسيتم حفظ النتيجة في هذا القسم.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Tuloksella varustetun viestin' (a message equipped with a result) is a calque, and '{{aiChat}} kohdassa' lacks the hyphen.",
+          "suggestion": "Kohdassa {{aiChat}} luodut tiedostot näkyvät täällä automaattisesti. Aloita keskustelu, luo sisältöä tai lähetä viesti, joka tuottaa tuloksen, niin tulos tallennetaan tähän osioon.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -112,7 +130,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The name is inserted in the nominative with nothing linking it ('ģenerēti MI-Čats').",
+          "suggestion": "Faili, kas ģenerēti funkcijā {{aiChat}}, automātiski parādās šeit. Sāciet sarunu, ģenerējiet saturu vai nosūtiet ziņojumu ar rezultātu, un rezultāts tiks saglabāts šajā sadaļā.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -148,7 +175,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is inserted as 'ИИ-чат', giving 'созданные в ИИ-чат'; also 'он' in the second sentence has no clear antecedent.",
+          "suggestion": "Файлы, созданные на вкладке «{{aiChat}}», автоматически появляются здесь. Начните чат, сгенерируйте контент или отправьте сообщение с результатом, и результат сохранится в этом разделе.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -166,7 +202,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A chat is 'klepet' in the interface, here 'pogovor'.",
+          "suggestion": "Datoteke, ustvarjene v {{aiChat}}, se tukaj prikažejo samodejno. Začnite klepet, ustvarite vsebino ali pošljite sporočilo z rezultatom in rezultat bo shranjen v tem razdelku.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +223,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is 'ћаскање', and the chat name is inserted in the nominative after 'у'.",
+          "suggestion": "Датотеке које генерише {{aiChat}} аутоматски се појављују овде. Започните ћаскање, генеришите садржај или пошаљите поруку са излазом, а резултат ће бити сачуван у овом одељку.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The inserted section name is in the nominative after 'u', and chat is 'ćaskanje'. / Chat is ćaskanje in most strings.",
+          "suggestion": "Datoteke generisane u odeljku {{aiChat}} automatski se pojavljuju ovde. Započnite ćaskanje, generišite sadržaj ili pošaljite poruku sa izlazom, i rezultat će biti sačuvan u ovom odeljku.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Starting a chat is '开始对话' in the settled terms, and the word order '无论您何时' is clumsy.",
+          "suggestion": "在 {{aiChat}} 中生成的文件将自动显示于此处。开始对话、生成内容或发送带有输出的消息后，结果都会保存到此部分。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

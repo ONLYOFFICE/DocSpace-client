@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Заполненные ответы на форму' is not said in Russian: forms are filled in, answers are received.",
+          "suggestion": "Создайте структурированный отчёт по полученным ответам на форму, включая ключевые показатели, выводы и практические рекомендации. Если эта информация не указана, спросите меня об аудитории, охвате, отчётном периоде и предпочтительном формате вывода.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք կառուցվածքային հաշվետվություն լրացված ձևի պատասխանների հիման վրա՝ ներառելով հիմնական ցուցանիշները, եզրահանգումներն ու գործնական առաջարկները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ լսարանի, ծավալի, հաշվետու ժամանակահատվածի և ելքային նախընտրելի ձևաչափի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Заповнені відповіді\" is a wrong collocation: forms are filled in, answers are received.",
+          "suggestion": "Створіть структурований звіт на основі отриманих відповідей на форму, включно з ключовими показниками, висновками та практичними рекомендаціями. Якщо ця інформація не вказана, запитайте мене про аудиторію, обсяг, звітний період і бажаний формат виведення.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një raport të strukturuar nga përgjigjet e përfunduara të formularit, duke përfshirë treguesit kryesorë, konstatimet dhe përfundime të zbatueshme. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

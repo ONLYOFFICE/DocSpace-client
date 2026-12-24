@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "L'indirizzo del link contiene la chiave dei suoi file: chiunque abbia l'indirizzo completo, e la password se il link ne ha una, può aprirli. La chiave non viene inviata al server.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The link password is called 'parola', the word for the encryption passphrase in the same feature.",
+          "suggestion": "Bağlantı adresi, dosyalarının anahtarını içerir: tam adrese ve varsa şifreye sahip olan herkes bunları açabilir. Anahtar sunucuya gönderilmez.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word.",
+          "suggestion": "O endereço do link contém a chave dos seus ficheiros: qualquer pessoa com o endereço completo, e a palavra-passe se o link tiver uma, pode abri-los. A chave não é enviada para o servidor.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The shared link is called 'връзка' instead of the interface term 'линк', and it is unclear that 'такава' refers to the password.",
+          "suggestion": "Адресът на линка съдържа ключа към неговите файлове: всеки, който има пълния адрес, както и паролата, ако линкът е защитен с такава, може да ги отвори. Ключът не се изпраща към сървъра.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+          "suggestion": "Keçidin ünvanı onun fayllarının açarını daşıyır: tam ünvana və varsa şifrəyə sahib olan hər kəs onları aça bilər. Açar serverə göndərilmir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is feminine here but neuter ('το AI') in most of the interface.",
+          "suggestion": "Ενεργοποιήστε το AI για να δημιουργείτε πράκτορες με δικά τους σύνολα δεξιοτήτων και βάσεις γνώσης και να τους μοιράζεστε με την ομάδα σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "Aktivoi AI, niin voit luoda agentteja, joilla on omat taitokokoelmansa ja tietämyskantansa, ja jakaa ne tiimisi kanssa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

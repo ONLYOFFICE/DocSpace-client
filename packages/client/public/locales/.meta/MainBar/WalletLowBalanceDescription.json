@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is 'opwaarderen' in most strings.",
+          "suggestion": "Waardeer uw portemonnee op om onderbrekingen van betaalde diensten te voorkomen. <1>Opwaarderen</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Topping up is φορτίζω, not φορτώνω ('load'), and the link in the same string says Φόρτιση.",
+          "suggestion": "Φορτίστε το πορτοφόλι σας για να αποφύγετε διακοπές στις επί πληρωμή υπηρεσίες. <1>Φόρτιση</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The top-up link is called 'Lisää saldoa' while the action is 'Lataa' in the same text and the rest of the interface; 'lompakkoasi' also has the wrong object case.",
+          "suggestion": "Lataa lompakkosi välttääksesi maksullisten palveluiden keskeytykset. <1>Lataa</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Top up link says \"top up the account\" instead of the settled ເຕີມເງິນ, and \"interruptions\" is translated as \"obstructing\". / The Top up link says \"top up the account\" instead of the settled ເຕີມເງິນ, and \"interruptions\" is translated as \"obstructing\".",
+          "suggestion": "ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ ເພື່ອຫຼີກລ່ຽງການຢຸດຊະງັກຂອງບໍລິການທີ່ຕ້ອງຊຳລະເງິນ. <1>ເຕີມເງິນ</1>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

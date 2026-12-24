@@ -142,7 +142,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Utilizați aceasta' is a calque of 'Use this'; Romanian needs a noun.",
+          "suggestion": "Utilizați această opțiune doar dacă ați pierdut atât fraza de acces, cât și fraza de recuperare. Veți pierde permanent accesul la toate fișierele criptate cu această cheie, pe toate dispozitivele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -184,7 +193,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Passphrase is called lozinka, the same as the account password.",
+          "suggestion": "Koristite ovo samo ako ste izgubili i pristupnu frazu i frazu za oporavak. Trajno ćete izgubiti pristup svim datotekama šifrovanim ovim ključem, na svim uređajima.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +214,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma before the \"якщо\" clause and the object of \"Використовуйте\" are missing.",
+          "suggestion": "Використовуйте це, лише якщо ви втратили і парольну фразу, і фразу відновлення. Ви безповоротно втратите доступ до всіх файлів, зашифрованих цим ключем, на всіх пристроях.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Chỉ sử dụng nếu bạn đã mất cả mật khẩu bảo vệ lẫn cụm từ khôi phục. Bạn sẽ mất vĩnh viễn quyền truy cập vào mọi tệp được mã hoá bằng khoá này, trên tất cả thiết bị.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

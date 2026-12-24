@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The word 'Note' is left in English.",
+          "suggestion": "<strong>ملاحظة:</strong> إذا قمت بإنشاء رمز جديد، فلن يكون الرمز السابق صالحًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -70,13 +79,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Ojo' is colloquial for a technical note and differs from 'Nota' used elsewhere.",
+          "suggestion": "<strong>Nota:</strong> Si genera un nuevo token, el anterior dejará de ser válido.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space after the closing tag is missing, so the words run together.",
+          "suggestion": "<strong>Huomio:</strong> Jos luot uuden tunnuksen, edellinen tunnus ei ole enää voimassa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +115,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'token' is left in Latin script although the dialog title says 'Տոքեն'.",
+          "suggestion": "<strong>Նշում.</strong> Եթե դուք ստեղծեք նոր տոքեն, ապա նախորդն այլևս վավեր չի լինի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +148,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Note\" is written as \"month mark\" and \"token\" is misspelled",
+          "suggestion": "<strong>ໝາຍເຫດ:</strong> ຖ້າທ່ານສ້າງໂທເຄັນໃໝ່, ໂທເຄັນກ່ອນໜ້ານີ້ຈະໃຊ້ບໍ່ໄດ້ອີກຕໍ່ໄປ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +169,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Note' is left in English.",
+          "suggestion": "<strong>Opmerking:</strong> Als u een nieuw token genereert, is het vorige token niet langer geldig.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +190,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Se você gerar' and 'não será mais válido' in a European Portuguese interface.",
+          "suggestion": "<strong>Nota:</strong> Se gerar um novo token, o anterior deixará de ser válido.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,13 +223,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Token' is spelled differently from the rest of the section.",
+          "suggestion": "<strong>සටහන:</strong> ඔබ නව ටෝකනයක් ජනනය කළහොත්, පෙර ටෝකනය තවදුරටත් වලංගු නොවනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The colon after 'Poznámka' is missing.",
+          "suggestion": "<strong>Poznámka:</strong> Ak vygenerujete nový token, predchádzajúci už nebude platný.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -209,6 +290,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The field is named \"Tokeni\"; here it is called \"kod\" (code).",
+          "suggestion": "<strong>Shënim:</strong> Nëse gjeneroni një token të ri, ai i mëparshmi nuk do të jetë më i vlefshëm.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

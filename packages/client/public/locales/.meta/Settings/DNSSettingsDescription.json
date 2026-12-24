@@ -76,7 +76,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The support team is called 'équipe de support' in the other settings texts, including the mobile version of this one.",
+          "suggestion": "Vous souhaitez une URL personnalisée pour votre espace de travail ? Contactez notre équipe de support, elle vous aidera à la configurer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -136,7 +145,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural 'eles ajudarão' does not agree with the singular feminine 'equipe de suporte'.",
+          "suggestion": "Quer uma URL personalizada para o seu espaço de trabalho? Entre em contato com nossa equipe de suporte, e ela ajudará você a configurá-la.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {

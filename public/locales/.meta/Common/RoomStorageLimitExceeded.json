@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+          "suggestion": "Otağın yaddaş limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is translated as περιοχή ('area') instead of δωμάτιο.",
+          "suggestion": "Το όριο αποθήκευσης του δωματίου ξεπεράστηκε (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The room is not mentioned, unlike in the agent, skill set and knowledge base versions.",
+          "suggestion": "Huoneen tallennustilan raja ylitetty (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -89,6 +116,14 @@
           "suggestion": "Սենյակի պահեստի սահմանը գերազանցվել է (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
           "checked_at": "2026-04-13T07:49:15.769Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Ամսարանային' is not a word for 'room', so the message is unreadable. / 'Room' is rendered with a non-existent word 'Ամսարանային'.",
+          "suggestion": "Սենյակի պահեստի սահմանաչափը գերազանցվել է (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -96,7 +131,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Room' is translated as 'cartella' (folder).",
+          "suggestion": "Limite di archiviazione della stanza superato (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -108,31 +152,76 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The room is not mentioned, while the sibling strings name the agent, skill set and knowledge base.",
+          "suggestion": "방 저장 공간 제한을 초과했습니다 (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word \"room\" is missing, so it reads as the limit of the whole workspace",
+          "suggestion": "ຂີດຈຳກັດການເກັບຂໍ້ມູນຂອງຫ້ອງເກີນແລ້ວ (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling strings for agents, knowledge bases and skill sets say 'krātuves ierobežojums'.",
+          "suggestion": "Telpas krātuves ierobežojums pārsniegts (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is 'kamer', not 'ruimte' (space).",
+          "suggestion": "Opslaglimiet van de kamer overschreden (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+          "suggestion": "Przekroczono limit pamięci pokoju (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -150,7 +239,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală'; 'spațiului' reads as the form space or the workspace.",
+          "suggestion": "Limita de stocare a sălii a fost depășită (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -168,13 +266,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The room is missing and 'Prekročen', 'uložného' are misspelled; the parallel strings have 'Prekročený limit úložiska agenta'.",
+          "suggestion": "Prekročený limit úložiska miestnosti (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Presegla je meja' says that the limit exceeded something; the passive 'presežena' is needed, as in the knowledge base sibling.",
+          "suggestion": "Presežena je meja shranjevanja v sobi (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -193,6 +309,14 @@
           "suggestion": "Прекорачен лимит складишта просторије (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
           "checked_at": "2026-04-13T07:50:13.515Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The room is called 'простор', which means the workspace or a form space.",
+          "suggestion": "Прекорачен је лимит складишта собе (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -200,19 +324,46 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Room is translated as prostor (space) instead of soba.",
+          "suggestion": "Granica skladištenja sobe je prekoračena (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The word 'room' is lost, so the message seems to be about the whole workspace storage.",
+          "suggestion": "Oda depolama alanı limiti aşıldı (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is \"кімната\", not \"простір\", and storage is \"сховище\", as in the agent version of this warning.",
+          "suggestion": "Перевищено ліміт сховища кімнати (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -225,6 +376,14 @@
           "suggestion": "Giới hạn lưu trữ phòng đã vượt quá (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
           "checked_at": "2026-04-13T07:49:59.371Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says the limit itself has exceeded something, and the word 'room' is lost.",
+          "suggestion": "Đã vượt quá giới hạn lưu trữ của phòng (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

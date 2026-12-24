@@ -24,6 +24,261 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Amounts are rounded UP to the next whole dollar, not to the nearest one; also 'кошелёк' is written 'кошелек' elsewhere.",
+          "suggestion": "Ваш кошелек будет пополнен на <1>{{currency}}</1>, а выбранное хранилище будет куплено автоматически. Суммы пополнения округляются в большую сторону до целого доллара.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' instead of 'monedero', and top-up amounts are 'montos' while the billing strings say 'importe'.",
+          "suggestion": "Su monedero se recargará en <1>{{currency}}</1> y el almacenamiento seleccionado se comprará automáticamente. Los importes de recarga se redondean al alza al siguiente dólar entero.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The amount is rounded up, not to the nearest dollar; top up is also 'a alimenta' elsewhere.",
+          "suggestion": "Portofelul dvs. va fi alimentat cu <1>{{currency}}</1> și spațiul de stocare selectat va fi achiziționat automat. Sumele de alimentare sunt rotunjite în sus la următorul dolar întreg.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "it says the storage will make a purchase, not that it will be purchased; 'top up' is the settled 'լիցքավորել'; this string says 'համալրել'.",
+          "suggestion": "Ձեր դրամապանակը կլիցքավորվի <1>{{currency}}</1>-ով, և ընտրված պահեստն ավտոմատ կերպով կգնվի: Լիցքավորման գումարները կլորացվում են հաջորդ ամբողջ դոլարին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The direction of rounding (up) is lost, and 'dobít' is used instead of 'doplnit'.",
+          "suggestion": "Vaše peněženka bude doplněna o <1>{{currency}}</1> a vybrané úložiště bude zakoupeno automaticky. Částky dobití se zaokrouhlují nahoru na celé dolary.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Oplaadtarieven' means charging rates, not top-up amounts, and 'het volgende volle dollar' has the wrong article. / 'Oplaadtarieven' means charging rates; it is the top-up amounts that are rounded up, and 'volle dollar' has the wrong article.",
+          "suggestion": "Uw portemonnee wordt opgewaardeerd met <1>{{currency}}</1> en de geselecteerde opslag wordt automatisch aangeschaft. Opwaardeerbedragen worden naar boven afgerond op hele dollars.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The particle 이 is wrong after a dollar amount; the sibling hint uses 이(가).",
+          "suggestion": "지갑에 <1>{{currency}}</1>이(가) 충전되고 선택한 스토리지가 자동으로 구매됩니다. 충전 금액은 다음 정수 달러로 올림됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is شحن in the sibling hints, not تعبئة.",
+          "suggestion": "سيتم شحن محفظتك بمبلغ <1>{{currency}}</1> وسيتم شراء التخزين المحدد تلقائيًا. تُقرَّب مبالغ الشحن لأعلى إلى أقرب دولار كامل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'bộ nhớ' suggests memory; purchased storage is 'dung lượng lưu trữ' in the other billing strings.",
+          "suggestion": "Ví của bạn sẽ được nạp thêm <1>{{currency}}</1> và dung lượng lưu trữ đã chọn sẽ được mua tự động. Số tiền nạp được làm tròn lên đến đô la nguyên tiếp theo.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Следния' means 'the following (listed below)'; the next whole dollar is 'следващия'.",
+          "suggestion": "Портфейлът ви ще бъде зареден с <1>{{currency}}</1> и избраното хранилище ще бъде закупено автоматично. Сумите за зареждане се закръглят до следващия цял долар.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The information that amounts are rounded up is lost, and 'dolar' is misspelled ('dolár').",
+          "suggestion": "Vaša peňaženka bude doplnená o <1>{{currency}}</1> a vybrané úložisko bude zakúpené automaticky. Sumy doplnenia sa zaokrúhľujú nahor na celé doláre.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Top-up amounts are called 'renewal amounts', and rounding up is lost.",
+          "suggestion": "Το πορτοφόλι σας θα φορτιστεί με <1>{{currency}}</1> και ο επιλεγμένος αποθηκευτικός χώρος θα αγοραστεί αυτόματα. Τα ποσά φόρτισης στρογγυλοποιούνται προς τα επάνω στο επόμενο ακέραιο δολάριο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The imperfective 'bo polnjena' is wrong for a completed top-up, and 'naslednji celi dolar' should be 'naslednji cel dolar' as in the sibling hints.",
+          "suggestion": "Vaša denarnica bo napolnjena za <1>{{currency}}</1> in izbrana shramba bo samodejno kupljena. Zneski polnjenja so zaokroženi navzgor na naslednji cel dolar.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Top-up amounts\" is \"doldurma məbləğləri\" in the sibling hints; \"yükləmə\" means upload.",
+          "suggestion": "Cüzdanınız <1>{{currency}}</1> qədər doldurulacaq və seçilmiş yaddaş avtomatik olaraq alınacaq. Doldurma məbləğləri bir sonrakı tam dollara qədər yuxarı yuvarlaqlanır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"dolarin\" is misspelt, the direction \"up\" is lost and \"të ardhshëm\" (future) is used for the next whole dollar.",
+          "suggestion": "Portofoli juaj do të rimbushet me <1>{{currency}}</1> dhe hapësira ruajtëse e zgjedhur do të blihet automatikisht. Shumat e rimbushjes rrumbullakosen lart deri te dollari i plotë pasues.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Wallet is translated with a garbled word and top-up as 'charging'.",
+          "suggestion": "ඔබේ පසුම්බිය <1>{{currency}}</1> කින් පුරවනු ලබන අතර තෝරාගත් ගබඩාව ස්වයංක්‍රීයව මිලදී ගනු ලැබේ. පිරවීමේ මුදල් ඊළඟ සම්පූර්ණ ඩොලරයට වටයනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Rounded up\" is written with a meaningless word and \"next whole dollar\" became \"nearest dollar\"; TopUpWalletStorageHint says it correctly.",
+          "suggestion": "ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກເຕີມ <1>{{currency}}</1> ແລະ ພື້ນທີ່ເກັບຂໍ້ມູນທີ່ເລືອກຈະຖືກຊື້ໂດຍອັດຕະໂນມັດ. ຈຳນວນເງິນເຕີມຈະຖືກປັດຂຶ້ນເປັນໂດລາເຕັມຈຳນວນຖັດໄປ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

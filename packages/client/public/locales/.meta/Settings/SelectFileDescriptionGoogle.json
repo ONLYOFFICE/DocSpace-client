@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Backup files' became 'files of keeping a backup in Google's workspace', the product name is translated, and upload is not رفع.",
+          "suggestion": "حدد ملفات النسخ الاحتياطي من Google Workspace لبدء استيراد البيانات. يمكن تحديد ملفات متعددة. بمجرد اكتمال رفع البيانات وتحليلها، ستبدأ الخطوة التالية تلقائيًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+          "suggestion": "Изберете архивните файлове на Google Workspace, за да започнете импортирането на данни. Могат да бъдат избрани множество файлове. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,7 +100,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Data upload is translated as download, and there are agreement errors (les fichier, est lancé).",
+          "suggestion": "Sélectionnez les fichiers de sauvegarde de Google Workspace pour lancer l'importation. Il est possible de sélectionner plusieurs fichiers. Une fois le téléversement et l'analyse des données terminés, l'étape suivante sera lancée automatiquement.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -124,7 +151,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'back-upbestanden' is one word and the name needs a preposition.",
+          "suggestion": "Selecteer de back-upbestanden van Google Workspace om het importeren van gegevens te starten. U kunt meerdere bestanden selecteren. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +172,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Selecione os ficheiros de backup do Google Workspace para iniciar a importação de dados. Vários ficheiros podem ser selecionados. Assim que o carregamento e a análise dos dados forem concluídos, a próxima etapa será iniciada automaticamente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +205,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The product name Google Workspace is translated, while other strings keep it.",
+          "suggestion": "දත්ත ආයාත කිරීම ඇරඹීමට Google Workspace උපස්ථ ගොනු තෝරන්න. ගොනු කිහිපයක් තේරීමට හැකිය. දත්ත උඩුගත කර විශ්ලේෂණය අවසන් වූ පසු ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +232,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'датотеке за резервну копију' means files to be backed up, not backup files.",
+          "suggestion": "Изаберите датотеке резервне копије Google Workspace да бисте започели увоз података. Можете изабрати више датотека. Након што се заврше отпремање и анализа података, следећи корак ће се аутоматски покренути.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'datoteke za rezervnu kopiju' means files to be backed up, not backup files.",
+          "suggestion": "Izaberite datoteke rezervne kopije za Google Workspace da biste započeli uvoz podataka. Možete izabrati više datoteka. Nakon što se završe otpremanje i analiza podataka, sledeći korak će se automatski pokrenuti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +268,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Workspace version of the same text says \"завантаження\"; \"вивантаження\" is a third word for upload.",
+          "suggestion": "Виберіть файли резервної копії Google Workspace, щоб почати імпорт даних. Можна вибрати декілька файлів. Після завершення завантаження й аналізу даних наступний крок буде розпочато автоматично.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Chọn các tệp sao lưu Google Workspace để bắt đầu nhập dữ liệu. Có thể chọn nhiều tệp. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

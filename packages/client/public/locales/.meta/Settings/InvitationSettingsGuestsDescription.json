@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+          "suggestion": "Ενεργοποιήστε αυτήν την επιλογή για να επιτρέψετε σε όλα τα μέλη να προσκαλούν εξωτερικούς επισκέπτες σε δωμάτια.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -142,7 +151,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Guest role is 'invitat', not 'oaspete'.",
+          "suggestion": "Activați această opțiune pentru a le permite tuturor membrilor să adauge invitați externi în săli.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -184,13 +202,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The purpose clause 'da ... mogu' does not attach to the main clause.",
+          "suggestion": "Uključite ovu opciju da biste svim članovima omogućili da pozivaju spoljne goste u sobe.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest role is 'konuk' in the interface, not 'misafir'. / Guest is 'konuk' in the interface, not 'misafir'.",
+          "suggestion": "Tüm üyelerin odalara harici konuklar davet etmesine izin vermek için bunu açın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

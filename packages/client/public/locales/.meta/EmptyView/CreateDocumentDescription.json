@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "απεριόριστες means 'unlimited', which promises more than 'vast' does.",
+          "suggestion": "Επωφεληθείτε από τις εκτεταμένες λειτουργίες επεξεργασίας κειμένου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,19 +79,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Functionality' is rendered as one single 'function' in a wrong object form.",
+          "suggestion": "Hyödynnä laajoja tekstinkäsittelytoimintoja.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Tirez parti de la vaste fonctionnalité' is a word-for-word calque nobody would write in French.",
+          "suggestion": "Profitez de fonctionnalités complètes de traitement de texte.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Word processing' is translated literally as 'processing of a word' and 'vast functionality' as 'huge function'.",
+          "suggestion": "Օգտվեք տեքստի մշակման լայն հնարավորություններից։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Word processing\" is rendered as \"mixing word sounds\" and the rest is unreadable. / \"Word processing\" is rendered as \"mixing word sounds\" and the rest is unreadable.",
+          "suggestion": "ໃຊ້ປະໂຫຍດຈາກຟັງຊັນການປະມວນຜົນຄຳທີ່ຫຼາກຫຼາຍ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The word order reads as 'processing of big words', and උපයෝගි is misspelled.",
+          "suggestion": "වදන් සැකසීමේ පුළුල් හැකියාවන් ප්‍රයෝජනයට ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +250,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'lớn' attaches to 'văn bản' and reads as processing of large texts instead of vast functionality.",
+          "suggestion": "Tận dụng các chức năng xử lý văn bản phong phú.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -40,25 +40,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The feminine verb does not agree, and 'the wrapping file of his key will be removed' garbles 'their wrapped key'.",
+          "suggestion": "هل تريد إزالة هذا المستخدم من الغرفة المشفرة؟ سيُزال مفتاحه المغلَّف من كل ملف موجود، فلن يتمكن من تنزيل نسخ جديدة. ومع ذلك، قد تبقى لديه إمكانية الوصول إلى أي محتوى فك تشفيره على جهازه.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "One user is referred to in the plural, so \"onların\" points to someone else, and \"encrypted room\" is \"şifrələnmiş otaq\" elsewhere.",
+          "suggestion": "Bu istifadəçini şifrələnmiş otaqdan çıxarmaq istəyirsiniz? Onun bükülmüş açarı hər mövcud fayldan silinəcək, ona görə də o, artıq yeni nüsxələr endirə bilməyəcək. Lakin cihazında artıq şifrəsini açdığı hər şey onun üçün əlçatan qala bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Неговото обвиване на ключа' means the act of wrapping done by the user; what is removed is the user's wrapped key.",
+          "suggestion": "Да се премахне ли този потребител от криптираната стая? Неговият обвит ключ ще бъде премахнат от всеки съществуващ файл, поради което той повече няма да може да изтегля нови копия. Всичко, което вече е декриптирал на своето устройство, обаче може да е все още достъпно за него.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The single user is referred to in the plural ('jejich', 'nebudou', 'jim'), and the room is called 'zašifrovaná' instead of 'šifrovaná'.",
+          "suggestion": "Odebrat tohoto uživatele ze šifrované místnosti? Jeho zabalený klíč bude odebrán ze všech stávajících souborů, takže již nebude moci stahovat nové kopie. Cokoli, co již dešifroval na svém zařízení, mu však může zůstat přístupné.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +106,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Αναδιπλωμένο means 'folded'; a wrapped key is a key stored in encrypted form.",
+          "suggestion": "Αφαίρεση αυτού του χρήστη από το κρυπτογραφημένο δωμάτιο; Το κρυπτογραφημένο κλειδί του θα αφαιρεθεί από κάθε υπάρχον αρχείο, οπότε δεν θα μπορεί πλέον να κατεβάζει νέα αντίγραφα. Ωστόσο, οτιδήποτε αποκρυπτογράφησε ήδη στη συσκευή του μπορεί να παραμένει προσβάσιμο σε αυτόν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +127,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Purkuunsalannut' is not a word, and one user is referred to in the plural.",
+          "suggestion": "Poistetaanko tämä käyttäjä salatusta huoneesta? Hänen kääritty avaimensa poistetaan jokaisesta olemassa olevasta tiedostosta, joten hän ei voi enää ladata uusia kopioita. Kaikki, minkä salauksen hän on jo purkanut laitteellaan, saattaa kuitenkin olla edelleen hänen saatavillaan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,55 +148,136 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The single user becomes plural 'their device' in the last sentence, and who decrypted and keeps access is lost.",
+          "suggestion": "Հեռացնե՞լ այս օգտատիրոջը կոդավորված սենյակից: Նրա փաթաթված բանալին կհեռացվի բոլոր առկա ֆայլերից, ուստի նա այլևս չի կարողանա ներբեռնել նոր պատճեններ: Սակայն այն ամենը, ինչ նա արդեն վերծանել է իր սարքում, կարող է հասանելի մնալ նրան:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An encrypted room is 'stanza crittografata' everywhere else, 'key wrap' is left in English, and 'proprio dispositivo' has no clear owner.",
+          "suggestion": "Rimuovere questo utente dalla stanza crittografata? La sua chiave protetta verrà rimossa da ogni file esistente, impedendogli di scaricare nuove copie. Tuttavia, tutto ciò che ha già decifrato sul suo dispositivo potrebbe rimanergli accessibile.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Decryption is 「復号」 in most strings, not 「復号化」",
+          "suggestion": "このユーザーを暗号化ルームから削除しますか？ユーザーのラップされたキーはすべての既存ファイルから削除されるため、新しいコピーをダウンロードできなくなります。ただし、デバイス上ですでに復号されたものには引き続きアクセスできる可能性があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is '암호화된 방', not '암호화된 룸'.",
+          "suggestion": "이 사용자를 암호화된 방에서 제거하시겠습니까? 해당 사용자의 래핑된 키가 모든 기존 파일에서 제거되므로 새 복사본을 더 이상 다운로드할 수 없습니다. 단, 기기에서 이미 복호화한 파일은 여전히 접근 가능할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Wrapped key\" is translated as a key wrapped like a parcel, which says nothing to the user",
+          "suggestion": "ລຶບຜູ້ໃຊ້ນີ້ອອກຈາກຫ້ອງເຂົ້າລະຫັດບໍ? ກຸນແຈທີ່ຖືກເຂົ້າລະຫັດໄວ້ສຳລັບພວກເຂົາຈະຖືກລຶບອອກຈາກທຸກໄຟລ໌ທີ່ມີຢູ່ ດັ່ງນັ້ນພວກເຂົາບໍ່ສາມາດດາວໂຫຼດສຳເນົາໃໝ່ໄດ້ອີກ. ຢ່າງໃດກໍຕາມ ສິ່ງທີ່ພວກເຂົາໄດ້ຖອດລະຫັດໃນອຸປະກອນຂອງຕົນແລ້ວອາດຍັງເຂົ້າເຖິງໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Aplauztā atslēga' means a broken-off key instead of a wrapped one, and 'viņu/viņi' is plural for one user.",
+          "suggestion": "Vai noņemt šo lietotāju no šifrētās telpas? Viņa šifrētā atslēga tiks noņemta no katra esošā faila, tāpēc viņš vairs nevarēs lejupielādēt jaunas kopijas. Tomēr viss, ko viņš jau ir atšifrējis savā ierīcē, joprojām var būt viņam pieejams.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Singular 'deze gebruiker' is continued with plural 'hun', 'zij' and 'hen', and 'Alles wat zij echter' misplaces 'echter'.",
+          "suggestion": "Deze gebruiker uit de versleutelde kamer verwijderen? De omhulde sleutel van deze gebruiker wordt uit elk bestaand bestand verwijderd, zodat hij of zij geen nieuwe kopieën meer kan downloaden. Alles wat de gebruiker al op het eigen apparaat heeft ontsleuteld, kan echter toegankelijk blijven.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Już odszyfruje' is future tense, while the text is about what the user has already decrypted.",
+          "suggestion": "Usunąć tego użytkownika z zaszyfrowanego pokoju? Jego opakowany klucz zostanie usunięty z każdego istniejącego pliku, więc nie będzie już mógł pobierać nowych kopii. Jednak wszystko, co ta osoba już odszyfrowała na swoim urządzeniu, może nadal być dla niej dostępne.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"transferir\" instead of \"baixar/descarregar\"; this string uses the other word.",
+          "suggestion": "Remover este utilizador da sala encriptada? O envelope de chave do utilizador será removido de todos os ficheiros existentes, pelo que não poderá transferir novas cópias. No entanto, qualquer conteúdo que já tenha desencriptado no seu dispositivo pode ainda estar-lhe acessível.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,19 +289,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Encrypted room is 'sală criptată' elsewhere, not 'cameră criptată'.",
+          "suggestion": "Eliminați acest utilizator din sala criptată? Cheia sa învelită va fi eliminată din fiecare fișier existent, astfel încât să nu mai poată descărca copii noi. Cu toate acestea, orice a decriptat deja pe dispozitivul său poate fi în continuare accesibil.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Обёртка ключа' is a word-for-word calque that a user cannot understand; a wrapped key is an encrypted copy of the key.",
+          "suggestion": "Удалить этого пользователя из зашифрованной комнаты? Зашифрованная для него копия ключа будет удалена из каждого существующего файла, поэтому он больше не сможет скачивать новые копии. Однако всё, что он уже расшифровал на своём устройстве, может оставаться для него доступным.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last sentence is broken, so it is unclear that the user may still access decrypted files; device is not the settled term.",
+          "suggestion": "මෙම පරිශීලකයා සංකේතිත කාමරයෙන් ඉවත් කරන්නද? ඔවුන්ගේ ආවරණය කළ යතුර පවතින සෑම ගොනුවකින්ම ඉවත් කෙරෙන බැවින් ඔවුන්ට තවදුරටත් නව පිටපත් බාගත කළ නොහැක. කෙසේ වෙතත්, ඔවුන් තම උපාංගයේ දැනටමත් විකේතනය කළ ඕනෑම දෙයකට ඔවුන්ට තවමත් ප්‍රවේශ විය හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,43 +340,106 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "One user is referred to in the plural ('njihov', 'ne morejo', 'jim'), and the question starts with a bare infinitive.",
+          "suggestion": "Želite odstraniti tega uporabnika iz šifrirane sobe? Njegov ovit ključ bo odstranjen iz vseh obstoječih datotek, zato ne bo mogel več prenašati novih kopij. Vse, kar je že dešifriral v svoji napravi, pa mu bo morda še vedno dostopno.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the wrapper of the key is removed instead of the wrapped key, and loses \"no longer\".",
+          "suggestion": "Të hiqet ky përdorues nga dhoma e enkriptuar? Çelësi i tij i mbështjellë do të hiqet nga çdo skedar ekzistues, kështu që ai nuk do të mund të shkarkojë më kopje të reja. Megjithatë, çdo gjë që ka dekriptuar tashmë në pajisjen e tij mund të jetë ende e aksesueshme për të.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Plural 'њихов', 'неће моћи' and 'су дешифровали' refer to one user, and 'to them' is lost at the end.",
+          "suggestion": "Уклонити овог корисника из шифроване собе? Његов омотани кључ биће уклоњен из сваке постојеће датотеке, тако да више неће моћи да преузима нове копије. Међутим, све што је већ дешифровао на свом уређају може му и даље бити доступно.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural pronouns and verbs ('njihov', 'mogu') do not agree with the single user, and file is 'datoteka'. / File is datoteka, not fajl.",
+          "suggestion": "Ukloniti ovog korisnika iz šifrovane sobe? Njegov omotani ključ biće uklonjen iz svake postojeće datoteke, tako da više neće moći da preuzima nove kopije. Međutim, sve što je već dešifrovao na svom uređaju može mu i dalje biti dostupno.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Sarmalı' means spiral, not wrapped, it is not said whose key it is, and the room type is called 'şifreli oda'.",
+          "suggestion": "Bu kullanıcıyı şifreli odadan kaldırmak istiyor musunuz? Kullanıcının sarmalanmış anahtarı mevcut her dosyadan kaldırılacak, bu nedenle artık yeni kopyalar indiremeyecek. Ancak kendi cihazında daha önce şifresini çözdüğü içeriklere hâlâ erişebilir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "One user is referred to in the plural (\"їхнього\", \"вони\") after \"цього користувача\", and \"обгортки ключа\" (wrappers) is not the wrapped key.",
+          "suggestion": "Видалити цього користувача із зашифрованої кімнати? Його загорнутий ключ буде видалено з усіх наявних файлів, тому він більше не зможе завантажувати нові копії. Однак усе, що він уже розшифрував на своєму пристрої, може залишатися доступним для нього.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Xoá người dùng này khỏi phòng mã hoá? Khoá bọc của họ sẽ bị xoá khỏi mọi tệp hiện có, do đó họ không thể tải xuống bản sao mới. Tuy nhiên, họ vẫn có thể truy cập bất cứ thứ gì đã giải mã trên thiết bị của mình.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

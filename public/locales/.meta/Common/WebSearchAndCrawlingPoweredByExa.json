@@ -196,7 +196,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "By the current orthography compounds with \"веб\" are written as one word, as in \"вебхук\" elsewhere.",
+          "suggestion": "Вебпошук і вебкраулінг працюють на базі Exa",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

@@ -22,127 +22,316 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "One agrees to a policy, not with it, and the period belongs outside the link.",
+          "suggestion": "By clicking \"Disable my account\", you agree to our <1>Privacy policy</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes the button as 'Delete my account' although it says 'Disable my account', and shows stray backslashes.",
+          "suggestion": "بالنقر فوق \"تعطيل حسابي\"، فإنك توافق على <1>سياسة الخصوصية</1> الخاصة بنا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The text quotes a button \"Delete my account\" that does not exist (it is \"Hesabımı deaktiv edin\"), and the link wraps the verb \"you agree\" as well.",
+          "suggestion": "\"Hesabımı deaktiv edin\" düyməsini klikləməklə bizim <1>Məxfilik siyasətimizlə</1> razılaşırsınız.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes a button 'Delete my profile', but the button is 'Деактивирай моя профил' and the action is disabling.",
+          "suggestion": "Като натиснете \"Деактивирай моя профил\", се съгласявате с нашата <1>Политика за поверителност.</1>",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "Quotes a button 'Delete my account' that does not exist; the button is 'Deaktivovat můj účet'.",
+          "suggestion": "Kliknutím na \"Deaktivovat můj účet\" souhlasíte s našimi <1>Zásadami ochrany osobních údajů.</1>",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes a 'delete' button that does not exist; the button is 'Mein Konto deaktivieren'.",
+          "suggestion": "Wenn Sie auf \"Mein Konto deaktivieren\" klicken, akzeptieren Sie unsere <1>Datenschutzerklärung.</1>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "It quotes a 'Delete my account' button, but the button is called Απενεργοποίηση του λογαριασμού μου.",
+          "suggestion": "Κάνοντας κλικ στο \"Απενεργοποίηση του λογαριασμού μου\" συμφωνείτε με την <1>πολιτική απορρήτου μας.</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes the button as 'Eliminar mi cuenta', but the button reads 'Desactivar mi cuenta' and the account is disabled, not deleted.",
+          "suggestion": "Al hacer clic en \"Desactivar mi cuenta\", usted acepta <1>nuestra política de privacidad.</1>",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Quotes the button as 'Delete my account', but the button is labelled 'Poista tilini käytöstä'.",
+          "suggestion": "Napsauttamalla \"Poista tilini käytöstä\" hyväksyt <1>yksityisyyskäytäntömme.</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The quoted action is to disable the account, but the French says delete.",
+          "suggestion": "En cliquant sur \"Désactiver mon compte\", vous acceptez notre <1>politique de confidentialité.</1>",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "It quotes the button as 'Delete my account', while the button is 'Անջատել իմ հաշիվը' and only disables the account.",
+          "suggestion": "Սեղմելով «Անջատել իմ հաշիվը»՝ Դուք համաձայնում եք մեր <1>գաղտնիության քաղաքականությանը:</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes a button 'Elimina il mio account' that does not exist: the button says 'Disattiva il mio account' and disables the account.",
+          "suggestion": "Facendo clic su \"Disattiva il mio account\" accetti la nostra <1>Informativa sulla privacy.</1>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "The quoted button is left in English and says \"Delete my account\", while the button is 「自分のアカウントを無効にする」.",
+          "suggestion": "「自分のアカウントを無効にする」をクリックすると、<1>プライバシーポリシー</1>に同意したことになります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The quoted button is named '내 계정 비활성화', not '내 계정 삭제', and '에동의함' lacks a space.",
+          "suggestion": "\"내 계정 비활성화\"를 클릭하면 당사의 <1>개인정보 처리방침</1>에 동의하는 것으로 간주됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes a \"Delete my account\" button while the button disables the account, the link tag cuts a word in half, and a garbled \"or not\" is added at the end.",
+          "suggestion": "ໂດຍການຄລິກ \"ປິດການໃຊ້ງານບັນຊີຂອງຂ້ອຍ\" ທ່ານເຫັນດີກັບ <1>ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</1> ຂອງພວກເຮົາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Quotes the button as 'Delete my account', but the button disables the account.",
+          "suggestion": "Noklikšķinot uz \"Atspējot manu kontu\", jūs piekrītat mūsu <1>konfidencialitātes politikai.</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "It quotes a button 'delete my account', while the button is 'Mijn account deactiveren'; the quotation marks are also wrong characters. / Quotes the button as 'delete my account' while the button says 'Mijn account deactiveren'.",
+          "suggestion": "Door op \"Mijn account deactiveren\" te klikken, gaat u akkoord met ons <1>Privacybeleid.</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Quotes a button 'Usuń moje konto' that does not exist; the button says 'Dezaktywuj moje konto'.",
+          "suggestion": "Klikając przycisk \"Dezaktywuj moje konto\", wyrażasz zgodę na zasady naszej <1>Polityki prywatności.</1>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "Quotes a button 'Eliminar a minha conta' that does not exist; the button says 'Desativar a minha conta' and only disables the account.",
+          "suggestion": "Ao clicar em \"Desativar a minha conta\", concorda com a nossa <1>Política de privacidade.</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The quoted button is called 'Desativar minha conta'; the text says 'delete my account'.",
+          "suggestion": "Ao clicar em \"Desativar minha conta\", você concorda com nossa <1>política de privacidade.</1>",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The text names a 'delete my account' button, while the button says 'Dezactivează contul meu'.",
+          "suggestion": "Apăsând \"Dezactivează contul meu\", sunteți de acord cu <1>Politica noastră de confidențialitate.</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,55 +343,151 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Quotes the button as 'Delete my account' although the button says 'Disable my account'.",
+          "suggestion": "\"මාගේ ගිණුම අක්‍රිය කරන්න\" එබීමෙන් ඔබ අපගේ <1>රහස්‍යතා ප්‍රතිපත්තියට</1> එකඟ වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes a button 'Vymazať môj účet' that does not exist (it is 'Deaktivovať môj účet') and speaks of deletion; the policy name is also misformed.",
+          "suggestion": "Kliknutím na „Deaktivovať môj účet“ vyjadrujete súhlas s našimi <1>zásadami ochrany osobných údajov</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Quotes a button 'delete my account' that does not exist; the account is disabled.",
+          "suggestion": "S klikom na \"Onemogoči moj račun\" se strinjate z našo <1>Politiko zasebnosti.</1>",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The button name is garbled transliterated English ('Делете мy аццоунт', and it says 'delete'), and 'Privacy policy' is left in English.",
+          "suggestion": "Кликом на \"Деактивирај мој налог\" прихватате нашу <1>Политику приватности.</1>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button name and the policy link are left in English, and the button is Deaktiviraj moj nalog, not delete.",
+          "suggestion": "Klikom na „Deaktiviraj moj nalog“ slažete se sa našom <1>Politikom privatnosti</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Quotes the button as 'Delete my account', but the button reads 'Hesabımı devre dışı bırak'; the tag also covers more than the policy name.",
+          "suggestion": "\"Hesabımı devre dışı bırak\" düğmesine tıklayarak <1>Gizlilik politikamızı</1> kabul etmiş olursunuz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The quoted button is labelled \"Деактивувати мій обліковий запис\"; the text says \"Delete\".",
+          "suggestion": "Натискаючи \"Деактивувати мій обліковий запис\", ви погоджуєтесь із <1>Політикою конфіденційності.</1>",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "Names a 'Delete my account' button, while the button disables the account; spaces around the quotes are missing too.",
+          "suggestion": "Với việc nhấp vào \"Vô hiệu hóa tài khoản của tôi\", bạn đồng ý với <1>Chính sách Bảo mật của chúng tôi.</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "It quotes the button as 'Delete my account', but the button reads '停用我的账户' and only disables the account.",
+          "suggestion": "点击“停用我的账户”即表示您同意我们的 <1>隐私政策。</1>",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The informal \"ti pranon\" clashes with the formal address of the rest of the page.",
+          "suggestion": "Duke klikuar \"Çaktivizoni llogarinë time\", ju pranoni <1>Politikën tonë të privatësisë.</1>",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

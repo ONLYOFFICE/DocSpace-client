@@ -22,7 +22,196 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Delete an archived room in the room archive\" is redundant and uses the wrong preposition.",
+          "suggestion": "Delete a room from the archive only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Спросите меня о ... подтверждении' means asking about a confirmation instead of requesting it; 'архивную комнату в архиве комнат' is redundant.",
+          "suggestion": "Удаляйте комнату из архива только после того, как покажете последствия и запросите подтверждение. Если эта информация не указана, уточните у меня конкретные элементы и запросите подтверждение перед любым необратимым действием.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+          "suggestion": "Elimine una sala archivada del archivo de salas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+          "suggestion": "Ștergeți o sală arhivată din arhiva sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'delete in the archive' should be 'from the archive'.",
+          "suggestion": "Ջնջեք սենյակը արխիվից միայն այն բանից հետո, երբ ցույց տաք հետևանքները և հաստատում խնդրեք։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ տարրերի և ցանկացած անվերադարձ գործողությունից առաջ հաստատման մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The room is deleted from the archive, not in it, and 'zarchiwizowany pokój w archiwum pokoi' repeats itself.",
+          "suggestion": "Usuń pokój z archiwum tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+          "suggestion": "Oda arşivindeki bir odayı yalnızca sonuçlarını gösterip onay istedikten sonra silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation. / 'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+          "suggestion": "لا تحذف أي غرفة من الأرشيف إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τα ακριβή στοιχεία' reads as 'ask using the exact items', and 'delete an archived room in the archive' is redundant with the wrong preposition.",
+          "suggestion": "Διαγράψτε ένα δωμάτιο από το αρχείο μόνο αφού δείξετε τις συνέπειες και ζητήσετε επιβεβαίωση. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τα ακριβή στοιχεία και επιβεβαίωση πριν από κάθε μη αναστρέψιμη ενέργεια.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+          "suggestion": "Otaq arxivindəki arxivlənmiş otağı yalnız nəticələri göstərib təsdiq istədikdən sonra silin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Fshini një dhomë të arkivuar në arkivin e dhomave vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The archive is named with another word than the settled term.",
+          "suggestion": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් සංරක්ෂිතයෙන් කාමරයක් මකන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Archive\" is \"to force to keep\" or \"heap\"; the settled words are ຈັດເກັບ (verb) and ຄັງຈັດເກັບ (noun)",
+          "suggestion": "ໃຫ້ລຶບຫ້ອງທີ່ຖືກຈັດເກັບໃນຄັງຈັດເກັບຫ້ອງ ພຽງແຕ່ຫຼັງຈາກສະແດງຜົນກະທົບ ແລະ ຂໍການຢືນຢັນເທົ່ານັ້ນ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍວ່າແມ່ນລາຍການໃດ ແລະ ຂໍການຢືນຢັນກ່ອນການກະທຳໃດໆທີ່ບໍ່ສາມາດຍ້ອນກັບໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

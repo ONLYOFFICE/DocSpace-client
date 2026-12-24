@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugins are called الإضافات (the paid Add-ons) and webhooks is left in Latin letters.",
+          "suggestion": "هذا هو مركز المطورين الخاص بك: واجهات برمجة التطبيقات، وحزم SDK، والمكونات الإضافية، وويب هوك، والمزيد. انقر على أي بطاقة لمعرفة المزيد أو للبدء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,13 +49,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'Уеб куки', but this text says 'уебхукове'.",
+          "suggestion": "Това е вашият център за разработчици: API-та, SDK-та, плъгини, уеб куки и др. Отворете която и да е карта, за да научите повече или да започнете.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugin is 'zásuvný modul' in the interface, here 'plugin'.",
+          "suggestion": "Toto je vaše centrum pro vývojáře: API, SDK, zásuvné moduly, webhooky a další. Kliknutím na libovolnou kartu se dozvíte více nebo začnete.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugins are called 'lisäosat', the term for paid add-ons.",
+          "suggestion": "Tämä on kehittäjien keskuksesi: API:t, SDK:t, liitännäiset, webhookit ja paljon muuta. Napsauta mitä tahansa korttia saadaksesi lisätietoa tai päästäksesi alkuun.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'plugins' is translated as 'հավելումներ', which is the term for paid add-ons; 'webhook' is 'վեբհուկ', as in the page title; this string uses another form.",
+          "suggestion": "Սա ձեր մշակողի կենտրոնն է՝ API-ներ, SDK-ներ, փլագիններ, վեբհուկներ և ավելին։ Սեղմեք ցանկացած քարտի վրա՝ ավելին իմանալու կամ սկսելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +139,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhook is 「ウェブフック」 in the interface",
+          "suggestion": "ここは開発者向けのハブです。API、SDK、プラグイン、ウェブフックなど、さまざまなツールが揃っています。カードをクリックすると、詳細を確認したり、すぐに使い始めたりできます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -178,13 +232,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhook stays in Latin script in the Webhooks section.",
+          "suggestion": "Ово је ваше средиште за програмере: API-ји, SDK-ови, додаци, webhook-ови и још много тога. Кликните на било коју картицу да сазнате више или почнете.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plural of webhook is inflected (webhookovi) elsewhere.",
+          "suggestion": "Ovo je vaš centar za programere: API-ji, SDK-ovi, dodaci, webhookovi i još mnogo toga. Kliknite na bilo koju karticu da saznate više ili počnete.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +280,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal '你' is used where the rest of the interface addresses the user with '您'.",
+          "suggestion": "这里是您的开发者中心：API、SDK、插件、Webhook 等等。点击任意卡片即可了解详情或立即开始使用。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

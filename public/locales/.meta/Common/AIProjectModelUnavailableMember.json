@@ -28,7 +28,481 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names \"project\" and \"Project manager\"; the role is called \"Agent manager\" in the interface.",
+          "suggestion": "The model of this agent is no longer available. Ask an Agent manager to choose another model.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The role is called 'Менеджер агента' in the interface, not 'менеджер проекта'.",
+          "suggestion": "Модель этого агента больше недоступна. Попросите менеджера агента выбрать другую модель.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses 'proyecto' and 'gestor de proyecto' for what the interface calls 'agente' and 'gestor de agentes'.",
+          "suggestion": "El modelo de este agente ya no está disponible. Pida a un gestor de agentes que elija otro modelo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The agent is called a project and the role is named responsable de projet, while the interface has the role Gestionnaire d'agent.",
+          "suggestion": "Le modèle de cet agent n'est plus disponible. Demandez à un gestionnaire d'agent de choisir un autre modèle.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old names 'Projekt' and 'Projekt-Manager'; the role is 'Agentenmanager' in the interface.",
+          "suggestion": "Das Modell dieses Agenten ist nicht mehr verfügbar. Bitten Sie einen Agentenmanager, ein anderes Modell zu wählen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names 'progetto' and 'manager del progetto' for the agent and its 'gestore'.",
+          "suggestion": "Il modello di questo agente non è più disponibile. Chiedi a un gestore dell'agente di scegliere un altro modello.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The old names 'projeto' and 'gerente do projeto' are used; the interface says 'agente' and 'gerente de agentes'.",
+          "suggestion": "O modelo deste agente não está mais disponível. Peça a um gerente de agentes para escolher outro modelo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The entity is an agent and the role is '智能体管理员'; '项目经理' is a job title that does not exist in the interface. / '项目经理' is the job title of a project manager, while the role that manages an AI agent is called '管理员' elsewhere.",
+          "suggestion": "此智能体的模型已不可用。请联系智能体管理员选择其他模型。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called 'agent' and the role 'Manager de agent'; there is no 'manager de proiect' in the interface.",
+          "suggestion": "Modelul acestui agent nu mai este disponibil. Cereți unui manager de agent să aleagă alt model.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The interface has no projects or project managers here; the entity is 「エージェント」 and the role 「エージェントマネージャー」",
+          "suggestion": "このエージェントのモデルは利用できなくなりました。別のモデルを選択するようエージェントマネージャーに依頼してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Names a 'project manager', while the role is 'Գործակալի մենեջեր' in the interface.",
+          "suggestion": "Այս գործակալի մոդելն այլևս հասանելի չէ։ Խնդրեք գործակալի մենեջերին ընտրել այլ մոդել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names 'пројекат' and 'менаџер пројекта'; the role is 'менаџер агента'.",
+          "suggestion": "Модел овог агента више није доступан. Замолите менаџера агента да изабере други модел.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called \"агент\" and the role is \"Менеджер агента\"; \"менеджер проєкту\" does not exist in the interface.",
+          "suggestion": "Модель цього агента більше недоступна. Попросіть менеджера агента вибрати іншу модель.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Names a \"project manager\" role that does not exist; the role is menadžer agenta.",
+          "suggestion": "Model ovog agenta više nije dostupan. Zamolite menadžera agenta da izabere drugi model.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old names 'projekt' and 'menedżer projektu'; the role is 'menedżer agentów'.",
+          "suggestion": "Model tego agenta nie jest już dostępny. Poproś menedżera agentów o wybranie innego modelu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Names a non-existent role 'správce projektu'; the role is 'manažer agenta' and the entity is an agent.",
+          "suggestion": "Model tohoto agenta již není dostupný. Požádejte manažera agenta, aby vybral jiný model.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Names a 'project manager' role that does not exist; the role is the agent manager ('ajan sorumlusu').",
+          "suggestion": "Bu ajanın modeli artık kullanılamıyor. Bir ajan sorumlusundan başka bir model seçmesini isteyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old names \"projeto\" and \"gestor de projeto\"; the role is the agent manager.",
+          "suggestion": "O modelo deste agente já não está disponível. Peça a um gestor de agentes para escolher outro modelo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old names 'project' and 'projectbeheerder'; the role is 'agentmanager' in the interface.",
+          "suggestion": "Het model van deze agent is niet meer beschikbaar. Vraag een agentmanager om een ander model te kiezen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Names a non-existent role '프로젝트 관리자'; the role is '에이전트 관리자'.",
+          "suggestion": "이 에이전트의 모델을 더 이상 사용할 수 없습니다. 에이전트 관리자에게 다른 모델을 선택하도록 요청하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old names 'project' and 'project manager'; the interface says agent and agent manager. / Uses the old names 'project' and 'project manager'; the interface says agent and agent manager.",
+          "suggestion": "لم يعد نموذج هذا الوكيل متاحًا. اطلب من مدير الوكيل اختيار نموذج آخر.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old names 'dự án' and 'Quản lý dự án'; the interface has 'tác nhân' and the role 'Quản lý tác nhân'.",
+          "suggestion": "Mô hình của tác nhân này không còn khả dụng. Hãy yêu cầu Quản lý tác nhân chọn mô hình khác.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names 'проект' and 'мениджър на проекта'; the role is called 'Мениджър на агенти'.",
+          "suggestion": "Моделът на този агент вече не е наличен. Помолете мениджър на агенти да избере друг модел.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called 'agent' and the role is 'Manažér agenta'; there is no 'manažér projektu' to ask.",
+          "suggestion": "Model tohto agenta už nie je dostupný. Požiadajte manažéra agenta, aby vybral iný model.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names 'project' and 'project manager'; the role is the agent manager.",
+          "suggestion": "Το μοντέλο αυτού του πράκτορα δεν είναι πλέον διαθέσιμο. Ζητήστε από έναν υπεύθυνο πράκτορα να επιλέξει άλλο μοντέλο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Names a 'project manager' role that does not exist; the role is 'upravljalec agenta'.",
+          "suggestion": "Model tega agenta ni več na voljo. Prosite upravljalca agenta, naj izbere drug model.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names for the agent and the role; the role is 'agentin hallinnoija'.",
+          "suggestion": "Tämän agentin malli ei ole enää käytettävissä. Pyydä agentin hallinnoijaa valitsemaan toinen malli.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Copies the old names \"project\" and \"Project manager\"; the role is \"Agent meneceri\" in the interface.",
+          "suggestion": "Bu agentin modeli artıq əlçatan deyil. Agent menecerindən başqa model seçməsini xahiş edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old names 'projekts' and 'projekta pārvaldnieks'; the role is 'aģenta vadītājs'.",
+          "suggestion": "Šī aģenta modelis vairs nav pieejams. Lūdziet aģenta vadītājam izvēlēties citu modeli.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the old names \"project\" and \"project manager\"; the role is \"Menaxher agjenti\".",
+          "suggestion": "Modeli i këtij agjenti nuk është më i disponueshëm. Kërkojini një menaxheri të agjentit të zgjedhë një model tjetër.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Says 'project' and 'project manager', while the interface has agents and the Agent manager role.",
+          "suggestion": "මෙම නියෝජිතයාගේ ආකෘතිය තවදුරටත් ලබා ගත නොහැක. වෙනත් ආකෘතියක් තෝරන ලෙස නියෝජිත කළමනාකරුගෙන් ඉල්ලන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Names a \"project\" and a \"project manager\", while the interface has agents and the role ຜູ້ຈັດການຕົວແທນ; the AI model is called \"format\" / An AI model is called \"format, pattern\"; the settled term is ໂມເດລ",
+          "suggestion": "ໂມເດລຂອງຕົວແທນນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ. ຂໍໃຫ້ຜູ້ຈັດການຕົວແທນເລືອກໂມເດລອື່ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

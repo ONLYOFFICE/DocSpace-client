@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the transfer is on its way to the user, but the user sent it and it is on its way to the service.",
+          "suggestion": "تحويلك في الطريق وقد يستغرق وصوله بضعة أيام عمل. يمكنك مغادرة هذه الصفحة بينما ننتظر وصول الأموال.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

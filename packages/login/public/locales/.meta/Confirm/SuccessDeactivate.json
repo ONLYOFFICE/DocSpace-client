@@ -22,187 +22,481 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "critical",
+          "description": "The message is shown after the workspace was deactivated (PortalSuspend page), but it says that the user's account was deactivated; the translator comment repeats the mistake.",
+          "suggestion": "Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the <1>site</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The link text 'site' is left in English, and the message speaks of the account although the workspace was deactivated.",
+          "suggestion": "تم إلغاء تنشيط مساحة العمل الخاصة بك بنجاح. في غضون 10 ثوانٍ، ستتم إعادة توجيهك إلى <1>الموقع</1>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but the text says it was the user's account; the case ending also hangs outside the link.",
+          "suggestion": "İş sahəniz uğurla deaktiv edildi. 10 saniyə ərzində <1>sayta</1> yönləndiriləcəksiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the user's account was deactivated, while the message is shown after the workspace was deactivated.",
+          "suggestion": "Вашето работно пространство е деактивирано успешно. След 10 секунди ще бъдете пренасочени към <1>сайта</1>.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The message follows the deactivation of the whole workspace, but tells the user that their account was deactivated; 'site' is also reduced to a page.",
+          "suggestion": "Váš pracovní prostor byl úspěšně deaktivován. Za 10 sekund budete přesměrováni na <1>web</1>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Shown after the workspace was deactivated, but tells the user that the account was deactivated; 'Seite' is also a page, not the website.",
+          "suggestion": "Ihr Arbeitsbereich wurde erfolgreich deaktiviert. In 10 Sekunden werden Sie auf die <1>Website</1> weitergeleitet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but it tells the user that their account was deactivated.",
+          "suggestion": "Ο χώρος εργασίας σας απενεργοποιήθηκε επιτυχώς. Σε 10 δευτερόλεπτα θα ανακατευθυνθείτε στον <1>ιστότοπο</1>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Shown after the workspace is deactivated, but says that the user's account was deactivated (mistake copied from English).",
+          "suggestion": "Su espacio de trabajo se ha desactivado correctamente. En 10 segundos será redirigido al <1>sitio</1>.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Shown after the workspace was deactivated, but tells users that their account was; '10 sekunnissa' also means 'within 10 seconds'.",
+          "suggestion": "Työtilasi on deaktivoitu onnistuneesti. Sinut ohjataan <1>sivustolle</1> 10 sekunnin kuluttua.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but it says that the user's account was deactivated.",
+          "suggestion": "Votre espace de travail a été désactivé avec succès. Dans 10 secondes, vous serez redirigé vers le <1>site</1>.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The page is shown after the workspace was deactivated, but the text says that the user's account was, which misleads the owner.",
+          "suggestion": "Ձեր աշխատանքային տարածքը հաջողությամբ ապաակտիվացվել է: 10 վայրկյանից դուք կվերահղվեք <1>կայք</1>:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "The page confirms that the workspace was deactivated, but like the English it tells the user that their account was.",
+          "suggestion": "Il tuo spazio di lavoro è stato disattivato con successo. In 10 secondi verrai reindirizzato al <1>sito</1>.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message appears after the workspace was deactivated, but it says the user's account was.",
+          "suggestion": "ワークスペースは正常に停止されました。10秒後に<1>サイト</1>にリダイレクトされます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The page confirms deactivation of the workspace, but the text says that the user's account was deactivated.",
+          "suggestion": "워크스페이스가 성공적으로 비활성화되었습니다. 10초 후에 <1>사이트</1>로 리디렉션됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but it speaks about the user's account.",
+          "suggestion": "ພື້ນທີ່ເຮັດວຽກຂອງທ່ານຖືກປິດການນຳໃຊ້ສຳເລັດແລ້ວ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ <1>ເວັບໄຊ</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message appears after the workspace was deactivated, but it says that the user's account was, copying the faulty English.",
+          "suggestion": "Jūsu darbvieta ir veiksmīgi deaktivizēta. Pēc 10 sekundēm jūs tiksiet novirzīts uz <1>vietni</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message follows deactivation of the whole workspace, but it tells the user that their account was deactivated.",
+          "suggestion": "Uw werkruimte is succesvol gedeactiveerd. Over 10 seconden wordt u doorgestuurd naar de <1>site</1>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The link text 'site' is left in English, and the message speaks of the account although the workspace was deactivated.",
+          "suggestion": "Twoja przestrzeń robocza została dezaktywowana. Za 10 sekund nastąpi przekierowanie na <1>stronę internetową</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but it tells the user that their account was deactivated.",
+          "suggestion": "O seu espaço de trabalho foi desativado com êxito. Em 10 segundos será redirecionado para o <1>site</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but it says that the user's account was deactivated.",
+          "suggestion": "Seu espaço de trabalho foi desativado com sucesso. Em 10 segundos você será redirecionado para o <1>site</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but says that the user's account was; cedilla letters are also used.",
+          "suggestion": "Spațiul dvs. de lucru a fost dezactivat cu succes. Veți fi redirecționat în 10 secunde către <1>site</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the whole workspace was deactivated, but it says that the user's account was deactivated.",
+          "suggestion": "Ваше рабочее пространство успешно деактивировано. Через 10 секунд вы будете перенаправлены на <1>сайт</1>.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.629887Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Shown after the workspace was deactivated, but tells the user that the account was deactivated.",
+          "suggestion": "ඔබේ වැඩ අවකාශය සාර්ථකව අක්‍රිය කරන ලදී. තත්පර 10 කින් ඔබ <1>වෙබ් අඩවියට</1> යොමු කරනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message is shown after the workspace was deactivated, but the user is told that their account was.",
+          "suggestion": "Váš pracovný priestor bol úspešne deaktivovaný. O 10 sekúnd budete presmerovaní na <1>webovú stránku</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Opposite meaning: says 'reactivated' after a deactivation; it is also the workspace, not the account, that was deactivated.",
+          "suggestion": "Vaš delovni prostor je bil uspešno deaktiviran. Čez 10 sekund boste preusmerjeni na <1>spletno stran</1>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'Сите' is garbled transliterated English and 'биц́ете' has a broken letter; the message is shown after the workspace, not the account, was deactivated.",
+          "suggestion": "Ваш радни простор је успешно деактивиран. За 10 секунди бићете преусмерени на <1>сајт</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message follows the deactivation of the workspace, not of the user's account, and the link text 'site' is left in English.",
+          "suggestion": "Vaš radni prostor je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na <1>sajt</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "major",
+          "description": "The page confirms that the workspace was deactivated, but the text says the user's account was; the final period is also missing.",
+          "suggestion": "Çalışma alanınız başarıyla devre dışı bırakıldı. 10 saniye içinde <1>siteye</1> yönlendirileceksiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"вас будете\" is a broken verb form, and the message is about the deactivated workspace, not the user's account.",
+          "suggestion": "Ваш робочий простір успішно деактивовано. Через 10 секунд вас буде переспрямовано на <1>сайт</1>.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Repeats the English mistake and tells the user that their account was deactivated, while it was the workspace; 'trang' alone means a page, not a site.",
+          "suggestion": "Không gian làm việc của bạn đã được vô hiệu hóa thành công. Sau 10 giây, bạn sẽ được chuyển hướng đến <1>trang web</1>.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The message appears after the workspace was deactivated, but it tells the user that their account was deactivated.",
+          "suggestion": "您的工作区已成功停用。10 秒后您将被重定向至<1>站点</1>。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Copies the English mistake: the workspace was deactivated, but the user reads that their account was.",
+          "suggestion": "Hapësira juaj e punës është çaktivizuar me sukses. Pas 10 sekondash do të ridrejtoheni te <1>sajti</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -30,6 +30,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Назначенных вам администраторов' means admins assigned to you; the charge depends on the number of admins you have assigned.",
+          "suggestion": "Ваш текущий лимит в {{admins}} администраторов сохраняется до конца расчетного периода. Если вы превысите новый лимит, плата будет начисляться исходя из количества назначенных администраторов.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The French speaks of administrators assigned to the user instead of the administrators the workspace has assigned.",
+          "suggestion": "Votre limite actuelle de {{admins}} administrateurs reste en vigueur jusqu'à la fin de votre période de facturation. Si vous dépassez la nouvelle limite, les frais seront calculés en fonction du nombre d'administrateurs attribués.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"призначених вам адміністраторів\" means admins assigned to you, not the admins you have assigned; the billing period is also \"розрахунковий період\" elsewhere. / Billing period is \"розрахунковий період\" in other strings; several names are used for it.",
+          "suggestion": "Ваш поточний ліміт адміністраторів ({{admins}}) зберігається до кінця вашого розрахункового періоду. Якщо ви перевищите новий ліміт, плата стягуватиметься на основі кількості призначених вами адміністраторів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing period is 'norēķinu periods' in the interface, not 'rēķina periods'.",
+          "suggestion": "Jūsu pašreizējais {{admins}} administratoru limits paliek spēkā līdz norēķinu perioda beigām. Ja pārsniegsiet jauno limitu, maksa tiks aprēķināta, pamatojoties uz jūsu piešķirtajiem administratoriem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'admins assigned to you' instead of the admins you have assigned, and splits the number from the limit.",
+          "suggestion": "ඔබගේ වත්මන් පරිපාලකයින් {{admins}} දෙනෙකුගේ සීමාව ඔබගේ බිල්පත් කාලසීමාව අවසන් වන තෙක් පවතී. ඔබ නව සීමාව ඉක්මවන්නේ නම්, ඔබ පත් කර ඇති පරිපාලකයින් මත පදනම්ව ගාස්තු අය කරනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຂີດຈຳກັດຜູ້ດູແລລະບົບ {{admins}} ຄົນປັດຈຸບັນຂອງທ່ານຈະຍັງຄົງຢູ່ຈົນເຖິງທ້າຍຮອບການຮຽກເກັບເງິນຂອງທ່ານ. ຖ້າທ່ານເກີນຂີດຈຳກັດໃໝ່, ການຮຽກເກັບເງິນຈະອີງຕາມຜູ້ດູແລລະບົບທີ່ມອບໝາຍຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

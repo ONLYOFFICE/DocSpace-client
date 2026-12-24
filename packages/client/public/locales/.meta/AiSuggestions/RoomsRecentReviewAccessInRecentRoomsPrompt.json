@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+          "suggestion": "Prüfen Sie Teilnehmer und Rollen in den zuletzt verwendeten Räumen und weisen Sie auf externen, übermäßigen oder inkonsistenten Zugriff hin. Falls diese Angaben fehlen, fragen Sie mich nach den vorgesehenen Benutzern, Rollen und der Zugriffsrichtlinie.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստուգեք մասնակիցներն ու դերերը վերջին սենյակներում և նշեք արտաքին, ավելորդ կամ անհամապատասխան մուտքը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ նախատեսվող օգտատերերի, դերերի և մուտքի քաղաքականության մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural of 'rola' is 'roly', as in the room and user type strings; 'role' is a Czech form.",
+          "suggestion": "Prejdite účastníkov a roly v nedávnych miestnostiach a označte externý, nadmerný alebo nekonzistentný prístup. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na zamýšľaných používateľov, roly a pravidlá prístupu.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τους χρήστες' reads as 'ask together with the users'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εξετάστε τους συμμετέχοντες και τους ρόλους στα πρόσφατα δωμάτια και επισημάνετε εξωτερική, υπερβολική ή ασυνεπή πρόσβαση. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τους προβλεπόμενους χρήστες, τους ρόλους και την πολιτική πρόσβασης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shqyrtoni pjesëmarrësit dhe rolet në dhomat e kohëve të fundit dhe shënoni aksesin e jashtëm, të tepruar ose të papërputhshëm. Nëse ky informacion nuk është dhënë, më pyetni për përdoruesit e parashikuar, rolet dhe politikën e aksesit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

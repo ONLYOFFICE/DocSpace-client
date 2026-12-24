@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The only label of this suggestion list in the formal imperative; its neighbours say \"müqayisə et\", \"çevir\", \"yarat\", and the same action for forms is \"cədvələ yığ\".",
+          "suggestion": "Məlumatları cədvələ yığ",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

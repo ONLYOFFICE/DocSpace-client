@@ -26,7 +26,182 @@
       "approved_at": null
     },
     "ru": {
-      "approved_at": "2026-06-02T14:55:40.201651Z"
+      "approved_at": "2026-06-02T14:55:40.201651Z",
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as 'the administrator must be configured'; the English means that the setup has to be done by an administrator.",
+          "suggestion": "Требуется настройка администратором",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ]
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as \"the administrator must be set up\"; the setup has to be done by the administrator.",
+          "suggestion": "Потрібне налаштування адміністратором",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the administrator must be configured, while the administrator has to do the configuring.",
+          "suggestion": "Wymagana konfiguracja przez administratora",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads 'required configuration of the administration' instead of saying that an administrator has to set the channel up.",
+          "suggestion": "Vyžaduje nastavení správcem",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Admin setup' is left in English.",
+          "suggestion": "Configuratie door beheerder vereist",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as 'the administrator's settings are necessary' in broken word order; it must say that an admin has to set the channel up.",
+          "suggestion": "Cần quản trị viên thiết lập",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as 'an administrative setting is needed' instead of 'an administrator has to set this up'.",
+          "suggestion": "Необходима е настройка от администратор",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admin is 'skrbnik'; the present wording also reads as if the administrator had to be set up.",
+          "suggestion": "Nastaviti mora skrbnik",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'installation of the admin is required'; it means that an administrator has to do the setup.",
+          "suggestion": "Järjestelmänvalvojan on tehtävä määritys",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"təyinat\" means appointment, so it reads as if an admin has to be appointed; the label says an admin must configure the channel. / \"admin\" is \"admin\" elsewhere, here it is \"idarəçi\".",
+          "suggestion": "Admin tərəfindən sazlama tələb olunur",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "English 'Admin' is left in and the phrase reads as 'setting up of Admin' instead of setup by an administrator.",
+          "suggestion": "Jākonfigurē administratoram",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the administrator has to be set up; the English says that setup by an administrator is required / Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຕ້ອງໃຫ້ຜູ້ດູແລລະບົບຕັ້ງຄ່າ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -36,6 +36,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'Übergangsfrist' in the sibling strings, not 'Gnadenfrist', and the negation covers only the first of the two actions.",
+          "suggestion": "Während dieser Zeit können Administratoren weder neue Räume erstellen noch neue Benutzer hinzufügen. Nach Ablauf der Übergangsfrist wird der Arbeitsbereich nicht verfügbar sein, bis eine neue Lizenz aktiviert wird.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală', not 'cameră'.",
+          "suggestion": "În acest timp, administratorii nu pot crea săli noi sau adăuga utilizatori noi. După expirarea perioadei de grație, spațiul de lucru va deveni indisponibil până când se activează o licență nouă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Rooms are 'kamers', not 'ruimtes' (spaces).",
+          "suggestion": "Gedurende deze tijd kunnen beheerders geen nieuwe kamers aanmaken of nieuwe gebruikers toevoegen. Nadat de respijtperiode is afgelopen, zal de werkruimte onbeschikbaar zijn totdat een nieuwe licentie is geactiveerd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms are called χώροι instead of δωμάτια, next to 'χώρος εργασίας' in the same text.",
+          "suggestion": "Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να δημιουργήσουν νέα δωμάτια ή να προσθέσουν νέους χρήστες. Μόλις λήξει η περίοδος χάριτος, ο χώρος εργασίας θα γίνει μη διαθέσιμος μέχρι να ενεργοποιηθεί μια νέα άδεια χρήσης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'obdobje odloga' in the notices, here 'prehodno obdobje' (transition period).",
+          "suggestion": "V tem času skrbniki ne morejo ustvarjati novih sob ali dodajati novih uporabnikov. Ko poteče obdobje odloga, delovni prostor ne bo na voljo, dokler ne bo aktivirana nova licenca.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

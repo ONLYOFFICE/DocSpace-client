@@ -148,7 +148,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "One cannot 'изложить пространство'; the sibling suggestions say 'Кратко изложить содержимое комнаты / папки'.",
+          "suggestion": "Кратко изложить содержимое пространства форм",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {

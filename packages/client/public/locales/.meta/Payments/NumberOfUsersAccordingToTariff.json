@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة, and admins are called مشرفين instead of مسؤولين.",
+          "suggestion": "عدد المسؤولين وفقًا لخطة التعرفة الخاصة بك: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition for 'according to' is missing, so the phrase is broken.",
+          "suggestion": "Anzahl der Administratoren gemäß Ihrem Tarifplan: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,13 +82,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+          "suggestion": "Número de administradores según su plan tarifario: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Paid admins are 'ylläpitäjät' in billing texts, not 'pääkäyttäjät'.",
+          "suggestion": "Ylläpitäjien määrä tilauksesi mukaan: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,7 +130,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "「料金プランごとの」 means for each plan; it is the number under the current plan.",
+          "suggestion": "料金プランに基づく管理者の数：{{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +151,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian, ruler\"; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຈຳນວນຜູ້ດູແລລະບົບຕາມແຜນລາຄາຂອງທ່ານ: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Shows the number of admins out of the maximum, not only the limit, and 'dvs' lacks its period.",
+          "suggestion": "Numărul de administratori conform planului dvs. tarifar: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The genitive is missing in 'number of admins' and 'tariff plan' is not the settled term.",
+          "suggestion": "ඔබේ මිලකරණ සැලසුමට අනුව පරිපාලකයින් ගණන: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +244,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Colloquial 'админа' while the interface says 'администратора'.",
+          "suggestion": "Број администратора према вашем тарифном плану: {{currentValue}}/{{maxValue}}",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +283,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Tariff plan is '资费套餐', not '资费计划'.",
+          "suggestion": "您资费套餐的管理员数量：{{currentValue}} / {{maxValue}}",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

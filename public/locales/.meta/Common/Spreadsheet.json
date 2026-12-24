@@ -196,7 +196,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The singular is named differently from the plural Common:Spreadsheets (ສະເປຣດຊີດ) of the same file type.",
+          "suggestion": "ສະເປຣດຊີດ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -263,6 +272,14 @@
           "suggestion": "Preglednica",
           "checked_at": "2026-04-12T17:50:54.642Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plural label of the same file type is 'Preglednice', and 'tabela' is a table inside a document.",
+          "suggestion": "Preglednica",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -306,7 +323,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Fletë pune\" means worksheet; the file type is \"fletëllogaritëse\" in the create menus and most strings.",
+          "suggestion": "Fletëllogaritëse",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

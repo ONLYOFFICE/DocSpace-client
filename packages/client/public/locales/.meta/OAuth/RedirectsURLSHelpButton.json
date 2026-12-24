@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the user returns to an application that has sensitive information, whereas the information is passed along with the redirect.",
+          "suggestion": "İstifadəçi tətbiqə uğurla icazə verdikdən sonra avtorizasiya serveri istifadəçini həssas məlumatlarla birlikdə yenidən tətbiqə yönləndirəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,13 +79,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the application contains sensitive information; the sensitive information is passed along with the redirect.",
+          "suggestion": "Kun käyttäjä on onnistuneesti valtuuttanut sovelluksen, valtuutuspalvelin ohjaa käyttäjän takaisin sovellukseen ja välittää samalla arkaluontoisia tietoja.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The text says that the application contains sensitive information, while the user is sent back with that information.",
+          "suggestion": "Après qu'un utilisateur a autorisé avec succès une application, le serveur d'autorisation le redirige vers l'application en transmettant des informations sensibles.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the user receives permission; in the source the user authorizes the application. \"Application\" is misspelled",
+          "suggestion": "ຫຼັງຈາກຜູ້ໃຊ້ອະນຸຍາດແອັບພລິເຄຊັນສຳເລັດແລ້ວ, ເຊີບເວີການອະນຸຍາດຈະນຳຜູ້ໃຊ້ກັບຄືນໄປຫາແອັບພລິເຄຊັນພ້ອມກັບຂໍ້ມູນທີ່ລະອຽດອ່ອນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word.",
+          "suggestion": "Depois de um utilizador autorizar com êxito uma aplicação, o servidor de autorização redirecionará o utilizador de volta para a aplicação com informações confidenciais.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'către aplicația cu informații sensibile' reads as 'to the application that has sensitive information', and the article is wrong.",
+          "suggestion": "După ce un utilizator autorizează cu succes o aplicație, serverul de autorizare îl va redirecționa înapoi către aplicație, împreună cu informații sensibile.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The app is called an application form, 'sensitive information' is garbled and an extra 'below' is added.",
+          "suggestion": "පරිශීලකයෙකු යෙදුමකට සාර්ථකව අවසර දුන් පසු, අවසර දීමේ සේවාදායකය සංවේදී තොරතුරු සමඟ පරිශීලකයා නැවත යෙදුම වෙත යොමු කරනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,19 +247,46 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the user is sent to 'the application that contains sensitive information' instead of being sent back together with sensitive information.",
+          "suggestion": "Bir kullanıcı bir uygulamayı başarıyla yetkilendirdikten sonra, yetkilendirme sunucusu kullanıcıyı hassas bilgilerle birlikte uygulamaya geri yönlendirecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The user authorizes the application; the translation says the user is authorized in the application.",
+          "suggestion": "Після того як користувач успішно авторизує застосунок, сервер авторизації перенаправить користувача назад до застосунку з конфіденційною інформацією.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'thông tin mật' is secret information; the source says sensitive.",
+          "suggestion": "Sau khi người dùng ủy quyền thành công cho một ứng dụng, máy chủ ủy quyền sẽ chuyển hướng người dùng trở lại ứng dụng kèm theo thông tin nhạy cảm.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -30,6 +30,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Questo tour usa file di esempio per mostrare come funziona la sezione. Gli esempi sono separati dai tuoi file.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The informal '你' is used instead of '您', and a section is spelled '板块', not '版块', everywhere else.",
+          "suggestion": "本导览使用示例文件来展示该板块的工作方式。这些示例与您自己的文件相互独立。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Tour\" is translated as \"viewpoint\". / \"Tour\" is translated as \"viewpoint\".",
+          "suggestion": "ການແນະນຳການນຳໃຊ້ນີ້ໃຊ້ໄຟລ໌ຕົວຢ່າງເພື່ອສະແດງວິທີການເຮັດວຽກຂອງພາກສ່ວນນີ້. ຕົວຢ່າງເຫຼົ່ານີ້ແຍກຕ່າງຫາກຈາກໄຟລ໌ຂອງທ່ານເອງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

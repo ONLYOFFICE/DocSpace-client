@@ -142,7 +142,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Termenii și condiții' mixes definite and indefinite forms, and the obligation to comply is lost.",
+          "suggestion": "Termenii și condițiile pe care utilizatorii trebuie să le respecte atunci când folosesc această aplicație.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {

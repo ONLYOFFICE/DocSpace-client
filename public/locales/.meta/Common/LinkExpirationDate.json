@@ -22,25 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "getDate() returns a duration that already includes the suffix (\"in 5 days\"), so the tooltip reads \"will expire in in 5 days\"; the sibling LinkExpireAfter has no \"in\".",
+          "suggestion": "The file shared by link will expire <1>{{date}}</1>",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The date variable is a relative phrase that already holds its preposition ('in 5 days'), so في gives a doubled preposition.",
+          "suggestion": "ستنتهي صلاحية الملف المشترك عبر الرابط <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is a relative time such as \"5 gün sonra\", so \"tarixində\" (on the date) after it is wrong; also the file's validity ends, not the file. / \"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+          "suggestion": "Keçidlə paylaşılan faylın müddəti <1>{{date}}</1> bitəcək",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable holds a relative duration such as 'след 5 дни', so the preposition gives 'ще изтече на след 5 дни'.",
+          "suggestion": "Файлът, споделен чрез линк, ще изтече <1>{{date}}</1>",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,19 +88,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is a relative time such as 'in 5 Tagen', so 'am' before it gives 'läuft am in 5 Tagen ab'.",
+          "suggestion": "Die über den Link geteilte Datei läuft <1>{{date}}</1> ab.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted duration already contains the preposition ('σε 5 ημέρες'), so the text reads 'σε σε 5 ημέρες'.",
+          "suggestion": "Το αρχείο που κοινοποιήθηκε με σύνδεσμο θα λήξει <1>{{date}}</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The date variable already contains the preposition ('en 5 días'), so the text reads 'expirará en en 5 días'.",
+          "suggestion": "El archivo compartido por enlace caducará <1>{{date}}</1>",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,19 +139,46 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "The date variable already comes with its own 'dans' (dans 5 jours), so the text reads 'expirera dans dans 5 jours'.",
+          "suggestion": "Le fichier partagé par lien expirera <1>{{date}}</1>",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Says the file 'will run out from {{date}}'; the ending glued to the inserted relative time breaks the sentence.",
+          "suggestion": "Հղումով համօգտագործվող ֆայլի ժամկետը կլրանա <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "{{date}} is a relative duration with its own preposition ('tra 5 giorni'), so 'scadrà il tra 5 giorni' is broken.",
+          "suggestion": "Il file condiviso tramite link scadrà <1>{{date}}</1>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,13 +202,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'kopīmots saites' is garbled; shared is 'kopīgots'.",
+          "suggestion": "Ar saiti kopīgotā faila derīguma termiņš beigsies <1>{{date}}</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "{{date}} is a relative duration such as 'over 5 dagen', so 'verloopt op over 5 dagen' is broken; the sibling LinkExpireAfter has no preposition.",
+          "suggestion": "Het bestand dat via de link is gedeeld, verloopt <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,19 +238,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is a duration that already contains the preposition (\"em 5 dias\"), so the text reads \"expirará em em 5 dias\"; the wording is also Brazilian (\"arquivo compartilhado\"). / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"partilhar\" instead of \"compartilhar\"; this string uses the other word.",
+          "suggestion": "O ficheiro partilhado através do link expirará <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted relative date already contains 'em' ('em 5 dias'), so the sentence reads 'expirará em em 5 dias'.",
+          "suggestion": "O arquivo compartilhado por link expirará <1>{{date}}</1>",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The date value already contains 'peste' ('peste 5 zile'), so the text reads 'va expira după peste 5 zile'.",
+          "suggestion": "Fișierul partajat printr-un link va expira <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +289,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable already contains the 'in' suffix, so the added suffix is doubled.",
+          "suggestion": "සබැඳිය මගින් බෙදාගත් ගොනුව <1>{{date}}</1> කල් ඉකුත් වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,37 +316,91 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is a relative time that already has its own preposition (\"në 5 ditë\"), so \"më\" before it is wrong; the sibling string has none.",
+          "suggestion": "Skedari i ndarë përmes lidhjes do të skadojë <1>{{date}}</1>",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "{{date}} already contains the preposition ('за 5 дана'), so the text reads 'за за 5 дана'; file is 'датотека'.",
+          "suggestion": "Датотека подељена путем линка ће истећи <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable already contains the preposition ('za 5 dana'), so the text reads 'isteći će za za 5 dana'; file is also 'datoteka'. / File is datoteka, not fajl.",
+          "suggestion": "Datoteka podeljena putem linka isteći će <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is a relative duration such as '5 gün içinde', so 'tarihinde' after it is ungrammatical; it is also the access that expires, not the file that ends.",
+          "suggestion": "Bağlantıyla paylaşılan dosyanın süresi <1>{{date}}</1> dolacaktır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Файл ... закінчить термін дії\" is not Ukrainian: a file cannot finish its validity period.",
+          "suggestion": "Термін дії файлу, наданого за посиланням, закінчиться <1>{{date}}</1>",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tệp tin'.",
+          "suggestion": "Tệp được chia sẻ qua liên kết sẽ hết hạn vào <1>{{date}}</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

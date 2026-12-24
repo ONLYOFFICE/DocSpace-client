@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is رفع in the upload buttons; تحميل also means download.",
+          "suggestion": "يمكن رفع ملف أو مجلد واحد فقط في المرة الواحدة. يُرجى اختيار عنصر واحد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -76,13 +85,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uploaded is translated as downloaded.",
+          "suggestion": "Un seul fichier ou dossier peut être téléversé à la fois. Veuillez sélectionner un seul élément.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'առարկա' is a physical object or school subject; an item in a list is 'տարր' elsewhere.",
+          "suggestion": "Միաժամանակ կարելի է վերբեռնել միայն մեկ ֆայլ կամ թղթապանակ։ Խնդրում ենք ընտրել մեկ տարր։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,13 +133,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ມີພຽງແຕ່ໄຟລ໌ ຫຼື ໂຟນເດີດຽວເທົ່ານັ້ນທີ່ສາມາດອັບໂຫຼດໄດ້ໃນຄັ້ງດຽວ. ກະລຸນາເລືອກລາຍການດຽວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Var tikt augšupielādēts vienā laikā' is a calque and the participle does not agree with 'mape'.",
+          "suggestion": "Vienlaikus var augšupielādēt tikai vienu failu vai mapi. Lūdzu, izvēlieties vienu vienumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'arquivo' and 'por vez'; European Portuguese says 'ficheiro' and 'de cada vez'. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Só é possível carregar um ficheiro ou uma pasta de cada vez. Selecione um único item.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'At a time' is lost, so the text says that only one file can ever be uploaded.",
+          "suggestion": "Se poate încărca un singur fișier sau folder la un moment dat. Vă rugăm să selectați un singur element.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,25 +229,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The first sentence has no finite verb ('Naložiti lahko le ...').",
+          "suggestion": "Naenkrat lahko naložite le eno datoteko ali mapo. Izberite en sam element.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"në një kohë\" is a word-for-word calque of \"at a time\".",
+          "suggestion": "Mund të ngarkohet vetëm një skedar ose dosje njëherësh. Ju lutemi zgjidhni një element të vetëm.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', upload is 'отпремити', and 'предмет' is wrong for an item.",
+          "suggestion": "Истовремено се може отпремити само једна датотека или један фолдер. Изаберите само једну ставку.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl; upload is otpremiti elsewhere.",
+          "suggestion": "Istovremeno se može otpremiti samo jedna datoteka ili folder. Molimo vas da izaberete samo jednu stavku.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

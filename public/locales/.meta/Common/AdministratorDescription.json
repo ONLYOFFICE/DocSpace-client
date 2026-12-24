@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Virtual rooms\" is an outdated name; the interface calls them \"rooms\".",
+          "suggestion": "Workspace configuration, room creation and administration, ability to invite and manage users in the workspace and in rooms, ability to manage access rights.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր' and 'access rights' the settled 'մուտքի իրավունքներ'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Աշխատանքային տարածքի կազմաձևում, սենյակների ստեղծում և կառավարում, աշխատանքային տարածքում և վիրտուալ սենյակներում օգտատերեր հրավիրելու և կառավարելու հնարավորություն, մուտքի իրավունքները կառավարելու հնարավորություն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,13 +112,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「仮想ルーム」 is an outdated name; the interface says just 「ルーム」, also earlier in this sentence",
+          "suggestion": "ワークスペースの構成、ルームの作成と管理、ワークスペース内およびルームでのユーザーの招待と管理、アクセス権の管理。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A room is '방', not '룸', and '가상 룸' is an outdated name that suggests another kind of room. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +160,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Administrować' governs the instrumental, so 'ich administrowanie' is wrong; 'pokoje wirtualne' is also an outdated name for rooms.",
+          "suggestion": "Konfiguracja przestrzeni roboczej, tworzenie pokoi i administrowanie nimi, możliwość zapraszania użytkowników do przestrzeni roboczej i pokoi oraz zarządzania nimi, możliwość zarządzania prawami dostępu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {

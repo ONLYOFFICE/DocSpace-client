@@ -17,6 +17,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Pour transférer la facturation, remplacez l'e-mail du client dans Stripe par l'e-mail d'un autre super-administrateur. Le portefeuille, la carte et le plan restent inchangés.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+          "suggestion": "Щоб передати керування оплатою, замініть адресу електронної пошти клієнта в Stripe на адресу іншого суперадміністратора. Гаманець, картка й план залишаться без змін.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Email is 'email' elsewhere, not 'e-pošta', and Stripe is not declined after 'u'.",
+          "suggestion": "Da biste predali upravljanje naplatom, promenite email adresu klijenta u Stripe-u na email adresu drugog superadministratora. Novčanik, kartica i plan ostaju nepromenjeni.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Chcete-li předat správu plateb, změňte e-mail zákazníka ve Stripe na e-mail jiného supersprávce. Peněženka, karta i tarif zůstanou beze změny.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+          "suggestion": "Jos haluat siirtää laskutuksen toiselle, vaihda Stripen asiakassähköposti toisen pääjärjestelmänvalvojan sähköpostiosoitteeksi. Lompakko, kortti ja tilaus säilyvät ennallaan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Ödənişlərin idarəsini başqasına ötürmək üçün Stripe-da müştəri e-poçtunu başqa bir super administratorun e-poçtu ilə əvəz edin. Cüzdan, kart və plan olduğu kimi qalır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Form' is 'ձև' in the interface, here it is 'ձևաթուղթ'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Տվյալների հավաքումը կարգավորված չէ։ Կարգավորեք այս գործառույթը տարածքի կարգավորումներում՝ ձևի պատասխաններն ավտոմատ կերպով որպես աղյուսակ պահելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"guardar\" instead of \"salvar\", \"definições\" instead of \"configurações\", \"recolher\" instead of \"coletar\"; this string uses the other word.",
+          "suggestion": "A recolha de dados não está configurada. Configure esta funcionalidade nas definições do espaço para guardar automaticamente as respostas dos formulários como uma tabela.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "Məlumatların toplanması qurulmayıb. Forma cavablarını avtomatik olaraq cədvəl şəklində yadda saxlamaq üçün bu funksiyanı sahə parametrlərində konfiqurasiya edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

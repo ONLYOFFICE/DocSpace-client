@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Les crédits sont insuffisants pour le volume de stockage sélectionné. Contactez votre payeur (<1>{{payerContact}}</1>) pour recharger le portefeuille, ou sélectionnez un volume plus faible.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Payer role label is 「支払人」, not 「支払い担当者」",
+          "suggestion": "選択したストレージ容量に対してクレジットが不足しています。支払人（<1>{{payerContact}}</1>）に連絡してウォレットにチャージするか、より少ない容量を選択してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up the wallet is \"cüzdana para yüklemek\" in the interface, not \"doldurmak\".",
+          "suggestion": "Seçilen depolama miktarı için yeterli kredi yok. Cüzdana para yüklemesi için ödeyen kişiyle (<1>{{payerContact}}</1>) iletişime geçin veya daha küçük bir miktar seçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up the wallet is 'opwaarderen'. / Top up is 'opwaarderen' in most strings.",
+          "suggestion": "Er zijn niet genoeg credits voor de geselecteerde opslagruimte. Neem contact op met uw betaler (<1>{{payerContact}}</1>) om de portemonnee op te waarderen, of kies een kleinere hoeveelheid.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Payer role is \"платец\", not \"плащащ\". / Payer is 'плащащия' here, but the role is named 'платец'.",
+          "suggestion": "Няма достатъчно кредити за избрания обем хранилище. Свържете се с платеца (<1>{{payerContact}}</1>), за да зареди портфейла, или изберете по-малък обем.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Top up is φορτίζω; φορτώσει means 'load'.",
+          "suggestion": "Δεν υπάρχουν αρκετές πιστώσεις για την επιλεγμένη χωρητικότητα αποθήκευσης. Επικοινωνήστε με τον πληρωτή σας (<1>{{payerContact}}</1>) για να φορτίσει το πορτοφόλι ή επιλέξτε μικρότερη χωρητικότητα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

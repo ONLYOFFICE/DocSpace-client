@@ -190,13 +190,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal masculine address in a formal interface, and file is 'датотека'.",
+          "suggestion": "Датотеке које сте недавно отворили приказују се овде и остају на листи 90 дана.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal masculine address, while the interface is formal; file is 'datoteka'. / File is datoteka, not fajl.",
+          "suggestion": "Datoteke koje ste nedavno otvorili prikazuju se ovde i ostaju na listi 90 dana.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

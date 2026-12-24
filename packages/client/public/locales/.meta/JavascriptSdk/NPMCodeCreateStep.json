@@ -22,25 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'for place SDK frame' is ungrammatical and articles are missing.",
+          "suggestion": "Create an HTML element with the id from the config and insert it inside the document body to place the SDK frame:",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative while the other developer-tools texts use the singular, and needless quotes round HTML and SDK.",
+          "suggestion": "أنشئ عنصر HTML باستخدام المعرّف من الإعدادات وأدرجه في جسم المستند لوضع إطار SDK:",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Konfiqurasiyadan id-dən\" doubles the ablative, and the document body is lost.",
+          "suggestion": "Konfiqurasiyadakı id ilə HTML elementi yaradın və SDK çərçivəsini yerləşdirmək üçün onu sənədin body bölməsinə əlavə edin:",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The end reads 'for a place in an SDK frame', while the element is inserted to hold the SDK frame.",
+          "suggestion": "Създайте HTML елемент с идентификатора от конфигурацията и го вмъкнете в тялото на документа, за да поставите SDK рамката:",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +88,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Dokumenttext' means the text of a document, while the HTML body is meant; the SDK frame is 'SDK-Frame' in the sibling step.",
+          "suggestion": "Erstellen Sie ein HTML-Element mit der ID aus der Konfiguration und fügen Sie es in den Body des Dokuments ein, um den SDK-Frame zu platzieren:",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,7 +109,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'a insértelo' is a typo for 'e insértelo', and the id taken from the configuration is unclear.",
+          "suggestion": "Cree un elemento HTML con el id de la configuración e insértelo dentro del cuerpo del documento para colocar el marco del SDK:",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -88,7 +142,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Articles are missing and 'dal config' is jargon.",
+          "suggestion": "Crea un elemento HTML con l'ID indicato nella configurazione e inseriscilo nel corpo del documento per posizionare il frame dell'SDK:",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +169,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"HTML element\" is translated as \"HTML organization\", and frame is ກອບ in the sibling steps. / \"HTML element\" is translated as \"HTML organization\", and frame is ກອບ in the sibling steps.",
+          "suggestion": "ສ້າງອົງປະກອບ HTML ທີ່ມີ id ຈາກ config ແລະ ໃສ່ມັນເຂົ້າໃນ body ຂອງເອກະສານເພື່ອວາງກອບ SDK:",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +190,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Documenttekst' means the text of a document, while the HTML document body is meant; articles are missing too.",
+          "suggestion": "Maak een HTML-element aan met de id uit de config en voeg het in de body van het document in om het SDK-frame te plaatsen:",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A code sample follows, so the sentence must end with a colon like the neighbouring steps.",
+          "suggestion": "Utwórz element HTML z identyfikatorem z konfiguracji i umieść go w body dokumentu jako kontener dla ramki SDK:",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'din configurarea' is ungrammatical, and 'elementul' should be indefinite.",
+          "suggestion": "Creați un element HTML cu id-ul din configurație și inserați-l în corpul documentului pentru a plasa cadrul SDK:",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +259,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The text introduces a code snippet and needs a colon, as in the sibling steps, not a period.",
+          "suggestion": "Vytvorte prvok HTML s id z konfiguračného objektu a vložte ho do tela dokumentu ako miesto pre rámec SDK:",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -202,7 +310,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says to create the element from the config, while the element must be created with the id taken from the config.",
+          "suggestion": "使用配置中的 id 创建 HTML 元素，并将其插入文档正文中以放置 SDK 框架：",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"për kornizën e SDK-së së vendit\" (the frame of the SDK of the country) is meaningless; the element is where the frame is placed. / \"për kornizën e SDK-së së vendit\" (the frame of the SDK of the country) is meaningless; the element is where the frame is placed.",
+          "suggestion": "Krijoni një element HTML me id-në nga konfigurimi dhe futeni brenda trupit të dokumentit për të vendosur kornizën e SDK-së:",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

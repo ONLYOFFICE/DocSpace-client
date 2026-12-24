@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhooks are called ويب هوك on their own page, not خطافات الويب, and the product name Embed SDK is half translated.",
+          "suggestion": "أدمج {{organizationName}} {{editorsName}} و{{productName}} ووسّعهما وأتمتهما باستخدام أدوات المطورين — من Embed SDK وويب هوك إلى تطبيقات OAuth ومفاتيح API. اختر أداة أدناه للبدء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the literal calque 'webové háčky' instead of 'webhooky'.",
+          "suggestion": "Integrujte, rozšiřujte a automatizujte {{organizationName}} {{editorsName}} a {{productName}} pomocí nástrojů pro vývojáře — od Embed SDK a webhooků po aplikace OAuth a klíče API. Začněte výběrem nástroje níže.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -82,31 +100,76 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' in 'Embed SDK' is rendered with 'ներդրում', which also means 'investment'; embedding is 'ներկառուցում' in the other strings.",
+          "suggestion": "Ինտեգրեք, ընդլայնեք և ավտոմատացրեք {{organizationName}} {{editorsName}}-ը և {{productName}}-ը մշակողի գործիքներով՝ Ներկառուցման SDK-ից և վեբհուկներից մինչև OAuth հավելվածներ և API բանալիներ: Ընտրեք գործիք ստորև՝ սկսելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Developer tools are 'strumenti per sviluppatori' in the section settings, but 'strumenti di sviluppo' here.",
+          "suggestion": "Integra, estendi e automatizza {{organizationName}} {{editorsName}} e {{productName}} con gli strumenti per sviluppatori: dall'SDK di incorporamento e dai webhook fino alle app OAuth e alle chiavi API. Scegli uno strumento qui sotto per iniziare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product name Embed SDK stays in English in the other strings.",
+          "suggestion": "開発者ツールを使って、{{organizationName}} {{editorsName}}と{{productName}}を統合・拡張・自動化しましょう — Embed SDKやウェブフックから、OAuthアプリやAPIキーまで。下からツールを選んで始めてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The product name ends in a vowel sound in Korean, so the object particle must be '를'.",
+          "suggestion": "개발자 도구로 {{organizationName}} {{editorsName}} 및 {{productName}}를 통합하고 확장하고 자동화하세요 — 임베드 SDK와 웹훅부터 OAuth 앱과 API 키까지. 아래에서 도구를 선택해 시작하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The adjective \"automatic\" stands in place of the verb \"automate\", and the product name Embed SDK is taken apart",
+          "suggestion": "ເຊື່ອມໂຍງ, ຂະຫຍາຍ ແລະ ເຮັດໃຫ້ {{organizationName}} {{editorsName}} ແລະ {{productName}} ເຮັດວຽກໂດຍອັດຕະໂນມັດ ດ້ວຍເຄື່ອງມືພັດທະນາ — ຈາກ Embed SDK ແລະ Webhooks ໄປຮອດ ແອັບ OAuth ແລະ ຄີ API. ເລືອກເຄື່ອງມືຢູ່ດ້ານລຸ່ມເພື່ອເລີ່ມຕົ້ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"programador\" instead of \"desenvolvedor\"; this string uses the other word.",
+          "suggestion": "Integre, amplie e automatize o {{organizationName}} {{editorsName}} e o {{productName}} com ferramentas de programador — do SDK de Incorporação e dos webhooks às aplicações OAuth e às chaves API. Escolha uma ferramenta abaixo para começar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +220,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "API keys are 'ключи API' everywhere else, including the card this text introduces.",
+          "suggestion": "Интегрируйте, расширяйте и автоматизируйте {{organizationName}} {{editorsName}} и {{productName}} с помощью инструментов разработчика — от Embed SDK и вебхуков до приложений OAuth и ключей API. Выберите инструмент ниже, чтобы начать.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -172,25 +253,61 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"SDK i Integruar\" means integrated SDK; Embed SDK is a product name, like Plugin SDK.",
+          "suggestion": "Integroni, zgjeroni dhe automatizoni {{organizationName}} {{editorsName}} dhe {{productName}} me mjetet e zhvilluesit — nga Embed SDK dhe Webhooks deri te aplikacionet OAuth dhe çelësat API. Zgjidhni një mjet më poshtë për të filluar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Embed SDK is a product name kept in English elsewhere, and webhook stays in Latin script.",
+          "suggestion": "Интегришите, проширите и аутоматизујте {{organizationName}} {{editorsName}} и {{productName}} помоћу алата за програмере — од Embed SDK-а и webhook-ова до OAuth апликација и API кључева. Изаберите алат испод да бисте почели.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Developer tools are alati za programere elsewhere.",
+          "suggestion": "Integrišite, proširite i automatizujte {{organizationName}} {{editorsName}} i {{productName}} pomoću alata za programere — od SDK-a za ugradnju i webhookova do OAuth aplikacija i API ključeva. Izaberite alat ispod da biste počeli.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product name Embed SDK stays English in the SDK section itself; 'Gömülü SDK' also means 'an SDK that is embedded'.",
+          "suggestion": "{{organizationName}} {{editorsName}} ve {{productName}} ürünlerini geliştirici araçlarıyla entegre edin, genişletin ve otomatikleştirin — Embed SDK ve webhook'lardan OAuth uygulamalarına ve API anahtarlarına kadar. Başlamak için aşağıdan bir araç seçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

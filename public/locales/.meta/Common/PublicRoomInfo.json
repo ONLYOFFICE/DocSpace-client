@@ -64,7 +64,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Оценяване' means rating or grading; reviewing a document is 'рецензиране', as in the role 'Рецензент'.",
+          "suggestion": "Споделяйте документи за преглеждане, редактиране, коментиране или рецензиране без регистрация. Можете също така да вградите тази стая във всеки уеб интерфейс.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -76,7 +85,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The infinitive clause refers to the person who shares, while it is the recipients who need no registration.",
+          "suggestion": "Geben Sie Dokumente zum Anzeigen, Bearbeiten, Kommentieren oder Überprüfen frei – eine Registrierung ist dafür nicht erforderlich. Sie können diesen Raum auch in jede beliebige Weboberfläche einbetten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -124,25 +142,61 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'인베드' is a typo for '임베드'; room is '방' and commenting is '댓글' elsewhere.",
+          "suggestion": "등록하지 않고도 문서를 확인하고 편집하고 댓글을 달거나 검토할 수 있도록 공유하세요. 또한 웹 인터페이스에 이 방을 임베드할 수도 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Commenting\" is garbled (ຄວາມຄໍາເຫັນ), and invisible characters are left inside words",
+          "suggestion": "ແບ່ງປັນເອກະສານເພື່ອເບິ່ງ, ແກ້ໄຂ, ໃຫ້ຄຳເຫັນ ຫຼື ທົບທວນໂດຍບໍ່ຕ້ອງລົງທະບຽນ. ທ່ານຍັງສາມາດຝັງຫ້ອງນີ້ເຂົ້າໃນສ່ວນຕິດຕໍ່ຜູ້ໃຊ້ເວັບໃດໆໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'telpa', not 'istaba'.",
+          "suggestion": "Kopīgojiet dokumentus skatīšanai, rediģēšanai, komentēšanai vai pārskatīšanai bez reģistrācijas. Šo telpu var arī iegult jebkurā tīmekļa saskarnē.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'registeren', the verb list is not parallel, and embed is 'insluiten' in the interface.",
+          "suggestion": "Deel documenten om ze zonder registratie te laten bekijken, bewerken, beoordelen of van opmerkingen te laten voorzien. U kunt deze kamer ook in elke webinterface insluiten.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,7 +208,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Você\" is Brazilian register, mixed here with European Portuguese.",
+          "suggestion": "Partilhe documentos para visualizar, editar, comentar ou rever sem registo. Também pode incorporar esta sala em qualquer interface web.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +229,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Wrong diacritic: 'încorpora', not 'incorpora'.",
+          "suggestion": "Partajați documente pentru vizualizare, editare, comentare sau revizuire fără înregistrare. De asemenea, puteți încorpora această sală în orice interfață web.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,7 +250,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The purposes read as a chain of commands (view, edit, comment), and 'also' and 'embed' are lost.",
+          "suggestion": "ලියාපදිංචියකින් තොරව බැලීම, සංස්කරණය කිරීම, අදහස් දැක්වීම හෝ සමාලෝචනය කිරීම සඳහා ලේඛන බෙදා ගන්න. ඔබට මෙම කාමරය ඕනෑම වෙබ් අතුරුමුහුණතකට කාවැද්දීමට ද හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,13 +277,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Reviewing' is translated as 'прегледање', which repeats 'viewing'; the term is 'рецензирање'.",
+          "suggestion": "Делите документе за преглед, уређивање, коментарисање или рецензирање без регистрације. Такође можете уградити ову собу у било који веб интерфејс.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Reviewing as an access right is 'recenziranje' elsewhere; 'revizija' means an audit.",
+          "suggestion": "Delite dokumente radi pregledanja, uređivanja, komentarisanja ili recenziranja bez registracije. Takođe možete ugraditi ovu sobu u bilo koji veb interfejs.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -220,7 +319,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The reviewing right is 'đánh giá'; 'xem lại' means to view again.",
+          "suggestion": "Chia sẻ tài liệu để xem, chỉnh sửa, nhận xét hoặc đánh giá mà không cần đăng ký. Bạn cũng có thể nhúng phòng này vào bất kỳ giao diện web nào.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

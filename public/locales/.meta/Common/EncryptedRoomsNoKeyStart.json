@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Das dauert zwei Schritte' is a calque; 'dauern' takes a period of time.",
+          "suggestion": "Erstellen Sie zunächst Ihren Verschlüsselungsschlüssel. Dafür sind nur zwei Schritte nötig.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'To zajmie dwa kroki' is a calque: 'zająć' goes with time, not steps.",
+          "suggestion": "Na początek utwórz swój klucz szyfrowania. Wystarczą dwa kroki.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Trvá to dva kroky' is a literal calque; steps are not a duration in Slovak.",
+          "suggestion": "Na začiatok si vytvorte šifrovací kľúč. Stačia na to dva kroky.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"To traja dva koraka\" (it lasts two steps) is a calque of \"it takes\".",
+          "suggestion": "Za začetek ustvarite svoj šifrirni ključ. Potrebna sta le dva koraka.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Tas aizņem divas darbības' is a calque of 'It takes two steps'.",
+          "suggestion": "Lai sāktu, izveidojiet savu šifrēšanas atslēgu. Tam nepieciešamas divas darbības.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

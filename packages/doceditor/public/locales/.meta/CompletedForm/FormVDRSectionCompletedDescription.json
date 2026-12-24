@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address is mixed with the singular of the sibling strings, and PDF has needless quotes.",
+          "suggestion": "تم إكمال الجزء المخصص لك من نموذج PDF بنجاح. يمكن متابعة حالة تعبئة النموذج من خلال الغرفة أو من لوحة حالة التعبئة. سيتم إرسال إشعار عبر البريد الإلكتروني عند اكتمال تعبئة النموذج بالكامل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The panel is called \"Doldurma statusu\" in the interface.",
+          "suggestion": "PDF formasının təyin edilmiş hissəsi uğurla tamamlandı. Formanın doldurma statusunu otaqda və Doldurma statusu panelində izləmək olar. Forma tam şəkildə tamamlandıqda e-poçt bildirişi göndəriləcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Определеният отсек' means a certain compartment; the text is about the part of the form assigned to the user.",
+          "suggestion": "Възложената ви част от PDF формуляра е попълнена успешно. Състоянието на попълване на формуляра може да се следи в стаята и през панела Статус на попълване. Ще бъде изпратено известие по имейл, след като формулярът бъде попълнен изцяло.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The 'Filling status' panel is called a field ('Feld'), and 'Füllstatus' refers to the fill level of a container instead of filling out a form.",
+          "suggestion": "Der zugewiesene Teil des PDF-Formulars wurde erfolgreich ausgefüllt. Der Ausfüllstatus des Formulars kann im Raum und im Bereich \"Ausfüllstatus\" verfolgt werden. Sobald das Formular vollständig ausgefüllt ist, wird eine E-Mail-Benachrichtigung gesendet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,7 +100,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The last sentence about the email notification is missing.",
+          "suggestion": "La parte asignada del formulario PDF se ha completado correctamente. El estado de rellenado del formulario se puede supervisar en la sala y mediante el panel de estado de rellenado. Se enviará una notificación por correo electrónico cuando el formulario se haya completado en su totalidad.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "PDF ձևի ձեզ հատկացված մասը հաջողությամբ լրացված է: Ձևի լրացման վիճակը կարող եք վերահսկել սենյակում և «Լրացման վիճակ» վահանակի միջոցով: Ձևն ամբողջությամբ լրացվելուց հետո կուղարկվի էլ.փոստի ծանուցում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +154,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, not 룸. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "PDF 양식의 할당된 부분이 성공적으로 완료되었습니다. 양식의 작성 상태는 방과 작성 상태 패널에서 모니터링할 수 있습니다. 양식이 완전히 완료되면 이메일 알림이 전송됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Panel\" is translated as \"circuit diagram\", \"completed\" as \"ready-made\", and the periods between the sentences are lost. / \"Email\" is spelled in several ways, the settled spelling is ອີເມວ; the periods between the sentences are lost",
+          "suggestion": "ສ່ວນຂອງແບບຟອມ PDF ທີ່ຖືກມອບໝາຍໄດ້ຕື່ມສຳເລັດແລ້ວ. ສາມາດຕິດຕາມສະຖານະການຕື່ມແບບຟອມໄດ້ໃນຫ້ອງ ແລະ ຜ່ານແຜງສະຖານະການຕື່ມຂໍ້ມູນ. ອີເມວແຈ້ງເຕືອນຈະຖືກສົ່ງເມື່ອແບບຟອມຖືກຕື່ມຄົບຖ້ວນແລ້ວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +190,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compounds 'PDF-formulier' and 'e-mailmelding' are written as loose words, and the panel name must follow 'paneel'.",
+          "suggestion": "Het toegewezen gedeelte van het PDF-formulier is met succes voltooid. De invulstatus van het formulier kan in de kamer en via het paneel Invulstatus worden gecontroleerd. Er wordt een e-mailmelding verstuurd zodra het formulier volledig is ingevuld.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +211,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'notificação por endereço de correio eletrónico' (by email address) is a nonsensical expansion of 'email notification'.",
+          "suggestion": "A parte atribuída do formulário PDF foi concluída com êxito. O estado de preenchimento do formulário pode ser monitorizado na sala e através do painel de estado de preenchimento. Será enviada uma notificação por e-mail quando o formulário estiver totalmente preenchido.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'prin panou Stare' lacks the article, 'and' between the room and the panel is lost, and 'odată formularul completat' is broken.",
+          "suggestion": "Partea atribuită din formularul PDF a fost completată cu succes. Starea de completare a formularului poate fi monitorizată în sală și prin panoul Stare de completare. O notificare prin e-mail va fi trimisă după ce formularul este completat în întregime.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The words for 'status' and 'complete' are misspelled, so the panel name differs from its title.",
+          "suggestion": "PDF පෝරමයේ පවරා ඇති කොටස සාර්ථකව සම්පූර්ණ කර ඇත. පෝරමයේ පිරවීමේ තත්ත්වය කාමරයේ සහ පිරවුම් තත්ත්වය පැනලය හරහා නිරීක්ෂණය කළ හැක. පෝරමය සම්පූර්ණ වූ පසු විද්‍යුත් තැපැල් දැනුම්දීමක් යවනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,19 +280,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Е-маил' is a letter-by-letter transliteration of 'E-mail'; the term is 'имејл'.",
+          "suggestion": "Додељени део PDF обрасца је успешно попуњен. Статус попуњавања обрасца се може пратити у соби и путем панела за статус попуњавања. Обавештење имејлом биће послато када образац буде у потпуности попуњен.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Dodeljeni deo PDF obrasca je uspešno popunjen. Status popunjavanja obrasca se može pratiti u sobi i putem panela za status popunjavanja. Email obaveštenje biće poslato kada obrazac bude u potpunosti popunjen.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case: says the status is monitored 'according to the room and the panel' instead of in them.",
+          "suggestion": "PDF formunun atanmış bölümü başarıyla tamamlandı. Formun doldurulma durumu odada ve Doldurma durumu paneli üzerinden takip edilebilir. Form tamamen doldurulduğunda bir e-posta bildirimi gönderilecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,13 +331,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The name of the Filling status panel is broken up, it is 'Trạng thái điền thông tin'; 'hoàn thành xong' is also a pleonasm.",
+          "suggestion": "Phần được chỉ định của biểu mẫu PDF đã được hoàn thành. Trạng thái điền thông tin của biểu mẫu có thể được theo dõi trong phòng và thông qua bảng Trạng thái điền thông tin. Một thông báo qua email sẽ được gửi sau khi biểu mẫu được hoàn thành đầy đủ.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"mund tl miratohet\" is misspelt and says the status can be approved instead of monitored.",
+          "suggestion": "Pjesa e caktuar e formularit PDF është plotësuar me sukses. Statusi i plotësimit të formularit mund të monitorohet në dhomë dhe përmes panelit të statusit të plotësimit. Një njoftim me email do të dërgohet sapo formulari të jetë plotësuar plotësisht.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

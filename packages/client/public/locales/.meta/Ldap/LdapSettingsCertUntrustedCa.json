@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An organization takes 'that', not 'who', and the article is missing.",
+          "suggestion": "The Certificate Authority that issued the certificate is not trusted",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The established Greek term for a Certificate Authority is αρχή έκδοσης πιστοποιητικών.",
+          "suggestion": "Η αρχή έκδοσης πιστοποιητικών που εξέδωσε το πιστοποιητικό δεν είναι αξιόπιστη",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The certificate has another name than the prevailing ໃບຢັ້ງຢືນ, and \"trusted\" is misspelled. / The certificate has another name than the prevailing ໃບຢັ້ງຢືນ, and \"trusted\" is misspelled.",
+          "suggestion": "ໜ່ວຍງານອອກໃບຢັ້ງຢືນ (Certificate Authority) ທີ່ອອກໃບຢັ້ງຢືນນີ້ ບໍ່ໄດ້ຮັບຄວາມເຊື່ອຖື",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +145,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing, and a comma is needed after the relative clause.",
+          "suggestion": "De certificaatautoriteit die het certificaat heeft uitgegeven, wordt niet vertrouwd",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma that closes the relative clause is missing.",
+          "suggestion": "Urząd certyfikacji, który wydał certyfikat, nie jest zaufany",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'nu are încredere' says that the authority does not trust, instead of being not trusted.",
+          "suggestion": "Autoritatea de certificare care a emis certificatul nu este de încredere",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject is plural human with a mismatched predicate, 'Certificate Authority' loses 'certificate', and the certificate is ප්‍රමාණපත්‍රය instead of සහතිකය.",
+          "suggestion": "සහතිකය නිකුත් කළ සහතික අධිකාරිය විශ්වාසදායක නොවේ",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Ауторитет Сертификата' is a calque meaning the certificate's prestige; a CA is 'сертификационо тело'.",
+          "suggestion": "Сертификационо тело које је издало сертификат није поуздано",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Autoritet Sertifikata' is a calque; a Certificate Authority is 'sertifikaciono telo'.",
+          "suggestion": "Sertifikaciono telo koje je izdalo sertifikat nije pouzdano",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +277,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'chứng chỉ' is missing after 'Cơ quan cấp', so the name of the Certificate Authority is broken.",
+          "suggestion": "Cơ quan cấp chứng chỉ đã cấp chứng chỉ này không đáng tin cậy",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

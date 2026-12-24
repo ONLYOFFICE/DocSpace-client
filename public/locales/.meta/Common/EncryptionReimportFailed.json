@@ -88,7 +88,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is rendered as importer instead of the settled téléverser.",
+          "suggestion": "Ce fichier est une copie chiffrée téléchargée depuis une salle chiffrée. Pour le téléverser, le fichier d'origine doit toujours se trouver dans cette salle afin que les clés d'accès puissent être restaurées. Le fichier n'a pas été envoyé.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -214,7 +223,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Tệp này là bản sao được mã hoá đã tải xuống từ một phòng mã hoá. Để tải lên, tệp gốc phải vẫn còn trong phòng này để có thể khôi phục khoá truy cập. Tệp chưa được gửi.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

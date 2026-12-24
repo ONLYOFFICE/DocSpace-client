@@ -39,7 +39,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'doba odkladu' in the rest of the interface, not 'období odkladu'.",
+          "suggestion": "<1>Doba odkladu: {{fromDate}} – {{byDate}} (zbývá {{delayDaysCount}} dní).</1> Během této doby nemohou administrátoři přidávat uživatele ani vytvářet místnosti, šifrované místnosti nebo AI agenty. Po {{byDate}} bude pracovní prostor nedostupný, dokud nebude provedena platba.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -51,7 +60,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is AI πράκτορες, with AI first.",
+          "suggestion": "<1>Περίοδος χάριτος: {{fromDate}} – {{byDate}} (ημέρες που απομένουν: {{delayDaysCount}}).</1> Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να προσθέσουν χρήστες ούτε να δημιουργήσουν δωμάτια, κρυπτογραφημένα δωμάτια ή AI πράκτορες. Μετά τις {{byDate}}, ο χώρος εργασίας δεν θα είναι διαθέσιμος μέχρι να γίνει η πληρωμή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -99,13 +117,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "<1>ໄລຍະເວລາຜ່ອນຜັນ: {{fromDate}} – {{byDate}} (ຍັງເຫຼືອ {{delayDaysCount}} ມື້).</1> ໃນລະຫວ່າງເວລານີ້, ຜູ້ດູແລລະບົບບໍ່ສາມາດເພີ່ມຜູ້ໃຊ້ ຫຼືສ້າງຫ້ອງ, ຫ້ອງເຂົ້າລະຫັດ ຫຼືຕົວແທນ AI ໄດ້. ຫຼັງຈາກວັນທີ {{byDate}}, ພື້ນທີ່ເຮັດວຽກຈະບໍ່ສາມາດໃຊ້ໄດ້ຈົນກວ່າຈະມີການຈ່າຍເງິນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Žēlastības periods' (period of mercy) is a calque and differs from 'pagarinājuma periods' in the sibling notices.",
+          "suggestion": "<1>Pagarinājuma periods: {{fromDate}} – {{byDate}} (atlikušas {{delayDaysCount}} dienas).</1> Šajā laikā administratori nevar pievienot lietotājus, kā arī izveidot telpas, šifrētas telpas vai MI aģentus. Pēc {{byDate}} darbvieta nebūs pieejama, kamēr nebūs veikts maksājums.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -135,7 +171,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală', not 'cameră'.",
+          "suggestion": "<1>Perioada de grație: {{fromDate}} – {{byDate}} ({{delayDaysCount}} zile rămase).</1> În acest timp, administratorii nu pot adăuga utilizatori și nu pot crea săli, săli criptate sau agenți IA. După {{byDate}}, spațiul de lucru va deveni indisponibil până la efectuarea plății.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -189,7 +234,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+          "suggestion": "<1>Пільговий період: {{fromDate}} – {{byDate}} (залишилося днів: {{delayDaysCount}}).</1> Протягом цього часу адміністратори не можуть додавати користувачів, створювати кімнати, зашифровані кімнати чи агентів AI. Після {{byDate}} робочий простір стане недоступним до моменту здійснення платежу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

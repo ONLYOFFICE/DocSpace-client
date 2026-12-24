@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugin is πρόσθετο everywhere else, not προσθήκη ('addition').",
+          "suggestion": "Διαμορφώστε την ενσωμάτωση. Μεταβείτε στις ρυθμίσεις του πρόσθετου Moodle (ή Plugins overview → {{organizationName}} document → Settings) για να συνδέσετε τον {{organizationName}} Document Server και να ενεργοποιήσετε την επεξεργασία εγγράφων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugin is փլագին in the interface, not հավելույթ. / 'plugin' is the settled 'փլագին'; this string says 'հավելույթ'.",
+          "suggestion": "Կարգավորեք ինտեգրումը։ Անցեք Moodle փլագինի կարգավորումներ (կամ Plugins overview → {{organizationName}} document → Settings)՝ {{organizationName}} Document Server-ը միացնելու և փաստաթղթերի խմբագրումը միացնելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -136,7 +154,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Vá nas' is colloquial, and the settled word for 'enable' is 'ativar'.",
+          "suggestion": "Configure a integração. Acesse as configurações do plugin do Moodle (ou Plugins overview → {{organizationName}} document → Settings) para conectar o {{organizationName}} Document Server e ativar a edição de documentos.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {

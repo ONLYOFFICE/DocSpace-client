@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Moduli è dove prepari i moduli, li condividi per la compilazione e raccogli le copie compilate. Ogni spazio moduli tiene insieme i moduli e le relative risposte.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The informal '你' is used instead of '您', and form responses are called '回复', not '答复'. / Form responses are called '回复' in the interface, not '答复'.",
+          "suggestion": "在“表单”中，您可以准备表单、共享以供填写并收集填写完成的副本。每个表单空间都会将表单及其回复保存在一起。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+          "suggestion": "Secțiunea Formulare este locul în care pregătiți formulare, le partajați pentru completare și colectați copiile completate. Fiecare spațiu de formulare păstrează împreună formularele și răspunsurile lor.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+          "suggestion": "Formalar bölməsi formaları hazırladığınız, doldurmaq üçün paylaşdığınız və tamamlanmış nüsxələri topladığınız yerdir. Hər form sahəsi formaları və onların cavablarını bir yerdə saxlayır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section name uses another word for form than the rest of the same text.",
+          "suggestion": "පෝරම යනු ඔබ පෝරම සකස් කරන, පිරවීම සඳහා ඒවා බෙදාගන්නා සහ සම්පූර්ණ කළ පිටපත් එකතු කරන තැනයි. සෑම පෝරම අවකාශයක්ම පෝරම සහ ඒවායේ ප්‍රතිචාර එකට තබා ගනී.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -40,19 +40,46 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Billing cycle\" is \"ödəniş dövrü\" elsewhere, \"mühasibat dövrü\" is an accounting period, and \"charged\" is \"tutulacaq\", not \"calculated\".",
+          "suggestion": "Bundan sonra tam məbləğ hər ödəniş dövründə bir dəfə, adi ödəniş tarixinizdə tutulacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Билов цикъл' is a calque nobody uses; the billing cycle is 'цикъл на фактуриране'.",
+          "suggestion": "Оттук нататък пълната сума ще бъде таксувана веднъж на всеки цикъл на фактуриране на редовната ви дата за фактуриране.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Pokračováním' means 'by continuing', not 'from now on', and 'účetní cyklus' is an accounting cycle, not a billing one.",
+          "suggestion": "Nadále bude plná částka účtována jednou za fakturační období ve váš pravidelný den fakturace.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +91,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Προχωρώντας is a literal calque of 'moving forward'.",
+          "suggestion": "Στο εξής, το πλήρες ποσό θα χρεώνεται μία φορά ανά κύκλο χρέωσης, κατά την τακτική ημερομηνία χρέωσής σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +112,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Laskituspäivänä' is a typo, and 'kerran laskutusjaksoissa' needs the singular.",
+          "suggestion": "Jatkossa koko summa veloitetaan kerran laskutusjaksossa tavanomaisena laskutuspäivänäsi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -112,13 +157,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "\"Moving forward\" is translated literally as \"stepping ahead\"",
+          "suggestion": "ຕັ້ງແຕ່ນີ້ເປັນຕົ້ນໄປ, ຈຳນວນເງິນເຕັມຈະຖືກຮຽກເກັບໜຶ່ງຄັ້ງຕໍ່ຮອບບິນໃນວັນທີຮຽກເກັບເງິນປົກກະຕິຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Apjoms' is a volume, while the charge is a sum ('summa'); 'Jūsu' is capitalized mid-sentence.",
+          "suggestion": "Turpmāk pilna summa tiks iekasēta reizi norēķinu ciklā jūsu regulārajā norēķinu datumā.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,13 +193,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "An amount is 'pobierana', it cannot be 'obciążona', and 'w regularnej dacie płatności' is a calque.",
+          "suggestion": "Od następnego okresu pełna kwota będzie pobierana raz na cykl rozliczeniowy, w stałym dniu rozliczenia.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"faturação\" instead of \"faturamento\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "A partir de agora, o valor total será cobrado uma vez por ciclo de faturação na sua data de cobrança regular.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +229,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letter ş is used instead of comma-below ș.",
+          "suggestion": "În continuare, suma totală va fi facturată o dată pe ciclu de facturare la data obișnuită de facturare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,19 +256,46 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'účtovaná vo vašom obvyklom dátume' is ungrammatical, and the billing cycle is 'fakturačné obdobie' in the parallel tooltip.",
+          "suggestion": "Následne sa bude celá suma účtovať raz za fakturačné obdobie v deň vašej pravidelnej fakturácie.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Naprej, bo' is a calque of 'Moving forward' with a wrong comma, and 'na rednem datumu' has the wrong case.",
+          "suggestion": "Odslej bo celotni znesek zaračunan enkrat na obračunsko obdobje na vaš redni datum zaračunavanja.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Duke u zhvilluar përpara\" is a meaningless calque of \"Moving forward\".",
+          "suggestion": "Nga tani e tutje, shuma e plotë do të debitohet një herë për cikël faturimi në datën tuaj të rregullt të faturimit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -202,7 +319,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing cycle is \"розрахунковий цикл\" in other strings; the comma after the opening adverb is also wrong.",
+          "suggestion": "Надалі повна сума буде стягуватися один раз за кожен розрахунковий цикл у звичайну дату оплати.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

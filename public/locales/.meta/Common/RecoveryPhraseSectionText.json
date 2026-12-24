@@ -184,7 +184,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Passphrase is called lozinka, the same as the account password.",
+          "suggestion": "Zaboravili ste pristupnu frazu? Pomoću 24 reči postavite novu i zadržite ključ.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +211,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'mật khẩu mới' names the account password; the words set a new passphrase.",
+          "suggestion": "Quên mật khẩu bảo vệ? Dùng 24 từ của bạn để đặt mật khẩu bảo vệ mới và giữ nguyên khoá.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

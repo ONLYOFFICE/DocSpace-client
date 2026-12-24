@@ -238,7 +238,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Save is 'enregistrer' (as in 'Modifications non enregistrées'); 'sauvegarder' is used for backups.",
+          "suggestion": "Vous avez des modifications non enregistrées",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:32:28.011Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -247,7 +256,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'unsaved' is 'չպահպանված' in the sibling strings; 'չպահված' suggests 'not kept'.",
+          "suggestion": "Դուք չպահպանված փոփոխություններ ունեք",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:32:33.143Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -301,7 +319,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Without the hyphen the sentence reads as 'you have not saved changes'; the dialog title has 'Niet-opgeslagen'.",
+          "suggestion": "U hebt niet-opgeslagen wijzigingen",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:33:04.486Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -337,7 +364,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A clumsy calque ending in 'dvs' without its period.",
+          "suggestion": "Aveți modificări nesalvate",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:33:56.124Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",

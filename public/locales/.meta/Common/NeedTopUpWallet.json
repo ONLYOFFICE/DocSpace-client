@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Yükləyin\" means upload; topping up is \"doldurun\", and \"çatışmaz vəsait var\" is not idiomatic.",
+          "suggestion": "Cüzdanınızda kifayət qədər vəsait yoxdur. Zəhmət olmasa cüzdanınızı doldurun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,31 +67,76 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is φόρτιση/φορτίζω, not συμπληρώνω ('fill in').",
+          "suggestion": "Το πορτοφόλι σας έχει ανεπαρκές υπόλοιπο. Φορτίστε το πορτοφόλι σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+          "suggestion": "Su monedero tiene fondos insuficientes. Por favor, recargue su monedero.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Riittämätöntä rahaa' is a calque, and topping up is 'lataa', not 'täyttää'.",
+          "suggestion": "Lompakossasi ei ole riittävästi varoja. Lataa lompakkosi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is rendered as créditer instead of the settled recharger.",
+          "suggestion": "Votre portefeuille dispose de fonds insuffisants. Veuillez recharger votre portefeuille.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Wallet is 'դրամապանակ', here 'portfolio', and the space between sentences is missing. / 'wallet' is 'դրամապանակ' everywhere else; this string says 'պորտֆել' (briefcase) and lacks a space between sentences.",
+          "suggestion": "Ձեր դրամապանակում բավարար միջոցներ չկան։ Խնդրում ենք լիցքավորել ձեր դրամապանակը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +148,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is 「チャージ」 everywhere else, not 「入金」",
+          "suggestion": "ウォレットの残高が不足しています。ウォレットにチャージしてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,31 +169,76 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ຍອດເງິນໃນກະເປົ໋າເງິນຂອງທ່ານບໍ່ພຽງພໍ. ກະລຸນາເຕີມເງິນເຂົ້າໃນກະເປົ໋າເງິນຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'maketu' means a mock-up; wallet is 'maks'.",
+          "suggestion": "Jūsu makā nav pietiekami daudz līdzekļu. Lūdzu, papildiniet maku.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top up is 'opwaarderen' in most strings.",
+          "suggestion": "Uw portemonnee heeft onvoldoende saldo. Waardeer uw portemonnee op.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Funds are 'w portfelu', not 'na portfelu'.",
+          "suggestion": "Niewystarczające środki w portfelu. Doładuj portfel.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Possessives without the article (\"Sua carteira\") are Brazilian.",
+          "suggestion": "A sua carteira não tem fundos suficientes. Por favor, recarregue a sua carteira.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,31 +262,76 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The wallet lacks the locative ending, so the sentence does not hold together.",
+          "suggestion": "ඔබගේ පසුම්බියේ ප්‍රමාණවත් අරමුදල් නොමැත. කරුණාකර ඔබගේ පසුම්බිය පුරවන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The wallet is rendered with the invented word 'penică' and the sentence is broken.",
+          "suggestion": "Vo vašej peňaženke nie je dostatok prostriedkov. Doplňte si peňaženku.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The wallet is 'denarnica' in the interface, not 'denarnik', and 'nezadostne sredstva' lacks agreement.",
+          "suggestion": "V vaši denarnici ni dovolj sredstev. Napolnite denarnico.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Portofoliqi\", \"paqindur\" and \"portofoligonë\" are broken words.",
+          "suggestion": "Portofoli juaj nuk ka fonde të mjaftueshme. Ju lutemi mbushni portofolin tuaj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "Wallet is given with the Russian-like 'кошељ' instead of 'новчаник', and the grammar is broken.",
+          "suggestion": "У вашем новчанику нема довољно средстава. Допуните новчаник.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,7 +343,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Cüzdanınızı yükleyin' means 'upload your wallet'; money is loaded into the wallet.",
+          "suggestion": "Cüzdanınızda yeterli bakiye bulunmamaktadır. Lütfen cüzdanınıza para yükleyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +364,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The wallet is 'ví' everywhere else; 'Ví tiền' names a physical purse.",
+          "suggestion": "Ví của bạn không đủ tiền. Vui lòng nạp tiền vào ví.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

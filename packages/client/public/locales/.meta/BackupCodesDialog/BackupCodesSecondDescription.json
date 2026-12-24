@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "critical",
+          "description": "The dialog shows a set of codes generated together, but the text says only one code, the latest, is valid; the whole most recent set is valid.",
+          "suggestion": "Each code can be used only once. You can get new codes at any time. Only the most recently generated codes are valid.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only one code, the 'recently' created one, is valid, while the whole most recent set of codes is valid. / Says only one code, the 'recently' created one, is valid, while the whole most recent set of codes is valid.",
+          "suggestion": "يمكن استخدام كل رمز مرة واحدة فقط. يمكنك الحصول على رموز جديدة في أي وقت. الرموز التي تم إنشاؤها في آخر مرة هي وحدها الصالحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake and says that only one code, the latest, is valid, while the whole most recent set is valid.",
+          "suggestion": "Hər bir kod yalnız bir dəfə istifadə oluna bilər. İstənilən vaxt yeni kodlar əldə edə bilərsiniz. Yalnız ən son yaradılmış kodlar etibarlıdır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,37 +73,91 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only the single last code is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Každý kód lze použít pouze jednou. Nové kódy můžete získat kdykoli. Platné jsou pouze naposledy vygenerované kódy.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only one code, the last generated, is valid, while the whole most recent set of codes is valid.",
+          "suggestion": "Jeder Code kann nur einmal verwendet werden. Sie können jederzeit neue Codes erhalten. Nur die zuletzt generierten Codes sind gültig.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that only one code, the latest, is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Κάθε κωδικός μπορεί να χρησιμοποιηθεί μόνο μία φορά. Μπορείτε να λάβετε νέους κωδικούς ανά πάσα στιγμή. Ισχύουν μόνο οι πιο πρόσφατα δημιουργημένοι κωδικοί.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that only one code, the latest, is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Cada código puede utilizarse solo una vez. Puede obtener nuevos códigos en cualquier momento. Solo son válidos los códigos generados más recientemente.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only the single last generated code is valid, although the whole most recent set is valid, which misleads the user.",
+          "suggestion": "Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luodut koodit ovat voimassa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The French says that only one code, the latest, is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Chaque code ne peut être utilisé qu'une seule fois. Vous pouvez obtenir de nouveaux codes à tout moment. Seuls les codes générés le plus récemment sont valables.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,7 +169,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The singular says only one code is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Ogni codice può essere utilizzato una sola volta. Puoi ottenere nuovi codici in qualsiasi momento. Sono validi solo i codici generati più di recente.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,25 +202,61 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only one code, the last one, is valid, while the whole most recent set of codes is valid.",
+          "suggestion": "Katru kodu var izmantot tikai vienu reizi. Jūs varat saņemt jaunus kodus jebkurā laikā. Derīgi ir tikai pēdējie ģenerētie kodi.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only one single code, the latest, is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Elke code kan slechts één keer gebruikt worden. U kunt op elk moment nieuwe codes krijgen. Alleen de meest recent gegenereerde codes zijn geldig.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says only the single latest code is valid, while the whole most recently generated set is valid.",
+          "suggestion": "Każdy kod może zostać wykorzystany tylko raz. Nowe kody możesz uzyskać w dowolnym momencie. Ważne są wyłącznie ostatnio wygenerowane kody.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake: it says that only one code is valid, while the whole most recently generated set is.",
+          "suggestion": "Cada código só pode ser usado uma vez. Pode obter novos códigos a qualquer momento. Apenas os códigos gerados mais recentemente são válidos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,25 +286,61 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that only one code, the last generated, is valid, while the whole most recent set is valid.",
+          "suggestion": "Každý kód môže byť použitý iba raz. Nové kódy môžete získať kedykoľvek. Platné sú iba naposledy vygenerované kódy.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake and tells the user that only one code, the last one, is valid, while the whole latest set is valid.",
+          "suggestion": "Vsako kodo lahko uporabite le enkrat. Nove kode lahko dobite kadar koli. Veljavne so le nazadnje ustvarjene kode.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that only one code, the latest, is valid, although the whole most recent set is valid.",
+          "suggestion": "Çdo kod mund të përdoret vetëm një herë. Mund të merrni kode të reja në çdo kohë. Vetëm kodet e krijuara së fundmi janë të vlefshme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the English mistake and tells the user that only one code is valid, while the whole last generated set is valid.",
+          "suggestion": "Сваки код може бити коришћен само једном. Нове кодове можете добити у било које време. Важе само последњи генерисани кодови.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -196,7 +358,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that only one code, the last one, is valid, while the whole most recent set of codes is valid.",
+          "suggestion": "Кожен код можна використати лише один раз. Ви можете отримати нові коди в будь-який час. Дійсними є лише коди, згенеровані останніми.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

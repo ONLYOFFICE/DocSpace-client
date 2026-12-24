@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք մեկ կառուցվածքային հաշվետվություն ընտրված ֆայլերի հիման վրա, հեռացրեք կրկնվող տեղեկությունը և նշեք հիմնական փաստերի աղբյուրը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ լսարանի, ծավալի, հաշվետու ժամանակահատվածի և ելքային նախընտրելի ձևաչափի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një raport të vetëm të strukturuar nga skedarët e zgjedhur, hiqni informacionin e përsëritur dhe tregoni burimin e fakteve kryesore. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Remove\" is spelled ລົບ (subtract) here; the settled word is ລຶບ",
+          "suggestion": "ໃຫ້ສ້າງລາຍງານທີ່ມີໂຄງສ້າງໜຶ່ງອັນຈາກໄຟລ໌ທີ່ເລືອກໄວ້, ລຶບຂໍ້ມູນທີ່ຊ້ຳກັນອອກ ແລະ ລະບຸແຫຼ່ງທີ່ມາຂອງຂໍ້ມູນສຳຄັນ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບກຸ່ມຜູ້ອ່ານ, ຂອບເຂດ, ໄລຍະເວລາລາຍງານ ແລະ ຮູບແບບຜົນລັບທີ່ຕ້ອງການ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

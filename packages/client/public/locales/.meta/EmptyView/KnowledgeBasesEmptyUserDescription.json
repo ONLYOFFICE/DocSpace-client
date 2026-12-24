@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room admins in general are meant, not the admins of one specific room; the role description says 'amministratori delle stanze'.",
+          "suggestion": "Le basi di conoscenza vengono create dagli amministratori delle stanze. Quando qualcuno ti invita a una di esse, appare qui.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called 'administratorzy pokoi' in all other strings, not 'pokojów'.",
+          "suggestion": "Bazy wiedzy tworzą administratorzy pokoi. Gdy ktoś zaprosi Cię do bazy, pojawi się ona tutaj.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "Huoneiden järjestelmänvalvojat luovat tietämyskannat. Kun joku kutsuu sinut tietämyskantaan, se näkyy täällä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຖານຄວາມຮູ້ຖືກສ້າງໂດຍຜູ້ດູແລຫ້ອງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າຖານຄວາມຮູ້ໃດໜຶ່ງ, ມັນຈະປະກົດຢູ່ທີ່ນີ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

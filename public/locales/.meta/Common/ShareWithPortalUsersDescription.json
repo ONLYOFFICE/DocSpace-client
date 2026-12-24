@@ -30,6 +30,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+          "suggestion": "Wählen Sie bestimmte Benutzer aus dem Arbeitsbereich aus und laden Sie sie ein, das Originalformular auszufüllen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'форма', and the description uses informal address.",
+          "suggestion": "Изаберите одређене кориснике из радног простора и позовите их да попуне оригинални образац.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not forma.",
+          "suggestion": "Izaberite određene korisnike iz radnog prostora i pozovite ih da popune originalni obrazac.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative, while the interface addresses the user in the singular.",
+          "suggestion": "اختر مستخدمين محددين من مساحة العمل وادعهم لملء النموذج الأصلي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object of the completed action must be the accusative 'heidät', not the partitive 'heitä'.",
+          "suggestion": "Valitse työtilasta tietyt käyttäjät ja kutsu heidät täyttämään alkuperäinen lomake.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa' in the interface, not 'forma'.",
+          "suggestion": "Atlasiet konkrētus darbvietas lietotājus un uzaiciniet viņus aizpildīt sākotnējo veidlapu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Mixes the formal \"Zgjidhni\" with the informal \"ftoji\" in one sentence.",
+          "suggestion": "Zgjidhni përdorues specifikë nga hapësira e punës dhe ftojini të plotësojnë formularin origjinal.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

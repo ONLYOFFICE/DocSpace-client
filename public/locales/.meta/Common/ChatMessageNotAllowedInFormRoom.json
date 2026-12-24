@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The space can contain only PDF forms, but the translation says it supports any PDF files, with needless quotes.",
+          "suggestion": "لا يمكن حفظ رسالة الدردشة في مساحة تعبئة النماذج، لأن هذا النوع من المساحات لا يمكن أن يحتوي إلا على نماذج PDF.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+          "suggestion": "Söhbət mesajını Forma Doldurma sahəsində saxlamaq mümkün deyil, çünki bu sahə növü yalnız PDF formalarını ehtiva edə bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +70,16 @@
     "de": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The space type is named 'Space zum Formularausfüllen' in the interface.",
+          "suggestion": "Die Chat-Nachricht kann nicht im Space zum Formularausfüllen gespeichert werden, da dieser Space-Typ nur PDF-Formulare enthalten kann.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The space type is called 'Lomakkeiden täyttötila' in its own title, not 'Lomakkeentäyttötila'.",
+          "suggestion": "Chat-viestiä ei voi tallentaa lomakkeiden täyttötilaan, koska tämä tilatyyppi voi sisältää vain PDF-lomakkeita.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +118,31 @@
     "hy-AM": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The space is called Ձևերի լրացման տարածք and form is ձև, not ձևաթուղթ. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Զրույցի հաղորդագրությունը հնարավոր չէ պահպանել «Ձևերի լրացման» տարածքում, քանի որ այս տարածքի տիպը կարող է պարունակել միայն PDF ձևեր։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The space type is called 'spazio di compilazione moduli', not 'Spazio di compilazione di moduli'.",
+          "suggestion": "Il messaggio della chat non può essere salvato nello spazio di compilazione moduli poiché questo tipo di spazio può contenere solo moduli PDF.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,7 +160,16 @@
     "lo-LA": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Chat\" is transliterated here, while the rest of the interface uses ການສົນທະນາ; the subject also stands before \"cannot\".",
+          "suggestion": "ບໍ່ສາມາດບັນທຶກຂໍ້ຄວາມການສົນທະນາໄວ້ໃນສະເປສຕື່ມແບບຟອມໄດ້ ເນື່ອງຈາກສະເປສປະເພດນີ້ສາມາດບັນຈຸໄດ້ພຽງແຕ່ແບບຟອມ PDF ເທົ່ານັ້ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +181,16 @@
     "nl": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'PDF-formulieren' lacks its hyphen.",
+          "suggestion": "Het chatbericht kan niet worden opgeslagen in de Ruimte voor het invullen van formulieren, omdat dit ruimtetype alleen PDF-formulieren kan bevatten.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,13 +226,31 @@
     "si": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Misspelled 'පෝරම් පිරීමේ', form named 'ආකෘති පත්‍ර' instead of 'පෝරම', and 'since' is lost so the reason is not expressed.",
+          "suggestion": "පෝරම පිරවීමේ අවකාශයට කතාබහ පණිවිඩය සුරැකිය නොහැක, මන්ද මෙම අවකාශ වර්ගයේ අඩංගු විය හැක්කේ PDF පෝරම පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The space type is called 'priestor na vypĺňanie formulárov' in its title and create button.",
+          "suggestion": "Správu z chatu nie je možné uložiť do priestoru na vypĺňanie formulárov, pretože tento typ priestoru môže obsahovať len PDF formuláre.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,19 +268,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац' and chat is 'ћаскање'.",
+          "suggestion": "Порука из ћаскања не може бити сачувана у простору за попуњавање образаца, јер ова врста простора може садржати само PDF обрасце.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not formular; chat is ćaskanje in most strings.",
+          "suggestion": "Poruka iz ćaskanja ne može biti sačuvana u prostoru za popunjavanje obrazaca, jer ova vrsta prostora može sadržati samo PDF obrasce.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The compound noun lacks the possessive suffix: \"PDF formlar\" must be \"PDF formları\".",
+          "suggestion": "Sohbet mesajı Form Doldurma alanına kaydedilemez çünkü bu alan türü yalnızca PDF formları içerebilir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +325,16 @@
     "zh-CN": {
       "ai_translated": true,
       "ai_model": "claude",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The space accepts only PDF forms, but the translation says any PDF file; chat is also '对话' in the settled terms.",
+          "suggestion": "无法将对话消息保存到表单填写空间，因为此空间类型只能包含 PDF 表单。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -28,13 +28,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"It will be no possible\" is ungrammatical.",
+          "suggestion": "You are about to delete a file version. It will no longer be possible to view or restore it. Are you sure you want to continue?",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A file version is إصدار; نسخة من الملف reads as a copy of the file, and the user is addressed in the plural.",
+          "suggestion": "أنت على وشك حذف إصدار من الملف. لن يكون من الممكن عرضه أو استعادته بعد ذلك. هل أنت متأكد من رغبتك في المتابعة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +64,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The pronoun \"го\" does not agree with the feminine \"версия\".",
+          "suggestion": "На път сте да изтриете версия на файл. Повече няма да е възможно да я видите или възстановите. Сигурни ли сте, че искате да продължите?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,19 +97,46 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The preposition is missing: it must be 'seguro de que', as in the other dialogs.",
+          "suggestion": "Está a punto de eliminar una versión de archivo. Ya no será posible verla ni restaurarla. ¿Está seguro de que desea continuar?",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Olet varma, että haluat jatkaa?' has statement word order and is not a Finnish question.",
+          "suggestion": "Olet poistamassa tiedoston versiota. Sen jälkeen sen näkeminen tai palauttaminen ei ole enää mahdollista. Haluatko varmasti jatkaa?",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The pronoun must be feminine because it refers to \"une version\".",
+          "suggestion": "Vous êtes sur le point de supprimer une version de fichier. Il ne sera plus possible de la voir ou de la restaurer. Voulez-vous vraiment continuer ?",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +154,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「これ以上見ることや復元することはできません」 is a calque that reads as if it were already impossible",
+          "suggestion": "ファイルのバージョンを削除しようとしています。削除すると、表示や復元はできなくなります。続行してもよろしいですか？",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +175,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"File version\" is translated as \"document format\"; the settled term is ເວີຊັນ",
+          "suggestion": "ທ່ານກຳລັງຈະລຶບເວີຊັນໄຟລ໌. ຈະບໍ່ສາມາດເບິ່ງ ຫຼື ກູ້ຄືນມັນໄດ້ອີກຕໍ່ໄປ. ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການສືບຕໍ່?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +196,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Het' does not agree with 'de versie'; the pronoun must be 'deze'.",
+          "suggestion": "U staat op het punt een bestandsversie te verwijderen. Het is daarna niet meer mogelijk om deze te bekijken of te herstellen. Weet u zeker dat u door wilt gaan?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,19 +217,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The pronouns refer to 'uma versão' (feminine), so 'vê-lo ou restaurá-lo' has the wrong gender.",
+          "suggestion": "Está prestes a eliminar uma versão de ficheiro. Deixará de ser possível vê-la ou restaurá-la. Tem a certeza de que quer continuar?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The pronouns are masculine although they refer to the feminine 'versão'.",
+          "suggestion": "Você está prestes a excluir uma versão do arquivo. Não será mais possível vê-la ou restaurá-la. Tem certeza de que deseja continuar?",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Letters with a cedilla are mixed with the correct ș, ț.",
+          "suggestion": "Sunteți pe cale să ștergeți o versiune a fișierului. Va fi imposibil să o vizualizați sau să o recuperați. Sigur doriți să continuați?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +268,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'සුදානමින්' is misspelled and the verb 'සිටී' does not agree with 'ඔබ'.",
+          "suggestion": "ඔබ ගොනු අනුවාදයක් මකා දැමීමට සූදානම් වේ. එය නැවත බැලීමට හෝ පුනර්ස්ථාපනය කිරීමට තවදුරටත් නොහැකි වනු ඇත. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,13 +301,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Спремате се да обришете верзију датотеке. Више неће бити могуће видети је или је повратити. Да ли сте сигурни да желите да наставите?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Spremate se da obrišete verziju datoteke. Više neće biti moguće videti je ili je vratiti. Da li ste sigurni da želite da nastavite?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +343,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Bạn sắp xóa một phiên bản tệp. Sẽ không thể xem hoặc khôi phục nó lại. Bạn có chắc chắn muốn tiếp tục không?",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

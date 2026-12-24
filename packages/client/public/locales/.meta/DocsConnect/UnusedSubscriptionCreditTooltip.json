@@ -94,7 +94,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "「再開」 means a paused cycle resumes, while the billing cycle starts anew today",
+          "suggestion": "<1>現在のサブスクリプションの未使用分は、新しいサブスクリプションに自動的に充当されます。</1><2>未使用：{{amount}}</2><3>請求サイクルは本日から新たに開始されます。</3>",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {

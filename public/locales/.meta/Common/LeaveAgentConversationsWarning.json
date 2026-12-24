@@ -24,6 +24,156 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Leaving a room, space or agent (YouLeftTheAgent) is 退出 elsewhere, here 离开.",
+          "suggestion": "确定要退出此智能体吗？您与它的对话（包括其中的文件）将被永久删除。您可以通过智能体管理员的新邀请重新加入，但您的对话不会恢复。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Agent manager is called administrator, which is a different role.",
+          "suggestion": "Sigur doriți să părăsiți acest agent? Conversațiile dvs. cu acesta, inclusiv fișierele din ele, vor fi șterse definitiv. Vă puteți alătura din nou printr-o invitație nouă de la un manager de agent, dar conversațiile dvs. nu vor fi restaurate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Agent manager is 「エージェントマネージャー」 in the role description",
+          "suggestion": "このエージェントから本当に退出しますか？このエージェントとの会話（会話内のファイルを含む）は完全に削除されます。エージェントマネージャーからの新しい招待で再度参加できますが、会話は復元されません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The agent manager role is 'ajan sorumlusu'; 'yönetici' is the word for admin.",
+          "suggestion": "Bu ajandan gerçekten ayrılmak istiyor musunuz? İçindeki dosyalar dahil olmak üzere ajanla yaptığınız sohbetler kalıcı olarak silinecektir. Bir ajan sorumlusundan gelecek yeni bir davetle tekrar katılabilirsiniz, ancak sohbetleriniz geri yüklenmeyecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"gestor\" instead of \"gerente\"; this string uses the other word.",
+          "suggestion": "Pretende mesmo sair deste agente? As suas conversas com ele, incluindo os ficheiros que contêm, serão eliminadas permanentemente. Poderá voltar a juntar-se através de um novo convite de um gestor de agentes, mas as suas conversas não serão restauradas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the sibling leave dialogs use the singular.",
+          "suggestion": "هل تريد حقًا مغادرة هذا الوكيل؟ سيتم حذف محادثاتك معه، بما في ذلك الملفات الموجودة فيها، نهائيًا. يمكنك الانضمام إليه مرة أخرى عبر دعوة جديدة من مدير الوكيل، لكن محادثاتك لن تُستعاد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Agent manager should be υπεύθυνος, since διαχειριστής is used for admin roles.",
+          "suggestion": "Θέλετε πραγματικά να αποχωρήσετε από αυτόν τον πράκτορα; Οι συνομιλίες σας με αυτόν, μαζί με τα αρχεία τους, θα διαγραφούν οριστικά. Μπορείτε να συμμετάσχετε ξανά μέσω νέας πρόσκλησης από έναν υπεύθυνο πράκτορα, αλλά οι συνομιλίες σας δεν θα επαναφερθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The manager role is 'upravljalec' in the role lists, not 'upravitelj'.",
+          "suggestion": "Ali res želite zapustiti tega agenta? Vaši pogovori z njim, vključno z datotekami v njih, bodo trajno izbrisani. Ponovno se mu lahko pridružite prek novega povabila upravljalca agenta, vendar vaši pogovori ne bodo obnovljeni.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Invitation is 'uzaicinājums' in most strings, not 'aicinājums'.",
+          "suggestion": "Vai tiešām vēlaties pamest šo aģentu? Jūsu sarunas ar to, ieskaitot tajās esošos failus, tiks neatgriezeniski dzēstas. Jūs varēsiet pievienoties atkal, saņemot jaunu uzaicinājumu no aģenta vadītāja, taču jūsu sarunas netiks atjaunotas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The whole warning uses informal address, unlike the rest of the interface and the next string of the same dialog.",
+          "suggestion": "Dëshironi vërtet të largoheni nga ky agjent? Bisedat tuaja me të, përfshirë skedarët në to, do të fshihen përgjithmonë. Mund t'i bashkoheni përsëri nëpërmjet një ftese të re nga një menaxher agjenti, por bisedat tuaja nuk do të rikthehen.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

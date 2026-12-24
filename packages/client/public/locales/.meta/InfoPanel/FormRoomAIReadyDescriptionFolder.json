@@ -24,6 +24,156 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are called '回复' in the same panel, not '回答'.",
+          "suggestion": "来自表单的回复存储在此处的已连接数据库中。要使用 AI 分析数据，请打开特定表单并点击\"问 AI\"。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Two conflicting 「に」 phrases, 「データベースにここに」, break the sentence",
+          "suggestion": "フォームの回答は、ここに接続されたデータベースに保存されます。AIでデータを分析するには、特定のフォームを開いて「Ask AI」をクリックしてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The hyphen before the case ending of the abbreviation is missing.",
+          "suggestion": "Ձևերից ստացված պատասխանները պահվում են այստեղ՝ կապված տվյալների բազայում։ Տվյալները ԱԲ-ի միջոցով վերլուծելու համար բացեք կոնկրետ ձև և սեղմեք «Ask AI»։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'em um banco de dados conectado'; the locale's words are 'base de dados' and 'ligar'. / The settled European Portuguese interface term is \"base de dados\" instead of \"banco de dados\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "As respostas dos formulários são armazenadas aqui numa base de dados ligada. Para analisar os dados com IA, abra um formulário específico e clique em \"Perguntar à IA\".",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Two '에' phrases in a row break the first sentence, and the particle after 'Ask AI' must be '를'.",
+          "suggestion": "양식의 응답은 연결된 데이터베이스를 통해 여기에 저장됩니다. AI로 데이터를 분석하려면 특정 양식을 열고 \"Ask AI\"를 클릭하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'databáza' is feminine, so 'v prepojenom databáze' is wrong.",
+          "suggestion": "Odpovede z formulárov sa ukladajú sem do prepojenej databázy. Ak chcete údaje analyzovať pomocou AI, otvorte konkrétny formulár a kliknite na \"Ask AI\".",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Formalardan gələn cavablar burada qoşulmuş verilənlər bazasında saxlanılır. Məlumatları AI ilə təhlil etmək üçün müəyyən bir formanı açın və \"AI-dən soruşun\" düyməsini basın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'Formulāras' and 'venaklā' are not words; form is 'veidlapa'.",
+          "suggestion": "Veidlapu atbildes tiek glabātas šeit, pievienotajā datubāzē. Lai analizētu datus ar MI, atveriet konkrētu veidlapu un noklikšķiniet uz \"Jautāt MI\".",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence can be read as 'the responses are related', and පෝරම් වලින් is misspelled.",
+          "suggestion": "පෝරමවලින් ලැබෙන ප්‍රතිචාර මෙහි, සම්බන්ධ කළ දත්ත සමුදායක ගබඩා කෙරේ. AI සමඟ දත්ත විශ්ලේෂණය කිරීමට, නිශ්චිත පෝරමයක් විවෘත කර \"Ask AI\" ක්ලික් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are called \"reactions\" while the same panel says ຄຳຕອບ. / Form responses are called \"reactions\" while the same panel says ຄຳຕອບ.",
+          "suggestion": "ຄຳຕອບຈາກແບບຟອມຖືກເກັບຮັກສາໄວ້ທີ່ນີ້ໃນຖານຂໍ້ມູນທີ່ເຊື່ອມຕໍ່ແລ້ວ. ເພື່ອວິເຄາະຂໍ້ມູນດ້ວຍ AI, ໃຫ້ເປີດແບບຟອມສະເພາະ ແລະ ຄລິກ «Ask AI».",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

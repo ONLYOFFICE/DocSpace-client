@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The tool is called 'SDK de incrustación' in the settings, but 'Embed SDK' is left in English here.",
+          "suggestion": "Ajuste la interfaz incrustada con el SDK de incrustación, o utilice el código fuente del conector como punto de partida para su propia integración.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The tool is called 'SDK de Incorporação' in the menu and other descriptions.",
+          "suggestion": "Ajuste a interface incorporada com o SDK de Incorporação ou use o código-fonte do conector como ponto de partida para a sua própria integração.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Integration' is 'ինտեգրում' in the interface, here it is 'ինտեգրացիա'.",
+          "suggestion": "Կարգավորեք ներկառուցված ինտերֆեյսը Embed SDK-ի միջոցով, կամ օգտագործեք միակցիչի ելակետային կոդը որպես մեկնարկային կետ ձեր սեփական ինտեգրման համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Wtyczka' is the term for plugins; a connector is 'konektor', as in the Docs Connect section.",
+          "suggestion": "Dostosuj osadzony interfejs za pomocą Embed SDK lub użyj kodu źródłowego konektora jako punktu wyjścia do własnej integracji.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'kết nối' is a connection; a connector is 'trình kết nối' as in DocsConnect.",
+          "suggestion": "Điều chỉnh giao diện đã nhúng bằng Embed SDK, hoặc dùng mã nguồn của trình kết nối làm điểm khởi đầu cho tích hợp riêng của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A connector is translated as 'pripojenie' (connection); elsewhere it is 'konektor'.",
+          "suggestion": "Upravte vložené rozhranie pomocou Embed SDK alebo použite zdrojový kód konektora ako východiskový bod pre vlastnú integráciu.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

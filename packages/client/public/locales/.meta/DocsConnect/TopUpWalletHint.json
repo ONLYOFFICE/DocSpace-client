@@ -22,7 +22,76 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is capitalized here, while the sibling hints TopUpHint and InsufficientCreditsForSubscription write 'wallet'.",
+          "suggestion": "There aren't enough credits for the selected {{service}} subscription. Top up your wallet, then return to complete the purchase.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"assinatura\" instead of \"subscrição\"; this string uses the other word.",
+          "suggestion": "Não existem créditos suficientes para a assinatura de {{service}} selecionada. Recarregue a sua carteira e, em seguida, volte para concluir a compra.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up the wallet is 'opwaarderen'. / Top up is 'opwaarderen' in most strings.",
+          "suggestion": "Er zijn niet genoeg credits voor het geselecteerde {{service}}-abonnement. Waardeer uw portemonnee op en kom daarna terug om de aankoop te voltooien.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Φορτώστε means 'load'; topping up a wallet is φορτίζω.",
+          "suggestion": "Δεν υπάρχουν αρκετές πιστώσεις για την επιλεγμένη συνδρομή {{service}}. Φορτίστε το πορτοφόλι σας και, στη συνέχεια, επιστρέψτε για να ολοκληρώσετε την αγορά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Seçilmiş {{service}} abunəliyi üçün kifayət qədər kredit yoxdur. Cüzdanınızı doldurun, sonra alışı tamamlamaq üçün geri qayıdın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

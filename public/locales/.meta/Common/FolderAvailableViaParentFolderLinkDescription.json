@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'مجلده الأصلي' reads as the original folder, not the parent folder.",
+          "suggestion": "يمكن الوصول إلى هذا المجلد عبر رابط مشترك من المجلد الأصل الذي يحتويه، ولكن يمكنك إنشاء رابط خارجي مخصص بصلاحيات محددة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+          "suggestion": "Bu qovluq ana qovluğunun paylaşılan keçidi vasitəsilə əlçatandır, lakin siz xüsusi icazələrlə fərdi xarici keçid yarada bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled word for a link is \"линк\", not \"връзка\".",
+          "suggestion": "Тази папка е достъпна чрез споделен линк от родителската папка, но можете да създадете персонализиран външен линк със специфични разрешения.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -94,7 +121,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "このフォルダは親フォルダからの共有リンクを介してアクセス可能ですが、特定の権限を持つカスタム外部リンクを作成することができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Šis mape' has the wrong gender, and the link is shared ('kopīgota').",
+          "suggestion": "Šī mape ir pieejama, izmantojot kopīgotu saiti no tās vecākmapes, bet jūs varat izveidot pielāgotu ārējo saiti ar konkrētām atļaujām.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"partilhar\" instead of \"compartilhar\"; this string uses the other word.",
+          "suggestion": "Esta pasta é acessível através de um link partilhado a partir da pasta pai, mas pode criar um link externo personalizado com permissões específicas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,13 +196,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The same object is called both 'folder' and 'dosar' in one sentence.",
+          "suggestion": "Acest folder este accesibil prin linkul partajat al folderului părinte, dar puteți crea un link extern particularizat cu permisiuni specifice.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Parent folder is translated as root folder; permissions are 'права доступа'.",
+          "suggestion": "Эта папка доступна по общей ссылке из родительской папки, но вы можете создать пользовательскую внешнюю ссылку с определенными правами доступа.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -160,7 +232,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+          "suggestion": "Tento priečinok je dostupný prostredníctvom zdieľaného odkazu z nadradeného priečinka, ale môžete vytvoriť vlastný externý odkaz so špecifickými oprávneniami.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,7 +253,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A shared link is \"lidhje e ndarë\"; \"e përbashkët\" means common.",
+          "suggestion": "Kjo dosje është e aksesueshme përmes një lidhjeje të ndarë nga dosja mëmë, por mund të krijoni një lidhje të jashtme të personalizuar me leje specifike.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,13 +274,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'možeš', while the interface is formal; external is 'spoljni'. / External is spoljni elsewhere.",
+          "suggestion": "Ovaj folder je dostupan putem deljenog linka iz nadređenog foldera, ali možete kreirati prilagođeni spoljni link sa posebnim dozvolama.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"üst klasörden paylaşılan bir bağlantı\" says the link was shared from the folder, and \"belirli izinlerle\" attaches to creating rather than to the link.",
+          "suggestion": "Bu klasöre üst klasörünün paylaşılan bağlantısı aracılığıyla erişilebilir, ancak belirli izinlere sahip özel bir harici bağlantı oluşturabilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

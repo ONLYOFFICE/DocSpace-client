@@ -21,7 +21,301 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"To avoid portal blocking\" is a calque, and the interface says \"workspace\", not \"portal\".",
+          "suggestion": "Awaiting payment. Once the funds reach your wallet, pay for the plan before {{date}} to keep your workspace from being blocked.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Wallet is left in English, and forfait and portail are used instead of the settled plan and espace de travail. / Wallet is left in English instead of portefeuille, and plan is called forfait instead of plan.",
+          "suggestion": "Paiement en attente. Dès que les fonds arrivent dans votre portefeuille, payez le plan avant le {{date}} pour éviter le blocage de votre espace de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface, 'plan' is 'Plan', not 'Tarif', and the portal is called 'Arbeitsbereich'.",
+          "suggestion": "Zahlung ausstehend. Sobald das Geld in Ihrem Wallet eingegangen ist, bezahlen Sie den Plan vor dem {{date}}, um eine Sperrung des Arbeitsbereichs zu vermeiden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'portale' is used for what the interface calls 'spazio di lavoro'.",
+          "suggestion": "Pagamento in attesa. Non appena i fondi arrivano nel tuo portafoglio, paga il piano entro il {{date}} per evitare il blocco dello spazio di lavoro.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface calls it 'espaço de trabalho', not 'portal'.",
+          "suggestion": "Aguardando pagamento. Assim que os fundos chegarem à sua carteira, pague o plano antes de {{date}} para evitar o bloqueio do espaço de trabalho.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product instance is called '工作区' everywhere else, not '门户'.",
+          "suggestion": "等待付款。资金到达您的钱包后，请在 {{date}} 之前支付套餐费用，以免工作区被封锁。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface calls it 'spațiu de lucru', not 'portal'.",
+          "suggestion": "Plată în așteptare. După ce fondurile ajung în portofelul dvs., plătiți planul înainte de {{date}} pentru a evita blocarea spațiului de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product says 「ワークスペース」, not 「ポータル」",
+          "suggestion": "お支払いを待っています。資金がウォレットに入金されたら、ワークスペースのブロックを回避するため、{{date}}までにプランの料金をお支払いください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is \"план\", not the bare \"тариф\", and the product is called \"робочий простір\", not \"портал\".",
+          "suggestion": "Очікується оплата. Щойно кошти надійдуть на гаманець, оплатіть план до {{date}}, щоб уникнути блокування робочого простору.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace is 'werkruimte', not 'portaal', and the plan is not the 'abonnement' (subscription).",
+          "suggestion": "In afwachting van betaling. Zodra het geld in uw portemonnee staat, betaalt u het tariefplan vóór {{date}} om blokkering van de werkruimte te voorkomen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Plan is '요금제', not '플랜', and the portal is called '워크스페이스' in the interface. / The pricing plan is '요금제' in the interface, not '플랜'.",
+          "suggestion": "결제 대기 중입니다. 지갑에 자금이 입금되면 워크스페이스가 차단되지 않도록 {{date}} 전에 요금제를 결제하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The portal is called مساحة العمل everywhere in the interface, not البوابة. / The portal is called مساحة العمل everywhere in the interface, not البوابة. / The portal is called مساحة العمل in the interface, not البوابة.",
+          "suggestion": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر مساحة العمل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called 'không gian làm việc' in the rest of the interface.",
+          "suggestion": "Đang chờ thanh toán. Khi tiền đã vào ví của bạn, hãy thanh toán gói trước {{date}} để tránh bị chặn không gian làm việc.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The interface says 'работно пространство', not 'портал', and 'Ви' is capitalized unlike the neighbouring billing strings.",
+          "suggestion": "Очаква се плащане. След като средствата постъпят в портфейла ви, платете плана преди {{date}}, за да избегнете блокиране на работното пространство.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is 'plán' everywhere else; 'tarif' is not a standard Slovak form.",
+          "suggestion": "Čaká sa na platbu. Hneď ako prostriedky dorazia do vašej peňaženky, zaplaťte plán do {{date}}, aby ste predišli zablokovaniu portálu.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses 'πύλη' (portal) for what the interface calls 'χώρος εργασίας'.",
+          "suggestion": "Αναμονή πληρωμής. Μόλις τα χρήματα φτάσουν στο πορτοφόλι σας, πληρώστε το πρόγραμμα πριν από τις {{date}} για να αποφύγετε τον αποκλεισμό του χώρου εργασίας σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is 'načrt' in most strings, here 'paket'.",
+          "suggestion": "Čakanje na plačilo. Ko sredstva prispejo v vašo denarnico, plačajte načrt pred {{date}}, da preprečite blokado portala.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Ödəniş gözlənilir. Vəsait cüzdanınıza daxil olduqdan sonra iş sahəsinin bloklanmasının qarşısını almaq üçün planın haqqını {{date}} tarixinədək ödəyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Portal is transliterated instead of using the settled term for the workspace.",
+          "suggestion": "ගෙවීම බලාපොරොත්තුවෙන්. අරමුදල් ඔබගේ පසුම්බියට ලැබුණු පසු, වැඩ අවකාශය අවහිර වීම වළක්වා ගැනීමට {{date}} ට පෙර සැලසුම සඳහා ගෙවන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Portal\" is transliterated here; the interface calls it ພື້ນທີ່ເຮັດວຽກ",
+          "suggestion": "ກຳລັງລໍຖ້າການຊຳລະເງິນ. ເມື່ອເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານແລ້ວ, ໃຫ້ຊຳລະຄ່າແຜນກ່ອນ {{date}} ເພື່ອຫຼີກລ່ຽງການບລັອກພື້ນທີ່ເຮັດວຽກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

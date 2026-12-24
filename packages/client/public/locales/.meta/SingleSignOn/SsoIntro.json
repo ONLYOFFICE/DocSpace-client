@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as authentication of third-party vendors instead of via them, and 'user' is 'Benutzer'.",
+          "suggestion": "Aktivieren Sie die Authentifizierung durch Drittanbieter über SAML und ermöglichen Sie Benutzern so einen schnelleren, einfacheren und sichereren Zugang zum Arbeitsbereich.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -100,7 +109,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Third-party is '타사' in most strings, not '제3자'.",
+          "suggestion": "SAML을 통해 타사 인증을 활성화하여 사용자가 더 빠르고 쉽고 안전하게 워크스페이스에 액세스할 수 있도록 하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -142,7 +160,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Activați autentificarea prin terți folosind SAML, oferind astfel utilizatorilor un mod mai rapid, mai ușor și mai sigur de accesare a spațiului de lucru.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Enable' does not use the settled term.",
+          "suggestion": "SAML හරහා තෙවන පාර්ශ්ව සත්‍යාපනය සක්‍රිය කරන්න, එමඟින් පරිශීලකයින්ට වැඩ අවකාශය වෙත ප්‍රවේශ වීමට වඩාත් වේගවත්, පහසු සහ ආරක්ෂිත ක්‍රමයක් ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +208,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Authentication is \"autentifikim\" in the SSO settings, here \"vërtetim\".",
+          "suggestion": "Aktivizoni autentifikimin e palëve të treta përmes SAML, duke u ofruar përdoruesve një mënyrë më të shpejtë, më të lehtë dhe më të sigurt për të hyrë në hapësirën e punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -196,7 +241,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Third-party is \"сторонній\" elsewhere; \"третьої сторони\" is a calque.",
+          "suggestion": "Увімкніть сторонню автентифікацію за допомогою SAML, щоб надати користувачам швидший, простіший і безпечніший спосіб доступу до робочого простору.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

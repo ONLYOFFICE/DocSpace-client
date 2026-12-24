@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Knowledge base\" is capitalized mid-sentence, unlike the other sentences that mention the knowledge base.",
+          "suggestion": "The knowledge base is currently disabled. To activate semantic search and document processing for your AI agents, please configure the embeddings provider in the workspace settings.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database; \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "Bilik bazası hazırda deaktivləşdirilib. AI agentləriniz üçün semantik axtarışı və sənəd emalını aktivləşdirmək üçün, zəhmət olmasa embeddings provayderini iş sahəsi parametrlərində konfiqurasiya edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is 'znalostní báze' everywhere else, here 'knihovna znalostí'; 'semantického' lacks the diacritic.",
+          "suggestion": "Znalostní báze je momentálně deaktivována. Chcete-li pro své AI agenty aktivovat sémantické vyhledávání a zpracování dokumentů, nakonfigurujte prosím poskytovatele embeddingů v nastavení pracovního prostoru.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,19 +85,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embeddings' is left in English while other strings say πάροχος ενσωματώσεων, and AI agents are AI πράκτορες elsewhere. / The glossary term is AI πράκτορες.",
+          "suggestion": "Η βάση γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους AI πράκτορές σας, διαμορφώστε τον πάροχο ενσωματώσεων στις ρυθμίσεις του χώρου εργασίας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'base de conocimiento' and 'deshabilitada' instead of the settled 'base de conocimientos' and 'desactivada'.",
+          "suggestion": "La base de conocimientos está actualmente desactivada. Para activar la búsqueda semántica y el procesamiento de documentos para sus agentes de IA, por favor, configure el proveedor de embeddings en la configuración del espacio de trabajo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge base is 'tietopankki' instead of 'tietämyskanta', the provider name differs from 'upotusten tarjoaja', and the second sentence is ungrammatical.",
+          "suggestion": "Tietämyskanta on tällä hetkellä poissa käytöstä. Jos haluat aktivoida semanttisen haun ja asiakirjojen käsittelyn AI-agenteillesi, määritä upotusten tarjoaja työtilan asetuksissa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +136,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Embeddings provider' is translated as 'provider of investments'. / 'embeddings' is translated as 'ներդրումներ' (financial investments), a wrong sense.",
+          "suggestion": "Գիտելիքների բազան ներկայումս անջատված է։ Ձեր ԱԲ գործակալների համար սեմանտիկ որոնումը և փաստաթղթերի մշակումը ակտիվացնելու համար խնդրում ենք կարգավորել էմբեդինգների մատակարարը աշխատանքային տարածքի կարգավորումներում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses the plural 'vostri' and 'si prega di' while the interface and the sibling string address the user as 'tu'.",
+          "suggestion": "La base di conoscenza è attualmente disabilitata. Per attivare la ricerca semantica e l'elaborazione dei documenti per i tuoi agenti IA, configura il provider di embedding nelle impostazioni dello spazio di lavoro.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,13 +184,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disabled is 'atspējota', and embeddings are 'iegulumi' in the sibling strings.",
+          "suggestion": "Zināšanu bāze pašlaik ir atspējota. Lai aktivizētu semantisko meklēšanu un dokumentu apstrādi jūsu MI aģentiem, lūdzu, konfigurējiet iegulumu nodrošinātāju darbvietas iestatījumos.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The other strings say 'embeddingprovider', not 'embeddingsprovider', and the imperative does not connect with the 'Om ... te' clause.",
+          "suggestion": "De kennisbank is momenteel uitgeschakeld. Configureer de embeddingprovider in de instellingen van de werkruimte om semantisch zoeken en documentverwerking voor uw AI-agenten te activeren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -148,13 +238,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Embeddings (vectors) are translated as 'встраивание'; workspace settings are 'настройки', not 'параметры'.",
+          "suggestion": "База знаний в данный момент отключена. Для активации семантического поиска и обработки документов для ваших ИИ-агентов, пожалуйста, настройте провайдера эмбеддингов в настройках рабочего пространства.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Semantic search is translated as 'meaningful search'; knowledge base, settings, embeddings and 'activate' also differ from the settled forms.",
+          "suggestion": "දැනුම් පදනම දැනට අක්‍රිය කර ඇත. ඔබගේ AI නියෝජිතයන් සඳහා අර්ථානුසාරී සෙවුම සහ ලේඛන සැකසීම සක්‍රිය කිරීමට, කරුණාකර වැඩ අවකාශයේ සැකසුම් තුළ කාවැද්දීම් සපයන්නා වින්‍යාස කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +274,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'zbirka znanja' in the interface, here 'baza znanja'.",
+          "suggestion": "Zbirka znanja je trenutno onemogočena. Za aktivacijo semantičnega iskanja in obdelave dokumentov za vaše AI agente v nastavitvah delovnega prostora konfigurirajte ponudnika vgrajenih vektorjev.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is \"baza e njohurive\" elsewhere, and disabled is \"çaktivizuar\", not \"e fikur\".",
+          "suggestion": "Baza e njohurive është e çaktivizuar për momentin. Për të aktivizuar kërkimin semantik dhe përpunimin e dokumenteve për agjentët tuaj IA, ju lutemi konfiguroni ofruesin e embeddings në cilësimet e hapësirës së punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,7 +310,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+          "suggestion": "Baza znanja je trenutno onemogućena. Da biste aktivirali semantičku pretragu i obradu dokumenata za vaše AI agente, molimo vas da konfigurišete provajdera ugrađivanja u podešavanjima radnog prostora.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +331,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+          "suggestion": "База знань наразі вимкнена. Щоб активувати семантичний пошук та обробку документів для ваших агентів AI, будь ласка, налаштуйте постачальника вбудовування в налаштуваннях робочого простору.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

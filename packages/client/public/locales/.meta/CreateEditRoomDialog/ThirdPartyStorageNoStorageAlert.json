@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Before, you need to connect' is not English; 'First' is meant.",
+          "suggestion": "First, you need to connect the corresponding service in the “Integration” section. Otherwise, the connection will not be possible.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There are spaces before the Arabic commas.",
+          "suggestion": "أولاً، عليك توصيل الخدمة المقابلة في قسم \"التكامل\". وإلا فلن يكون الاتصال ممكنًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Əvvəllər\" means \"in former times\" instead of \"first\", and connecting a service is \"qoşmaq\", not \"birləşdirmək\".",
+          "suggestion": "Əvvəlcə \"İnteqrasiya\" bölməsində müvafiq xidməti qoşmalısınız. Əks halda bağlantı mümkün olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,31 +85,76 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A bare 'Πριν,' at the start is a calque of the wrong English; 'first' is meant.",
+          "suggestion": "Πρώτα πρέπει να συνδέσετε την αντίστοιχη υπηρεσία στην ενότητα «Ενσωμάτωση». Διαφορετικά, η σύνδεση δεν θα είναι δυνατή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Sobre todo' means 'above all'; the source means that the service must be connected first.",
+          "suggestion": "Primero, debe conectar el servicio correspondiente en la sección \"Integración\". En caso contrario, la conexión no será posible.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Sends the user to a section 'Liittäminen' that is called 'Integraatio', and 'yhdistää palveluun' and the commas are wrong.",
+          "suggestion": "Ensin sinun on yhdistettävä vastaava palvelu \"Integraatio\"-osiossa. Muuten yhdistäminen ei ole mahdollista.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Auparavant' means formerly; the sentence must say that the service has to be connected first.",
+          "suggestion": "Vous devez d'abord connecter le service correspondant dans la section \"Intégration\". Dans le cas contraire, la connexion ne sera pas possible.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The section is quoted as 'Ամբողջացում' (completion), but it is called 'Ինտեգրացիա' in the settings, so the user cannot find it.",
+          "suggestion": "Նախ, դուք պետք է միացնեք համապատասխան ծառայությունը «Ինտեգրացիա» բաժնում: Հակառակ դեպքում կապը հնարավոր չի լինի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,31 +172,76 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The alert opens with '그 전에' (before that), which refers to nothing; 'first' is meant.",
+          "suggestion": "먼저 \"통합\" 섹션에서 해당 서비스를 연결해야 합니다. 그렇지 않으면 연결이 불가능합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The second sentence (otherwise the connection will not be possible) is missing, and \"first\" is translated as \"formerly\".",
+          "suggestion": "ກ່ອນອື່ນ, ທ່ານຕ້ອງເຊື່ອມຕໍ່ບໍລິການທີ່ກ່ຽວຂ້ອງໃນພາກສ່ວນ \"ການເຊື່ອມໂຍງ\". ຖ້າບໍ່ດັ່ງນັ້ນ, ຈະບໍ່ສາມາດເຊື່ອມຕໍ່ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "The English section name is added in brackets although the section is translated in the interface.",
+          "suggestion": "Vispirms attiecīgais pakalpojums ir jāpievieno sadaļā “Integrācija”. Pretējā gadījumā savienojums nebūs iespējams.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Daarvoor' reads as 'for that purpose', while the source says it must be done first.",
+          "suggestion": "U moet eerst de betreffende dienst aansluiten in de sectie \"Integratie\". Anders is de verbinding niet mogelijk.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'Integracja' in the settings menu, not 'Integracje'.",
+          "suggestion": "Najpierw należy podłączyć odpowiednią usługę w sekcji „Integracja”. W przeciwnym razie połączenie nie będzie możliwe.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,19 +259,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It tells the user to sign in with 'this storage account' instead of connecting the corresponding service; cedilla letters are also used.",
+          "suggestion": "Mai întâi, trebuie să conectați serviciul corespunzător în secțiunea „Integrare”. În caz contrar, conexiunea nu va fi posibilă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Service' is 'сервис' in the interface and in the sibling alert, not 'услуга'.",
+          "suggestion": "Предварительно необходимо подключить соответствующий сервис в разделе «Интеграция». В противном случае подключение будет невозможно.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The dative makes it 'the service relevant to the Integration section' instead of the service in that section.",
+          "suggestion": "පළමුව, ඔබ \"ඒකාබද්ධ කිරීම\" කොටසේ අදාළ සේවාව සම්බන්ධ කළ යුතුය. නොඑසේ නම්, සම්බන්ධ වීමට නොහැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +316,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Преthодно' contains Latin letters 'th', and service is 'услуга' in the sibling string.",
+          "suggestion": "Претходно је потребно да повежете одговарајућу услугу у одељку „Интеграција“. У супротном, повезивање неће бити могуће.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -190,7 +343,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The service has to be connected, not switched on, and \"Перед цим\" refers to nothing.",
+          "suggestion": "Спочатку необхідно підключити відповідну службу в розділі «Інтеграція». В іншому випадку з’єднання буде неможливим.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -203,6 +365,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Opens with \"Përpara\" (before, in front) for \"First\", and says that the user connects themselves to the service instead of connecting it.",
+          "suggestion": "Së pari, duhet të lidhni shërbimin përkatës në seksionin “Integrimi”. Ndryshe, lidhja nuk do të jetë e mundur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

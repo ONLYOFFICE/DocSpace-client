@@ -22,7 +22,331 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Update template across available room templates\" lacks an article and is garbled; one selected template is updated.",
+          "suggestion": "Update the selected room template and show the proposed change before applying it. If this information is not provided, ask me for the template name, intended use case, and changes to apply.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Copies the garbled English: 'обновите шаблон среди доступных шаблонов' does not say that the selected template is updated.",
+          "suggestion": "Обновите выбранный шаблон комнаты и покажите предлагаемое изменение до его применения. Если эта информация не указана, спросите меня о названии шаблона, предполагаемом сценарии использования и изменениях, которые нужно внести.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Actualice la plantilla entre las plantillas de sala disponibles' makes no sense in Spanish; the selected template is updated.",
+          "suggestion": "Actualice la plantilla de sala seleccionada y muestre el cambio propuesto antes de aplicarlo. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Mettez à jour le modèle parmi les modèles de salle disponibles\" is a garbled calque; the selected template is meant.",
+          "suggestion": "Mettez à jour le modèle de salle sélectionné et montrez la modification proposée avant de l'appliquer. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Aktualisieren Sie die Vorlage unter den verfügbaren Raumvorlagen' is a calque of the garbled English; the selected template is updated.",
+          "suggestion": "Aktualisieren Sie die ausgewählte Raumvorlage und zeigen Sie die vorgeschlagene Änderung, bevor Sie sie anwenden. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Aggiorna il modello tra i modelli di stanza disponibili' copies the garbled English; one selected template is updated.",
+          "suggestion": "Aggiorna il modello di stanza selezionato e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Atualize o modelo entre os modelos de sala disponíveis' copies the garbled English; the selected room template is meant.",
+          "suggestion": "Atualize o modelo de sala selecionado e mostre a alteração proposta antes de aplicá-la. Se essa informação não for fornecida, pergunte-me o nome do modelo, o caso de uso pretendido e as alterações a aplicar.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The sentence copies the garbled English and does not say that the selected template is updated.",
+          "suggestion": "更新所选房间模板，并在应用前展示建议的更改。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Actualizați șablonul printre șabloanele disponibile' copies the garbled English and makes no sense in Romanian.",
+          "suggestion": "Actualizați șablonul de sală selectat și arătați modificarea propusă înainte de a o aplica. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as updating the available templates in general, while one template among them is meant",
+          "suggestion": "利用可能なルームテンプレートの中から対象のテンプレートを更新し、適用する前に提案する変更内容を示してください。この情報が指定されていない場合は、テンプレート名、想定する利用シーン、適用する変更を私に尋ねてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'update the template among the available room templates' instead of updating the selected room template; sentences also end with a Latin dot.",
+          "suggestion": "Թարմացրեք սենյակի ընտրված կաղապարը և ցույց տվեք առաջարկվող փոփոխությունը մինչև կիրառելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ կաղապարի անվան, նախատեսվող օգտագործման դեպքի և կիրառվող փոփոխությունների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Update the template among available room templates' is garbled; one selected template is updated.",
+          "suggestion": "Ажурирај изабрани шаблон собе и прикажи предложену промену пре него што је примениш. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Оновіть шаблон серед доступних шаблонів\" is garbled; the selected room template is updated.",
+          "suggestion": "Оновіть вибраний шаблон кімнати та покажіть запропоновану зміну до її застосування. Якщо ця інформація не вказана, запитайте мене про назву шаблону, передбачений сценарій використання та зміни, які потрібно внести.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Copies the garbled English: 'update a template among the available templates' instead of updating the selected one.",
+          "suggestion": "Zaktualizuj wybrany szablon pokoju i pokaż proponowaną zmianę przed jej zastosowaniem. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Atualize o modelo entre os modelos disponíveis\" copies the garbled English and makes no sense; the selected room template is updated.",
+          "suggestion": "Atualize o modelo de sala selecionado e mostre a alteração proposta antes de a aplicar. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Werk het sjabloon bij tussen de beschikbare kamersjablonen' makes no sense in Dutch; the selected room template is updated.",
+          "suggestion": "Werk het geselecteerde kamersjabloon bij en laat de voorgestelde wijziging zien voordat je die doorvoert. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'حدِّث القالب بين قوالب الغرف المتاحة' (update the template among the available templates) makes no sense; the selected room template is updated. / 'حدِّث القالب بين قوالب الغرف المتاحة' (update the template among the available templates) makes no sense; the selected room template is updated.",
+          "suggestion": "حدِّث قالب الغرفة المحدد واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Update a template among the existing room templates' copies the garbled English; one selected template is updated.",
+          "suggestion": "Hãy cập nhật mẫu phòng đã chọn và trình bày thay đổi đề xuất trước khi áp dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Обновете шаблона сред наличните шаблони' is as garbled as the English; one selected room template is updated.",
+          "suggestion": "Обновете избрания шаблон на стая и покажете предложената промяна, преди да я приложите. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Update the template inside the available room templates' is a garbled calque that does not say which template; also 'ρωτήστε με το όνομα' reads as 'ask using the name'.",
+          "suggestion": "Ενημερώστε το επιλεγμένο πρότυπο δωματίου και δείξτε την προτεινόμενη αλλαγή πριν την εφαρμόσετε. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το όνομα του προτύπου, την προβλεπόμενη περίπτωση χρήσης και τις αλλαγές που πρέπει να εφαρμοστούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Përditësoni modelin midis modeleve të disponueshme të dhomave dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model, and 'the template from among the available templates' copies the garbled English.",
+          "suggestion": "තෝරාගත් කාමර සැකිල්ල යාවත්කාලීන කර, යෙදීමට පෙර යෝජිත වෙනස පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

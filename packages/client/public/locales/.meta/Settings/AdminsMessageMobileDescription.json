@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Full admin is rendered as 'workspace administrator', a different role that the glossary forbids, and مسئول is a spelling not used elsewhere.",
+          "suggestion": "إعدادات رسالة المسؤول هي طريقة للتواصل مع المسؤول العام.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' must be 'Super-Administrator', not 'Administrator des Arbeitsbereichs'.",
+          "suggestion": "Über die Einstellungen für Administratormeldungen können Sie den Super-Administrator kontaktieren.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,19 +88,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "minor",
+          "description": "Adds that it is an 'easy' way, and capitalises 'Viestiasetukset' mid-sentence.",
+          "suggestion": "Järjestelmänvalvojan viestin asetukset on tapa ottaa yhteyttä pääjärjestelmänvalvojaan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The setting lets people write to the administrator, but its name says the message comes from the administrator.",
+          "suggestion": "Les paramètres du message à l'administrateur permettent de contacter le super-administrateur.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Full admin' must be 'գերադմինիստրատոր', not 'workspace administrator'.",
+          "suggestion": "Ադմինիստրատորի հաղորդագրությունների կարգավորումները գերադմինիստրատորի հետ կապ հաստատելու միջոց է:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +151,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Full admin\" is called \"workspace keeper\"; the settled term is ຜູ້ດູແລລະບົບສູງສຸດ",
+          "suggestion": "ການຕັ້ງຄ່າຂໍ້ຄວາມຂອງຜູ້ດູແລລະບົບແມ່ນວິທີຕິດຕໍ່ກັບຜູ້ດູແລລະບົບສູງສຸດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +172,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Beheerder Bericht Instellingen' is a word-by-word copy of English, and settings are not 'a way to contact'.",
+          "suggestion": "Met de instellingen voor het beheerdersbericht kunnen mensen contact opnemen met de superbeheerder.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It is a message to the administrator, not from the administrator.",
+          "suggestion": "Ustawienia wiadomości do administratora to sposób na skontaktowanie się z superadministratorem.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -178,13 +250,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural subject 'Подешавања' takes 'су', not 'је'.",
+          "suggestion": "Подешавања поруке администратора су начин да контактирате суперадминистратора.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'Podešavanja' needs the verb 'su', not 'je'.",
+          "suggestion": "Podešavanja poruke administratora su način da kontaktirate superadministratora.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +298,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The setting is named '管理员消息', not '管理员留言设置'.",
+          "suggestion": "您可通过“管理员消息设置”联系超级管理员。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -64,7 +64,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Backup' is 'Backup' in the interface, not 'Sicherung'.",
+          "suggestion": "Backups enthalten nicht die Verschlüsselungsschlüssel verschlüsselter Räume. Ein aus einem Backup wiederhergestellter Arbeitsbereich kann die Dateien in seinen verschlüsselten Räumen nicht öffnen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -142,7 +151,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"backup\" instead of \"cópia de segurança\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Os backups não incluem as chaves de encriptação das salas encriptadas. Um espaço de trabalho restaurado a partir de um backup não consegue abrir os ficheiros das suas salas encriptadas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +184,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Restoring from a backup is not named with the settled term.",
+          "suggestion": "උපස්ථවල සංකේතිත කාමරවල සංකේතාංකන යතුරු ඇතුළත් නොවේ. උපස්ථයකින් පුනර්ස්ථාපනය කළ වැඩ අවකාශයට එහි සංකේතිත කාමරවල ගොනු විවෘත කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -214,13 +241,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Bản sao lưu không bao gồm khoá mã hoá của các phòng mã hoá. Không gian làm việc được khôi phục từ bản sao lưu không thể mở tệp trong các phòng mã hoá của nó.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The workspace is 工作区 and restore is 恢复 by the settled terms, here 工作空间 and 还原. / Workspace is '工作区' and restore is '恢复' everywhere else, not '工作空间' and '还原'.",
+          "suggestion": "备份不包含加密房间的加密密钥。从备份恢复的工作区无法打开其加密房间中的文件。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

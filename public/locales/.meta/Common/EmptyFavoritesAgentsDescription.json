@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI agent chats are دردشات in the interface, not محادثات, and the user is addressed in the plural.",
+          "suggestion": "ميّز الملفات التي تم إنشاؤها في دردشات وكلاء الذكاء الاصطناعي بنجمة لإبقائها في متناول يدك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,13 +55,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Задайте звездички на\" is an unnatural calque of \"star\".",
+          "suggestion": "Отбележете със звезда файловете, създадени в чатовете с ИИ агенти, за да са ви винаги под ръка.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Označte' only means select; that files are marked with a star is lost.",
+          "suggestion": "Označte hvězdičkou soubory vytvořené v chatech s AI agenty, abyste je měli po ruce.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +91,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The glossary term is AI πράκτορες.",
+          "suggestion": "Προσθέστε αστέρι στα αρχεία που δημιουργήθηκαν σε συνομιλίες με AI πράκτορες για να τα έχετε πάντα κοντά σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -88,7 +124,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled term ԱԲ գործակալ is written without a hyphen.",
+          "suggestion": "Նշեք ԱԲ գործակալների զրույցներում ստեղծված ֆայլերը, որպեսզի դրանք միշտ ձեռքի տակ լինեն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -166,7 +211,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Označte' alone means 'select'; the star that adds to favorites is lost.",
+          "suggestion": "Označte hviezdičkou súbory vytvorené v chatoch s AI agentmi, aby ste ich mali vždy po ruke.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,19 +232,46 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Yllëzo\" is an informal invented verb; the action is marking with a star.",
+          "suggestion": "Shënoni me yll skedarët e krijuar në bisedat me agjentë IA për t’i mbajtur gjithmonë pranë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address in a formal interface; file is 'датотека' and chat is 'ћаскање'.",
+          "suggestion": "Означите звездицом датотеке направљене у ћаскањима са АИ агентима да вам буду при руци.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while the interface is formal; file and chat are 'datoteka' and 'ćaskanje'. / File is datoteka, not fajl; chat is ćaskanje in most strings.",
+          "suggestion": "Označite zvezdicom datoteke napravljene u ćaskanjima sa AI agentima da vam budu pri ruci.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

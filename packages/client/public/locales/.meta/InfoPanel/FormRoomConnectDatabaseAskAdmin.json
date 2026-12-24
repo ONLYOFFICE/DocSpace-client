@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'insights' became الأفكار ('ideas'); the sibling cards say الرؤى.",
+          "suggestion": "اطلب من <1>المسؤول العام</1> توصيل قاعدة بيانات في قسم التكاملات لتحليل بيانات النماذج باستخدام «Ask AI» وإنشاء المخططات واكتشاف الرؤى.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"administratorndan\" is misspelled, and \"form\" is \"forma\" elsewhere.",
+          "suggestion": "Forma məlumatlarını \"AI-dən soruşun\" funksiyası ilə təhlil etmək, qrafiklər yaratmaq və dəyərli nəticələr əldə etmək üçün <1>super administratordan</1> İnteqrasiyalar bölməsində verilənlər bazasını qoşmasını xahiş edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -76,13 +94,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'À le' must contract to 'au'.",
+          "suggestion": "Demandez au <1>super-administrateur</1> de connecter une base de données dans « Intégrations » afin d'analyser les données des formulaires avec « Ask AI », de créer des graphiques et de découvrir des informations.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Form' is 'ձև' in the interface, here it is 'ձևաթուղթ'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Խնդրեք <1>գերադմինիստրատորին</1> միացնել տվյալների բազա «Ինտեգրացիա» բաժնում, որպեսզի կարողանաք վերլուծել ձևերի տվյալները «Ask AI»-ի միջոցով, ստեղծել գծապատկերներ և բացահայտել օգտակար տեղեկություններ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +130,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The section name 「統合」 is not quoted, so 「に統合でデータベースを」 is hard to parse",
+          "suggestion": "「Ask AI」でフォームデータを分析し、グラフを作成してインサイトを得るには、<1>スーパー管理者</1>に「統合」でデータベースを接続するよう依頼してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +157,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Lūdziet' takes the accusative 'superadministratoru', and connecting a database is 'pievienot' in the sibling string.",
+          "suggestion": "Lūdziet <1>superadministratoru</1> pievienot datubāzi sadaļā Integrācijas, lai analizētu veidlapu datus ar \"Jautāt MI\", izveidotu diagrammas un atklātu ieskatus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +178,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is called 'Integracja', not 'Integracje', and the Ask AI button is left in English.",
+          "suggestion": "Poproś <1>superadministratora</1> o podłączenie bazy danych w sekcji Integracja, aby analizować dane formularzy za pomocą \"Zapytaj AI\", tworzyć wykresy i odkrywać wnioski.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Insights' became 'sharp intelligence', and Integrations is rendered with the mathematical term අනුකලන instead of the section name.",
+          "suggestion": "\"Ask AI\" සමඟ පෝරම දත්ත විශ්ලේෂණය කිරීමට, ප්‍රස්තාර නිර්මාණය කිරීමට සහ අවබෝධය සොයා ගැනීමට, «ඒකාබද්ධ කිරීම» හි දත්ත සමුදායක් සම්බන්ධ කරන ලෙස <1>සුපිරි පරිපාලකගෙන්</1> ඉල්ලා සිටින්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +244,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings section is named \"Integrimi\" in the interface.",
+          "suggestion": "Kërkojini <1>superadministratorit</1> të lidhë një bazë të dhënash te \"Integrimi\", për të analizuar të dhënat e formularëve me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -190,13 +271,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'yöneticinden' means 'from your (informal) admin', clashing with the formal 'isteyin'. / 'yöneticinden' means 'from your (informal) admin', clashing with the formal 'isteyin'.",
+          "suggestion": "Form verilerini \"Ask AI\" ile analiz etmek, grafikler oluşturmak ve içgörüler elde etmek için <1>süper yöneticiden</1> Entegrasyonlar bölümünde bir veritabanı bağlamasını isteyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling string quotes the section name and says 'корисну інформацію' instead of the jargon 'інсайти'.",
+          "suggestion": "Попросіть <1>суперадміністратора</1> підключити базу даних у розділі «Інтеграції», щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

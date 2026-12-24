@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"əvvəlki\" means previous, not saved, and \"Sizə ... hesablanacaq\" can read as crediting the user; the payment method is also called \"ödəniş üsulu\" elsewhere.",
+          "suggestion": "Saxlanmış ödəniş üsulunuzdan <1>{{price}}</1> məbləği tutulacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'belasten' does not take the amount as its subject; the construction is ungrammatical.",
+          "suggestion": "Ihre gespeicherte Zahlungsmethode wird mit einem Betrag von <1>{{price}}</1> belastet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -106,31 +124,76 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Saved\" is translated as \"noted down\" by hand; the interface word is ບັນທຶກ.",
+          "suggestion": "ຈະມີການຫັກຈ່າຍເປັນເງິນ <1>{{price}}</1> ຈາກວິທີການຊຳລະເງິນທີ່ທ່ານບັນທຶກໄວ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the amount is removed 'for the saved payment method' instead of charged to it.",
+          "suggestion": "No jūsu saglabātā maksājuma veida tiks iekasēta summa <1>{{price}}</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Een bedrag wordt belast op' is not Dutch; an amount is charged via or debited from a payment method.",
+          "suggestion": "Een bedrag van <1>{{price}}</1> wordt in rekening gebracht via uw opgeslagen betaalmethode.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken sentence: 'Opłat zostanie dokonana' has wrong case and 'z użycia' is wrong.",
+          "suggestion": "Zapisana metoda płatności zostanie obciążona kwotą <1>{{price}}</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'método de pagamento cadastrado' is Brazilian; 'cadastrado' is not used in this sense in European Portuguese.",
+          "suggestion": "Será cobrado um valor de <1>{{price}}</1> no seu método de pagamento guardado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +205,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The amount is charged to the saved payment method, not invoiced 'according to' a method.",
+          "suggestion": "Suma de <1>{{price}}</1> va fi debitată prin metoda dvs. de plată salvată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Saved payment method' became 'secure payment method', and the money is charged 'to' it with the wrong case.",
+          "suggestion": "<1>{{price}}</1> ක මුදලක් ඔබේ සුරැකි ගෙවුම් ක්‍රමයෙන් අය කරනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +271,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says the amount will be loaded onto the payment method, the opposite of being charged from it.",
+          "suggestion": "Kayıtlı ödeme yönteminizden <1>{{price}}</1> tutarı tahsil edilecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

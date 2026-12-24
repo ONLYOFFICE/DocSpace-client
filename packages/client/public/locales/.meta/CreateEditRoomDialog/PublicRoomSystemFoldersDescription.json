@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The folder names do not match the names 'قيد التنفيذ' and 'مكتمل', and 'المجلد المكتمل' reads as 'the completed folder'.",
+          "suggestion": "تقوم مجلدات النظام بتخزين نسخ النماذج في مراحل مختلفة من الاكتمال. يتم تخزين النماذج التي يتم ملؤها في مجلد \"قيد التنفيذ\"، ويتم تخزين النماذج المكتملة في مجلد \"مكتمل\".",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The folders are shown as 'Probíhá' and 'Dokončeno', here 'Rozpracované' and 'Kompletní'.",
+          "suggestion": "V systémových složkách se ukládají kopie formulářů v různých fázích dokončení. Formuláře, které se vyplňují, jsou uloženy ve složce Probíhá a dokončené formuláře jsou uloženy ve složce Dokončeno.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The In progress folder is 'En progreso' here while the interface label is 'En curso'.",
+          "suggestion": "Las carpetas del sistema almacenan copias de formularios en diferentes etapas de finalización. Los formularios que se están rellenando se almacenan en la carpeta En curso y los formularios completados se almacenan en la carpeta Completado.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,19 +109,46 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'folder' is the settled 'թղթապանակ' and 'form' is 'ձև'; the Complete folder is shown to users as «Ամբողջական» (its name comes from the server).",
+          "suggestion": "Համակարգի թղթապանակները պահում են ձևերի պատճենները լրացման տարբեր փուլերում: Լրացվող ձևերը պահվում են «Ընթացքի մեջ» թղթապանակում, իսկ լրացված ձևերը պահվում են «Ամբողջական» թղթապանակում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The system folder is named 'Completo' in the Italian portal (server resource ReadyFormFolder), not 'Compilati'.",
+          "suggestion": "Le cartelle di sistema archiviano copie dei moduli in diverse fasi di compilazione. I moduli in fase di compilazione vengono archiviati nella cartella In corso, mentre i moduli compilati vengono archiviati nella cartella Completo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The folders are named 「進行中」 and 「完了」, not 「入力中」 and 「記入済み」",
+          "suggestion": "システムフォルダには、さまざまな完成段階にあるフォームのコピーが保存されます。入力中のフォームは「進行中」フォルダに、完成したフォームは「完了」フォルダに保存されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,13 +160,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The In progress and Complete folders are described in words that differ from their names in the interface, so the user cannot find them.",
+          "suggestion": "ໂຟນເດີລະບົບເກັບຮັກສາສຳເນົາແບບຟອມໃນຂັ້ນຕອນຕ່າງໆຂອງການຕື່ມ. ແບບຟອມທີ່ກຳລັງຖືກຕື່ມຈະຖືກເກັບໄວ້ໃນໂຟນເດີ \"ກຳລັງດຳເນີນຢູ່\" ແລະ ແບບຟອມທີ່ຕື່ມສຳເລັດແລ້ວຈະຖືກເກັບໄວ້ໃນໂຟນເດີ \"ສຳເລັດ\".",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Forms that are being filled are called completed, so both folders are described in the same way.",
+          "suggestion": "Sistēmas mapes glabā veidlapu kopijas dažādos aizpildīšanas posmos. Veidlapas, kuras vēl tiek aizpildītas, tiek glabātas mapē Procesā, bet aizpildītās veidlapas — mapē Aizpildīts.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +196,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Foldery systemowe przechowują kopie formularzy na różnych etapach ukończenia. Wypełniane formularze są przechowywane w folderze W toku, a wypełnione w folderze Gotowe.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The Brazilian gerund 'estão sendo preenchidos' and 'estágios'; European Portuguese says 'estão a ser preenchidos' and 'fases'.",
+          "suggestion": "As pastas do sistema armazenam cópias de formulários em diferentes fases de preenchimento. Os formulários que estão a ser preenchidos são armazenados na pasta Em andamento e os formulários preenchidos são armazenados na pasta Concluído.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,19 +232,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo in the folder name: 'competate'.",
+          "suggestion": "Copiile formularelor la diferite etape de completare sunt stocate în foldere de sistem. Formularele în curs de completare sunt stocate în folderul În curs de completare, iar cele completate sunt stocate în folderul Formulare completate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The system folders are named 'В процессе' and 'Завершено' in the interface, not 'Незавершенные' and 'Завершенные'.",
+          "suggestion": "В системных папках хранятся копии форм на разных стадиях заполнения. Заполняемые формы хранятся в папке «В процессе», а заполненные формы — в папке «Завершено».",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses other words than the settled terms for folder and form.",
+          "suggestion": "සම්පූර්ණ කිරීමේ විවිධ අදියරවල පෝරම පිටපත් පද්ධති ෆෝල්ඩරවල ගබඩා වේ. පුරවමින් පවතින පෝරම «ප්‍රගතියේ පවතී» ෆෝල්ඩරයේ ගබඩා වන අතර සම්පූර්ණ කරන ලද පෝරම «සම්පූර්ණයි» ෆෝල්ඩරයේ ගබඩා වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +289,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The folder is called 'Завршено', not 'Завршен', and its name must follow 'фолдеру' as in the first half.",
+          "suggestion": "Системски фолдери чувају копије образаца у различитим фазама попуњавања. Обрасци који се попуњавају чувају се у фолдеру У току, а попуњени обрасци се чувају у фолдеру Завршено.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The folder labels are Završeno and U toku.",
+          "suggestion": "Sistemski folderi čuvaju kopije obrazaca u različitim fazama završetka. Obrasci koji se popunjavaju se čuvaju u folderu „U toku“, a popunjeni obrasci se čuvaju u folderu „Završeno“.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +337,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The In progress folder is called '进行中' in the interface, not '处理中'.",
+          "suggestion": "不同完成阶段的表单副本存储在“系统”文件夹中。正在填写的表单存储在“进行中”文件夹中，填写完成的表单存储在“完成”文件夹中。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses \"folderet/folderin\" instead of \"dosjet/dosjen\", and the Complete folder is \"Përfunduar\", not \"I kompletuar\".",
+          "suggestion": "Dosjet e sistemit ruajnë kopje të formularëve në faza të ndryshme të plotësimit. Formularët që po plotësohen ruhen në dosjen \"Në proces\", ndërsa formularët e përfunduar ruhen në dosjen \"Përfunduar\".",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

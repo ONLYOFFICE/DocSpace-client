@@ -24,6 +24,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled spelling for tag is 'тег'; also 'спросите меня поисковый запрос' has wrong government.",
+          "suggestion": "Найдите архивные комнаты, соответствующие названию, тегу, владельцу, типу или назначению. Если эта информация не указана, спросите меня о поисковом запросе и полезных фильтрах, таких как владелец, дата, тип или статус.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tags are called 'tag' in the interface, not 'etichetta'.",
+          "suggestion": "Trova le stanze archiviate che corrispondono a un nome, un tag, un proprietario, un tipo o uno scopo. Se queste informazioni non sono disponibili, chiedimi il termine di ricerca ed eventuali filtri utili come proprietario, data, tipo o stato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք արխիվացված սենյակները, որոնք համապատասխանում են անվան, պիտակի, սեփականատիրոջ, տեսակի կամ նպատակի։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ որոնման բառը և օգտակար զտիչները, ինչպիսիք են սեփականատերը, ամսաթիվը, տեսակը կամ կարգավիճակը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Запитайте мене пошуковий запит\" has two accusative objects and a tautology; \"запитати\" a person needs \"про\", as in the other prompts.",
+          "suggestion": "Знайдіть архівні кімнати, що відповідають назві, тегу, власнику, типу або призначенню. Якщо ця інформація не вказана, запитайте мене про пошуковий запит і корисні фільтри, як-от власник, дата, тип або статус.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τον...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε αρχειοθετημένα δωμάτια που ταιριάζουν σε όνομα, ετικέτα, κάτοχο, τύπο ή σκοπό. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τον όρο αναζήτησης και χρήσιμα φίλτρα, όπως κάτοχο, ημερομηνία, τύπο ή κατάσταση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni dhomat e arkivuara që përputhen me një emër, etiketë, pronar, tip ose qëllim. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Archived' uses another word than the settled term.",
+          "suggestion": "නමකට, ටැගයකට, හිමිකරුට, වර්ගයට හෝ අරමුණකට ගැලපෙන සංරක්ෂිත කාමර සොයන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සෙවුම් පදය සහ හිමිකරු, දිනය, වර්ගය හෝ තත්ත්වය වැනි ප්‍රයෝජනවත් පෙරහන් මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Archive\" is \"to force to keep\" or \"heap\"; the settled verb is ຈັດເກັບ",
+          "suggestion": "ໃຫ້ຊອກຫາຫ້ອງທີ່ຖືກຈັດເກັບທີ່ກົງກັບຊື່, ປ້າຍກຳກັບ, ເຈົ້າຂອງ, ປະເພດ ຫຼື ຈຸດປະສົງ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບຄຳຄົ້ນຫາ ແລະ ຕົວກອງທີ່ເປັນປະໂຫຍດເຊັ່ນ ເຈົ້າຂອງ, ວັນທີ, ປະເພດ ຫຼື ສະຖານະ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,7 +22,136 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Amount\" is used with a countable noun; it must be \"number of admins\".",
+          "suggestion": "Today, you're only paying for the selected number of admins for the remaining days until your billing date. Moving forward, the full amount will be charged once per billing cycle on your regular billing date.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'la quantità selezionata di amministratori' is a calque; people are counted with 'numero'.",
+          "suggestion": "Oggi paghi solo per il numero di amministratori selezionato per i giorni rimanenti fino alla tua data di fatturazione. In seguito, l'importo completo verrà addebitato una volta per ciclo di fatturazione nella tua normale data di fatturazione.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'У наставку' means 'below' or 'in the following text'; 'moving forward' is 'убудуће'.",
+          "suggestion": "Данас плаћате само за одабрани број администратора за преостале дане до вашег датума наплате. Убудуће ће се пун износ наплаћивати једном по обрачунском циклусу на ваш редовни датум наплате.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing cycle is \"розрахунковий цикл\" in other strings; several names are used for it.",
+          "suggestion": "Сьогодні ви сплачуєте лише за вибрану кількість адміністраторів на решту днів до дати оплати. Надалі повна сума стягуватиметься один раз за розрахунковий цикл у вашу звичайну дату оплати.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'W Twojej regularnej dacie rozliczenia' is an ungrammatical calque of 'on your regular billing date'.",
+          "suggestion": "Dzisiaj płacisz tylko za wybraną liczbę administratorów za dni pozostałe do daty rozliczenia. Później pełna kwota będzie pobierana raz na cykl rozliczeniowy, w zwykłym dniu rozliczenia.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The billing cycle and date are \"ödəniş dövrü\" and \"ödəniş tarixi\" in the sibling strings, here \"fakturalaşdırma\" is repeated three times.",
+          "suggestion": "Bu gün siz yalnız ödəniş tarixinizə qədər qalan günlər üçün seçilmiş admin sayına görə ödəniş edirsiniz. Bundan sonra tam məbləğ hər ödəniş dövründə bir dəfə, adi ödəniş tarixinizdə tutulacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Billing date and cycle are 'norēķinu datums' and 'norēķinu cikls' in the sibling strings.",
+          "suggestion": "Šodien jūs maksājat tikai par izvēlēto administratoru skaitu par atlikušajām dienām līdz jūsu norēķinu datumam. Turpmāk pilna summa tiks iekasēta vienreiz norēķinu ciklā jūsu ierastajā norēķinu datumā.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"sasinë\" is not used for people; it must be \"numrin\".",
+          "suggestion": "Sot, po paguani vetëm për numrin e zgjedhur të administratorëve për ditët e mbetura deri në datën tuaj të faturimit. Më pas, shuma e plotë do të tarifohet një herë për çdo cikël faturimi në datën tuaj të zakonshme të faturimit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Once per billing cycle\" became \"one at a time per cycle\", and admins are called \"caretakers\". / Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ມື້ນີ້, ທ່ານຈ່າຍສະເພາະຈຳນວນຜູ້ດູແລລະບົບທີ່ເລືອກໄວ້ສຳລັບມື້ທີ່ຍັງເຫຼືອຈົນເຖິງວັນທີຮຽກເກັບເງິນຂອງທ່ານເທົ່ານັ້ນ. ຕໍ່ໄປ, ຈຳນວນເຕັມຈະຖືກຮຽກເກັບໜຶ່ງຄັ້ງຕໍ່ຮອບການຮຽກເກັບເງິນໃນວັນທີຮຽກເກັບເງິນປົກກະຕິຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

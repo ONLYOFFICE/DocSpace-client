@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'هجرة' is the emigration of people; data migration is 'ترحيل'.",
+          "suggestion": "اربط <strong>{{docsName}}</strong> و<strong>{{productName}}</strong> ببنيتك التحتية باستخدام تكاملات جاهزة للاستخدام. بدون برمجة مخصصة، وبدون ترحيل للبيانات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"code\" is left in English, and \"custom\" became \"private\".",
+          "suggestion": "ເຊື່ອມຕໍ່ <strong>{{docsName}}</strong> ແລະ <strong>{{productName}}</strong> ເຂົ້າກັບໂຄງລ່າງພື້ນຖານຂອງທ່ານດ້ວຍການເຊື່ອມໂຍງທີ່ພ້ອມໃຊ້ງານ. ບໍ່ຕ້ອງຂຽນໂຄ້ດເອງ, ບໍ່ຕ້ອງຍ້າຍຂໍ້ມູນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -202,7 +220,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'không cần di chuyển' reads as 'no need to move'; the sense is data migration.",
+          "suggestion": "Kết nối <strong>{{docsName}}</strong> và <strong>{{productName}}</strong> với hạ tầng của bạn bằng các tích hợp sẵn có. Không cần mã tùy chỉnh, không cần di chuyển dữ liệu.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

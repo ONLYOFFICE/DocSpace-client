@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is رفع; تحميلها reads as downloading, and the user is addressed in the plural.",
+          "suggestion": "أنشئ نماذج PDF أو عدّلها أو ارفعها في المساحة. ادعُ الأعضاء والضيوف لتعبئة النماذج. راجع النسخ المكتملة، وحلّل البيانات التي يتم جمعها تلقائيًا في جدول بيانات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -82,7 +91,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is translated with the word used for Download.",
+          "suggestion": "Créez, modifiez ou téléversez des formulaires PDF dans l'espace. Invitez des membres et des invités à remplir les formulaires. Consultez les copies remplies et analysez les données automatiquement collectées dans une feuille de calcul.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -124,7 +142,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Members are 'leden' in the interface, not 'deelnemers'. / Members are 'leden', as in the sibling form space description.",
+          "suggestion": "Maak, bewerk of upload PDF-formulieren in de ruimte. Nodig leden en gasten uit om formulieren in te vullen. Bekijk de ingevulde kopieën en analyseer de gegevens die automatisch in een spreadsheet worden verzameld.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -148,7 +175,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Invitați membri și invitați' repeats the same word as verb and noun and is hard to read.",
+          "suggestion": "Creați, editați sau încărcați formulare PDF în spațiu. Cereți membrilor și invitaților să completeze formularele. Verificați copiile completate și analizați datele colectate automat într-o foaie de calcul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +196,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ආරාධනා කරන්න' takes the dative: 'අමුත්තන්ට', not 'අමුත්තන්'.",
+          "suggestion": "අවකාශයේ PDF පෝරම සාදන්න, සංස්කරණය කරන්න හෝ උඩුගත කරන්න. පෝරම පිරවීම සඳහා සාමාජිකයින්ට සහ අමුත්තන්ට ආරාධනා කරන්න. සම්පූර්ණ කරන ලද පිටපත් සමාලෝචනය කර පැතුරුම්පතක ස්වයංක්‍රීයව රැස් කරන ලද දත්ත විශ්ලේෂණය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,13 +229,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal imperatives while the sibling description of the form space is formal.",
+          "suggestion": "Креирајте, уређујте или отпремите PDF обрасце у простору. Позовите чланове и госте да попуне обрасце. Прегледајте попуњене копије и анализирајте податке аутоматски прикупљене у табели.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while the parallel FormSetDescription and the interface are formal.",
+          "suggestion": "Kreirajte, uredite ili otpremite PDF obrasce u prostoru. Pozovite članove i goste da popune obrasce. Pregledajte popunjene kopije i analizirajte podatke automatski prikupljene u proračunskoj tabeli.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +265,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings, including the parallel FormSetDescription.",
+          "suggestion": "Створюйте, редагуйте або завантажуйте PDF-форми у просторі. Запрошуйте учасників і гостей для заповнення форм. Перевіряйте заповнені копії та аналізуйте дані, які автоматично збираються в таблиці.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

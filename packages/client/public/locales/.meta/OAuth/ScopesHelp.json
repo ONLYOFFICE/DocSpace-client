@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken word order (تحديد بالضبط نوع), and 'limit' reads as 'specify'.",
+          "suggestion": "تُستخدم النطاقات للحد من وصول تطبيقك إلى جميع البيانات المتعلقة بالمستخدمين، وتتيح لك تحديد نوع الوصول الذي تحتاجه بالضبط.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -100,7 +109,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'앱의 액세스하는 것을' is ungrammatical, and 'exactly' is lost.",
+          "suggestion": "범위는 모든 사용자 관련 데이터에 대한 앱의 액세스를 제한하는 데 사용되며, 필요한 액세스 유형을 정확하게 지정할 수 있도록 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The verb 'precisar' lacks its preposition 'de', and 'escopos', 'aplicativo', 'você' are Brazilian. / The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\", \"âmbito\" instead of \"escopo\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Os âmbitos são usados para limitar o acesso da sua aplicação a todos os dados relacionados com o utilizador e permitem especificar exatamente de que tipo de acesso precisa.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +169,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'Domenii de aplicare' needs the definite article.",
+          "suggestion": "Domeniile de aplicare sunt utilizate pentru a limita accesul aplicației dvs. la toate datele asociate utilizatorilor și vă permit să specificați exact tipul de acces de care aveți nevoie.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Scopes' became 'expectations' and the sentence breaks off in a non-word.",
+          "suggestion": "පරිශීලකයින්ට අදාළ සියලු දත්ත වෙත ඔබේ යෙදුමට ඇති ප්‍රවේශය සීමා කිරීමට පරාසයන් භාවිතා කෙරේ. ඔබට අවශ්‍ය ප්‍රවේශ වර්ගය හරියටම සඳහන් කිරීමට ඒවා ඉඩ සලසයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +235,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "OAuth scope is an area of permissions; \"ділянка\" is a plot of land.",
+          "suggestion": "Області дії використовуються для обмеження доступу застосунку до всіх пов'язаних із користувачем даних. Вони дозволяють вказати, який саме доступ потрібен.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -203,6 +257,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English word \"Scopes\" is left in while the header above says \"Fushat e aksesit\".",
+          "suggestion": "Fushat e aksesit përdoren për të kufizuar aksesin e aplikacionit tuaj në të gjitha të dhënat e lidhura me përdoruesit dhe ju lejojnë të specifikoni saktësisht se çfarë lloj aksesi ju nevojitet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

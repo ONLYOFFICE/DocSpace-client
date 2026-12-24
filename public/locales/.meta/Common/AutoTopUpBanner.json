@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "<1>Rechargement automatique.</1> Lorsque les crédits passent en dessous de {{min}}, votre portefeuille sera automatiquement rechargé à {{max}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is called 'Alimentare automată' on its own label.",
+          "suggestion": "<1>Alimentare automată.</1> Când creditele scad sub {{min}}, portofelul dvs. va fi alimentat automat până la {{max}}.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature name should match 'Automatisch opwaarderen'.",
+          "suggestion": "<1>Automatisch opwaarderen.</1> Wanneer de credits onder {{min}} dalen, wordt uw portemonnee automatisch aangevuld tot {{max}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is 'samodejna polnitev' elsewhere, and the tenses do not match.",
+          "suggestion": "<1>Samodejna polnitev.</1> Ko krediti padejo pod {{min}}, se vaša denarnica samodejno napolni do {{max}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

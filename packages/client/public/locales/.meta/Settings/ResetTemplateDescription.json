@@ -22,31 +22,76 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'the blank' is not a noun for a document template in English; the page calls it a template.",
+          "suggestion": "Are you sure you want to reset the current state of the template to its default state?\n You will not be able to undo this action.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The document template became 'the space', so the dialog warns that the workspace will be reset to its default state.",
+          "suggestion": "هل أنت متأكد من أنك تريد إعادة تعيين الحالة الحالية للقالب إلى حالته الافتراضية؟\n لن تتمكن من التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"boş sahə\" means an empty field; the dialog resets a document template.",
+          "suggestion": "Şablonun cari vəziyyətini standart vəziyyətinə sıfırlamaq istədiyinizə əminsiniz?\nBu əməliyyatı geri qaytarmaq mümkün olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Откатите' is Russian jargon, 'бланката' is not what the page calls a template, and 'възстановите до' is a calque.",
+          "suggestion": "Сигурни ли сте, че искате да върнете шаблона към състоянието му по подразбиране?\nНяма да можете да отмените това действие.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Tato akce nebude možné zrušit' has the nominative instead of the accusative.",
+          "suggestion": "Jste si jisti, že chcete resetovat aktuální stav šablony na její výchozí stav?\nTuto akci nebude možné vrátit zpět.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,19 +103,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'του κενού' reads as 'of the void' instead of the template, and 'αποστρέψετε αυτή τη δράση' is a wrong verb for undoing an action.",
+          "suggestion": "Είστε βέβαιοι ότι θέλετε να επαναφέρετε την τρέχουσα κατάσταση του προτύπου στην προεπιλεγμένη του κατάσταση;\nΔεν θα μπορείτε να αναιρέσετε αυτήν την ενέργεια.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The document template is called 'espacio en blanco' (blank space), so it is unclear what will be reset.",
+          "suggestion": "¿Está seguro de que desea restablecer el estado actual de la plantilla a su estado predeterminado?\nNo podrá deshacer esta acción.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Speaks of resetting a 'blank page' although a document template is reset.",
+          "suggestion": "Oletko varma, että haluat palauttaa mallin nykyisen tilan oletustilaan?\n Et voi peruuttaa tätä toimintoa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,55 +154,136 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English word «blank» is left in the text, and 'լռակային' is not a word for 'default'.",
+          "suggestion": "Վստա՞հ եք, որ ցանկանում եք կաղապարի ներկայիս վիճակը վերադարձնել լռելյայն վիճակին։\nԱյս գործողությունը հնարավոր չի լինի չեղարկել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Formal 'È sicuro' while the interface addresses the user with 'tu' ('Sei sicuro di voler...').",
+          "suggestion": "Sei sicuro di voler reimpostare lo stato corrente del modello al suo stato predefinito?\nNon sarà possibile annullare questa azione.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "「現在の空白の状態」 means the current blank state; the text is about the current state of the template.",
+          "suggestion": "テンプレートの現在の状態をデフォルトにリセットしてもよろしいですか？\nこの操作は元に戻すことはできません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'빈칸' is an empty cell or gap; the dialog resets a document template.",
+          "suggestion": "템플릿의 현재 상태를 기본 상태로 재설정하시겠습니까?\n이 작업은 되돌릴 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"The blank\" (document template) is translated as \"empty space\"",
+          "suggestion": "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຣີເຊັດສະພາບປັດຈຸບັນຂອງແມ່ແບບໃຫ້ກັບຄືນສູ່ສະພາບເລີ່ມຕົ້ນ?\nທ່ານຈະບໍ່ສາມາດຍົກເລີກການກະທຳນີ້ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'uz' needs the accusative: 'uz sākotnējo stāvokli'; undo is 'atsaukt'.",
+          "suggestion": "Vai tiešām vēlaties atiestatīt pašreizējo veidni uz tās noklusējuma stāvokli?\nŠo darbību nevarēs atsaukt.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'u ... willen' does not agree, and 'het blanco' is not a noun; the page calls it a template.",
+          "suggestion": "Weet u zeker dat u de huidige staat van het sjabloon wilt herstellen naar de standaardinstelling?\n U kunt deze actie niet ongedaan maken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Calls the template an 'empty document', although it is a document template that may be a form or a spreadsheet and need not be empty.",
+          "suggestion": "Czy na pewno chcesz przywrócić domyślny stan tego szablonu?\nNie będzie można cofnąć tej akcji.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'redefinir ... em seu estado padrão' uses a wrong preposition, and 'Tem certeza' and 'Você' are Brazilian.",
+          "suggestion": "Tem a certeza de que quer repor o estado atual do modelo para o estado predefinido?\nNão poderá anular esta ação.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +307,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says the 'blank area' is reset instead of the template.",
+          "suggestion": "ඔබට සැකිල්ලේ වත්මන් තත්ත්වය එහි පෙරනිමි තත්ත්වයට යළි සැකසීමට අවශ්‍ය බව විශ්වාසද?\n ඔබට මෙම ක්‍රියාව අහෝසි කළ නොහැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +328,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'privzerno', 'stanje praznega' has no noun for the template, and 'To dejanje ne boste mogli preklicati' is in the wrong case.",
+          "suggestion": "Ali ste prepričani, da želite ponastaviti trenutno stanje predloge na privzeto stanje?\n Tega dejanja ne boste mogli razveljaviti.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"gjendjen aktuale të boshit\" (the state of the empty) is meaningless; a document template is meant, and \"anuloni\" is cancel, not undo.",
+          "suggestion": "Jeni të sigurt se dëshironi ta rivendosni gjendjen aktuale të modelit në gjendjen e tij të paracaktuar?\nNuk do të mund ta zhbëni këtë veprim.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -184,31 +364,76 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'trenutno stanje praznog' has an adjective without a noun, so it is unclear what is reset; a template is meant.",
+          "suggestion": "Da li ste sigurni da želite da vratite šablon iz trenutnog u podrazumevano stanje?\nNećete moći da poništite ovu radnju.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Boşluk' means a gap or empty space; the text is about resetting a document template.",
+          "suggestion": "Şablonun mevcut durumunu varsayılan durumuna sıfırlamak istediğinizden emin misiniz?\nBu işlemi geri alamayacaksınız.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "A default template is reset, not a document.",
+          "suggestion": "Ви впевнені, що хочете скинути поточний стан шаблону до його початкового стану?\nВи не зможете скасувати цю дію.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'ô trống' is an empty cell; the text is about the document template.",
+          "suggestion": "Bạn có chắc chắn muốn đặt lại trạng thái hiện tại của mẫu về mặc định không?\nBạn sẽ không thể hoàn tác hành động này.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'空白区域' means an empty area; the action resets a document template.",
+          "suggestion": "您确定要将该模板的当前状态重置为默认状态吗？\n此操作将无法撤销。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

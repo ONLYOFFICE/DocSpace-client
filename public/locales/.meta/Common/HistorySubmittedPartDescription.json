@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'قدموا دورهم' (they presented their role) is meaningless; the user submitted their part of the form.",
+          "suggestion": "تم إرسال الجزء الخاص بالمستخدم. تم إرسال النموذج إلى المستلم التالي.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,25 +49,61 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A form is \"формуляр\", not \"форма\", and the plural verb does not fit an entry about a single user. / Form is 'формуляр' in the interface, not 'форма'.",
+          "suggestion": "Изпрати своята част. Формулярът е изпратен до следващия получател.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'Odevzdali' is used of one person (calque of singular 'their').",
+          "suggestion": "Odevzdal(a) svou část. Formulář byl odeslán dalšímu příjemci.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Ihren Teil' reads as 'your part', while the entry is about another user's part.",
+          "suggestion": "Eigenen Teil eingereicht. Das Formular wurde an den nächsten Empfänger gesendet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The history entry is about one user, but the verb and possessive are plural.",
+          "suggestion": "Υπέβαλε το μέρος του/της. Η φόρμα εστάλη στον επόμενο παραλήπτη.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,19 +115,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Jättivät osansa' is plural, but one person submitted their part.",
+          "suggestion": "Lähetti oman osuutensa. Lomake lähetettiin seuraavalle vastaanottajalle.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The entry is about one user, but the verb is plural without a subject, and \"leur part\" means their share.",
+          "suggestion": "A soumis sa partie. Le formulaire a été envoyé au destinataire suivant.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The plural \"they submitted\" is used for one user's action, and form is ձև. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ներկայացրել է իր մասը։ Ձևն ուղարկվել է հաջորդ ստացողին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,43 +172,106 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'submitted the submission'; the meaning 'their part of the form' is lost.",
+          "suggestion": "담당 부분을 제출했습니다. 양식이 다음 수신자에게 전송되었습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Submitted their part\" became \"made a proposal, their section\".",
+          "suggestion": "ໄດ້ສົ່ງສ່ວນຂອງຕົນແລ້ວ. ແບບຟອມຖືກສົ່ງໄປຫາຜູ້ຮັບຄົນຕໍ່ໄປ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa', and 'Iesnieca' is misspelled.",
+          "suggestion": "Iesniedza savu daļu. Veidlapa tika nosūtīta nākamajam saņēmējam.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Plural 'hun' refers to the single user named in the history entry and reads as someone else's part.",
+          "suggestion": "Eigen deel ingediend. Het formulier is naar de volgende ontvanger verzonden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Singular 'their' was taken for a plural: the entry is about one person, but the verb is 'przesłali'.",
+          "suggestion": "Przesłał(a) swoją część. Formularz został wysłany do następnego odbiorcy.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Singular 'their' was read as a plural: the entry describes one user, so the verb must be singular.",
+          "suggestion": "Enviou a sua parte. O formulário foi enviado para o próximo destinatário.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb is plural although the entry is about one user.",
+          "suggestion": "Enviou sua parte. O formulário foi enviado para o próximo destinatário.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -148,7 +283,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Представил свою часть' is a calque and assumes that the user is male.",
+          "suggestion": "Часть формы заполнена и отправлена. Форма передана следующему получателю.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -160,49 +304,121 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural 'odovzdali' copies the English singular 'they' for one user, and recipient is 'príjemca' elsewhere. / Recipient is 'príjemca' everywhere else.",
+          "suggestion": "Časť formulára bola odovzdaná. Formulár bol odoslaný ďalšiemu príjemcovi.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English singular \"they\" became a real plural, although the entry describes one user; the sibling entry uses the singular \"Odprl\".",
+          "suggestion": "Oddal svoj del. Obrazec je bil poslan naslednjemu prejemniku.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Singular \"Plotësoi\" with plural \"e tyre\"; the part was also submitted, not only filled out.",
+          "suggestion": "Dorëzoi pjesën e vet. Formulari u dërgua te marrësi tjetër.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'форма'.",
+          "suggestion": "Попунили су свој део. Образац је послат следећем примаоцу.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "English singular 'their' is copied as the plural 'Popunili su' for one user, and form is 'obrazac'. / Form is obrazac, not forma.",
+          "suggestion": "Korisnik je poslao svoj deo. Obrazac je prosleđen sledećem primaocu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Singular \"their\" was translated as the plural \"they submitted their parts\"; one user did it.",
+          "suggestion": "Kendi bölümünü gönderdi. Form bir sonraki alıcıya iletildi.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural \"Надіслали\" is used for one user, and recipient is \"одержувач\" elsewhere. / Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+          "suggestion": "Надіслано свою частину. Форму надіслано наступному одержувачу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Mẫu đơn' is an application form on paper; a form is 'biểu mẫu', and submitting is 'gửi'.",
+          "suggestion": "Đã gửi phần của họ. Biểu mẫu đã được gửi đến người nhận tiếp theo.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

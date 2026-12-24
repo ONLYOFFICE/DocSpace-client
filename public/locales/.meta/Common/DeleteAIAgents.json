@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The impersonal \"буде видалено\" needs the accusative, which for animate \"агенти\" is \"агентів\".",
+          "suggestion": "Вибраних <1>агентів ({{count}})</1> буде безповоротно видалено. Усі дані та доступ користувачів буде втрачено.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Access is \"akses\" in most strings, not \"qasje\".",
+          "suggestion": "<1>Agjentët e zgjedhur ({{count}})</1> do të fshihen përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

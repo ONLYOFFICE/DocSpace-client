@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ցույց տվեք, թե ինչպես են բաշխված այս ձևի պատասխանները՝ ընտրության յուրաքանչյուր դաշտի քանակը և ներկայացումների բաշխումը ժամանակի ընթացքում։ Նշեք ձեր օգտագործած դաշտերը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե որ դաշտերից սկսել։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A form submission is 'zgłoszenie', not 'przesłanie', and 'rozbić pola' is a calque of 'break down'.",
+          "suggestion": "Pokaż, jak rozkładają się odpowiedzi na ten formularz: liczbę dla każdego pola wyboru oraz rozkład zgłoszeń w czasie. Wymień pola, których użyłeś. Jeśli te informacje nie zostały podane, zapytaj mnie, które pola przeanalizować w pierwszej kolejności.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Submissions are \"dorëzime\"; \"dërgesat\" means parcels; also \"pyetni mua\" lacks the obligatory clitic (më pyetni). / Submissions are \"dorëzime\"; \"dërgesat\" means parcels.",
+          "suggestion": "Tregoni si shpërndahen përgjigjet e këtij formulari: numrin për secilën fushë me zgjedhje dhe si shpërndahen dorëzimet me kalimin e kohës. Përmendni fushat që keni përdorur. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha duhen zbërthyer së pari.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The word order is broken ('... \"name\" folder' with no preposition) and stray backslashes are shown.",
+          "suggestion": "يتم تخزين الملفات في وحدة تخزين {{thirdpartyTitle}} التابعة لجهة خارجية في المجلد \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The variables are swapped: the storage title is called a folder and the folder name a depot.",
+          "suggestion": "Fayllar üçüncü tərəf {{thirdpartyTitle}} yaddaşında, \"{{thirdpartyFolderName}}\" qovluğunda saxlanılır.\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +70,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Drittspeicher' is not a word used for this; the term is 'Drittanbieter-Speicher'.",
+          "suggestion": "Die Dateien werden im Drittanbieter-Speicher {{thirdpartyTitle}} im Ordner \"{{thirdpartyFolderName}}\" gespeichert.\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage is 'tallennustila', not 'muisti' (memory).",
+          "suggestion": "Tiedostot on tallennettu kolmannen osapuolen {{thirdpartyTitle}}-tallennustilan kansioon \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Ֆայլերը պահվում են երրորդ կողմի {{thirdpartyTitle}} պահեստում՝ \"{{thirdpartyFolderName}}\" թղթապանակում:\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,25 +139,61 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The storage name is put before \"third-party\" in a broken word order, the folder name has double quotation marks, and folder is 「フォルダ」. / Folder is mostly spelled 「フォルダ」",
+          "suggestion": "ファイルは、サードパーティストレージ{{thirdpartyTitle}}の「{{thirdpartyFolderName}}」フォルダに保存されています。\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Third-party' is 타사 in this language, not 제3자. / Third-party is '타사' in most strings, not '제3자'.",
+          "suggestion": "파일은 타사 {{thirdpartyTitle}} 스토리지의 \"{{thirdpartyFolderName}}\" 폴더에 저장됩니다.\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Stray spaces split the term \"third-party\".",
+          "suggestion": "ໄຟລ໌ຖືກເກັບໄວ້ໃນບ່ອນເກັບຂໍ້ມູນຂອງພາກສ່ວນທີສາມ {{thirdpartyTitle}} ໃນໂຟນເດີ \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'puases' and 'krāvnē' are misspelled for 'puses' and 'krātuvē'.",
+          "suggestion": "Faili tiek glabāti trešās puses {{thirdpartyTitle}} krātuvē, mapē \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +205,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Pliki są przechowywane w pamięci zewnętrznej {{thirdpartyTitle}}, w folderze \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'De la terțe' is wrong, the space before the variable is missing and 'Fişiere' lacks the article.",
+          "suggestion": "Fișierele sunt stocate în spațiul de stocare terț {{thirdpartyTitle}}, în folderul \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses ආචයනය and බහාලුම instead of the settled words for 'storage' and 'folder'.",
+          "suggestion": "තෙවන පාර්ශ්ව {{thirdpartyTitle}} ගබඩාවේ \"{{thirdpartyFolderName}}\" ෆෝල්ඩරය තුළ ගොනු ගබඩා කර ඇත.\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +280,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken letter: 'трец́е' instead of 'треће'; the folder name also belongs after 'фолдеру'.",
+          "suggestion": "Датотеке се чувају у складишту треће стране {{thirdpartyTitle}}, у фолдеру \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -196,13 +313,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Các tệp được lưu trữ trong bộ nhớ của bên thứ ba {{thirdpartyTitle}} trong thư mục \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is \"dosje\" everywhere else, not \"folder\".",
+          "suggestion": "Skedarët ruhen në një ruajtje të palës së tretë {{thirdpartyTitle}} në dosjen \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

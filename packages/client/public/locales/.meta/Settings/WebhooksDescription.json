@@ -28,7 +28,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'on the side of any application' is a calque nobody would write.",
+          "suggestion": "Perform custom actions in any application or website you are using based on various events in {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -76,19 +85,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The product name hangs at the end without any grammatical link, and 'sovelluksen sivulla' copies the English calque.",
+          "suggestion": "Suorita mukautettuja toimintoja missä tahansa käyttämässäsi sovelluksessa tai verkkosivustossa erilaisten {{organizationName}} {{productName}} -tapahtumien perusteella.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The other cards of the Developer Tools page address the user with the imperative, not the infinitive.",
+          "suggestion": "Exécutez des actions personnalisées dans toute application ou tout site web que vous utilisez, en fonction de divers événements dans {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says 'beside any application', and 'կիրառություն' means 'use', not 'application'.",
+          "suggestion": "Կատարեք հատուկ գործողություններ ձեր օգտագործած ցանկացած հավելվածում կամ կայքում՝ հիմնվելով {{organizationName}} {{productName}}-ում տեղի ունեցող տարբեր իրադարձությունների վրա։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +136,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「サイドで」 is a calque of on the side of that nobody would write.",
+          "suggestion": "{{organizationName}} {{productName}} の様々なイベントに基づいて、使用している任意のアプリケーションやウェブサイトでカスタムアクションを実行します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'웹사이트의 측면에서' is a calque of 'on the side of' that nobody would write.",
+          "suggestion": "{{organizationName}} {{productName}}의 다양한 이벤트를 기반으로 사용 중인 모든 애플리케이션이나 웹사이트에서 사용자 지정 작업을 수행합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,13 +172,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'lietotājprogrammā' is wrong for 'lietojumprogrammā'.",
+          "suggestion": "Veiciet pielāgotas darbības jebkurā lietojumprogrammā vai vietnē, ko izmantojat, pamatojoties uz dažādiem notikumiem {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'aan de zijkant van' means physically at the side edge of an application.",
+          "suggestion": "Voer aangepaste acties uit in elke applicatie of website die u gebruikt, op basis van verschillende gebeurtenissen in {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,19 +208,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word.",
+          "suggestion": "Execute ações personalizadas no lado de qualquer aplicação ou site que esteja a usar com base em vários eventos em {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'No lado de qualquer aplicativo' is a word-for-word calque that nobody would write.",
+          "suggestion": "Execute ações personalizadas em qualquer aplicativo ou site que você esteja usando com base em vários eventos no {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'în partea oricărei aplicații sau site-ului' is a calque with a broken genitive.",
+          "suggestion": "Executați acțiuni personalizate în orice aplicație sau site web pe care îl utilizați, pe baza diverselor evenimente din {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,7 +265,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'na bočnom panelu' invents a sidebar, and 'panelu akéhokoľvek aplikácie' has wrong case and gender.",
+          "suggestion": "Vykonávajte vlastné akcie v ktorejkoľvek aplikácii alebo na webovej stránke, ktorú používate, na základe rôznych udalostí v {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,13 +298,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'sa strane bilo koje aplikacije' means beside or from the side of an application, not in it.",
+          "suggestion": "Izvršavajte prilagođene akcije u bilo kojoj aplikaciji ili na veb-sajtu koji koristite, na osnovu različitih događaja u {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Web sitesinin yan tarafında' literally means at the physical side of the site, a calque nobody would write.",
+          "suggestion": "{{organizationName}} {{productName}} üzerindeki çeşitli olaylara bağlı olarak kullandığınız herhangi bir uygulamada veya web sitesinde özel eylemler gerçekleştirin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,13 +334,31 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'cùng với' says the actions run together with an application, not in it.",
+          "suggestion": "Thực hiện các hành động tùy chỉnh trong bất kỳ ứng dụng hoặc trang web nào bạn đang sử dụng dựa trên các sự kiện khác nhau trong {{organizationName}} {{productName}}.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'侧边栏' invents a sidebar; the actions are performed in the application or website itself.",
+          "suggestion": "根据 {{organizationName}} {{productName}} 中的各种事件，在您使用的任何应用程序或网站中执行自定义操作。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

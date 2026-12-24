@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Pregled vašeg novčanika, pretplate, dodatnih usluga i predstojećih naplata. Otvorite odeljak sa leve strane za sve detalje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Add-ons (paid services) are called \"eklenti\", which is the word for plugins; the settled term is \"ek hizmet\". / 'Eklenti' is the word for plugin; paid add-ons need their own term.",
+          "suggestion": "Cüzdanınızın, aboneliğinizin, ek hizmetlerinizin ve yaklaşan ödemelerinizin özeti. Tüm ayrıntılar için soldaki bir bölümü açın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"assinatura\" instead of \"subscrição\"; this string uses the other word.",
+          "suggestion": "Um resumo da sua carteira, assinatura, complementos e cobranças futuras. Abra uma secção à esquerda para ver todos os detalhes.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+          "suggestion": "Μια συνοπτική εικόνα του πορτοφολιού, της συνδρομής, των επεκτάσεων και των επερχόμενων χρεώσεών σας. Ανοίξτε μια ενότητα στα αριστερά για όλες τις λεπτομέρειες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Cüzdanınız, abunəliyiniz, əlavələriniz və gələcək ödənişlərinizin icmalı. Bütün təfərrüatlar üçün soldakı bölməni açın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ພາບລວມຂອງກະເປົ໋າເງິນ, ການສະໝັກໃຊ້, ສ່ວນເສີມ ແລະ ຄ່າໃຊ້ຈ່າຍທີ່ຈະມາເຖິງຂອງທ່ານ. ເປີດພາກສ່ວນທາງຊ້າຍເພື່ອເບິ່ງລາຍລະອຽດທັງໝົດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

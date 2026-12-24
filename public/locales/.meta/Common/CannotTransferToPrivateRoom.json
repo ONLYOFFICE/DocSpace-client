@@ -94,7 +94,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is rendered as importer, while the other encrypted room messages say téléverser.",
+          "suggestion": "Vous ne pouvez pas déplacer ni copier d'éléments dans une salle chiffrée. Téléversez les fichiers directement dans la salle pour qu'ils restent chiffrés.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -130,7 +139,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The locative 'šifrētā telpā' reads as moving or copying inside an encrypted room, not into it.",
+          "suggestion": "Jūs nevarat pārvietot vai kopēt vienumus uz šifrētu telpu. Augšupielādējiet failus tieši telpā, lai tie paliktu šifrēti.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -220,7 +238,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'; the preposition before 'phòng' is missing too.",
+          "suggestion": "Bạn không thể di chuyển hoặc sao chép các mục vào phòng mã hoá. Hãy tải tệp lên trực tiếp vào phòng để giữ chúng được mã hoá.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The storage quota is exceeded, not the storage space itself.",
+          "suggestion": "<0>{{uploaded}} von {{total}}</0> hochgeladen. Speicherkontingent überschritten — <1>Details anzeigen</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'quota' is the settled 'քվոտա'; this string says 'limit'.",
+          "suggestion": "<0>{{uploaded}} / {{total}}</0> վերբեռնված: Պահեստի քվոտան գերազանցված է — <1>տեսնել մանրամասները</1>:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,19 +118,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The storage quota is '스토리지 할당량' elsewhere.",
+          "suggestion": "<0>{{total}} 중 {{uploaded}}</0> 업로드됨. 스토리지 할당량 초과 — <1>자세히 보기</1>.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Uploaded\" is just \"loaded\"; the panel uses ອັບໂຫຼດ",
+          "suggestion": "ອັບໂຫຼດແລ້ວ <0>{{uploaded}} ຈາກ {{total}}</0>. ໂຄຕ້າການເກັບຂໍ້ມູນເກີນ — <1>ເບິ່ງລາຍລະອຽດ</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The singular 'augšupielādēts' does not agree with a number of files.",
+          "suggestion": "Augšupielādēti <0>{{uploaded}} no {{total}}</0>. Krātuves kvota ir pārsniegta — <1>skatīt detaļas</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"cota\" instead of \"quota\"; this string uses the other word.",
+          "suggestion": "<0>{{uploaded}} de {{total}}</0> carregados. Cota de armazenamento excedida — <1>ver detalhes</1>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -202,7 +256,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+          "suggestion": "<0>{{uploaded}} trong số {{total}}</0> đã tải lên. Đã vượt quá hạn mức lưu trữ — <1>xem chi tiết</1>.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

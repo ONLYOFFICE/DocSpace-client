@@ -22,7 +22,196 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Tariff charges\" is not American English for subscription billing, and the same dialog says \"New plan\".",
+          "suggestion": "Plan charges are moving from Stripe to your wallet.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plan is called 'tarifa' here while the same dialog says 'nuevo plan'.",
+          "suggestion": "Los cargos del plan se están trasladando de Stripe a su monedero.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Frais de tarif' is a calque nobody would write; these are the charges of the plan, and Wallet is left in English instead of portefeuille. / Wallet is left in English instead of portefeuille.",
+          "suggestion": "Les frais de votre plan passent de Stripe à votre portefeuille.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface.",
+          "suggestion": "Die Tarifgebühren werden von Stripe auf Ihr Wallet umgestellt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Tariff' here is the subscription plan; 'tarifa' means a fee or rate.",
+          "suggestion": "As cobranças do plano estão sendo transferidas do Stripe para a sua carteira.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same dialog and the rest of the interface speak of a 'plan', not a 'tarif'.",
+          "suggestion": "Taxele pentru plan se mută de la Stripe la portofelul dvs.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Naplate tarife se prebacuju' is an unnatural plural and Stripe is not declined after 'sa'.",
+          "suggestion": "Naplata tarife prelazi sa Stripe-a na vaš novčanik.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Tariefkosten worden verplaatst' is a calque; costs are not 'verplaatst', and the thing charged is the plan.",
+          "suggestion": "De kosten van uw tariefplan worden voortaan via uw portemonnee afgerekend in plaats van via Stripe.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "τιμολόγιο is the word for invoice in this section, so it reads 'invoice charges'.",
+          "suggestion": "Οι χρεώσεις του προγράμματος τιμολόγησης μεταφέρονται από το Stripe στο πορτοφόλι σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Tariffi' is not used for the plan elsewhere; the charges are for the subscription.",
+          "suggestion": "Tilausveloitukset siirtyvät Stripestä lompakkoosi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Tarifimet e tarifës\" is a tautology; these are the plan charges.",
+          "suggestion": "Pagesat e planit po kalojnë nga Stripe te portofoli juaj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is transliterated as 'tariff', although the same dialog calls it a plan in the settled term.",
+          "suggestion": "සැලසුම් ගාස්තු Stripe වෙතින් ඔබගේ පසුම්බිය වෙත මාරු වෙමින් පවතී.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Tariff charges\" became \"collecting the fee of the expense rate\"; the settled term for the plan is ແຜນ",
+          "suggestion": "ການຮຽກເກັບຄ່າແຜນກຳລັງຍ້າຍຈາກ Stripe ໄປໃສ່ກະເປົ໋າເງິນຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

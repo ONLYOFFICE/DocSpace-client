@@ -70,7 +70,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is 'subir' here while the settled term is 'cargar'.",
+          "suggestion": "Las salas cifradas están cifradas de extremo a extremo. Los archivos se cifran en su dispositivo antes de cargarlos y solo las personas que invite pueden leerlos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -160,7 +169,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is named with another word than the settled one.",
+          "suggestion": "සංකේතිත කාමර අන්ත-සිට-අන්ත සංකේතාංකනය කර ඇත. ගොනු උඩුගත කිරීමට පෙර ඔබගේ උපාංගයේදී සංකේතාංකනය වන අතර කියවිය හැක්කේ ඔබ ආරාධනා කරන අයට පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -208,7 +226,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Phòng mã hoá được mã hoá đầu cuối. Tệp được mã hoá trên thiết bị của bạn trước khi tải lên và chỉ những người bạn mời mới đọc được.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

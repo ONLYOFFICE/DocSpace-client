@@ -24,6 +24,156 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'cartera' here while the section and most strings say 'monedero'.",
+          "suggestion": "Su tarjeta se ha guardado y su monedero se ha recargado correctamente. Vuelva a intentar activar el complemento seleccionado.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Vaša kartica je sačuvana i novčanik je uspešno dopunjen. Molimo vas da ponovo probate da aktivirate izabranu dodatnu uslugu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Topped up' is 'doładowany' everywhere else, not 'zasilony'.",
+          "suggestion": "Twoja karta została zapisana, a portfel pomyślnie doładowany. Spróbuj ponownie aktywować wybrany dodatek.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+          "suggestion": "Kartınız kaydedildi ve cüzdanınıza başarıyla yükleme yapıldı. Lütfen seçilen ek hizmeti yeniden etkinleştirmeyi deneyin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"recarga\" instead of \"carregamento\"; this string uses the other word.",
+          "suggestion": "O seu cartão foi guardado e a sua carteira foi recarregada com sucesso. Tente ativar novamente o complemento selecionado.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Захранен' (powered, fed) is not used for topping up the wallet; the settled verb is 'попълвам'. / 'Захранен' (fed, powered) is a third word for topping up the wallet; the usual one is 'попълнен'.",
+          "suggestion": "Картата ви беше запазена и портфейлът ви беше успешно попълнен. Моля, опитайте да активирате избраната добавка отново.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up the wallet is 'doplniť' in the interface, not 'dobiť'.",
+          "suggestion": "Vaša karta bola uložená a peňaženka bola úspešne doplnená. Skúste prosím vybraný doplnok aktivovať znova.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+          "suggestion": "Η κάρτα σας αποθηκεύτηκε και το πορτοφόλι σας φορτίστηκε με επιτυχία. Δοκιμάστε να ενεργοποιήσετε ξανά την επιλεγμένη επέκταση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Topping up the wallet is \"doldurmaq\" elsewhere, here it is \"artırmaq\".",
+          "suggestion": "Kartınız yadda saxlanıldı və cüzdanınız uğurla dolduruldu. Zəhmət olmasa, seçilmiş əlavəni yenidən aktivləşdirməyə çalışın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for 'activating' is spelled differently from the settled form.",
+          "suggestion": "ඔබේ කාඩ්පත සුරකින ලද අතර ඔබේ පසුම්බියට මුදල් සාර්ථකව එක් කරන ලදී. කරුණාකර තෝරාගත් ඇඩෝනය නැවත සක්‍රිය කිරීමට උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

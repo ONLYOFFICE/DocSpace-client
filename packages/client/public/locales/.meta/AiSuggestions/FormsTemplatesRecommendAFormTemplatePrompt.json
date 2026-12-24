@@ -22,7 +22,76 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Find a form template across available form templates\" is redundant and does not match the action label \"Recommend a form template\".",
+          "suggestion": "Recommend a form template from the available ones and return the most relevant results. If this information is not provided, ask me for the use case, target respondents, and information to collect.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'available' is attached to the forms instead of the templates.",
+          "suggestion": "Գտեք կաղապար ձևերի հասանելի կաղապարների մեջ և վերադարձրեք առավել համապատասխան արդյունքները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ օգտագործման դեպքի, թիրախային պատասխանողների և հավաքվող տեղեկության մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'τη περίπτωση' must be 'την περίπτωση' before π; 'ρωτήστε με τη...' reads as 'ask using the...'.",
+          "suggestion": "Βρείτε ένα κατάλληλο πρότυπο φόρμας στα διαθέσιμα πρότυπα και επιστρέψτε τα πιο σχετικά αποτελέσματα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου την περίπτωση χρήσης, τους αποδέκτες και τις πληροφορίες που πρέπει να συλλεχθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni një model midis modeleve të disponueshme të formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model, and the text says 'find' where the action recommends a template.",
+          "suggestion": "ලබා ගත හැකි පෝරම සැකිලි අතරින් සැකිල්ලක් නිර්දේශ කර වඩාත් අදාළ ප්‍රතිඵල ලබා දෙන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

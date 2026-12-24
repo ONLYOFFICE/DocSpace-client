@@ -28,7 +28,106 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage quota is 'квота хранилища'; 'квота хранения' appears only in two strings.",
+          "suggestion": "Квота хранилища включена для этого рабочего пространства: {{quotaLimits}}. Во время импорта данных могут возникнуть ограничения.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The storage quota is called 'Speicherkontingent' in the settings, not 'Speicherlimit'.",
+          "suggestion": "Für diesen Arbeitsbereich ist ein Speicherkontingent aktiviert: {{quotaLimits}}. Beim Datenimport können Einschränkungen auftreten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The definite article 'As limitações' refers to limitations never mentioned; the sentence says that some may occur.",
+          "suggestion": "A cota de armazenamento está ativada para este espaço de trabalho: {{quotaLimits}}. Podem ocorrer limitações durante a importação de dados.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject 'Cotă' needs the definite article, and 'data' import is lost.",
+          "suggestion": "Cota de stocare este activată pentru acest spațiu de lucru: {{quotaLimits}}. Pot apărea restricții în timpul importului de date.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "it says 'quota limit is enabled' instead of 'storage quota is enabled'.",
+          "suggestion": "Պահեստի քվոտան միացված է այս աշխատանքային տարածքի համար՝ {{quotaLimits}}: Սահմանափակումներ կարող են առաջանալ տվյալների ներմուծման ժամանակ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "An enabled feature is 'bật'; 'kích hoạt' is for users.",
+          "suggestion": "Hạn mức lưu trữ đang được bật cho không gian làm việc này: {{quotaLimits}}. Có thể phát sinh hạn chế trong quá trình nhập dữ liệu.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+          "suggestion": "Tallennuskiintiö on käytössä tässä työtilassa: {{quotaLimits}}. Tietojen tuonnin aikana voi esiintyä rajoituksia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

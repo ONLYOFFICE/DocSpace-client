@@ -22,7 +22,106 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "source_error",
+          "severity": "minor",
+          "description": "The fallback asks for a \"time range\", which has no meaning for the fields of a template; the missing information would be the template itself.",
+          "suggestion": "Show all fields in the selected form template with their type, required status, and validation rules. If this information is not provided, ask me for the form template and desired level of detail.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Asks for a time period, which is meaningless for template fields; the missing information is the template itself.",
+          "suggestion": "Покажите все поля выбранного шаблона формы с указанием типа, обязательности и правил проверки. Если эта информация не указана, спросите меня о шаблоне формы и желаемом уровне детализации.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Pflichtangabe' means a mandatory entry, not the required status of a field, and a time range makes no sense for template fields.",
+          "suggestion": "Zeigen Sie alle Felder der ausgewählten Formularvorlage mit Typ, Pflichtfeldstatus und Validierungsregeln. Falls diese Angaben fehlen, fragen Sie mich nach der Formularvorlage und dem gewünschten Detailgrad.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'selected' is attached to the form instead of the template.",
+          "suggestion": "Ցույց տվեք ձևի ընտրված կաղապարի բոլոր դաշտերը՝ նշելով տեսակը, պարտադիր լինելը և ստուգման կանոնները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ծավալի, ժամանակահատվածի և ցանկալի մանրամասնության մակարդակի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The list 'με τον τύπο τους, αν είναι υποχρεωτικά και τους κανόνες' mixes a clause with nouns; 'ρωτήστε με το...' reads as 'ask using the...'.",
+          "suggestion": "Εμφανίστε όλα τα πεδία του επιλεγμένου προτύπου φόρμας με τον τύπο τους, την ένδειξη αν είναι υποχρεωτικά και τους κανόνες επικύρωσης. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το εύρος, τη χρονική περίοδο και το επιθυμητό επίπεδο λεπτομέρειας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shfaqni të gjitha fushat e modelit të zgjedhur të formularit me tipin e tyre, nëse janë të detyrueshme dhe rregullat e verifikimit. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, periudhën kohore dhe nivelin e dëshiruar të detajeve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model instead of the settled term.",
+          "suggestion": "තෝරාගත් පෝරම සැකිල්ලේ සියලු ක්ෂේත්‍ර ඒවායේ වර්ගය, අනිවාර්ය බව සහ වලංගුකරණ නීති සමඟ පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, විෂය පථය, කාල පරාසය සහ අපේක්ෂිත විස්තර මට්ටම මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

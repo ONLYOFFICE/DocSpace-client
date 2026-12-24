@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The inserted link name lacks the accusative that \"nəzərdən keçirin\" requires.",
+          "suggestion": "Xidmətlərin dayandırılması haqqında ətraflı məlumat üçün baxın: <1>{{link}}</1>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -94,7 +103,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「私たちの」 is a calque of our; the other help links omit it",
+          "suggestion": "サービスを停止する方法の詳細については、<1>{{link}}</1>を参照してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Services\" is rendered with a meaningless word containing \"pension\", and the sentence starts with a stray \"moreover\". / \"Services\" is rendered with a meaningless word containing \"pension\", and the sentence starts with a stray \"moreover\".",
+          "suggestion": "ສຳລັບລາຍລະອຽດເພີ່ມເຕີມກ່ຽວກັບວິທີຢຸດບໍລິການ, ກະລຸນາເບິ່ງ <1>{{link}}</1> ຂອງພວກເຮົາ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +151,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The link is 'Centrum pomocy', which is neuter, so 'nasz' does not agree with it.",
+          "suggestion": "Aby dowiedzieć się więcej na temat tego, jak zatrzymać usługi, sprawdź nasze <1>{{link}}</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,19 +178,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'intreruperea' lacks its diacritic: 'întreruperea'.",
+          "suggestion": "Pentru informații suplimentare despre oprirea serviciilor, consultați <1>{{link}}</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "On the storage encryption page this is about stopping the server's system services, but the text says the provision of services to customers is terminated.",
+          "suggestion": "Подробнее о том, как остановить службы: <1>{{link}}</1>.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.651494Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "Invents 'secure' services; any services are meant.",
+          "suggestion": "සේවා නතර කරන ආකාරය පිළිබඳ වැඩිදුර තොරතුරු සඳහා, කරුණාකර අපගේ <1>{{link}}</1> බලන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +259,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There is a stray space inside the link tag.",
+          "suggestion": "Để biết thêm chi tiết về cách dừng các dịch vụ, xin vui lòng tham khảo <1>{{link}}</1> của chúng tôi.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

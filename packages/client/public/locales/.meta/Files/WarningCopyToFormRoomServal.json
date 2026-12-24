@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The space type is spelled 'Form filling space' on its welcome screen; its capitalization varies between strings.",
+          "suggestion": "Copying several files to the Form filling space is not supported. Copy one {{ organizationName }} PDF form at a time.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,7 +43,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+          "suggestion": "Forma Doldurma sahəsinə çoxsaylı faylların kopyalanması dəstəklənmir. {{ organizationName }} PDF formalarını bir-bir kopyalayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -76,13 +94,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The space type is named 'espace de remplissage de formulaires' everywhere else.",
+          "suggestion": "La copie de plusieurs fichiers dans l'espace de remplissage de formulaires n'est pas possible. Copiez un formulaire PDF {{ organizationName }} à la fois.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'One at a time' became 'copy one simultaneously', and copying is said to happen inside the space instead of into it. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Մի քանի ֆայլի պատճենումը Ձևերի լրացման տարածք չի աջակցվում։ Մեկ անգամից պատճենեք միայն մեկ {{ organizationName }} PDF ձև։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Copy one form\" is translated as \"check the form\" and \"files\" as \"documents\"",
+          "suggestion": "ບໍ່ຮອງຮັບການສຳເນົາຫຼາຍໄຟລ໌ເຂົ້າໃນສະເປສຕື່ມແບບຟອມ. ໃຫ້ສຳເນົາແບບຟອມ PDF ຂອງ {{ organizationName }} ເທື່ອລະໜຶ່ງແບບຟອມ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'PDF-formulier' needs a hyphen, and 'Ruimte' has a stray capital, unlike the sibling move warning.",
+          "suggestion": "Het kopiëren van meerdere bestanden naar de ruimte voor het invullen van formulieren wordt niet ondersteund. Kopieer één {{ organizationName }} PDF-formulier tegelijk.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +184,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Não há suporte para copiar vários ficheiros para o espaço de preenchimento de formulários. Copie um formulário PDF {{ organizationName }} de cada vez.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,13 +217,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The space name පෝරම් පිරවුම් is misspelled and differs from පෝරම පිරවීමේ අවකාශය, and the form is called ආකෘතිය.",
+          "suggestion": "පෝරම පිරවීමේ අවකාශයට ගොනු කිහිපයක් පිටපත් කිරීමට සහාය නොදක්වයි. එක් වරකට {{ organizationName }} PDF පෝරම එකක් පමණක් පිටපත් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The space type is called 'priestor na vypĺňanie formulárov', not 'na vyplnenie', and 'at a time' is awkward at the end. / The space is called 'priestor na vypĺňanie formulárov' elsewhere.",
+          "suggestion": "Kopírovanie viacerých súborov do priestoru na vypĺňanie formulárov nie je podporované. Kopírujte vždy len jeden PDF formulár {{ organizationName }}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,13 +253,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Копирање више датотека у простор за попуњавање образаца није подржано. Копирајте један по један {{ organizationName }} PDF образац.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'u isto vreme' means simultaneously and does not convey copying the forms one by one. / File is datoteka, not fajl.",
+          "suggestion": "Kopiranje više datoteka u prostor za popunjavanje obrazaca nije podržano. Kopirajte {{ organizationName }} PDF obrasce jedan po jedan.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +295,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'; 'một số' (some) should be 'nhiều' (several at once).",
+          "suggestion": "Không hỗ trợ sao chép nhiều tệp vào không gian Điền Biểu mẫu. Hãy sao chép từng biểu mẫu PDF {{ organizationName }} mỗi lần.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is \"formular\"; also \"at the same time\" instead of \"one at a time\".",
+          "suggestion": "Kopjimi i disa skedarëve në hapësirën e plotësimit të formularit nuk mbështetet. Kopjoni nga një formular PDF {{ organizationName }} në çdo herë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Payer\" is \"Ödəyici\" elsewhere, here it is another form or left in English.",
+          "suggestion": "Stripe e-poçtuna uyğun gələn bir əlaqə tapılmadı. Yeni bir Ödəyici seçmək üçün iş sahəsi sahibi ilə əlaqə saxlamağınızı tövsiyə edirik.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Имейла на Stripe' is the email of the Stripe company, and the sentence makes the reader rather than the owner choose the payer.",
+          "suggestion": "Не успяхме да намерим контакт, съответстващ на имейла в Stripe. Препоръчваме да се свържете със собственика на работното пространство, за да избере нов платец.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,13 +70,31 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Payer' is left in English; the role is 'Zahler' everywhere else.",
+          "suggestion": "Wir konnten keinen Kontakt finden, der mit der Stripe-E-Mail übereinstimmt. Wir empfehlen, sich an den Arbeitsbereichsbesitzer zu wenden, um einen neuen Zahler auszuwählen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Payer is left in English but is πληρωτής elsewhere.",
+          "suggestion": "Δεν βρήκαμε επαφή που να ταιριάζει με το email της Stripe. Συνιστούμε να επικοινωνήσετε με τον κάτοχο του χώρου εργασίας για να επιλέξει νέο πληρωτή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,13 +130,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Payer role label is 「支払人」, not 「支払者」",
+          "suggestion": "Stripeのメールアドレスに一致する連絡先が見つかりませんでした。新しい支払人を選択するため、ワークスペースの所有者にご連絡することをお勧めします。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Payer' is 지불자 in this language, not 결제 담당자. / The Payer role is labelled '지불자', not '결제 담당자'.",
+          "suggestion": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 새 지불자를 선택하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +178,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Payer' is left in English with a Polish ending; the role is 'płatnik' everywhere else.",
+          "suggestion": "Nie udało nam się znaleźć kontaktu pasującego do adresu e-mail Stripe. Zalecamy skontaktowanie się z właścicielem przestrzeni roboczej, aby wybrać nowego płatnika.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +205,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Payer' is left in English; the term is 'Plătitor'.",
+          "suggestion": "Nu am reușit să găsim un contact care să corespundă emailului Stripe. Vă recomandăm să contactați proprietarul spațiului de lucru pentru a alege un nou Plătitor.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +232,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Nemohli sme nájsť kontakt zodpovedajúci e-mailu Stripe. Odporúčame obrátiť sa na vlastníka pracovného priestoru a zvoliť nového platiteľa.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -184,13 +265,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Nismo pronašli kontakt koji odgovara Stripe email-u. Preporučujemo da se obratite vlasniku radnog prostora da izabere novog platioca.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The payer role is called 'Ödeyen' in the interface, not 'Ödeme Yapan'.",
+          "suggestion": "Stripe e-postasıyla eşleşen bir kişi bulamadık. Yeni bir Ödeyen seçmek için çalışma alanı sahibiyle iletişime geçmenizi öneririz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +301,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Payer role is 'Người thanh toán', not 'Người trả tiền'.",
+          "suggestion": "Chúng tôi không tìm thấy liên hệ nào khớp với email của Stripe. Chúng tôi khuyến nghị liên hệ với chủ sở hữu không gian làm việc để chọn Người thanh toán mới.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

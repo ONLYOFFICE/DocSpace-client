@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "لديك تغييرات غير محفوظة. إذا غادرت الآن، فستفقد تحديثاتك. هل أنت متأكد من رغبتك في المغادرة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dialog title says 'Незапазени промени', but the text says 'несъхранени' and calls the user's changes 'актуализации'.",
+          "suggestion": "Имате незапазени промени. Ако напуснете сега, промените ви ще бъдат загубени. Сигурни ли сте, че искате да напуснете?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -88,7 +106,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Se lasci ora' without an object is a calque of 'leave'; the same text uses 'uscire' further on.",
+          "suggestion": "Hai modifiche non salvate. Se esci ora, i tuoi aggiornamenti andranno persi. Sei sicuro di voler uscire?",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,13 +139,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Jauninājumi' means upgrades or innovations; the user's changes are meant.",
+          "suggestion": "Jums ir nesaglabātas izmaiņas. Ja tagad aiziesiet, veiktās izmaiņas tiks zaudētas. Vai tiešām vēlaties aiziet?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Vertrekken' is for travel, not for leaving a page, and 'Bent u zeker dat' differs from the usual 'Weet u zeker dat'.",
+          "suggestion": "U heeft wijzigingen die nog niet opgeslagen zijn. Als u de pagina nu verlaat, gaan uw wijzigingen verloren. Weet u zeker dat u de pagina wilt verlaten?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"guardar\" instead of \"salvar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Tem alterações não guardadas. Se sair agora, as suas atualizações serão perdidas. Tem a certeza de que deseja sair?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla 'ţ' is used, and 'a părăsi' needs an object.",
+          "suggestion": "Unele modificări nu au fost salvate. Dacă părăsiți pagina acum, modificările dvs. se vor pierde. Sigur doriți să părăsiți pagina?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Unsaved' is built ungrammatically, 'updates' lacks its noun, and 'you' is repeated in the question.",
+          "suggestion": "ඔබට නොසුරැකි වෙනස්කම් තිබේ. ඔබ දැන් පිටව ගියහොත්, ඔබේ යාවත්කාලීන කිරීම් අහිමි වනු ඇත. ඔබට පිටව යාමට අවශ්‍ය බව විශ්වාසද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,13 +238,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Ne shranjene' must be written as one word.",
+          "suggestion": "Imate neshranjene spremembe. Če zdaj odidete, bodo vaše posodobitve izgubljene. Ste prepričani, da želite oditi?",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The whole message is informal, while the other messages about unsaved changes and confirmations are formal.",
+          "suggestion": "Keni ndryshime të paruajtura. Nëse largoheni tani, përditësimet tuaja do të humbasin. Jeni i sigurt që dëshironi të largoheni?",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -202,7 +292,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'bản cập nhật' are software updates; the user's edits are 'thay đổi'.",
+          "suggestion": "Bạn có những thay đổi chưa được lưu. Nếu bạn rời khỏi trang này, các thay đổi của bạn sẽ bị mất. Bạn có chắc chắn muốn rời khỏi trang này không?",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

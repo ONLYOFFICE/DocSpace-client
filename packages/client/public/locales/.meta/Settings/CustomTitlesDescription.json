@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is titled \"Qarşılama səhifəsi\" in the menu, but \"Xoş gəlmisiniz Səhifəsi\" here.",
+          "suggestion": "Qarşılama səhifəsində və e-poçt bildirişlərinin Kimdən sahəsində göstərilən standart başlığı təyin edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Welcome page is 'uvítací stránka' in the neighbouring strings, here 'úvodní'.",
+          "suggestion": "Nastavte výchozí název pracovního prostoru, který se zobrazuje na uvítací stránce a v poli Od v e-mailových oznámeních.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -112,13 +130,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is called both 'Laipni lūdzam lapa' and 'Sveiciena lapa'; the first is an undeclinable calque.",
+          "suggestion": "Iestatiet noklusējuma nosaukumu, kas tiek rādīts sveiciena lapā un e-pasta paziņojumu laukā \"No\".",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Without quotes the field name gives 'het veld Van van', which reads as a doubled word.",
+          "suggestion": "Stel de standaardtitel in die wordt weergegeven op de welkomstpagina en in het veld \"Van\" van e-mailmeldingen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -160,7 +196,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Notification is 'upozornenie' elsewhere.",
+          "suggestion": "Nastavte predvolený názov, ktorý sa zobrazuje na uvítacej stránke a v poli Od v e-mailových upozorneniach.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -184,7 +229,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'u Od polju' puts an unmarked field name before the noun and is hard to read. / The prevailing spelling is email.",
+          "suggestion": "Podesite podrazumevani naslov koji se prikazuje na stranici dobrodošlice i u polju „Od“ u email obaveštenjima.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +250,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The page is called \"Сторінка привітання\" in its own title and in the success message.",
+          "suggestion": "Установіть заголовок за замовчуванням, який показується на сторінці привітання та в полі «Від» сповіщень електронною поштою.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

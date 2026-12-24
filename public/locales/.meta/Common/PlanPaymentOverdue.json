@@ -28,7 +28,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The list is not parallel: \"add new users, create new rooms, encrypted rooms or AI agents\" mixes verbs and nouns.",
+          "suggestion": "Cannot add new users or create new rooms, encrypted rooms or AI agents. {{planName}} plan payment overdue.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Plan ödənişi\" after the plan name lacks the genitive.",
+          "suggestion": "Yeni istifadəçilər əlavə etmək, yeni otaqlar, şifrələnmiş otaqlar və ya AI agentləri yaratmaq mümkün deyil. {{planName}} planının ödənişi gecikib.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,19 +70,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Nelze přidávat nové uživatele, vytvářet nové místnosti, šifrované místnosti ani AI agenty. Platba za tarif {{planName}} je po splatnosti.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Bare infinitive phrases are used as the subject, so the sentence does not hold together.",
+          "suggestion": "Das Hinzufügen neuer Benutzer sowie das Erstellen neuer Räume, verschlüsselter Räume oder KI-Agenten sind nicht möglich. Die Zahlung für den {{planName}}-Plan ist überfällig.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is πρόγραμμα elsewhere, not πακέτο.",
+          "suggestion": "Δεν μπορείτε να προσθέσετε νέους χρήστες ή να δημιουργήσετε νέα δωμάτια, κρυπτογραφημένα δωμάτια ή AI πράκτορες. Η πληρωμή του προγράμματος {{planName}} έχει καθυστερήσει.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +121,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+          "suggestion": "Ei voi lisätä uusia käyttäjiä eikä luoda uusia huoneita, salattuja huoneita tai AI-agentteja. {{planName}}-tilauksen maksu on myöhässä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -106,7 +160,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Plan' is '요금제', not '요금', and the telegraphic nouns differ from the full sentences of similar warnings.",
+          "suggestion": "새 사용자를 추가하거나 새 방, 암호화된 방 또는 AI 에이전트를 만들 수 없습니다. {{planName}} 요금제 결제가 연체되었습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +187,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Betaling is vervallen' can read as cancelled rather than overdue, and the plan is not an 'abonnement'.",
+          "suggestion": "Kan geen nieuwe gebruikers toevoegen en geen nieuwe kamers, versleutelde kamers of AI-agenten aanmaken. Betaling voor het {{planName}}-plan is achterstallig.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -148,19 +220,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală', not 'cameră'.",
+          "suggestion": "Nu puteți adăuga utilizatori noi, crea săli noi, săli criptate sau agenți IA. Plata planului {{planName}} este restantă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+          "suggestion": "Невозможно добавить новых пользователей, создать новые комнаты, зашифрованные комнаты или ИИ-агентов. Оплата тарифного плана {{planName}} просрочена.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive of 'plan' is missing, and plan is not the settled term.",
+          "suggestion": "නව පරිශීලකයින් එකතු කිරීමට, නව කාමර, සංකේතිත කාමර හෝ AI නියෝජිතයන් නිර්මාණය කිරීමට නොහැක. {{planName}} සැලසුමේ ගෙවීම ප්‍රමාද වී ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +271,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is 'načrt' in most strings, here 'paket'.",
+          "suggestion": "Ni mogoče dodajati novih uporabnikov, ustvarjati novih sob, šifriranih sob ali AI agentov. Plačilo načrta {{planName}} je zapadlo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -196,13 +304,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'{{planName}} plan ödemesi' lacks the genitive link between the plan and its payment.",
+          "suggestion": "Yeni kullanıcı eklenemiyor; yeni oda, şifreli oda veya AI ajanı oluşturulamıyor. {{planName}} planının ödemesi gecikti.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+          "suggestion": "Не вдається додати нових користувачів, створити нові кімнати, зашифровані кімнати чи агентів AI. Оплата плану {{planName}} прострочена.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

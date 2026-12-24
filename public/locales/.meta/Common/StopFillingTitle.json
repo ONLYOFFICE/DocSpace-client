@@ -46,19 +46,46 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "An imperative without an article is turned into a question, which is not a valid Bulgarian question.",
+          "suggestion": "Спиране на попълването?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The body of the same dialog says 'zastavit vyplňování', the title 'přestat vyplňovat'.",
+          "suggestion": "Zastavit vyplňování?",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Mit dem Ausfüllen stoppen' is not idiomatic German; 'stoppen' takes a direct object.",
+          "suggestion": "Ausfüllen stoppen?",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -76,7 +103,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An imperative with a question mark is not a Finnish question; a confirmation title needs the -ko form.",
+          "suggestion": "Lopetetaanko täyttäminen?",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +124,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Դադարել' is to cease doing something; the action stops the process, 'դադարեցնել լրացումը', as in the dialog body.",
+          "suggestion": "Դադարեցնե՞լ լրացումը",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +157,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Fill\" is misspelled (ຕິມ) and the sentence asks \"Have you stopped already?\" instead of asking to confirm stopping.",
+          "suggestion": "ຢຸດຕື່ມຂໍ້ມູນບໍ?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -136,7 +190,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "An imperative cannot form this question; the infinitive is needed.",
+          "suggestion": "Parar o preenchimento?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -167,6 +230,14 @@
           "suggestion": "පිරීම නවත්තන්නද?",
           "checked_at": "2026-04-12T17:33:30.452Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Asks 'stop not filling?', the opposite meaning.",
+          "suggestion": "පිරවීම නවත්වන්නද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -192,7 +263,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An imperative with a question mark; a confirmation question needs the infinitive, as in 'Isključiti {{model}}?'.",
+          "suggestion": "Zaustaviti popunjavanje?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -210,7 +290,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button and the body of the same dialog say 'Ngừng điền', the title says 'Dừng điền'.",
+          "suggestion": "Ngừng điền?",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -222,7 +311,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Të ndahet\" means to be shared or split; the dialog asks whether to stop filling.",
+          "suggestion": "Të ndalet plotësimi?",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

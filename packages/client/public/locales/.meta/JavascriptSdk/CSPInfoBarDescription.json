@@ -22,13 +22,82 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'to ensure the correct setup work' is ungrammatical.",
+          "suggestion": "Please enable the HTTPS protocol for your workspace to ensure that the setup works correctly.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'以确保正确设置工作' is a word-for-word calque that does not make sense in Chinese.",
+          "suggestion": "请为您的工作区启用 HTTPS 协议，以确保设置正常生效。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Doğru kurulum çalışmasını sağlamak' copies the broken English and does not make sense. / 'Doğru kurulum çalışmasını sağlamak' copies the broken English and does not make sense.",
+          "suggestion": "Kurulumun doğru çalışmasını sağlamak için lütfen çalışma alanınızda HTTPS protokolünü etkinleştirin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Says 'the work of the correct setup' instead of 'that the setup works correctly'.",
+          "suggestion": "الرجاء تمكين بروتوكول HTTPS لمساحة عملك لضمان عمل الإعداد بشكل صحيح.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'korektnú prácu nastavení' is a calque nobody would write.",
+          "suggestion": "Povoľte protokol HTTPS pre svoj pracovný priestor, aby nastavenie fungovalo správne.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

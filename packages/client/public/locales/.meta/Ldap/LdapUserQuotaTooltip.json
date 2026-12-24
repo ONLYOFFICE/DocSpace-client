@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article in 'for user', and 'can be later changed' has unnatural word order.",
+          "suggestion": "To set a storage quota for a user, add an attribute in the LDAP directory (for example, UsersQuotaLimit) and enter an integer value for this attribute. It will display the quota value in bytes. Here, specify the attribute name only. This attribute will be applied only during the first setup and can later be changed manually in the {{contactsName}} section.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An LDAP attribute is سمة in the settled wording, not خاصية.",
+          "suggestion": "لتعيين حصة تخزين للمستخدم، أضف سمة في دليل LDAP (على سبيل المثال، UsersQuotaLimit) وأدخل قيمة عددية صحيحة لهذه السمة. سيتم عرض قيمة الحصة بالبايتات. هنا، حدد اسم السمة فقط. سيتم تطبيق هذه السمة فقط أثناء الإعداد الأول ويمكن تغييرها لاحقًا يدويًا في قسم {{contactsName}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The LDAP directory is called a folder, the integer value a \"full value\", and the attribute a \"function\".",
+          "suggestion": "İstifadəçi üçün yaddaş kvotası təyin etmək məqsədilə LDAP kataloquna atribut əlavə edin (məsələn, UsersQuotaLimit) və bu atribut üçün tam ədəd daxil edin. O, kvota dəyərini baytla göstərəcək. Burada yalnız atribut adını göstərin. Bu atribut yalnız ilkin quraşdırma zamanı tətbiq ediləcək və daha sonra {{contactsName}} bölməsində əl ilə dəyişdirilə bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 'Kontingent' in the interface, and 'Quote' contains stray soft hyphens.",
+          "suggestion": "Um das Speicherkontingent für Benutzer festzulegen, fügen Sie ein Attribut im LDAP-Verzeichnis hinzu (z. B. UsersQuotaLimit) und geben Sie einen ganzzahligen Wert für dieses Attribut ein. Der Kontingentwert wird in Bytes angezeigt. Geben Sie hier nur den Attributnamen an. Dieses Attribut wird nur während der ersten Einrichtung angewendet und kann später manuell im Abschnitt \"{{contactsName}}\" geändert werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Bytes are translated as bits (bitteinä), the attribute example is translated, and storage quota is a memory quota.",
+          "suggestion": "Jos haluat asettaa käyttäjälle tallennuskiintiön, lisää attribuutti LDAP-hakemistoon (esimerkiksi UsersQuotaLimit) ja anna sille kokonaislukuarvo. Se ilmaisee kiintiön arvon tavuina. Määritä tähän vain attribuutin nimi. Attribuuttia käytetään vain ensimmäisen määrityksen yhteydessä, ja sitä voi muuttaa myöhemmin manuaalisesti {{contactsName}}-osiossa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The LDAP attribute name 'UsersQuotaLimit' is translated, so copying the example would not work, and 'integer' became 'whole value'. / 'storage quota' is 'պահեստի քվոտա'; this string uses 'պահպանման'/'պահեստավորման', a different word for storage.",
+          "suggestion": "Օգտատիրոջ համար պահեստի քվոտա սահմանելու համար ավելացրեք հատկանիշ LDAP գրացուցակում (օրինակ՝ UsersQuotaLimit) և մուտքագրեք ամբողջ թիվ այս հատկանիշի համար։ Այն կցուցադրի քվոտայի արժեքը բայթերով։ Այստեղ նշեք միայն հատկանիշի անունը։ Այս հատկանիշը կկիրառվի միայն առաջին կարգավորման ժամանակ և հետագայում կարող է ձեռքով փոխվել «{{contactsName}}» բաժնում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,43 +160,106 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"Attribute\", \"directory\" and \"bytes\" are left in English although the sibling tooltips translate them. / \"Attribute\", \"directory\" and \"bytes\" are left in English although the sibling tooltips translate them.",
+          "suggestion": "ເພື່ອຕັ້ງໂຄຕ້າບ່ອນເກັບຂໍ້ມູນສຳລັບຜູ້ໃຊ້, ໃຫ້ເພີ່ມຄຸນລັກສະນະໃນໄດເລກະທໍລີ LDAP (ຕົວຢ່າງ, UsersQuotaLimit) ແລະ ປ້ອນຄ່າເປັນຈຳນວນເຕັມສຳລັບຄຸນລັກສະນະນີ້. ມັນຈະສະແດງຄ່າໂຄຕ້າເປັນໄບຕ໌. ຢູ່ບ່ອນນີ້, ໃຫ້ລະບຸພຽງແຕ່ຊື່ຄຸນລັກສະນະເທົ່ານັ້ນ. ຄຸນລັກສະນະນີ້ຈະຖືກນຳໃຊ້ໃນລະຫວ່າງການຕັ້ງຄ່າຄັ້ງທຳອິດເທົ່ານັ້ນ ແລະ ສາມາດປ່ຽນແປງດ້ວຍຕົນເອງໃນພາຍຫຼັງໄດ້ໃນພາກສ່ວນ {{contactsName}}.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'veselu skaitļa vērtību' has a wrong case; an integer is 'vesels skaitlis', so the genitive is 'vesela skaitļa'.",
+          "suggestion": "Lai iestatītu lietotāja krātuves kvotu, pievienojiet atribūtu LDAP direktorijā (piemēram, UsersQuotaLimit) un ievadiet šim atribūtam vesela skaitļa vērtību. Tas parādīs kvotas vērtību baitos. Šeit norādiet tikai atribūta nosaukumu. Šis atribūts tiks lietots tikai pirmās iestatīšanas laikā, un vēlāk to varēs mainīt manuāli sadaļā {{contactsName}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Eerste installatie' suggests installing software, while the first configuration is meant, and 'de {{contactsName}} sectie' is English word order.",
+          "suggestion": "Om een opslagquota voor een gebruiker in te stellen, voegt u een attribuut toe in de LDAP-directory (bijvoorbeeld UsersQuotaLimit) en voert u een gehele waarde voor dit attribuut in. De quotawaarde wordt in bytes weergegeven. Geef hier alleen de naam van het attribuut op. Dit attribuut wordt alleen toegepast tijdens de eerste configuratie en kan later handmatig worden gewijzigd in de sectie {{contactsName}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The quota is changed in the {{contactsName}} section, not in settings, and 'dany atrybut' stands for 'this attribute'.",
+          "suggestion": "Aby skonfigurować limit pamięci dla użytkownika, dodaj atrybut w katalogu LDAP (np. UsersQuotaLimit) i wpisz wartość całkowitą dla tego atrybutu. Wartość limitu zostanie wyświetlona w bajtach. Tutaj określ wyłącznie nazwę atrybutu. Atrybut ten zostanie zastosowany tylko podczas pierwszej konfiguracji i może później zostać zmieniony ręcznie w sekcji {{contactsName}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"cota\" instead of \"quota\"; this string uses the other word.",
+          "suggestion": "Para definir uma cota de armazenamento para o utilizador, adicione um atributo no diretório LDAP (por exemplo, UsersQuotaLimit) e introduza um valor inteiro para este atributo. O valor da cota será apresentado em bytes. Aqui, especifique apenas o nome do atributo. Este atributo será aplicado apenas durante a primeira configuração e pode ser posteriormente alterado manualmente na secção {{contactsName}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Later' is lost: the attribute can be changed manually after the first setup.",
+          "suggestion": "Para definir uma cota de armazenamento para um usuário, adicione um atributo no diretório LDAP (por exemplo, UsersQuotaLimit) e insira um valor inteiro para esse atributo. Ele exibirá o valor da cota em bytes. Aqui, especifique apenas o nome do atributo. Esse atributo será aplicado apenas durante a primeira configuração e poderá ser alterado manualmente mais tarde na seção {{contactsName}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'repertoarul LDAP' means an artistic repertoire, not a directory, and 'acest utilizator' refers to a user nobody mentioned.",
+          "suggestion": "Pentru a stabili o cotă de stocare pentru un utilizator, adăugați un atribut în directorul LDAP (de exemplu, UsersQuotaLimit) și introduceți o valoare întreagă pentru acest atribut. Cota va fi afișată în octeți. Aici, indicați numai numele atributului. Acest atribut va fi aplicat numai la prima configurare și poate fi modificat manual mai târziu în secțiunea {{contactsName}}.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +277,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The LDAP directory is 'adresár LDAP'; 'priečinok' is a file folder.",
+          "suggestion": "Ak chcete nastaviť kvótu úložiska pre používateľa, pridajte atribút v adresári LDAP (napríklad UsersQuotaLimit) a zadajte celočíselnú hodnotu tohto atribútu. Zobrazí sa hodnota kvóty v bajtoch. Tu zadajte iba názov atribútu. Tento atribút sa použije len počas prvého nastavenia a neskôr ho môžete zmeniť ručne v časti {{contactsName}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,7 +316,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'лиши' (means 'leave') instead of 'лише'; also 'storage quota' is 'квота сховища', not 'квота пам'яті'. / Storage is \"сховище\" everywhere else; \"лиши\" is a typo for \"лише\".",
+          "suggestion": "Щоб установити квоту сховища для користувача, додайте атрибут у каталозі LDAP (наприклад, UsersQuotaLimit) та введіть ціле значення для цього атрибута. Буде показано значення квоти в байтах. Тут вкажіть лише ім'я атрибута. Цей атрибут буде застосовано лише під час першого налаштування, і пізніше його можна змінити вручну в розділі «{{contactsName}}».",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

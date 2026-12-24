@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The object \"Bu token\" lacks the accusative ending, and \"API zəngləri\" means phone calls.",
+          "suggestion": "Bu token API sorğuları vasitəsilə hesabınıza (<1>{{supportEmail}}</1>) daxil olmaq üçün istifadə edilə bilər. Onu heç kimlə paylaşmayın. Bu tokeni indi kopyaladığınızdan əmin olun, çünki onu bir daha görə bilməyəcəksiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'API puheluiden' means API phone calls, and the token is for access, not for signing in.",
+          "suggestion": "Tällä tunnuksella pääsee tilillesi (<1>{{supportEmail}}</1>) API-kutsujen kautta. Älä jaa sitä kenenkään kanssa. Varmista, että kopioit tunnuksen nyt, koska et näe sitä enää uudelleen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +100,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'API calls' is rendered as phone calls, 'Don't share it' lost its object, and 'token' is left in Latin script.",
+          "suggestion": "Այս տոքենը կարող է օգտագործվել ձեր հաշիվ (<1>{{supportEmail}}</1>) մուտք գործելու համար API հարցումների միջոցով: Մի կիսվեք դրանով որևէ մեկի հետ: Համոզվեք, որ պատճենել եք այս տոքենը հիմա, քանի որ այն այլևս չեք տեսնի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal 'proprio account' is mixed with the informal 'tu', and reads as if the token opened the account of whoever uses it.",
+          "suggestion": "Questo token può essere utilizzato per accedere al tuo account (<1>{{supportEmail}}</1>) tramite chiamate API. Non condividerlo con nessuno. Assicurati di copiare questo token ora, perché non verrà più visualizzato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,37 +136,91 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Spacing error: '없을테니' must be written '없을 테니'.",
+          "suggestion": "이 토큰은 API 호출을 통해 계정(<1>{{supportEmail}}</1>)에 액세스하는 데 사용될 수 있습니다. 누구와도 공유하지 마세요. 또한 다시 볼 수 없을 테니 지금 토큰을 복사해 두세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Token\" is called \"code\" here and \"API calls\" reads as phone calls; the section uses ໂທເຄັນ",
+          "suggestion": "ໂທເຄັນນີ້ສາມາດນຳໃຊ້ເພື່ອເຂົ້າເຖິງບັນຊີຂອງທ່ານ (<1>{{supportEmail}}</1>) ຜ່ານການເອີ້ນໃຊ້ API. ຫ້າມແບ່ງປັນມັນກັບໃຜ. ຢ່າລືມສຳເນົາໂທເຄັນນີ້ດຽວນີ້ ເພາະວ່າທ່ານຈະບໍ່ເຫັນມັນອີກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'savam kontam' refers to whoever uses the token, while the text warns about the reader's account ('jūsu').",
+          "suggestion": "Šo marķieri var izmantot, lai piekļūtu jūsu kontam (<1>{{supportEmail}}</1>), izmantojot API izsaukumus. Nedodiet to citiem. Noteikti nokopējiet šo marķieri tūlīt, jo tas vairs nebūs redzams.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'API calls' is a compound that needs a hyphen.",
+          "suggestion": "Dit token kan gebruikt worden om toegang te krijgen tot uw account (<1>{{supportEmail}}</1>) via API-calls. Deel dit met niemand. Zorg ervoor dat u dit token nu kopieert, want u ziet het niet meer terug.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dany' means 'given', not 'this', and 'więcej go nie zobaczysz' is clumsy.",
+          "suggestion": "Ten token może zostać użyty do uzyskania dostępu do Twojego konta (<1>{{supportEmail}}</1>) za pośrednictwem wywołań API. Nikomu go nie udostępniaj. Skopiuj ten token teraz, ponieważ nie zobaczysz go ponownie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aceder\" instead of \"acessar\"; this string uses the other word.",
+          "suggestion": "Esse token pode ser usado para aceder à sua conta (<1>{{supportEmail}}</1>) por meio de chamadas de API. Não partilhe com ninguém. Certifique-se de copiar este token agora, pois não o verá novamente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period.",
+          "suggestion": "Acest token poate fi folosit pentru accesarea contului dvs. (<1>{{supportEmail}}</1>) prin apeluri API. Nu-l împărtășiți nimănui. Asigurați-vă că copiați acest token acum, deoarece nu îl veți mai putea vedea ulterior.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The first sentence is ungrammatical: 'this token you can access your account'.",
+          "suggestion": "මෙම ටෝකනය භාවිතයෙන් API ඇමතුම් හරහා ඔබේ ගිණුමට (<1>{{supportEmail}}</1>) ප්‍රවේශ විය හැකිය. එය කිසිවෙකු සමඟ බෙදා නොගන්න. ඔබට එය නැවත දැකිය නොහැකි බැවින්, මෙම ටෝකනය දැන්ම පිටපත් කර ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,25 +274,61 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'lasneje' instead of 'pozneje'.",
+          "suggestion": "Ta žeton je mogoče uporabiti za dostop do vašega računa (<1>{{supportEmail}}</1>) prek klicev API-ja. Ne delite ga z nikomer. Ne pozabite takoj kopirati tega žetona, saj ga pozneje ne boste več videli.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The clitic is misplaced in 'токен може се користити', there is a stray space inside the tag, and 'Уверите се да сте сада копирали' is a calque.",
+          "suggestion": "Овај токен се може користити за приступ вашем налогу (<1>{{supportEmail}}</1>) путем API позива. Немојте га делити са другима. Обавезно копирајте овај токен сада, јер га више нећете видети.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong clitic order in 'token može se', a stray space inside the tag, and 'Uverite se da ste sada kopirali' does not read as an instruction to copy now.",
+          "suggestion": "Ovaj token se može koristiti za pristup vašem nalogu (<1>{{supportEmail}}</1>) putem API poziva. Nemojte ga deliti ni sa kim. Obavezno odmah kopirajte ovaj token, jer ga nećete ponovo videti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same token is called both 'token' and 'belirteç' in one text. / One message calls the same thing both 'token' and 'belirteç'.",
+          "suggestion": "Bu token, API çağrıları aracılığıyla hesabınıza (<1>{{supportEmail}}</1>) erişmek için kullanılabilir. Bunu kimseyle paylaşmayın. Bu tokeni bir daha görmeyeceğiniz için şimdi kopyaladığınızdan emin olun.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +346,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+          "suggestion": "此令牌可用于通过 API 调用访问您的账户（<1>{{supportEmail}}</1>）。请勿与任何人共享此令牌。由于令牌不会再次显示，请立即复制此令牌。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Token is called \"kod\" and \"shenjë\" in one string while the field is \"Tokeni\".",
+          "suggestion": "Ky token mund të përdoret për të hyrë në llogarinë tuaj (<1>{{supportEmail}}</1>) nëpërmjet thirrjeve API. Mos e ndani me askënd. Sigurohuni që ta kopjoni këtë token tani pasi nuk do ta shihni më.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the rest of the interface uses the singular.",
+          "suggestion": "<1>سيتم حذف</1> ملفاتك ومجلداتك الشخصية الموجودة في قسم {{sectionName}}، لأن الضيوف لا يمكنهم الوصول إلى هذا القسم. تظل الملفات متاحة للعرض والتنزيل لمدة <1>30 يومًا</1>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last sentence is ungrammatical (\"30 günlük görünən və endirilə bilən qalacaq\").",
+          "suggestion": "Qonaqların bu bölməyə girişi olmadığı üçün {{sectionName}} bölməsindəki şəxsi fayl və qovluqlarınız <1>silinəcək</1>. Fayllara <1>30 gün ərzində</1> baxmaq və onları endirmək mümkün olacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,19 +76,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Guest user type is Επισκέπτης, not Καλεσμένος, and εφόσον reads as a condition instead of a reason. / The Guest user type is Επισκέπτης, not καλεσμένος.",
+          "suggestion": "Τα προσωπικά σας αρχεία και οι φάκελοι στην ενότητα {{sectionName}} θα <1>διαγραφούν</1>, επειδή οι Επισκέπτες δεν έχουν πρόσβαση σε αυτήν την ενότητα. Τα αρχεία παραμένουν διαθέσιμα για προβολή και λήψη <1>για 30 ημέρες</1>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'vizualización' is a misspelling of 'visualización'.",
+          "suggestion": "Sus archivos y carpetas personales en la sección {{sectionName}} se <1>eliminarán</1>, ya que los invitados no tienen acceso a esta sección. Los archivos seguirán disponibles para su visualización y descarga <1>durante 30 días</1>.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Folders are not mentioned although they are deleted too.",
+          "suggestion": "Henkilökohtaiset tiedostosi ja kansiosi {{sectionName}}-osiossa <1>poistetaan</1>, koska vierailla ei ole pääsyä tähän osioon. Tiedostot ovat katseltavissa ja ladattavissa <1>30 päivän ajan</1>.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb is plural while the subject 'section' is singular, and the section has the wrong case.",
+          "suggestion": "Ձեր անձնական ֆայլերը և թղթապանակները {{sectionName}} բաժնում <1>կջնջվեն</1>, քանի որ այս բաժինը հասանելի չէ հյուրերին։ Ֆայլերը հասանելի կլինեն դիտելու և ներբեռնելու համար <1>30 օր</1>։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,25 +160,61 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses the informal \"ເຈົ້າ\", calls files documents and misspells \"download\" and \"delete\". / Uses the informal \"ເຈົ້າ\", calls files documents and misspells \"download\" and \"delete\". / \"File\" is translated as \"document\"; the settled term is ໄຟລ໌",
+          "suggestion": "ໄຟລ໌ ແລະ ໂຟນເດີສ່ວນຕົວຂອງທ່ານໃນພາກສ່ວນ {{sectionName}} ຈະຖືກ <1>ລຶບອອກ</1> ເນື່ອງຈາກແຂກບໍ່ມີສິດເຂົ້າເຖິງພາກສ່ວນນີ້. ໄຟລ໌ຍັງຄົງສາມາດເບິ່ງ ແລະ ດາວໂຫຼດໄດ້ <1>ເປັນເວລາ 30 ມື້</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The feminine 'dzēstas' does not agree with 'personīgie faili un mapes', which takes the masculine.",
+          "suggestion": "Jūsu personīgie faili un mapes {{sectionName}} sadaļā tiks <1>dzēsti</1>, jo Viesiem nav piekļuves šai sadaļai. Faili būs pieejami apskatei un lejupielādei <1>30 dienas</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'de {{sectionName}} sectie' is English word order; Dutch puts the name after 'sectie'.",
+          "suggestion": "Uw persoonlijke bestanden en mappen in de sectie {{sectionName}} worden <1>verwijderd</1> omdat gasten geen toegang hebben tot deze sectie. Bestanden blijven <1>30 dagen</1> beschikbaar om te bekijken en te downloaden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The English word 'for' is left inside the tag, and 'folder' is translated as 'katalog'.",
+          "suggestion": "Twoje pliki osobiste oraz foldery w sekcji {{sectionName}} zostaną <1>usunięte</1>, ponieważ Goście nie mają dostępu do tej sekcji. Pliki pozostaną dostępne do przeglądania i pobierania <1>przez 30 dni</1>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Folder is 'folder', not 'dosar', and 'dosarele ale dvs personale' and 'Invitați nu au' are ungrammatical.",
+          "suggestion": "Fișierele și folderele dvs. personale din secțiunea {{sectionName}} vor fi <1>șterse</1> deoarece Invitații nu au acces la această secțiune. Fișierele rămân disponibile pentru vizualizare și descărcare <1>timp de 30 de zile</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Deleted' and 'Guests' are replaced by wrong, meaningless words.",
+          "suggestion": "අමුත්තන්ට මෙම කොටසට ප්‍රවේශය නොමැති බැවින් {{sectionName}} කොටසේ ඇති ඔබගේ පුද්ගලික ගොනු සහ ෆෝල්ඩර <1>මකා දමනු ලැබේ</1>. ගොනු බැලීමට සහ බාගැනීමට <1>දින 30ක්</1> ලබා ගත හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +280,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Ваше личне датотеке и фолдери у одељку {{sectionName}} биће <1>обрисани</1>, јер гости немају приступ овом одељку. Датотеке остају доступне за преглед и преузимање <1>30 дана</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Vaše lične datoteke i folderi u odeljku {{sectionName}} biće <1>obrisani</1>, jer gosti nemaju pristup ovom odeljku. Datoteke ostaju dostupne za pregled i preuzimanje <1>30 dana</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +322,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Các tệp và thư mục cá nhân của bạn trong phần {{sectionName}} sẽ <1>bị xóa</1> vì Khách không có quyền truy cập vào phần này. Các tệp vẫn khả dụng để xem và tải xuống <1>trong 30 ngày</1>.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Guest type is \"Mysafir\", not \"të ftuar\", and access is \"akses\".",
+          "suggestion": "Skedarët dhe dosjet tuaja personale në seksionin {{sectionName}} do të <1>fshihen</1> pasi mysafirët nuk kanë akses në këtë seksion. Skedarët mbeten të disponueshëm për shikim dhe shkarkim <1>për 30 ditë</1>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Uncover insights' became 'discover notions', and the case ending after «Ask AI» is missing.",
+          "suggestion": "Վերլուծեք տվյալները «Ask AI»-ի միջոցով, ստեղծեք գծապատկերներ և բացահայտեք օգտակար տեղեկություններ։ Սկսելու համար ընտրեք ձև և սեղմեք «Ask AI»։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The particles after 'Ask AI' must be '로' and '를'.",
+          "suggestion": "\"Ask AI\"로 데이터를 분석하고, 차트를 만들고, 인사이트를 발견하세요. 시작하려면 양식을 선택하고 \"Ask AI\"를 클릭하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form is 'формуляр' in the interface, not 'форма'. / Form is 'формуляр' in the interface, not 'форма'.",
+          "suggestion": "Анализирайте данните с \"Ask AI\", създавайте диаграми и откривайте прозрения. Изберете формуляр и кликнете върху \"Ask AI\", за да започнете.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The object 'data' is lost in the first sentence and 'aby ste sa mohli začať' is ungrammatical.",
+          "suggestion": "Analyzujte údaje pomocou \"Ask AI\", vytvárajte grafy a odhaľujte poznatky. Začnite tým, že vyberiete formulár a kliknete na \"Ask AI\".",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"anlayışlar\" means \"concepts\", not insights.",
+          "suggestion": "\"AI-dən soruşun\" funksiyası ilə məlumatları təhlil edin, qrafiklər yaradın və dəyərli nəticələr əldə edin. Başlamaq üçün bir forma seçin və \"AI-dən soruşun\" düyməsini basın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'vematu' is not a word; form is 'veidlapa', and 'Analizēj' is a broken form.",
+          "suggestion": "Analizējiet datus ar \"Jautāt MI\", veidojiet diagrammas un atklājiet ieskatus. Atlasiet veidlapu un noklikšķiniet uz \"Jautāt MI\", lai sāktu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Charts\" is translated as \"tables\"; the sibling string says ແຜນວາດ. / \"Charts\" is translated as \"tables\"; the sibling string says ແຜນວາດ.",
+          "suggestion": "ວິເຄາະຂໍ້ມູນດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່. ເລືອກແບບຟອມ ແລະ ຄລິກ «Ask AI» ເພື່ອເລີ່ມຕົ້ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

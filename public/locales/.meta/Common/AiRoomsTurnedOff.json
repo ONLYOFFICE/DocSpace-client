@@ -22,49 +22,121 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The section was renamed from \"AI rooms\" to \"AI Chat\"; the message still uses the old name.",
+          "suggestion": "AI has been turned off. AI Chat is unavailable until the Full admin turns it on again.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old section name 'AI rooms'; the section is now called دردشة الذكاء الاصطناعي. / Uses the old section name 'AI rooms'; the section is now called دردشة الذكاء الاصطناعي.",
+          "suggestion": "تم إيقاف الذكاء الاصطناعي. لن تتوفر دردشة الذكاء الاصطناعي حتى يعيد المسؤول العام تشغيله.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Copies the old section name \"AI rooms\"; the section is now called \"AI söhbəti\".",
+          "suggestion": "AI söndürülüb. Super administrator onu yenidən aktivləşdirənə qədər AI söhbəti əlçatan olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses the old section name 'ИИ стаи'; the section is called 'ИИ Чат'.",
+          "suggestion": "ИИ е изключен. ИИ Чат няма да е наличен, докато суперадминистраторът не включи ИИ отново.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "AI is feminine elsewhere, here neuter 'bylo' with a mismatched pronoun 'je', and the section is now called AI Chat, not AI rooms.",
+          "suggestion": "AI byla vypnuta. AI Chat nebude dostupný, dokud ji supersprávce znovu nezapne.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'KI-Chat' in the interface; 'KI-Räume' is the old name.",
+          "suggestion": "KI wurde deaktiviert. Der KI-Chat ist nicht verfügbar, bis der Super-Administrator die KI wieder aktiviert.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses the old section name 'AI rooms' instead of 'Συνομιλία AI', and AI is feminine while most of the interface says 'το AI'.",
+          "suggestion": "Το AI απενεργοποιήθηκε. Η Συνομιλία AI δεν θα είναι διαθέσιμη μέχρι ο υπερδιαχειριστής να το ενεργοποιήσει ξανά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'Chat con IA'; the message still uses the old name 'salas de IA'.",
+          "suggestion": "La IA se ha desactivado. El Chat con IA no estará disponible hasta que el superadministrador la vuelva a activar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -88,67 +160,166 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The section is now called 'Chat IA'; 'stanze IA' is its old name.",
+          "suggestion": "L'IA è stata disattivata. La sezione Chat IA non sarà disponibile finché il superamministratore non la riattiverà.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is named 「AIチャット」; 「AIルーム」 is its old name",
+          "suggestion": "AIがオフになりました。スーパー管理者が再びオンにするまで、AIチャットは利用できません。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is now called 'AI 채팅', the message still uses the old name 'AI 방'.",
+          "suggestion": "AI가 꺼졌습니다. 슈퍼 관리자가 다시 켤 때까지 AI 채팅을 사용할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses the old section name \"AI rooms\"; the section is now called ການສົນທະນາດ້ວຍ AI",
+          "suggestion": "AI ຖືກປິດແລ້ວ. ການສົນທະນາດ້ວຍ AI ຈະບໍ່ພ້ອມໃຊ້ງານຈົນກວ່າຜູ້ດູແລລະບົບສູງສຸດຈະເປີດມັນອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The section is called 'MI čats' now; 'MI telpas' is its old name.",
+          "suggestion": "MI ir izslēgts. MI čats nebūs pieejams, līdz superadministrators atkal ieslēgs MI.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'AI-Chat' in the interface; 'AI-kamers' is its old name.",
+          "suggestion": "AI is uitgeschakeld. AI-Chat is niet beschikbaar totdat de superbeheerder AI weer inschakelt.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is neuter here but feminine in the sibling messages ('AI nie jest aktywna'), and the section is now called 'Czat AI', not 'Pokoje AI'.",
+          "suggestion": "AI została wyłączona. Czat AI będzie niedostępny, dopóki superadministrator ponownie jej nie włączy.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the old section name \"salas de IA\"; the section is now the AI Chat.",
+          "suggestion": "A IA foi desativada. O Chat de IA fica indisponível até que o superadministrador a volte a ativar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The section is now called 'Chat de IA'; the message still uses the old name 'salas de IA'.",
+          "suggestion": "A IA foi desativada. O Chat de IA ficará indisponível até que o superadministrador a ative novamente.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is now named 'Chat cu IA'; 'Sălile IA' is its old name.",
+          "suggestion": "IA a fost dezactivată. Chatul cu IA nu va fi disponibil până când superadministratorul o reactivează.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is now called 'ИИ-чат'; 'ИИ-комнаты' is its old name.",
+          "suggestion": "ИИ отключен. ИИ-чат будет недоступен, пока суперадминистратор снова не включит ИИ.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -160,13 +331,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "AI is feminine in all other strings but neuter here ('bolo vypnuté', 'ho'), and the section is now called AI Chat.",
+          "suggestion": "AI bola vypnutá. AI Chat nebude dostupný, kým ju supersprávca znova nezapne.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called 'AI klepet' now; 'Sobe AI' is its old name.",
+          "suggestion": "AI je izklopljen. AI klepet ne bo na voljo, dokler ga superskrbnik znova ne vklopi.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +367,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "АИ is feminine here but masculine in all sibling messages, and the section is no longer called 'АИ собе'.",
+          "suggestion": "АИ је искључен. АИ ћаскање неће бити доступно док га суперадминистратор поново не укључи.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is feminine here but masculine elsewhere (AI je pauziran), and the section is no longer called AI rooms.",
+          "suggestion": "AI je isključen. AI ćaskanje neće biti dostupno dok superadministrator ponovo ne uključi AI.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,19 +403,46 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is called \"Чат AI\" in the interface; \"Кімнати AI\" is its old name.",
+          "suggestion": "AI вимкнено. Чат AI буде недоступний, доки суперадміністратор знову не ввімкне AI.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the old section name 'Phòng AI'; the section is now called 'Trò chuyện AI'.",
+          "suggestion": "AI đã bị tắt. Trò chuyện AI sẽ không khả dụng cho đến khi siêu quản trị viên bật lại.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The section is named 'AI 对话' now; 'AI 房间' is its old name, which the user cannot find.",
+          "suggestion": "AI 已被关闭。在超级管理员重新开启之前，AI 对话将不可用。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

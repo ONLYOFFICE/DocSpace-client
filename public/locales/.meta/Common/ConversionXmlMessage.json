@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The opening quote is attached to the preceding word with a space inside the quotes, and 'file' became 'document'.",
+          "suggestion": "سيتم تحويل الملف الذي تفتحه إلى تنسيق Office Open XML (docx أو xlsx) لعرض وتحرير أسرع.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -76,7 +85,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma closing the relative clause is missing, the space before '-muotoon' is missing, and the ending 'saavuttamiseksi' is a clumsy calque.",
+          "suggestion": "Avaamasi tiedosto muunnetaan Office Open XML -muotoon (docx tai xlsx) katselun ja muokkaamisen nopeuttamiseksi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -112,7 +130,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the conversion is done \"for the elegance of viewing\"; the point is faster viewing and editing of the file. / \"File\" is translated as \"document\", the settled term is ໄຟລ໌; the word \"elegance\" is added",
+          "suggestion": "ໄຟລ໌ທີ່ທ່ານເປີດຈະຖືກປ່ຽນເປັນຮູບແບບ Office Open XML (docx ຫຼື xlsx) ເພື່ອໃຫ້ເບິ່ງ ແລະ ແກ້ໄຂໄດ້ໄວຂຶ້ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +151,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with 'formaat' needs a hyphen.",
+          "suggestion": "Het bestand dat u opent, wordt omgezet naar het Office Open XML-formaat (docx of xlsx) zodat u het sneller kunt bekijken en bewerken.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -184,7 +220,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is translated as 'dokument', although the message also covers spreadsheets.",
+          "suggestion": "Datoteka koju otvarate biće konvertovana u Office Open XML format (docx ili xlsx) radi bržeg pregleda i uređivanja.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -209,6 +254,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"dë\" is a typo for the future particle \"do\".",
+          "suggestion": "Skedari që hapni do të konvertohet në formatin Office Open XML (docx ose xlsx) për shikim dhe redaktim më të shpejtë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -34,13 +34,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Missing hamza: 'الى' must be 'إلى'.",
+          "suggestion": "<1>{{displayName}}</1> يدعوك للانضمام إلى مساحة العمل <1>{{spaceAddress}}</1> للتعاون الآمن في المستندات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The ending \"-ə\" is attached to an arbitrary address and \"iş sahəsi\" stands before the name; the sibling room string has the right order.",
+          "suggestion": "<1>{{displayName}}</1> təhlükəsiz sənəd əməkdaşlığı üçün sizi <1>{{spaceAddress}}</1> iş sahəsinə qoşulmağa dəvət edir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,7 +106,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"միանալու աշխատանքային տարածք {{spaceAddress}}-ին\" has the case ending on the address instead of the noun, and \"document\" is singular.",
+          "suggestion": "<1>{{displayName}}</1>-ը հրավիրում է ձեզ միանալ <1>{{spaceAddress}}</1> աշխատանքային տարածքին՝ փաստաթղթերի անվտանգ համագործակցության համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +127,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "「共同作業をするように」 is the wrong connective for purpose; the room sibling has 「ために」",
+          "suggestion": "<1>{{displayName}}</1>さんは、安全なドキュメント共同作業をするために、ワークスペース <1>{{spaceAddress}}</1>へあなたを招待しています。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -136,7 +172,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "Brazilian 'convida você para participar do', and 'colaboração segura de documentos' is a calque of 'document collaboration'.",
+          "suggestion": "<1>{{displayName}}</1> convida-o(a) a participar no espaço de trabalho <1>{{spaceAddress}}</1> para colaborar em documentos de forma segura.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -178,19 +223,46 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"bashkëpunim të sigurt të dokumentit\" says the document collaborates; collaboration is on documents.",
+          "suggestion": "<1>{{displayName}}</1> ju fton të bashkoheni në hapësirën e punës <1>{{spaceAddress}}</1> për bashkëpunim të sigurt në dokumente.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Документ сарадњу' puts two nouns together as in English, which is ungrammatical in Serbian.",
+          "suggestion": "<1>{{displayName}}</1> вас позива да приступите радном простору <1>{{spaceAddress}}</1> за безбедну сарадњу на документима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Sigurnu dokument saradnju' copies the English noun stack and is ungrammatical.",
+          "suggestion": "<1>{{displayName}}</1> vas poziva da pristupite radnom prostoru <1>{{spaceAddress}}</1> radi bezbedne saradnje na dokumentima.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+          "suggestion": "Bu sənədi çap edin və təhlükəsiz yerdə saxlayın, ya da şifrələnmiş seyfdə saxlayın. Onu Endirmələr qovluğunda və ya şifrələnməmiş bulud yaddaşında qoymayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+          "suggestion": "Отпечатайте този документ и го съхранявайте на сигурно място или го запазете в криптиран трезор. Не го оставяйте в папката „Изтегляния“ или в некриптирано облачно хранилище.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,19 +100,46 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encrypted is 'կոդավորված' and folder is 'թղթապանակ' elsewhere. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'; 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Տպեք այս փաստաթուղթը և պահեք ապահով տեղում կամ պահպանեք կոդավորված պահոցում: Մի թողեք այն «Ներբեռնումներ» թղթապանակում կամ չկոդավորված ամպային պահեստում:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Formal 'Stampi, conservi, salvi, lasci' while the interface addresses the user as 'tu'.",
+          "suggestion": "Stampa questo documento e conservalo in un luogo sicuro, oppure salvalo in una cassaforte crittografata. Non lasciarlo nella cartella Download né in uno spazio di archiviazione cloud non crittografato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "この文書を印刷して安全な場所に保管するか、暗号化された保管場所に保存してください。ダウンロードフォルダや暗号化されていないクラウドストレージに放置しないでください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Folder is 'folder', not 'dosar'.",
+          "suggestion": "Imprimați acest document și păstrați-l într-un loc sigur sau stocați-l într-un seif criptat. Nu îl lăsați în folderul Descărcări sau într-un spațiu de stocare cloud necriptat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,13 +232,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', not 'фасцикла'.",
+          "suggestion": "Одштампајте овај документ и чувајте га на безбедном месту или га сачувајте у шифрованом сефу. Не остављајте га у фолдеру „Преузимања“ нити у нешифрованом складишту у облаку.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Odštampajte ovaj dokument i čuvajte ga na bezbednom mestu ili ga sačuvajte u šifrovanom sefu. Ne ostavljajte ga u folderu „Preuzimanja“ niti u nešifrovanom skladištu u oblaku.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

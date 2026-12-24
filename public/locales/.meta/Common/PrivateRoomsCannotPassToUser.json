@@ -160,7 +160,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The user is referred to as 'he', while the interface uses the neutral pronoun.",
+          "suggestion": "තෝරාගත් පරිශීලකයාට මෙම ගිණුමේ සංකේතිත කාමර භාර ගත නොහැක. ඔවුන්ට සංකේතාංකන යතුරක් සහ එම කාමරවල සියලුම සංකේතිත ගොනු වෙත ප්‍රවේශය අවශ්‍ය වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +205,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as if an encryption key were needed for each file; the user needs one key and access to every file.",
+          "suggestion": "Seçilen kullanıcı bu hesabın şifreli odalarını devralamaz. Bunun için bir şifreleme anahtarına ve bu odalardaki her şifreli dosyaya erişime ihtiyacı var.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +226,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Người dùng đã chọn không thể tiếp quản các phòng mã hoá của tài khoản này. Họ cần có khoá mã hoá và quyền truy cập vào mọi tệp được mã hoá trong các phòng đó.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

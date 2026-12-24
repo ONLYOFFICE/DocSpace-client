@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Почиващите данни' (data having a rest) is a calque; the technical term is 'данни в покой'.",
+          "suggestion": "{{organizationName}} използва AES-256 криптиране за защита на данните в покой в хранилището.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The hyphen between 'AES-256' and 'salausta' is missing.",
+          "suggestion": "{{organizationName}} käyttää AES-256-salausta suojatakseen tallennustilan tietoja lepotilassa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo in 'պահեստում', the article is glued to the variable, and 'encryption' is 'կոդավորում'. / 'պահեստւմ' is a misspelling and the article needs a hyphen after the variable.",
+          "suggestion": "{{organizationName}}-ը պահեստում պահվող տվյալները պաշտպանում է AES-256 կոդավորմամբ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Data at rest\" is a calque nobody would write; the checkbox above says ຂໍ້ມູນທີ່ເກັບໄວ້. / \"Data at rest\" is a calque nobody would write; the checkbox above says ຂໍ້ມູນທີ່ເກັບໄວ້.",
+          "suggestion": "{{organizationName}} ນຳໃຊ້ການເຂົ້າລະຫັດ AES-256 ເພື່ອປົກປ້ອງຂໍ້ມູນທີ່ເກັບໄວ້ໃນບ່ອນເກັບຂໍ້ມູນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'at rest' is left in English, and 'tijdens het opslaan' means while saving, not in storage.",
+          "suggestion": "{{organizationName}} maakt gebruik van AES-256-versleuteling om gegevens in de opslag te beschermen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'din stocarea' is ungrammatical and names the process; the place is 'spațiul de stocare'.",
+          "suggestion": "{{organizationName}} folosește criptarea AES-256 pentru protejarea datelor inactive din spațiul de stocare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +208,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encryption is සංකේතාංකනය in the interface, not සංකේතනය, and the විසින් agent does not fit the active verb.",
+          "suggestion": "ගබඩාවේ ඇති දත්ත ආරක්ෂා කිරීම සඳහා {{organizationName}} AES-256 සංකේතාංකනය භාවිතා කරයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The adverb is needed ('neaktívne uložených'), as in the checkbox label of the same setting.",
+          "suggestion": "{{organizationName}} používa šifrovanie AES-256 na zabezpečenie neaktívne uložených údajov v úložisku.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,19 +244,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is 'шифровање', not 'енкрипција'.",
+          "suggestion": "{{organizationName}} користи AES-256 шифровање за заштиту података у мировању у складишту.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is šifrovanje elsewhere.",
+          "suggestion": "{{organizationName}} koristi AES-256 šifrovanje za zaštitu podataka u mirovanju u skladištu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'dinlenimdeki veriler' is a literal calque of 'at rest'; the usual IT term is 'bekleyen veriler'. / 'dinlenimdeki veriler' is a literal calque of 'at rest'; the usual IT term is 'bekleyen veriler'.",
+          "suggestion": "{{organizationName}}, depolamadaki bekleyen verileri korumak için AES-256 şifreleme kullanır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -196,13 +295,37 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'bộ nhớ' suggests memory; the storage is 'kho lưu trữ'.",
+          "suggestion": "{{organizationName}} sử dụng mã hóa AES-256 để bảo vệ dữ liệu ở trạng thái nghỉ trong kho lưu trữ.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"ekriptimin\" is a typo and \"përdorni\" addresses the user instead of stating what the product uses.",
+          "suggestion": "{{organizationName}} përdor enkriptimin AES-256 për të mbrojtur të dhënat në pushim në ruajtje.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

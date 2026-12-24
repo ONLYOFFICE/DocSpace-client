@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"İstifadəçi uğursuz giriş cəhdlərinin\" lacks the genitive and the sentence is needlessly tangled.",
+          "suggestion": "İş sahənizi brute-force hücumlarından qorumaq üçün uğursuz giriş cəhdlərinə limit təyin edin. Limitə çatdıqda müvafiq IP ünvanı müvəqqəti olaraq bloklanacaq və ya aktivdirsə, CAPTCHA göstəriləcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Երբ սահմանաչափը հասնում է' says 'when the limit arrives'; a limit is reached ('լրանում է').",
+          "suggestion": "Սահմանեք մուտքի ձախողված փորձերի սահմանաչափ՝ Ձեր աշխատանքային տարածքը brute-force հարձակումներից պաշտպանելու համար: Երբ սահմանաչափը լրանում է, կապված IP հասցեն ժամանակավորապես արգելափակվում է կամ ցուցադրվում է CAPTCHA, եթե այն միացված է:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +124,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Brute-force\" is a literal \"strong force\" here, while the section title above keeps Brute Force",
+          "suggestion": "ກຳນົດຂອບເຂດຈຳກັດຂອງຄວາມພະຍາຍາມເຂົ້າສູ່ລະບົບທີ່ບໍ່ສຳເລັດ ເພື່ອປົກປ້ອງພື້ນທີ່ເຮັດວຽກຂອງທ່ານຈາກການໂຈມຕີແບບ Brute Force. ເມື່ອເຖິງຂອບເຂດຈຳກັດ, ທີ່ຢູ່ IP ທີ່ກ່ຽວຂ້ອງຈະຖືກຫ້າມຊົ່ວຄາວ ຫຼືສະແດງ CAPTCHA ຖ້າເປີດໃຊ້ງານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +145,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'brute-force-aanvallen' is split.",
+          "suggestion": "Stel een limiet in voor mislukte aanmeldpogingen om uw werkruimte te beschermen tegen brute-force-aanvallen. Zodra de limiet is bereikt, wordt het bijbehorende IP-adres tijdelijk geblokkeerd of moet een CAPTCHA worden ingevuld, indien ingeschakeld.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "IP is given as an obscure Sinhala abbreviation unlike other strings, and 'enabled' is not the settled term.",
+          "suggestion": "ඔබේ වැඩ අවකාශය බෲට් ෆෝර්ස් ප්‍රහාරවලින් ආරක්ෂා කිරීමට අසාර්ථක පිවිසුම් උත්සාහයන් සඳහා සීමාවක් සකසන්න. සීමාවට ළඟා වූ විට, අදාළ IP ලිපිනය තාවකාලිකව තහනම් කෙරේ, නැතහොත් සක්‍රිය කර ඇත්නම් CAPTCHA එකක් පෙන්වනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +211,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "English 'brute force' is left in the text.",
+          "suggestion": "Nastavite omejitev neuspešnih poskusov prijave, da zaščitite delovni prostor pred napadi z grobo silo. Ko je omejitev dosežena, je povezani naslov IP začasno blokiran ali pa se, če je omogočeno, prikaže CAPTCHA.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -196,7 +250,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Атак грубою силою\" is a calque; the title of this setting says \"перебір паролів\".",
+          "suggestion": "Установіть ліміт невдалих спроб входу, щоб захистити робочий простір від атак методом перебору паролів. Коли ліміт буде досягнуто, пов’язана IP-адреса буде тимчасово заблокована або, якщо ввімкнено, їй буде запропоновано капчу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'暴力攻击' is a violent attack; the title of the same section uses the correct term '暴力破解'.",
+          "suggestion": "设置登录失败次数限制，保护工作区免遭暴力破解攻击。达到限制后，相关 IP 地址将被暂时禁止访问；如果已启用验证码，则会要求输入验证码。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

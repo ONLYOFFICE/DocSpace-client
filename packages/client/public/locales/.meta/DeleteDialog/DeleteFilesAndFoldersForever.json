@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_tag",
+          "severity": "minor",
+          "description": "The bold tags wrap only the counts instead of the words with the counts, unlike the sibling strings.",
+          "suggestion": "أنت على وشك حذف <strong>ملفات ({{filesCount}})</strong> و<strong>مجلدات ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The sentence is broken and \"folder\" is an unreadable non-word; it must be \"qovluq\".",
+          "suggestion": "Siz <strong>faylları ({{filesCount}})</strong> və <strong>qovluqları ({{foldersCount}})</strong> silmək üzrəsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +64,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Mazat se vám mají' is not Czech and does not say who deletes.",
+          "suggestion": "Chystáte se smazat <strong>soubory ({{filesCount}})</strong> a <strong>složky ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Sie werden ... löschen' reads as a prediction or an order; 'you are about to' is 'Sie sind dabei' in the other dialogs.",
+          "suggestion": "Sie sind dabei, die <strong>Dateien ({{filesCount}})</strong> und <strong>Ordner ({{foldersCount}})</strong> zu löschen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +118,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Դուք պատրաստվում եք ջնջել <strong>ֆայլեր ({{filesCount}})</strong> և <strong>թղթապանակներ ({{foldersCount}})</strong>։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +139,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The particle を stands inside the tags before the counts and breaks the sentence.",
+          "suggestion": "<strong>ファイル（{{filesCount}}）</strong>と<strong>フォルダ（{{foldersCount}}）</strong>を削除しようとしています。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +160,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ທ່ານກຳລັງຈະລຶບ <strong>ໄຟລ໌ ({{filesCount}})</strong> ແລະ <strong>ໂຟນເດີຕ່າງໆ ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,19 +181,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The Dutch idiom is 'op het punt staan', not 'op het punt zijn'.",
+          "suggestion": "U staat op het punt om de <strong>bestanden ({{filesCount}})</strong> en <strong>mappen ({{foldersCount}})</strong> te verwijderen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'you will mark for deletion', while the items are deleted permanently at once.",
+          "suggestion": "Zamierzasz usunąć <strong>pliki ({{filesCount}})</strong> i <strong>foldery ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "Está prestes a eliminar os <strong>ficheiros ({{filesCount}})</strong> e <strong>pastas ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,7 +238,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The bracketed number stands before a genitive plural ('(1) файлов'), which is wrong for many numbers and not how counts are written.",
+          "suggestion": "Вы собираетесь удалить <strong>файлы ({{filesCount}})</strong> и <strong>папки ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -160,37 +259,91 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'priečinok', and the text says deletion 'will continue' instead of warning about it.",
+          "suggestion": "Chystáte sa odstrániť <strong>súbory ({{filesCount}})</strong> a <strong>priečinky ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'foldere' is not Slovenian; also the text says deletion is running instead of being about to start.",
+          "suggestion": "Izbrisali boste <strong>datoteke ({{filesCount}})</strong> in <strong>mape ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"foldet\" is a broken word for folders, and \"shuar\" (extinguish) is used instead of \"fshi\" (delete).",
+          "suggestion": "Jeni gati të fshini <strong>skedarët ({{filesCount}})</strong> dhe <strong>dosjet ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', and the sibling dialogs use formal address.",
+          "suggestion": "Спремате се да обришете <strong>датотеке ({{filesCount}})</strong> и <strong>фолдере ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl, and the informal 'ćeš' differs from the formal sibling strings. / File is datoteka, not fajl.",
+          "suggestion": "Spremate se da obrišete <strong>datoteke ({{filesCount}})</strong> i <strong>foldere ({{foldersCount}})</strong>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Klasör' is misspelled as 'klör', and the sentence says the files are about to delete.",
+          "suggestion": "<strong>Dosyaları ({{filesCount}})</strong> ve <strong>klasörleri ({{foldersCount}})</strong> silmek üzeresiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

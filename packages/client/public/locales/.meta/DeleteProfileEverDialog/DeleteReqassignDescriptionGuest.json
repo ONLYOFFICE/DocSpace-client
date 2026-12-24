@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The singular {{userCaption}} is followed by the plural pronoun 'دعوتهم'.",
+          "suggestion": "سيتم حذف {{userCaption}} من جميع الغرف التي تمت دعوته إليها. ستتم تلقائيًا إعادة تعيين المستندات التي أنشأها هذا {{userCaption}} في الغرف إلى مالكي الغرف.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,25 +49,61 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is 'гост' or 'гости' in lower case, so the sentence starts with a small letter and gives 'гост ще бъдат изтрити' or 'този гости'.",
+          "suggestion": "При изтриване на {{userCaption}} се премахва достъпът до всички стаи, за които е получена покана. Документите, създадени от {{userCaption}} в стаите, ще бъдат автоматично преназначени на собствениците на стаите.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted 'host' or 'hosté' starts the sentence in lower case and does not agree: 'hosté bude smazán', 'tímto host'.",
+          "suggestion": "Účet ({{userCaption}}) bude smazán ze všech místností, do kterých byl pozván. Dokumenty, které tento účet ({{userCaption}}) vytvořil v místnostech, budou automaticky přeřazeny vlastníkům místností.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room owner is 'Raumbesitzer' in the interface, not 'Raumeigentümer'.",
+          "suggestion": "Der {{userCaption}} wird aus allen Räumen entfernt, in die er eingeladen wurde. Dokumente, die von diesem {{userCaption}} in Räumen erstellt wurden, werden automatisch den Raumbesitzern neu zugewiesen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The caption is inserted in the nominative, so it cannot follow 'από αυτό το'; the documents go to the owners of several rooms, not of one, and owner is κάτοχος. / Owner is κάτοχος elsewhere, and the article before the second {{userCaption}} does not agree with the first.",
+          "suggestion": "Ο {{userCaption}} θα διαγραφεί από όλα τα δωμάτια στα οποία είχε προσκληθεί. Τα έγγραφα που δημιούργησε σε δωμάτια αυτός ο {{userCaption}} θα ανατεθούν αυτόματα στους κατόχους των δωματίων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,13 +115,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted nominative noun does not fit 'Tämän ... luomat', 'heidät' does not agree with a singular guest, and the owners became one owner.",
+          "suggestion": "Huomaa: {{userCaption}} poistetaan kaikista huoneista, joihin kutsu on saatu. Huoneissa olevat asiakirjat, joiden luoja on {{userCaption}}, siirretään automaattisesti huoneiden omistajille.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Several rooms and their owners are meant, not the owners of one room, and reassign is 'réaffecter' in this dialog.",
+          "suggestion": "L'{{userCaption}} sera supprimé de toutes les salles dans lesquelles il a été invité. Les documents créés par cet {{userCaption}} dans les salles seront automatiquement réaffectés aux propriétaires des salles.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,49 +151,121 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is 'ospite' or 'ospiti', so the text reads 'Il ospite'; the elided article is needed.",
+          "suggestion": "L'{{userCaption}} verrà eliminato da tutte le stanze in cui è stato invitato. I documenti creati da questo {{userCaption}} nelle stanze saranno automaticamente riassegnati ai proprietari delle stanze.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 「所有者」 in the interface, not 「オーナー」",
+          "suggestion": "招待されたすべてのルームから、{{userCaption}}が削除されます。この{{userCaption}}がルームで作成したドキュメントは、自動的にルーム所有者に再割り当てされます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, not 룸. / Room is '방' in the interface, not '룸'.",
+          "suggestion": "{{userCaption}}이/가 초대된 모든 방에서 삭제됩니다. 방에서 이 {{userCaption}}이/가 만든 문서는 자동으로 방 소유자에게 재할당됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "critical",
+          "description": "The sentence opens with a garbled non-word (\"caption noun\") that has no counterpart in English, and \"delete\" is misspelled.",
+          "suggestion": "{{userCaption}} ຈະຖືກລຶບອອກຈາກຫ້ອງທັງໝົດທີ່ຖືກເຊີນເຂົ້າ. ເອກະສານທີ່ {{userCaption}} ສ້າງໃນຫ້ອງຈະຖືກມອບໝາຍຄືນໃໝ່ໃຫ້ເຈົ້າຂອງຫ້ອງໂດຍອັດຕະໂນມັດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Number does not agree ('tiks izdzēsts' and 'viņi tika uzaicināti'), and the nominative caption is used where a genitive is needed ('viesis dokumenti').",
+          "suggestion": "Atlasītais {{userCaption}} tiks izdzēsts no visām telpām, uz kurām tika uzaicināts. Dokumenti, ko šis {{userCaption}} izveidoja telpās, tiks automātiski piešķirti telpu īpašniekiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Kamereigenaren' is one word, and plural 'ze' refers to a single guest.",
+          "suggestion": "De {{userCaption}} wordt verwijderd uit alle kamers waarvoor deze was uitgenodigd. Documenten die door deze {{userCaption}} in kamers zijn aangemaakt, worden automatisch opnieuw toegewezen aan de kamereigenaren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted 'gość' or 'goście' gives 'Użytkownik goście zostanie usunięty' and 'przez użytkownika gość'.",
+          "suggestion": "Wybrane konta ({{userCaption}}) zostaną usunięte ze wszystkich pokoi, do których je zaproszono. Dokumenty utworzone w pokojach z tych kont ({{userCaption}}) zostaną automatycznie przypisane właścicielom pokoi.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "O {{userCaption}} será eliminado de todas as salas para as quais foi convidado. Os documentos criados por este {{userCaption}} nas salas serão automaticamente reatribuídos aos proprietários das salas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,19 +277,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The caption is inserted as lowercase 'invitat' or plural 'invitați', which breaks 'va fi eliminat' and 'acest utilizator invitați'; 'în sălile' is also ungrammatical.",
+          "suggestion": "Contul selectat ({{userCaption}}) va fi eliminat din toate sălile la care a fost invitat. Documentele create în săli de acest cont ({{userCaption}}) vor fi reatribuite automat proprietarilor sălilor.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The code inserts lowercase 'гость' or 'гости', giving 'гости будет удален' and 'созданные этим гость'.",
+          "suggestion": "Будет выполнено удаление из всех комнат, в которые были отправлены приглашения ({{userCaption}}). Созданные в комнатах документы (автор: {{userCaption}}) будут автоматически переназначены владельцам комнат.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'rooms that were deployed' instead of rooms the guest was invited to.",
+          "suggestion": "{{userCaption}} ආරාධනා ලැබූ සියලු කාමරවලින් ඉවත් කරනු ලැබේ. මෙම {{userCaption}} විසින් කාමර තුළ සාදන ලද ලේඛන ස්වයංක්‍රීයව කාමර හිමිකරුවන්ට නැවත පවරනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,19 +328,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Lastnikom sobe' speaks of several owners of one room; the owners of the rooms are meant.",
+          "suggestion": "{{userCaption}} bo izbrisan iz vseh sob, v katere je bil povabljen. Dokumenti, ki jih je {{userCaption}} ustvaril v sobah, bodo samodejno dodeljeni lastnikom sob.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "{{userCaption}} is 'гост' or 'гости', so the singular 'обрисан', 'овај' and 'креирао' clash with it and with the plural 'позвани'.",
+          "suggestion": "Брисање ће уклонити приступ свим собама у које је упућен позив ({{userCaption}}). Документи креирани у собама са обрисаних налога ({{userCaption}}) биће аутоматски додељени власницима соба.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The caption is inserted as lowercase 'gost' or 'gosti', so the singular verbs clash with it and with 'su pozvani', and the sentence starts with a small letter.",
+          "suggestion": "{{userCaption}}: uklanjanje iz svih soba u koje je upućen poziv. Dokumenti kreirani u sobama ({{userCaption}}) biće automatski dodeljeni vlasnicima soba.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,19 +379,52 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The caption is inserted in the nominative (\"гість буде видалено\", \"створені гість\"), and \"до яких було запрошено\" has no object.",
+          "suggestion": "З усіх кімнат, до яких було надано доступ, буде видалено: {{userCaption}}. Документи, створені в кімнатах із видалених облікових записів ({{userCaption}}), буде автоматично перепризначено власникам кімнат.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'in this room', while documents in all rooms are reassigned; reassign is 'chuyển giao' in this dialog.",
+          "suggestion": "{{userCaption}} sẽ bị xóa khỏi tất cả các phòng mà họ được mời. Tài liệu do {{userCaption}} này tạo trong các phòng sẽ tự động được chuyển giao lại cho chủ sở hữu phòng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English article \"The\" is left at the start, and the singular and plural forms do not agree.",
+          "suggestion": "Llogaria ({{userCaption}}) do të fshihet nga të gjitha dhomat ku është ftuar. Dokumentet e krijuara në dhoma nga kjo llogari ({{userCaption}}) do t'u ricaktohen automatikisht pronarëve të dhomave.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

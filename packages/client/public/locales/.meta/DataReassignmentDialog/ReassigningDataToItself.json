@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Take a considerable time' is unidiomatic; 'a considerable amount of time' is needed.",
+          "suggestion": "The process of data reassignment from user <0>{{fromUser}}</0> to user <1>{{toUser}}</1> <2>{{you}}</2> has started. Please note that it may take a considerable amount of time.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Известно време' means 'some time', while the text warns that it may take a considerable time.",
+          "suggestion": "Процесът по преназначаване на данни от потребител <0>{{fromUser}}</0> към потребител <1>{{toUser}}</1> <2>{{you}}</2> започна. Моля, имайте предвид, че може да отнеме доста време.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that functions ('toimintojen') are transferred instead of data.",
+          "suggestion": "Tietojen siirto käyttäjältä <0>{{fromUser}}</0> käyttäjälle <1>{{toUser}}</1> <2>{{you}}</2> on alkanut. Huomaa, että tämä saattaa kestää kauan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'from user ... to user' became 'reassignment by the user', so the direction of the transfer is lost.",
+          "suggestion": "<0>{{fromUser}}</0> օգտատիրոջից <1>{{toUser}}</1> <2>{{you}}</2> օգտատիրոջը տվյալների վերաբաշխման գործընթացը սկսվեց։ Խնդրում ենք նկատի ունենալ, որ դա կարող է զգալի ժամանակ պահանջել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,13 +130,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+          "suggestion": "ユーザー<0>{{fromUser}}</0>からユーザー<1>{{toUser}}</1> <2>{{you}}</2>へのデータ再割り当て処理が開始されました。時間がかかる場合があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The '(you)' mark is cut off from the name by '사용자,' and reads as a second recipient.",
+          "suggestion": "<0>{{fromUser}}</0> 사용자에서 <1>{{toUser}}</1> <2>{{you}}</2> 사용자로의 데이터 재할당 프로세스가 시작되었습니다. 상당한 시간이 소요될 수 있으니 주의하시기 바랍니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +166,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Uz lietotāja' means 'on the user'; the dative 'lietotājam' is needed, as in the sibling string.",
+          "suggestion": "Ir sākts datu atkārtotas piešķiršanas process no lietotāja <0>{{fromUser}}</0> lietotājam <1>{{toUser}}</1> <2>{{you}}</2>. Ņemiet vērā, ka tas var aizņemt daudz laika.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'usuário', 'Observe que' and 'levar um tempo'; the interface says 'Tenha em atenção'. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "O processo de reatribuição de dados do utilizador <0>{{fromUser}}</0> para o utilizador <1>{{toUser}}</1> <2>{{you}}</2> foi iniciado. Tenha em atenção que pode demorar um tempo considerável.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before the second user name is missing, so the words run together.",
+          "suggestion": "Procesul de reatribuire de date de la utilizatorul <0>{{fromUser}}</0> la utilizatorul <1>{{toUser}}</1> <2>{{you}}</2> a demarat. Vă rugăm să rețineți că acest proces poate dura o perioadă considerabilă de timp.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The word for 'user' is misspelled.",
+          "suggestion": "<0>{{fromUser}}</0> පරිශීලකයාගෙන් <1>{{toUser}}</1> <2>{{you}}</2> වෙත දත්ත යළි පැවරීමේ ක්‍රියාවලිය ආරම්භ වී ඇත. එයට සැලකිය යුතු කාලයක් ගත විය හැකි බව කරුණාවෙන් සලකන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +256,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Nekaj časa' (a little while) plays down 'a considerable time'.",
+          "suggestion": "Postopek prerazporeditve podatkov uporabnika <0>{{fromUser}}</0> na uporabnika <1>{{toUser}}</1> <2>{{you}}</2> se je začel. Upoštevajte, da lahko traja precej časa.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

@@ -20,13 +20,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'يتم محاسبة استخدام' is ungrammatical and does not mean that usage is billed; tasks are تنفيذ elsewhere, not تشغيل. / 'يتم محاسبة استخدام' is ungrammatical and does not mean that usage is billed; tasks are تنفيذ elsewhere, not تشغيل.",
+          "suggestion": "فعّل الذكاء الاصطناعي للدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتنفيذ المهام عبر تطبيقاتك. تُخصم رسوم استخدام الذكاء الاصطناعي من رصيد محفظتك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"hesablanır\" means the usage is calculated from the balance, not charged to it.",
+          "suggestion": "Agentlərinizlə söhbət etmək, onların bilik bazasına daxil olmaq və tətbiqləriniz arasında tapşırıqlar yerinə yetirməsinə icazə vermək üçün AI-ni aktiv edin. AI istifadəsinin haqqı cüzdan balansınızdan tutulur.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -38,7 +56,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken sentence structure: nouns after 'pro' are joined with the imperative 'a umožněte jim'.",
+          "suggestion": "Aktivujte AI, abyste mohli chatovat se svými agenty, přistupovat k jejich znalostní bázi a nechat je plnit úkoly napříč vašimi aplikacemi. Využití AI je účtováno ze zůstatku vaší peněženky.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -50,19 +77,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for knowledge base is 'βάση γνώσης', not 'βάση γνώσεων'.",
+          "suggestion": "Ενεργοποιήστε το AI για να συνομιλείτε με τους πράκτορές σας, να αποκτάτε πρόσβαση στη βάση γνώσης τους και να τους αφήνετε να εκτελούν εργασίες στις εφαρμογές σας. Η χρήση AI χρεώνεται από το υπόλοιπο του πορτοφολιού σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'cartera' and 'base de conocimiento' instead of the settled 'monedero' and 'base de conocimientos'.",
+          "suggestion": "Active la IA para chatear con sus agentes, acceder a su base de conocimientos y permitirles ejecutar tareas en sus aplicaciones. El uso de IA se factura desde el saldo de su monedero.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and agents are referred to with the human pronoun 'heidän'.",
+          "suggestion": "Aktivoi AI keskustellaksesi agenttiesi kanssa, käyttääksesi niiden tietämyskantaa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi. AI:n käyttö veloitetaan lompakkosi saldosta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -86,31 +140,76 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "「使用は…請求されます」 is a wrong collocation: a fee is charged, not the usage; the sibling string says 「利用料」",
+          "suggestion": "エージェントとチャットし、ナレッジベースにアクセスし、アプリ全体でタスクを実行させるためにAIを有効にしてください。AIの利用料はウォレット残高から請求されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Loses that the agents run the tasks and own the knowledge base, reading as if the user runs them; also '지식 베이스' must be '지식 기반'. / Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+          "suggestion": "AI를 활성화하여 에이전트와 채팅하고, 에이전트의 지식 기반에 액세스하고, 에이전트가 앱 전반에서 작업을 실행하도록 하세요. AI 사용량은 지갑 잔액에서 청구됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" has another spelling or word here; the settled term is ກະເປົ໋າເງິນ",
+          "suggestion": "ເປີດໃຊ້ AI ເພື່ອສົນທະນາກັບຕົວແທນຂອງທ່ານ, ເຂົ້າເຖິງຖານຄວາມຮູ້ຂອງພວກເຂົາ, ແລະ ໃຫ້ພວກເຂົາດຳເນີນວຽກງານຂ້າມແອັບຂອງທ່ານ. ການໃຊ້ AI ຈະຖືກຄິດໄລ່ຈາກຍອດຄົງເຫຼືອໃນກະເປົ໋າເງິນຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is 'MI' in Latvian, also in the first sentence of this text.",
+          "suggestion": "Aktivizējiet MI, lai tērzētu ar saviem aģentiem, piekļūtu viņu zināšanu bāzei un ļautu tiem veikt uzdevumus jūsu lietotnēs. Maksa par MI izmantošanu tiek iekasēta no jūsu maka atlikuma.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is 'portemonnee' in the interface, not 'wallet'.",
+          "suggestion": "Activeer AI om met uw agenten te chatten, toegang te krijgen tot hun kennisbank en ze taken te laten uitvoeren in uw apps. AI-gebruik wordt in rekening gebracht via uw portemonneesaldo.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -146,25 +245,61 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Access their knowledge base' needs the dative case.",
+          "suggestion": "ඔබේ නියෝජිතයන් සමඟ කතාබහ කිරීමට, ඔවුන්ගේ දැනුම් පදනමට ප්‍රවේශ වීමට සහ ඔබේ යෙදුම් හරහා ඔවුන්ට කාර්යයන් ධාවනය කිරීමට ඉඩ දීමට AI සක්‍රිය කරන්න. AI භාවිතය ඔබේ පසුම්බි ශේෂයෙන් අය කෙරේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Aktivujte AI na chat..., prístup... a umožnenie spúšťania' is a noun-chain calque, and it no longer says that the agents run the tasks.",
+          "suggestion": "Aktivujte AI, aby ste mohli chatovať so svojimi agentmi, pristupovať k ich znalostnej báze a nechať ich vykonávať úlohy vo vašich aplikáciách. Využívanie AI sa účtuje zo zostatku vašej peňaženky.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The wallet is 'denarnica', not 'denarnik', and the knowledge base is 'zbirka znanja'.",
+          "suggestion": "Aktivirajte AI, da boste lahko klepetali s svojimi agenti, dostopali do njihove zbirke znanja in jim prepustili izvajanje nalog v vaših aplikacijah. Uporaba AI se obračuna iz stanja vaše denarnice.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"faturohim\" is a broken word for \"faturohet\".",
+          "suggestion": "Aktivizoni IA për të biseduar me agjentët tuaj, për të aksesuar bazën e tyre të njohurive dhe për t’i lënë ata të ekzekutojnë detyra në të gjitha aplikacionet tuaja. Përdorimi i IA faturohet nga balanca e portofolit tuaj.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -188,13 +323,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+          "suggestion": "Активуйте AI для спілкування з агентами, доступу до їхньої бази знань та виконання завдань у ваших застосунках. Використання AI оплачується з балансу вашого гаманця.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Được tính từ số dư ví' says usage is calculated from the balance, not charged to it; also agents are 'chúng', not the personal 'họ'.",
+          "suggestion": "Kích hoạt AI để trò chuyện với các tác nhân của bạn, truy cập cơ sở kiến thức của chúng và cho phép chúng chạy các tác vụ trên các ứng dụng của bạn. Phí sử dụng AI được trừ vào số dư ví của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

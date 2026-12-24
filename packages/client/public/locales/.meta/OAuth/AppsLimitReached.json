@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An OAuth application is 'lietojumprogramma' in this section, not 'lietotne'.",
+          "suggestion": "Jūs esat sasniedzis maksimālo lietojumprogrammu skaitu, ko varat izveidot. Lai pievienotu jaunu lietojumprogrammu, izdzēsiet lietojumprogrammu, kas jums vairs nav nepieciešama.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The verb of the status is missing, so it reads as 'exceeding the limit'; the sibling message says تم تجاوز. / The verb of the status is missing, so it reads as 'exceeding the limit'; the sibling message says تم تجاوز.",
+          "suggestion": "تم تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+          "suggestion": "Agentin yaddaş limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'the workspace or its part' is not idiomatic English.",
+          "suggestion": "Embed the workspace or a part of it using the <script> tag. Copy the HTML code below and insert it into your HTML file.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "An HTML tag is وسم, not إشارة ('signal'), and the first sentence should be an instruction like the second.",
+          "suggestion": "قم بتضمين مساحة العمل أو جزء منها باستخدام وسم <script>. انسخ كود HTML أدناه وأدخله في ملف HTML الخاص بك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The first sentence is a noun fragment followed by imperatives.",
+          "suggestion": "Vložte pracovní prostor nebo jeho část pomocí značky <script>. Zkopírujte níže uvedený kód HTML a vložte jej do svého souboru HTML.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The hyphen that joins the tag name to 'tagia' is missing, and code is inserted ('liitä'), not typed in.",
+          "suggestion": "Upota työtila tai sen osa käyttäen <script>-tagia. Kopioi alla oleva HTML-koodi ja liitä se HTML-tiedostoosi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for copy is ສຳເນົາ. / The settled term for copy is ສຳເນົາ.",
+          "suggestion": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ແທັກ <script>. ສຳເນົາລະຫັດ HTML ດ້ານລຸ່ມນີ້ ແລະ ວາງລົງໃນໄຟລ໌ HTML ຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence is a bare infinitive next to imperatives, and the compounds with 'HTML' and '<script>' need hyphens.",
+          "suggestion": "Sluit de werkruimte of een deel ervan in met de <script>-tag. Kopieer de onderstaande HTML-code en voeg deze toe aan uw HTML-bestand.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Wrong diacritic: 'Încorporarea', not 'Incorporarea'.",
+          "suggestion": "Încorporați spațiul de lucru sau o parte a acestuia cu ajutorul etichetei <script>. Copiați codul HTML de mai jos și inserați-l în fișierul dvs. HTML.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -202,7 +265,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Nhúng không gian làm việc hoặc một phần của nó bằng thẻ <script>. Hãy sao chép mã HTML bên dưới và chèn nó vào tệp HTML của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

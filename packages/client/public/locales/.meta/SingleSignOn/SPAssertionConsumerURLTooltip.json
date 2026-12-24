@@ -28,31 +28,76 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service provider is مزود الخدمة in the other fields, not مقدم الخدمة, and the word order separates the assertions from their source.",
+          "suggestion": "عنوان URL لمزود الخدمة الذي يتلقى عليه التأكيدات من مزود الهوية ويعالجها",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Identity provider is \"İdentifikasiya provayderi\" in the field labels, but \"Şəxsiyyət provayderi\" here.",
+          "suggestion": "Xidmət provayderinin identifikasiya provayderindən təsdiqləri (assertion) qəbul və emal etdiyi URL ünvanı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The identity provider is 'доставчик на идентичност' in the other tooltips of this page.",
+          "suggestion": "URL адресът на доставчика на услуги, на който се получават и обработват асерциите от доставчика на идентичност",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are 'tvrzení' in the field label and elsewhere, here 'potvrzení' (confirmations).",
+          "suggestion": "Adresa URL poskytovatele služeb, na které přijímá a zpracovává tvrzení od poskytovatele identit",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are called 'Assertions' in the checkbox of the same page; 'Zusicherungen' means promises.",
+          "suggestion": "Die URL-Adresse des Dienstanbieters, an der er Assertions vom Identitätsanbieter empfängt und verarbeitet",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,13 +109,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The field labels of this page say 'proveedor de identidad', this tooltip 'proveedor de identidades'.",
+          "suggestion": "La dirección URL del proveedor de servicios donde recibe y procesa las aserciones del proveedor de identidad",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The identity provider is 'identiteetintarjoaja' on the rest of the page, not 'tunnistetarjoaja'.",
+          "suggestion": "Palveluntarjoajan URL-osoite, jossa se vastaanottaa ja käsittelee identiteetintarjoajan väitteitä",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,31 +157,76 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Identity provider is 「ID プロバイダ」 on this page, here half in English, and the sentence has a wrong particle",
+          "suggestion": "サービスプロバイダがID プロバイダからアサーションを受信し、処理するURLアドレス",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Providers are '공급자' on the rest of the page, not '제공자'.",
+          "suggestion": "ID 공급자로부터 어설션을 수신하고 처리하는 서비스 공급자 URL 주소",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken sentence (\"URL address provider that it received and conducts verification\") with Identity left in English",
+          "suggestion": "ທີ່ຢູ່ URL ຂອງຜູ້ໃຫ້ບໍລິການທີ່ໃຊ້ຮັບ ແລະ ປະມວນຜົນການຢືນຢັນຈາກຜູ້ໃຫ້ບໍລິການຕົວຕົນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are 'apgalvojumi' in the field label and other strings, not 'apliecinājumi'.",
+          "suggestion": "Pakalpojumu sniedzēja URL adrese, kur tas saņem un apstrādā apgalvojumus no identitātes nodrošinātāja",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Service provider is not translated in the labels, and assertions are 'asserties' on this page.",
+          "suggestion": "Het URL-adres van de Service provider waar deze de asserties van de Identity provider ontvangt en verwerkt",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,25 +250,61 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Adresa URL a furnizorului de servicii la care acesta primește și procesează aserțiunile de la furnizorul de identitate",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The tooltip ends with a colon although nothing follows it.",
+          "suggestion": "URL-адрес поставщика сервиса, по которому он получает и обрабатывает утверждения от поставщика учетных записей",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The words for service provider and identity provider are swapped compared with the field labels.",
+          "suggestion": "සේවා ප්‍රතිපාදකයා අනන්‍යතා සපයන්නාගෙන් ප්‍රකාශන ලබාගෙන සකසන URL ලිපිනය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are 'tvrdenia' in the decryption option and the error text, not 'vyhlásenia'.",
+          "suggestion": "Adresa URL poskytovateľa služieb, kde prijíma a spracúva tvrdenia od poskytovateľa identity",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,25 +316,61 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "SAML assertions are 'асерције' in the field label itself, and the final period is absent in English and in the sibling tooltips.",
+          "suggestion": "URL адреса пружаоца услуга на којој се примају и обрађују асерције од Идентитетског пружаоца",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same page says 'pružalac usluga' and 'identitetski pružalac'; this string uses 'pružaoca usluge' and 'pružaoca identiteta'.",
+          "suggestion": "URL adresa pružaoca usluga na kojoj se primaju i obrađuju asercije od identitetskog pružaoca",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The relative clause has no subject, so it is unclear who receives, and 'bildirimleri' reads as notifications instead of SAML assertions.",
+          "suggestion": "Hizmet sağlayıcının, Kimlik sağlayıcıdan gelen onayları aldığı ve işlediği URL adresi",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+          "suggestion": "URL-адреса постачальника послуг, де він отримує та обробляє твердження від постачальника посвідчень",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

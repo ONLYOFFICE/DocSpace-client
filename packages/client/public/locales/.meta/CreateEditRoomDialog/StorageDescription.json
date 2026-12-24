@@ -28,7 +28,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing before 'storage limit'.",
+          "suggestion": "Storage quota set per room. You can change this value or turn off the storage limit.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -46,19 +55,46 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence is a fragment, and 'на стая' reads as storing a room instead of a quota per room.",
+          "suggestion": "Квотата за съхранение е зададена за всяка стая. Можете да промените тази стойност или да изключите лимита за съхранение.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "States 'The setting of the quota' as an action instead of saying that the quota is set per room.",
+          "suggestion": "Kvóta úložiště je nastavena pro každou místnost. Tuto hodnotu můžete změnit nebo limit úložiště vypnout.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling strings for agents and knowledge bases say 'Speicherkontingent', not 'Speicherquote'.",
+          "suggestion": "Speicherkontingent pro Raum festgelegt. Sie können diesen Wert ändern oder das Speicherlimit deaktivieren.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -76,19 +112,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+          "suggestion": "Tallennuskiintiö asetettu huonekohtaisesti. Voit muuttaa tätä arvoa tai poistaa tallennusrajan käytöstä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing at the start of a full sentence.",
+          "suggestion": "Le quota de stockage est fixé par salle. Vous pouvez modifier cette valeur ou désactiver la limite de stockage.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'storage quota' is 'պահեստի քվոտա'; this string uses 'պահպանման'/'պահեստավորման', a different word for storage.",
+          "suggestion": "Պահեստի քվոտան սահմանված է մեկ սենյակի համար: Դուք կարող եք փոխել այս արժեքը կամ անջատել պահեստի սահմանաչափը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +163,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The string ends with a Latin period, and the first sentence has no predicate.",
+          "suggestion": "ルームごとに設定されたストレージ容量制限です。この値を変更したり、ストレージの制限をオフにしたりすることができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -118,7 +190,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Storage quota is 'krātuves kvota', not 'uzglabāšanas kvota'.",
+          "suggestion": "Katrai telpai ir iestatīta krātuves kvota. Varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,7 +217,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Você pode'; the parallel strings for spaces and knowledge bases say 'Pode alterar este valor'.",
+          "suggestion": "Cota de armazenamento definida por sala. Pode alterar este valor ou desativar o limite de armazenamento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +250,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quota and storage use other words than the settled terms.",
+          "suggestion": "එක් කාමරයකට සකසා ඇති ගබඩා කෝටාව. ඔබට මෙම අගය වෙනස් කිරීමට හෝ ගබඩා සීමාව අක්‍රිය කිරීමට හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -209,6 +308,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Kvotë ruajtja\" is broken; the term is \"Kuota e ruajtjes\".",
+          "suggestion": "Kuota e ruajtjes është vendosur për çdo dhomë. Mund ta ndryshoni këtë vlerë ose ta çaktivizoni kufirin e ruajtjes.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

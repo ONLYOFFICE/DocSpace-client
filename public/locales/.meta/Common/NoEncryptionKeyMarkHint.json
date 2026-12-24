@@ -48,6 +48,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun is missing, so it is unclear who cannot be invited.",
+          "suggestion": "Esta persona aún no ha configurado una clave de cifrado. No se la puede invitar hasta que cree una.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+          "suggestion": "Questa persona non ha ancora configurato una chiave di cifratura. Non può essere invitata finché non ne crea una.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encryption is 'կոդավորում' for this feature, here 'ծածկագրում'. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Այս անձը դեռ չի կարգավորել կոդավորման բանալի: Նրան հնարավոր չէ հրավիրել, քանի դեռ բանալի չի ստեղծել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+          "suggestion": "Този човек все още не е настроил ключ за криптиране. Не може да бъде поканен, докато не създаде такъв.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+          "suggestion": "Ky person nuk ka konfiguruar ende një çelës enkriptimi. Nuk mund të ftohet derisa të krijojë një të tillë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption key is named differently from the encryption settings.",
+          "suggestion": "මෙම පුද්ගලයා තවම සංකේතාංකන යතුරක් සකසා නැත. ඔවුන් යතුරක් සාදන තුරු ආරාධනා කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An encryption key is ຄີ or ກະແຈ here; the settled term is ກຸນແຈ",
+          "suggestion": "ຜູ້ນີ້ຍັງບໍ່ໄດ້ຕັ້ງຄ່າກຸນແຈເຂົ້າລະຫັດ. ບໍ່ສາມາດເຊີນໄດ້ຈົນກວ່າເຂົາເຈົ້າຈະສ້າງກຸນແຈ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

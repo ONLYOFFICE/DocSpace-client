@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Váš tarif {{planName}} obsahuje aplikace pro ukládání, správu a automatizaci dokumentů. Podívejte se, co jednotlivé aplikace umí, nebo se do práce pusťte hned.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is պլան in the interface, not փաթեթ. / 'plan' is the settled 'պլան'; this string says 'փաթեթ' (package).",
+          "suggestion": "Ձեր {{planName}} պլանը ներառում է հավելվածներ փաստաթղթերի պահպանման, կառավարման և ավտոմատացման համար: Տեսեք, թե ինչ է անում յուրաքանչյուր հավելված, կամ անմիջապես անցեք գործի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +118,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is 요금제, not 플랜. / The pricing plan is '요금제' in the interface, not '플랜'.",
+          "suggestion": "{{planName}} 요금제에는 문서 저장, 관리 및 자동화를 위한 애플리케이션이 포함되어 있습니다. 각 애플리케이션의 기능을 확인하거나 바로 시작하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Plan\" is \"package\" here; the settled term is ແຜນ",
+          "suggestion": "ແຜນ {{planName}} ຂອງທ່ານປະກອບມີແອັບສຳລັບການເກັບຮັກສາ, ການຈັດການ ແລະ ການອັດຕະໂນມັດເອກະສານ. ເບິ່ງວ່າແຕ່ລະແອັບເຮັດຫຍັງໄດ້, ຫຼື ເລີ່ມໃຊ້ງານໄດ້ເລີຍ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +154,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace apps are called 'apps' in the rest of the interface, not 'toepassingen'. / Apps are 'apps' in the settings and notifications; 'toepassingen' is used for OAuth applications.",
+          "suggestion": "Uw {{planName}}-plan omvat apps voor het opslaan, beheren en automatiseren van documenten. Bekijk wat elke app doet of ga direct aan de slag.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -148,7 +193,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+          "suggestion": "Ваш тарифный план {{planName}} включает приложения для хранения документов, управления ими и автоматизации. Узнайте, что умеет каждое приложение, или сразу приступайте к работе.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -166,7 +220,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Plan\" is \"načrt\" in the settled terms, not \"paket\". / Plan is 'načrt' in most strings, here 'paket'.",
+          "suggestion": "Vaš načrt {{planName}} vključuje aplikacije za shranjevanje dokumentov, njihovo upravljanje in avtomatizacijo. Oglejte si, kaj počne posamezna aplikacija, ali pa se dela lotite takoj.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is '套餐'; '版本' reads as a software version.",
+          "suggestion": "您的{{planName}}套餐包含用于文档存储、管理和自动化的应用。了解每个应用的功能，或直接开始使用。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

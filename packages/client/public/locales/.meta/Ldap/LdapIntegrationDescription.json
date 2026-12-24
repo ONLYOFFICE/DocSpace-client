@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence joins a noun (Εισαγωγή) and an imperative (επιτρέψτε).",
+          "suggestion": "Εισαγάγετε χρήστες και ομάδες μέσω LDAP και επιτρέψτε στους χρήστες να συνδέονται με τα διαπιστευτήρια LDAP τους. Οι χρήστες εισάγονται μόλις αποθηκεύσετε αυτές τις ρυθμίσεις — όποιος προστεθεί αργότερα εισάγεται την πρώτη φορά που συνδέεται. Για να επιτρέψετε σύνδεση μόνο μέσω LDAP, απενεργοποιήστε την πρόσκληση νέων μελών μέσω {{sectionName}}: <1>{{link}}</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +79,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name stands without a case or a head noun, so 'via {{sectionName}}' is lost.",
+          "suggestion": "Tuo käyttäjät ja ryhmät LDAP:n kautta ja anna käyttäjien kirjautua sisään LDAP-tunnuksillaan. Käyttäjät tuodaan heti, kun tallennat nämä asetukset — myöhemmin lisätyt tuodaan ensimmäisen kirjautumisen yhteydessä. Jos haluat sallia kirjautumisen vain LDAP:n kautta, poista käytöstä mahdollisuus kutsua uusia jäseniä {{sectionName}}-osion kautta: <1>{{link}}</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,7 +118,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name is '연락처', after which '을' is wrong, and member is '멤버' in the interface. / Member is '멤버' in the interface, not '구성원'.",
+          "suggestion": "LDAP를 통해 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 합니다. 사용자는 이 설정을 저장하는 즉시 가져오며, 이후에 추가된 사용자는 처음 로그인할 때 가져옵니다. LDAP 로그인만 허용하려면 {{sectionName}}을(를) 통한 신규 멤버 초대를 비활성화하세요: <1>{{link}}</1>",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,7 +139,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Member is 'dalībnieks', not 'biedrs'.",
+          "suggestion": "Importējiet lietotājus un grupas, izmantojot LDAP, un ļaujiet lietotājiem pieteikties ar saviem LDAP akreditācijas datiem. Lietotāji tiek importēti, tiklīdz saglabājat šos iestatījumus — ikviens, kas pievienots vēlāk, tiek importēts, kad pirmo reizi piesakās. Lai atļautu pieteikšanos tikai ar LDAP, izslēdziet iespēju uzaicināt jaunus dalībniekus, izmantojot {{sectionName}}: <1>{{link}}</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -184,7 +220,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'novih radnog prostora članova' has broken word order, the register is informal, and the text follows the old English wording.",
+          "suggestion": "Uvezite korisnike i grupe putem LDAP-a i omogućite korisnicima da se prijavljuju svojim LDAP akreditivima. Korisnici se uvoze čim sačuvate ova podešavanja — svi koji budu dodati kasnije uvoze se prilikom prve prijave. Da biste dozvolili prijavu samo putem LDAP-a, isključite pozivanje novih članova u odeljku {{sectionName}}: <1>{{link}}</1>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

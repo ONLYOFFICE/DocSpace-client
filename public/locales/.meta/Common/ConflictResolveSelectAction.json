@@ -83,6 +83,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:04.321Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The colon that introduces the list of options is missing.",
+          "suggestion": "Επιλέξτε την ενέργεια:",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -139,6 +147,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:05.636Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The colon that introduces the list of options is lost.",
+          "suggestion": "ກະລຸນາເລືອກການດຳເນີນການ:",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -212,7 +228,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "First person 'Molim vas' in an interface label, without the comma it needs.",
+          "suggestion": "Izaberite radnju:",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

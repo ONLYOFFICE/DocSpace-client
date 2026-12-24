@@ -24,6 +24,441 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English, but the folder is called 'Completado' in the interface.",
+          "suggestion": "Las respuestas del formulario se guardan automáticamente en la carpeta Completado como una hoja de cálculo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for spreadsheet is 'feuille de calcul'; 'tableur' is the program. / Spreadsheet is called tableur (the application) instead of feuille de calcul.",
+          "suggestion": "Les réponses aux formulaires sont automatiquement enregistrées dans le dossier Terminé sous forme de feuille de calcul.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The Complete folder name is left in English, while the interface calls it 'Abgeschlossen'.",
+          "suggestion": "Formularantworten werden automatisch als Tabelle im Ordner \"Abgeschlossen\" gespeichert.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English; it is called 'Concluído' in the interface.",
+          "suggestion": "As respostas do formulário são salvas automaticamente na pasta Concluído como uma planilha.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name 'Complete' is left in English, while the interface calls it '完成'.",
+          "suggestion": "表单回复将以电子表格的形式自动保存在“完成”文件夹中。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English and spreadsheet is 'foaie de calcul', not 'tabel'.",
+          "suggestion": "Răspunsurile la formulare sunt salvate automat în folderul Formulare completate ca foaie de calcul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The folder name is left in English and 「スプレッドシート」 has a typo",
+          "suggestion": "フォームの回答は、スプレッドシートとして「完了」フォルダに自動的に保存されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name 'Complete' is left in English, and 'form' is 'ձևաթուղթ' instead of 'ձև'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ձևի պատասխաններն ավտոմատ կերպով պահպանվում են «Ամբողջական» թղթապանակում որպես աղյուսակ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English, while it is 'Завршено' in the interface, and folder is 'фолдер'.",
+          "suggestion": "Одговори на обрасце аутоматски се чувају у фолдеру „Завршено“ као табела.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English; it is called 'Заповнені' in the other strings.",
+          "suggestion": "Відповіді на форми автоматично зберігаються в папці «Заповнені» у вигляді електронної таблиці.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla; the folder label is Završeno, not Complete.",
+          "suggestion": "Odgovori na obrasce automatski se čuvaju u folderu „Završeno“ kao tabela.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Complete folder is called 'Gotowe' in the other strings but stays in English here.",
+          "suggestion": "Odpowiedzi z formularzy są automatycznie zapisywane w folderze Gotowe w formie arkusza kalkulacyjnego.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English; the interface shows 'Dokončeno'.",
+          "suggestion": "Odpovědi na formuláře se automaticky ukládají ve složce Dokončeno jako tabulka.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English; the folder is shown to the user as 'Tamamlandı'. Also 'olarak' is repeated. / The folder name is left in English; the folder is shown to the user as 'Tamamlandı'. Also 'olarak' is repeated.",
+          "suggestion": "Form yanıtları, Tamamlandı klasörüne elektronik tablo olarak otomatik kaydedilir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "critical",
+          "description": "The sentence is broken and unreadable: words are missing and \"formulário\" is cut to \"doário\".",
+          "suggestion": "As respostas do formulário são guardadas automaticamente na pasta Concluído como uma folha de cálculo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The folder is called 'Voltooid' in the other strings, not 'Complete'.",
+          "suggestion": "Formulierantwoorden worden automatisch opgeslagen in de map Voltooid als spreadsheet.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The Complete folder is shown to users as '완료', but the English name is left here.",
+          "suggestion": "양식 응답이 스프레드시트로 완료 폴더에 자동 저장됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English although the folder is called مكتمل in Arabic.",
+          "suggestion": "يتم حفظ ردود النماذج تلقائيًا في مجلد «مكتمل» كجدول بيانات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Các hồi' is a broken 'phản hồi', and spreadsheet is 'bảng tính'.",
+          "suggestion": "Các phản hồi của biểu mẫu được tự động lưu vào thư mục Hoàn thành dưới dạng bảng tính.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English, while other strings call it 'Завършени'. / The folder name is left in English, while other strings call it 'Завършени'.",
+          "suggestion": "Отговорите на формуляра се записват автоматично в папката Завършени под формата на електронна таблица.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name 'Complete' is left in English, while most strings call this folder 'Vyplnené'.",
+          "suggestion": "Odpovede na formulár sa automaticky ukladajú do priečinka Vyplnené ako tabuľkový súbor.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Οιαντήσεις is a broken word, φύλο means 'gender' instead of φύλλο 'sheet', and the folder name is left in English.",
+          "suggestion": "Οι απαντήσεις των φορμών αποθηκεύονται αυτόματα στον φάκελο «Ολοκληρωμένα» ως υπολογιστικό φύλλο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Razporednica' is not a spreadsheet, and the folder is named 'Zaključeno' in this language.",
+          "suggestion": "Odgovori na obrazce se samodejno shranijo v mapo Zaključeno kot preglednica.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Taulukkolaskenta' is the activity of spreadsheet computing, and the Complete folder is called 'Valmiit' in other texts.",
+          "suggestion": "Lomakkeiden vastaukset tallennetaan automaattisesti Valmiit-kansioon laskentataulukkona.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name is left in English although it is \"Tamamlanmış\" in other strings, and \"Form\" lacks its final vowel. / \"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Forma cavabları elektron cədvəl şəklində Tamamlanmış qovluğunda avtomatik olaraq yadda saxlanılır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa', and 'izklātes tabula' is a wrong term for spreadsheet ('izklājlapa').",
+          "suggestion": "Veidlapu atbildes tiek automātiski saglabātas mapē \"Aizpildīts\" kā izklājlapa.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The folder name is left in English; the Complete folder is \"Përfunduar\".",
+          "suggestion": "Përgjigjet e formularit ruhen automatikisht në dosjen \"Përfunduar\" si fletëllogaritëse.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "Letters are missing in almost every word, so the sentence is unreadable, and the folder name is left in English.",
+          "suggestion": "පෝරම ප්‍රතිචාර «සම්පූර්ණයි» ෆෝල්ඩරයේ පැතුරුම්පතක් ලෙස ස්වයංක්‍රීයව සුරැකේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The folder name \"Complete\" is left in English although the folder is shown as ສຳເລັດ, and \"folder\" is not the settled ໂຟນເດີ.",
+          "suggestion": "ຄຳຕອບຂອງແບບຟອມຖືກບັນທຶກໄວ້ໂດຍອັດຕະໂນມັດໃນໂຟນເດີ \"ສຳເລັດ\" ເປັນສະເປຣດຊີດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

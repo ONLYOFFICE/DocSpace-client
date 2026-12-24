@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Смет' means garbage; a bill is 'сметка', and the future tense and a comma are missing.",
+          "suggestion": "Следващата ви месечна сметка ще бъде {{currency}}, започвайки от {{date}}",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,19 +61,46 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the bill will 'begin with' the amount instead of stating how much it will be.",
+          "suggestion": "Ihre nächste monatliche Rechnung beträgt ab dem {{date}} {{currency}}",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Λογοκρισίωση is a nonsense word built on 'censorship' instead of 'bill'.",
+          "suggestion": "Ο επόμενος μηνιαίος λογαριασμός σας θα είναι {{currency}} ξεκινώντας από {{date}}",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'Tu' instead of 'usted', and the article before the date is missing; the sibling string says 'Su ... a partir del'.",
+          "suggestion": "Su próxima factura mensual será de {{currency}} a partir del {{date}}",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -88,7 +124,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Bolletta' is a utility bill; the rest of billing, including the same sentence in PriceDetailsNextBill, says 'fattura'.",
+          "suggestion": "La tua prossima fattura mensile sarà di {{currency}} a partire dal {{date}}",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +145,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'the next month's invoice starts at {{currency}} from {{date}}' instead of stating the amount of the next monthly bill.",
+          "suggestion": "다음 월별 청구액은 {{date}}부터 {{currency}}입니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,31 +166,76 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Jūras' means 'of the sea' instead of 'Jūsu', and 'no datu' means 'from data'.",
+          "suggestion": "Jūsu nākamais mēneša rēķins būs {{currency}}, sākot no {{date}}",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Startend vanaf' is a calque of 'starting from'; the sibling string says 'factuur bedraagt ... vanaf'.",
+          "suggestion": "Uw volgende maandelijkse factuur bedraagt {{currency}} vanaf {{date}}",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The formal 'Pana/Pani' breaks the informal register used in the interface, and a bill does not 'obowiązuje'.",
+          "suggestion": "Twój następny miesięczny rachunek wyniesie {{currency}}, począwszy od {{date}}",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same sentence elsewhere says \"A sua próxima fatura mensal\"; \"conta\" means account here and the article is missing.",
+          "suggestion": "A sua próxima fatura mensal será de {{currency}} a partir de {{date}}",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The same sentence in the price details dialog calls the bill 'fatura', which is the billing term.",
+          "suggestion": "Sua próxima fatura mensal será de {{currency}} a partir de {{date}}",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -148,7 +247,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma before 'начиная с' is missing (Common:PriceDetailsNextBill has it), and the final period is not in the English.",
+          "suggestion": "Ваш следующий ежемесячный счет составит {{currency}}, начиная с {{date}}",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -166,7 +274,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Mesečna račun' and 'veljavna' have the wrong gender: 'račun' is masculine; a bill is also not 'valid'.",
+          "suggestion": "Vaš naslednji mesečni račun bo od {{date}} znašal {{currency}}",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,7 +295,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'И почиње са' makes the bill itself start on the date; 'почев од' is meant.",
+          "suggestion": "Ваш следећи месечни рачун износиће {{currency}} почев од {{date}}",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

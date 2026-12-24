@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, 'folder' is not the settled 'թղթապանակ', and 'clear' is attached to the folders instead of the structure. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Կարգավորեք այս վիրտուալ տվյալների սենյակի փաստաթղթերը թղթապանակների հստակ կառուցվածքում։ Հարցրեք, թե ինչպես պետք է դրանք խմբավորվեն, կամ առաջարկեք կառուցվածք, ապա հաստատում խնդրեք մինչև ֆայլերը տեղափոխելը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'datakamer' is one word in Dutch.",
+          "suggestion": "Organiseer de documenten in deze virtuele datakamer in een overzichtelijke mapstructuur. Vraag hoe ze gegroepeerd moeten worden of stel een structuur voor, en vraag daarna om bevestiging voordat je bestanden verplaatst.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

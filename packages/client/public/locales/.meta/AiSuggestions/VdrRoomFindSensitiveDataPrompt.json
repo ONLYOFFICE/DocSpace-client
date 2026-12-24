@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստուգեք ընտրված վիրտուալ տվյալների սենյակի փաստաթղթերը անձնական, ֆինանսական, գաղտնի կամ այլ զգայուն տեղեկությունների առկայության համար և հաղորդեք արդյունքները՝ առանց ֆայլերը փոփոխելու։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ստուգվող տվյալների կատեգորիաների կամ համապատասխանության կանոնների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compounds 'datakamer' and 'complianceregels' are one word in Dutch.",
+          "suggestion": "Scan de geselecteerde documenten in de virtuele datakamer op persoonlijke, financiële, vertrouwelijke of anderszins gevoelige informatie en rapporteer de bevindingen zonder bestanden te wijzigen. Als deze informatie niet is opgegeven, vraag me dan naar de gegevenscategorieën of complianceregels die je moet controleren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English word 'compliance' is left in the text.",
+          "suggestion": "Prehľadajte vybrané dokumenty virtuálnej dátovej miestnosti a nájdite osobné, finančné, dôverné alebo inak citlivé informácie, potom nahláste zistenia bez toho, aby ste zmenili súbory. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na kategórie údajov alebo pravidlá súladu s predpismi, ktoré mám skontrolovať.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τις κατηγορίες' reads as 'ask using the categories'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Ελέγξτε τα επιλεγμένα έγγραφα του εικονικού δωματίου δεδομένων για προσωπικές, οικονομικές, εμπιστευτικές ή άλλως ευαίσθητες πληροφορίες και αναφέρετε τα ευρήματα χωρίς να αλλάξετε αρχεία. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τις κατηγορίες δεδομένων ή τους κανόνες συμμόρφωσης που πρέπει να ελεγχθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"të ndjeshëm në një mënyrë tjetër\" (sensitive in another way) is a calque of \"otherwise sensitive\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Skanoni dokumentet e zgjedhura të dhomës virtuale të të dhënave për informacion personal, financiar, konfidencial ose informacion tjetër të ndjeshëm dhe raportoni konstatimet pa ndryshuar skedarët. Nëse ky informacion nuk është dhënë, më pyetni për kategoritë e të dhënave ose rregullat e përputhshmërisë që duhen kontrolluar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

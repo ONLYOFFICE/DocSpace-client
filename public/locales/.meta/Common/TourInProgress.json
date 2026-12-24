@@ -34,19 +34,46 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Draft files\" became \"project files\"; drafts are \"qaralama\" in the other tours, and submitting is \"göndərmək\".",
+          "suggestion": "Hər bir qovluq müəyyən bir formaya uyğundur və doldurmağa başlamış, lakin hələ göndərməmiş şəxslərin qaralama fayllarını ehtiva edir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'формуляр' in the interface, not 'форма'.",
+          "suggestion": "Всяка папка съответства на конкретен формуляр и съдържа чернови файлове от хора, които са започнали да попълват, но все още не са подали.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Návrhové soubory' are design files; unfinished drafts are meant.",
+          "suggestion": "Každá složka odpovídá konkrétnímu formuláři a obsahuje rozpracované soubory od uživatelů, kteří začali formulář vyplňovat, ale ještě jej neodeslali.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,13 +85,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form is φόρμα elsewhere, not έντυπο.",
+          "suggestion": "Κάθε φάκελος αντιστοιχεί σε μια συγκεκριμένη φόρμα και περιέχει πρόχειρα αρχεία από άτομα που ξεκίνησαν να συμπληρώνουν αλλά δεν έχουν υποβάλει ακόμα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The verbs 'completar' and 'enviar' are left without their object, so the sentence is unfinished.",
+          "suggestion": "Cada carpeta corresponde a un formulario específico y contiene archivos borrador de personas que empezaron a rellenarlo, pero que aún no lo han enviado.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -94,7 +139,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The passive 「提出されていないユーザー」 makes the users the thing that is submitted.",
+          "suggestion": "各フォルダは特定のフォームに対応しており、記入を開始したものの、まだ提出していないユーザーのドラフトファイルが含まれています。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,61 +160,151 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ແຕ່ລະໂຟນເດີແມ່ນກ່ຽວຂ້ອງກັບແບບຟອມສະເພາະ ແລະ ເກັບຮັກສາໄຟລ໌ຮ່າງຈາກຜູ້ໃຊ້ທີ່ໄດ້ເລີ່ມຕື່ມຂໍ້ມູນແຕ່ຍັງບໍ່ໄດ້ສົ່ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa', and the sentence has wrong cases ('no cilvēkiem, kuri', 'projektā').",
+          "suggestion": "Katra mape atbilst konkrētai veidlapai un satur to cilvēku melnraksta failus, kuri ir sākuši aizpildīšanu, bet vēl nav iesnieguši veidlapu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last clause says that the people, not the forms, have not been submitted.",
+          "suggestion": "Elke map correspondeert met een specifiek formulier en bevat conceptbestanden van personen die zijn begonnen met invullen, maar het formulier nog niet hebben ingediend.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The transitive verb 'złożyły' has no object, so the sentence breaks off.",
+          "suggestion": "Każdy folder odpowiada konkretnemu formularzowi i zawiera pliki robocze osób, które rozpoczęły wypełnianie, ale jeszcze nie przesłały formularza.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'arquivos rascunho', and 'enviaram' without an object where the neighbouring steps say 'submeter'. / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Cada pasta corresponde a um formulário específico e contém ficheiros de rascunho de pessoas que começaram a preenchê-lo, mas ainda não o submeteram.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The preposition is missing in 'arquivos rascunho'.",
+          "suggestion": "Cada pasta corresponde a um formulário específico e contém arquivos de rascunho de pessoas que começaram a preencher, mas ainda não enviaram.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The English word 'draft' is left in; the form tours call these copies 'ciorne'.",
+          "suggestion": "Fiecare folder corespunde unui formular specific și conține ciornele persoanelor care au început să completeze, dar nu au trimis încă formularul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Еще не отправили' has no object and 'черновики файлов' is a calque of 'draft files'.",
+          "suggestion": "Каждая папка соответствует определенной форме и содержит черновики пользователей, которые начали заполнять форму, но еще не отправили ее.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The clause 'started filling but haven't submitted' is ungrammatical (an imperative-like form before 'start').",
+          "suggestion": "සෑම ෆෝල්ඩරයක්ම නිශ්චිත පෝරමයකට අනුරූප වන අතර, පිරවීම ආරම්භ කළ නමුත් තවමත් ඉදිරිපත් නොකළ පුද්ගලයින්ගේ කෙටුම්පත් ගොනු අඩංගු කරයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'návrhové súbory' means design files, not drafts, and the verbs 'vyplňovať' and 'neposlali' are left without an object.",
+          "suggestion": "Každý priečinok zodpovedá konkrétnemu formuláru a obsahuje rozpracované súbory od ľudí, ktorí ho začali vypĺňať, ale ešte ho neodoslali.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -180,6 +324,14 @@
           "suggestion": "Vsaka mapa se nanaša na specifičen obrazec in vsebuje osnutke datotek od ljudi, ki so začeli izpolnjevati, vendar še niso oddali.",
           "checked_at": "2026-04-12T14:32:04.707Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "Contains Serbian 'fajle' and 'popunjati', and 'predlog' (proposal) for draft.",
+          "suggestion": "Vsaka mapa ustreza določenemu obrazcu in vsebuje osnutke datotek oseb, ki so začele izpolnjevati obrazec, vendar ga še niso oddale.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -193,13 +345,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', file is 'датотека', and 'нацртне фајлове' is a calque.",
+          "suggestion": "Сваки фолдер одговара одређеном обрасцу и садржи нацрте датотека особа које су почеле да попуњавају, али их још нису послале.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl; folder is folder, not mapa.",
+          "suggestion": "Svaki folder odgovara određenom obrascu i sadrži nacrte datoteka osoba koje su počele da popunjavaju obrazac, ali ga još nisu poslale.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -217,7 +387,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Submitting a form is 'gửi' in the rest of the interface, not 'nộp'.",
+          "suggestion": "Mỗi thư mục tương ứng với một biểu mẫu cụ thể và chứa các tệp nháp từ những người đã bắt đầu điền nhưng chưa gửi.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

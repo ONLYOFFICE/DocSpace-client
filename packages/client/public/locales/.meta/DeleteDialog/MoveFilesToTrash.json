@@ -24,6 +24,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name needs the article after 'în' in a sentence, and items are restored from there ('de unde').",
+          "suggestion": "<1>Fișierele ({{filesCount}})</1> vor fi mutate în Coșul de gunoi, de unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Trash is 'корпа', file is 'датотека', and the dialog uses informal address.",
+          "suggestion": "<1>Датотеке ({{filesCount}})</1> биће премештене у корпу, где их можете вратити у року од 30 дана. Након тога биће трајно обрисане.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl, Trash is korpa in most strings, and 'možeš' is informal. / File is datoteka, not fajl; Trash is korpa in most strings.",
+          "suggestion": "<1>Datoteke ({{filesCount}})</1> biće premeštene u Korpu, gde ih možete vratiti u roku od 30 dana. Nakon toga, biće trajno obrisane.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Trash is 'Çöp Kutusu' in the other move messages, not 'Çöp bölümü'.",
+          "suggestion": "<1>Dosyalar ({{filesCount}})</1> Çöp Kutusu'na taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "Os <1>ficheiros ({{filesCount}})</1> serão movidos para o Lixo, onde poderá restaurá-los durante 30 dias. Depois disso, serão eliminados permanentemente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the interface addresses the user in the singular.",
+          "suggestion": "سيتم نقل <1>الملفات ({{filesCount}})</1> إلى المحذوفات، حيث يمكنك استعادتها خلال 30 يومًا. بعد ذلك، سيتم حذفها نهائيًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "απορριμμάτων is spelled with a double μ.",
+          "suggestion": "Τα <1>αρχεία ({{filesCount}})</1> θα μετακινηθούν στον Κάδο απορριμμάτων, όπου μπορείτε να τα επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the word for 'recovery' instead of the settled 'restore', which is the name of the Trash action.",
+          "suggestion": "<1>ගොනු ({{filesCount}})</1> කුණු කූඩය වෙත ගෙන යනු ඇත, එහිදී ඔබට ඒවා දින 30ක් ඇතුළත පුනර්ස්ථාපනය කළ හැක. ඉන්පසු ඒවා ස්ථිරවම මකා දමනු ලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,7 +28,61 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A description uses the infinitive, while the sibling descriptions on the empty screens address the user in the imperative (Отправьте, Добавьте).",
+          "suggestion": "Отправьте приглашение, чтобы добавить новых участников в рабочее пространство",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "A verbal-noun calque where the sibling option descriptions address the user with a verb.",
+          "suggestion": "Odešlete pozvánku a přidejte nové členy do pracovního prostoru",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Member is '멤버' in the interface, not '구성원'.",
+          "suggestion": "워크스페이스에 새 멤버를 추가하기 위해 초대장을 보내세요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "It reads as an invitation asking the recipient to add members instead of an invitation sent in order to add them.",
+          "suggestion": "Nosūtiet uzaicinājumu, lai pievienotu darbvietai jaunus dalībniekus",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

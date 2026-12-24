@@ -24,6 +24,141 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Întreba IA să exploreze' is a broken verb form and the wrong verb for a request.",
+          "suggestion": "Cereți IA să exploreze răspunsurile din acest formular, să genereze perspective și să vizualizeze datele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Form' is 'ձև' in the interface, here it is 'ձևաթուղթ'. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Խնդրեք ԱԲ-ին ուսումնասիրել այս ձևի պատասխանները, ստեղծել վերլուծություններ և վիզուալիզացնել տվյալները։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Zapytaj AI, aby przeanalizować' makes the user the one who analyzes; AI must be asked to do it.",
+          "suggestion": "Poproś AI o przeanalizowanie odpowiedzi z tego formularza, wygenerowanie wniosków i zwizualizowanie danych.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form is 'формуляр' in the interface, not 'форма'. / Form is 'формуляр' in the interface, not 'форма'.",
+          "suggestion": "Поискайте от ИИ да изследва отговорите от този формуляр, да генерира прозрения и да визуализира данните.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The last word is cut off (δεδο instead of δεδομένα).",
+          "suggestion": "Ζητήστε από το AI να εξερευνήσει τις απαντήσεις από αυτήν τη φόρμα, να δημιουργήσει συμπεράσματα και να οπτικοποιήσει τα δεδομένα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says AI should 'develop' the responses instead of exploring them.",
+          "suggestion": "Prosite AI, naj razišče odgovore iz tega obrazca, pripravi vpoglede in vizualizira podatke.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa', and 'Lūkojiet MI' does not mean ask AI.",
+          "suggestion": "Lūdziet MI izpētīt šīs veidlapas atbildes, sagatavot secinājumus un vizualizēt datus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The sentence has no main verb: \"Ask\" is a request here, not only part of the button name. / The sentence has no main verb: \"Ask\" is a request here, not only part of the button name.",
+          "suggestion": "Kërkojini IA-së të eksplorojë përgjigjet nga ky formular, të gjenerojë njohuri dhe të vizualizojë të dhënat.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The English word '(insights)' is left in brackets inside the text.",
+          "suggestion": "මෙම පෝරමයේ ප්‍රතිචාර ගවේෂණය කිරීමට, අවබෝධයන් උත්පාදනය කිරීමට සහ දත්ත දෘශ්‍යමාන කිරීමට AI වෙත විමසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

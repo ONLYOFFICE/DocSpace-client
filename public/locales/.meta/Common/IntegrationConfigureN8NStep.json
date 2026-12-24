@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound of the product name and 'Zugangsdaten' needs a hyphen, as in '{{organizationName}}-Einstellungen'.",
+          "suggestion": "Konfigurieren Sie die Integration. Erstellen Sie in n8n {{organizationName}} {{productName}}-Zugangsdaten mit der Document-Server-URL und dem JWT-Secret, um sich mit dem {{organizationName}} Document Server zu verbinden und ihn in Workflows zu nutzen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"JWT secret\" is translated as \"a secret\" in the sense of confidential information; the settled term for the key is ຄີລັບ.",
+          "suggestion": "ຕັ້ງຄ່າການເຊື່ອມໂຍງ. ສ້າງຂໍ້ມູນປະຈຳຕົວ {{organizationName}} {{productName}} ໃນ n8n ດ້ວຍ URL ຂອງ Document Server ແລະ ຄີລັບ JWT ເພື່ອເຊື່ອມຕໍ່ກັບ {{organizationName}} Document Server ແລະ ໃຊ້ມັນໃນຂັ້ນຕອນການເຮັດວຽກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {

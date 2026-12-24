@@ -22,7 +22,151 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article is missing before 'storage limit'.",
+          "suggestion": "Storage quota set per knowledge base. You can change this value or turn off the storage limit.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+          "suggestion": "ナレッジベースごとに設定されたストレージ容量制限です。この値を変更するか、ストレージ制限を無効にすることができます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'storage quota' is 'պահեստի քվոտա'; this string uses 'պահպանման'/'պահեստավորման', a different word for storage.",
+          "suggestion": "Պահեստի քվոտա սահմանված է յուրաքանչյուր գիտելիքների բազայի համար։ Դուք կարող եք փոխել այս արժեքը կամ անջատել պահեստի սահմանաչափը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+          "suggestion": "Встановлено квоту сховища для кожної бази знань. Ви можете змінити це значення або вимкнути обмеження сховища.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Storage quota' is 'limit pamięci'; 'Przydział limitu przestrzeni dyskowej' doubles the noun.",
+          "suggestion": "Limit pamięci ustalany dla każdej bazy wiedzy. Możesz zmienić tę wartość lub wyłączyć limit pamięci.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Storage quota' is 스토리지 할당량, as in the sibling text for rooms, not 저장 용량 제한. / The storage quota is '스토리지 할당량' elsewhere, here '저장 용량 제한'.",
+          "suggestion": "지식 기반당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural address, while the room and space versions of this text use the singular.",
+          "suggestion": "تم تعيين حصة التخزين لكل قاعدة معرفة. يمكنك تغيير هذه القيمة أو إيقاف تشغيل حد التخزين.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word quota is lost: it says storage space is set per knowledge base.",
+          "suggestion": "Ορίζεται ποσόστωση αποθηκευτικού χώρου ανά βάση γνώσης. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 'kvota' in the sibling descriptions, not 'limit prostora'.",
+          "suggestion": "Kvota prostora za shranjevanje je nastavljena za posamezno zbirko znanja. To vrednost lahko spremenite ali izklopite omejitev prostora za shranjevanje.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+          "suggestion": "Hər bilik bazası üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya yaddaş limitini söndürmək olar.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

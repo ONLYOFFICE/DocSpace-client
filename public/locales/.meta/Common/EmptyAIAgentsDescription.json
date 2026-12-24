@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'استفد القدر الأقصى' is broken: the verb needs a preposition.",
+          "suggestion": "قم بإعداد مساعد مخصص لفريقك عن طريق إضافة قاعدة معرفة، واختيار النموذج المثالي، وتوصيل {{mcpServer}}. ادعُ زملاءك للتعاون واستفد إلى أقصى حد من قدرات الدردشة لدى الوكيل.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -58,19 +67,46 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+          "suggestion": "Ρυθμίστε έναν εξατομικευμένο βοηθό για την ομάδα σας προσθέτοντας μια βάση γνώσης, επιλέγοντας το ιδανικό μοντέλο και συνδέοντας έναν {{mcpServer}}. Προσκαλέστε τους συναδέλφους σας να συνεργαστούν και αξιοποιήστε στο έπακρο τις δυνατότητες συνομιλίας του πράκτορα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+          "suggestion": "Configure un asistente personalizado para su equipo añadiendo una base de conocimientos, seleccionando el modelo ideal y conectando un {{mcpServer}}. Invite a sus colegas a colaborar y aproveche al máximo las capacidades de chat del agente.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 'tietopohja' instead of 'tietämyskanta'.",
+          "suggestion": "Aseta tiimillesi personoitu avustaja lisäämällä tietämyskanta, valitsemalla ihanteellinen malli ja yhdistämällä {{mcpServer}}. Kutsu kollegasi yhteistyöhön ja hyödynnä täysin agentin chat-ominaisuuksia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,19 +130,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+          "suggestion": "ナレッジベースを追加し、最適なモデルを選択し、{{mcpServer}}を接続することで、チーム向けのパーソナライズされたアシスタントを設定します。同僚を招待して共同作業し、エージェントのチャット機能を最大限に活用してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Knowledge base is 지식 기반, not 지식 베이스. / Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+          "suggestion": "지식 기반을 추가하고, 이상적인 모델을 선택하고, {{mcpServer}}를 연결하여 팀을 위한 개인화된 어시스턴트를 설정하세요. 동료를 초대하여 협업하고 에이전트의 채팅 기능을 최대한 활용하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The word \"chat\" is left in English.",
+          "suggestion": "ຕັ້ງຄ່າຜູ້ຊ່ວຍສ່ວນຕົວສຳລັບທີມຂອງທ່ານໂດຍການເພີ່ມຖານຄວາມຮູ້, ເລືອກໂມເດລທີ່ເໝາະສົມ ແລະເຊື່ອມຕໍ່ {{mcpServer}}. ເຊີນເພື່ອນຮ່ວມງານໃຫ້ຮ່ວມມື ແລະໃຊ້ຄວາມສາມາດໃນການສົນທະນາຂອງຕົວແທນໃຫ້ເກີດປະໂຫຍດສູງສຸດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +187,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Zaproś współpracowników do współpracy' repeats the same root, and 'łącząc' is wrong for connecting a server ('podłączając').",
+          "suggestion": "Skonfiguruj spersonalizowanego asystenta dla swojego zespołu, dodając bazę wiedzy, wybierając idealny model i podłączając {{mcpServer}}. Zaproś osoby z zespołu do współpracy i w pełni wykorzystaj możliwości czatu agenta.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Colleagues' became 'brothers', the word 'chat' is left in English and 'පෞද්ගලිකෘත' is not a word.",
+          "suggestion": "දැනුම් පදනමක් එකතු කිරීමෙන්, කදිම ආකෘතිය තෝරා ගැනීමෙන් සහ {{mcpServer}} සම්බන්ධ කිරීමෙන් ඔබේ කණ්ඩායම සඳහා පුද්ගලීකරණය කළ සහායකයෙකු සකසන්න. ඔබේ සගයන්ට සහයෝගයෙන් වැඩ කිරීමට ආරාධනා කර නියෝජිතයාගේ කතාබහ හැකියාවන්ගෙන් උපරිම ප්‍රයෝජන ගන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +247,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A knowledge base is \"zbirka znanja\" in the AI Chat section, not \"baza znanja\". / Knowledge base is 'zbirka znanja' in the interface, here 'baza znanja'.",
+          "suggestion": "Nastavite prilagojenega pomočnika za svojo ekipo z dodajanjem zbirke znanja, izbiro idealnega modela in povezovanjem {{mcpServer}}. Povabite kolege k sodelovanju in kar najbolje izkoristite zmogljivosti klepeta agenta.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +268,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Чета' is a misspelling that means a military company; the chat is 'ћаскање'.",
+          "suggestion": "Поставите персонализованог помоћника за свој тим тако што ћете додати базу знања, одабрати идеалан модел и повезати {{mcpServer}}. Позовите колеге на сарадњу и максимално искористите могућности ћаскања са агентом.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is ćaskanje in most strings.",
+          "suggestion": "Postavite personalizovanog pomoćnika za svoj tim tako što ćete dodati bazu znanja, odabrati idealan model i povezati {{mcpServer}}. Pozovite kolege na saradnju i maksimalno iskoristite mogućnosti ćaskanja agenta.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +316,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Chat is '对话' in the settled terms, not '聊天'.",
+          "suggestion": "通过添加知识库、选择理想模型和连接 {{mcpServer}}，为您的团队设置个性化助手。邀请您的同事协作，充分利用智能体的对话功能。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

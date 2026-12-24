@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while other confirmations say هل أنت متأكد; 'سيتم جعل' is a clumsy calque.",
+          "suggestion": "ستصبح جميع مساحات العمل غير متاحة أثناء عملية فك التشفير. هل أنت متأكد من رغبتك في المتابعة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {

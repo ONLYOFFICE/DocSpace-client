@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A quoted name followed by a separate 'tyyppi' is an ungrammatical split compound; the type name must follow the noun.",
+          "suggestion": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille määrätään tyyppi <strong>'{{ secondType }}'</strong>. Pääjärjestelmänvalvojat voivat käyttää asetuksia, hallita ja arkistoida huoneita, kutsua uusia käyttäjiä ja määrittää rooleja, jotka ovat heidän tasoaan alempia. Pääjärjestelmänvalvojilla on pääsy {{documentsSection}}-osioon.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'հրավիրել նոր օգտագործողների' has the wrong case after 'invite', and 'user' is not the settled 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ընտրված հյուրերը կտեղափոխվեն {{membersSection}} բաժին և կստանան <strong>'{{ secondType }}'</strong> տեսակ։ Գերադմինիստրատորները կարող են մուտք գործել կարգավորումներ, կառավարել և արխիվացնել սենյակները, հրավիրել նոր օգտատերեր և նշանակել իրենց մակարդակից ցածր դերեր։ Գերադմինիստրատորները մուտք ունեն {{documentsSection}} բաժին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,25 +118,61 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and archiving is '아카이브' in the interface.",
+          "suggestion": "선택한 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 슈퍼 관리자는 설정에 액세스하고, 방을 관리 및 아카이브하고, 새 사용자를 초대하고, 자신의 레벨보다 낮은 역할을 할당할 수 있습니다. 슈퍼 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Archive rooms\" is translated as \"preserve rooms\"; the settled verb is ຈັດເກັບ",
+          "suggestion": "ແຂກທີ່ເລືອກຈະຖືກຍ້າຍໄປຍັງພາກສ່ວນ {{membersSection}} ແລະ ຖືກກຳນົດປະເພດເປັນ <strong>'{{ secondType }}'</strong>. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງການຕັ້ງຄ່າ, ຈັດການ ແລະ ຈັດເກັບຫ້ອງ, ເຊີນຜູ້ໃຊ້ໃໝ່ ແລະ ກຳນົດບົດບາດທີ່ຕ່ຳກວ່າລະດັບຂອງພວກເຂົາ. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງພາກສ່ວນ {{documentsSection}}.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+          "suggestion": "Atlasītie viesi tiks pārvietoti uz {{membersSection}} sadaļu un tiem tiks piešķirts <strong>'{{ secondType }}'</strong> veids. Superadministratori var piekļūt iestatījumiem, pārvaldīt un arhivēt telpas, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zemākas par viņu līmeni. Superadministratoriem ir piekļuve {{documentsSection}} sadaļai.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'de {{x}} sectie' and 'het {{x}} type' are English word order, and the verb 'toegewezen' is missing.",
+          "suggestion": "De geselecteerde gasten worden verplaatst naar de sectie {{membersSection}} en krijgen het type <strong>'{{ secondType }}'</strong> toegewezen. Superbeheerders hebben toegang tot de instellingen, kunnen kamers beheren en archiveren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen. Superbeheerders hebben toegang tot de sectie {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +184,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aceder\" instead of \"acessar\"; this string uses the other word.",
+          "suggestion": "Os convidados selecionados serão movidos para a secção {{membersSection}} e ser-lhes-á atribuído o tipo <strong>'{{ secondType }}'</strong>. Os superadministradores podem aceder às definições, gerir e arquivar salas, convidar novos utilizadores e atribuir funções abaixo do seu nível. Os superadministradores têm acesso à secção {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -166,7 +229,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case: position 'below their level' takes the instrumental 'pod svojo ravnjo'.",
+          "suggestion": "Izbrani gostje bodo premaknjeni v razdelek {{membersSection}} in dodeljen jim bo tip <strong>'{{ secondType }}'</strong>. Superskrbniki lahko dostopajo do nastavitev, upravljajo in arhivirajo sobe, vabijo nove uporabnike in dodeljujejo vloge pod svojo ravnjo. Superskrbniki imajo dostop do razdelka {{documentsSection}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +250,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A section is called 'одељак' in the interface, not 'секција'.",
+          "suggestion": "Изабрани гости биће премештени у одељак {{membersSection}} и биће им додељен тип <strong>'{{ secondType }}'</strong>. Суперадминистратори могу приступити подешавањима, управљати собама и архивирати их, позивати нове кориснике и додељивати улоге испод свог нивоа. Суперадминистратори имају приступ одељку {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Section is odeljak elsewhere.",
+          "suggestion": "Izabrani gosti biće premešteni u odeljak {{membersSection}} i biće im dodeljen <strong>'{{ secondType }}'</strong> tip. Superadministratori mogu pristupiti podešavanjima, upravljati sobama i arhivirati ih, pozivati nove korisnike i dodeljivati uloge ispod svog nivoa. Superadministratori imaju pristup odeljku {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +286,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Гостей буде переміщено та призначено тип\" lacks the dative \"їм\", which the sibling User string has; the quotes are also straight single ones.",
+          "suggestion": "Вибраних гостей буде переміщено до розділу {{membersSection}}, їм буде призначено тип <strong>«{{ secondType }}»</strong>. Суперадміністратори мають доступ до налаштувань, можуть керувати кімнатами й архівувати їх, запрошувати нових користувачів та призначати ролі нижчого рівня. Суперадміністратори мають доступ до розділу {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +307,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Archive is '存档' in the section name and buttons, not '归档'.",
+          "suggestion": "所选访客将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。超级管理员可以访问设置、管理和存档房间、邀请新用户并分配低于其级别的角色。超级管理员可访问{{documentsSection}}部分。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

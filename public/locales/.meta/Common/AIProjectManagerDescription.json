@@ -106,7 +106,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "An AI model is called \"format, pattern\"; the settled term is ໂມເດລ",
+          "suggestion": "ປ່ຽນໂມເດລ ແລະ ແຫຼ່ງຂໍ້ມູນ, ເຊີນ ແລະ ລຶບສະມາຊິກ, ປ່ຽນຊື່ຕົວແທນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {

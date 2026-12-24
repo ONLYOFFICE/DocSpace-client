@@ -28,13 +28,247 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "\"Or invite new users...\" is a sentence fragment split off from the first sentence.",
+          "suggestion": "Add existing workspace contacts or invite new users personally via email. New users will be added to your Guests list.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The infinitive 'Adicionar' and the imperative 'convide' are mixed in one instruction, and the second sentence is a fragment starting with 'Ou'.",
+          "suggestion": "Adicione contatos existentes do espaço de trabalho ou convide novos usuários pessoalmente por e-mail. Novos usuários serão adicionados à sua lista de Convidados.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters ţ are mixed with comma-below ț, and 'lista Invitații' reads as 'Invitations' while the section is called 'Invitați'.",
+          "suggestion": "Adăugați utilizatorii existenți ai spațiului de lucru sau invitați utilizatori noi personal prin email. Noii utilizatori vor fi adăugați în lista Invitați.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Dodajte postojeće kontakte radnog prostora. Ili lično pozovite nove korisnike putem email-a. Novi korisnici će biti dodati na vašu listu gostiju.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'zapros' instead of 'zaproś', and the second sentence is a fragment starting with 'Lub'.",
+          "suggestion": "Dodaj istniejące kontakty przestrzeni roboczej lub zaproś nowych użytkowników osobiście drogą e-mailową. Nowi użytkownicy zostaną dodani do Twojej listy Gości.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Names the list 'Misafirler', but the section is called 'Konuklar'.",
+          "suggestion": "Mevcut çalışma alanı kişilerini ekleyin. Veya yeni kullanıcıları e-posta yoluyla bireysel olarak davet edin. Yeni kullanıcılar Konuklar listenize eklenecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The new users mentioned in the previous sentence must be definite; the indefinite form reads as if some other new users were added.",
+          "suggestion": "أضف جهات اتصال مساحة العمل الموجودة أو قم بدعوة مستخدمين جدد شخصيًا عبر البريد الإلكتروني. ستتم إضافة المستخدمين الجدد إلى قائمة ضيوفك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'mời một cách cá nhân' is a word-for-word calque and the second sentence is a fragment.",
+          "suggestion": "Thêm liên hệ hiện có trong không gian làm việc hoặc mời riêng từng người dùng mới qua email. Người dùng mới sẽ được thêm vào danh sách Khách của bạn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Zoznam Vašich hostí' has a capitalised pronoun mid-sentence and attaches 'your' to the guests instead of the list.",
+          "suggestion": "Pridajte existujúce kontakty pracovného priestoru alebo pozvite nových používateľov osobne cez e-mail. Noví používatelia budú pridaní do vášho zoznamu hostí.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The section is called Επισκέπτες, so the user will not find a list named Καλεσμένοι.",
+          "suggestion": "Προσθέστε υπάρχουσες επαφές του χώρου εργασίας. Ή προσκαλέστε νέους χρήστες προσωπικά μέσω email. Οι νέοι χρήστες θα προστεθούν στη λίστα σας «Επισκέπτες».",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says that a Guests list will be added to the new users instead of the users being added to the list, and the sentence starting with 'Ali' reads as a question.",
+          "suggestion": "Dodajte obstoječe kontakte delovnega prostora ali osebno povabite nove uporabnike po e-pošti. Novi uporabniki bodo dodani na vaš seznam gostov.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest list is called 'Vieraat' in the interface, not 'Vierailijat'.",
+          "suggestion": "Lisää olemassa olevat työtilan yhteystiedot. Tai kutsu uusia käyttäjiä henkilökohtaisesti sähköpostitse. Uudet käyttäjät lisätään Vieraat-luetteloosi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Contacts\" is \"Əlaqələr\" elsewhere, here it is \"kontaktlar\".",
+          "suggestion": "Mövcud iş sahəsi əlaqələrini əlavə edin. Və ya yeni istifadəçiləri şəxsən e-poçt vasitəsi ilə dəvət edin. Yeni istifadəçilər sizə aid Qonaqlar siyahısına əlavə ediləcəkdir.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Guests list is called 'Viesi', not 'Ielūgti lietotāji' (invited users).",
+          "suggestion": "Pievienojiet esošās darbvietas kontaktpersonas. Vai uzaiciniet jaunus lietotājus personīgi pa e-pastu. Jaunie lietotāji tiks pievienoti jūsu sarakstam Viesi.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Guests list is \"Mysafirët\", not \"të ftuarit\".",
+          "suggestion": "Shtoni kontaktet ekzistuese të hapësirës së punës. Ose ftoni përdorues të rinj personalisht me email. Përdoruesit e rinj do të shtohen në listën tuaj të mysafirëve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sentence is cut before \"or\", leaving a fragment, and there are stray spaces round the word for Guests",
+          "suggestion": "ເພີ່ມລາຍຊື່ຜູ້ຕິດຕໍ່ທີ່ມີຢູ່ໃນພື້ນທີ່ເຮັດວຽກ ຫຼື ເຊີນຜູ້ໃຊ້ໃໝ່ໂດຍສ່ວນຕົວຜ່ານອີເມວ. ຜູ້ໃຊ້ໃໝ່ຈະຖືກເພີ່ມເຂົ້າໃນລາຍຊື່ແຂກຂອງທ່ານ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

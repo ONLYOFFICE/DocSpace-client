@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Version is إصدار in the first sentence and becomes نسخة ('copy') in the second.",
+          "suggestion": "سيحل الملف الجديد محل الملف الحالي كإصدار جديد. توجد هنا عدة ملفات بهذا الاسم: سيُضاف الإصدار إلى الملف الذي أُنشئ أولًا، «{{fileName}}»، بتاريخ {{date}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The date is when the oldest file was created, but the translation says that the version will be added on that date.",
+          "suggestion": "Yeni fayl mövcud faylı yeni versiya kimi əvəz edəcək. Burada bu adda bir neçə fayl var: versiya ən əvvəl, {{date}} tarixində yaradılmış «{{fileName}}» faylına əlavə olunacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +70,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Broken word order: the file name and date are detached from the file they describe and follow the verb.",
+          "suggestion": "Die neue Datei wird die vorhandene Datei als neue Version ersetzen. Hier gibt es mehrere Dateien mit diesem Namen: Die Version wird der zuerst erstellten Datei «{{fileName}}» vom {{date}} hinzugefügt.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The date hangs at the end without saying that it is the date the file was created.",
+          "suggestion": "Uusi tiedosto korvaa olemassa olevan tiedoston uutena versiona. Täällä on useita tämännimisiä tiedostoja: versio lisätään ensimmäisenä luotuun tiedostoon «{{fileName}}», joka on luotu {{date}}.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -154,7 +190,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The passive makes the new file the one being replaced, and the file name and date dangle after the verb.",
+          "suggestion": "නව ගොනුව, නව අනුවාදයක් ලෙස පවතින ගොනුව ප්‍රතිස්ථාපනය කරනු ඇත. මෙහි මෙම නමින් ගොනු කිහිපයක් ඇත: අනුවාදය එක් කෙරෙන්නේ මුලින්ම, {{date}} දින සාදන ලද «{{fileName}}» ගොනුවටයි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +235,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The date is not connected to the sentence, and version is 'sürüm' in the interface.",
+          "suggestion": "Yeni dosya, mevcut olanın yerine yeni bir sürüm olarak geçecektir. Burada bu ada sahip birkaç dosya var: sürüm, ilk oluşturulan dosyaya («{{fileName}}», {{date}}) eklenecek.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

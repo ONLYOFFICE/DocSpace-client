@@ -30,6 +30,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Template is šablon, not predložak.",
+          "suggestion": "Kreirajte prostor sa gotovim obrascem iz galerije šablona. Možete urediti obrazac i pozvati članove da ga popune.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The compound 'sjabloongalerij' is written as two words.",
+          "suggestion": "Maak een ruimte met een kant-en-klaar formulier uit de sjabloongalerij. U kunt het formulier bewerken en leden uitnodigen om het in te vullen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The genitive plural of the noun πρότυπο is stressed προτύπων.",
+          "suggestion": "Δημιουργήστε έναν χώρο με μια έτοιμη φόρμα από τη βιβλιοθήκη προτύπων. Μπορείτε να επεξεργαστείτε τη φόρμα και να προσκαλέσετε μέλη να τη συμπληρώσουν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Predlogov\" means proposals; the genitive plural of \"predloga\" (template) is \"predlog\". / 'Predlogov' means proposals; the genitive plural of 'predloga' is 'predlog'.",
+          "suggestion": "Ustvarite prostor z vnaprej pripravljenim obrazcem iz galerije predlog. Obrazec lahko uredite in povabite člane, da ga izpolnijo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is 'veidne' in most of the interface, not 'šablons'.",
+          "suggestion": "Izveidojiet telpu ar gatavu veidlapu no veidņu galerijas. Varat rediģēt veidlapu un uzaicināt dalībniekus to aizpildīt.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Template is \"model\" in most strings, not \"shabllon\".",
+          "suggestion": "Krijoni një hapësirë me një formular të gatshëm nga galeria e modeleve. Mund ta redaktoni formularin dhe të ftoni anëtarët ta plotësojnë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The template gallery is called \"form gallery\"; the settled term for template is ແມ່ແບບ",
+          "suggestion": "ສ້າງສະເປສດ້ວຍແບບຟອມສຳເລັດຮູບຈາກແກລໍຣີແມ່ແບບ. ທ່ານສາມາດແກ້ໄຂແບບຟອມ ແລະ ເຊີນສະມາຊິກມາຕື່ມຂໍ້ມູນໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

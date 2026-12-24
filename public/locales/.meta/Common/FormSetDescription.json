@@ -30,6 +30,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The parallel description says \"copies remplies\", the settled term for filling out a form.",
+          "suggestion": "Créez, modifiez ou téléversez des formulaires PDF. Invitez des membres et des invités à les remplir, examinez les copies remplies et analysez les réponses dans une feuille de calcul.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Guest role is 'invitat', not 'oaspete'.",
+          "suggestion": "Creați, editați sau încărcați formulare PDF. Cereți membrilor și invitaților să le completeze, revizuiți copiile finalizate și analizați răspunsurile într-o foaie de calcul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for form is ձև, not ձևաթուղթ. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ստեղծեք, խմբագրեք կամ վերբեռնեք PDF ձևեր։ Հրավիրեք անդամներին և հյուրերին լրացնելու դրանք, վերանայեք լրացված պատճենները և վերլուծեք պատասխանները աղյուսակում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The guest role is called \"konuk\", not \"misafir\"; the object of \"doldurmaya\" is also missing. / Guest is 'konuk' in the interface, not 'misafir'.",
+          "suggestion": "PDF formları oluşturun, düzenleyin veya yükleyin. Üyeleri ve konukları formları doldurmaya davet edin, tamamlanmış kopyaları inceleyin ve yanıtları bir elektronik tabloda analiz edin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Form responses are 'antwoorden' in the interface; 'reacties' means comments or reactions.",
+          "suggestion": "Maak, bewerk of upload PDF-formulieren. Nodig leden en gasten uit om ze in te vullen, bekijk voltooide kopieën en analyseer antwoorden in een spreadsheet.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Guest type is \"Mysafir\"; \"të ftuar\" means any invited people.",
+          "suggestion": "Krijoni, redaktoni ose ngarkoni formularë PDF. Ftoni anëtarë dhe mysafirë t'i plotësojnë, shqyrtoni kopjet e plotësuara dhe analizoni përgjigjet në një fletëllogaritëse.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Spreadsheet is transliterated instead of 'පැතුරුම්පත', and 'ආරාධනා කරන්න' lacks the dative.",
+          "suggestion": "PDF පෝරම සාදන්න, සංස්කරණය කරන්න හෝ උඩුගත කරන්න. ඒවා පිරවීමට සාමාජිකයින්ට සහ අමුත්තන්ට ආරාධනා කරන්න, සම්පූර්ණ කළ පිටපත් සමාලෝචනය කරන්න, සහ පැතුරුම්පතක ප්‍රතිචාර විශ්ලේෂණය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

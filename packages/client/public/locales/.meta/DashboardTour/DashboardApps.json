@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative suffix of 'AI' required by 'kadar' is missing.",
+          "suggestion": "Depolamadan iş birliğine, veri toplamadan otomasyona ve AI'ya kadar — her uygulama farklı bir iş için tasarlanmıştır. Bir uygulamanın turuna katılmak veya turu yeniden izlemek için uygulama kartındaki mezuniyet kepi simgesini kullanın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"AI qədər\" lacks the dative ending, and \"saxlamadan\" can be read as \"without storing\".",
+          "suggestion": "Yaddaşdan birgə işə, məlumat toplamadan avtomatlaşdırmaya və AI-yə qədər — hər tətbiq fərqli iş üçün yaradılıb. Tətbiqin səyahətini keçmək və ya təkrarlamaq üçün tətbiq kartındakı məzun papağı ikonasından istifadə edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

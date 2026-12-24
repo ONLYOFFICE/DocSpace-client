@@ -27,6 +27,96 @@
     },
     "ru": {
       "approved_at": "2026-05-15T15:04:54.259137Z"
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Completare' means filling in; top-up is 'alimentare'.",
+          "suggestion": "Sold, alimentare și istoricul tranzacțiilor",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Top-up is լիցքավորում in the interface, not համալրում. / 'top up' is the settled 'լիցքավորել'; this string says 'համալրել'.",
+          "suggestion": "Հաշվեկշիռ, լիցքավորում և գործարքների պատմություն",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Bare \"yükleme\" reads as \"upload\"; the settled term for top-up is \"para yükleme\".",
+          "suggestion": "Bakiye, para yükleme ve işlem geçmişi",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The rest of the interface writes \"транзакции\", not \"трансакции\".",
+          "suggestion": "Баланс, попълване и история на транзакциите",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top-up is φόρτιση on the wallet page.",
+          "suggestion": "Υπόλοιπο, φόρτιση και ιστορικό συναλλαγών",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Top-up is \"rimbushje\" elsewhere; \"rikarikim\" is used only here.",
+          "suggestion": "Bilanci, rimbushja dhe historiku i transaksioneve",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

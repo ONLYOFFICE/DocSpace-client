@@ -106,13 +106,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "현재 사용 중인 요금제에 포함된 방 수가 한도에 도달했기 때문에 이 방을 생성할 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A pricing plan is ແຜນການ (plan of action) here; the settled term is ແຜນ",
+          "suggestion": "ການສ້າງຫ້ອງນີ້ບໍ່ສາມາດເຮັດໄດ້ເພາະວ່າບັນລຸຂີດຈຳກັດໃນຈຳນວນຫ້ອງທີ່ລວມເຂົ້າໃນແຜນປັດຈຸບັນຂອງທ່ານແລ້ວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -136,13 +154,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"sala\" instead of \"quarto\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Não é possível criar esta sala porque o limite do número de salas incluídas no seu plano atual foi atingido.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "English word order is kept: 'o limite foi atingido para o número de salas' is unnatural.",
+          "suggestion": "Não é possível criar esta sala, pois o limite de salas incluídas em seu plano atual foi atingido.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +196,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'The limit is reached' has the wrong case, the sentence is clumsy, and plan is not the settled term.",
+          "suggestion": "ඔබේ වත්මන් සැලසුමට ඇතුළත් කාමර සංඛ්‍යාවේ සීමාවට ළඟා වී ඇති බැවින් මෙම කාමරය නිර්මාණය කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +223,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 'соба', not 'просторија'.",
+          "suggestion": "Креирање ове собе није могуће јер је достигнут лимит за број соба укључених у ваш тренутни план.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Kreiranje ove sobe nije moguće jer je dostignut limit za broj soba uključenih u vaš trenutni plan.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +271,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The plan is called 套餐; 费用版本 ('fee version') is not understandable as a tariff plan. / Plan is '套餐'; '费用版本' is not used for it anywhere in natural Chinese.",
+          "suggestion": "由于当前套餐的房间数量已达上限，因此无法创建该房间。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

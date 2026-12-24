@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the interface uses the singular.",
+          "suggestion": "اضبط مدة الصلاحية لتعطيل المفتاح السري تلقائيًا بعد فترة محددة تبدأ من تاريخ إنشائه",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Животът започва от създаването на ключа' (life begins when the key is created) is an unintentionally comic calque.",
+          "suggestion": "Задайте срок на валидност за автоматично деактивиране на тайния ключ след определен период, считано от създаването му",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -106,13 +124,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A secret key is named with the word for passphrase or with ກະແຈ; the settled term is ຄີລັບ",
+          "suggestion": "ກຳນົດໄລຍະເວລາເພື່ອປິດການເຄື່ອນໄຫວອັດຕະໂນມັດຂອງຄີລັບຫຼັງຈາກໄລຍະເວລາທີ່ກຳນົດໄວ້. ໄລຍະເວລາຈະເລີ່ມນັບຈາກເວລາທີ່ສ້າງຄີ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+          "suggestion": "Iestatiet derīguma laiku, lai automātiski deaktivizētu slepeno atslēgu pēc noteikta perioda, skaitot no tās izveides brīža",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -136,7 +172,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The toggle above this text says 'Vida útil da chave', but the description calls it 'tempo de vida'.",
+          "suggestion": "Defina a vida útil para desativar automaticamente a chave secreta após um determinado período, contado a partir da criação da chave",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +199,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Lifetime' is translated with a non-existent word.",
+          "suggestion": "රහස් යතුර නිර්මාණය කළ මොහොතේ සිට නිශ්චිත කාලයකට පසු එය ස්වයංක්‍රීයව අක්‍රිය කිරීමට කාලසීමාවක් සකසන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

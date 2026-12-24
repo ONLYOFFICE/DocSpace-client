@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Public room type is named '公共房间', not '公开房间'.",
+          "suggestion": "公共房间也将变为仅限内部访问，外部用户将无法访问。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+          "suggestion": "공개 방도 내부 전용으로 변경되어 외부 사용자가 액세스할 수 없게 됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+          "suggestion": "Ümumi otaqlar da yalnız daxili istifadəçilər üçün əlçatan olacaq və xarici istifadəçilər üçün mövcud olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

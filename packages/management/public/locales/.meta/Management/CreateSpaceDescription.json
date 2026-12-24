@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The second sentence lacks its final period.",
+          "suggestion": "You have successfully connected your domain to your IP address. To edit the workspace address settings, you need to set the future workspace name.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Space-Adresseinstellungen' leaves the old name; a workspace is 'Arbeitsbereich', and 'Space' now means a form space.",
+          "suggestion": "Sie haben Ihre Domain erfolgreich mit Ihrer IP-Adresse verbunden. Um die Adresseinstellungen des Arbeitsbereichs zu bearbeiten, müssen Sie den zukünftigen Arbeitsbereichsnamen festlegen",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'el nombre futuro de espacio de trabajo' lacks the article and has unnatural word order.",
+          "suggestion": "Ha conectado correctamente su dominio a su dirección IP. Para editar la configuración de la dirección del espacio de trabajo, debe establecer el futuro nombre del espacio de trabajo",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,31 +109,76 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Domain' is 'տիրույթ' in the interface, here it is 'դոմեն'.",
+          "suggestion": "Դուք հաջողությամբ միացրել եք ձեր տիրույթը ձեր IP հասցեին։ Աշխատանքային տարածքի հասցեի կարգավորումները խմբագրելու համար դուք պետք է սահմանեք ապագա աշխատանքային տարածքի անվանումը",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing in 'nome di spazio di lavoro'.",
+          "suggestion": "Hai collegato con successo il tuo dominio al tuo indirizzo IP. Per modificare le impostazioni dell'indirizzo dello spazio di lavoro è necessario impostare il nome del futuro spazio di lavoro",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "「スペースアドレス」 should be the workspace address; a space is a form space in this product",
+          "suggestion": "ドメインとIPアドレスの接続が完了しました。ワークスペースのアドレス設定を編集するには、今後使用するワークスペース名を設定する必要があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'미래의 워크스페이스 이름' is a literal calque of 'future workspace name'.",
+          "suggestion": "도메인을 IP 주소에 연결했습니다. 워크스페이스 주소 설정을 편집하려면 사용할 워크스페이스 이름을 설정해야 합니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the user has to set the workspace name in the future, instead of setting the name of the future workspace. / Says that the user has to set the workspace name in the future, instead of setting the name of the future workspace.",
+          "suggestion": "ທ່ານໄດ້ເຊື່ອມຕໍ່ໂດເມນຂອງທ່ານກັບທີ່ຢູ່ IP ຂອງທ່ານສຳເລັດແລ້ວ. ເພື່ອແກ້ໄຂການຕັ້ງຄ່າທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກ, ທ່ານຕ້ອງຕັ້ງຊື່ໃຫ້ພື້ນທີ່ເຮັດວຽກທີ່ຈະສ້າງ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +190,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'de toekomstige werkruimte naam' is English noun stacking.",
+          "suggestion": "U heeft met succes uw domein aan uw IP-adres gekoppeld. Om de adresinstellingen van de werkruimte te bewerken, moet u de naam van de toekomstige werkruimte instellen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +223,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'numele spațiului viitor spațiului de lucru' is a broken, doubled phrase; 'dvs' lacks its full stop.",
+          "suggestion": "Domeniul dvs. a fost conectat cu succes la adresa dvs. IP. Pentru a modifica setările adresei spațiului de lucru, trebuie să indicați numele viitorului spațiu de lucru",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +244,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Domain is transliterated instead of using the settled term.",
+          "suggestion": "ඔබේ වසම ඔබේ IP ලිපිනයට සාර්ථකව සම්බන්ධ කර ඇත. වැඩ අවකාශයේ ලිපින සැකසුම් සංස්කරණය කිරීමට, ඔබ අනාගත වැඩ අවකාශයේ නාමය සැකසිය යුතුය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +265,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The word order at the end is broken: 'bodoče delovnega prostora ime'.",
+          "suggestion": "Svojo domeno ste uspešno povezali s svojim naslovom IP. Če želite urediti nastavitve naslova delovnega prostora, morate nastaviti ime prihodnjega delovnega prostora",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -184,7 +292,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An object name is naziv elsewhere, and workspace is shortened to prostor.",
+          "suggestion": "Uspešno ste povezali svoj domen sa svojom IP adresom. Da biste uredili podešavanja adrese radnog prostora, potrebno je da postavite budući naziv radnog prostora",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +313,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken duplicate 'майбутнього простору робочого простору'; the workspace name is also 'назва' elsewhere.",
+          "suggestion": "Ви успішно під’єднали домен до IP-адреси. Для редагування параметрів адреси робочого простору необхідно задати назву майбутнього робочого простору.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +334,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace is called '空间' in one place, which is the word for a form space, and '工作区' in the other.",
+          "suggestion": "您已成功将您的域名连接到您的 IP 地址。要编辑工作区地址设置，您需要设置未来的工作区名称",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

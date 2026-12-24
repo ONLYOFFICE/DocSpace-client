@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Recovery phrase is called 'վերականգնման արտահայտություն' in the rest of the key setup, here 'ֆրազ'.",
+          "suggestion": "Եթե հիմա փակեք բանալու կարգավորումը, այստեղ ցուցադրված վերականգնման արտահայտությունը վավեր չի լինի: Նորից սկսելիս կստանաք նորը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

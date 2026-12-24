@@ -154,7 +154,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is named differently from the rest of the interface.",
+          "suggestion": "දත්ත පුනර්ස්ථාපනය ආරම්භ වන විට පරිශීලකයින්ට දැනුම් දෙන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

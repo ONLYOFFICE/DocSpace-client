@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Սկսեք ընտրված ձևի պատասխանների հավաքումը՝ նախապես ստուգելով ստացողները, մուտքը, վերջնաժամկետը և ձևի պատրաստ լինելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ձևի, ստացողների, մուտքի եղանակի և պատասխանելու վերջնաժամկետի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+          "suggestion": "Почніть збирання відповідей за вибраною формою після перевірки одержувачів, доступу, терміну та готовності форми. Якщо ця інформація не вказана, запитайте мене про форму, одержувачів, спосіб доступу та термін приймання відповідей.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τη φόρμα' reads as 'ask using the form'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Ξεκινήστε τη συλλογή απαντήσεων για την επιλεγμένη φόρμα αφού ελέγξετε τους παραλήπτες, την πρόσβαση, την προθεσμία και την ετοιμότητα της φόρμας. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τη φόρμα, τους παραλήπτες, τον τρόπο πρόσβασης και την προθεσμία απαντήσεων.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Nisni mbledhjen e përgjigjeve për formularin e zgjedhur pasi të kontrolloni marrësit, aksesin, afatin dhe gatishmërinë e formularit. Nëse ky informacion nuk është dhënë, më pyetni për formularin, marrësit, mënyrën e aksesit dhe afatin e përgjigjeve.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

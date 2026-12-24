@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Usa il filtro per restringere l'elenco per tipo di file o autore. Cancella i filtri per tornare all'elenco completo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+          "suggestion": "Siyahını fayl növünə və ya müəllifə görə daraltmaq üçün filtrdən istifadə edin. Tam siyahıya qayıtmaq üçün filtrləri təmizləyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Filter\" has another word here; the settled term is ຕົວກອງ",
+          "suggestion": "ໃຊ້ຕົວກອງເພື່ອຈຳກັດລາຍການຕາມປະເພດໄຟລ໌ ຫຼື ຜູ້ຂຽນ. ລ້າງຕົວກອງເພື່ອກັບຄືນສູ່ລາຍການທັງໝົດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

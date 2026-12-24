@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The verb must be feminine to agree with إضافة: ستؤدي. / The verb must be feminine to agree with إضافة: ستؤدي.",
+          "suggestion": "ستؤدي إضافة الأرصدة إلى تفعيل {{organizationName}} AI تلقائيًا وجعل النماذج متاحة لجميع المستخدمين. هل تود المتابعة؟",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A bare infinitive with a question mark is not a question in Azerbaijani.",
+          "suggestion": "Kredit əlavə etmək {{organizationName}} AI-ni avtomatik olaraq aktiv edəcək və modelləri bütün istifadəçilər üçün əlçatan edəcək. Davam edilsin?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,31 +64,76 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Učiní modely dostupné' has the wrong case (instrumental is needed) and is a calque of 'make available'.",
+          "suggestion": "Přidání kreditů automaticky povolí {{organizationName}} AI a zpřístupní modely všem uživatelům. Pokračovat?",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Credits' is 'Guthaben' in the interface.",
+          "suggestion": "Das Hinzufügen von Guthaben wird {{organizationName}} KI automatisch aktivieren und Modelle für alle Benutzer verfügbar machen. Fortfahren?",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Συνεχίστε;' is an imperative with a question mark; the question must be 'Θέλετε να συνεχίσετε;'.",
+          "suggestion": "Η προσθήκη πιστώσεων θα ενεργοποιήσει αυτόματα το {{organizationName}} AI και θα κάνει τα μοντέλα διαθέσιμα σε όλους τους χρήστες. Θέλετε να συνεχίσετε;",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Enable is 'activar' in the rest of the interface, not 'habilitar'.",
+          "suggestion": "Al añadir créditos, se activará automáticamente {{organizationName}} IA y los modelos estarán disponibles para todos los usuarios. ¿Continuar?",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Luottokrediitti' is a tautology, and the question 'Continue?' is rendered as the command 'Jatka?'.",
+          "suggestion": "Krediittien lisääminen ottaa {{organizationName}} AI:n automaattisesti käyttöön ja tuo mallit kaikkien käyttäjien saataville. Jatketaanko?",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +145,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "The Armenian question mark must stand over the stressed vowel, not at the end of the word, and the article after 'ԱԲ' is '-ն' elsewhere.",
+          "suggestion": "Կրեդիտներ ավելացնելը ինքնաբերաբար կակտիվացնի {{organizationName}} ԱԲ-ն և մոդելները բոլոր օգտատերերի համար հասանելի կդարձնի։ Շարունակե՞լ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,13 +178,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "An AI model is called \"format, pattern\"; the settled term is ໂມເດລ",
+          "suggestion": "ການເພີ່ມເຄຣດິດຈະເປີດໃຊ້ {{organizationName}} AI ອັດຕະໂນມັດ ແລະ ເຮັດໃຫ້ໂມເດລຕ່າງໆສາມາດໃຊ້ໄດ້ກັບຜູ້ໃຊ້ທຸກຄົນ. ດຳເນີນການຕໍ່?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "'credits' is left in English and 'ienštiks' is not a word.",
+          "suggestion": "Kredītu pievienošana automātiski iespējos {{organizationName}} MI un padarīs modeļus pieejamus visiem lietotājiem. Vai turpināt?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,19 +220,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"o AI\" leaves the English acronym with the wrong gender, and \"usuários\" is Brazilian. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "Adicionar créditos ativará automaticamente a IA da {{organizationName}} e tornará os modelos disponíveis para todos os utilizadores. Continuar?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'IA' is feminine, so 'o IA {{organizationName}}' is wrong, and 'enable' is 'ativar' in the interface.",
+          "suggestion": "Adicionar créditos ativará automaticamente a IA da {{organizationName}} e tornará os modelos disponíveis para todos os usuários. Continuar?",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Continuă?' reads as 'does it continue?' instead of asking the user, and '{{organizationName}} IA' keeps the English word order.",
+          "suggestion": "Adăugarea creditelor va activa automat IA {{organizationName}} și va face modelele disponibile tuturor utilizatorilor. Continuați?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +271,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "critical",
+          "description": "The question 'Continue?' is an unreadable non-word, the sentence is ungrammatical, and models use another word than the settled term.",
+          "suggestion": "ක්‍රෙඩිට් එකතු කිරීමෙන් {{organizationName}} AI ස්වයංක්‍රීයව සක්‍රිය වන අතර ආකෘති සියලුම පරිශීලකයින්ට ලබා ගත හැකි වේ. ඉදිරියට යන්නද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +292,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Nadaljut?' and 'modelje' are broken words.",
+          "suggestion": "Dodajanje kreditov bo samodejno omogočilo {{organizationName}} AI in vsem uporabnikom dalo na voljo modele. Želite nadaljevati?",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,7 +313,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Typo 'Додајање' instead of 'Додавање'.",
+          "suggestion": "Додавање кредита аутоматски ће активирати {{organizationName}} АИ и учинити моделе доступним свим корисницима. Да ли желите да наставите?",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

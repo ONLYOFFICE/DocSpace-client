@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI is written in Latin letters while the interface and the glossary use الذكاء الاصطناعي.",
+          "suggestion": "يتضمن أدوات الذكاء الاصطناعي، والتحرير عبر الهاتف، والقابلية للتوسع والتجميع، والدعم التقني.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Групиране' means grouping; server clustering is 'клъстеризация'.",
+          "suggestion": "Включва ИИ инструменти, мобилно редактиране, мащабируемост и клъстеризация, както и техническа поддръжка.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +76,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "ομαδοποίηση means 'grouping'; server clustering is δημιουργία συμπλεγμάτων.",
+          "suggestion": "Περιλαμβάνει εργαλεία AI, επεξεργασία μέσω κινητής συσκευής, επεκτασιμότητα και δημιουργία συμπλεγμάτων (clustering), καθώς και τεχνική υποστήριξη.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'ընդարձակություն' means spaciousness; scalability is 'մասշտաբավորում', as elsewhere in the interface.",
+          "suggestion": "Ներառում է ԱԲ գործիքներ, բջջային խմբագրում, մասշտաբավորում և կլաստերավորում, ինչպես նաև տեխնիկական աջակցություն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,13 +142,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Mobile editing\" reads as \"writing corrections to a mobile phone\" instead of editing on a mobile device.",
+          "suggestion": "ລວມມີເຄື່ອງມື AI, ການແກ້ໄຂເທິງມືຖື, ຄວາມສາມາດໃນການຂະຫຍາຍ ແລະ ການຈັດກຸ່ມ, ແລະ ການສະໜັບສະໜູນດ້ານເຕັກໂນໂລຢີ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Grupēšana' is grouping; server clustering is 'klasterizācija'.",
+          "suggestion": "Ietver MI rīkus, rediģēšanu mobilajās ierīcēs, mērogojamību un klasterizāciju, kā arī tehnisko atbalstu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -148,7 +202,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI tools follows the prefix form 'ИИ-инструменты' used by the interface.",
+          "suggestion": "Включает ИИ-инструменты, редактирование на мобильных устройствах, масштабируемость и кластеризацию, а также техническую поддержку.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -166,7 +229,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Združevalnost' (ability to be merged) is not clustering; the IT term is 'gručenje'.",
+          "suggestion": "Vključuje AI orodja, mobilno urejanje, razširljivost in gručenje ter tehnično podporo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

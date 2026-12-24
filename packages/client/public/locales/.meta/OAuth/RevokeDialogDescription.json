@@ -82,7 +82,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'token' is left in Latin script although other strings say 'տոքեն'.",
+          "suggestion": "Այս տոքենն օգտագործող ցանկացած ինտեգրում այլևս չի կարողանա մուտք գործել API: Դուք չեք կարող հետարկել այս գործողությունը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,13 +115,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Both periods are missing so the sentences run together, a word is broken by spaces and \"token\" is misspelled",
+          "suggestion": "ການເຊື່ອມຕໍ່ໃດໆທີ່ໃຊ້ໂທເຄັນນີ້ຈະບໍ່ສາມາດເຂົ້າເຖິງ API ໄດ້ອີກຕໍ່ໄປ. ທ່ານບໍ່ສາມາດຍົກເລີກການກະທຳນີ້ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dangling participle says that an integration cannot reach the API by using this token, not that integrations that use it lose access.",
+          "suggestion": "Integrācijas, kas izmanto šo marķieri, vairs nevarēs piekļūt API. Šo darbību nevar atsaukt.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +151,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Dane działanie' ('the given action') is a calque; Polish says 'tego działania'.",
+          "suggestion": "Wszystkie integracje korzystające z tego tokena utracą dostęp do API. Tego działania nie można cofnąć.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aceder\" instead of \"acessar\"; this string uses the other word.",
+          "suggestion": "Quaisquer integrações que usem este token deixarão de poder aceder à API. Não é possível desfazer esta ação.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Soluții' and 'API' lack the definite article, and the final period is missing.",
+          "suggestion": "Integrările care folosesc acest token nu vor mai putea accesa API-ul. Această acțiune nu poate fi anulată.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Integrations' is translated with a non-word and the subject case is wrong.",
+          "suggestion": "මෙම ටෝකනය භාවිතා කරන කිසිදු ඒකාබද්ධ කිරීමකට තවදුරටත් API වෙත ප්‍රවේශ විය නොහැකි වනු ඇත. ඔබට මෙම ක්‍රියාව අහෝසි කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +241,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Bilo koje integracije' is a calque of 'any'; the sentence means all integrations.",
+          "suggestion": "Sve integracije koje koriste ovaj token više neće imati pristup API-ju. Ovu radnju ne možete poništiti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The token is 'token' on the rest of the OAuth pages, not 'belirteç'. / The OAuth pages call it 'token', this dialog 'belirteç'.",
+          "suggestion": "Bu tokeni kullanan entegrasyonlar artık API'ye erişemeyecek. Bu işlemi geri alamazsınız.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -203,6 +284,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dialog is titled \"Revokoni tokenin\"; here the token is \"shenjë\".",
+          "suggestion": "Çdo integrim që përdor këtë token nuk do të jetë më në gjendje të hyjë në API. Ky veprim nuk mund të zhbëhet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

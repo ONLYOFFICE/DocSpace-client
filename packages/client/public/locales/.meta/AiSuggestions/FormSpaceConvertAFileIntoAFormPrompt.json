@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Փոխարկեք ընտրված սկզբնական ֆայլը ձևի և ցույց տվեք առաջարկվող դաշտերը, պատասխանների տեսակները և պարտադիր կարգավորումները մինչև ստեղծելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ սկզբնական ֆայլի, թիրախային պատասխանողների և պարտադիր լինելիք դաշտերի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Ustawienia wymagane przed jego utworzeniem' reads as settings required before creation instead of showing the required-field settings before creating the form.",
+          "suggestion": "Przekształć wybrany plik źródłowy w formularz, ale zanim go utworzysz, pokaż proponowane pola, typy odpowiedzi i ustawienia pól wymaganych. Jeśli te informacje nie zostały podane, zapytaj mnie o plik źródłowy, docelowych respondentów i pola, które muszą być wymagane.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το αρχείο πηγής' reads as 'ask using the source file'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Μετατρέψτε το επιλεγμένο αρχείο πηγής σε φόρμα και δείξτε τα προτεινόμενα πεδία, τους τύπους απαντήσεων και τις υποχρεωτικές ρυθμίσεις πριν τη δημιουργήσετε. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το αρχείο πηγής, τους αποδέκτες και τα πεδία που πρέπει να είναι υποχρεωτικά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"duhen të jenë\" must be \"duhet të jenë\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Konvertoni skedarin burimor të zgjedhur në formular dhe tregoni fushat, tipat e përgjigjeve dhe cilësimet e detyrueshme të propozuara përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për skedarin burimor, të anketuarit e synuar dhe fushat që duhet të jenë të detyrueshme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

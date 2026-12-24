@@ -34,7 +34,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is 'الرفع'; 'التحميل' is understood as downloading, which changes when encryption happens. / Upload is رفع in the interface; 'encrypted before تحميل' can be read as before downloading.",
+          "suggestion": "غرف مشفّرة من طرف إلى طرف. تُشفَّر الملفات على جهازك قبل الرفع ولا يمكن قراءتها إلا للأشخاص الذين تدعوهم.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -160,7 +169,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is 'සංකේතනය' (encoding) here instead of the settled 'සංකේතාංකනය'.",
+          "suggestion": "අන්ත-සිට-අන්ත සංකේතිත කාමර. ගොනු උඩුගත කිරීමට පෙර ඔබගේ උපාංගයේදී සංකේතාංකනය කෙරෙන අතර, ඒවා කියවිය හැක්කේ ඔබ ආරාධනා කරන අයට පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -208,7 +226,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Các phòng được mã hoá đầu cuối. Tệp được mã hoá trên thiết bị của bạn trước khi tải lên và chỉ những người bạn mời mới có thể đọc chúng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

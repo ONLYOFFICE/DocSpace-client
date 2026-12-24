@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Automatic billing is \"avtomatik ödəniş\" in the first sentence and \"avtomatik faktura\" (invoice) in the second.",
+          "suggestion": "İş sahəsini silməzdən əvvəl, lütfən, avtomatik ödənişin söndürüldüyünə əmin olun. Siz <1>Stripe müştəri portalınızda</1> avtomatik ödənişin statusunu yoxlaya bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_tag",
+          "severity": "minor",
+          "description": "The link tag also wraps the verb 'überprüfen', and 'billing' is 'Abrechnung' in the interface.",
+          "suggestion": "Bevor Sie den Arbeitsbereich löschen, vergewissern Sie sich bitte, dass die automatische Abrechnung ausgeschaltet ist. Sie können den Status der automatischen Abrechnung in <1>Ihrem Stripe-Kundenportal</1> überprüfen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,7 +112,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_tag",
+          "severity": "minor",
+          "description": "The link wraps the verb as well instead of only the name of the Stripe customer portal.",
+          "suggestion": "ワークスペースを削除する前に、自動課金がオフになっていることをご確認ください。自動課金の状態は、<1>Stripeカスタマーポータル</1>で確認できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,19 +133,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Automatic billing has two different names in one text, and the period is inside the link",
+          "suggestion": "ກ່ອນທີ່ທ່ານຈະລຶບພື້ນທີ່ເຮັດວຽກ, ກະລຸນາກວດໃຫ້ແນ່ໃຈວ່າການຮຽກເກັບເງິນອັດຕະໂນມັດຖືກປິດແລ້ວ. ທ່ານສາມາດກວດເບິ່ງສະຖານະຂອງການຮຽກເກັບເງິນອັດຕະໂນມັດໄດ້ໃນ <1>ແຜງບໍລິການລູກຄ້າ Stripe ຂອງທ່ານ</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Pirms izdzēst' is ungrammatical, 'your' is lost, and a stray space stands inside the link.",
+          "suggestion": "Pirms izdzēšat darbvietu, pārliecinieties, ka automātiskie norēķini ir izslēgti. Automātisko norēķinu statusu varat pārbaudīt <1>savā Stripe klientu portālā</1>.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound with a name needs a hyphen.",
+          "suggestion": "Voordat u de werkruimte verwijdert, moet u ervoor zorgen dat automatische facturering is uitgeschakeld. U kunt de status van automatische facturering controleren in <1>uw Stripe-klantenportaal</1>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,19 +184,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\"; this string uses the other word.",
+          "suggestion": "Antes de eliminar o espaço de trabalho, certifique-se de que a faturação automática está desligada. Pode verificar o estado da faturação automática no <1>seu portal de cliente Stripe.</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Automatic billing' is 'cobrança automática' in the first sentence and 'faturamento automático' in the second. / 'Automatic billing' is named in two different ways in neighbouring sentences.",
+          "suggestion": "Antes de excluir o espaço de trabalho, verifique se a cobrança automática está desativada. Você pode verificar o status da cobrança automática em <1>seu portal do cliente Stripe</1>.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters, and 'dvs' lacks its period.",
+          "suggestion": "Înainte să ștergeți spațiul de lucru, asigurați-vă că facturarea automată este dezactivată. Puteți verifica starea facturării automate în <1>portalul dvs. de client Stripe</1>.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -178,13 +259,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Billing is 'наплата' in the rest of the interface; 'обрачун' means calculation.",
+          "suggestion": "Пре него што обришете радни простор, уверите се да је аутоматска наплата искључена. Статус аутоматске наплате можете да проверите на <1>вашем Stripe корисничком порталу</1>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Billing is 'naplata' in the interface; 'obračun' is a calculation.",
+          "suggestion": "Pre nego što obrišete radni prostor, uverite se da je automatska naplata isključena. Status automatske naplate možete da proverite na <1>svom Stripe korisničkom portalu</1>.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +301,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Extra space inside the link tag gives a double space, and 'của mình' does not match 'bạn' in the sentence.",
+          "suggestion": "Trước khi bạn xóa không gian làm việc, xin vui lòng đảm bảo rằng thanh toán tự động đã được tắt. Bạn có thể kiểm tra trạng thái thanh toán tự động trong <1>cổng thông tin khách hàng Stripe của bạn</1>.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

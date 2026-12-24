@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The passive auxiliary is missing ('The document converted') and 'to allow its editing' is not idiomatic.",
+          "suggestion": "The document has been converted to {{title}} to allow editing",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,13 +43,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative ending \"-a\" is glued to a variable format name and breaks vowel harmony; the clause also reads as if the document does the editing.",
+          "suggestion": "Sənəd redaktə edilə bilməsi üçün {{title}} formatına çevrildi",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The present tense says the conversion is still running, and the document itself becomes the one that allows editing.",
+          "suggestion": "Документът е преобразуван в {{title}}, за да може да бъде редактиран",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -64,13 +91,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The auxiliary is missing, so the message is a fragment ('The document converted to...') instead of a statement.",
+          "suggestion": "El documento se ha convertido a {{title}} para permitir su edición",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The name of the converted file has no case ending or head noun, so the sentence is ungrammatical.",
+          "suggestion": "Asiakirja on muunnettu tiedostoksi {{title}}, jotta sitä voidaan muokata",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The auxiliary verb 'is' is missing, so the sentence is broken.",
+          "suggestion": "Het document is geconverteerd naar {{title}} om het te kunnen bewerken",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +184,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The auxiliary verb is missing, so the text is a noun phrase ('the document converted to...') and not a sentence.",
+          "suggestion": "O documento foi convertido em {{title}} para permitir a sua edição",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -172,19 +235,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The active 'како би омогућио' makes the document the one that enables editing; the reflexive form is needed.",
+          "suggestion": "Документ је конвертован у {{title}} како би се омогућило уређивање",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The reflexive 'se' is missing, so the document itself appears to allow the editing.",
+          "suggestion": "Dokument je konvertovan u {{title}} kako bi se omogućilo uređivanje",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The dative suffix is hard-wired to a variable and breaks vowel harmony for most values, and 'düzenlenmesine izin vermek için' is a calque. / The dative suffix is hard-wired to a variable and breaks vowel harmony for most values, and 'düzenlenmesine izin vermek için' is a calque.",
+          "suggestion": "Belge, düzenlenebilmesi için {{title}} olarak dönüştürüldü",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

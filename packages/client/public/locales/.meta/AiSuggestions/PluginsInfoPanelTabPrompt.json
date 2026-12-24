@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface terms are 'plugin' (not 'plug-in') and 'aba' (not 'guia').",
+          "suggestion": "Crie um plugin que adicione uma aba ao painel de informações. Pergunte-me o que a aba deve mostrar e para quais arquivos ou salas e, em seguida, crie o plugin.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք փլագին, որը ներդիր է ավելացնում տեղեկատվական վահանակում։ Հարցրեք ինձ, թե ինչ պետք է ցույց տա ներդիրը և որ ֆայլերի կամ սենյակների համար, ապա կառուցեք փլագինը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"plugin\" instead of \"plug-in\"; this string uses the other word.",
+          "suggestion": "Crie um plugin que adicione um separador ao painel de informação. Pergunte-me o que o separador deve mostrar e para que ficheiros ou salas e, em seguida, crie o plugin.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Thẻ' is the settled word for a tag; an interface tab is 'tab' in the other strings.",
+          "suggestion": "Hãy tạo một plugin thêm một tab vào bảng thông tin. Hãy hỏi tôi tab cần hiển thị gì và dành cho những tệp hoặc phòng nào, sau đó hãy xây dựng plugin.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një shtojcë që shton një skedë në panelin e informacionit. Më pyetni se çfarë duhet të shfaqë skeda dhe për cilët skedarë ose dhoma, pastaj ndërtoni shtojcën.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

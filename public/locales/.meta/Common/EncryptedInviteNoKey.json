@@ -58,7 +58,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Sie haben noch keine ...' at the start of a sentence reads as 'you have no keys yet', while the invited users have none.",
+          "suggestion": "Nicht eingeladen: {{users}}. Diese Benutzer haben noch keine Verschlüsselungsschlüssel eingerichtet. Bitten Sie sie, in ihrem Profil einen Schlüssel zu erstellen, und laden Sie sie dann erneut ein.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -94,7 +103,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal infinitives, and 'Chiedere di creare' does not say who has to be asked.",
+          "suggestion": "Non invitati: {{users}}. Non hanno ancora configurato le chiavi di cifratura. Chiedi loro di creare una chiave nel proprio profilo, quindi invitali di nuovo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {

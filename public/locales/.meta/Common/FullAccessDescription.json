@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uploading is 'الرفع'; 'التحميل' reads as downloading.",
+          "suggestion": "العمليات على الملفات والمجلدات: المشاركة، والإنشاء، والرفع، والتحرير، والمراجعة، والنقل، والحذف.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Reviewing is \"nəzərdən keçirmə\" in the sibling descriptions, here it is \"baxıb yoxlama\"; \"yaradılma\" also breaks the row of active nouns.",
+          "suggestion": "Fayl və qovluqlarla əməliyyatlar: paylaşma, yaratma, yükləmə, redaktə etmə, nəzərdən keçirmə, köçürmə və silmə.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Преглед' is used for viewing; the reviewing right should match the role 'Рецензент'.",
+          "suggestion": "Операции с файлове и папки: споделяне, създаване, качване, редактиране, рецензиране, преместване и изтриване.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Sharing' is 'Freigeben' in the sibling access descriptions.",
+          "suggestion": "Funktionen für Dateien und Ordner: Freigeben, Erstellen, Hochladen, Bearbeiten, Überprüfen, Verschieben und Löschen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,13 +106,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Tarkastelu' means viewing; reviewing is 'tarkistaminen' in the sibling descriptions.",
+          "suggestion": "Tiedostojen ja kansioiden käsittely: jakaminen, luominen, lataaminen, muokkaaminen, tarkistaminen, siirtäminen ja poistaminen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uploading is listed as downloading, which misstates the permitted operations.",
+          "suggestion": "Opérations avec les fichiers et dossiers : partage, création, téléversement, modification, révision, déplacement et suppression.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,7 +148,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "ファイルとフォルダに関する操作：共有、作成、アップロード、編集、レビュー、移動、および削除。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +169,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ການດຳເນີນງານກັບໄຟລ໌ແລະໂຟນເດີ: ການແບ່ງປັນ, ການສ້າງ, ການອັບໂຫຼດ, ການແກ້ໄຂ, ການທົບທວນຄືນ, ການຍ້າຍ, ແລະການລຶບ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,13 +196,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Reviewing' is 'recenzowanie' in the other access descriptions; 'przeglądanie' means viewing.",
+          "suggestion": "Operacje na plikach i folderach: udostępnianie, tworzenie, przesyłanie, edycja, recenzowanie, przenoszenie i usuwanie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"eliminar\" instead of \"excluir\", \"partilhar\" instead of \"compartilhar\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Operações com ficheiros e pastas: partilha, criação, carregamento, edição, revisão, movimentação e eliminação.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Folder is 'folder', not 'dosar'.",
+          "suggestion": "Operațiuni cu fișiere și foldere: partajare, creare, încărcare, editare, revizuire, mutare și ștergere.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +259,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Prezeranie' means viewing; reviewing is 'revidovanie' in the sibling descriptions.",
+          "suggestion": "Operácie so súbormi a priečinkami: zdieľanie, vytváranie, nahrávanie, upravovanie, revidovanie, presúvanie a odstraňovanie.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,13 +286,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'делињење' is a typo for 'дељење', and file is 'датотека'.",
+          "suggestion": "Операције са датотекама и фолдерима: дељење, креирање, отпремање, уређивање, рецензирање, премештање и брисање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Operacije sa datotekama i folderima: deljenje, kreiranje, otpremanje, uređivanje, recenziranje, premeštanje i brisanje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +322,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Reviewing\" is the editor permission \"рецензування\"; \"перегляд\" means viewing.",
+          "suggestion": "Операції з файлами та папками: спільний доступ, створення, завантаження, редагування, рецензування, переміщення та видалення.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

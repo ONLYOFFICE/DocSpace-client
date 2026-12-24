@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Payer role label is 「支払人」, not 「支払い担当者」",
+          "suggestion": "選択した {{service}} サブスクリプションに対してクレジットが不足しています。支払人（<1>{{payerContact}}</1>）に連絡してウォレットにチャージするか、ユーザー数を減らしてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"assinatura\" instead of \"subscrição\"; this string uses the other word.",
+          "suggestion": "Não existem créditos suficientes para a assinatura de {{service}} selecionada. Contacte o seu pagador (<1>{{payerContact}}</1>) para recarregar a carteira ou selecione menos utilizadores.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up the wallet is 'opwaarderen'. / Top up is 'opwaarderen' in most strings.",
+          "suggestion": "Er zijn niet genoeg credits voor het geselecteerde {{service}}-abonnement. Neem contact op met uw betaler (<1>{{payerContact}}</1>) om de portemonnee op te waarderen, of kies minder gebruikers.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payer is 'плащащия' here, but the role is named 'платец'.",
+          "suggestion": "Няма достатъчно кредити за избрания абонамент за {{service}}. Свържете се с платеца (<1>{{payerContact}}</1>), за да зареди портфейла, или изберете по-малко потребители.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "φορτώσει means 'load'; topping up a wallet is φορτίζω.",
+          "suggestion": "Δεν υπάρχουν αρκετές πιστώσεις για την επιλεγμένη συνδρομή {{service}}. Επικοινωνήστε με τον πληρωτή σας (<1>{{payerContact}}</1>) για να φορτίσει το πορτοφόλι ή επιλέξτε λιγότερους χρήστες.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

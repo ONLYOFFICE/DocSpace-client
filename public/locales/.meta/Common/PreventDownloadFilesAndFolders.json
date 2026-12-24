@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+          "suggestion": "Bu otaqdan keçid vasitəsilə paylaşılan fayl və qovluqların endirilməsini deaktiv etmək üçün bu parametri aktiv edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,7 +97,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The relative clause is detached from 'files and folders', and folder is 'թղթապանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Միացրեք այս կարգավորումը՝ այս սենյակից հղումով համօգտագործվող ֆայլերի և թղթապանակների ներբեռնումն անջատելու համար",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +118,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is 「ルーム」 everywhere else, not 「部屋」, and 「有効にした後」 should be 「有効にすると」",
+          "suggestion": "この設定を有効にすると、リンク経由で共有されたこのルームからのファイルとフォルダのダウンロードが無効になります",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +139,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" has another word or spelling here; the settled term is ໂຟນເດີ",
+          "suggestion": "ເປີດໃຊ້ການຕັ້ງຄ່ານີ້ເພື່ອປິດການດາວໂຫຼດໄຟລ໌ ແລະໂຟນເດີຕ່າງໆຈາກຫ້ອງນີ້ທີ່ແບ່ງປັນຜ່ານລິ້ງ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,13 +166,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Włącz to ustawienie, aby uniemożliwić pobieranie plików i folderów z tego pokoju udostępnionych za pośrednictwem linku",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Arquivos\" and \"compartilhada\" are Brazilian, and the settled word for \"download\" is \"transferência\". / The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"partilhar\" instead of \"compartilhar\", \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "Ative esta definição para desativar a transferência de ficheiros e pastas desta sala partilhada através de um link",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,19 +202,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală', not 'cameră'.",
+          "suggestion": "Activați această opțiune pentru a dezactiva descărcarea fișierelor și folderelor din această sală care au fost partajate printr-un link",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Загрузка' means upload in the interface; the setting forbids downloading.",
+          "suggestion": "Включите этот параметр, чтобы запретить скачивание файлов и папок, к которым предоставлен доступ по ссылке, из этой комнаты",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses other words than the settled terms for folder, enable and disable.",
+          "suggestion": "සබැඳියකින් බෙදා ගත් මෙම කාමරයේ ගොනු සහ ෆෝල්ඩර බාගැනීම අක්‍රිය කිරීමට මෙම සැකසුම සක්‍රිය කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +253,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses informal address while the two sibling strings use the formal one.",
+          "suggestion": "Omogočite to nastavitev, da onemogočite prenos datotek in map iz te sobe, ki jo delite prek povezave",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -184,13 +274,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address in a formal interface.",
+          "suggestion": "Омогућите ово подешавање да бисте онемогућили преузимање датотека и фолдера из ове собе дељених путем линка",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address in a formal interface.",
+          "suggestion": "Omogućite ovo podešavanje da biste onemogućili preuzimanje datoteka i foldera iz ove sobe deljenih putem linka",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +316,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Bật cài đặt này để tắt tải xuống tệp và thư mục từ phòng này được chia sẻ qua liên kết",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

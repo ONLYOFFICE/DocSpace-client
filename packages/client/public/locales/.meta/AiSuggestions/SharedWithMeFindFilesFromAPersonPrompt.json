@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Спросите меня имя' has wrong government: спросить у кого что, or спросить кого о чем.",
+          "suggestion": "Найдите файлы от определённого человека среди доступных мне файлов и верните наиболее релевантные результаты. Если эта информация не указана, спросите у меня имя человека и, при необходимости, период или тип файлов.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'întrebați-mă ... un interval de date sau un tip de fișier' is ungrammatical; 'a cere' is needed.",
+          "suggestion": "Găsiți fișierele primite de la o persoană printre fișierele partajate cu mine și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, cereți-mi numele persoanei și, opțional, un interval de date sau un tip de fișier.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք որոշակի անձի ֆայլերը ինձ հետ կիսված ֆայլերի մեջ և վերադարձրեք առավել համապատասխան արդյունքները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ անձի անունը և, ըստ ցանկության, ամսաթվերի միջակայքը կամ ֆայլի տեսակը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Запитайте мене ім'я\" has two accusative objects; \"запитати\" a person needs \"про\", as in the other prompts.",
+          "suggestion": "Знайдіть файли від певної людини серед наданих мені файлів і поверніть найрелевантніші результати. Якщо ця інформація не вказана, запитайте мене про ім'я людини та, за потреби, про період або тип файлів.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"partilhar\" instead of \"compartilhar\"; this string uses the other word.",
+          "suggestion": "Encontre ficheiros de uma pessoa entre os ficheiros partilhados comigo e devolva os resultados mais relevantes. Se esta informação não for fornecida, pergunte-me o nome da pessoa e, opcionalmente, um intervalo de datas ou tipo de ficheiro.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το όνομα' reads as 'ask using the name'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε αρχεία από ένα άτομο μέσα στα αρχεία που έχουν κοινοποιηθεί σε εμένα και επιστρέψτε τα πιο σχετικά αποτελέσματα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το όνομα του ατόμου και, προαιρετικά, ένα χρονικό διάστημα ή τύπο αρχείου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni skedarë nga një person midis skedarëve të ndarë me mua dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për emrin e personit dhe, sipas nevojës, për një interval datash ose tip skedari.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

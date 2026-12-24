@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'favorite' is attached to the forms instead of the spaces.",
+          "suggestion": "Համեմատեք ձևերի իմ նախընտրելի տարածքները ըստ նպատակի, ձևերի, մասնակիցների, մուտքի և հավաքման կարգավիճակի։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե որ տարրերը, խմբերը կամ ժամանակահատվածները համեմատել և ինչ չափանիշներով։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Vertailla' governs the partitive, so the nominative 'mitkä kohteet ... vertaillaan' is the wrong case.",
+          "suggestion": "Vertaa suosikkilomaketilojani tarkoituksen, lomakkeiden, osallistujien, käyttöoikeuksien ja keräämisen tilan perusteella. Jos näitä tietoja ei ole annettu, kysy minulta, mitä kohteita, ryhmiä tai ajanjaksoja vertaillaan ja millä kriteereillä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krahasoni hapësirat e mia të preferuara të formularëve sipas qëllimit, formularëve, pjesëmarrësve, aksesit dhe statusit të mbledhjes. Nëse ky informacion nuk është dhënë, më pyetni se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

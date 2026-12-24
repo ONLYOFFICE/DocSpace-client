@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ստեղծեք ներկայացում ընտրված ֆայլերի հիման վրա և ցույց տվեք առաջարկվող արդյունքը մինչև ստեղծելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ լսարանի, նպատակի, ցանկալի ծավալի և տեսողական ոճի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krijoni një prezantim duke përdorur skedarët e zgjedhur dhe tregoni rezultatin e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

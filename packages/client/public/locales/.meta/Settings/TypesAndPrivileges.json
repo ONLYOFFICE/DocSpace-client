@@ -40,7 +40,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The heading calls admins مشرفين while the roles listed below it are called مسؤول.",
+          "suggestion": "<1>أنواع حسابات المسؤولين وامتيازاتهم</1> <br> <br> <2>المسؤول العام</2> <br> تهيئة مساحة العمل، وإنشاء الغرف وإدارتها، والقدرة على دعوة المستخدمين وإدارتهم في مساحة العمل وفي الغرف الافتراضية، والقدرة على إدارة حقوق الوصول. <br> <br> <3>مسؤول الغرفة</3> <br> إدارة الغرف وأرشفتها، ودعوة المستخدمين وإدارتهم. يمكن تعيين عدة مسؤولين للغرفة الواحدة. <br> <br> <4>مستخدم</4> <br> يمكن للمستخدمين إنشاء الملفات وتحريرها في الغرفة، لكن لا يمكنهم إنشاء غرف أو إدارة المستخدمين أو الوصول إلى الإعدادات.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -82,7 +91,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Admins of a room are called 'ylläpitäjiä' in a text that otherwise calls the role 'järjestelmänvalvoja'.",
+          "suggestion": "<1>Järjestelmänvalvojan tilityypit ja niiden etuoikeudet</1> <br> <br> <2>Pääjärjestelmänvalvoja</2> <br> Työtilan määritykset, huoneiden luonti ja hallinta, mahdollisuus kutsua ja hallita käyttäjiä työtilassa ja virtuaalihuoneissa, mahdollisuus hallita käyttöoikeuksia. <br> <br> <3>Huoneen järjestelmänvalvoja</3> <br> Huoneiden hallinta ja arkistointi, käyttäjien kutsuminen ja hallinta. Yhteen huoneeseen voidaan määrittää useita järjestelmänvalvojia. <br> <br> <4>Käyttäjä</4> <br> Käyttäjät voivat luoda ja muokata tiedostoja huoneessa, mutta eivät voi luoda huoneita, hallita käyttäjiä tai käyttää asetuksia.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -94,7 +112,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "<1>Ադմինիստրատորի հաշվի տեսակները և դրանց արտոնությունները</1> <br> <br> <2>Գերադմինիստրատոր</2> <br> Աշխատանքային տարածքի կազմաձևում, սենյակների ստեղծում և կառավարում, աշխատանքային տարածքում և վիրտուալ սենյակներում օգտատերեր հրավիրելու և կառավարելու հնարավորություն, հասանելիության իրավունքները կառավարելու հնարավորություն։ <br> <br> <3>Սենյակի ադմին</3> <br> Սենյակների կառավարում և արխիվացում, օգտատերերի հրավիրում և կառավարում։ Մեկ սենյակին կարող են նշանակվել մի քանի ադմինիստրատորներ։ <br> <br> <4>Օգտատեր</4> <br> Օգտատերերը կարող են ստեղծել և խմբագրել ֆայլեր սենյակում, սակայն չեն կարող ստեղծել սենյակներ, կառավարել օգտատերեր կամ մուտք գործել կարգավորումներ։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,13 +139,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방', the role is labelled '방 관리자' and archiving is '아카이브' in the interface.",
+          "suggestion": "<1>관리자 계정 유형 및 권한</1> <br> <br> <2>슈퍼 관리자</2> <br> 워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능. <br> <br> <3>방 관리자</3> <br> 방 관리 및 아카이브, 사용자 초대 및 관리. 하나의 방에 여러 관리자를 지정할 수 있습니다. <br> <br> <4>사용자</4> <br> 사용자는 방에서 파일을 만들고 편집할 수 있지만 방을 만들거나 사용자를 관리하거나 설정에 액세스할 수는 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room \"archiving\" is translated as \"preservation\"; the settled verb is ຈັດເກັບ. \"Admin\" in the title is not the settled term either / Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "<1>ປະເພດບັນຊີຜູ້ດູແລລະບົບ ແລະສິດທິພິເສດຂອງເຂົາເຈົ້າ</1> <br> <br> <2>ຜູ້ດູແລລະບົບສູງສຸດ</2> <br> ການຕັ້ງຄ່າພື້ນທີ່ເຮັດວຽກ, ການສ້າງແລະການບໍລິຫານຫ້ອງ, ຄວາມສາມາດໃນການເຊີນແລະຈັດການຜູ້ໃຊ້ໃນພື້ນທີ່ເຮັດວຽກ ແລະ ໃນຫ້ອງເສມືນ, ຄວາມສາມາດໃນການຈັດການສິດການເຂົ້າເຖິງ. <br> <br> <3>ຜູ້ດູແລຫ້ອງ</3> <br> ການບໍລິຫານແລະການຈັດເກັບຫ້ອງ, ການເຊີນແລະຈັດການຜູ້ໃຊ້. ສາມາດມອບໝາຍຜູ້ດູແລຫຼາຍຄົນໃຫ້ຫ້ອງໜຶ່ງໄດ້. <br> <br> <4>ຜູ້ໃຊ້</4> <br> ຜູ້ໃຊ້ສາມາດສ້າງແລະແກ້ໄຂໄຟລ໌ໃນຫ້ອງໄດ້, ແຕ່ບໍ່ສາມາດສ້າງຫ້ອງ, ຈັດການຜູ້ໃຊ້ ຫຼື ເຂົ້າເຖິງການຕັ້ງຄ່າໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,19 +175,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The heading loses 'types' and 'Beheerder accounts' is a split compound.",
+          "suggestion": "<1>Typen beheerdersaccounts en hun rechten</1> <br> <br> <2>Superbeheerder</2> <br> Configuratie van de werkruimte, aanmaken en beheren van kamers, mogelijkheid om gebruikers uit te nodigen en te beheren in de werkruimte en in virtuele kamers, mogelijkheid om toegangsrechten te beheren. <br> <br> <3>Kamerbeheerder</3> <br> Beheer en archivering van kamers, uitnodigen en beheren van gebruikers. Aan een kamer kunnen meerdere beheerders worden toegewezen. <br> <br> <4>Gebruiker</4> <br> Gebruikers kunnen bestanden in de kamer maken en bewerken, maar kunnen geen kamers maken, gebruikers beheren of instellingen openen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Administrowanie' governs the instrumental, so 'ich administrowanie' and 'Administrowanie i archiwizowanie pokoi' are wrong.",
+          "suggestion": "<1>Rodzaje kont administratora i ich uprawnienia</1> <br> <br> <2>Superadministrator</2> <br> Konfiguracja przestrzeni roboczej, tworzenie pokoi i administrowanie nimi, możliwość zapraszania użytkowników do przestrzeni roboczej i pokoi wirtualnych oraz zarządzania nimi, możliwość zarządzania prawami dostępu. <br> <br> <3>Administrator pokoju</3> <br> Administrowanie pokojami i ich archiwizowanie, zapraszanie użytkowników i zarządzanie nimi. Do jednego pokoju można przypisać kilku administratorów. <br> <br> <4>Użytkownik</4> <br> Użytkownicy mogą tworzyć i edytować pliki w pokoju, ale nie mogą tworzyć pokoi, zarządzać użytkownikami ani uzyskiwać dostępu do ustawień.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"definições\" instead of \"configurações\", \"aceder\" instead of \"acessar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "<1>Tipos de contas de administrador e os seus privilégios</1> <br> <br> <2>Superadministrador</2> <br> Configuração do espaço de trabalho, criação e administração de salas, capacidade de convidar e gerir utilizadores no espaço de trabalho e em salas virtuais, capacidade de gerir direitos de acesso. <br> <br> <3>Administrador de sala</3> <br> Administração e arquivamento de salas, convite e gestão de utilizadores. Podem ser atribuídos vários administradores a uma sala. <br> <br> <4>Utilizador</4> <br> Os utilizadores podem criar e editar ficheiros na sala, mas não podem criar salas, gerir utilizadores ou aceder às definições.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +226,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room admin is 'administrator de sală'.",
+          "suggestion": "<1>Tipurile de cont administrator și privilegiile aferente</1> <br> <br> <2>Superadministrator</2> <br> Configurarea spațiului de lucru, crearea și administrarea sălilor, posibilitatea de a invita și gestiona utilizatori în spațiul de lucru și în sălile virtuale, posibilitatea de a gestiona drepturile de acces. <br> <br> <3>Administrator de sală</3> <br> Administrarea și arhivarea sălilor, invitarea și gestionarea utilizatorilor. Unei săli îi pot fi atribuiți mai mulți administratori. <br> <br> <4>Utilizator</4> <br> Utilizatorii pot crea și edita fișiere în sală, dar nu pot crea săli, gestiona utilizatori sau accesa setările.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -184,13 +265,31 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"akses në cilësimet\" needs the indefinite form after \"në\".",
+          "suggestion": "<1>Llojet e llogarive të administratorit dhe privilegjet e tyre</1> <br> <br> <2>Superadministrator</2> <br> Konfigurimi i hapësirës së punës, krijimi dhe administrimi i dhomave, mundësia për të ftuar dhe menaxhuar përdorues në hapësirën e punës dhe në dhomat virtuale, mundësia për të menaxhuar të drejtat e aksesit. <br> <br> <3>Administrator i dhomës</3> <br> Administrimi dhe arkivimi i dhomave, ftesa dhe menaxhimi i përdoruesve. Një dhomë mund të ketë të caktuar disa administratorë. <br> <br> <4>Përdorues</4> <br> Përdoruesit mund të krijojnë dhe redaktojnë skedarë në dhomë, por nuk mund të krijojnë dhoma, të menaxhojnë përdorues ose të kenë akses në cilësime.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "<1>Типови администраторских налога и њихове привилегије</1> <br> <br> <2>Суперадминистратор</2> <br> Конфигурисање радног простора, креирање и администрација соба, могућност позивања и управљања корисницима у радном простору и у виртуелним собама, могућност управљања правима приступа. <br> <br> <3>Администратор собе</3> <br> Администрација и архивирање соба, позивање и управљање корисницима. Једној соби може бити додељено више администратора. <br> <br> <4>Корисник</4> <br> Корисници могу креирати и уређивати датотеке у соби, али не могу креирати собе, управљати корисницима или приступати подешавањима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -220,7 +319,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Archiving is '存档' in the section name and buttons, not '归档'.",
+          "suggestion": "<1>管理员账户类型及其权限</1> <br> <br> <2>超级管理员</2> <br> 工作区配置、房间创建和管理、在工作区和虚拟房间中邀请和管理用户的能力、管理访问权限的能力。 <br> <br> <3>房间管理员</3> <br> 房间管理和存档、用户邀请和管理。一个房间可以指定多个管理员。 <br> <br> <4>用户</4> <br> 用户可以在房间中创建和编辑文件，但无法创建房间、管理用户或访问设置。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -63,7 +63,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Enabled is 'activado' in the interface, 'habilitadas' here.",
+          "suggestion": "Gestione qué aplicaciones están disponibles en su espacio de trabajo. Las aplicaciones activadas aparecerán en el menú principal para los usuarios que tengan acceso a ellas.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -99,7 +108,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'기본 메뉴' reads as 'default menu' instead of 'main menu', and '접근 권한' breaks the term '액세스 권한'.",
+          "suggestion": "워크스페이스에서 사용 가능한 앱을 관리하세요. 활성화된 앱은 액세스 권한이 있는 사용자의 메인 메뉴에 표시됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -129,13 +147,31 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"gerir\" instead of \"gerenciar\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Faça a gestão das aplicações disponíveis no seu espaço de trabalho. As aplicações ativas aparecerão no menu principal para os utilizadores que têm acesso a elas.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Enabled' is 'ativado' in the interface.",
+          "suggestion": "Gerencie quais aplicativos estão disponíveis no seu espaço de trabalho. Os aplicativos ativados aparecerão no menu principal para os usuários que tiverem acesso a eles.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -165,13 +201,31 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'ki do njih dostopajo' means users who are accessing the apps, not users who have access to them.",
+          "suggestion": "Upravljajte, katere aplikacije so na voljo v vašem delovnem prostoru. Omogočene aplikacije bodo prikazane v glavnem meniju uporabnikom, ki imajo dostop do njih.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Access is \"akses\" in most strings, not \"qasje\".",
+          "suggestion": "Menaxhoni se cilat aplikacione janë të disponueshme në hapësirën tuaj të punës. Aplikacionet e aktivizuara do të shfaqen në menynë kryesore për përdoruesit që kanë akses në to.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -201,7 +255,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Quản lý các ứng dụng nào có sẵn' uses the question word 'nào' ungrammatically.",
+          "suggestion": "Quản lý những ứng dụng có sẵn trong không gian làm việc của bạn. Các ứng dụng đã bật sẽ xuất hiện trong menu chính cho những người dùng có quyền truy cập vào chúng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

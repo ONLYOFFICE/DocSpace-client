@@ -24,6 +24,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Спросите меня о ... подтверждении' means asking about a confirmation instead of requesting it.",
+          "suggestion": "Просмотрите элементы в корзине и определите, что, судя по всему, можно безопасно удалить навсегда, пока ничего не удаляя. Если эта информация не указана, уточните у меня конкретные элементы и запросите подтверждение перед любым необратимым действием.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Pregúnteme por ... una confirmación' is a calque, and 'parecen seguros de eliminar' is not idiomatic Spanish.",
+          "suggestion": "Revise los elementos de la papelera e identifique cuáles parece seguro eliminar permanentemente, sin eliminar nada todavía. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'întrebați-mă ... o confirmare' is wrong ('a cere' is needed), and the section is named 'Coș de gunoi'. / The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+          "suggestion": "Analizați elementele din coșul de gunoi și identificați ce pare sigur de șters definitiv, fără a șterge încă nimic. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+          "suggestion": "ゴミ箱の項目を確認し、完全に削除しても問題なさそうなものを特定してください。まだ何も削除しないでください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Դիտարկեք աղբարկղի տարրերը և որոշեք, թե ինչը, ըստ ամենայնի, անվտանգ է ընդմիշտ ջնջել՝ դեռ ոչինչ չջնջելով։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ տարրերի և ցանկացած անվերադարձ գործողությունից առաջ հաստատման մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+          "suggestion": "Çöp kutusundaki öğeleri inceleyin ve kalıcı olarak silinmesi güvenli görünenleri belirleyin; henüz hiçbir şeyi silmeyin. Bu bilgi verilmemişse tam olarak hangi öğelerin söz konusu olduğunu bana sorun ve geri alınamayan her işlemden önce onayımı alın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation rather than requesting it. / 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation rather than requesting it.",
+          "suggestion": "راجع العناصر في المحذوفات وحدِّد ما يبدو آمنًا لحذفه نهائيًا دون حذف أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'yet' is rendered as 'už' (already), and 'zdá sa byť bezpečné odstrániť' is a calque.",
+          "suggestion": "Prejdite položky v koši a určte, čo možno zrejme bezpečne odstrániť natrvalo, ale zatiaľ nič neodstraňujte. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na konkrétne položky a na potvrdenie pred každou nezvratnou akciou.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τα ακριβή στοιχεία' reads as 'ask using the exact items'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εξετάστε τα στοιχεία του κάδου και προσδιορίστε τι φαίνεται ασφαλές να διαγραφεί οριστικά, χωρίς να διαγράψετε ακόμη τίποτα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τα ακριβή στοιχεία και επιβεβαίωση πριν από κάθε μη αναστρέψιμη ενέργεια.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+          "suggestion": "Səbətdəki elementləri nəzərdən keçirin və həmişəlik silinməsi təhlükəsiz görünənləri müəyyən edin, hələ heç nəyi silmədən. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shqyrtoni elementet në kosh dhe përcaktoni çfarë duket e sigurt për t'u fshirë përgjithmonë, pa fshirë asgjë për momentin. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

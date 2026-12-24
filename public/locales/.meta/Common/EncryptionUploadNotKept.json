@@ -52,7 +52,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The capitalised 'Ihre Verschlüsselung' reads as 'your encryption' instead of the file's encryption.",
+          "suggestion": "Die Datei wurde nicht gespeichert: Die Verschlüsselung der Datei konnte nicht abgeschlossen werden. Laden Sie sie erneut hoch.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Encryption is կոդավորում in the interface, not գաղտնագրում. / 'encryption' is the settled 'կոդավորում'; this string uses 'գաղտնագրում'/'ծածկագրում' for the same thing.",
+          "suggestion": "Ֆայլը չի պահվել․ չհաջողվեց ավարտել դրա կոդավորումը։ Կրկին վերբեռնեք այն։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -124,7 +142,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Upload' is 'przesłać' in the interface; 'wyślij' means send.",
+          "suggestion": "Plik nie został zapisany: nie udało się dokończyć jego szyfrowania. Prześlij go ponownie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encryption is 'සංකේතනය' (encoding) here instead of the settled 'සංකේතාංකනය'.",
+          "suggestion": "ගොනුව සුරැකුණේ නැත: එහි සංකේතාංකනය සම්පූර්ණ කළ නොහැකි විය. එය නැවත උඩුගත කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

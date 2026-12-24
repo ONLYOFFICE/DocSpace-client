@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Заполненные отправки' is a calque of completed submissions; these are 'заполненные формы'.",
+          "suggestion": "Сравните группы или периоды по заполненным формам в текущем пространстве форм и выделите наиболее значимые сходства и различия. Если эта информация не указана, спросите меня, какие элементы, группы или периоды сравнивать и по каким критериям.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'current' is attached to the forms instead of the space.",
+          "suggestion": "Համեմատեք խմբերը կամ ժամանակահատվածները ձևերի ընթացիկ տարածքի լրացված ներկայացումների միջև և առանձնացրեք ամենակարևոր նմանություններն ու տարբերությունները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե որ տարրերը, խմբերը կամ ժամանակահատվածները համեմատել և ինչ չափանիշներով։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Завршене предаје' is a calque for form submissions; 'предаја' reads as surrender or handover.",
+          "suggestion": "Упореди групе или периоде међу попуњеним обрасцима у тренутном простору образаца и истакни најзначајније сличности и разлике. Ако ова информација није наведена, питај ме које ставке, групе или периоде треба упоредити и по којим критеријумима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Заповнені надсилання\" (filled-in sendings) is a meaningless calque of \"completed submissions\"; these are completed forms.",
+          "suggestion": "Порівняйте групи або періоди за даними заповнених форм у поточному просторі форм і виділіть найважливіші спільні риси та відмінності. Якщо ця інформація не вказана, запитайте мене, які елементи, групи або періоди порівнювати та за якими критеріями.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Vertailla' governs the partitive, so the nominative 'mitkä kohteet ... vertaillaan' is the wrong case.",
+          "suggestion": "Vertaa ryhmiä tai ajanjaksoja nykyisen lomaketilan valmiissa lähetyksissä ja nosta esiin merkittävimmät yhtäläisyydet ja erot. Jos näitä tietoja ei ole annettu, kysy minulta, mitä kohteita, ryhmiä tai ajanjaksoja vertaillaan ja millä kriteereillä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+          "suggestion": "Cari form sahəsindəki tamamlanmış göndərişlər arasında qrupları və ya dövrləri müqayisə edin və ən əhəmiyyətli oxşarlıqları və fərqləri qeyd edin. Bu məlumat verilməyibsə, hansı elementlərin, qrupların və ya dövrlərin müqayisə olunacağını və müqayisə meyarlarını məndən soruşun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Krahasoni grupe ose periudha midis dorëzimeve të përfunduara në hapësirën aktuale të formularëve dhe theksoni ngjashmëritë dhe ndryshimet më të rëndësishme. Nëse ky informacion nuk është dhënë, më pyetni se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

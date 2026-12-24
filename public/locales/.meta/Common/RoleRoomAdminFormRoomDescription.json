@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The system folder is named \"In process\", not \"In Process\".",
+          "suggestion": "Room admins can create and manage rooms, invite new users and assign roles of room admin or lower. Room admins can upload forms to the space and have full access to the Complete and In process folders.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admin is called مشرف الغرفة instead of مسؤول الغرفة, and the Complete and In Process folders are not named as in the sibling role description.",
+          "suggestion": "يمكن لمسؤولي الغرف إنشاء وإدارة الغرف، ودعوة مستخدمين جدد وتعيين أدوار مسؤول الغرفة أو أدنى. يمكن لمسؤولي الغرف رفع النماذج إلى المساحة ولديهم حق الوصول الكامل إلى مجلدي \"مكتمل\" و\"قيد المعالجة\".",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The role is \"otaq admini\" elsewhere, \"roles\" became \"vəzifələr\" (positions), and the folder is named differently from the sibling strings.",
+          "suggestion": "Otaq adminləri otaqlar yarada və idarə edə, yeni istifadəçiləri dəvət edə və otaq admini və ya daha aşağı rollar təyin edə bilərlər. Otaq adminləri formaları sahəyə yükləyə, Tamamlanmış və Prosesdə olan qovluqlarına tam giriş əldə edə bilərlər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +73,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admin is called 'správce místnosti', which is the name of a different role (Room manager); the folder name also differs from the interface.",
+          "suggestion": "Administrátoři místností mohou vytvářet a spravovat místnosti, zvát nové uživatele a přidělovat role administrátora místnosti nebo nižší. Administrátoři místností mohou do prostoru nahrávat formuláře a mají plný přístup ke složkám Dokončeno a Probíhá.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'Raum-Admin' elsewhere, and the Complete folder is named 'Abgeschlossen', not 'Ausgefüllt'.",
+          "suggestion": "Raum-Admins können Räume erstellen und verwalten, neue Benutzer einladen und die Rolle eines Raum-Admins oder niedriger zuweisen. Raum-Admins können Formulare in den Space hochladen und haben vollen Zugriff auf die Ordner \"Abgeschlossen\" und \"In Bearbeitung\".",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,25 +109,61 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is 'subir' here while the parallel role description and the settled term say 'cargar'.",
+          "suggestion": "Los administradores de sala pueden crear y gestionar salas, invitar a nuevos usuarios y asignar roles de administrador de sala o inferiores. Los administradores de sala pueden cargar formularios en el espacio y tienen acceso completo a las carpetas Completado y En curso.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The role that can be assigned is room admin, but the Finnish says only 'admin'.",
+          "suggestion": "Huoneen järjestelmänvalvojat voivat luoda ja hallita huoneita, kutsua uusia käyttäjiä ja antaa huoneen järjestelmänvalvojan tai alempia rooleja. Huoneen järjestelmänvalvojat voivat ladata lomakkeita tilaan, ja heillä on täydet oikeudet Valmiit- ja Keskeneräiset-kansioihin.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uploading forms to the space is described as downloading.",
+          "suggestion": "Les administrateurs de salle peuvent créer et gérer des salles, inviter de nouveaux utilisateurs et attribuer des rôles d'administrateur de salle ou inférieurs. Les administrateurs de salle peuvent téléverser des formulaires dans l'espace et ont un accès complet aux dossiers Terminé et En cours.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'form' is the settled 'ձև', and the Complete folder is shown to users as «Ամբողջական» (its name comes from the server).",
+          "suggestion": "Սենյակի ադմինիստրատորները կարող են ստեղծել և կառավարել սենյակներ, հրավիրել նոր օգտատերեր և նշանակել սենյակի ադմինիստրատորի կամ ավելի ցածր դերեր: Սենյակի ադմինիստրատորները կարող են ձևեր վերբեռնել տարածք և ունեն լիարժեք հասանելիություն «Ամբողջական» և «Ընթացքի մեջ» թղթապանակներին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,55 +175,136 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The folders are named 「完了」 and 「進行中」, not 「完成」 and 「処理中」",
+          "suggestion": "ルーム管理者は、ルームを作成、管理し、新規ユーザーを招待し、ルーム管理者以下の役割を割り当てることができます。ルーム管理者は、スペースにフォームをアップロードし、「完了」および「進行中」フォルダに完全にアクセスできます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+          "suggestion": "방 관리자는 방을 생성 및 관리하고, 새 사용자를 초대하고, 방 관리자 이하의 역할을 할당할 수 있습니다. 방 관리자는 양식을 공간에 업로드하고 완료 및 진행 중 폴더에 대한 전체 액세스 권한을 가질 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian\"; the two folder names are not marked as names and differ from the form filler description / \"Admin\" is translated as \"guardian, ruler\"; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຜູ້ດູແລຫ້ອງສາມາດສ້າງ ແລະ ຈັດການຫ້ອງ, ເຊີນຜູ້ໃຊ້ໃໝ່ ແລະ ມອບບົດບາດຜູ້ດູແລຫ້ອງ ຫຼື ຕ່ຳກວ່າ. ຜູ້ດູແລຫ້ອງສາມາດອັບໂຫຼດແບບຟອມເຂົ້າໃນສະເປສ ແລະ ມີສິດເຂົ້າເຖິງໂຟນເດີ \"ສຳເລັດ\" ແລະ \"ກຳລັງດຳເນີນຢູ່\" ໄດ້ຢ່າງເຕັມທີ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The completed state is 'Aizpildīts' in the interface, not 'Pabeigts'; the other folder is correctly named 'Procesā'.",
+          "suggestion": "Telpu administratori var izveidot un pārvaldīt telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora vai zemāka līmeņa lomas. Telpu administratori var augšupielādēt veidlapas telpā, un viņiem ir pilnīga piekļuve mapēm Aizpildīts un Procesā.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The role is one word, 'kamerbeheerder', and is spelled two ways in one text.",
+          "suggestion": "Kamerbeheerders kunnen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en de rol van kamerbeheerder of lager toewijzen. Kamerbeheerders kunnen formulieren uploaden naar de ruimte en hebben volledige toegang tot de mappen Voltooid en In behandeling.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Administratorzy pokoi mogą tworzyć pokoje i zarządzać nimi, zapraszać nowych użytkowników oraz przypisywać im rolę administratora pokoju lub niższą. Administratorzy pokoi mogą przesyłać formularze do obszaru i mają pełen dostęp do folderów Gotowe oraz W toku.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"gerir\" instead of \"gerenciar\"; this string uses the other word.",
+          "suggestion": "Administradores de sala podem criar e gerir salas, convidar novos utilizadores e atribuir funções de administrador de sala ou inferior. Administradores de sala podem carregar formulários no espaço e ter acesso total às pastas Concluído e Em processamento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The folders are called 'Concluído' and 'Em andamento' in the interface.",
+          "suggestion": "Administradores de sala podem criar e gerenciar salas, convidar novos usuários e atribuir funções de administrador de sala ou inferior. Os administradores de sala podem fazer upload de formulários para o espaço e ter acesso total às pastas Concluído e Em andamento.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters ş and ţ are mixed with comma-below letters.",
+          "suggestion": "Administratorii de sală pot crea și gestiona săli, pot invita noi utilizatori și pot atribui roluri de administrator de sală sau de nivel inferior. Administratorii de sală pot încărca formulare în spațiu și au acces complet la folderele Formulare completate și În curs de completare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +316,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subjects lack the dative required by 'can', forms are called models, and the In process folder is named differently from the sibling strings.",
+          "suggestion": "කාමර පරිපාලකයින්ට කාමර නිර්මාණය කර කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ කාමර පරිපාලක හෝ ඊට පහළ භූමිකා පැවරීමට හැකිය. කාමර පරිපාලකයින්ට අවකාශයට පෝරම උඩුගත කළ හැකි අතර «සම්පූර්ණයි» සහ «ප්‍රගතියේ පවතී» ෆෝල්ඩර වෙත සම්පූර්ණ ප්‍රවේශය ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +343,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is 'соба' and form is 'образац'; also a typo 'администатора' and broken grammar around the folder names.",
+          "suggestion": "Администратори соба могу креирати собе и управљати њима, позивати нове кориснике и додељивати улоге администратора собе или ниже. Администратори соба могу отпремати обрасце у простор и имају пун приступ фолдерима Завршено и У Процесу.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba and form is obrazac, not prostorija and formular; the folder labels are Završeno and U toku.",
+          "suggestion": "Administratori soba mogu kreirati i upravljati sobama, pozivati nove korisnike i dodeljivati uloge administratora sobe ili niže. Administratori soba mogu otpremati obrasce u prostor i imati pun pristup folderima „Završeno“ i „U toku“.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,7 +379,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+          "suggestion": "Адміністратори кімнат можуть створювати кімнати та керувати ними, запрошувати нових користувачів і призначати ролі адміністратора кімнати та нижче. Адміністратори кімнат можуть завантажувати форми до простору й мають повний доступ до папок «Заповнені» та «В процесі».",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -202,7 +400,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The folder is named 进行中, not 正在处理中, and 'assign roles' became 'set permissions'. / The In Process folder is called '进行中' in the interface and in the User role description, not '正在处理中'.",
+          "suggestion": "房间管理员可以创建和管理房间、邀请新用户并分配房间管理员或更低级别的角色。房间管理员可以将表单上传到空间，并拥有“完成”和“进行中”文件夹的完全访问权限。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

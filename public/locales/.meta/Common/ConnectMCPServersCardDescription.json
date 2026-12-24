@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The noun chat is '对话' in the settled terms, not '聊天'.",
+          "suggestion": "接入您团队所用应用的 MCP 服务器。AI 智能体可在单个对话中读取数据并在您的整个工具链中执行操作。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Chat is զրույց in the interface, not չատ. / 'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Միացրեք MCP սերվերներ ձեր թիմի օգտագործած հավելվածներից: ԱԲ գործակալները կարող են կարդալ տվյալներ և գործողություններ կատարել ձեր ողջ գործիքակազմում՝ մեկ զրույցից:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Tool is alat, not alatka.",
+          "suggestion": "Priključite MCP servere iz aplikacija koje vaš tim koristi. AI agenti mogu da čitaju podatke i izvršavaju radnje u celokupnom skupu alata iz jednog ćaskanja.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition must be \"в\" before \"целия\", not \"във\".",
+          "suggestion": "Свържете MCP сървъри от приложенията, които вашият екип използва. ИИ агентите могат да четат данни и да изпълняват действия в целия ви набор от инструменти от един чат.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term is AI πράκτορες, with AI first.",
+          "suggestion": "Συνδέστε διακομιστές MCP από τις εφαρμογές που χρησιμοποιεί η ομάδα σας. Οι AI πράκτορες μπορούν να διαβάζουν δεδομένα και να εκτελούν ενέργειες σε όλη την αλυσίδα εργαλείων σας από μία μόνο συνομιλία.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI agents are 'AI agenti' everywhere else.",
+          "suggestion": "Priključite MCP strežnike iz aplikacij, ki jih uporablja vaša ekipa. AI agenti lahko berejo podatke in izvajajo dejanja po celotnem naboru orodij iz enega samega klepeta.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "\"servers\" is left in English; the settled term is ເຊີບເວີ MCP",
+          "suggestion": "ເຊື່ອມຕໍ່ເຊີບເວີ MCP ຈາກແອັບທີ່ທີມຂອງທ່ານໃຊ້. ຕົວແທນ AI ສາມາດອ່ານຂໍ້ມູນ ແລະ ປະຕິບັດການກະທຳຂ້າມຊຸດເຄື່ອງມືທັງໝົດຂອງທ່ານ ຈາກການສົນທະນາດຽວ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

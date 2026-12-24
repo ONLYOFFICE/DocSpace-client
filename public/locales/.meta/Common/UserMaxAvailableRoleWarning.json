@@ -64,7 +64,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Room manager role is called 'Управител' here and 'Мениджър' in its own description.",
+          "suggestion": "Гостите и потребителите не могат да бъдат назначавани като Мениджъри на стаи. Само администраторите на стаи и суперадминистраторите са подходящи за посочената роля.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,7 +91,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room managers and Room admins have the same name, so the text says only room admins can be room admins.",
+          "suggestion": "Οι επισκέπτες και οι χρήστες δεν μπορούν να οριστούν ως Υπεύθυνοι δωματίων. Μόνο οι διαχειριστές δωματίων και οι υπερδιαχειριστές είναι κατάλληλοι για τον συγκεκριμένο ρόλο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +112,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The ellipsis 'huoneen ja pääjärjestelmänvalvojat' does not work because the shared word is inside a compound.",
+          "suggestion": "Vieraita ja käyttäjiä ei voi määrittää huoneen hallinnoijiksi. Vain huoneen järjestelmänvalvojat ja pääjärjestelmänvalvojat soveltuvat kyseiseen rooliin.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -106,25 +133,61 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The noun after 'սենյակի' is missing ('only the room's and Full admins'), and 'user' is the settled 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Հյուրերին և օգտատերերին չի կարելի նշանակել որպես Սենյակի մենեջեր։ Նշված դերի համար հարմար են միայն սենյակի ադմինիստրատորները և գերադմինիստրատորները։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room manager role is 'gestore' in its description and in the parallel agent warning, but 'Manager' here.",
+          "suggestion": "Gli ospiti e gli utenti non possono essere assegnati come Gestori della stanza. Solo gli amministratori della stanza e i superamministratori sono adatti al ruolo indicato.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room manager and Room admin are both 「ルーム管理者」, so the sentence contradicts itself",
+          "suggestion": "ゲストとユーザーをルームマネージャーに割り当てることはできません。指定された役割に適しているのは、ルーム管理者とスーパー管理者のみです。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Room' is 방 in this language, not 룸. / The role is labelled '방 관리자', not '룸 관리자'.",
+          "suggestion": "게스트와 사용자는 방 관리자로 지정할 수 없습니다. 지정된 역할에는 방 관리자와 슈퍼 관리자만 적합합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -136,13 +199,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'telpas un superadministratori' reads as 'rooms and super admins'; the role is 'telpas administrators'.",
+          "suggestion": "Viesiem un lietotājiem nevar piešķirt telpas pārvaldnieka lomu. Norādītajai lomai ir piemēroti tikai telpas administratori un superadministratori.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Room manager role is rendered as 'Kamerbeheerder' (room admin), so the message contradicts itself. / Room manager and Room admin are both 'kamerbeheerder', so the text says only room admins can be room admins.",
+          "suggestion": "Gasten en gebruikers kunnen niet worden toegewezen als kamermanager. Alleen kamer- en superbeheerders zijn geschikt voor de opgegeven rol.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -178,7 +259,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Manager is misspelled.",
+          "suggestion": "අමුත්තන් සහ පරිශීලකයන් කාමර කළමනාකරුවන් ලෙස පත් කළ නොහැක. සඳහන් කළ භූමිකාවට සුදුසු වන්නේ කාමර සහ සුපිරි පරිපාලකයින් පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -208,7 +298,16 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Manager is menadžer elsewhere.",
+          "suggestion": "Gostima i korisnicima se ne može dodeliti uloga Menadžer sobe. Samo administratori sobe i superadministratori odgovaraju navedenoj ulozi.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

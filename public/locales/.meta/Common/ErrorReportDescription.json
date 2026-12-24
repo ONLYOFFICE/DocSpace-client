@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong articles: \"personal data of the users\" and \"in the free form\".",
+          "suggestion": "Open the report below to see what data is included. Error reports do not contain any personal user data. To help our team better understand the problem, describe it in your own words in the comment field.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'In the free form' became 'in the form that costs nothing'; it means in your own words.",
+          "suggestion": "افتح التقرير أدناه لمعرفة البيانات المتضمنة. لا تحتوي تقارير الأخطاء على أي بيانات شخصية للمستخدمين. لمساعدة فريقنا على فهم المشكلة بشكل أفضل، صفها بكلماتك الخاصة في حقل التعليق.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"aydın şəkildə\" means \"clearly\"; the text invites users to describe the problem in free form.",
+          "suggestion": "Hansı məlumatın daxil olduğunu görmək üçün aşağıdakı hesabatı açın. Xəta hesabatlarında istifadəçilərin şəxsi məlumatları əks olunmur. Komandamızın problemi daha yaxşı başa düşməsi üçün onu şərh sahəsində öz sözlərinizlə təsvir edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +73,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'In the free form' is translated as a fill-in form ('ve volném formuláři'), and the report is called 'zpráva' and 'hlášení' in one text.",
+          "suggestion": "Otevřete níže uvedené hlášení a podívejte se, jaké údaje obsahuje. Chybová hlášení neobsahují žádné osobní údaje uživatelů. Abyste našemu týmu pomohli lépe porozumět problému, popište jej vlastními slovy v poli pro komentář.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'in the free form' (in your own words) is translated as 'in the free form' in the sense of a document to fill out.",
+          "suggestion": "Öffnen Sie den unten stehenden Bericht, um zu sehen, welche Daten enthalten sind. Die Fehlerberichte enthalten keine persönlichen Benutzerdaten. Um unserem Team zu helfen, das Problem besser zu verstehen, beschreiben Sie es im Kommentarfeld in eigenen Worten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,13 +127,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"անվճար ձևով\" means free of charge instead of free-form; user is also օգտատեր, not օգտվող. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Բացեք ստորև ներկայացված հաշվետվությունը՝ տեսնելու, թե ինչ տվյալներ են ներառված: Սխալների հաշվետվությունները չեն պարունակում օգտատերերի անձնական տվյալներ: Որպեսզի օգնեք մեր թիմին ավելի լավ հասկանալ խնդիրը, նկարագրեք այն ազատ ձևով՝ օգտագործելով մեկնաբանությունների դաշտը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'in the free form' (in your own words) became 'nel modulo' (in the form), and the report is called both 'rapporto' and 'segnalazioni'.",
+          "suggestion": "Apri il rapporto qui sotto per vedere quali dati sono inclusi. I rapporti di errore non contengono dati personali degli utenti. Per aiutare il nostro team a comprendere meglio il problema, descrivilo con parole tue nel campo dei commenti.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,13 +175,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The error report is called 'pārskats' in the first sentence and 'ziņojums' in the second.",
+          "suggestion": "Atveriet tālāk esošo pārskatu, lai redzētu, kādi dati ir iekļauti. Kļūdu pārskatos nav ietverti nekādi lietotāju personas dati. Lai palīdzētu mūsu komandai labāk izprast problēmu, aprakstiet to brīvā formā, izmantojot komentāru lauku.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'In the free form' became 'in the free form document' ('vrije formulier'), and report should be 'rapport'.",
+          "suggestion": "Open het rapport hieronder om te zien welke gegevens erin staan. Foutrapporten bevatten geen persoonlijke gegevens van gebruikers. Om ons team te helpen het probleem beter te begrijpen, kunt u het in uw eigen woorden beschrijven in het opmerkingenveld.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +211,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'no formulário livre' turns 'in free form' into a non-existent 'free form' document; the user is asked to describe the problem in their own words.",
+          "suggestion": "Abra o relatório abaixo para ver que dados estão incluídos. Os relatórios de erros não contêm quaisquer dados pessoais dos utilizadores. Para ajudar a nossa equipa a compreender melhor o problema, descreva-o por palavras suas no campo de comentários.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'În forma liberă' and 'datele cu caracter personal' have wrong articles; cedilla letters are mixed in.",
+          "suggestion": "Deschideți raportul de mai jos pentru a verifica datele incluse. Rapoartele de eroare nu conțin date cu caracter personal ale utilizatorilor. Pentru a ajuta echipa noastră să înțeleagă mai bine problema, descrieți-o în formă liberă în câmpul de comentarii.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +253,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "Hardcodes a transliterated brand name ('ඔන්ලිඔෆිස් කණ්ඩායම') where English says 'our team', and 'ඇතුළත් නොකරයි' does not agree with its subject.",
+          "suggestion": "ඇතුළත් දත්ත මොනවාදැයි බැලීමට පහත වාර්තාව විවෘත කරන්න. දෝෂ වාර්තාවල පරිශීලකයින්ගේ පෞද්ගලික දත්ත කිසිවක් අඩංගු නොවේ. අපගේ කණ්ඩායමට ගැටලුව වඩාත් හොඳින් අවබෝධ කර ගැනීමට උපකාර කිරීම සඳහා, අදහස් ක්ෂේත්‍රය භාවිතයෙන් එය ඔබේම වචනවලින් විස්තර කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'V poličke' means 'on the shelf'; an input field is 'pole'.",
+          "suggestion": "Otvorte hlásenie nižšie, aby ste zistili, aké údaje obsahuje. Hlásenie chyby neobsahuje žiadne osobné údaje používateľov. Ak chcete pomôcť nášmu tímu lepšie pochopiť problém, opíšte ho vlastnými slovami v poli Komentár.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -196,7 +313,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'trong biểu mẫu tự do' points to a non-existent 'free form' document; the sense is to describe the problem in one's own words.",
+          "suggestion": "Mở báo cáo bên dưới để xem dữ liệu nào được bao gồm. Báo cáo lỗi không chứa bất kỳ dữ liệu cá nhân nào của người dùng. Để giúp nhóm của chúng tôi hiểu rõ hơn về vấn đề, xin hãy mô tả vấn đề bằng lời của bạn trong trường nhận xét.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

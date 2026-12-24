@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'10 sekunnissa' means 'within 10 seconds'; 'after 10 seconds' is '10 sekunnin kuluttua', as in the sibling strings.",
+          "suggestion": "Työtilasi esto on poistettu onnistuneesti. Sinut ohjataan <1>työtilaan</1> 10 sekunnin kuluttua.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

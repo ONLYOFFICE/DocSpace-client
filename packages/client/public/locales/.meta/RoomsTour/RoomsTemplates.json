@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is mostly spelled 「フォルダ」",
+          "suggestion": "ルームをテンプレートとして保存すると、その設定、フォルダ、ファイルを再利用できます。そこから新しいルームを作成し、作業を始める前にメンバーとアクセス権を確認しましょう。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is 'фолдер', not 'фасцикла'.",
+          "suggestion": "Сачувајте собу као шаблон да бисте поново користили њена подешавања, фолдере и датотеке. Направите из њега нову собу, затим проверите њене чланове и приступ пре него што почнете да радите.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+          "suggestion": "Збережіть кімнату як шаблон, щоб повторно використовувати її налаштування, папки та файли. Створіть із нього нову кімнату, потім перевірте її учасників і доступ, перш ніж почати роботу.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is folder, not fascikla.",
+          "suggestion": "Sačuvajte sobu kao šablon da biste ponovo koristili njena podešavanja, foldere i datoteke. Iz njega kreirajte novu sobu, a zatim pre početka rada proverite njene članove i pristup.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for access rights is '액세스 권한', not '접근 권한'.",
+          "suggestion": "방을 템플릿으로 저장해 설정, 폴더, 파일을 재사용하세요. 템플릿에서 새 방을 만든 다음, 작업을 시작하기 전에 멤버와 액세스 권한을 확인하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

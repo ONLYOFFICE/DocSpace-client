@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The comma and the فاء are missing after the إذا clause. / The comma and the فاء are missing after the إذا clause.",
+          "suggestion": "إذا قمت بتفعيل هؤلاء المستخدمين، فسيتمكنون مجددًا من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداتهم وبياناتهم.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"daxil ola\" has no auxiliary verb to complete it: \"daxil ola və ... əldə edəcəklər\" is broken.",
+          "suggestion": "Bu istifadəçiləri aktivləşdirsəniz, onlar iş sahəsinə yenidən daxil ola və öz sənədlərinə və məlumatlarına giriş əldə edə biləcəklər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +64,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'povolit' for users while the button uses 'aktivovat'.",
+          "suggestion": "Pokud tyto uživatele aktivujete, budou se moci znovu přihlásit do pracovního prostoru a získat přístup ke svým dokumentům a datům.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Freigeben' means to share here; the singular variant says 'aktivieren' and 'anmelden'.",
+          "suggestion": "Wenn Sie diese Benutzer aktivieren, können sie sich wieder beim Arbeitsbereich anmelden und auf ihre Dokumente und Daten zugreifen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -64,7 +100,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'estes usuarios' is not Spanish; it must be 'estos usuarios'.",
+          "suggestion": "Si activa a estos usuarios, podrán volver a iniciar sesión en el espacio de trabajo y acceder a sus documentos y datos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Log in' is repeated for documents and data, which does not fit them; 'user' is not the settled 'օգտատեր' and invisible characters are left in the text. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Եթե միացնեք այս օգտատերերին, նրանք կկարողանան նորից մուտք գործել աշխատանքային տարածք և օգտվել իրենց փաստաթղթերից ու տվյալներից:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +148,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Several users are meant but the text says 「このユーザー」, unlike the guests string",
+          "suggestion": "これらのユーザーを有効にすると、再度ワークスペースにログインし、文書やデータにアクセスできるようになります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +175,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Vēlreiz' means one more time; regained access is 'atkal'.",
+          "suggestion": "Ja iespējosiet šos lietotājus, viņi atkal varēs pieteikties darbvietā un piekļūt saviem dokumentiem un datiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,25 +196,61 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+          "suggestion": "Jeśli aktywujesz tych użytkowników, będą mogli ponownie zalogować się w przestrzeni roboczej i odzyskają dostęp do swoich dokumentów oraz danych.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"ativar\" instead of \"habilitar\", \"aceder\" instead of \"acessar\", \"iniciar sessão\" instead of \"login\"; this string uses the other word.",
+          "suggestion": "Se ativar esses utilizadores, eles poderão iniciar sessão no espaço de trabalho novamente e aceder aos seus documentos e dados.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dominant pair is 'ativar/desativar'.",
+          "suggestion": "Se você ativar esses usuários, eles poderão fazer login no espaço de trabalho novamente e acessar seus documentos e dados.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The string is about several users, but the translation speaks of one user.",
+          "suggestion": "Dacă activați acești utilizatori, aceștia se vor putea conecta din nou la spațiul de lucru și își vor putea accesa documentele și datele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +262,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The word for users is misspelled, 'enable' is not the settled term, and the subject 'they' is missing.",
+          "suggestion": "ඔබ මෙම පරිශීලකයින් සක්‍රිය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශයට පිවිස තම ලේඛන සහ දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,7 +295,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' is broken into 'ц' with a combining accent throughout the sentence.",
+          "suggestion": "Ако омогућите ове кориснике, они ће моћи поново да се пријаве на радни простор и приступе својим документима и подацима.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -196,7 +322,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest version of the dialog says \"активувати\"; people are not switched on.",
+          "suggestion": "Якщо ви активуєте цих користувачів, вони знову зможуть увійти до робочого простору та отримати доступ до своїх документів і даних.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

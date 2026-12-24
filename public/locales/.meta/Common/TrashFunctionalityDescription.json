@@ -52,7 +52,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Items\" are \"elementlər\" elsewhere; \"əşya\" means physical belongings.",
+          "suggestion": "{{appName}} bölməsindən silinən bütün elementlər buraya köçürülür. Səhvən silinmiş elementləri bərpa edə və ya onları həmişəlik silə bilərsiniz. {{sectionName}} bölməsindəki elementlər 30 gün sonra avtomatik olaraq silinir. Nəzərə alın ki, {{sectionName}} bölməsindən silinmiş elementlər bərpa edilə bilməz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,19 +73,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The names are inserted in the nominative ('v Koš', 'z Koš'); carrier nouns are needed.",
+          "suggestion": "Sem se přesouvají všechny odstraněné položky ze sekce {{appName}}. Omylem odstraněné položky můžete obnovit nebo je trvale smazat. Položky v sekci {{sectionName}} jsou po 30 dnech automaticky smazány. Vezměte prosím na vědomí, že položky odstraněné ze sekce {{sectionName}} nelze obnovit.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section is always the trash, so 'in Papierkorb' and 'aus Papierkorb' lack the article.",
+          "suggestion": "Alle gelöschten Elemente aus {{appName}} werden hierher verschoben. Sie können versehentlich gelöschte Elemente wiederherstellen oder endgültig löschen. Elemente im {{sectionName}} werden nach 30 Tagen automatisch gelöscht. Bitte beachten Sie, dass aus dem {{sectionName}} gelöschte Elemente nicht wiederhergestellt werden können.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The articles do not agree with the inserted names (τα Φόρμες, στην Κάδος απορριμμάτων), and items are called both στοιχεία and αντικείμενα.",
+          "suggestion": "Όλα τα διαγραμμένα στοιχεία από την ενότητα «{{appName}}» μεταφέρονται εδώ. Μπορείτε να επαναφέρετε στοιχεία που διαγράφηκαν κατά λάθος ή να τα διαγράψετε οριστικά. Τα στοιχεία στην ενότητα «{{sectionName}}» διαγράφονται αυτόματα μετά από 30 ημέρες. Λάβετε υπόψη ότι τα στοιχεία που διαγράφονται από την ενότητα «{{sectionName}}» δεν μπορούν να επαναφερθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -94,7 +130,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is always Corbeille, which needs the article; the text reads 'dans Corbeille' and 'depuis Corbeille'.",
+          "suggestion": "Tous les éléments supprimés de {{appName}} sont déplacés ici. Vous pouvez restaurer les éléments supprimés par erreur ou les supprimer définitivement. Les éléments de la {{sectionName}} sont automatiquement supprimés après 30 jours. Veuillez noter que les éléments supprimés de la {{sectionName}} ne peuvent pas être restaurés.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -106,7 +151,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name is 'Cestino', which needs the article: 'nel Cestino' and 'dal Cestino', not 'in Cestino' and 'da Cestino'.",
+          "suggestion": "Tutti gli elementi eliminati da {{appName}} vengono spostati qui. Puoi ripristinare gli elementi eliminati per errore o eliminarli definitivamente. Gli elementi nel {{sectionName}} vengono eliminati automaticamente dopo 30 giorni. Tieni presente che gli elementi eliminati dal {{sectionName}} non possono essere ripristinati.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -130,7 +184,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name is in the nominative, so 'no Miskaste dzēstos' is ungrammatical; the carrier noun 'sadaļa' is missing.",
+          "suggestion": "Visi no {{appName}} dzēstie vienumi tiek pārvietoti šeit. Varat atjaunot vienumus, kas dzēsti nejauši, vai dzēst tos neatgriezeniski. Sadaļā {{sectionName}} esošie vienumi tiek automātiski dzēsti pēc 30 dienām. Ņemiet vērā, ka no sadaļas {{sectionName}} dzēstos vienumus nevar atjaunot.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -142,19 +205,46 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The names are inserted in the nominative, giving 'w Kosz', 'z Kosz' and 'z Pokoje'; carrier nouns are needed.",
+          "suggestion": "Wszystkie elementy usunięte z aplikacji {{appName}} są przenoszone tutaj. Możesz przywrócić elementy usunięte przez pomyłkę lub usunąć je trwale. Elementy w sekcji {{sectionName}} są automatycznie usuwane po 30 dniach. Pamiętaj, że elementów usuniętych z sekcji {{sectionName}} nie można przywrócić.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"eliminar\" instead of \"excluir\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Todos os itens eliminados de {{appName}} são movidos para aqui. Pode restaurar itens eliminados por engano ou eliminá-los permanentemente. Itens em {{sectionName}} são automaticamente eliminados após 30 dias. Tenha em atenção que os itens eliminados de {{sectionName}} não podem ser restaurados.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name 'Lixeira' needs the article: 'na Lixeira' and 'da Lixeira'.",
+          "suggestion": "Todos os itens excluídos de {{appName}} são movidos para cá. Você pode restaurar itens excluídos por engano ou excluí-los permanentemente. Os itens na {{sectionName}} são excluídos automaticamente após 30 dias. Observe que os itens excluídos da {{sectionName}} não podem ser restaurados.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -178,43 +268,106 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative ('v Kôš', 'z Kôš'), so the case is wrong; a carrier noun is needed.",
+          "suggestion": "Všetky odstránené položky z {{appName}} sa presúvajú sem. Položky odstránené omylom môžete obnoviť alebo ich odstrániť natrvalo. Položky v sekcii {{sectionName}} sa po 30 dňoch automaticky odstránia. Upozorňujeme, že položky odstránené zo sekcie {{sectionName}} nie je možné obnoviť.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section names are inserted in the nominative, which gives 'iz AI agenti', 'v Koš so' and 'iz Koš'.",
+          "suggestion": "Vsi izbrisani elementi iz razdelka {{appName}} se premaknejo sem. Elemente, izbrisane po pomoti, lahko obnovite ali jih trajno izbrišete. Elementi v razdelku {{sectionName}} se po 30 dneh samodejno izbrišejo. Upoštevajte, da elementov, izbrisanih iz razdelka {{sectionName}}, ni mogoče obnoviti.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Të gjitha artikujt\" has the wrong gender; \"artikujt\" is masculine.",
+          "suggestion": "Të gjithë artikujt e fshirë nga {{appName}} zhvendosen këtu. Mund të rivendosni artikujt e fshirë gabimisht ose t'i fshini përgjithmonë. Artikujt në {{sectionName}} fshihen automatikisht pas 30 ditësh. Ju lutemi kini parasysh se artikujt e fshirë nga {{sectionName}} nuk mund të rivendosen më.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The section name stays in the nominative after 'у' and 'из'; it needs 'одељак' before it.",
+          "suggestion": "Све избрисане ставке из {{appName}} премештају се овде. Можете повратити ставке избрисане грешком или их трајно обрисати. Ставке у одељку {{sectionName}} се аутоматски бришу након 30 дана. Имајте на уму да ставке избрисане из одељка {{sectionName}} не могу бити повраћене.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative after 'u' and 'iz' ('iz Smeće'), so a carrier word is needed.",
+          "suggestion": "Sve izbrisane stavke iz {{appName}} premeštaju se ovde. Možete vratiti stavke izbrisane greškom ili ih trajno obrisati. Stavke u odeljku {{sectionName}} se automatski brišu nakon 30 dana. Imajte na umu da se stavke izbrisane iz odeljka {{sectionName}} ne mogu vratiti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Suffixes fixed to the variable do not match the Trash section name ('Çöp'deki').",
+          "suggestion": "{{appName}} içinden silinen tüm öğeler buraya taşınır. Yanlışlıkla silinen öğeleri geri yükleyebilir veya kalıcı olarak silebilirsiniz. {{sectionName}} bölümündeki öğeler 30 gün sonra otomatik olarak silinir. {{sectionName}} bölümünden silinen öğelerin geri yüklenemeyeceğini lütfen unutmayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The section name is inserted in the nominative, giving \"в Кошик\" and \"з Кошик\".",
+          "suggestion": "Усі видалені елементи з {{appName}} переміщуються сюди. Ви можете відновити елементи, видалені помилково, або видалити їх остаточно. Елементи в розділі «{{sectionName}}» автоматично видаляються через 30 днів. Зверніть увагу, що елементи, видалені з розділу «{{sectionName}}», відновити не можна.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

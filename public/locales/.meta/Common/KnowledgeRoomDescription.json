@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "Huone, jolla on oma tietämyskanta. Tänne lisätyt tiedostot indeksoidaan ja niitä käytetään hakukontekstina tämän huoneen chateissa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The files are the object, but the verb is active with no subject; the passive is needed.",
+          "suggestion": "තමන්ගේම දැනුම් පදනමක් සහිත කාමරයක්. මෙහි එක් කරන ගොනු සූචිගත කර මෙම කාමරය තුළ ඇති කතාබහවල ලබා ගැනීමේ සන්දර්භය ලෙස භාවිත කෙරේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

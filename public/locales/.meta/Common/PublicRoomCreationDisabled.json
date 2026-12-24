@@ -28,7 +28,106 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is written \"Public room\" in the sibling strings of this file.",
+          "suggestion": "Public rooms cannot be created because external sharing is disabled.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disabled is 'deshabilitado' here while the settled term is 'desactivado'.",
+          "suggestion": "No se pueden crear salas públicas porque el uso compartido externo está desactivado.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is called 'Herkese açık oda', not 'genel oda'.",
+          "suggestion": "Harici paylaşım devre dışı bırakıldığından herkese açık odalar oluşturulamaz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+          "suggestion": "외부 공유가 비활성화되어 있어 공개 방을 만들 수 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+          "suggestion": "Xarici paylaşma deaktiv olduğu üçün ümumi otaqlar yaradıla bilməz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for sharing is 'kopīgošana', not 'koplietošana'.",
+          "suggestion": "Publiskās telpas nevar izveidot, jo ārējā kopīgošana ir atspējota.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Sharing is rendered as 'exchanging' instead of the settled term.",
+          "suggestion": "බාහිර බෙදාගැනීම අක්‍රිය කර ඇති බැවින් පොදු කාමර නිර්මාණය කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+          "suggestion": "Erstellen Sie eine Tabellenkalkulation für meine Aufgabe. Fragen Sie, was ich verfolgen oder berechnen muss, welche Felder enthalten sein sollen und wie das Ergebnis aufgebaut sein soll, und erstellen Sie sie dann im Bereich „Dateien“.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'在文件中创建' reads as 'create inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+          "suggestion": "为我的任务创建电子表格。请询问我需要跟踪或计算什么、需要包含哪些字段以及结果应如何组织，然后在“文件”部分中创建。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルに作成」 reads as creating inside a file",
+          "suggestion": "私のタスク用にスプレッドシートを作成してください。何を管理または計算する必要があるか、どの項目を含めるか、結果をどのように整理するかを尋ねた後、「ファイル」セクションに作成してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'հետևել' governs the dative, so 'ինչ պետք է հետևել' is ungrammatical, and 'I need' is lost.",
+          "suggestion": "Ստեղծեք աղյուսակաթերթ իմ խնդրի համար։ Հարցրեք, թե ինչին պետք է հետևեմ կամ ինչ պետք է հաշվարկեմ, որ դաշտերը ներառել և ինչպես կազմակերպել արդյունքը, ապա ստեղծեք այն Ֆայլերում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Відслідковувати\" is a Russianism; the standard word, used elsewhere in the interface, is \"відстежувати\".",
+          "suggestion": "Створіть таблицю для мого завдання. Запитайте, що потрібно відстежувати або обчислювати, які поля включити та як організувати результат, а потім створіть її у Файлах.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

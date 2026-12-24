@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Top 5' became 'the best 5'; the users list next to it correctly says أعلى.",
+          "suggestion": "أعلى 5 غرف حسب استخدام التخزين:",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,13 +55,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Nejpoužívanějších' says the rooms are used most often; they take up the most storage, as in the users heading.",
+          "suggestion": "5 největších místností podle využití úložiště:",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The compound needs hyphens: 'Top-5-Räume'.",
+          "suggestion": "Top-5-Räume nach Speichernutzung:",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,13 +97,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Top 5 huoneet' is an English construction; Finnish needs the partitive singular after the number.",
+          "suggestion": "5 eniten tallennustilaa käyttävää huonetta:",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The parallel heading for users says 'Top 5', and the space before the colon is missing.",
+          "suggestion": "Top 5 des salles par utilisation de stockage :",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -89,6 +134,14 @@
           "suggestion": "",
           "checked_at": "2026-04-11T21:48:40.526Z",
           "checked_by": "deterministic"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Top 5' is translated as 'the best 5', although these rooms take the most storage.",
+          "suggestion": "Պահեստն ամենաշատ օգտագործող 5 սենյակները՝",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -162,7 +215,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage uses another word than most of the interface.",
+          "suggestion": "ගබඩා භාවිතය වැඩිම කාමර 5:",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -180,7 +242,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Rooms are 'собе'; 'простора' is used here both for rooms and for storage, so the heading is unintelligible.",
+          "suggestion": "Топ 5 соба по употреби складишта:",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

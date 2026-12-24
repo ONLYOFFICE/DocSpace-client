@@ -22,7 +22,196 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The label and the price run together without a colon, so the sentence reads as broken.",
+          "suggestion": "Additional backups: {{currency}} per backup. <1>Top up & activate</1> backup features",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Both verbs govern 'функции', so it reads as topping up the features; the wallet is what is topped up.",
+          "suggestion": "Дополнительные резервные копии — {{currency}} за 1 копию. <1>Пополните кошелек и активируйте</1> функции резервного копирования",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that backup functions are topped up; the wallet is topped up and the functions are activated.",
+          "suggestion": "Zusätzliche Backups: {{currency}} pro Backup. <1>Wallet aufladen und Backup-Funktionen aktivieren</1>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+          "suggestion": "Backup aggiuntivi {{currency}} per 1 backup. <1>Ricarica e attiva</1> le funzionalità di backup",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The label and the price run together, so '额外备份每 1 次备份' reads as broken.",
+          "suggestion": "额外备份：每次备份 {{currency}}。<1>充值并激活</1>备份功能",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' and top up is 'a alimenta' in most of the interface.",
+          "suggestion": "Copii de rezervă suplimentare {{currency}} pentru 1 copie de rezervă. <1>Alimentați și activați</1> funcționalitățile de copiere de rezervă",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The label and the price run together without a colon, so the sentence reads as broken.",
+          "suggestion": "Dodatkowe kopie zapasowe: {{currency}} za 1 kopię zapasową. <1>Doładuj i aktywuj</1> funkcje kopii zapasowych",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service is 'Dodatečné zálohy' elsewhere, and the top-up action is 'Doplnit', not 'Dobít'.",
+          "suggestion": "Dodatečné zálohy: {{currency}} za 1 zálohu. <1>Doplnit a aktivovat</1> funkce záloh",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Yedekleme özelliklerini yükleyin' means install or upload the backup features; the link is about topping up the wallet.",
+          "suggestion": "Ek yedeklemeler: yedekleme başına {{currency}}. Yedekleme özellikleri için <1>para yükleyin ve etkinleştirin</1>",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says to top up the backup features; it is the wallet that is topped up.",
+          "suggestion": "Extra back-ups {{currency}} per 1 back-up. <1>Waardeer uw saldo op en activeer</1> back-upfuncties",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Əlavə ehtiyat nüsxələr 1 ehtiyat nüsxə üçün {{currency}}. Yedəkləmə funksiyaları üçün <1>doldurun və aktivləşdirin</1>",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is \"kopje rezervë\" elsewhere, and the label runs into the price without a colon.",
+          "suggestion": "Kopje rezervë shtesë: {{currency}} për 1 kopje rezervë. <1>Mbushni portofolin dhe aktivizoni</1> funksionet e kopjes rezervë",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "අතිරේක උපස්ථ: උපස්ථ 1කට {{currency}}. උපස්ථ විශේෂාංග <1>පුරවා සක්‍රිය කරන්න</1>",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

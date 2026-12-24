@@ -40,7 +40,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Giriş girişini\" is a doubled word (\"entry entry\").",
+          "suggestion": "Girişi müəyyən IP ünvanları ilə məhdudlaşdırın. Dəqiq IPv4 ünvanlarını, IP diapazonlarını və ya CIDR qeydini daxil edə bilərsiniz. Qeyd: bu məhdudiyyətlərdən asılı olmayaraq, sahiblər istənilən IP ünvanından iş sahəsinə daxil ola bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The workspace owner is κάτοχος elsewhere.",
+          "suggestion": "Περιορίστε την πρόσβαση σύνδεσης σε συγκεκριμένες διευθύνσεις IP. Μπορείτε να εισαγάγετε ακριβείς διευθύνσεις IPv4, εύρη IP ή σημειογραφία CIDR. Σημείωση: οι κάτοχοι μπορούν πάντα να έχουν πρόσβαση στον χώρο εργασίας από οποιαδήποτε διεύθυνση IP, ανεξάρτητα από αυτούς τους περιορισμούς.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -100,13 +118,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that login to the selected IP addresses is restricted; login is allowed only from them, and CIDR notation is not 「マスキング」.",
+          "suggestion": "ワークスペースへのログインを特定のIPアドレスからのみに制限します。正確なIPv4アドレス、IPレンジ、またはCIDR表記を入力できます。ご注意：所有者は、これらの制限に関係なく、どのIPアドレスからでも常にワークスペースにアクセスできます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows the old English text and contains calques ('로그인 가능성을 제한', 'CIDR 마스킹').",
+          "suggestion": "로그인 액세스를 특정 IP 주소로 제한하세요. 정확한 IPv4 주소, IP 범위 또는 CIDR 표기법을 입력할 수 있습니다. 참고: 소유자는 이러한 제한과 관계없이 언제든지 모든 IP 주소에서 워크스페이스에 액세스할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -160,7 +196,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text and gives IP as an obscure abbreviation unlike the section title.",
+          "suggestion": "පිවිසීම නිශ්චිත IP ලිපිනවලට සීමා කරන්න. ඔබට නිශ්චිත IPv4 ලිපින, IP පරාසයන් හෝ CIDR අංකනය ඇතුළත් කළ හැකිය. සටහන: මෙම සීමා කිරීම් නොසලකා, හිමිකරුවන්ට සැමවිටම ඕනෑම IP ලිපිනයකින් වැඩ අවකාශයට ප්‍රවේශ විය හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,7 +229,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Follows an older English text: 'IP security does not work for owners' instead of the note, and 'CIDR маскирање' instead of CIDR notation.",
+          "suggestion": "Ограничите пријаву на одређене IP адресе. Можете унети тачне IPv4 адресе, опсеге IP адреса или CIDR нотацију. Напомена: власници увек могу приступити радном простору са било које IP адресе, без обзира на ова ограничења.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,13 +256,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "CIDR notation is a way of writing addresses, not \"маскування\" (masking, disguise).",
+          "suggestion": "Обмежте вхід визначеними IP-адресами. Ви можете вказати точні IP-адреси у форматі IPv4, діапазони IP-адрес або нотацію CIDR. Зверніть увагу: власники завжди можуть отримати доступ до робочого простору з будь-якої IP-адреси, незалежно від цих обмежень.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Hạn chế quyền đăng nhập vào các địa chỉ IP' says that logging in to the IP addresses is restricted, not that login is allowed only from them.",
+          "suggestion": "Chỉ cho phép đăng nhập từ các địa chỉ IP cụ thể. Bạn có thể nhập địa chỉ IPv4 chính xác, dải IP hoặc ký hiệu CIDR. Lưu ý: chủ sở hữu luôn có thể truy cập không gian làm việc từ bất kỳ địa chỉ IP nào, bất kể các hạn chế này.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

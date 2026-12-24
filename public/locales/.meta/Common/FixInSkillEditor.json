@@ -58,7 +58,16 @@
     "ja-JP": {
       "ai_translated": true,
       "ai_model": "claude-opus-5-5",
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is mostly spelled 「エディタ」",
+          "suggestion": "スキルエディタで修正",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
@@ -95,6 +104,66 @@
       "ai_translated": true,
       "ai_model": "claude-opus-5-5",
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The editor software is \"düzenleyici\"; \"editör\" is the role name. / An editing tool is 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+          "suggestion": "Beceri düzenleyicisinde düzelt",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is \"redaktues\" elsewhere, not \"editor\".",
+          "suggestion": "Korrigjoni në redaktuesin e aftësive",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is spelled differently from the rest of the interface.",
+          "suggestion": "කුසලතා සංස්කාරකයේ නිවැරදි කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Editor\" is \"editing tool\" here; the settled term is ຕົວແກ້ໄຂ",
+          "suggestion": "ແກ້ໄຂໃນຕົວແກ້ໄຂທັກສະ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before 'public link', unhyphenated 'form filling' and a stray capital in 'Invite' mid-sentence.",
+          "suggestion": "Your PDF form is ready to be filled out. Copy the public link to start the form-filling process or invite other users to this space.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the interface uses the singular.",
+          "suggestion": "نموذج PDF الخاص بك جاهز للتعبئة. انسخ الرابط العام لبدء عملية تعبئة النموذج أو ادعُ مستخدمين آخرين إلى هذه المساحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+          "suggestion": "PDF formanız doldurulmağa hazırdır. Forma doldurma prosesinə başlamaq üçün ümumi keçidi kopyalayın və ya digər istifadəçiləri bu sahəyə dəvət edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -52,7 +79,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+          "suggestion": "Ihr PDF-Formular ist bereit zum Ausfüllen. Kopieren Sie den öffentlichen Link, um mit dem Ausfüllen zu beginnen, oder laden Sie andere Benutzer in diesen Space ein.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -112,7 +148,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'uzaiciniet šajā telpā' has the wrong case (invite to a space is 'uz šo telpu') and there is a needless comma before 'vai'.",
+          "suggestion": "Jūsu PDF veidlapa ir gatava aizpildīšanai. Kopējiet publisko saiti, lai sāktu veidlapas aizpildīšanas procesu, vai uzaiciniet uz šo telpu citus lietotājus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -142,13 +187,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period.",
+          "suggestion": "Formularul dvs. PDF este gata să fie completat. Copiați linkul public pentru a începe procesul de completare a formularului sau invitați alți utilizatori în acest spațiu.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Public link is given the term for shared link; use 'публичная ссылка' as in the settings.",
+          "suggestion": "Ваша PDF-форма готова к заполнению. Скопируйте публичную ссылку, чтобы начать процесс заполнения формы, или пригласите других пользователей в это пространство.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
@@ -172,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address while the interface addresses the user formally.",
+          "suggestion": "Ваш PDF образац је спреман за попуњавање. Копирајте јавни линк да бисте започели процес попуњавања обрасца или позовите друге кориснике у овај простор.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address (tvoj, kopiraj, pozovi) in running text while the interface is formal.",
+          "suggestion": "Vaš PDF obrazac je spreman za popunjavanje. Kopirajte javni link da biste započeli proces popunjavanja obrasca ili pozovite druge korisnike u ovaj prostor.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

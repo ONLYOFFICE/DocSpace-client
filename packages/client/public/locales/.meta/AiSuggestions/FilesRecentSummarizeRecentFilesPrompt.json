@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Ամփոփեք վերջին ֆայլերի ընթացիկ ցանկի ֆայլերը և առանձնացրեք դրանց հիմնական թեմաները, որոշումները, առաջադրանքներն ու վերջնաժամկետները։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ամփոփման ցանկալի ծավալի, շեշտադրումների և երկարության մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'zoznamu nedávnych' is an adjective without its noun.",
+          "suggestion": "Zhrňte súbory z aktuálneho zoznamu nedávnych súborov a zdôraznite ich hlavné témy, rozhodnutia, úlohy a termíny. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na požadovaný rozsah, zameranie a dĺžku zhrnutia.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Συνοψίστε τα αρχεία της τρέχουσας λίστας πρόσφατων και επισημάνετε τα κύρια θέματα, τις αποφάσεις, τις εργασίες και τις προθεσμίες. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το επιθυμητό εύρος, την εστίαση και το μήκος της σύνοψης.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Neseno saraksta failus' lacks the noun after 'neseno'; the section is called 'Nesenie faili'.",
+          "suggestion": "Apkopojiet failus no pašreizējā neseno failu saraksta un izceliet to galvenās tēmas, lēmumus, uzdevumus un termiņus. Ja šī informācija nav norādīta, pajautājiet man vēlamo tvērumu, uzsvarus un kopsavilkuma garumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Përmblidhni skedarët e listës aktuale të kohëve të fundit dhe theksoni temat kryesore, vendimet, detyrat dhe afatet. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

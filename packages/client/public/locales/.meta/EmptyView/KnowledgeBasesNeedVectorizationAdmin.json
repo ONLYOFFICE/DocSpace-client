@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+          "suggestion": "Базу знаний можно создать, когда заработает векторизация: настройте провайдера эмбеддингов в настройках ИИ.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Embeddings provider' is translated as 'investments provider'; the settled term is 'էմբեդինգներ'. / 'embeddings' is translated as 'ներդրումներ' (financial investments), a wrong sense.",
+          "suggestion": "Գիտելիքների բազա կարելի է ստեղծել, երբ վեկտորացումն աշխատի՝ ԱԲ կարգավորումներում կարգավորեք էմբեդինգների մատակարարը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for 'provider' is 'постачальник', not 'провайдер'. / Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+          "suggestion": "Базу знань можна створити, коли запрацює векторизація: налаштуйте постачальника вбудовування в налаштуваннях AI.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "Tietämyskannan voi luoda, kun vektorointi toimii: määritä upotusten tarjoaja AI-asetuksissa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

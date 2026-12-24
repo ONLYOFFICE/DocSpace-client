@@ -27,6 +27,216 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhook is 「ウェブフック」 in the interface",
+          "suggestion": "ウェブフックを使用してデータを独自のシステムに送信するか、Zapier経由で数千のサービスにフォームを接続します。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'webhooks' is 'վեբհուկներ' elsewhere; 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Օգտագործեք վեբհուկները՝ տվյալներ ուղարկելու ձեր սեփական համակարգին, կամ կապեք ձևերը հազարավոր ծառայություններին՝ Zapier-ի միջոցով։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', and webhook stays in Latin script elsewhere.",
+          "suggestion": "Користите webhook-ове за слање података у ваш систем, или повежите обрасце са хиљадама услуга преко Zapier-а.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhook is \"вебхук\" everywhere else and by the current orthography.",
+          "suggestion": "Використовуйте вебхуки для надсилання даних до власної системи або підключіть форми до тисяч сервісів через Zapier.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The plural of webhook is inflected (webhookovi) elsewhere.",
+          "suggestion": "Koristite webhookove za slanje podataka u svoj sistem, ili povežite obrasce sa hiljadama servisa putem Zapiera.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The English plural 'webhooks' is left in the sentence.",
+          "suggestion": "Použijte webhooky k odesílání dat do vašeho vlastního systému nebo připojte formuláře k tisícům služeb přes Zapier.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Webhook stays 'webhook' in all other strings; 'web kancaları' names it differently.",
+          "suggestion": "Verileri kendi sisteminize göndermek için webhook'ları kullanın veya formları Zapier aracılığıyla binlerce hizmete bağlayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The word webhooks is left in Latin letters while the interface uses ويب هوك.",
+          "suggestion": "استخدم ويب هوك لإرسال البيانات إلى نظامك الخاص، أو اربط النماذج بآلاف الخدمات عبر Zapier.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'webhooks' is left in English with a stray comma after it, and forms are called 'форми'.",
+          "suggestion": "Използвайте уеб куки, за да изпращате данни към собствената си система, или свързвайте формуляри с хиляди услуги чрез Zapier.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'k tisícom službami' has the wrong case and 'webhooks' keeps the English plural.",
+          "suggestion": "Použite webhooky na odosielanie údajov do vlastného systému alebo pripojte formuláre k tisícom služieb cez Zapier.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'V vašo lastno sistemo' has the wrong gender and form, and 'z tisoči' must be 's tisoči'.",
+          "suggestion": "Uporabite webhooke za pošiljanje podatkov v svoj sistem ali povežite obrazce s tisoči storitev prek Zapierja.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Käytä webhooks-tekniikkaa lähettämään' is a calque, and the interface calls them 'webhookit'.",
+          "suggestion": "Käytä webhookeja tietojen lähettämiseen omaan järjestelmääsi tai yhdistä lomakkeet tuhansiin palveluihin Zapierin kautta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Webhook-lar vasitəsilə məlumatı öz sisteminizə göndərin və ya formaları Zapier vasitəsilə minlərlə xidmətə bağlayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'savienojiet ekrānbalstīšos formu' is meaningless, and 'webhooks' and form have settled Latvian terms.",
+          "suggestion": "Izmantojiet tīmekļa aizķeres, lai nosūtītu datus uz savu sistēmu, vai savienojiet veidlapas ar tūkstošiem pakalpojumu, izmantojot Zapier.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

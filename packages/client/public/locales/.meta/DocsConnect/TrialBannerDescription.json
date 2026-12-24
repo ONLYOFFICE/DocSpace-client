@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The key has no plural forms, so on the last day it reads 'in 1 days'; use a wording that works with any number.",
+          "suggestion": "Days left in your trial: {{count}} — subscribe to keep uninterrupted access.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "أيام agrees only with 3-10 and the key has no plural forms, so '20 أيام' or '1 أيام' is ungrammatical; use a number-neutral wording.",
+          "suggestion": "الأيام المتبقية في فترتك التجريبية: {{count}} — اشترك للحفاظ على وصول غير منقطع.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"gün ərzində\" means \"within N days\", not \"in N days\".",
+          "suggestion": "Sınaq müddətinizin bitməsinə {{count}} gün qalıb — kəsintisiz girişi davam etdirmək üçün abunə olun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +73,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'za {{count}} dní' is ungrammatical for 1-4 days and the key has no plural forms; use a wording that fits any number.",
+          "suggestion": "Počet dní do konce zkušebního období: {{count}} — předplaťte si službu, abyste zachovali nepřerušený přístup.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {

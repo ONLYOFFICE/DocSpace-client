@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Ei ole vaikutuksen alainen' (is not under the influence) is a calque nobody would write.",
+          "suggestion": "Yhdessäkään salatussa huoneessasi ei ole sinulle salattuja tiedostoja, joten poistaminen ei vaikuta mihinkään huoneeseen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -100,7 +109,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "내게 암호화된 파일이 있는 reads as 'I have encrypted files' and garbles the meaning 'files encrypted for you'.",
+          "suggestion": "내 키로 열 수 있도록 암호화된 파일이 있는 암호화된 방이 없으므로 영향을 받는 방이 없습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +142,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Żaden pokój nie jest dotknięty' is a literal calque of 'no room is affected'.",
+          "suggestion": "Żaden z Twoich zaszyfrowanych pokoi nie zawiera plików zaszyfrowanych dla Ciebie, więc usunięcie klucza nie wpłynie na żaden pokój.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +181,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Encrypted is 'සංකේතනය කළ' (encoded) here instead of the settled 'සංකේතාංකනය කළ'.",
+          "suggestion": "ඔබගේ කිසිදු සංකේතිත කාමරයක ඔබ සඳහා සංකේතාංකනය කළ ගොනු නොමැති බැවින්, කිසිදු කාමරයකට බලපෑමක් නොමැත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -202,7 +238,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Không phòng mã hoá nào của bạn có tệp được mã hoá cho bạn, nên không phòng nào bị ảnh hưởng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

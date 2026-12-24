@@ -23,6 +23,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille, and plan is called forfait instead of plan.",
+          "suggestion": "<1>Période de grâce : {{fromDate}} – {{byDate}} ({{delayDaysCount}} jours restants).</1> Paiement en attente. Dès que les fonds arrivent dans votre portefeuille, payez le plan pour le renouveler. Toutes les fonctionnalités restent disponibles jusqu'au {{byDate}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is neuter in most of the interface, and 'plan' is 'Plan', not 'Tarif'.",
+          "suggestion": "<1>Übergangsfrist: {{fromDate}} – {{byDate}} (verbleibende Tage: {{delayDaysCount}}).</1> Zahlung ausstehend. Sobald das Geld in Ihrem Wallet eingegangen ist, bezahlen Sie den Plan, um ihn zu verlängern. Alle Funktionen bleiben bis zum {{byDate}} verfügbar.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is \"план\", not the bare \"тариф\", and renew is \"поновити\" elsewhere.",
+          "suggestion": "<1>Пільговий період: {{fromDate}} – {{byDate}} (залишилося днів: {{delayDaysCount}}).</1> Очікується оплата. Щойно кошти надійдуть на гаманець, оплатіть план, щоб поновити його. Усі функції залишаються доступними до {{byDate}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'doba odkladu' in the rest of the interface, not 'období odkladu'.",
+          "suggestion": "<1>Doba odkladu: {{fromDate}} – {{byDate}} (zbývá {{delayDaysCount}} dní).</1> Čeká se na platbu. Jakmile prostředky dorazí do vaší peněženky, zaplaťte tarif, abyste jej obnovili. Všechny funkce zůstávají dostupné do {{byDate}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the payment is being processed, while the system is still waiting for the payment.",
+          "suggestion": "<1>Respijtperiode: {{fromDate}} – {{byDate}} (nog {{delayDaysCount}} dagen).</1> In afwachting van betaling. Zodra het geld in uw portemonnee staat, betaalt u het tariefplan om het te verlengen. Alle functies blijven beschikbaar tot {{byDate}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is 요금제, not 플랜, and the sentence is wordy and unnatural. / The pricing plan is '요금제' in the interface, not '플랜'.",
+          "suggestion": "<1>유예 기간: {{fromDate}} – {{byDate}} (남은 일수: {{delayDaysCount}}).</1> 결제 대기 중입니다. 지갑에 자금이 입금되면 요금제를 결제하여 갱신하세요. {{byDate}}까지 모든 기능을 계속 사용할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plan is 'plán' everywhere else; 'tarif' is not a standard Slovak form.",
+          "suggestion": "<1>Doba odkladu platby: {{fromDate}} – {{byDate}} (zostávajúce dni: {{delayDaysCount}}).</1> Čaká sa na platbu. Hneď ako prostriedky dorazia do vašej peňaženky, zaplaťte plán, aby ste ho obnovili. Všetky funkcie zostávajú dostupné do {{byDate}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Plan\" is \"načrt\" in the settled terms, not \"paket\". / Plan is 'načrt' in most strings, here 'paket'.",
+          "suggestion": "<1>Obdobje odloga: {{fromDate}} – {{byDate}} (preostalo še {{delayDaysCount}} dni).</1> Čakanje na plačilo. Ko sredstva prispejo v vašo denarnico, plačajte načrt, da ga podaljšate. Vse funkcije ostanejo na voljo do {{byDate}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "<1>Güzəşt müddəti: {{fromDate}} – {{byDate}} (qalan günlər: {{delayDaysCount}}).</1> Ödəniş gözlənilir. Vəsait cüzdanınıza daxil olduqdan sonra planı yeniləmək üçün onun haqqını ödəyin. Bütün funksiyalar {{byDate}} tarixinədək əlçatan qalır.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "'Žēlastības periods' (period of mercy) is a calque and differs from 'pagarinājuma periods' in the sibling notices.",
+          "suggestion": "<1>Pagarinājuma periods: {{fromDate}} – {{byDate}} (atlikušas {{delayDaysCount}} dienas).</1> Gaida maksājumu. Kad līdzekļi būs ienākuši jūsu makā, apmaksājiet plānu, lai to atjaunotu. Visas funkcijas ir pieejamas līdz {{byDate}}.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plan is spelled 'සැලැස්ම' instead of the settled 'සැලසුම'.",
+          "suggestion": "<1>සහන කාලය: {{fromDate}} – {{byDate}} (දින {{delayDaysCount}} ක් ඉතිරිය).</1> ගෙවීම බලාපොරොත්තුවෙන්. අරමුදල් ඔබගේ පසුම්බියට ලැබුණු පසු, සැලසුම අලුත් කිරීමට ඒ සඳහා ගෙවන්න. {{byDate}} දක්වා සියලු විශේෂාංග භාවිත කළ හැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

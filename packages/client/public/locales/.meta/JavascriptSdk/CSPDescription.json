@@ -30,6 +30,126 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'in den' fits only 'einbetten'; 'verknüpfen' needs 'mit dem'.",
+          "suggestion": "Geben Sie die Adresse des Dienstes ein, in den Sie den Arbeitsbereich einbetten oder mit dem Sie ihn verknüpfen möchten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'na koji' does not fit either verb: one embeds into a service and connects with it.",
+          "suggestion": "Unesite adresu servisa u koji želite da ugradite radni prostor ili sa kojim želite da ga povežete.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'W której' does not fit 'połączyć', which needs 'z którą'.",
+          "suggestion": "Wprowadź adres usługi, w której chcesz osadzić przestrzeń roboczą lub z którą chcesz ją połączyć.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Embed is 'insluiten' in the interface, not 'inbedden'.",
+          "suggestion": "Voer het adres van de service in waar u de werkruimte wilt insluiten of verbinden.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Without 'nơi' it says that the service is what the user wants to embed, not the place to embed the workspace.",
+          "suggestion": "Nhập địa chỉ của dịch vụ nơi bạn muốn nhúng hoặc kết nối không gian làm việc.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"daxil etmək\" (enter) is used for \"embed\"; the interface term is \"yerləşdirmək\".",
+          "suggestion": "İş sahəsini yerləşdirmək və ya qoşmaq istədiyiniz xidmətin ünvanını daxil edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"futni\" is used for both enter and embed in one sentence; embed is \"ngulit\". / \"futni\" is used for both enter and embed in one sentence; embed is \"ngulit\".",
+          "suggestion": "Futni adresën e shërbimit ku dëshironi të ngulitni ose të lidhni hapësirën e punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"ບ່ອນຢູ່\" is a place of residence; an address is ທີ່ຢູ່ in the rest of the interface. / \"ບ່ອນຢູ່\" is a place of residence; an address is ທີ່ຢູ່ in the rest of the interface.",
+          "suggestion": "ໃສ່ທີ່ຢູ່ຂອງບໍລິການທີ່ທ່ານຕ້ອງການຝັງ ຫຼືເຊື່ອມຕໍ່ພື້ນທີ່ເຮັດວຽກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

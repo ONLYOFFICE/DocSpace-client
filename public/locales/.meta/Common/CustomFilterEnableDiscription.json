@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The file is a spreadsheet, not a \"table\"; the tense in \"users who opened\" is also wrong for a general rule.",
+          "suggestion": "Custom filter is enabled for this spreadsheet. Users who open the file will be able to personalize the data display in the spreadsheet.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The file is a spreadsheet, not a table, and 'han abierto' limits the rule to users who opened it in the past.",
+          "suggestion": "El Filtro personalizado está activado para esta hoja de cálculo. Los usuarios que abran el archivo podrán personalizar la visualización de los datos en la hoja de cálculo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -94,7 +112,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The file is a spreadsheet; 「テーブル」 suggests a table object inside it",
+          "suggestion": "このスプレッドシートではカスタムフィルターが有効です。ファイルを開いたユーザーは、スプレッドシート内のデータ表示を個人用に設定できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Custom filter\" is translated as \"inspection device\"; the settled term is ຕົວກອງກຳນົດເອງ",
+          "suggestion": "ຕົວກອງກຳນົດເອງຖືກເປີດໃຊ້ສຳລັບຕາຕະລາງນີ້. ຜູ້ໃຊ້ທີ່ເປີດໄຟລ໌ຈະສາມາດປັບແຕ່ງການສະແດງຂໍ້ມູນໃນຕາຕະລາງໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -130,19 +166,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\"; this string uses the other word.",
+          "suggestion": "O Filtro Personalizado está ativado para esta tabela. Os utilizadores que abriram o ficheiro poderão personalizar a exibição dos dados na tabela.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The object is a spreadsheet file, which the interface calls 'planilha', not 'tabela'.",
+          "suggestion": "O filtro personalizado está ativado para esta planilha. Os usuários que abrirem o arquivo poderão personalizar a exibição de dados na planilha.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The subject lacks the definite article and the object is a spreadsheet, 'foaie de calcul'.",
+          "suggestion": "Filtrul particularizat este activat pentru această foaie de calcul. Utilizatorii care deschid fișierul vor putea personaliza afișarea datelor din foaia de calcul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +217,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Custom filter is called 'challenged filter' and several words are garbled.",
+          "suggestion": "මෙම වගුව සඳහා අභිරුචි පෙරහන සක්‍රිය කර ඇත. ගොනුව විවෘත කළ පරිශීලකයින්ට වගුවේ දත්ත දර්ශනය පුද්ගලීකරණය කළ හැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

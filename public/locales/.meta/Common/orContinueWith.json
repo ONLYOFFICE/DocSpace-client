@@ -50,6 +50,14 @@
           "suggestion": "və ya davam edin",
           "checked_at": "2026-04-24T09:02:05.405Z",
           "checked_by": "openrouter/tencent/hy3-preview:free"
+        },
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The postposition \"ilə\" has no word to attach to, so the phrase is broken.",
+          "suggestion": "və ya bununla davam edin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -132,6 +140,14 @@
           "suggestion": "կամ շարունակել հետ",
           "checked_at": "2026-04-24T09:02:46.105Z",
           "checked_by": "openrouter/tencent/hy3-preview:free"
+        },
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'with' is lost, so the separator reads 'or continue' and does not lead to the login options below.",
+          "suggestion": "կամ շարունակել հետևյալի միջոցով",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -203,7 +219,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Kontynuuj z' is a calque; the sign-in service is a means, so 'za pomocą' is needed.",
+          "suggestion": "lub kontynuuj za pomocą",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:03:46.606Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",

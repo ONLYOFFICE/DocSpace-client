@@ -58,7 +58,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugin is πρόσθετο everywhere else, not προσθήκη ('addition').",
+          "suggestion": "Εγκαταστήστε το πρόσθετο {{organizationName}} για το Moodle στον κατάλογο {{moduleName}} ακολουθώντας τα τυπικά βήματα εγκατάστασης πρόσθετων του Moodle.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -82,7 +91,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugin is փլագին and folder is թղթապանակ in the interface, not հավելույթ and պանակ. / 'plugin' is the settled 'փլագին'; this string says 'հավելույթ'.",
+          "suggestion": "Տեղադրեք {{organizationName}} փլագինը Moodle-ի համար {{moduleName}} թղթապանակում՝ հետևելով Moodle-ի փլագինների ստանդարտ տեղադրման քայլերին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {

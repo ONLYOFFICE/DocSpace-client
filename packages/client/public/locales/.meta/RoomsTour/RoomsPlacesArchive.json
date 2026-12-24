@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Odłożone na bok z bieżącej pracy' is a calque nobody would write.",
+          "suggestion": "{{archive}} — pokoje, z których obecnie nie korzystasz. Przywróć je, gdy znów będą potrzebne.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is \"rivendos\" elsewhere, and \"Riktheni ato\" lacks the clitic.",
+          "suggestion": "{{archive}} — dhoma të lëna mënjanë nga puna aktive. Rivendosini kur t'ju nevojiten përsëri.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

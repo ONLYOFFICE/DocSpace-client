@@ -106,7 +106,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "An AI model has another name here; the settled term is ໂມເດລ",
+          "suggestion": "ຕົວແທນເອກະສານສ້າງ ແລະ ແກ້ໄຂໄຟລ໌ສຳນັກງານໃນສະພາບແວດລ້ອມແຍກຂອງຕົນເອງ ແລະ ບັນທຶກຜົນໄດ້ຮັບເປັນໄຟລ໌ໃໝ່. ເລືອກໂມເດລທີ່ມັນໃຊ້ ແລະ ປະລິມານວຽກທີ່ໜຶ່ງໜ້າວຽກສາມາດເຮັດໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -190,7 +199,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"bir görevin ne kadarını yapabileceğini\" means what share of a task it can do, not how much one task may do.",
+          "suggestion": "Belge ajanı, kendi korumalı alanında ofis dosyaları oluşturup düzenler ve sonuçları yeni dosyalar olarak kaydeder. Çalışacağı modeli ve tek bir görevde ne kadar işlem yapabileceğini seçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +220,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The last sentence is a word-for-word calque ('the model it runs and one task is allowed to do how much') that is hard to understand.",
+          "suggestion": "Tác nhân tài liệu tạo và chỉnh sửa các tệp văn phòng trong môi trường cách ly riêng và lưu kết quả thành các tệp mới. Hãy chọn mô hình mà tác nhân sử dụng và giới hạn khối lượng công việc cho mỗi tác vụ.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

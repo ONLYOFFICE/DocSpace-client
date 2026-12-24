@@ -40,7 +40,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is called 'Автоматични попълвания', not 'презареждания' (reloads).",
+          "suggestion": "Искате ли да активирате автоматични попълвания, за да не ви свърши балансът?",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is called Αυτόματες φορτίσεις.",
+          "suggestion": "Θα θέλατε να ενεργοποιήσετε τις αυτόματες φορτίσεις για να μην εξαντλείται ποτέ το υπόλοιπό σας;",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Automatic top-ups are 'automaattiset lataukset', the name of the setting, not 'lisäykset'.",
+          "suggestion": "Haluaisitko ottaa automaattiset lataukset käyttöön, jotta saldosi ei koskaan lopu?",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'automatic top-ups' is 'ավտոմատ լիցքավորում' elsewhere; this string says 'automatic increase'.",
+          "suggestion": "Կցանկանայի՞ք միացնել ավտոմատ լիցքավորումը, որպեսզի ձեր հաշվեկշիռը երբեք չսպառվի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,43 +142,106 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Top-up\" is worded as \"fill the account\" instead of the settled ເຕີມເງິນ.",
+          "suggestion": "ທ່ານຕ້ອງການເປີດໃຊ້ການເຕີມເງິນອັດຕະໂນມັດ ເພື່ອບໍ່ໃຫ້ຍອດເງິນຂອງທ່ານໝົດບໍ?",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Papildinājumi' is the term for add-ons; automatic top-up is 'automātiskā papildināšana'.",
+          "suggestion": "Vai vēlaties iespējot automātisko papildināšanu, lai jūsu konta atlikums nekad neizbeigtos?",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Top-ups are 'opwaarderingen', and a balance does not 'leeglopen' in Dutch. / Automatic top-ups are 'automatische opwaarderingen' elsewhere, and a balance does not 'leeglopen'.",
+          "suggestion": "Wilt u automatische opwaarderingen inschakelen, zodat uw saldo nooit opraakt?",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The doubled 'chciałbyś/chciałabyś' is clumsy, and the balance is 'saldo' in the other wallet strings.",
+          "suggestion": "Czy chcesz włączyć automatyczne doładowania, aby Twoje saldo nigdy się nie wyczerpało?",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian possessive without the article.",
+          "suggestion": "Gostaria de ativar recargas automáticas para que o seu saldo nunca se esgote?",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Enable' is 'ativar' in the interface, not 'habilitar'.",
+          "suggestion": "Deseja ativar recargas automáticas para que seu saldo nunca acabe?",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period, and 'alimentări' needs the definite article.",
+          "suggestion": "Doriți să activați alimentările automate, astfel încât soldul dvs. să nu se epuizeze niciodată?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +259,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The feature is called 'Automatické dobíjanie' elsewhere, and what runs out is not named.",
+          "suggestion": "Chcete zapnúť automatické dobíjanie, aby sa vám nikdy neminul zostatok?",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -184,13 +292,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Da vam stanje računa nikada ne ponestane' is ungrammatical: 'ponestati' takes the genitive, and one runs out of funds, not of a balance.",
+          "suggestion": "Da li želite da omogućite automatske dopune kako vam nikada ne bi ponestalo sredstava?",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Automatic top-up is 'otomatik yükleme' everywhere else, not 'dolum'.",
+          "suggestion": "Bakiyeniz hiç bitmesin diye otomatik yüklemeleri etkinleştirmek ister misiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

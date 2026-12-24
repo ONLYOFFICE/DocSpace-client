@@ -22,7 +22,316 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Save as a template across available room templates\" has no object and makes no sense; it does not say what is saved.",
+          "suggestion": "Save the current room as a template with a clear, reusable structure. If this information is not provided, ask me for the template name, intended use case, and changes to apply.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the garbled English: 'сохраните элемент как шаблон среди доступных шаблонов' does not say that the current room is what is saved.",
+          "suggestion": "Сохраните текущую комнату как шаблон с понятной и пригодной для повторного использования структурой. Если эта информация не указана, спросите меня о названии шаблона, предполагаемом сценарии использования и изменениях, которые нужно внести.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Guarde el elemento como plantilla entre las plantillas disponibles' copies the garbled English and does not say that the room is what is saved.",
+          "suggestion": "Guarde la sala actual como plantilla, con una estructura clara y reutilizable. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Enregistrez l'élément comme modèle parmi les modèles de salle disponibles\" is a garbled calque that does not say what is saved.",
+          "suggestion": "Enregistrez la salle actuelle comme modèle, avec une structure claire et réutilisable. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Save the element as a template among the available room templates in a structure' is a senseless calque; the current room is saved as a template.",
+          "suggestion": "Speichern Sie den aktuellen Raum als Vorlage mit einer klaren, wiederverwendbaren Struktur. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Salva l'elemento come modello tra i modelli' copies the garbled English and does not say that the current room is saved.",
+          "suggestion": "Salva la stanza corrente come modello con una struttura chiara e riutilizzabile. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Salve o item como modelo entre os modelos disponíveis' copies the garbled English and does not read as a clear instruction.",
+          "suggestion": "Salve como um novo modelo de sala, com uma estrutura clara e reutilizável. Se essa informação não for fornecida, pergunte-me o nome do modelo, o caso de uso pretendido e as alterações a aplicar.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The sentence copies the garbled English and says to save 'this item' as a template inside available templates; the current room is what gets saved.",
+          "suggestion": "将当前房间保存为结构清晰、可复用的模板。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Salvați elementul ca șablon printre șabloanele disponibile' copies the garbled English; what is saved is the current room.",
+          "suggestion": "Salvați sala curentă ca șablon, cu o structură clară și reutilizabilă. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'save the item as a template among the available room templates', which makes no sense; the current room is saved as a template; sentences also end with a Latin dot.",
+          "suggestion": "Պահպանեք ընթացիկ սենյակը որպես կաղապար՝ հստակ և կրկին օգտագործելի կառուցվածքով։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ կաղապարի անվան, նախատեսվող օգտագործման դեպքի և կիրառվող փոփոխությունների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Save the item as a template among available templates' is garbled and does not say that the room is saved.",
+          "suggestion": "Сачувај тренутну собу као шаблон са јасном структуром коју је лако поново користити. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Збережіть елемент як шаблон серед доступних шаблонів\" makes no sense and does not say that the current room is saved.",
+          "suggestion": "Збережіть поточну кімнату як шаблон зі зрозумілою структурою, придатною для повторного використання. Якщо ця інформація не вказана, запитайте мене про назву шаблону, передбачений сценарій використання та зміни, які потрібно внести.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Copies the garbled English: 'save an element as a template among the available templates' does not say that a room is saved as a template.",
+          "suggestion": "Zapisz wybrany pokój jako szablon o przejrzystej strukturze nadającej się do ponownego użycia. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Guarde o item como modelo entre os modelos disponíveis\" copies the garbled English and does not say that the current room is saved.",
+          "suggestion": "Guarde a sala atual como modelo, com uma estrutura clara e reutilizável. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Sla het item op als sjabloon tussen de beschikbare kamersjablonen' is garbled and does not say that the current room is saved.",
+          "suggestion": "Sla de huidige kamer op als sjabloon met een duidelijke en herbruikbare structuur. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the garbled English and says 'save the item as a template among the available room templates'; it is a room that gets saved as a template.",
+          "suggestion": "احفظ الغرفة كقالب بهيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Save this item as a template among the existing room templates' copies the garbled English and does not say that the current room is what gets saved.",
+          "suggestion": "Hãy lưu phòng hiện tại thành mẫu với cấu trúc rõ ràng và dễ tái sử dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Copies the garbled English: saves an unnamed 'element' as a template 'among the available templates' instead of saving the current room as a template.",
+          "suggestion": "Запазете текущата стая като шаблон с ясна структура, подходяща за повторна употреба. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Save the item as a template inside the available room templates' makes no sense; the current room is to be saved as a template.",
+          "suggestion": "Αποθηκεύστε το τρέχον δωμάτιο ως πρότυπο με σαφή και επαναχρησιμοποιήσιμη δομή. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το όνομα του προτύπου, την προβλεπόμενη περίπτωση χρήσης και τις αλλαγές που πρέπει να εφαρμοστούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Asks to save \"the item\" as a template among templates, which does not say what is saved; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Ruani dhomën aktuale si model me një strukturë të qartë dhe të përdorshme sërish. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Template is translated with the word used for AI model, and the sentence about saving 'the item among the available templates' does not say that the current room is saved.",
+          "suggestion": "වත්මන් කාමරය පැහැදිලි හා නැවත භාවිත කළ හැකි ව්‍යුහයක් සහිත සැකිල්ලක් ලෙස සුරකින්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -73,7 +73,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The second accent required before the enclitic σας is missing (πρόγραμμά σας).",
+          "suggestion": "<1>Το τρέχον πρόγραμμά σας:</1> {{amount}} <2>({{price}}/μήνα)</2>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:19:27.395Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -91,7 +100,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The current plan is 'nykyinen tilaus' elsewhere, not 'suunnitelma'.",
+          "suggestion": "<1>Nykyinen tilauksesi:</1> {{amount}} <2>({{price}}/kk)</2>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:19:37.593Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -109,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'plan' is the settled 'պլան'; this string says 'սակագին' (tariff).",
+          "suggestion": "<1>Ձեր ներկայիս պլանը՝</1> {{amount}} <2>({{price}}/ամիս)</2>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:19:58.510Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -145,7 +172,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A pricing plan is ແຜນການ (plan of action) here; the settled term is ແຜນ",
+          "suggestion": "<1>ແຜນປັດຈຸບັນຂອງທ່ານ:</1> {{amount}} <2>({{price}}/ເດືອນ)</2>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:20:22.006Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -181,7 +217,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian possessive without the article, unlike 'O seu domínio atual'.",
+          "suggestion": "<1>O seu plano atual:</1> {{amount}} <2>({{price}}/mês)</2>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:20:59.818Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -217,7 +262,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Plan is called 'agreement' instead of the settled term.",
+          "suggestion": "<1>ඔබේ වත්මන් සැලසුම:</1> {{amount}} <2>({{price}}/මාසයකට)</2>",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:21:38.788Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",
@@ -253,7 +307,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An adverb after the slash ('/месечно') is wrong; other prices say '/месец'.",
+          "suggestion": "<1>Ваш тренутни план:</1> {{amount}} <2>({{price}}/месец)</2>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null,
       "ai_spell_check_verified_at": "2026-04-24T09:21:59.705Z",
       "ai_spell_check_verified_by": "openrouter/tencent/hy3-preview:free",

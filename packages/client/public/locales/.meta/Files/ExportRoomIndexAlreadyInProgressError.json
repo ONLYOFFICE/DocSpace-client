@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'to start the new one' is wrong: no other export is known yet, and the user waits before starting one.",
+          "suggestion": "Room index export is already in progress. Please wait until the current export is completed before starting a new one.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Speaks of the index of several rooms, while the index of one room is exported.",
+          "suggestion": "Експортирането на индекса на стаята вече е в ход. Моля, изчакайте, докато текущото експортиране приключи, преди да започнете ново.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,13 +88,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'aloittaaksesi uusi' has the wrong object case, the comma before 'kunnes' is missing and 'current' is lost.",
+          "suggestion": "Huoneen indeksin vienti on jo käynnissä. Odota, kunnes nykyinen vienti on valmis, ennen kuin aloitat uuden.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The index of one room is exported, not of several rooms, and the other export strings say 'l'index de la salle'.",
+          "suggestion": "L'exportation de l'index de la salle est déjà en cours. Veuillez attendre que l'exportation en cours soit terminée pour en lancer une nouvelle.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,13 +136,31 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "방 인덱스 내보내기가 이미 진행 중입니다. 진행 중인 내보내기가 완료될 때까지 기다린 후 새로운 내보내기를 시작하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Index\" is translated as \"indicator\", the word ກຳລັງ is split by spaces and the sentence break is missing. / \"Index\" is translated as \"indicator\", the word ກຳລັງ is split by spaces and the sentence break is missing.",
+          "suggestion": "ການສົ່ງອອກດັດຊະນີຫ້ອງກຳລັງດຳເນີນຢູ່ແລ້ວ. ກະລຸນາລໍຖ້າໃຫ້ການສົ່ງອອກປັດຈຸບັນສຳເລັດກ່ອນເລີ່ມການສົ່ງອອກໃໝ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +172,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The compound 'kamerindex' is one word, and 'om de nieuwe export te starten' refers to an export not known yet.",
+          "suggestion": "De export van de kamerindex is al bezig. Wacht tot de huidige export is voltooid voordat u een nieuwe start.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "It is the index of one room ('da sala'), not 'de salas', and 'iniciar a nova' points to an unknown export.",
+          "suggestion": "A exportação do índice da sala já está em andamento. Aguarde até que a exportação atual seja concluída para iniciar uma nova.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -148,13 +220,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The index belongs to one room, but 'комнат' is plural; the menu item is «Экспортировать индекс комнаты».",
+          "suggestion": "Экспорт индекса комнаты уже выполняется. Пожалуйста, подождите, пока текущий экспорт будет завершен, чтобы начать новый.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "ක්‍රියාවිරුද්ධව is a nonsense word suggesting 'against action' instead of 'in progress'.",
+          "suggestion": "කාමර දර්ශක අපනයනය දැනටමත් සිදු වෙමින් පවතී. නව එකක් ආරම්භ කිරීමට පෙර වත්මන් අපනයනය අවසන් වනතුරු කරුණාකර රැඳී සිටින්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -196,7 +286,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'đã được tiến hành' says the export has already been carried out instead of being in progress.",
+          "suggestion": "Việc xuất chỉ mục phòng đang được tiến hành. Vui lòng chờ cho đến khi quá trình xuất hiện tại hoàn tất rồi mới bắt đầu lần xuất mới.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

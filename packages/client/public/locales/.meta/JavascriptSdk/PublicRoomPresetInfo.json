@@ -34,19 +34,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Embed' became أدخل ('enter'), and the chain of verbs shares one object although 'comment' needs a preposition.",
+          "suggestion": "قم بتضمين غرفة عامة للسماح للمستخدمين بعرض جميع المستندات المخزنة فيها أو تعديلها أو التعليق عليها أو مراجعتها دون تسجيل",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "A public room is \"ümumi otaq\", not \"ictimai otaq\", and \"embed\" is \"yerləşdirmək\"; \"all\" is also lost. / \"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+          "suggestion": "İstifadəçilərə qeydiyyatdan keçmədən orada saxlanılan bütün sənədlərə baxmaq, onları redaktə etmək, şərh etmək və ya nəzərdən keçirmək imkanı verən ümumi otaq yerləşdirin",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Оценяват' means rate or evaluate; reviewing a document is 'рецензират', as in the role 'рецензент'.",
+          "suggestion": "Вградете публична стая, за да позволите на потребителите да преглеждат, редактират, коментират или рецензират всички документи, съхранявани там, без регистрация",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -76,7 +103,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says to embed something into a public room instead of embedding the room, and 'review' is lost.",
+          "suggestion": "Upota julkinen huone, jotta käyttäjät voivat katsella, muokata, kommentoida tai tarkistaa sinne tallennettuja asiakirjoja rekisteröitymättä",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +124,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' is 'ներկառուցել' on this page; 'տեղադրել' means install.",
+          "suggestion": "Ներկառուցեք հանրային սենյակ, որպեսզի օգտատերերը կարողանան դիտել, խմբագրել, մեկնաբանել կամ վերանայել այնտեղ պահված բոլոր փաստաթղթերն առանց գրանցման",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +145,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is 「パブリックルーム」, not 「公開ルーム」",
+          "suggestion": "パブリックルームを埋め込み、ユーザーが登録せずに、そこに保存されているすべてのドキュメントの閲覧、編集、コメント、レビューを行うことを許可する",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and commenting is '댓글' in the interface.",
+          "suggestion": "사용자가 등록하지 않고도 모든 문서를 확인하고 편집하고 댓글을 달거나 검토할 수 있도록 공개 방을 임베드하세요",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,13 +181,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'telpa', not 'istaba'.",
+          "suggestion": "Ieguliet publisku telpu, lai lietotāji bez reģistrācijas varētu skatīt, rediģēt, komentēt vai pārskatīt visus tajā saglabātos dokumentus",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The list of verbs is broken: 'kunnen bekijken, bewerken, opmerkingen te plaatsen of te beoordelen'.",
+          "suggestion": "Sluit een openbare kamer in zodat gebruikers alle daar opgeslagen documenten zonder registratie kunnen bekijken, bewerken, beoordelen of van opmerkingen voorzien",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,19 +217,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Brazilian 'usuários', 'revisem' and 'registro' in a European Portuguese locale. / The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"registo\" instead of \"registro\"; this string uses the other word.",
+          "suggestion": "Incorpore uma sala pública para permitir que os utilizadores visualizem, editem, comentem ou revejam todos os documentos aí armazenados sem registo",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling preset descriptions use the imperative 'Incorpore', this one the infinitive.",
+          "suggestion": "Incorpore uma sala pública para permitir que os usuários visualizem, editem, comentem ou revisem todos os documentos armazenados nela sem registro",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'sală publică'.",
+          "suggestion": "Încorporați o sală publică pentru a permite utilizatorilor să vizualizeze, să editeze, să comenteze sau să revizuiască toate documentele stocate acolo fără înregistrare",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,13 +268,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'All the documents stored there' became 'all the documents written below', and the grammar is broken.",
+          "suggestion": "එහි ගබඩා කර ඇති සියලුම ලේඛන ලියාපදිංචියකින් තොරව බැලීමට, සංස්කරණය කිරීමට, අදහස් දැක්වීමට හෝ සමාලෝචනය කිරීමට පරිශීලකයින්ට ඉඩ දීමට පොදු කාමරයක් කාවද්දන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Review' is lost because 'prezerať' (view) is used twice, and the infinitive differs from the imperative of the sibling descriptions.",
+          "suggestion": "Vložte verejnú miestnosť, aby používatelia mohli prezerať, upravovať, komentovať alebo recenzovať všetky dokumenty, ktoré sú v nej uložené, bez registrácie",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,19 +304,46 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Прегледају' is used for both 'view' and 'review', so the list repeats itself.",
+          "suggestion": "Уградите јавну собу како би корисници могли да прегледају, уређују, коментаришу или рецензирају све документе који су тамо сачувани, без регистрације.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'pregledaju' is used for both view and review, so the review right is lost.",
+          "suggestion": "Ugradite javnu sobu kako bi korisnici mogli da pregledaju, uređuju, komentarišu ili recenziraju sve dokumente koji su tamo sačuvani, bez registracije",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'ekleyin' means add a room; here an existing room is embedded, 'yerleştirin' in the sibling descriptions. / 'ekleyin' means add a room; here an existing room is embedded, 'yerleştirin' in the sibling descriptions.",
+          "suggestion": "Kullanıcıların kaydolmadan, içinde saklanan tüm belgeleri görüntülemesine, düzenlemesine, bunlara yorum yapmasına veya bunları incelemesine izin vermek için herkese açık bir oda yerleştirin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -202,7 +355,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Reviewing documents is 'đánh giá' as in Common:Review; 'xem lại' means to view again.",
+          "suggestion": "Nhúng một phòng công cộng để cho phép người dùng xem, chỉnh sửa, nhận xét hoặc đánh giá tất cả các tài liệu được lưu trữ ở đó mà không cần đăng ký",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

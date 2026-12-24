@@ -30,6 +30,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The fixed particle '를' is wrong after service names ending in a consonant.",
+          "suggestion": "이전 구독 정보가 삭제됩니다. {{service}}을(를) 다시 사용하려면 새 구독을 설정해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A fixed case ending is glued to the service name and will not agree with every name.",
+          "suggestion": "Əvvəlki abunəlik təfərrüatlarınız silinəcək. {{service}} xidmətindən yenidən istifadə etmək üçün yeni abunəlik konfiqurasiya etməlisiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Will need to configure' joins an imperative with the auxiliary verb; the infinitive form is required.",
+          "suggestion": "ඔබේ පෙර දායකත්ව විස්තර ඉවත් කරනු ලැබේ. {{service}} නැවත භාවිතා කිරීමට, ඔබට නව දායකත්වයක් සැකසීමට සිදුවනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -28,19 +28,46 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "minor",
+          "description": "Still asks the user to provide the assigned number to the owner, which the English no longer says, and does not mention that it is a PDF form.",
+          "suggestion": "تم تخصيص رقم فريد لنموذج PDF الذي أرسلته. للتحقق من الحالة، يرجى التواصل مع مالك النموذج.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The source says that the submitted form has been given a number, the text describes a general rule for the future.",
+          "suggestion": "Göndərdiyiniz PDF formasına unikal forma nömrəsi verildi. Statusu yoxlamaq üçün forma sahibi ilə əlaqə saxlayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma after the subordinate clause is missing, and a number is 'присвоен' rather than 'назначен'.",
+          "suggestion": "Изпратихте попълнения PDF формуляр и му беше присвоен уникален номер. За да проверите статуса, моля, свържете се със собственика на формуляра.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,13 +97,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Omistajaanja' is a broken word.",
+          "suggestion": "Lähetit täytetyn PDF-lomakkeen, jolle annettiin oma numero. Ota yhteyttä lomakkeen omistajaan tarkistaaksesi tilan.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The word order 'Au formulaire PDF soumis un numéro unique a été attribué' is not natural French.",
+          "suggestion": "Un numéro unique a été attribué au formulaire PDF que vous avez soumis. Pour vérifier son état, contactez le propriétaire du formulaire.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,19 +139,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 「所有者」 in the interface, not 「オーナー」",
+          "suggestion": "ご提出いただいたPDFフォームには固有のフォーム番号が割り当てられています。状況を確認するには、フォームの所有者までご連絡ください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The sentence is garbled and says that the form owner provides the assigned number.",
+          "suggestion": "제출하신 PDF 양식에 고유 양식 번호가 할당되었습니다. 상태를 확인하려면 양식 소유자에게 문의하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Please\" has lost its first and last letters (ະລຸນ).",
+          "suggestion": "ແບບຟອມ PDF ທີ່ທ່ານສົ່ງມາໄດ້ຖືກກຳນົດເລກທີແບບຟອມທີ່ເປັນເອກະລັກແລ້ວ. ເພື່ອກວດສອບສະຖານະ, ກະລຸນາຕິດຕໍ່ເຈົ້າຂອງແບບຟອມ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,7 +190,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'PDF formulier' needs a hyphen and the relative clause 'ingediend waaraan' is clumsy and detached from its noun.",
+          "suggestion": "Aan uw ingediende PDF-formulier is een uniek formuliernummer toegekend. Neem contact op met de eigenaar van het formulier om de status te controleren.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,7 +211,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"contacto\" instead of \"contato\", \"estado\" instead of \"status\"; this string uses the other word.",
+          "suggestion": "Enviou o formulário PDF preenchido ao qual foi atribuído um número exclusivo. Para verificar o estado, entre em contacto com o proprietário do formulário.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Statutului' means legal status or charter, the form has a 'stare'; a cedilla letter is also used.",
+          "suggestion": "Formularului PDF pe care l-ați trimis i s-a atribuit un număr unic. Pentru a verifica starea acestuia, contactați proprietarul formularului.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,13 +271,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is 'образац', not 'формулар'.",
+          "suggestion": "Предатом PDF обрасцу додељен је јединствени број. Да бисте проверили статус, контактирајте власника обрасца.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not formular.",
+          "suggestion": "Podneli ste popunjeni PDF obrazac kome je dodeljen jedinstven broj. Da biste proverili status, kontaktirajte vlasnika obrasca.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,13 +313,46 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the user, not the form, was assigned a number, and ends with a broken phrase about providing that number.",
+          "suggestion": "Biểu mẫu PDF bạn đã gửi được gán một mã số riêng. Để kiểm tra trạng thái, vui lòng liên hệ với chủ sở hữu biểu mẫu.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'检查状态' means to inspect the status; one looks it up, '查看状态', and 'form number' is '表单编号'.",
+          "suggestion": "您提交的 PDF 表单已分配了一个唯一的表单编号。若要查看状态，请联系表单所有者。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The form owner is \"Pronari i formularit\" in the same window, not \"zotëruesi\".",
+          "suggestion": "Formularit tuaj PDF të dorëzuar iu caktua një numër unik. Për të kontrolluar statusin, ju lutemi kontaktoni pronarin e formularit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

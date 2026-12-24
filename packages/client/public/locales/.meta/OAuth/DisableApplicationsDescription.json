@@ -22,31 +22,76 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'all active consents and authorization' should be plural, as in ResetDescription.",
+          "suggestion": "If you disable these applications, all active consents and authorizations will be revoked. If necessary, you can enable the disabled applications later.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Authorizations are translated as authentication and consents as permissions, and the last sentence speaks of one application instead of several.",
+          "suggestion": "إذا قمت بتعطيل هذه التطبيقات، فسيتم إلغاء جميع الموافقات والتفويضات النشطة. إذا لزم الأمر، يمكنك إعادة تفعيل التطبيقات المعطلة لاحقًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The dialog is about several applications, but the last sentence speaks of one.",
+          "suggestion": "Bu tətbiqləri deaktiv etsəniz, bütün aktiv icazə və səlahiyyətlər ləğv ediləcək. Lazım gələrsə, deaktiv edilmiş tətbiqləri sonradan aktivləşdirə bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The text is about several applications, but the last sentence speaks of one disabled application.",
+          "suggestion": "Ако деактивирате тези приложения, всички активни съгласия и оторизации ще бъдат отменени. Ако е необходимо, можете да активирате деактивираните приложения по-късно.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The text is about several applications, but the last sentence speaks of one ('zakázanou aplikaci').",
+          "suggestion": "Pokud tyto aplikace zakážete, budou všechny aktivní souhlasy a oprávnění zrušeny. V případě potřeby můžete zakázané aplikace povolit později.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +103,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last sentence speaks of one disabled application although several are disabled.",
+          "suggestion": "Εάν απενεργοποιήσετε αυτές τις εφαρμογές, όλες οι ενεργές συναινέσεις και εξουσιοδοτήσεις θα ανακληθούν. Εάν είναι απαραίτητο, μπορείτε να ενεργοποιήσετε τις απενεργοποιημένες εφαρμογές αργότερα.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,25 +124,61 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The second sentence speaks of one application although several are disabled.",
+          "suggestion": "Jos poistat nämä sovellukset käytöstä, kaikki aktiiviset suostumukset ja valtuutukset peruutetaan. Voit ottaa käytöstä poistetut sovellukset myöhemmin uudelleen käyttöön, jos se on tarpeen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The last sentence speaks of one application while several are being disabled.",
+          "suggestion": "Si vous désactivez ces applications, tous les consentements et autorisations actifs seront révoqués. Si nécessaire, vous pourrez réactiver les applications désactivées ultérieurement.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The last sentence speaks of one disabled application although several are disabled.",
+          "suggestion": "Եթե անջատեք այս հավելվածները, բոլոր ակտիվ համաձայնությունները և թույլտվությունները կչեղարկվեն: Անհրաժեշտության դեպքում կարող եք ավելի ուշ միացնել անջատված հավելվածները:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence speaks of one application although several are being disabled.",
+          "suggestion": "Se si disattivano queste applicazioni, tutti i consensi e le autorizzazioni attivi saranno revocati. Se necessario, è possibile abilitare le applicazioni disattivate in un secondo momento.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,85 +202,211 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Pieteikumi' are requests, and the second sentence speaks of one application instead of several.",
+          "suggestion": "Ja atspējosiet šīs lietojumprogrammas, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja nepieciešams, atspējotās lietojumprogrammas varat iespējot vēlāk.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Several applications are disabled, but the last sentence speaks of one.",
+          "suggestion": "Als u deze toepassingen uitschakelt, worden alle actieve toestemmingen en autorisaties ingetrokken. Indien nodig kunt u de uitgeschakelde toepassingen later weer inschakelen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dialog is about several applications, but the last sentence speaks of one.",
+          "suggestion": "Jeśli wyłączysz te aplikacje, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. W razie potrzeby możesz później ponownie włączyć wyłączone aplikacje.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Se desativar estas aplicações, todos os consentimentos ativos e autorizações serão revogados. Se necessário, pode ativar as aplicações desativadas mais tarde.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dialog is about several applications but the last sentence speaks of one ('o aplicativo desabilitado'); 'disable/enable' are also 'desativar/ativar' in the interface. / The last sentence speaks of one application instead of several, and the success messages say 'ativado' and 'desativado'.",
+          "suggestion": "Se você desativar esses aplicativos, todos os consentimentos e autorizações ativos serão revogados. Se necessário, você pode ativar os aplicativos desativados mais tarde.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The second sentence speaks of one application although several are disabled.",
+          "suggestion": "Dacă dezactivați aceste aplicații, toate consimțămintele și autorizațiile active vor fi revocate. Puteți activa aplicațiile dezactivate mai târziu, dacă este cazul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The text is about several applications, but the last sentence speaks of one.",
+          "suggestion": "Если вы отключите эти приложения, все активные согласия и авторизации будут отозваны. При необходимости вы сможете включить отключенные приложения позже.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'Consents' is an invalid word form, 'later' is misspelled and modifies the wrong verb.",
+          "suggestion": "ඔබ මෙම යෙදුම් අක්‍රිය කළහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. අවශ්‍ය නම්, අක්‍රිය කළ යෙදුම් ඔබට පසුව නැවත සක්‍රිය කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The last sentence speaks of one application, while several are disabled.",
+          "suggestion": "Ak tieto aplikácie deaktivujete, všetky aktívne súhlasy a autorizácie budú zrušené. V prípade potreby môžete deaktivované aplikácie neskôr znovu aktivovať.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence speaks of one application although several are being disabled.",
+          "suggestion": "Če onemogočite te aplikacije, bodo vsa aktivna soglasja in pooblastila preklicana. Po potrebi lahko onemogočene aplikacije pozneje znova omogočite.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The plural of 'пристанак' is 'пристанци', not 'пристанаци', and 'ауторизација' must be plural too.",
+          "suggestion": "Ако онемогућите ове апликације, сви активни пристанци и ауторизације биће опозвани. По потреби можете касније омогућити онемогућене апликације.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'pristanaci' is not a word; the plural of 'pristanak' is 'pristanci'.",
+          "suggestion": "Ako onemogućite ove aplikacije, svi aktivni pristanci i autorizacije biće opozvani. Po potrebi možete kasnije omogućiti onemogućene aplikacije.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence speaks of one disabled application while several are being disabled.",
+          "suggestion": "Bu uygulamaları devre dışı bırakırsanız, tüm etkin izinler ve yetkilendirmeler iptal edilir. Gerekirse, devre dışı bırakılan uygulamaları daha sonra etkinleştirebilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Several applications are disabled, but the last sentence speaks of one.",
+          "suggestion": "Якщо ви деактивуєте ці застосунки, усі активні згоди та авторизації буде скасовано. Якщо потрібно, ви зможете активувати деактивовані застосунки пізніше.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -203,6 +419,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The second sentence speaks of one application although several are disabled.",
+          "suggestion": "Nëse i çaktivizoni këto aplikacione, të gjitha pëlqimet dhe autorizimet aktive do të revokohen. Nëse është e nevojshme, mund t'i aktivizoni aplikacionet e çaktivizuara më vonë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

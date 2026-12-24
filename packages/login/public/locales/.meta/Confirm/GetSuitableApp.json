@@ -26,7 +26,92 @@
       "approved_at": null
     },
     "ru": {
-      "approved_at": "2026-05-15T15:04:54.629887Z"
+      "approved_at": "2026-05-15T15:04:54.629887Z",
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Suitable' is 'подходящее', not 'соответствующее', and getting an app is 'скачать': 'загрузить' means upload in the interface.",
+          "suggestion": "Скачайте подходящее приложение",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ]
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+          "suggestion": "Отримайте відповідний застосунок",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"aplicação\" instead of \"aplicativo\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Obtenha uma aplicação adequada",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'앱을 구하세요' is a calque of 'get an app' that nobody writes, with a period in a label.",
+          "suggestion": "적합한 앱 설치",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative, while the interface addresses the user in the singular.",
+          "suggestion": "احصل على تطبيق مناسب",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"received a suitable app\" with \"app\" left in English, while the step tells the user to get one.",
+          "suggestion": "ດາວໂຫຼດແອັບທີ່ເໝາະສົມ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

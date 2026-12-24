@@ -22,7 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Users' is countable, so 'number' is needed instead of 'amount'.",
+          "suggestion": "Today, you're only paying for the selected number of users for the remaining days until your billing date. Moving forward, the full amount will be charged once per billing cycle on your regular billing date.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The phrase about the remaining days is garbled ('during the days remaining to your billing date' as the time of paying); the payment is for those days.",
+          "suggestion": "Այսօր դուք վճարում եք միայն ընտրված քանակի օգտատերերի համար՝ մինչև ձեր հաշվարկային ամսաթիվը մնացած օրերի դիմաց: Այնուհետև ամբողջ գումարը կգանձվի մեկ անգամ յուրաքանչյուր հաշվարկային ցիկլում՝ ձեր սովորական հաշվարկային ամսաթվին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

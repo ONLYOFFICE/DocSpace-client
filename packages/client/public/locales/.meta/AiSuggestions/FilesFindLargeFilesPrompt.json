@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The section name in 'в разделе Файлы' needs quotation marks in Russian.",
+          "suggestion": "Найдите самые большие файлы в разделе «Файлы», упорядочьте их по размеру и покажите их расположение. Если эта информация не указана, спросите меня о рамках поиска по папкам и, при необходимости, о минимальном размере файла.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'întrebați-mă domeniul de foldere și o dimensiune' is a calque: one cannot 'întreba' a size, and 'domeniul de foldere' is not Romanian.",
+          "suggestion": "Găsiți cele mai mari fișiere din secțiunea Fișiere, ordonați-le după dimensiune și arătați unde se află. Dacă aceste informații nu sunt furnizate, întrebați-mă în ce foldere să căutați și, opțional, care este dimensiunea minimă a fișierelor.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'folder' is not the settled 'թղթապանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Գտեք ամենամեծ ֆայլերը Ֆայլեր բաժնում, դասավորեք ըստ չափի և ցույց տվեք դրանց գտնվելու վայրը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ թղթապանակների շրջանակի և ֆայլի ոչ պարտադիր նվազագույն չափի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε τα μεγαλύτερα αρχεία στην ενότητα «Αρχεία», ταξινομήστε τα κατά μέγεθος και δείξτε τις θέσεις τους. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το εύρος των φακέλων και ένα προαιρετικό ελάχιστο μέγεθος αρχείου.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni skedarët më të madhë në seksionin Skedarë, renditini sipas madhësisë dhe tregoni vendndodhjen e tyre. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e dosjeve dhe një madhësi minimale opsionale të skedarit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

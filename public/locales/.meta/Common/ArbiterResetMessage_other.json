@@ -24,6 +24,231 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural 'sus' cannot also govern the singular 'árbitro', which needs its own determiner.",
+          "suggestion": "Esto eliminará sus {{count}} agentes expertos y el árbitro, y luego iniciará una nueva conversación de configuración. El asistente de configuración en sí se conservará. Esta acción no se puede deshacer.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The plural 'werden' is wrongly carried over to the singular 'ein neues Einrichtungsgespräch'.",
+          "suggestion": "Dadurch werden Ihre {{count}} Expertenagenten und der Arbiter gelöscht, und anschließend wird ein neues Einrichtungsgespräch gestartet. Der Einrichtungsassistent selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The warning that it cannot be undone is lost, and the wizard 'will close by itself' instead of being preserved.",
+          "suggestion": "Սա կջնջի ձեր {{count}} փորձագետ գործակալներին և արբիտրին, ապա կսկսի կարգաբերման նոր զրույց: Կարգաբերման կախարդն ինքը կպահպանվի: Այս գործողությունը հնարավոր չէ հետարկել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The form is used for every count above one, so 2 to 4 give the wrong 'ваших 3 стручних агената'.",
+          "suggestion": "Ово ће обрисати ваше стручне агенте ({{count}}) и арбитра, а затим покренути нови разговор за подешавање. Сам чаробњак за подешавање биће сачуван. Ово се не може поништити.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The accusative singular of arbitar is arbitra, and \"stručnih agenata\" is wrong after 2-4.",
+          "suggestion": "Ovo će obrisati vaše stručne agente ({{count}}) i arbitra, a zatim pokrenuti novi razgovor za podešavanje. Sam čarobnjak za podešavanje biće sačuvan. Ovo se ne može poništiti.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The nominative plural is wrong for 5 and more experts ('vaši 5 agenti-experti').",
+          "suggestion": "Tím se odstraní vaši agenti-experti (počet: {{count}}) a arbitr a poté se spustí nový rozhovor pro nastavení. Samotný průvodce nastavením bude zachován. Tuto akci nelze vrátit zpět.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Os seus agentes especialistas e árbitro\" lacks the singular article before \"árbitro\", and a comma wrongly separates the two verbs.",
+          "suggestion": "Isto eliminará os seus {{count}} agentes especialistas e o árbitro e iniciará uma nova conversa de configuração. O assistente de configuração em si será preservado. Esta ação não pode ser desfeita.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Capital letter inside the word 'expertAgenten'.",
+          "suggestion": "Dit verwijdert uw {{count}} expertagenten en arbiter en start vervolgens een nieuw installatiegesprek. De installatiewizard zelf blijft behouden. Dit kan niet ongedaan worden gemaakt.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'وكلاء الخبراء' means the agents of the experts, and 'your' is lost. / 'وكلاء الخبراء' means the agents of the experts, and 'your' is lost.",
+          "suggestion": "سيؤدي هذا إلى حذف وكلائك الخبراء البالغ عددهم {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "After a numeral the count form 'агента' is needed, as in the other strings about agents.",
+          "suggestion": "Това ще изтрие вашите {{count}} експертни агента и арбитъра, след което ще стартира нов разговор за настройка. Самият съветник за настройка ще бъде запазен. Това не може да бъде отменено.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'vaši {{count}} agenti-experti' is wrong for 5 and more, and the Slovak nominative is 'arbiter', not the Czech 'arbitr'.",
+          "suggestion": "Tým sa odstránia vaši agenti-experti ({{count}}) a arbiter a potom sa spustí nový rozhovor o nastavení. Samotný sprievodca nastavením bude zachovaný. Túto akciu nemožno vrátiť späť.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'To dejanje ni mogoče' needs the genitive 'tega dejanja', and 'vaše 5 strokovne agente' does not agree for 5 or more.",
+          "suggestion": "S tem boste izbrisali svoje strokovne agente ({{count}}) in arbitra, nato pa se bo začel nov pogovor o nastavitvi. Sam čarovnik za nastavitev bo ohranjen. Tega dejanja ni mogoče razveljaviti.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A number above one needs the partitive 'asiantuntija-agenttiasi'.",
+          "suggestion": "Tämä poistaa {{count}} asiantuntija-agenttiasi ja välimiehen ja käynnistää sitten uuden asennuskeskustelun. Itse ohjattu asennus säilytetään. Tätä toimintoa ei voi kumota.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The number is placed after the noun, so it reads as \"expert agents No. 3\".",
+          "suggestion": "Kjo do të fshijë {{count}} agjentë ekspertë dhe arbitrin tuaj, pastaj do të fillojë një bisedë të re konfigurimi. Magjistari i konfigurimit vetë do të ruhet. Kjo nuk mund të zhbëhet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Arbiter is translated as 'officer'.",
+          "suggestion": "මෙය ඔබේ විශේෂඥ නියෝජිතයන් {{count}} ක් සහ බේරුම්කරු මකා, නව සැකසුම් සංවාදයක් ආරම්භ කරයි. සැකසුම් මාර්ගෝපදේශකය ආරක්ෂා කෙරේ. මෙය අහෝසි කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

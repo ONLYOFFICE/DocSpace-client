@@ -70,13 +70,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is the plural 'MCP-palvelimet', but the verb is singular.",
+          "suggestion": "{{mcpServers}} eivät ole vielä yhdistettyinä",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The heading reads 'Serveurs MCP ne sont pas connectés', a sentence whose subject has no article, instead of saying that none are connected yet.",
+          "suggestion": "Pas encore de {{mcpServers}} connectés",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {

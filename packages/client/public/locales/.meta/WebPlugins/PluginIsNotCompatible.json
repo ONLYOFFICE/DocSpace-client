@@ -34,13 +34,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugin is called الإضافة, the word for a paid Add-on; the plugin term is المكون الإضافي.",
+          "suggestion": "إصدار SDK الخاص بالمكون الإضافي لا يتوافق مع إصدار {{organizationName}} {{productName}}. يرجى التحديث إلى إصدار متوافق.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"üstə düşmür\" is a broken form of \"üst-üstə düşmür\", and plugin is spelled \"plagin\". / \"plugin\" is spelled \"plagin\" elsewhere.",
+          "suggestion": "Plagin SDK versiyası {{organizationName}} {{productName}} versiyasına uyğun gəlmir. Xahiş edirik, uyğun versiyaya yeniləyin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +82,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugin is πρόσθετο on this page.",
+          "suggestion": "Η έκδοση του SDK του πρόσθετου δεν ταιριάζει με την έκδοση του {{organizationName}} {{productName}}. Ενημερώστε σε μια συμβατή έκδοση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,13 +103,31 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugin is called 'lisäosa' (add-on) instead of 'liitännäinen'.",
+          "suggestion": "Liitännäisen SDK-versio ei täsmää {{organizationName}} {{productName}} -version kanssa. Päivitä yhteensopivaan versioon.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Plugin is left in English instead of the glossary term module complémentaire.",
+          "suggestion": "La version du SDK du module complémentaire ne correspond pas à la version de {{organizationName}} {{productName}}. Veuillez mettre à jour vers une version compatible.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +145,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product name Plugin SDK stays in English in the descriptions on the same page.",
+          "suggestion": "Plugin SDKのバージョンが{{organizationName}} {{productName}}のバージョンと一致しません。互換性のあるバージョンに更新してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,7 +178,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Informal 'alsjeblieft' in an interface that uses 'u', and the compound is split.",
+          "suggestion": "De versie van de Plugin SDK komt niet overeen met de versie van {{organizationName}} {{productName}}. Werk bij naar een compatibele versie.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -154,7 +217,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Версия плагина SDK' is the version of a plugin called SDK; the version of the Plugin SDK is meant, and 'обновите' has no object.",
+          "suggestion": "Версия Plugin SDK не соответствует версии {{organizationName}} {{productName}}. Пожалуйста, обновите плагин до совместимой версии.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -184,13 +256,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugin SDK is transliterated as 'плагин SDK', and the address is informal.",
+          "suggestion": "Верзија Plugin SDK-а се не поклапа са верзијом {{organizationName}} {{productName}}. Молимо ажурирајте на компатибилну верзију.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'ažuriraj' right after the polite 'Molimo'.",
+          "suggestion": "Verzija Plugin SDK-a se ne poklapa sa verzijom {{organizationName}} {{productName}}. Molimo ažurirajte na kompatibilnu verziju.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +292,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The genitive is \"плагіна\" in the other plugin strings, not \"плагіну\".",
+          "suggestion": "Версія SDK плагіна не збігається з версією {{organizationName}} {{productName}}. Будь ласка, оновіть до сумісної версії.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

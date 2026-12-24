@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The last sentence lacks its final period while the first one has it.",
+          "suggestion": "Each project is imported as a room, which will contain all the documents and users of this project. The project manager will become the owner of the room.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Входира' means registers incoming documents; importing is 'импортира'.",
+          "suggestion": "Всеки проект се импортира като стая, която ще съдържа всички документи и потребители на този проект. Ръководителят на проекта ще стане собственик на стаята",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -58,13 +76,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is κάτοχος elsewhere.",
+          "suggestion": "Κάθε έργο εισάγεται ως δωμάτιο, το οποίο θα περιέχει όλα τα έγγραφα και τους χρήστες αυτού του έργου. Ο διαχειριστής του έργου θα γίνει ο κάτοχος του δωματίου",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Manager is 'gerente' here (a company executive) while the interface uses 'gestor'.",
+          "suggestion": "Cada proyecto se importa como una sala, que contendrá todos los documentos y usuarios de este proyecto. El gestor del proyecto se convertirá en el propietario de la sala.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,13 +112,31 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'en tant qu'une salle' is ungrammatical: no article follows 'en tant que'.",
+          "suggestion": "Chaque projet est importé en tant que salle contenant tous les documents et les utilisateurs du projet. Le chef de projet devient le propriétaire de la salle.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'project' is 'նախագիծ' in the first sentence but 'ծրագիր' in the second, and 'user' must be 'օգտատեր'. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Յուրաքանչյուր նախագիծ ներմուծվում է որպես սենյակ, որը կպարունակի այս նախագծի բոլոր փաստաթղթերը և օգտատերերին: Նախագծի ղեկավարը կդառնա սենյակի սեփականատերը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +154,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'가져오기됩니다' is not a Korean verb form.",
+          "suggestion": "각 프로젝트를 이 프로젝트의 모든 문서와 사용자를 포함하는 방으로 가져옵니다. 프로젝트 관리자가 방의 소유자가 됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"gestor\" instead of \"gerente\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Cada projeto é importado como uma sala, que conterá todos os documentos e utilizadores deste projeto. O gestor do projeto tornar-se-á o proprietário da sala",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {

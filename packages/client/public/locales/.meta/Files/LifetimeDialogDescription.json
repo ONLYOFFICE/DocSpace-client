@@ -28,25 +28,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'عد تنازلي العمر' is a broken construct; it must be 'the countdown of the lifetime'.",
+          "suggestion": "يبدأ العد التنازلي لمدة العمر من تاريخ إنشاء الملف. بعض الملفات في هذه الغرفة تتجاوز مدة العمر المقترحة وسيتم حذفها بمجرد تمكين الإعداد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"tövsiyə olunan\" says \"recommended\" instead of \"proposed\", and \"müddəti vaxtı\" is a broken phrase for the countdown.",
+          "suggestion": "İstifadə müddəti faylın yaradılma tarixindən hesablanır. Bu otaqdakı bəzi fayllar təklif olunan istifadə müddətini aşır və parametri aktivləşdirdikdən sonra silinəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Обратното броене на целия живот' means 'countdown of the whole life'; file lifetime is 'продължителност на живота' elsewhere.",
+          "suggestion": "Обратното броене на продължителността на живота започва от датата на създаване на файла. Някои файлове в тази стая надвишават предложената продължителност на живота и ще бъдат изтрити, след като активирате настройката.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'překročí' is future; some files exceed the lifetime already now.",
+          "suggestion": "Odpočet životnosti začíná datem vytvoření souboru. Některé soubory v této místnosti překračují navrhovanou dobu životnosti a budou odstraněny, jakmile toto nastavení povolíte.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -82,13 +118,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Lifetime' of a file is translated as 'perpetual license'.",
+          "suggestion": "Գործողության ժամկետի հետհաշվարկը սկսվում է ֆայլի ստեղծման ամսաթվից։ Այս սենյակի որոշ ֆայլեր գերազանցում են առաջարկվող ժամկետը և կջնջվեն, երբ միացնեք կարգավորումը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The first word lost its letter: 'l conto' instead of 'Il conto'.",
+          "suggestion": "Il conto alla rovescia della durata inizia alla data di creazione del file. Alcuni file in questa stanza superano la durata proposta e verranno eliminati una volta abilitata l'impostazione.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +154,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "수명 카운트다운은 파일을 만든 날짜부터 시작됩니다. 이 방의 일부 파일은 제안된 수명을 초과하므로, 설정을 활성화하면 삭제됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,19 +181,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is 'kamer', not 'ruimte' (space).",
+          "suggestion": "Het aftellen van de levensduur begint vanaf de aanmaakdatum van het bestand. Sommige bestanden in deze kamer overschrijden de voorgestelde levensduur en zullen worden verwijderd zodra u de instelling inschakelt.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the files have exceeded their own lifetime, while they exceed the proposed one that is not enabled yet.",
+          "suggestion": "Odliczanie okresu ważności rozpoczyna się w dniu utworzenia pliku. Niektóre pliki w tym pokoju przekraczają proponowany okres ważności i zostaną usunięte po włączeniu ustawienia.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"eliminar\" instead of \"excluir\", \"definições\" instead of \"configurações\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "A contagem do tempo de vida começa na data de criação do ficheiro. Alguns ficheiros nesta sala excedem o tempo de vida proposto e serão eliminados assim que ativar a definição.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +232,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Opposite meaning: it says that files whose lifetime is shorter than the proposed one will be deleted; 'a unor fișierelor' is also ungrammatical.",
+          "suggestion": "Durata de viață se calculează de la data creării fișierului. Unele fișiere din această sală depășesc durata de viață propusă și vor fi șterse după activarea acestei setări.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +253,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The first sentence is broken ('from the day of the file's became created the life starts decreasing') and lifetime should be ආයු කාලය.",
+          "suggestion": "ආයු කාලය ගණන් කිරීම ගොනුව සෑදූ දිනයේ සිට ආරම්භ වේ. මෙම කාමරයේ ඇති සමහර ගොනු යෝජිත ආයු කාලය ඉක්මවා ඇති අතර, ඔබ සැකසුම සක්‍රිය කළ පසු ඒවා මකා දැමෙනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,19 +274,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says the user must enable something in the settings, while the files are deleted once this very setting is enabled.",
+          "suggestion": "Odštevanje življenjske dobe se začne z datumom ustvarjanja datoteke. Nekatere datoteke v tej sobi presegajo predlagano življenjsko dobo in bodo izbrisane, ko omogočite to nastavitev.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека' and setting is 'подешавање'.",
+          "suggestion": "Век трајања почиње од датума креирања датотеке. Неке датотеке у овој соби премашују предложени век трајања и биће обрисане када омогућите ово подешавање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Vek trajanja počinje od datuma kreiranja datoteke. Neke datoteke u ovoj sobi premašuju predloženi vek trajanja i biće obrisane kada omogućite ovo podešavanje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,19 +325,46 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The genitive of 'параметр' is 'параметра', and 'enable' is 'увімкнення', not 'вмикання'.",
+          "suggestion": "Зворотний відлік періоду існування починається в день створення файлу. Період існування деяких файлів у цій кімнаті перевищує запропонований, і їх буде видалено після увімкнення цього параметра.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Đếm ngược thời gian tồn tại bắt đầu vào ngày tạo tệp. Một số tệp trong phòng này vượt quá thời gian tồn tại đề xuất và sẽ bị xóa sau khi bạn bật cài đặt.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "The warning that some files already exceed the lifetime is lost, and '建议有效期' reads as a recommended lifetime rather than the one being set.",
+          "suggestion": "文件有效期的倒计时从文件创建日期开始。此房间中的部分文件已超过拟设的有效期，启用此设置后将被删除。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

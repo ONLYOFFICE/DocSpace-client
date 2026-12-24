@@ -28,25 +28,61 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Upload is rendered as 'تحميل', which reads as download; the term is رفع.",
+          "suggestion": "بدون اتخاذ إجراء، سيتم تقييد رفع الملفات والمجلدات وإنشائها وتحريرها حتى تحرر مساحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "A word-for-word calque: \"Hərəkət etmədən\" reads as \"without moving\", and \"ta ki\" with a reversed clause is broken syntax.",
+          "suggestion": "Tədbir görülməsə, yer boşaldana qədər fayl və qovluqların yüklənməsi, yaradılması və redaktəsi məhdudlaşdırılacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Без действие' is a word-for-word calque of 'Without action'.",
+          "suggestion": "Ако не предприемете действие, качването, създаването и редактирането на файлове и папки ще бъдат ограничени, докато не освободите място.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The predicate 'omezená' does not agree with the subjects, and 'Bez akce' is a calque.",
+          "suggestion": "Pokud nic nepodniknete, bude nahrávání, vytváření a upravování souborů a složek omezeno, dokud neuvolníte místo.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,13 +94,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Χωρίς δράση' is a literal calque of 'Without action'.",
+          "suggestion": "Εάν δεν προβείτε σε κάποια ενέργεια, η μεταφόρτωση, η δημιουργία και η επεξεργασία αρχείων και φακέλων θα περιοριστούν μέχρι να ελευθερώσετε χώρο.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Sin acción' is a calque and the singular 'estará restringida' does not agree with the three subjects.",
+          "suggestion": "Si no toma medidas, la carga, la creación y la edición de archivos y carpetas estarán restringidas hasta que libere espacio.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,7 +130,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The restriction on uploading reads as a restriction on downloading.",
+          "suggestion": "Sans action, le téléversement, la création et la modification de fichiers et de dossiers seront limités jusqu'à ce que vous libériez de l'espace.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,7 +157,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Folders are not mentioned, and 「アクションを起こさないと」 is a calque.",
+          "suggestion": "対処しない場合、空き容量を確保するまで、ファイルやフォルダのアップロード、作成、編集が制限されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +184,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Bez darbībām' is a calque and 'līdz brīds, kad' has the wrong case.",
+          "suggestion": "Ja nekas netiks darīts, failu un mapju augšupielāde, izveide un rediģēšana būs ierobežota, līdz atbrīvosiet vietu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +205,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A singular verb is used with several subjects, and the comma after 'działania' is wrong.",
+          "suggestion": "Bez podjęcia działania przesyłanie, tworzenie i edytowanie plików i folderów będą ograniczone do momentu zwolnienia miejsca.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Sem ação, o carregamento, a criação e a edição de ficheiros e pastas estarão restritos até que liberte espaço.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +241,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'editarea a fișierelor' is ungrammatical, the verb does not agree with the plural subject, and cedilla letters are used.",
+          "suggestion": "Dacă nu întreprindeți nicio acțiune, încărcarea, crearea și editarea fișierelor și folderelor vor fi restricționate până când eliberați spațiu de stocare.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,7 +268,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'nezvoľníte' is a broken word, and 'Bez akcie bude' is a calque with wrong number agreement.",
+          "suggestion": "Ak nepodniknete žiadne kroky, nahrávanie, vytváranie a upravovanie súborov a priečinkov budú obmedzené, kým neuvoľníte miesto.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,31 +289,76 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Folder is \"dosje\" everywhere else, not \"folder\".",
+          "suggestion": "Pa veprim, ngarkimi, krijimi dhe redaktimi i skedarëve dhe dosjeve do të kufizohet derisa të lironi hapësirë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека' and folder is 'фолдер'.",
+          "suggestion": "Ако ништа не предузмете, отпремање, креирање и уређивање датотека и фолдера биће ограничено док не ослободите простор.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The condition 'until you free up space' is lost, and fajl and fascikla are used instead of datoteka and folder. / File is datoteka, not fajl; folder is folder, not fascikla.",
+          "suggestion": "Bez preduzimanja akcije, otpremanje, kreiranje i uređivanje datoteka i foldera biće ograničeno dok ne oslobodite prostor.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Hareket edilmezse' means 'if nobody moves', and the condition tacked on at the end is ungrammatical in writing.",
+          "suggestion": "Herhangi bir işlem yapılmazsa, siz yer açana kadar dosya ve klasörleri yükleme, oluşturma ve düzenleme kısıtlanacaktır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Без дій завантаження, створення...\" is a calque that reads as \"without the actions of uploading\".",
+          "suggestion": "Якщо не вжити заходів, завантаження, створення та редагування файлів і папок буде обмежено, доки ви не звільните місце.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

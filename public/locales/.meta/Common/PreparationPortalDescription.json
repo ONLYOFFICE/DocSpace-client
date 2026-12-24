@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Restoring process\" is not idiomatic; RestoreBackupWarningText says \"restore process\".",
+          "suggestion": "Once the restore process is over, you'll be automatically redirected to the workspace.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A stray quotation mark ends the text, there is a space before the comma, and الخاص does not agree with the feminine مساحة.",
+          "suggestion": "بمجرد انتهاء عملية الاستعادة، ستتم إعادة توجيهك تلقائيًا إلى مساحة العمل الخاصة بك.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "A comma separates an introductory phrase from the verb, which is an error in Czech.",
+          "suggestion": "Po ukončení procesu obnovy budete automaticky přesměrováni do pracovního prostoru.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +91,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'Automatically' is lost, so the user is not told that no action is needed.",
+          "suggestion": "Una vez terminado el proceso de restauración, será redirigido automáticamente al espacio de trabajo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,7 +112,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Une fois le processus est terminé' is ungrammatical, and 'redirigé' takes 'vers'.",
+          "suggestion": "Une fois le processus de restauration terminé, vous serez automatiquement redirigé vers l'espace de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -130,7 +175,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Uma vez que ... tenha terminado\" is a calque: \"uma vez que\" means \"since\" in Portuguese.",
+          "suggestion": "Assim que o processo de restauração terminar, será automaticamente redirecionado para o espaço de trabalho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,13 +208,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Restore is named differently from the rest of the interface.",
+          "suggestion": "පුනර්ස්ථාපන ක්‍රියාවලිය අවසන් වූ පසු, ඔබව ස්වයංක්‍රීයව වැඩ අවකාශය වෙත හරවා යවනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "With the polite plural 'budete' the participle is 'presmerovaní', as in the other strings.",
+          "suggestion": "Po dokončení procesu obnovenia budete automaticky presmerovaní do pracovného priestoru.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {

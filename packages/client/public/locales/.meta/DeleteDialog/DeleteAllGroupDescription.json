@@ -30,6 +30,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A user group is '群组' in the interface, not '组'.",
+          "suggestion": "所选群组将被删除。群组中的用户不会从工作区中移除。您确定要继续吗？",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla 'ţ' is used in 'doriţi'.",
+          "suggestion": "Grupurile selectate vor fi șterse. Utilizatorii care fac parte din grupuri nu vor fi eliminați din spațiul de lucru. Sigur doriți să continuați?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Groups and delete are named differently from the single-group dialog.",
+          "suggestion": "තෝරාගත් කණ්ඩායම් මකා දමනු ලැබේ. කණ්ඩායම්වල සිටින පරිශීලකයින් වැඩ අවකාශයෙන් ඉවත් කරනු නොලැබේ. ඔබට ඉදිරියට යාමට අවශ්‍යද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

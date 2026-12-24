@@ -76,7 +76,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The new name just follows the verb without 'nimeksi', so 'renamed to' is not expressed.",
+          "suggestion": "Taitokokoelma <1>«{{oldRoomTitle}}»</1> nimetty uudelleen nimeksi <2>«{{roomTitle}}»</2>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {

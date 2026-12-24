@@ -28,7 +28,481 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name \"project\" for what the interface calls an agent, so the user cannot find the \"project settings\".",
+          "suggestion": "The model of this agent is no longer available. Choose another model in the agent settings to continue chatting.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Refers to a 'проект' and its settings, which the interface calls 'агент', so the user cannot find them.",
+          "suggestion": "Модель этого агента больше недоступна. Выберите другую модель в настройках агента, чтобы продолжить общение.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Calls the agent 'proyecto' and sends the user to project settings that do not exist under that name.",
+          "suggestion": "El modelo de este agente ya no está disponible. Elija otro modelo en la configuración del agente para seguir chateando.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The agent is called a project, so the user is sent to project settings that do not exist.",
+          "suggestion": "Le modèle de cet agent n'est plus disponible. Choisissez un autre modèle dans les paramètres de l'agent pour continuer à discuter.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old name 'Projekt' for an agent, so the user cannot find the 'Projekteinstellungen'.",
+          "suggestion": "Das Modell dieses Agenten ist nicht mehr verfügbar. Wählen Sie in den Agenteneinstellungen ein anderes Modell, um weiterzuchatten.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name 'progetto' for an agent, so the user cannot find the 'project settings'.",
+          "suggestion": "Il modello di questo agente non è più disponibile. Scegli un altro modello nelle impostazioni dell'agente per continuare a chattare.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The old name 'projeto' is used for an agent, so the user cannot find the 'configurações do projeto'.",
+          "suggestion": "O modelo deste agente não está mais disponível. Escolha outro modelo nas configurações do agente para continuar conversando.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The entity is called an agent ('智能体') in the interface, so the user cannot find '项目设置'.",
+          "suggestion": "此智能体的模型已不可用。请在智能体设置中选择其他模型以继续对话。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called 'agent' in the interface, so the user cannot find 'setările proiectului'.",
+          "suggestion": "Modelul acestui agent nu mai este disponibil. Alegeți alt model în setările agentului pentru a continua conversația.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called 「エージェント」 in the interface, so the user cannot find the \"project settings\"",
+          "suggestion": "このエージェントのモデルは利用できなくなりました。チャットを続けるには、エージェントの設定で別のモデルを選択してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Sends the user to 'project settings', which do not exist; the entity is called an agent in the interface.",
+          "suggestion": "Այս գործակալի մոդելն այլևս հասանելի չէ։ Զրույցը շարունակելու համար ընտրեք այլ մոդել գործակալի կարգավորումներում։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name 'пројекат', so the user looks for project settings that do not exist; the entity is an agent.",
+          "suggestion": "Модел овог агента више није доступан. Изаберите други модел у подешавањима агента да бисте наставили ћаскање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called \"агент\" everywhere; the user will not find any \"налаштування проєкту\".",
+          "suggestion": "Модель цього агента більше недоступна. Виберіть іншу модель у налаштуваннях агента, щоб продовжити спілкування.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Sends the user to \"project settings\", which do not exist; the object is called agent.",
+          "suggestion": "Model ovog agenta više nije dostupan. Izaberite drugi model u podešavanjima agenta da biste nastavili ćaskanje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Sends the user to 'project settings', which do not exist; the interface calls the entity an agent.",
+          "suggestion": "Model tego agenta nie jest już dostępny. Wybierz inny model w ustawieniach agenta, aby kontynuować czat.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Speaks of a project and its settings, while the interface calls it an agent, so the user cannot find these settings.",
+          "suggestion": "Model tohoto agenta již není dostupný. Chcete-li pokračovat v chatu, vyberte v nastavení agenta jiný model.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Sends the user to 'project settings', which do not exist; the entity is called an agent.",
+          "suggestion": "Bu ajanın modeli artık kullanılamıyor. Sohbete devam etmek için ajan ayarlarından başka bir model seçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old name \"projeto\", so the user cannot find the \"definições do projeto\"; the interface calls it an agent.",
+          "suggestion": "O modelo deste agente já não está disponível. Escolha outro modelo nas definições do agente para continuar a conversar.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called an agent in the interface, so the user cannot find 'projectinstellingen'.",
+          "suggestion": "Het model van deze agent is niet meer beschikbaar. Kies een ander model in de agentinstellingen om verder te chatten.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Sends the user to '프로젝트 설정', which does not exist; the interface calls the entity '에이전트'.",
+          "suggestion": "이 에이전트의 모델을 더 이상 사용할 수 없습니다. 채팅을 계속하려면 에이전트 설정에서 다른 모델을 선택하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old name 'project', so the user looks for project settings that do not exist; the interface says agent. / Uses the old name 'project', so the user looks for project settings that do not exist; the interface says agent.",
+          "suggestion": "لم يعد نموذج هذا الوكيل متاحًا. اختر نموذجًا آخر في إعدادات الوكيل لمتابعة الدردشة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Uses the old name 'dự án' (project), so the user looks for project settings that do not exist; the entity is 'tác nhân'.",
+          "suggestion": "Mô hình của tác nhân này không còn khả dụng. Hãy chọn mô hình khác trong cài đặt tác nhân để tiếp tục trò chuyện.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name 'проект' for an agent, so the user cannot find the 'project settings'.",
+          "suggestion": "Моделът на този агент вече не е наличен. Изберете друг модел в настройките на агента, за да продължите разговора.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The entity is called 'agent' everywhere, so the user cannot find the 'project settings'.",
+          "suggestion": "Model tohto agenta už nie je dostupný. Ak chcete pokračovať v chate, vyberte v nastaveniach agenta iný model.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name 'project'; the user cannot find 'project settings' because the interface calls it an agent.",
+          "suggestion": "Το μοντέλο αυτού του πράκτορα δεν είναι πλέον διαθέσιμο. Επιλέξτε άλλο μοντέλο στις ρυθμίσεις του πράκτορα για να συνεχίσετε τη συνομιλία.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Sends the user to 'project settings', which do not exist; the interface calls it an agent.",
+          "suggestion": "Model tega agenta ni več na voljo. Za nadaljevanje klepeta v nastavitvah agenta izberite drug model.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name 'projekti' for an agent, so the user cannot find the settings mentioned.",
+          "suggestion": "Tämän agentin malli ei ole enää käytettävissä. Valitse agentin asetuksista toinen malli jatkaaksesi chattailua.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Copies the old name \"project\", so the user is sent to project settings that do not exist; the interface calls it an agent.",
+          "suggestion": "Bu agentin modeli artıq əlçatan deyil. Söhbətə davam etmək üçün agent parametrlərində başqa model seçin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Uses the old name 'projekts' for an agent, so the user cannot find the settings the text refers to.",
+          "suggestion": "Šī aģenta modelis vairs nav pieejams. Izvēlieties citu modeli aģenta iestatījumos, lai turpinātu tērzēšanu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the old name \"project\", so the user cannot find the \"project settings\"; the interface says agent.",
+          "suggestion": "Modeli i këtij agjenti nuk është më i disponueshëm. Zgjidhni një model tjetër te cilësimet e agjentit për të vazhduar bisedën.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Says 'project' and 'project settings', which the user cannot find: the interface calls it an agent.",
+          "suggestion": "මෙම නියෝජිතයාගේ ආකෘතිය තවදුරටත් ලබා ගත නොහැක. කතාබහ දිගටම කරගෙන යාමට නියෝජිතයාගේ සැකසුම්වල වෙනත් ආකෘතියක් තෝරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Sends the user to \"project settings\" that do not exist, the entity is an agent; the AI model is called \"format\" / An AI model is called \"format, pattern\"; the settled term is ໂມເດລ",
+          "suggestion": "ໂມເດລຂອງຕົວແທນນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ. ເລືອກໂມເດລອື່ນໃນການຕັ້ງຄ່າຕົວແທນເພື່ອສົນທະນາຕໍ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

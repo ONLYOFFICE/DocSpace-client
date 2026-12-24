@@ -17,6 +17,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is called moyen de paiement instead of méthode de paiement, and the article before Agents et outils IA is missing.",
+          "suggestion": "Les limites de dépenses nécessitent une méthode de paiement. Vous pouvez les définir avant d'activer les agents et outils IA ou la recherche IA.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dominant term is 'platební metoda', here 'způsob platby'.",
+          "suggestion": "Limity útraty vyžadují platební metodu. Můžete je nastavit ještě před aktivací AI agentů a nástrojů nebo vyhledávání AI.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Payment method' is 결제 수단 in almost all billing strings, not 결제 방법.",
+          "suggestion": "지출 한도를 설정하려면 결제 수단이 필요합니다. AI 에이전트 및 도구 또는 AI 검색을 활성화하기 전에 설정할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payment method is 'maksājuma veids', not 'apmaksas veids'.",
+          "suggestion": "Izdevumu limitiem nepieciešams maksājuma veids. Varat tos iestatīt pirms MI aģentu un rīku vai MI meklēšanas aktivizēšanas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

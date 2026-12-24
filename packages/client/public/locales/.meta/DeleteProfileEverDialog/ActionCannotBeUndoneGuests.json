@@ -36,6 +36,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "A disabled person is 'dezaktywowany' or 'nieaktywny' in the interface, not 'wyłączony'.",
+          "suggestion": "Wybrani dezaktywowani goście zostaną usunięci z przestrzeni roboczej. Nie można cofnąć tej czynności.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Zakázaní hosté' (forbidden guests) while the status is 'Deaktivováno'.",
+          "suggestion": "Vybraní deaktivovaní hosté budou odstraněni z pracovního prostoru. Tuto akci nelze vrátit zpět.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The verb must be feminine before 'إزالة'.",
+          "suggestion": "ستتم إزالة الضيوف المعطلين المحددين من مساحة العمل. لا يمكن التراجع عن هذا الإجراء.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disabled is 'atspējots' in all user and guest dialogs.",
+          "suggestion": "Atlasītie atspējotie viesi tiks noņemti no darbvietas. Šo darbību nevarēs atsaukt.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Disabled' is අබල instead of the settled අක්‍රිය.",
+          "suggestion": "තෝරාගත් අක්‍රිය කළ අමුත්තන් වැඩ අවකාශයෙන් ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැක.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

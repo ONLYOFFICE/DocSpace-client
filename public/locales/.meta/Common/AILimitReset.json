@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Reads 'the limit was set by default' instead of 'set to the default value'.",
+          "suggestion": "ԱԲ ծախսերի սահմանաչափի համար հաջողությամբ սահմանվեց լռելյայն արժեքը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Reposto para o padrão\" is Brazilian and clumsy; European Portuguese uses \"valor predefinido\".",
+          "suggestion": "Limite de gastos de IA reposto para o valor predefinido com sucesso.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Зададен по подразбиране' means that it was set by default, while the limit was returned to its default value.",
+          "suggestion": "Лимитът за разходи за ИИ е успешно върнат към стойността по подразбиране.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says the limit was set as a default instead of being returned to the default value.",
+          "suggestion": "Kufiri i shpenzimeve të IA u rikthye me sukses në vlerën e parazgjedhur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

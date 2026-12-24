@@ -30,6 +30,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chats are called discussions here, while the settled term is chat.",
+          "suggestion": "Les capacités IA sont actuellement désactivées, ce qui signifie que cet agent ne peut pas traiter les chats ni les tâches. Connectez votre propre service IA pour débloquer des fonctionnalités avancées dans l'espace de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "ԱԲ-ի հնարավորությունները ներկայումս անջատված են, ինչը նշանակում է, որ այս գործակալը չի կարող մշակել զրույցները կամ առաջադրանքները: Միացրեք ձեր սեփական ԱԲ-ծառայությունը՝ աշխատանքային տարածքում առաջադեմ հնարավորություններ բացելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Recursos\" for features and \"Conecte\" are Brazilian; the neighbouring strings use \"funcionalidades\" and \"Ligue\".",
+          "suggestion": "As funcionalidades de IA estão atualmente desativadas, o que significa que este agente não consegue processar chats nem tarefas. Ligue o seu próprio serviço de IA para desbloquear funcionalidades avançadas no espaço de trabalho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

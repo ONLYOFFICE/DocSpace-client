@@ -30,6 +30,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The plural and the accusative are missing: 'Yanıt analiz et' is broken Turkish. / The plural and the accusative are missing: 'Yanıt analiz et' is broken Turkish. / The object lacks the plural accusative ending, so the phrase is ungrammatical.",
+          "suggestion": "Yanıtları analiz et",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form responses are 'odgovori' everywhere else; 'odzivi' are reactions.",
+          "suggestion": "Analiziraj odgovore",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

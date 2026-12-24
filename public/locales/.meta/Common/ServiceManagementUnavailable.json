@@ -46,7 +46,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+          "suggestion": "Správa doplňků není během doby odkladu dostupná a v tomto období nebudou za doplňky účtovány žádné poplatky. Pro obnovení plné funkčnosti prosím přejděte na tarif {{planName}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +67,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+          "suggestion": "Η διαχείριση των επεκτάσεων δεν είναι διαθέσιμη κατά τη διάρκεια της περιόδου χάριτος και δεν θα επιβληθούν χρεώσεις για τις επεκτάσεις κατά τη διάρκειά της. Για να αποκτήσετε ξανά πλήρη λειτουργικότητα, παρακαλούμε αναβαθμίστε σε ένα πρόγραμμα {{planName}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Grace period is 'armoaika' and the plan 'tilaus' in the related banners.",
+          "suggestion": "Lisäosien hallinta ei ole käytettävissä armoajan aikana, eikä lisäosista veloiteta maksuja tänä aikana. Palauttaaksesi täyden toiminnallisuuden päivitä {{planName}}-tilaukseen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +115,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'periodo di grazia' in the related banners, but 'periodo di tolleranza' here.",
+          "suggestion": "La gestione dei componenti aggiuntivi non è disponibile durante il periodo di grazia e in questo periodo non verranno applicati addebiti per i componenti aggiuntivi. Per ripristinare la piena funzionalità, effettua l’upgrade al piano {{planName}}.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,19 +142,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Plan\" is \"package\" here; the settled term is ແຜນ",
+          "suggestion": "ການຈັດການສ່ວນເສີມບໍ່ສາມາດໃຊ້ໄດ້ໃນລະຫວ່າງໄລຍະເວລາຜ່ອນຜັນ, ແລະຈະບໍ່ມີການເກັບຄ່າໃຊ້ຈ່າຍສຳລັບສ່ວນເສີມໃນລະຫວ່າງເວລານີ້. ເພື່ອໃຫ້ໄດ້ຟັງຊັນເຕັມທີ່, ກະລຸນາອັບເກຣດເປັນແຜນ {{planName}}.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Žēlastības periods' (period of mercy) is a calque; the billing dialogs use 'pagarinājuma periods'.",
+          "suggestion": "Papildinājumu pārvaldība nav pieejama pagarinājuma periodā, un par papildinājumiem šajā laikā netiks piemērota maksa. Lai atgūtu pilnu funkcionalitāti, lūdzu, jauniniet uz {{planName}} plānu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "An imperative cannot follow an 'om ... te' clause this way; the main clause needs a subject.",
+          "suggestion": "Het beheer van add-ons is niet beschikbaar tijdens de respijtperiode, en er worden gedurende deze periode geen kosten in rekening gebracht voor de add-ons. Upgrade naar een {{planName}}-plan om de volledige functionaliteit terug te krijgen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,7 +199,16 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Add-ons' is 'complementos' in the interface.",
+          "suggestion": "O gerenciamento de complementos não estará disponível durante o período de carência e nenhuma cobrança será aplicada aos complementos durante esse período. Para recuperar a funcionalidade completa, atualize para um plano {{planName}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses the variant සැලැස්ම for 'plan' instead of the settled සැලසුම.",
+          "suggestion": "සහන කාලය තුළ ඇඩෝන කළමනාකරණය ලබා ගත නොහැකි අතර, මෙම කාලය තුළ ඇඩෝන සඳහා කිසිදු ගාස්තුවක් අදාළ නොවේ. සම්පූර්ණ ක්‍රියාකාරිත්වය නැවත ලබා ගැනීමට, කරුණාකර {{planName}} සැලසුමකට උත්ශ්‍රේණි කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -166,7 +247,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for grace period is 'obdobje odloga', not 'odložno obdobje'.",
+          "suggestion": "Upravljanje dodatkov med obdobjem odloga ni na voljo in v tem času se za dodatke ne zaračunavajo stroški. Za ponovno pridobitev polne funkcionalnosti nadgradite na načrt {{planName}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -184,13 +274,31 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin.",
+          "suggestion": "Upravljanje dodatnim uslugama nije dostupno tokom grejs perioda i u tom periodu se dodatne usluge ne naplaćuju. Da biste ponovo imali punu funkcionalnost, nadogradite se na plan {{planName}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin, and the grace period is 'ödemesiz dönem' in the other billing messages.",
+          "suggestion": "Ek hizmet yönetimi ödemesiz dönem boyunca kullanılamaz ve bu süre zarfında ek hizmetler için herhangi bir ücret uygulanmaz. Tam işlevselliği geri kazanmak için lütfen {{planName}} planına yükseltin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

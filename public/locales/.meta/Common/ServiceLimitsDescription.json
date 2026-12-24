@@ -15,7 +15,226 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is called 'workspace' everywhere else in the interface, not 'portal'.",
+          "suggestion": "Set spending limits for the whole workspace and per user. <1>One limit covers both AI agents & tools and AI search.</1>",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Агенты' is animate, so the accusative after 'распространяется на' is 'ИИ-агентов', not 'ИИ-агенты'.",
+          "suggestion": "Установите лимиты расходов для всего портала и для каждого пользователя. <1>Один лимит распространяется и на ИИ-агентов и инструменты, и на ИИ-поиск.</1>",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is called 'espace de travail', not 'portail', and the service name lacks its article while Recherche IA has one.",
+          "suggestion": "Définissez des limites de dépenses pour l'ensemble de l'espace de travail et par utilisateur. <1>Une seule limite couvre à la fois les agents et outils IA et la recherche IA.</1>",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product is called 'espaço de trabalho' in the interface, not 'portal', and the article is missing before 'Agentes'.",
+          "suggestion": "Defina limites de gastos para todo o espaço de trabalho e por usuário. <1>Um único limite abrange tanto os Agentes e ferramentas de IA quanto a Pesquisa com IA.</1>",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product instance is called '工作区' everywhere else, not '门户'.",
+          "suggestion": "为整个工作区和每位用户设置支出限额。<1>一个限额同时涵盖 AI 智能体和工具以及 AI 搜索。</1>",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The product says 「ワークスペース」, not 「ポータル」",
+          "suggestion": "ワークスペース全体およびユーザーごとの支出上限を設定します。<1>1つの上限がAIエージェントとツールとAI検索の両方に適用されます。</1>",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'աշխատանքային տարածք' (workspace) in the interface, not 'պորտալ'.",
+          "suggestion": "Սահմանեք ծախսերի սահմանաչափեր ամբողջ աշխատանքային տարածքի և յուրաքանչյուր օգտատիրոջ համար։ <1>Մեկ սահմանաչափը ներառում է և՛ ԱԲ գործակալներն ու գործիքները, և՛ ԱԲ որոնումը։</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called \"робочий простір\" everywhere in the interface, not \"портал\".",
+          "suggestion": "Встановіть ліміти витрат для всього робочого простору та для кожного користувача. <1>Один ліміт поширюється як на Агенти та інструменти AI, так і на AI-пошук.</1>",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'przestrzeń robocza' everywhere else, not 'portal'.",
+          "suggestion": "Ustaw limity wydatków dla całej przestrzeni roboczej i dla poszczególnych użytkowników. <1>Jeden limit obejmuje zarówno Agentów i narzędzia AI, jak i Wyszukiwanie AI.</1>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called 'werkruimte' in the interface, not 'portal'. / The workspace is 'werkruimte' in the interface, not 'portal'.",
+          "suggestion": "Stel uitgavenlimieten in voor de hele werkruimte en per gebruiker. <1>Eén limiet geldt voor zowel AI-agenten en -tools als AI-zoeken.</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called مساحة العمل in the interface, not البوابة.",
+          "suggestion": "عيّن حدود الإنفاق لمساحة العمل بأكملها ولكل مستخدم. <1>يشمل حد واحد كلًا من وكلاء وأدوات الذكاء الاصطناعي وبحث الذكاء الاصطناعي.</1>",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The portal is called 'không gian làm việc' in the rest of the interface.",
+          "suggestion": "Đặt giới hạn chi tiêu cho toàn bộ không gian làm việc và cho từng người dùng. <1>Một giới hạn áp dụng cho cả Tác nhân và công cụ AI lẫn Tìm kiếm AI.</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The product is called χώρος εργασίας everywhere else, not πύλη.",
+          "suggestion": "Ορίστε όρια δαπανών για ολόκληρο τον χώρο εργασίας και ανά χρήστη. <1>Ένα όριο καλύπτει τόσο τους AI πράκτορες και εργαλεία όσο και την αναζήτηση AI.</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Portal is translated as 'gateway' instead of the settled term for the workspace.",
+          "suggestion": "සම්පූර්ණ වැඩ අවකාශය සඳහා සහ එක් එක් පරිශීලකයා සඳහා වියදම් සීමා සකසන්න. <1>එක් සීමාවක් AI නියෝජිතයන් සහ මෙවලම් සහ AI සෙවීම යන දෙකටම අදාළ වේ.</1>",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Portal\" is transliterated here; the interface calls it ພື້ນທີ່ເຮັດວຽກ",
+          "suggestion": "ຕັ້ງຂີດຈຳກັດການໃຊ້ຈ່າຍສຳລັບທັງພື້ນທີ່ເຮັດວຽກ ແລະ ສຳລັບແຕ່ລະຜູ້ໃຊ້. <1>ຂີດຈຳກັດດຽວຄອບຄຸມທັງ AI ຕົວແທນ ແລະ ເຄື່ອງມື ແລະ ການຄົ້ນຫາ AI.</1>",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

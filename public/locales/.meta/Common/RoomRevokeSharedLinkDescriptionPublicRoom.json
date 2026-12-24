@@ -34,13 +34,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Əlavə olunmuş sənədlər\" means attached documents; embedded ones are \"yerləşdirilmiş\", and \"otaq faylları\" lacks the dative.",
+          "suggestion": "Otaqdakı bütün fayllara keçidlər yenidən yaradılacaq. Otaq fayllarına və yerləşdirilmiş sənədlərə əvvəlki keçidlər əlçatan olmayacaq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Файлове на стаи' speaks of files of some rooms instead of the files in this room.",
+          "suggestion": "Линковете към всички файлове в стаята ще бъдат генерирани отново. Предишните линкове към файловете в стаята и вградените документи ще станат недостъпни.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says links to all forms instead of links to all files.",
+          "suggestion": "Linkit kaikkiin huoneen tiedostoihin luodaan uudelleen. Aiemmat linkit ja upotetut asiakirjat poistuvat käytöstä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +115,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A link is 'link' in most of the interface, not 'collegamento'.",
+          "suggestion": "I link a tutti i file della stanza verranno rigenerati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,19 +136,46 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "방에 있는 모든 파일에 대한 링크가 다시 생성됩니다. 방 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"Files\" is translated as \"documents\"; the settled term is ໄຟລ໌",
+          "suggestion": "ລິ້ງໄປຫາໄຟລ໌ທັງໝົດໃນຫ້ອງຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາໄຟລ໌ຂອງຫ້ອງ ແລະເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Feminine 'visām' does not agree with the masculine 'failiem', and 'telpu' speaks of several rooms.",
+          "suggestion": "Saites uz visiem telpā esošajiem failiem tiks ģenerētas no jauna. Iepriekšējās saites uz telpas failiem un iegultajiem dokumentiem vairs nebūs pieejamas.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +193,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Os links para todos os ficheiros na sala serão regenerados. Links anteriores para ficheiros de sala e documentos incorporados não estarão disponíveis.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Several typos: 'fișerele', 'si', 'incorporate', 'for deveni'.",
+          "suggestion": "Linkurile către toate fișierele din sală vor fi regenerate. Linkurile anterioare către fișierele din sală și documentele încorporate vor deveni indisponibile.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "The broken last clause reads as if old links will not become invalid, and link is translated as 'connection'.",
+          "suggestion": "කාමරයේ සියලුම ගොනු සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. කාමරයේ ගොනු සහ කාවැද්දූ ලේඛන සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -178,13 +268,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Линкови за све датотеке у соби биће поново генерисани. Претходни линкови до датотека у соби и уграђених докумената постаће недоступни.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl.",
+          "suggestion": "Linkovi za sve datoteke u sobi biće ponovo generisani. Prethodni linkovi do datoteka u sobi i ugrađenih dokumenata postaće nedostupni.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +310,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'links to rooms that have files' instead of links to the files of the room, and uses 'tập tin'.",
+          "suggestion": "Liên kết đến tất cả các tệp trong phòng sẽ được tạo lại. Các liên kết trước đó đến tệp trong phòng và tài liệu nhúng sẽ không khả dụng.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

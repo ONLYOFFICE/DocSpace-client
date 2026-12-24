@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'С ожидающими ответами' says the responses themselves are waiting; pending responses are ones not received yet.",
+          "suggestion": "Определите недавние пространства форм с незавершённой настройкой, ещё не полученными ответами, ошибками или другими требуемыми действиями. Если эта информация не указана, спросите меня о точных рамках задачи, желаемом результате и важных ограничениях.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The prompt asks to find 'situations' in spaces instead of the Form Spaces themselves, and the sentence is clumsy.",
+          "suggestion": "找出设置未完成、有待处理回复、存在错误或需要其他操作的最近的表单空间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'recent' is attached to the forms instead of the spaces.",
+          "suggestion": "Հայտնաբերեք ձևերի վերջին տարածքները, որտեղ կարգավորումն անավարտ է, կան սպասվող պատասխաններ, սխալներ կամ այլ պահանջվող գործողություններ։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ ծավալի, ցանկալի արդյունքի և կարևոր սահմանափակումների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εντοπίστε τους πρόσφατους χώρους φορμών με ημιτελή ρύθμιση, εκκρεμείς απαντήσεις, σφάλματα ή άλλες απαιτούμενες ενέργειες. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το ακριβές εύρος, το επιθυμητό αποτέλεσμα και τους σημαντικούς περιορισμούς.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Identifikoni hapësirat e formularëve të kohëve të fundit me konfigurim të papërfunduar, përgjigje në pritje, gabime ose veprime të tjera të nevojshme. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

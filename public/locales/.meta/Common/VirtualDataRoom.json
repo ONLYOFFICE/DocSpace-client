@@ -167,6 +167,14 @@
           "suggestion": "ຫ້ອງຂໍ້ມູນເສມືອນ",
           "checked_at": "2026-04-12T12:16:18.612Z",
           "checked_by": "claude-code/sonnet"
+        },
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The room type is named differently from the \"Create virtual data room\" button and the empty screen, and ເສືອນ is not the usual form for \"virtual\".",
+          "suggestion": "ຫ້ອງຂໍ້ມູນດິຈິຕອນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -180,7 +188,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'Datakamer' is one word in Dutch. / The compound 'datakamer' is one word in Dutch.",
+          "suggestion": "Virtuele datakamer",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -192,7 +209,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The room type is left in English while other strings call it 'sala de dados virtual', so the user cannot match the name to the instructions.",
+          "suggestion": "Sala de dados virtual",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {

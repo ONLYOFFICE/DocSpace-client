@@ -24,6 +24,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user with 'voi' while the interface uses 'tu'.",
+          "suggestion": "Scegli Inizia la compilazione dal menu del modulo per avviarlo. Poi condividine il link o invita persone nello spazio come {{formFiller}}. Potranno scegliere Compila o aprire il modulo per compilare la propria copia.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The menu item is called 'Preencher', not 'Preencher o formulário', so the user looks for a missing item.",
+          "suggestion": "Escolha Começar a preencher no menu do formulário para iniciá-lo. Depois, compartilhe o link dele ou convide pessoas para o espaço como {{formFiller}}. Elas podem escolher Preencher ou abrir o formulário para completar a própria cópia.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quotes the Fill button, which should be 「フォームに記入」",
+          "suggestion": "フォームのメニューから「記入を始める」を選んで、フォームを開始します。次に、そのリンクを共有するか、ユーザーを{{formFiller}}としてスペースに招待します。招待されたユーザーは「フォームに記入」を選ぶかフォームを開いて、自分のコピーに記入できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted menu item is called 'Заповнити' in the interface, not 'Заповнити форму'.",
+          "suggestion": "Виберіть «Почати заповнення» в меню форми, щоб запустити її. Потім поділіться посиланням на неї або запросіть людей до простору з роллю {{formFiller}}. Вони зможуть вибрати «Заповнити» або відкрити форму, щоб заповнити свою копію.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The menu item the user is told to choose is called 'Wypełnij', not 'Wypełnij formularz'.",
+          "suggestion": "Wybierz Rozpocznij wypełnianie w menu formularza, aby go uruchomić. Następnie udostępnij jego link lub zaproś osoby do obszaru jako {{formFiller}}. Mogą one wybrać Wypełnij lub otworzyć formularz, aby wypełnić własną kopię.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quotes the menu item with 'plnit'; it must match the corrected 'Začít vyplňovat'.",
+          "suggestion": "Formulář spustíte tak, že v jeho nabídce zvolíte Začít vyplňovat. Pak sdílejte jeho odkaz nebo pozvěte lidi do prostoru s rolí {{formFiller}}. Ti mohou zvolit Vyplnit nebo formulář otevřít a vyplnit vlastní kopii.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The menu item is labelled 'Doldur', so the tour names an option that the user will not find. / The menu item is labelled 'Doldur', so the tour names an option that the user will not find.",
+          "suggestion": "Formu başlatmak için formun menüsünden Doldurmaya başla seçeneğini belirleyin. Ardından bağlantısını paylaşın veya kişileri alana {{formFiller}} olarak davet edin. Kendi kopyalarını doldurmak için Doldur seçeneğini belirleyebilir veya formu açabilirler.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"link\" instead of \"hiperligação/ligação\"; this string uses the other word, and the wording or agreement around it is corrected too.",
+          "suggestion": "Escolha Iniciar o preenchimento no menu do formulário para o iniciar. Depois, partilhe o respetivo link ou convide pessoas para o espaço como {{formFiller}}. Estas podem escolher Preencher ou abrir o formulário para preencher a sua própria cópia.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted menu item is the short command 'Fill', not 'Vul het formulier in', which is a different link in the interface.",
+          "suggestion": "Kies “Begin met invullen” in het menu van het formulier om het te starten. Deel daarna de link of nodig mensen uit voor de ruimte als {{formFiller}}. Zij kunnen “Invullen” kiezen of het formulier openen om hun eigen kopie in te vullen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The quoted '양식을 작성해주세요' does not match the menu item Fill (Common:FillFormButton), whose label is corrected to '작성'.",
+          "suggestion": "양식 메뉴에서 ‘작성 시작’을 선택해 양식을 시작하세요. 그런 다음 링크를 공유하거나 사람들을 {{formFiller}}(으)로 공간에 초대하세요. 초대된 사람은 ‘작성’을 선택하거나 양식을 열어 자신의 사본을 작성할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted menu action does not match the real menu item \"Doldur\", \"form\" is \"forma\" and \"link\" is \"keçid\".",
+          "suggestion": "Formanı işə salmaq üçün formanın menyusundan \"Doldurmağa başlayın\" seçin. Sonra onun keçidini paylaşın və ya insanları sahəyə {{formFiller}} kimi dəvət edin. Onlar öz nüsxələrini doldurmaq üçün \"Doldur\" seçə və ya formanı aça bilərlər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

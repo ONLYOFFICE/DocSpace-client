@@ -28,193 +28,481 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The article is missing before 'online editing engine', and so is the serial comma before the last action.",
+          "suggestion": "Embed {{productName}} — an online editing engine for documents, spreadsheets, presentations, forms, and PDFs — into your own infrastructure. Create cloud instances, enable real-time co-editing for your users, and scale your service with a flexible subscription.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still mentions 'your own API keys' and omits the online editing engine and scaling the service that the English now names.",
+          "suggestion": "أدمج {{productName}} — محرك تحرير عبر الإنترنت للمستندات وجداول البيانات والعروض التقديمية والنماذج وملفات PDF — في بنيتك التحتية الخاصة. أنشئ مثيلات سحابية، وفعّل التحرير المشترك في الوقت الفعلي لمستخدميك، ووسّع خدمتك باشتراك مرن.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "An older text: it says to embed documents and PDFs themselves, mentions API keys that the source does not, and omits the infrastructure and scaling the service.",
+          "suggestion": "{{productName}} — sənədlər, cədvəllər, təqdimatlar, formalar və PDF-lər üçün onlayn redaktə mühərrikini öz infrastrukturunuza yerləşdirin. Bulud nüsxələri yaradın, istifadəçiləriniz üçün real vaxtda birgə redaktəni aktivləşdirin və çevik abunəliklə xidmətinizi genişləndirin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: it speaks of API keys and the user's platform and omits the infrastructure and scaling the service.",
+          "suggestion": "Вградете {{productName}} — онлайн механизъм за редактиране на документи, таблици, презентации, формуляри и PDF файлове — в собствената си инфраструктура. Създавайте облачни инстанции, активирайте съвместно редактиране в реално време за потребителите си и мащабирайте услугата с гъвкав абонамент.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older text: the editing engine, the infrastructure and scaling are lost, API keys are invented.",
+          "suggestion": "Vložte {{productName}} — modul pro online úpravy dokumentů, tabulek, prezentací, formulářů a PDF — do vlastní infrastruktury. Vytvářejte cloudové instance, umožněte uživatelům společné úpravy v reálném čase a škálujte svou službu díky flexibilnímu předplatnému.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still mentions own API keys, which English no longer does, and lacks the editing engine, the infrastructure and scaling of the service.",
+          "suggestion": "Betten Sie {{productName}} – eine Online-Bearbeitungs-Engine für Dokumente, Tabellenkalkulationen, Präsentationen, Formulare und PDFs – in Ihre eigene Infrastruktur ein. Erstellen Sie Cloud-Instanzen, ermöglichen Sie Ihren Benutzern die gemeinsame Bearbeitung in Echtzeit und skalieren Sie Ihren Dienst mit einem flexiblen Abonnement.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It follows an older text: it mentions your own API keys, and omits the online editing engine, your infrastructure and scaling the service.",
+          "suggestion": "Ενσωματώστε το {{productName}} — μια διαδικτυακή μηχανή επεξεργασίας εγγράφων, υπολογιστικών φύλλων, παρουσιάσεων, φορμών και PDF — στη δική σας υποδομή. Δημιουργήστε στιγμιότυπα cloud, ενεργοποιήστε τη συνεπεξεργασία σε πραγματικό χρόνο για τους χρήστες σας και κλιμακώστε την υπηρεσία σας με μια ευέλικτη συνδρομή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older source: adds own API keys and loses the online editing engine, infrastructure and service scaling.",
+          "suggestion": "Integre {{productName}}, un motor de edición en línea para documentos, hojas de cálculo, presentaciones, formularios y PDF, en su propia infraestructura. Cree instancias en la nube, active la coedición en tiempo real para sus usuarios y escale su servicio con una suscripción flexible.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Still follows an older text: it mentions own API keys and omits the editing engine and scaling the service.",
+          "suggestion": "Upota {{productName}} — verkossa toimiva muokkausmoottori asiakirjoille, laskentataulukoille, esityksille, lomakkeille ja PDF-tiedostoille — omaan infrastruktuuriisi. Luo pilvi-ilmentymiä, ota reaaliaikainen yhteismuokkaus käyttöön käyttäjillesi ja skaalaa palveluasi joustavalla tilauksella.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The French follows an older English text: it adds API keys and loses the online editing engine, the infrastructure and the scaling of the service.",
+          "suggestion": "Intégrez {{productName}} — un moteur d'édition en ligne pour les documents, feuilles de calcul, présentations, formulaires et PDF — dans votre propre infrastructure. Créez des instances cloud, activez la coédition en temps réel pour vos utilisateurs et faites évoluer votre service grâce à un abonnement flexible.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It follows an older English text: it mentions API keys, omits the editing engine and scaling the service, and lists the formats in the wrong case. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ներկառուցեք {{productName}}-ը՝ փաստաթղթերի, աղյուսակների, ներկայացումների, ձևերի և PDF-ների առցանց խմբագրման շարժիչը, ձեր սեփական ենթակառուցվածքում: Ստեղծեք ամպային օրինակներ, միացրեք իրական ժամանակի համատեղ խմբագրումը ձեր օգտատերերի համար և մասշտաբավորեք ձեր ծառայությունը ճկուն բաժանորդագրությամբ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: it mentions API keys that are no longer there and omits the editing engine, the user's own infrastructure and scaling the service.",
+          "suggestion": "Incorpora {{productName}} — un motore di modifica online per documenti, fogli di calcolo, presentazioni, moduli e PDF — nella tua infrastruttura. Crea istanze cloud, abilita la co-modifica in tempo reale per i tuoi utenti e fai crescere il tuo servizio con un abbonamento flessibile.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The translation mentions API keys that are not in the source and omits scaling the service and the online editing engine.",
+          "suggestion": "{{productName}}（ドキュメント、スプレッドシート、プレゼンテーション、フォーム、PDF用のオンライン編集エンジン）を自社のインフラストラクチャに組み込みましょう。クラウドインスタンスを作成し、ユーザーにリアルタイム共同編集を提供し、柔軟なサブスクリプションでサービスを拡張できます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It follows an older English text: 'online editing engine', 'infrastructure' and scaling are missing, and API keys are added.",
+          "suggestion": "문서, 스프레드시트, 프레젠테이션, 양식, PDF를 위한 온라인 편집 엔진인 {{productName}}을(를) 자체 인프라에 임베드하세요. 클라우드 인스턴스를 생성하고, 사용자를 위한 실시간 공동 편집을 활성화하고, 유연한 구독으로 서비스를 확장하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: it mentions API keys, misses forms and scaling of the service, and \"real-time\" is a garbled phrase.",
+          "suggestion": "ຝັງ {{productName}} — ເອນຈິນແກ້ໄຂອອນລາຍສຳລັບເອກະສານ, ຕາຕະລາງຄິດໄລ່, ການນຳສະເໜີ, ແບບຟອມ ແລະ PDF — ເຂົ້າໃນໂຄງລ່າງພື້ນຖານຂອງທ່ານເອງ. ສ້າງອິນສະແຕນຄລາວ, ເປີດໃຊ້ການແກ້ໄຂຮ່ວມກັນແບບເວລາຈິງໃຫ້ຜູ້ໃຊ້ຂອງທ່ານ ແລະ ຂະຫຍາຍບໍລິການຂອງທ່ານດ້ວຍການສະໝັກໃຊ້ທີ່ຢືດຢຸ່ນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It lists documents as if they were the editors, says 'platform' for infrastructure, invents 'with your own API keys' and loses the scaling.",
+          "suggestion": "Ieguliet {{productName}} — tiešsaistes rediģēšanas dzini dokumentiem, izklājlapām, prezentācijām, veidlapām un PDF failiem — savā infrastruktūrā. Izveidojiet mākoņa instances, iespējojiet lietotājiem kopīgu rediģēšanu reāllaikā un mērogojiet pakalpojumu ar elastīgu abonementu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The text follows another version: 'online editing engine' and scaling the service are missing, and own API keys were added.",
+          "suggestion": "Integreer {{productName}} — een online bewerkingsengine voor documenten, spreadsheets, presentaties, formulieren en PDF's — in uw eigen infrastructuur. Maak cloudinstanties aan, laat uw gebruikers in realtime samen bewerken en schaal uw dienst met een flexibel abonnement.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: it mentions own API keys, and loses the editing engine, the own infrastructure and scaling the service.",
+          "suggestion": "Osadź {{productName}} — silnik edycji online dokumentów, arkuszy kalkulacyjnych, prezentacji, formularzy i plików PDF — we własnej infrastrukturze. Twórz instancje w chmurze, włącz użytkownikom współedycję w czasie rzeczywistym i skaluj usługę dzięki elastycznej subskrypcji.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: the online editing engine and scaling the service are missing, and API keys are mentioned although the source no longer does.",
+          "suggestion": "Incorpore o {{productName}} — um motor de edição online para documentos, folhas de cálculo, apresentações, formulários e PDFs — na sua própria infraestrutura. Crie instâncias na nuvem, permita a coedição em tempo real aos seus utilizadores e dimensione o seu serviço com uma assinatura flexível.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It mentions API keys that the English no longer has and loses the editing engine, the own infrastructure and scaling the service.",
+          "suggestion": "Incorpore o {{productName}} — um mecanismo de edição on-line para documentos, planilhas, apresentações, formulários e PDFs — à sua própria infraestrutura. Crie instâncias na nuvem, ative a coedição em tempo real para seus usuários e dimensione seu serviço com uma assinatura flexível.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The text follows an older English: it adds 'your API keys' and loses the online editing engine and scaling the service.",
+          "suggestion": "Încorporați {{productName}} — un motor de editare online pentru documente, foi de calcul, prezentări, formulare și PDF-uri — în propria infrastructură. Creați instanțe în cloud, activați coeditarea în timp real pentru utilizatorii dvs. și scalați serviciul cu un abonament flexibil.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: it mentions API keys that are not in the source and omits scaling the service and the online editing engine.",
+          "suggestion": "Встраивайте {{productName}} — движок для онлайн-редактирования документов, таблиц, презентаций, форм и PDF-файлов — в собственную инфраструктуру. Создавайте облачные экземпляры, обеспечивайте пользователям совместное редактирование в реальном времени и масштабируйте сервис с помощью гибкой подписки.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Mentions own API keys that English no longer has, omits scaling the service, and says 'leaflets' for spreadsheets.",
+          "suggestion": "{{productName}} — ලේඛන, පැතුරුම්පත්, ඉදිරිපත් කිරීම්, පෝරම සහ PDF සඳහා වන මාර්ගගත සංස්කරණ එන්ජිම — ඔබේම යටිතල පහසුකම්වලට කාවද්දන්න. ක්ලවුඩ් අවස්ථා සාදන්න, ඔබේ පරිශීලකයින්ට තථ්‍ය කාලීන සම-සංස්කරණය සක්‍රිය කරන්න, සහ නම්‍යශීලී දායකත්වයක් සමඟ ඔබේ සේවාව පරිමාණය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows another text: it mentions API keys, omits the online editing engine and scaling, and attaches the list of formats wrongly.",
+          "suggestion": "Vložte {{productName}} — online nástroj na úpravu dokumentov, tabuliek, prezentácií, formulárov a súborov PDF — do vlastnej infraštruktúry. Vytvárajte cloudové inštancie, umožnite používateľom spoločné úpravy v reálnom čase a škálujte svoju službu vďaka flexibilnému predplatnému.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: mentions own API keys, and lacks the online editing engine and scaling of the service.",
+          "suggestion": "Vdelajte {{productName}} — mehanizem za spletno urejanje dokumentov, preglednic, predstavitev, obrazcev in datotek PDF — v svojo infrastrukturo. Ustvarite instance v oblaku, uporabnikom omogočite sourejanje v realnem času in širite svojo storitev s prilagodljivo naročnino.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: the editing engine, own infrastructure and scaling are missing, and API keys are mentioned instead.",
+          "suggestion": "Integroni {{productName}} — një motor për redaktimin në internet të dokumenteve, fletëllogaritëseve, prezantimeve, formularëve dhe skedarëve PDF — në infrastrukturën tuaj. Krijoni instanca në cloud, aktivizoni bashkëredaktimin në kohë reale për përdoruesit tuaj dhe shkallëzoni shërbimin me një abonim fleksibël.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text about own API keys, and uses 'АПИ', 'ПДФ' and 'фајл'.",
+          "suggestion": "Уградите {{productName}} — механизам за онлајн уређивање докумената, табела, презентација, образаца и PDF датотека — у сопствену инфраструктуру. Креирајте инстанце у облаку, омогућите корисницима заједничко уређивање у реалном времену и проширујте услугу уз флексибилну претплату.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: it mentions API keys and a platform, and lacks the online editing engine, the infrastructure and scaling the service.",
+          "suggestion": "Ugradite {{productName}} — mehanizam za onlajn uređivanje dokumenata, tabela, prezentacija, obrazaca i PDF-ova — u sopstvenu infrastrukturu. Kreirajte instance u oblaku, omogućite korisnicima zajedničko uređivanje u realnom vremenu i skalirajte uslugu uz fleksibilnu pretplatu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: the editing engine and scaling of the service are missing, and API keys are added.",
+          "suggestion": "Belgeler, e-tablolar, sunumlar, formlar ve PDF'ler için çevrimiçi düzenleme motoru olan {{productName}} hizmetini kendi altyapınıza gömün. Bulut örnekleri oluşturun, kullanıcılarınız için gerçek zamanlı birlikte düzenlemeyi etkinleştirin ve hizmetinizi esnek bir abonelikle ölçeklendirin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The text follows an older English: it mentions API keys that are not there and loses the editing engine, the infrastructure and scaling.",
+          "suggestion": "Вбудуйте {{productName}} — онлайн-рушій для редагування документів, таблиць, презентацій, форм і PDF — у власну інфраструктуру. Створюйте хмарні екземпляри, увімкніть спільне редагування в реальному часі для своїх користувачів і масштабуйте сервіс завдяки гнучкій підписці.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Follows an older English text: mentions API keys, and lacks the online editing engine, the infrastructure and scaling the service.",
+          "suggestion": "Nhúng {{productName}} — công cụ chỉnh sửa trực tuyến dành cho tài liệu, bảng tính, bản trình bày, biểu mẫu và PDF — vào hạ tầng của riêng bạn. Tạo các phiên bản trên đám mây, cho phép người dùng cùng chỉnh sửa theo thời gian thực và mở rộng quy mô dịch vụ với gói đăng ký linh hoạt.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It mentions API keys and an own platform that the English no longer has, and loses 'online editing engine' and scaling the service.",
+          "suggestion": "将 {{productName}}——用于文档、电子表格、演示文稿、表单和 PDF 的在线编辑引擎——嵌入您自己的基础架构。创建云实例，为您的用户启用实时协同编辑，并通过灵活的订阅扩展您的服务。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

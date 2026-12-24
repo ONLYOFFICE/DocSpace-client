@@ -22,7 +22,301 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: a room is restored from Trash, not in Trash.",
+          "suggestion": "Restore a room from the room Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Восстановите комнату в корзине комнат' reads as restoring into Trash; a room is restored from it.",
+          "suggestion": "Восстановите комнату из корзины комнат и покажите, что именно будет восстановлено, до выполнения действия. Если эта информация не указана, спросите меня, какие именно элементы восстановить и куда, если это применимо.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Restaurez une salle dans la corbeille\" reads as restoring a room into the trash instead of from it.",
+          "suggestion": "Restaurez une salle depuis la corbeille des salles et montrez ce qui sera restauré avant d'appliquer l'action. Si ces informations ne sont pas fournies, demandez-moi les éléments exacts à restaurer et la destination le cas échéant.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Reads as restoring a room in the Trash; it is restored from it.",
+          "suggestion": "Stellen Sie einen Raum aus dem Raum-Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Ripristina una stanza nel cestino' reads as restoring the room into the trash; the preposition must be 'dal'.",
+          "suggestion": "Ripristina una stanza dal cestino delle stanze e mostra che cosa verrà ripristinato prima di eseguire l'azione. Se queste informazioni non sono disponibili, chiedimi gli elementi esatti da ripristinare e l'eventuale destinazione.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+          "suggestion": "Restaurați o sală din coșul de gunoi al sălilor și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ja-JP": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+          "suggestion": "ルームのゴミ箱にあるルームを復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Says 'restore the room in the trash' where Armenian needs the ablative 'from the trash'; sentences also end with a Latin dot.",
+          "suggestion": "Վերականգնեք սենյակը սենյակների աղբարկղից և ցույց տվեք, թե ինչը կվերականգնվի, մինչև գործողությունը կատարելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, թե կոնկրետ որ տարրերը վերականգնել և ուր, եթե դա կիրառելի է։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A room is restored from the trash ('из корпе'), not in the trash ('у корпи').",
+          "suggestion": "Поврати собу из корпе соба и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Відновіть у кошику\" says the room is restored inside Trash; it is restored from it.",
+          "suggestion": "Відновіть кімнату з кошика кімнат і покажіть, що саме буде відновлено, до виконання дії. Якщо ця інформація не вказана, запитайте мене, які саме елементи відновити та куди, якщо це доречно.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A room is restored from the trash (iz korpe), not in it (u korpi).",
+          "suggestion": "Povrati sobu iz korpe soba i prikaži šta će biti povraćeno pre izvršenja radnje. Ako ova informacija nije navedena, pitaj me koje tačno stavke treba povratiti i gde, ako je to primenljivo.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Restore' a room is 'przywrócić' in the interface, not 'odzyskać'.",
+          "suggestion": "Przywróć pokój z kosza pokoi i pokaż, co zostanie przywrócone, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy przywrócić i gdzie, jeśli ma to zastosowanie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Restaure uma sala no lixo\" reads as restoring a room into the trash; it is restored from the trash.",
+          "suggestion": "Restaure uma sala a partir do lixo de salas e mostre o que será restaurado antes de aplicar a ação. Se esta informação não for fornecida, pergunte-me os itens exatos a restaurar e o destino, se aplicável.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: a room is restored from the trash ('uit'), not in it.",
+          "suggestion": "Herstel een kamer uit de prullenbak voor kamers en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: 'restore a room in the trash' instead of 'from the trash'. / Wrong preposition: 'restore a room in the trash' instead of 'from the trash'.",
+          "suggestion": "استعد غرفة من محذوفات الغرف واعرض ما سيُستعاد قبل تنفيذ الإجراء. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر التي يجب استعادتها بالتحديد وعن الوجهة إن كان ذلك منطبقًا.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong preposition: 'възстановете стая в кошчето' reads as restoring into the trash instead of from it.",
+          "suggestion": "Възстановете стая от кошчето за стаи и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Επαναφέρετε ένα δωμάτιο στον κάδο' means 'restore a room to the Trash', the opposite direction; it is restored from it.",
+          "suggestion": "Επαναφέρετε ένα δωμάτιο από τον κάδο των δωματίων και δείξτε τι θα επαναφερθεί πριν εκτελέσετε την ενέργεια. Αν δεν δίνονται αυτές οι πληροφορίες, ρωτήστε με ποια ακριβώς στοιχεία να επαναφέρετε και σε ποιον προορισμό, εφόσον ισχύει.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Naj natančno obnoviš' says 'restore precisely' instead of asking for the exact items.",
+          "suggestion": "Obnovi sobo iz koša sob in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente točno naj obnoviš in kam, če je to smiselno.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The locative says the room is to be restored in the trash instead of from it, and 'telpu telpu' is confusing.",
+          "suggestion": "Atjaunojiet telpu no telpu miskastes un pirms darbības veikšanas parādiet, kas tiks atjaunots. Ja šī informācija nav norādīta, pajautājiet man, kuri tieši elementi jāatjauno un kur, ja tas ir attiecināms.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Rivendosni një dhomë në koshin\" reads as putting the room back into the trash instead of restoring it from it; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+          "suggestion": "Rivendosni një dhomë nga koshi i dhomave dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, më pyetni saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

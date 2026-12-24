@@ -24,6 +24,186 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Попадает в единый обзор' and 'гонка за вложениями' are word-for-word calques.",
+          "suggestion": "Все заполненные формы собраны в одном месте — больше не нужно искать вложения в почте.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'Llega a una descripción general única — sin más búsqueda de' is a word-for-word calque; 'descripción general' does not mean an overview screen here.",
+          "suggestion": "Todos los formularios enviados aparecen en una única vista general: ya no tendrá que buscar archivos adjuntos en el correo electrónico.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Sem mais procurar' is a calque of 'no more chasing' that is not said in Portuguese.",
+          "suggestion": "Todos os formulários enviados ficam reunidos em uma única visão geral — chega de procurar anexos de e-mail.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"ավելի չի կարիք\" is broken Armenian for \"no more need\", and ձևաթուղթ is used instead of ձև. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Յուրաքանչյուր ուղարկված ձև հայտնվում է մեկ ընդհանուր ցանկում — այլևս կարիք չկա էլփոստի կցորդներ որոնելու:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Trafia do jednego przeglądu' is a calque of 'lands in a single overview' that nobody would write.",
+          "suggestion": "Każdy przesłany formularz trafia w jedno miejsce — koniec z szukaniem załączników w e-mailach.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Да тичате след имейл прикачени файлове\" is a calque with ungrammatical noun stacking.",
+          "suggestion": "Всеки изпратен формуляр попада в един общ преглед — вече не е нужно да издирвате прикачени файлове в имейли.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Žiadne viac prenasledovanie' is a literal, ungrammatical calque of 'no more chasing'.",
+          "suggestion": "Každý odoslaný formulár sa zobrazí v jednom prehľade — už žiadne naháňanie e-mailových príloh.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"tək bir ümumi baxışa düşür\" is a literal calque of \"lands in a single overview\" that is hard to understand.",
+          "suggestion": "Göndərilən bütün formalar bir yerdə toplanır — artıq e-poçt əlavələrini axtarmaq lazım deyil.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Katrs iesniegtais' is masculine, but 'veidlapa' is feminine.",
+          "suggestion": "Katra iesniegtā veidlapa nonāk vienā pārskatā — vairs nav jādzenas pakaļ e-pasta pielikumiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A submitted form is \"i dorëzuar\" elsewhere, not \"i dërguar\" (sent).",
+          "suggestion": "Çdo formular i dorëzuar përfundon në një pasqyrë të vetme — nuk ka më nevojë të gjurmoni bashkëngjitjet e emailit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'ලැඳේ' is not a word, and the second half is colloquial and unclear.",
+          "suggestion": "ඉදිරිපත් කරන සෑම පෝරමයක්ම එකම දළ විශ්ලේෂණයකට එක් වේ — තවදුරටත් විද්‍යුත් තැපැල් ඇමුණුම් සොයමින් සිටීමට අවශ්‍ය නැත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Email\" is spelled in several ways; the settled spelling is ອີເມວ",
+          "suggestion": "ແບບຟອມທີ່ສົ່ງທຸກອັນຈະລົງໃນພາບລວມດຽວ — ບໍ່ຕ້ອງຕາມຫາໄຟລ໌ແນບອີເມວອີກຕໍ່ໄປ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -52,19 +52,46 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admins are called 'správce místnosti', which is the Room manager role.",
+          "suggestion": "Nastavte výchozí kvótu úložiště pro místnosti v tomto pracovním prostoru – administrátoři místností ji mohou později upravit pro jednotlivé místnosti.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'Raum-Admin' in the rest of the interface.",
+          "suggestion": "Legen Sie ein Standard-Speicherkontingent für Räume in diesem Arbeitsbereich fest – Raum-Admins können es später für einzelne Räume anpassen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The abbreviation 'αποθ. χώρου' in a full sentence looks unfinished, and a hyphen stands for the dash.",
+          "suggestion": "Ορίστε μια προεπιλεγμένη ποσόστωση αποθηκευτικού χώρου για τα δωμάτια σε αυτόν τον χώρο εργασίας — οι διαχειριστές δωματίων μπορούν να την προσαρμόσουν αργότερα για μεμονωμένα δωμάτια.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +103,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen pääkäyttäjä'.",
+          "suggestion": "Aseta oletustallennuskiintiö tämän työtilan huoneille. Huoneen järjestelmänvalvojat voivat myöhemmin muokata sitä yksittäisten huoneiden osalta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -88,7 +124,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'quota' is the settled 'քվոտա'; this string says 'չափաբաժին' (dose).",
+          "suggestion": "Սահմանեք այս աշխատանքային տարածքի սենյակների պահեստի լռելյայն քվոտան: Այն հետագայում կարող է ճշգրտվել յուրաքանչյուր սենյակի համար առանձին՝ սենյակի ադմինիստրատորի կողմից:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -112,7 +157,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ກຳນົດໂຄຕ້າບ່ອນຈັດເກັບຂໍ້ມູນເລີ່ມຕົ້ນສຳລັບຫ້ອງໃນພື້ນທີ່ເຮັດວຽກນີ້. ຜູ້ດູແລຫ້ອງສາມາດປັບປ່ຽນແຕ່ລະຫ້ອງໄດ້ໃນພາຍຫຼັງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -154,13 +208,31 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage quota is 'квота хранилища'; 'квота хранения' appears only in two strings.",
+          "suggestion": "Установите квоту хранилища по умолчанию для комнат в этом рабочем пространстве. Позже администраторы комнат смогут скорректировать ее для каждой комнаты индивидуально.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Quota and storage use other words than the settled terms.",
+          "suggestion": "මෙම වැඩ අවකාශයේ කාමර සඳහා පෙරනිමි ගබඩා කෝටාවක් සකසන්න. කාමර පරිපාලකයින්ට පසුව එය එක් එක් කාමරය සඳහා වෙනම සකස් කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -184,13 +256,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The clumsy passive 'може бити подешено ... од стране админа' does not agree with 'квота', and the role is 'администратор собе'.",
+          "suggestion": "Поставите подразумевану складишну квоту за собе у овом радном простору — администратори соба је касније могу прилагодити за појединачне собе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is administrator sobe elsewhere, not admin sobe.",
+          "suggestion": "Postavite podrazumevanu skladišnu kvotu za sobe u ovom radnom prostoru. Kasnije može biti podešeno za svaku sobu individualno od strane administratora sobe.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

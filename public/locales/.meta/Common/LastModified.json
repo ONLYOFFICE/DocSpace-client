@@ -142,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "ສຸດທະຍ້າຍ is a broken word and the word order is wrong; sibling labels say ດັດແກ້ຫຼ້າສຸດ",
+          "suggestion": "ດັດແກ້ຫຼ້າສຸດ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {

@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+          "suggestion": "Yedəkləmə xidmətinin söndürülməsi super administratorların ehtiyat nüsxə yaratmasına imkan verməyəcək. Avtomatik yedəkləmə aktivdirsə, o, deaktiv ediləcək. Davam etmək istədiyinizə əminsiniz?",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -142,7 +151,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' in most of the interface.",
+          "suggestion": "Dezactivarea serviciului de copiere de rezervă va împiedica superadministratorii să creeze copii de rezervă. Dacă este activată copierea automată, aceasta va fi dezactivată. Sigur doriți să continuați?",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +172,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is transliterated instead of using the settled term.",
+          "suggestion": "උපස්ථ සේවාව අක්‍රිය කිරීමෙන් සුපිරි පරිපාලකයින්ට උපස්ථ සෑදීමට නොහැකි වේ. ස්වයංක්‍රීය උපස්ථය සක්‍රිය කර ඇත්නම්, එය අක්‍රිය කරනු ලැබේ. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +199,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"backup-it\" and \"Backup-i automatik\" are left in English next to \"kopje rezervë\".",
+          "suggestion": "Çaktivizimi i shërbimit të kopjeve rezervë do të pengojë superadministratorët të krijojnë kopje rezervë. Nëse kopja rezervë automatike është e aktivizuar, ajo do të çaktivizohet. Jeni të sigurt që dëshironi të vazhdoni?",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -190,7 +226,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Broken word \"yöneticilernin\".",
+          "suggestion": "Yedekleme hizmetini devre dışı bırakmak, süper yöneticilerin yedek oluşturmasını engelleyecektir. Otomatik Yedekleme etkinse devre dışı bırakılacaktır. Devam etmek istediğinizden emin misiniz?",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

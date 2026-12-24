@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject is in the wrong case (المسؤولين) and disagrees with the coordinated nominative مسؤولو.",
+          "suggestion": "سيتمكن فقط <1>المسؤولون العامون</1> و<1>مسؤولو الغرف</1> من المجموعات المحددة من إنشاء غرف باستخدام هذا القالب.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,13 +55,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admins are called 'správci místností', which is the Room manager role.",
+          "suggestion": "Pomocí této šablony budou moci vytvářet místnosti pouze <1>supersprávci</1> a <1>administrátoři místností</1> z vybraných skupin.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The sibling hint and the rest of the interface use 'Raum-Admins'.",
+          "suggestion": "Nur <1>Super-Administratoren</1> und <1>Raum-Admins</1> aus den ausgewählten Gruppen können mit dieser Vorlage Räume erstellen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -76,19 +103,46 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'administrateur de salle' everywhere else, including the sibling hint, not 'administrateurs de salles'.",
+          "suggestion": "Seuls les <1>super-administrateurs</1> et les <1>administrateurs de salle</1> des groupes sélectionnés pourront créer des salles à partir de ce modèle.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Transliterated 'թեմփլեյտ' instead of the term 'կաղապար'. / 'template' is left as an untranslated loan; the settled term is 'կաղապար'.",
+          "suggestion": "Միայն ընտրված խմբերի <1>գերադմինիստրատորները</1> և <1>սենյակի ադմինները</1> կկարողանան ստեղծել սենյակներ այս կաղապարով։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role in general is meant, not the admins of one specific room.",
+          "suggestion": "Solo i <1>superamministratori</1> e gli <1>amministratori delle stanze</1> dei gruppi selezionati potranno creare stanze utilizzando questo modello.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,25 +154,61 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+          "suggestion": "선택한 그룹의 <1>슈퍼 관리자</1> 및 <1>방 관리자</1>만 이 템플릿을 사용하여 방을 생성할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "\"Admin\" is translated as \"guardian, ruler\"; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ພຽງແຕ່ <1>ຜູ້ດູແລລະບົບສູງສຸດ</1> ພ້ອມດ້ວຍ <1>ຜູ້ດູແລຫ້ອງ</1> ຈາກກຸ່ມທີ່ເລືອກເທົ່ານັ້ນທີ່ຈະສາມາດສ້າງຫ້ອງໂດຍໃຊ້ແມ່ແບບນີ້ໄດ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'From the selected groups' is attached to the room admins only, though it covers the Full admins too, and 'Telpas' has a stray capital.",
+          "suggestion": "Tikai atlasīto grupu <1>superadministratori</1> un <1>telpas administratori</1> varēs izveidot telpas, izmantojot šo veidni.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Kamerbeheerders' has a stray capital next to lowercase 'superbeheerders', and the groups are meant as origin ('uit').",
+          "suggestion": "Alleen <1>superbeheerders</1> en <1>kamerbeheerders</1> uit de geselecteerde groepen kunnen kamers maken met dit sjabloon.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -130,19 +220,46 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Administradores de salas' has a stray capital and differs from the role name 'administrador de sala' used in the sibling string.",
+          "suggestion": "Apenas <1>superadministradores</1> e <1>administradores de sala</1> dos grupos selecionados poderão criar salas utilizando este modelo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Administradores de sala' is capitalised mid-sentence while 'superadministradores' and the sibling string use lower case.",
+          "suggestion": "Apenas <1>superadministradores</1> e <1>administradores de sala</1> dos grupos selecionados poderão criar salas usando este modelo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The role is 'administrator de sală'; 'administratorii sălii' means the admins of one particular room.",
+          "suggestion": "Numai <1>superadministratorii</1> și <1>administratorii de sală</1> din grupurile selectate vor putea crea săli cu ajutorul acestui șablon.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +271,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Only' stands at the wrong place, the subjects lack the dative, and සමූහ is used for groups instead of කණ්ඩායම්.",
+          "suggestion": "මෙම සැකිල්ල භාවිතයෙන් කාමර සෑදීමට හැකි වන්නේ තෝරාගත් කණ්ඩායම්වල <1>සුපිරි පරිපාලකයින්ට</1> සහ <1>කාමර පරිපාලකයින්ට</1> පමණි.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

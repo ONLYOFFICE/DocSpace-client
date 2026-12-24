@@ -24,6 +24,171 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "AI tools follows the prefix form 'ИИ-инструменты' used by the interface.",
+          "suggestion": "Кошелек позволяет легко приобретать дополнения, такие как хранилище, ИИ-инструменты и резервные копии. Добавьте кредиты и выберите нужные вам <1>дополнения</1>, чтобы начать работу.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Le portefeuille vous permet d'acheter facilement des extensions telles que du stockage, des outils IA et des sauvegardes. Ajoutez des crédits et sélectionnez les <1>extensions</1> dont vous avez besoin pour commencer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Add-ons' is 'complementos' in the interface.",
+          "suggestion": "A Carteira permite que você adquira facilmente complementos como armazenamento, ferramentas de IA e backups. Adicione créditos e selecione os <1>complementos</1> de que precisa para começar.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Add-on is \"доповнення\" in most billing strings; \"надбудова\" names the same thing differently.",
+          "suggestion": "Гаманець дозволяє легко купувати доповнення, такі як сховище, інструменти AI та резервні копії. Додайте кредити та виберіть потрібні <1>доповнення</1>, щоб почати.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Add-on shares the word dodatak with plugin, and tool is alat, not alatka.",
+          "suggestion": "Novčanik vam omogućava da lako kupite dodatne usluge kao što su skladište, AI alati i rezervne kopije. Dodajte kredite i izaberite <1>dodatne usluge</1> koje su vam potrebne da biste počeli.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+          "suggestion": "Cüzdan, depolama, AI araçları ve yedeklemeler gibi ek hizmetleri kolayca satın almanıza olanak tanır. Kredi ekleyin ve başlamak için ihtiyacınız olan <1>ek hizmetleri</1> seçin.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+          "suggestion": "Το Πορτοφόλι σάς επιτρέπει να αγοράζετε εύκολα επεκτάσεις όπως αποθηκευτικό χώρο, εργαλεία AI και αντίγραφα ασφαλείας. Προσθέστε πιστώσεις και επιλέξτε τις <1>επεκτάσεις</1> που χρειάζεστε για να ξεκινήσετε.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The storage add-on is 'shramba', and AI tools are 'AI orodja' in the rest of the billing pages.",
+          "suggestion": "Denarnica vam omogoča enostaven nakup dodatkov, kot so shramba, AI orodja in varnostne kopije. Dodajte kredite in izberite <1>dodatke</1>, ki jih potrebujete za začetek.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word is spelled 'krediitti' in the rest of the interface.",
+          "suggestion": "Lompakon avulla voit helposti ostaa lisäosia, kuten tallennustilaa, AI-työkaluja ja varmuuskopioita. Lisää krediittejä ja valitse tarvitsemasi <1>lisäosat</1> aloittaaksesi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The add-on is 'dublējumkopijas' in the interface, not 'atsargkopijas'.",
+          "suggestion": "Maks ļauj jums viegli iegādāties papildinājumus, piemēram, krātuvi, MI rīkus un dublējumkopijas. Pievienojiet kredītus un atlasiet nepieciešamos <1>papildinājumus</1>, lai sāktu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "\"backup-e\" is left in English, while a backup is \"kopje rezervë\".",
+          "suggestion": "Portofoli ju lejon të blini lehtësisht shtesa si hapësirë ruajtëse, mjete IA dhe kopje rezervë. Shtoni kredite dhe zgjidhni <1>shtesat</1> që ju nevojiten për të filluar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

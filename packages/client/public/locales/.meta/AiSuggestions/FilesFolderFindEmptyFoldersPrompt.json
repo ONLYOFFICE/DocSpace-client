@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt-BR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Locations to exclude' (to leave out of the search) is 'locais a excluir', and 'excluir' is the interface word for 'delete', used in that sense one sentence earlier.",
+          "suggestion": "Encontre as pastas vazias dentro da pasta atual e mostre onde estão, sem excluí-las. Se essa informação não for fornecida, pergunte-me a profundidade de pastas e os locais a desconsiderar.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'folder' is not the settled 'թղթապանակ'. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Գտեք դատարկ թղթապանակները ընթացիկ թղթապանակի ներսում և ցույց տվեք դրանց գտնվելու վայրը՝ առանց ջնջելու։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ թղթապանակների խորության և բացառվող վայրերի մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε τους κενούς φακέλους μέσα στον τρέχοντα φάκελο και δείξτε τις θέσεις τους χωρίς να τους διαγράψετε. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το βάθος των φακέλων και τις θέσεις που πρέπει να εξαιρεθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong clitic order: 'ki jih naj izključiš' must be 'ki naj jih izključiš'.",
+          "suggestion": "Poišči prazne mape v trenutni mapi in prikaži, kje se nahajajo, ne da bi jih izbrisal. Če ti podatki niso navedeni, me vprašaj o globini map in mestih, ki naj jih izključiš.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni dosjet bosh brenda dosjes aktuale dhe tregoni vendndodhjen e tyre pa i fshirë. Nëse ky informacion nuk është dhënë, më pyetni për thellësinë e dosjeve dhe vendet që duhen përjashtuar.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

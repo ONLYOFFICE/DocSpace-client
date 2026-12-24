@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"definições\" instead of \"configurações\"; this string uses the other word.",
+          "suggestion": "O pedido de autorização não é válido. Verifique o URI de redirecionamento nas definições da aplicação",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Authorization is التفويض in all OAuth strings, not التخويل.",
+          "suggestion": "طلب التفويض غير صالح. تحقق من عنوان URI لإعادة التوجيه في إعدادات التطبيق",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "vi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'xác thực' is authentication; an OAuth authorization request is 'yêu cầu ủy quyền'.",
+          "suggestion": "Yêu cầu ủy quyền không hợp lệ. Kiểm tra URI chuyển hướng trong cài đặt ứng dụng",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Application settings\" is translated as settings of an application form",
+          "suggestion": "ຄຳຮ້ອງຂໍການອະນຸຍາດບໍ່ຖືກຕ້ອງ. ກວດສອບ URI ການປ່ຽນເສັ້ນທາງໃນການຕັ້ງຄ່າແອັບພລິເຄຊັນ",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is written \"Payer\" in the sibling messages about insufficient funds, but \"payer\" here.",
+          "suggestion": "Your wallet has insufficient funds. Please reach out to the Payer (<1>{{email}}</1>) to top it up and try the purchase again.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,19 +43,46 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The ablative \"ödəyicidən\" does not fit \"əlaqə saxlayın\", and the last part does not say whose balance is topped up and that the purchase is retried.",
+          "suggestion": "Cüzdanınızda kifayət qədər vəsait yoxdur. Xahiş edirik, onu doldurmaq üçün ödəyici ilə (<1>{{email}}</1>) əlaqə saxlayın və yenidən satın almağa cəhd edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The Payer role is \"платец\", not \"плащащ\", and the comma closing the clause is missing. / Payer is 'плащащия' here, but the role is named 'платец'.",
+          "suggestion": "Портфейлът ви няма достатъчно средства. Моля, свържете се с платеца (<1>{{email}}</1>), за да го зареди, и опитайте отново покупката.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The payer role is labelled 'Plátce', here 'platitel'.",
+          "suggestion": "Vaše peněženka má nedostatečný zůstatek. Kontaktujte prosím plátce (<1>{{email}}</1>), aby ji doplnil, a zkuste nákup znovu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,7 +94,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says that the reader will top up the wallet, while only the payer can do it.",
+          "suggestion": "Το πορτοφόλι σας έχει ανεπαρκή κεφάλαια. Παρακαλούμε επικοινωνήστε με τον πληρωτή (<1>{{email}}</1>) για να το φορτίσει και δοκιμάστε ξανά την αγορά.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -76,7 +121,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Wallet is left in English instead of portefeuille.",
+          "suggestion": "Votre portefeuille dispose de fonds insuffisants. Veuillez contacter le payeur (<1>{{email}}</1>) pour le recharger et réessayer l'achat.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -94,7 +148,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Payer is 「支払人」 and top up is 「チャージ」 in the interface",
+          "suggestion": "あなたのウォレットの残高が不足しています。支払人（<1>{{email}}</1>）に連絡してチャージした後、再度購入を試みてください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,31 +169,76 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Uses the informal \"you\" (ເຈົ້າ); the interface addresses the user with ທ່ານ.",
+          "suggestion": "ກະເປົ໋າເງິນຂອງທ່ານມີເງິນບໍ່ພຽງພໍ. ກະລຸນາຕິດຕໍ່ຜູ້ຈ່າຍເງິນ (<1>{{email}}</1>) ເພື່ອເຕີມເງິນ ແລະລອງຊື້ອີກຄັ້ງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'e-talcī' is not a word; the wallet is 'maks'.",
+          "suggestion": "Jūsu makā nav pietiekami daudz līdzekļu. Lūdzu, sazinieties ar maksātāju (<1>{{email}}</1>), lai to papildinātu, un mēģiniet vēlreiz veikt pirkumu.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for topping up the wallet is 'opwaarderen', not 'bijvullen'. / Top up is 'opwaarderen' in most strings, not 'bijvullen'.",
+          "suggestion": "Uw portemonnee heeft onvoldoende saldo. Neem contact op met de betaler (<1>{{email}}</1>) om deze op te waarderen en probeer de aankoop opnieuw.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Prosimy skontaktuj się' mixes a polite plural formula with an informal imperative, and it is unclear who tops up.",
+          "suggestion": "Twój portfel nie ma wystarczających środków. Skontaktuj się z płatnikiem (<1>{{email}}</1>), aby go doładował, i spróbuj ponownie dokonać zakupu.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"contacto\" instead of \"contato\"; this string uses the other word.",
+          "suggestion": "A sua carteira tem fundos insuficientes. Por favor, entre em contacto com o pagador (<1>{{email}}</1>) para recarregar e tentar a compra novamente.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +250,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its period, and what to retry is lost.",
+          "suggestion": "Fondurile din portofelul dvs. sunt insuficiente. Vă rugăm să contactați plătitorul (<1>{{email}}</1>) pentru a-l alimenta și să încercați din nou achiziția.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +271,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'මිලදී ගැනීම උත්සාහ කිරීමට' lacks the dative, and the wallet is 'මුදල් පසුම්බිය' instead of the settled 'පසුම්බිය'.",
+          "suggestion": "ඔබේ පසුම්බියේ ප්‍රමාණවත් අරමුදල් නොමැත. කරුණාකර එය පිරවීමට ගෙවන්නා (<1>{{email}}</1>) අමතා, නැවත මිලදී ගැනීමට උත්සාහ කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The comma closing the subordinate clause before 'a skúste' is missing.",
+          "suggestion": "Vaša peňaženka nemá dostatočný zostatok. Prosím, kontaktujte platiteľa (<1>{{email}}</1>), aby ju doplnil, a skúste nákup znova.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,13 +313,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal 'ти' address while the sibling messages about funds are formal.",
+          "suggestion": "Ваш новчаник нема довољно средстава. Контактирајте платиоца (<1>{{email}}</1>) да допуни новчаник и покушајте поново да извршите куповину.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while the interface and the sibling messages are formal.",
+          "suggestion": "Vaš novčanik nema dovoljno sredstava. Kontaktirajte platioca (<1>{{email}}</1>) da dopuni novčanik i pokušajte ponovo da izvršite kupovinu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +349,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Payer is \"платник\" everywhere else, and \"щоб поповнити його\" grammatically refers to the payer instead of the wallet.",
+          "suggestion": "У вашому гаманці недостатньо коштів. Будь ласка, зверніться до платника (<1>{{email}}</1>), щоб він поповнив гаманець, а потім повторіть покупку.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

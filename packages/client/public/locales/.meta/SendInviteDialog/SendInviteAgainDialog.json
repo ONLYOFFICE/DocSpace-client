@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'Selected' users is lost, and the Pending status is called معلقة instead of its name قيد الانتظار.",
+          "suggestion": "سيتم إرسال الدعوة مرة أخرى إلى المستخدمين المحددين الذين حالتهم 'قيد الانتظار'.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case after 'an' (dative instead of accusative, article missing), and the invitation is sent, not just a link.",
+          "suggestion": "Die Einladung wird erneut an die ausgewählten Benutzer mit dem Status \"Ausstehend\" gesendet.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -82,7 +100,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'with the Pending status' is attached to the sending instead of the users, and the sentence ends with a Latin full stop.",
+          "suggestion": "Հրավերը կրկին կուղարկվի «Սպասող» կարգավիճակ ունեցող ընտրված օգտատերերին:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,13 +121,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Pending describes the selected users, but the translation says the invitation is sent with the pending status.",
+          "suggestion": "「保留中」ステータスの選択されたユーザーに、招待状が再度送信されます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The quoted status does not match the label shown in the interface, '보류 중'.",
+          "suggestion": "'보류 중' 상태의 선택된 사용자에게 초대장이 다시 전송됩니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,13 +157,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Pending status is shown as 'Gaida apstiprinājumu' in the interface, not 'Gaida'.",
+          "suggestion": "Uzaicinājums atkal tiks nosūtīts atlasītajiem lietotājiem ar statusu \"Gaida apstiprinājumu\".",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The user list shows this status as 'in afwachting', not 'In behandeling'.",
+          "suggestion": "De uitnodiging wordt opnieuw verzonden naar de geselecteerde gebruikers met de status 'Uitnodiging in afwachting'.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,13 +205,31 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'selecționați' is used for 'selectați', the form used everywhere else.",
+          "suggestion": "Invitația va fi trimisă din nou utilizatorilor selectați cu statutul 'În așteptare'.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Straight single quotes are not used for quoting in Russian.",
+          "suggestion": "Приглашение будет отправлено еще раз выбранным пользователям со статусом «Ожидание».",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

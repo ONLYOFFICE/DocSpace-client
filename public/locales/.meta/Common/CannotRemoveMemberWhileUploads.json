@@ -34,13 +34,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Feminine 'الدفعة' takes 'تنتهي', and 'جريان عمليات الرفع' is unnatural.",
+          "suggestion": "لا يمكن إزالة العضو أثناء تنفيذ عمليات الرفع ({{count}}). انتظر حتى تنتهي الدفعة ثم أعد المحاولة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"Partiyının\" is misspelled, and \"partiya\" is not used for a batch of uploads.",
+          "suggestion": "Yükləmələr davam edərkən ({{count}}) üzvü silmək olmaz. Bütün yükləmələrin bitməsini gözləyin, sonra yenidən cəhd edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,13 +106,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"քանի մինչ\" is a broken conjunction, and \"խմբաքանակի\" is a goods-lot term.",
+          "suggestion": "Հնարավոր չէ հեռացնել անդամին, քանի դեռ վերբեռնումներն ընթացքի մեջ են ({{count}}): Սպասեք, մինչև բոլոր ֆայլերը վերբեռնվեն, ապա կրկին փորձեք:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal infinitives (Attendere, riprovare) while the interface addresses the user as 'tu', and 'batch' is left as jargon.",
+          "suggestion": "Impossibile rimuovere il membro mentre i caricamenti sono in corso ({{count}}). Attendi il completamento dei caricamenti, quindi riprova.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -130,7 +166,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Zakończenie wsadu' is technical jargon that a user will not understand for a batch of uploads.",
+          "suggestion": "Nie można usunąć członka podczas trwającego przesyłania ({{count}}). Poczekaj, aż wszystkie pliki zostaną przesłane, a następnie spróbuj ponownie.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -184,7 +229,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Током отпремања у току' is a clumsy repetition, and the message speaks in the first person ('I cannot').",
+          "suggestion": "Није могуће уклонити члана док је отпремање у току ({{count}}). Сачекајте да се серија заврши, па покушајте поново.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

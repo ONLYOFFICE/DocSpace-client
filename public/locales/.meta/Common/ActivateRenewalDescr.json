@@ -70,19 +70,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Lataa se alapuolelta' reads as downloading the renewal from below, while the user must upload the file there.",
+          "suggestion": "Aktivoidaksesi jo ostamasi jatkotilauksen lataa sen tiedosto palveluun alla ja klikkaa Aktivoi-painiketta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The user must upload the license renewal, but the French says to download it.",
+          "suggestion": "Pour activer le renouvellement que vous avez déjà acheté, téléversez-le ci-dessous et cliquez sur le bouton Activer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'renewal' is translated as 'update', which on this page means product updates; the sibling string calls it 'նորացում'.",
+          "suggestion": "Արդեն գնված նորացումն ակտիվացնելու համար վերբեռնեք այն ստորև և սեղմեք Ակտիվացնել կոճակը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +133,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Activate\" is the non-word ກະດຳການ, so the sentence is unreadable and names a button that does not exist; the button is ເປີດໃຊ້",
+          "suggestion": "ເພື່ອເປີດໃຊ້ການຕໍ່ອາຍຸທີ່ທ່ານໄດ້ຊື້ໄວ້ແລ້ວ, ໃຫ້ອັບໂຫຼດມັນຢູ່ລຸ່ມນີ້ ແລະ ຄລິກປຸ່ມ ເປີດໃຊ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -142,19 +178,46 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'renewal' became 'actualizarea' (update), 'already' is lost, and the button is labelled 'Activați', not 'Activare'.",
+          "suggestion": "Pentru a activa reînnoirea deja cumpărată, încărcați-o mai jos și faceți clic pe butonul Activați.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Renewal is 'продление' in the neighbouring strings of the same page; 'возобновление' means resumption and cannot be bought or uploaded.",
+          "suggestion": "Чтобы активировать уже купленное продление, загрузите его ниже и нажмите кнопку «Активировать».",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button name is left in English although the button itself is translated.",
+          "suggestion": "ඔබ මිලදීගත් අලුත් කිරීම සක්‍රිය කිරීමට, එය පහතින් උඩුගත කර 'සක්‍රිය කරන්න' බොත්තම ක්ලික් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +235,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is 'отпремити', not 'поставити'.",
+          "suggestion": "Да бисте активирали обнову коју сте већ купили, отпремите је испод и кликните на дугме Активирај.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is otpremiti elsewhere.",
+          "suggestion": "Da biste aktivirali obnovu koju ste već kupili, otpremite je ispod i kliknite na dugme Aktiviraj.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,13 +271,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Renewal is \"поновлення\"; \"оновлення\" means a software update.",
+          "suggestion": "Щоб активувати поновлення, яке ви вже купили, завантажте його нижче та натисніть «Активувати».",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Kích hoạt gia hạn gói bạn đã mua' says the plan was bought instead of the renewal, and 'tải lên' has no object.",
+          "suggestion": "Để kích hoạt bản gia hạn bạn đã mua, hãy tải bản gia hạn đó lên bên dưới và nhấp vào nút Kích hoạt.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

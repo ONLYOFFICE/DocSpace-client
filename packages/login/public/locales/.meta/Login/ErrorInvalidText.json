@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative ending is missing on \"iş sahəsi\".",
+          "suggestion": "10 saniyədən sonra <1>iş sahəsinə</1> yönləndiriləcəksiniz",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,37 +55,91 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'na pracovního prostoru' has the wrong preposition for the genitive.",
+          "suggestion": "Za 10 sekund budete přesměrováni do <1>pracovního prostoru</1>",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'auf die Arbeitsbereich' has the wrong gender and preposition.",
+          "suggestion": "In 10 Sekunden werden Sie zum <1>Arbeitsbereich</1> weitergeleitet",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "A feminine article is followed by a masculine noun in the genitive.",
+          "suggestion": "Σε 10 δευτερόλεπτα θα ανακατευθυνθείτε στον <1>χώρο εργασίας</1>",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'a la página de el espacio de trabajo' lacks the contraction and adds a page that is not in the source.",
+          "suggestion": "Dentro de 10 segundos se le redirigirá al <1>espacio de trabajo</1>",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The destination must be in the illative: 'työtilaan'.",
+          "suggestion": "10 sekunnin kuluttua sinut ohjataan <1>työtilaan</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'En 10 secondes' means within a duration of 10 seconds; the delay before the redirect is 'dans 10 secondes'.",
+          "suggestion": "Dans 10 secondes, vous serez redirigé vers <1>l'espace de travail</1>",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -88,7 +151,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong article gender: 'alla spazio' must be 'allo spazio'.",
+          "suggestion": "Tra 10 secondi sarai reindirizzato allo <1>spazio di lavoro</1>",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +172,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'10초 내에' means within 10 seconds; the redirect happens after 10 seconds.",
+          "suggestion": "10초 후에 <1>워크스페이스</1>로 리디렉션됩니다",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,31 +193,76 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'uz darbvietas' means 'on the workspace'; the direction needs the accusative.",
+          "suggestion": "Pēc 10 sekundēm jūs tiksiet novirzīts uz <1>darbvietu</1>",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "extra_content",
+          "severity": "major",
+          "description": "The article is doubled: 'naar de de werkruimte'.",
+          "suggestion": "Over 10 seconden wordt u doorgestuurd naar de <1>werkruimte</1>",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition 'na' does not agree with the genitive 'przestrzeni roboczej'.",
+          "suggestion": "Za 10 sekund nastąpi przekierowanie do <1>przestrzeni roboczej</1>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Gender error: 'espaço de trabalho' is masculine, so 'para o'.",
+          "suggestion": "Em 10 segundos será redirecionado para o <1>espaço de trabalho</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The feminine article 'a' does not agree with the masculine 'espaço'.",
+          "suggestion": "Em 10 segundos, você será redirecionado para o <1>espaço de trabalho</1>",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -148,7 +274,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case after 'на': 'перенаправлены на рабочего пространства'.",
+          "suggestion": "Через 10 секунд вы будете перенаправлены в <1>рабочее пространство</1>",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
@@ -160,49 +295,121 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The preposition 'na' does not go with the genitive 'pracovného priestoru'.",
+          "suggestion": "O 10 sekúnd budete presmerovaní do <1>pracovného priestoru</1>",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Wrong case: 'na delovnega prostora' should be 'v delovni prostor'.",
+          "suggestion": "Čez 10 sekund boste preusmerjeni v <1>delovni prostor</1>",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Starts in lower case, \"për 10 sekonda\" is a wrong time phrase, and \"te\" needs the nominative. / Starts in lower case, \"për 10 sekonda\" is a wrong time phrase, and \"te\" needs the nominative.",
+          "suggestion": "Pas 10 sekondash do të ridrejtoheni te <1>hapësira e punës</1>",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'На' needs the accusative, not 'радног простора', and the letter 'ћ' is broken in 'бићете'.",
+          "suggestion": "За 10 секунди бићете преусмерени на <1>радни простор</1>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive 'radnog prostora' is wrong after 'preusmereni'; the accusative is needed.",
+          "suggestion": "Za 10 sekundi bićete preusmereni u <1>radni prostor</1>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The dative ending is missing: 'çalışma alanı yönlendirileceksiniz' is ungrammatical. / The dative ending is missing: 'çalışma alanı yönlendirileceksiniz' is ungrammatical.",
+          "suggestion": "10 saniye içinde <1>çalışma alanına</1> yönlendirileceksiniz",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'на робочого простору' has a wrong case after the preposition.",
+          "suggestion": "Через 10 секунд вас буде перенаправлено до <1>робочого простору</1>",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Trong 10 giây' means within or for 10 seconds; a delay is 'Sau 10 giây'.",
+          "suggestion": "Sau 10 giây, bạn sẽ được chuyển hướng đến <1>không gian làm việc</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

@@ -22,7 +22,61 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Wallet' is capitalized here, while most messages write 'your wallet balance'.",
+          "suggestion": "Your wallet balance updates automatically after the funds arrive. You can top up again, including by card.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Kartla dahil olmak üzere' is ungrammatical.",
+          "suggestion": "Para hesaba geçtikten sonra cüzdan bakiyeniz otomatik olarak güncellenir. Kartla ödeme dahil olmak üzere yeniden para yükleyebilirsiniz.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Можете да попълните отново' has no object and reads as filling something in again.",
+          "suggestion": "Балансът на портфейла ви се актуализира автоматично след постъпването на средствата. Можете да попълните портфейла отново, включително с карта.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+          "suggestion": "Vəsait daxil olduqdan sonra cüzdanınızın balansı avtomatik yenilənir. Siz yenidən, o cümlədən kartla, balansı artıra bilərsiniz.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

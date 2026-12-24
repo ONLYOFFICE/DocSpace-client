@@ -160,7 +160,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Back up' is transliterated instead of the settled උපස්ථ.",
+          "suggestion": "ආරම්භ කිරීමට පෙර ඔබේ දත්ත උපස්ථ කිරීමට අපි නිර්දේශ කරමු.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

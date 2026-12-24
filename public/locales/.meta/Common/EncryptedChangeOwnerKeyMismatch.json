@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The ending \"-ə\" does not fit most names, and the plural \"onların\" is a calque of singular \"they\" for one user.",
+          "suggestion": "Sahibliyi {{user}} adlı istifadəçiyə ötürmək mümkün deyil: onun şifrələmə açarı dəyişib və etibarlı sayılmayıb. Açarı yenidən yoxlayın və cəhd edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,13 +55,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'jejich' is used of one person, and 'nebyl důvěryhodný' says the key was untrustworthy instead of not trusted by the user.",
+          "suggestion": "Nelze převést vlastnictví na {{user}}: šifrovací klíč tohoto uživatele se změnil a nebyl označen jako důvěryhodný. Znovu ověřte klíč a zkuste to znovu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The capitalised 'Ihr Verschlüsselungsschlüssel' reads as 'your key', while the other user's key has changed.",
+          "suggestion": "Eigentumsübertragung an {{user}} nicht möglich: Der Verschlüsselungsschlüssel dieses Benutzers hat sich geändert und wurde nicht als vertrauenswürdig eingestuft. Überprüfen Sie den Schlüssel erneut und versuchen Sie es noch einmal.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Heidän' is plural but refers to one user; Finnish singular is 'hänen'.",
+          "suggestion": "Omistajuutta ei voi siirtää käyttäjälle {{user}}: hänen salausavaimensa on muuttunut eikä sitä ole hyväksytty luotettavaksi. Vahvista avain uudelleen ja yritä uudelleen.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +118,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"կրկնակի փորձեք\" means \"try doubly\"; try again is կրկին փորձեք.",
+          "suggestion": "Հնարավոր չէ փոխանցել սեփականությունը {{user}}-ին. նրա կոդավորման բանալին փոխվել է և հավաստված չի եղել: Վերստին ստուգեք բանալին և կրկին փորձեք:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Impersonal infinitives (Verificare, riprovare) in an interface that addresses the user as 'tu'.",
+          "suggestion": "Impossibile trasferire la proprietà a {{user}}: la sua chiave di cifratura è cambiata e non è stata ritenuta affidabile. Verifica nuovamente la chiave e riprova.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,7 +166,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'nav uzticēta' means 'was not entrusted', not 'is not trusted', and one user is called 'they'.",
+          "suggestion": "Nevar nodot īpašumtiesības lietotājam {{user}}: viņa šifrēšanas atslēga ir mainīta un nav atzīta par uzticamu. Atkārtoti verificējiet atslēgu un mēģiniet vēlreiz.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,7 +187,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Nie był zaufany' reads as if the key had not been trusted before; the new key was not accepted as trusted.",
+          "suggestion": "Nie można przenieść własności do {{user}}: klucz szyfrowania tej osoby uległ zmianie i nie został uznany za zaufany. Zweryfikuj ponownie klucz i spróbuj jeszcze raz.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -136,13 +208,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Não foi confiada' is a wrong passive of 'confiar em', and 'deles' is plural for a single user.",
+          "suggestion": "Não é possível transferir a propriedade para {{user}}: a chave de criptografia dessa pessoa mudou e não foi marcada como confiável. Verifique novamente a chave e tente de novo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "One user is meant, so 'lor' is wrong; 'nu a fost de încredere' says the key was unreliable, not that it was not accepted; 'Re-verificați' takes no hyphen.",
+          "suggestion": "Nu se poate transfera proprietatea către {{user}}: cheia sa de criptare s-a schimbat și nu a fost acceptată ca fiind de încredere. Reverificați cheia și încercați din nou.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,31 +250,76 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The plural 'ich' copies the English singular 'they' for one user, and 'overte znova a skúste znova' is clumsy.",
+          "suggestion": "Nie je možné preniesť vlastníctvo na používateľa {{user}}: jeho šifrovací kľúč sa zmenil a nebol označený ako dôveryhodný. Overte kľúč znova a zopakujte pokus.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Ni bil zaupan\" means \"was not entrusted\", not \"was not trusted\", and \"njihov\" is plural for one user.",
+          "suggestion": "Lastništva ni mogoče prenesti na uporabnika {{user}}: njegov šifrirni ključ se je spremenil in ni bil potrjen kot zaupanja vreden. Znova preverite ključ in poskusite znova.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The prefix \"ri\" is written together with the verb: \"Riverifikoni\".",
+          "suggestion": "Nuk mund të transferohet pronësia te {{user}}: çelësi i tyre i enkriptimit ka ndryshuar dhe nuk u besua. Riverifikoni çelësin dhe provoni përsëri.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Није поверен' means 'was not entrusted'; the key was not accepted as trusted. The message also speaks in the first person.",
+          "suggestion": "Није могуће пренети власништво на {{user}}: кључ за шифровање овог корисника је промењен и није прихваћен као поуздан. Поново верификујте кључ и покушајте поново.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'Nije bio pouzdan' says that the key was unreliable, not that it was not trusted; 'njihov' does not agree with a single user.",
+          "suggestion": "Nije moguće preneti vlasništvo na korisnika {{user}}: njegov ključ za šifrovanje se promenio i nije potvrđen kao pouzdan. Ponovo verifikujte ključ i pokušajte ponovo.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +331,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Singular \"they\" is copied as the plural \"їхній\" although one user is named.",
+          "suggestion": "Неможливо передати право власності користувачу {{user}}: його ключ шифрування змінився і не був підтверджений як довірений. Повторно перевірте ключ і спробуйте знову.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

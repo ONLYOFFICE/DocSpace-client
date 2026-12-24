@@ -22,13 +22,31 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "\"Disable\" is capitalized in the middle of the sentence, unlike the sibling guest and enable strings.",
+          "suggestion": "If you disable these users, they won’t be able to log in to the workspace, while their documents and data will remain intact.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The فاء and comma after the إذا clause are missing, and 'سيتم المحافظة' does not agree in gender. / The فاء and comma after the إذا clause are missing, and 'سيتم المحافظة' does not agree in gender.",
+          "suggestion": "إذا قمت بتعطيل هؤلاء المستخدمين، فلن يتمكنوا من تسجيل الدخول إلى مساحة العمل، بينما ستبقى مستنداتهم وبياناتهم محفوظة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,13 +58,31 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The verb 'Деактивирате' is capitalized in the middle of the sentence.",
+          "suggestion": "Ако деактивирате тези потребители, те няма да могат да влязат в работното пространство, но техните документи и данни ще останат непокътнати.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'zakázat' for users while the button and status use 'deaktivovat'.",
+          "suggestion": "Pokud tyto uživatele deaktivujete, nebudou se moci přihlásit do pracovního prostoru, ale jejich dokumenty a data zůstanou nedotčeny.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +100,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'estes usuarios' is not Spanish; it must be 'estos usuarios'.",
+          "suggestion": "Si desactiva a estos usuarios, no podrán iniciar sesión en el espacio de trabajo, mientras que sus documentos y datos permanecerán intactos.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is not the settled 'օգտատեր', and invisible zero-width characters are left in the text. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Եթե անջատեք այս օգտատերերին, նրանք չեն կարողանա մուտք գործել աշխատանքային տարածք, մինչդեռ նրանց փաստաթղթերն ու տվյալները կմնան անփոփոխ:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +148,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Several users are meant but the text says 「このユーザー」, and there is a stray space after the comma",
+          "suggestion": "これらのユーザーを無効にすると、ワークスペースにログインできなくなりますが、ドキュメントやデータはそのまま残ります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -112,7 +175,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Kamēr' reads as 'as long as', so the users seem blocked only while the documents remain intact.",
+          "suggestion": "Ja atspējosiet šos lietotājus, viņi nevarēs pieteikties darbvietā, bet viņu dokumenti un dati paliks neskarti.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,25 +196,61 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+          "suggestion": "Jeśli dezaktywujesz tych użytkowników, nie będą mogli zalogować się w przestrzeni roboczej. Ich dokumenty i dane pozostaną nienaruszone.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"utilizador\" instead of \"usuário\", \"ativar\" instead of \"habilitar\", \"iniciar sessão\" instead of \"login\"; this string uses the other word.",
+          "suggestion": "Se desativar esses utilizadores, eles não conseguirão iniciar sessão no espaço de trabalho, enquanto os seus documentos e dados permanecerão intactos.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The dominant pair is 'ativar/desativar'.",
+          "suggestion": "Se você desativar esses usuários, eles não conseguirão fazer login no espaço de trabalho, enquanto seus documentos e dados permanecerão intactos.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural 'acești utilizatori' is followed by the singular 'acesta nu va putea'.",
+          "suggestion": "Dacă dezactivați acești utilizatori, aceștia nu se vor putea conecta la spațiul de lucru, dar documentele și datele lor vor rămâne intacte.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +262,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The word for users is misspelled and 'disable' is not the settled term used by the button.",
+          "suggestion": "ඔබ මෙම පරිශීලකයින් අක්‍රිය කළහොත්, ඔවුන්ගේ ලේඛන සහ දත්ත නොවෙනස්ව පවතින නමුත් ඔවුන්ට වැඩ අවකාශයට පිවිසීමට නොහැකි වනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +289,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"this user\" although the string is about several users.",
+          "suggestion": "Nëse i çaktivizoni këta përdorues, ata nuk do të mund të hyjnë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tyre do të mbeten të paprekura.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
@@ -196,13 +322,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest version of the dialog says \"деактивувати\"; people are not switched off.",
+          "suggestion": "Якщо ви деактивуєте цих користувачів, вони не зможуть увійти до робочого простору, але їхні документи та дані залишаться недоторканими.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Vô hiệu hóa' is capitalized in the middle of the sentence, unlike the sibling guest and enable strings.",
+          "suggestion": "Nếu bạn vô hiệu hóa những người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

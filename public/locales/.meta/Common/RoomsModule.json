@@ -46,7 +46,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Ehtiyat otağı\" reads as a spare room; it is the room where the backup is stored.",
+          "suggestion": "Ehtiyat nüsxə otağı",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -59,6 +68,14 @@
           "suggestion": "Архивна стая",
           "checked_at": "2026-04-13T07:43:32.768Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The option that saves the backup to a room reads as 'Archiving of rooms', which is a different function.",
+          "suggestion": "Стая за резервни копия",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -73,6 +90,14 @@
           "suggestion": "Záloha místností or Zálohování místností (noun phrase equivalent to convey 'Backup of rooms' as a label)",
           "checked_at": "2026-04-13T07:43:15.552Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Reads 'back up the rooms', while the option chooses a room as the place where the backup is saved.",
+          "suggestion": "Místnost pro zálohy",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -86,7 +111,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The genitive is missing after Δωμάτιο.",
+          "suggestion": "Δωμάτιο αντιγράφων ασφαλείας",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -105,6 +139,14 @@
           "suggestion": "Huoneen varmuuskopio (room backup) or Huoneiden varmuuskopiointi (backing up of rooms)",
           "checked_at": "2026-04-13T07:43:47.464Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says 'room to be backed up', while the option selects the room where the backup is stored.",
+          "suggestion": "Varmuuskopiohuone",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -130,13 +172,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The option is a room where the backup is stored; the translation means \"backup of a room\"",
+          "suggestion": "バックアップ用ルーム",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface and in the description under this option, not '룸'.",
+          "suggestion": "백업 방",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -154,13 +214,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room is 'kamer', not 'ruimte', and backup is spelled 'back-up'.",
+          "suggestion": "Back-upkamer",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The option is the room where the backup is stored, but the translation says 'backup of a room'.",
+          "suggestion": "Pokój na kopie zapasowe",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -178,25 +256,61 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+          "suggestion": "Sală pentru copii de rezervă",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The option selects a room where the backup is saved; 'Резервная комната' means a spare room.",
+          "suggestion": "Комната для резервной копии",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'backing up rooms', while the option is the room where the backup is stored.",
+          "suggestion": "උපස්ථ කාමරය",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'backup of a room', while the option is a room in which the backup is stored.",
+          "suggestion": "Miestnosť na zálohy",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -209,6 +323,14 @@
           "suggestion": "Varnostno kopiranje sobe (using singular genitive 'sobe' to match English singular 'room')",
           "checked_at": "2026-04-13T07:45:33.842Z",
           "checked_by": "claude-code/haiku"
+        },
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says 'backing up of rooms', but the option means the room where the backup is saved.",
+          "suggestion": "Soba za varnostne kopije",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null
@@ -216,7 +338,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as 'a spare room'; the option is a backup that is stored in a room.",
+          "suggestion": "Соба за резервне копије",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -234,25 +365,61 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Option for saving a backup to a room; \"Резервна кімната\" means a spare room.",
+          "suggestion": "Кімната для резервної копії",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Phòng dự phòng' means a spare room; backup is 'sao lưu' everywhere else.",
+          "suggestion": "Phòng sao lưu",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Room is translated as 空间 (space), which can be read as backup storage space; the description under it speaks of 房间. / Room is translated as '空间' instead of '房间'; the option means a backup room.",
+          "suggestion": "备份房间",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says \"a spare room\"; the option means a room for the backup.",
+          "suggestion": "Dhoma e kopjeve rezervë",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

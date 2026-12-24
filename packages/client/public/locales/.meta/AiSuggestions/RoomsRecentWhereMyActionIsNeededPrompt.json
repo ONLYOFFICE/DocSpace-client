@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The prompt asks to find 'situations' in rooms instead of the rooms themselves, and the sentence is clumsy.",
+          "suggestion": "找出包含需要我处理的任务、问题、审批或文档的最近的房间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Հայտնաբերեք վերջին սենյակները, որոնք պարունակում են առաջադրանքներ, հարցեր, հաստատումներ կամ փաստաթղթեր, որոնք պահանջում են իմ մասնակցությունը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ ծավալի, ցանկալի արդյունքի և կարևոր սահմանափակումների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με το...' reads as 'ask using the...'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εντοπίστε τα πρόσφατα δωμάτια που περιέχουν εργασίες, ερωτήματα, εγκρίσεις ή έγγραφα που απαιτούν ενέργεια από εμένα. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου το ακριβές εύρος, το επιθυμητό αποτέλεσμα και τους σημαντικούς περιορισμούς.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Identifikoni dhomat e kohëve të fundit që përmbajnë detyra, pyetje, miratime ose dokumente që kërkojnë veprimin tim. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

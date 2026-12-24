@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room admins in general are meant, not the admins of one specific room; the role description says 'amministratori delle stanze'.",
+          "suggestion": "I set di competenze vengono creati dagli amministratori delle stanze. Quando qualcuno ti invita a uno di essi, appare qui.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is called 'administratorzy pokoi' in all other strings, not 'pokojów'.",
+          "suggestion": "Zestawy umiejętności tworzą administratorzy pokoi. Gdy ktoś zaprosi Cię do zestawu, pojawi się on tutaj.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ຊຸດທັກສະຖືກສ້າງໂດຍຜູ້ດູແລຫ້ອງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າຊຸດທັກສະໃດໜຶ່ງ, ມັນຈະປະກົດຢູ່ທີ່ນີ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

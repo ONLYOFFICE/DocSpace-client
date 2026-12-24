@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Addresses the user in the plural while the other login strings use the singular.",
+          "suggestion": "لقد طلبت تغيير عنوان البريد الإلكتروني في حسابك على {{organizationName}} {{productName}}. للمتابعة، يرجى تسجيل الدخول باستخدام بيانات اعتمادك الحالية.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"siz bir istəyiniz olub\" is broken, and \"hesab parametrləri\" means account settings, not credentials.",
+          "suggestion": "{{organizationName}} {{productName}} hesabınızdakı e-poçt ünvanını dəyişmək üçün sorğu göndərmisiniz. Davam etmək üçün cari giriş məlumatlarınızla daxil olun.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -46,7 +64,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Zadal/a jste' with a slash is clumsy; the rest of the login pages use the neutral plural form.",
+          "suggestion": "Požádali jste o změnu e-mailové adresy u svého účtu {{organizationName}} {{productName}}. Chcete-li pokračovat, přihlaste se prosím pomocí svých stávajících přihlašovacích údajů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +97,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'muuttamaan sähköpostiosoitteen tililläsi' has the wrong government, and a space is missing before the hyphen after a name of several words.",
+          "suggestion": "Olet pyytänyt vaihtamaan {{organizationName}} {{productName}} -tilisi sähköpostiosoitteen. Jatka kirjautumalla sisään nykyisillä tunnistetiedoillasi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -118,19 +154,46 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The bare imperative after 'Om verder te gaan' is wrong, and the compound with the product name needs a hyphen.",
+          "suggestion": "U heeft aangevraagd om het e-mailadres van uw {{organizationName}} {{productName}}-account te wijzigen. Meld u aan met uw huidige inloggegevens om verder te gaan.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Proszę zaloguj się' is ungrammatical, and 'Zażądałeś' addresses only men.",
+          "suggestion": "Otrzymaliśmy prośbę o zmianę adresu e-mail na Twoim koncie {{organizationName}} {{productName}}. Aby kontynuować, zaloguj się przy użyciu aktualnych danych uwierzytelniających.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Brazilian 'Você solicitou', 'faça login usando suas credenciais'; the locale says 'iniciar sessão'.",
+          "suggestion": "Solicitou a alteração do endereço de e-mail da sua conta {{organizationName}} {{productName}}. Para prosseguir, inicie sessão com as suas credenciais atuais.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +205,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'folosind informații de conectare curente' lacks the article.",
+          "suggestion": "Ați solicitat schimbarea adresei de e-mail pentru contul dvs. {{organizationName}} {{productName}}. Pentru a continua, vă rugăm să vă autentificați folosind informațiile de conectare curente.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,13 +232,31 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Požiadali ste zmenu' lacks the preposition 'o', and the possessive must be 'svojich'.",
+          "suggestion": "Požiadali ste o zmenu e-mailovej adresy na účte {{organizationName}} {{productName}}. Ak chcete pokračovať, prihláste sa pomocou svojich aktuálnych prihlasovacích údajov.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Wrong comma after 'Za nadaljevanje', and 'vašimi' should be the reflexive 'svojimi'.",
+          "suggestion": "Zahtevali ste spremembo e-poštnega naslova v svojem računu {{organizationName}} {{productName}}. Za nadaljevanje se prijavite s svojimi trenutnimi poverilnicami.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -178,13 +268,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'емаил' is a wrong spelling of 'имејл', and the address is informal.",
+          "suggestion": "Затражили сте промену имејл адресе на свом {{organizationName}} {{productName}} налогу. Да бисте наставили, пријавите се користећи своје тренутне креденцијале.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address on a login page that otherwise uses the formal form, and credentials are akreditivi elsewhere.",
+          "suggestion": "Zatražili ste promenu email adrese na svom {{organizationName}} {{productName}} nalogu. Da biste nastavili, prijavite se koristeći svoje trenutne akreditive.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

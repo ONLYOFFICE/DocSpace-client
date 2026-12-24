@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article before \"on-brand experience\".",
+          "suggestion": "Upload your logo or generate it from text to provide an on-brand experience to your users. These settings will affect all of your workspaces.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -46,13 +55,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Poskytněte uživatelům zážitek s ohledem na značku' is a calque of 'on-brand experience' nobody would write.",
+          "suggestion": "Nahrajte své logo nebo jej vygenerujte z textu a nabídněte uživatelům prostředí ve stylu vaší značky. Tato nastavení ovlivní všechny vaše pracovní prostory.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+          "suggestion": "Laden Sie Ihr Logo hoch oder generieren Sie es aus Text, um Ihren Benutzern ein markengerechtes Erlebnis zu bieten. Diese Einstellungen wirken sich auf alle Ihre Arbeitsbereiche aus.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -76,7 +103,16 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The French tells the user to download the logo instead of uploading it.",
+          "suggestion": "Téléversez votre logo ou générez-le à partir d'un texte pour offrir une expérience de marque à vos utilisateurs. Ces paramètres s'appliquent à tous vos espaces de travail.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -118,25 +154,61 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "English 'on-brand' is left in the Dutch sentence.",
+          "suggestion": "Upload uw logo of genereer het aan de hand van tekst om uw gebruikers een ervaring te bieden die bij uw merk past. Deze instellingen zijn van invloed op al uw werkruimtes.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Pokazywać użytkownikom branding marki' is a tautology and does not convey the on-brand experience.",
+          "suggestion": "Prześlij swoje logo lub wygeneruj je z tekstu, aby zapewnić użytkownikom środowisko zgodne z Twoją marką. Ustawienia te zostaną zastosowane we wszystkich Twoich przestrzeniach roboczych.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'afectarão' is the pre-reform spelling; the interface uses the current orthography ('afetarão').",
+          "suggestion": "Carregue o seu logótipo ou gere-o a partir de texto para proporcionar uma experiência de marca aos seus utilizadores. Estas definições afetarão todos os seus espaços de trabalho.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The article before 'experiência' is missing and 'experiência de marca' is a calque of 'on-brand experience'.",
+          "suggestion": "Carregue seu logotipo ou gere-o a partir de texto para oferecer aos seus usuários uma experiência alinhada à sua marca. Essas configurações afetarão todos os seus espaços de trabalho.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +232,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English 'on-brand' was left in the Slovak sentence.",
+          "suggestion": "Nahrajte svoje logo alebo ho vygenerujte z textu, aby ste používateľom poskytli prostredie v súlade s vašou značkou. Tieto nastavenia ovplyvnia všetky vaše pracovné priestory.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,13 +259,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Logo is 'логотип' in the labels of the same page.",
+          "suggestion": "Отпремите свој логотип или га генеришите из текста како бисте корисницима пружили искуство у складу са вашим брендом. Ова подешавања ће утицати на све ваше радне просторе.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Logo is mostly logotip.",
+          "suggestion": "Otpremite svoj logotip ili ga generišite iz teksta kako biste korisnicima pružili iskustvo u skladu sa vašim brendom. Ova podešavanja će uticati na sve vaše radne prostore.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +307,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Logo is '徽标' in the section title and settings, but stays in English here.",
+          "suggestion": "上传企业徽标或通过文本生成，为用户提供品牌化体验。此设置将应用于所有工作区。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Uploader is a tool for رفع; أداة التحميل reads as a downloader.",
+          "suggestion": "قم بتضمين أداة الرفع حتى يتمكن المستخدمون من رفع المستندات إلى مساحة عملك دون الحاجة للتسجيل. اختر أنواع الملفات المسموح برفعها.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "English 'uploader' is left in; the preset is called 'Nahrávač' in the interface.",
+          "suggestion": "Vložte nahrávač, aby uživatelé mohli do vašeho pracovního prostoru nahrávat dokumenty bez registrace. Vyberte povolené typy souborů pro nahrávání.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -58,13 +76,31 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "uploader is left in English. / uploader is left in English.",
+          "suggestion": "Ενσωματώστε το εργαλείο μεταφόρτωσης ώστε οι χρήστες να μπορούν να μεταφορτώνουν έγγραφα στον χώρο εργασίας σας χωρίς εγγραφή. Επιλέξτε τους επιτρεπόμενους τύπους αρχείων για μεταφόρτωση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Upload is 'subir' here and 'carga' in the next sentence.",
+          "suggestion": "Incruste el cargador para que los usuarios puedan cargar documentos en su espacio de trabajo sin registrarse. Elija los tipos de archivo permitidos para la carga.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -76,19 +112,46 @@
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Téléchargeur' and 'télécharger' read as download, and the infinitive is mixed with the imperative. / Uploader and upload are translated with the word used for Download.",
+          "suggestion": "Intégrez l'outil de téléversement afin que les utilisateurs puissent téléverser des documents dans votre espace de travail sans inscription. Choisissez les types de fichiers autorisés pour le téléversement.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' is 'ներկառուցել' on this page; here it reads 'install the uploader in such a way'.",
+          "suggestion": "Ներկառուցեք վերբեռնիչը, որպեսզի օգտատերերը կարողանան առանց գրանցման փաստաթղթեր վերբեռնել ձեր աշխատանքային տարածք։ Ընտրեք վերբեռնման համար թույլատրելի ֆայլերի տեսակները։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Infinitives and 'vostro' while the page addresses the user with 'tu'.",
+          "suggestion": "Incorpora l'uploader in modo che gli utenti possano caricare documenti nel tuo spazio di lavoro senza registrazione. Scegli i tipi di file consentiti per il caricamento.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +163,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Embed is '임베드' in all sibling descriptions, not '삽입'.",
+          "suggestion": "등록 없이 사용자가 워크스페이스에 문서를 업로드할 수 있도록 업로더를 임베드하세요. 업로드할 수 있는 파일 형식을 선택하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,31 +184,76 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Iegulieties' tells the user to lie down; the verb for embedding is 'Ieguliet'.",
+          "suggestion": "Ieguliet augšupielādētāju, lai lietotāji varētu augšupielādēt dokumentus jūsu darbvietā bez reģistrēšanās. Izvēlieties atļautos failu tipus augšupielādei.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Embed is 'insluiten' in this section, not 'integreren'.",
+          "suggestion": "Sluit de uploader in zodat gebruikers zonder registratie documenten naar uw werkruimte kunnen uploaden. Kies de bestandstypen die mogen worden geüpload.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' is 'osadź' in all other presets, not 'wbuduj'.",
+          "suggestion": "Osadź uploader, aby użytkownicy mogli przesyłać dokumenty do Twojej przestrzeni roboczej bez rejestracji. Wybierz dozwolone typy plików do przesyłania.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Incorpore o uploader para que os utilizadores possam carregar documentos para o seu espaço de trabalho sem registo. Escolha os tipos de ficheiro permitidos para carregamento.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Embed' is 'incorporar' in the rest of the interface; 'embuta' is used only here.",
+          "suggestion": "Incorpore o uploader para que os usuários possam fazer upload de documentos para o seu espaço de trabalho sem registro. Escolha os tipos de arquivo permitidos para upload.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
@@ -160,7 +277,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "The English 'uploader' is left in the Slovak sentence.",
+          "suggestion": "Vložte nástroj na nahrávanie, aby mohli používatelia nahrávať dokumenty do vášho pracovného priestoru bez registrácie. Vyberte povolené typy súborov na nahrávanie.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,19 +298,46 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "\"Embedni uploader-in\" is English with Albanian endings; other strings say \"Ngulitni\" and \"Ngarkuesi\".",
+          "suggestion": "Ngulitni ngarkuesin që përdoruesit të mund të ngarkojnë dokumente në hapësirën tuaj të punës pa regjistrim. Zgjidhni llojet e skedarëve të lejuara për ngarkim.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека', not 'фајл'.",
+          "suggestion": "Уградите алат за отпремање како би корисници могли да отпреме документе у ваш радни простор без регистрације. Изаберите дозвољене типове датотека за отпремање.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is datoteka, not fajl; upload is otpremiti elsewhere.",
+          "suggestion": "Ugradite uploader tako da korisnici mogu da otpreme dokumente u vaš radni prostor bez registracije. Izaberite dozvoljene tipove datoteka za otpremanje.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

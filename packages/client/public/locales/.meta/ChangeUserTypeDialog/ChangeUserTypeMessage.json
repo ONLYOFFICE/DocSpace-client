@@ -22,19 +22,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Missing article before the second type: \"moved to the ... type\".",
+          "suggestion": "Users with the <strong>'{{ firstType }}'</strong> type will be moved to the <strong>'{{ secondType }}'</strong> type.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Two different quote styles are used for the two types in one sentence. / Two different quote styles are used for the two types in one sentence.",
+          "suggestion": "سيتم نقل المستخدمين من النوع <strong>'{{ firstType }}'</strong> إلى النوع <strong>'{{ secondType }}'</strong>.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Past tense says the type has already been changed, while the dialog warns about a future change; \"type\" is \"növ\", not \"tip\".",
+          "suggestion": "<strong>'{{ firstType }}'</strong> növünə malik istifadəçilər <strong>'{{ secondType }}'</strong> növünə keçiriləcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -58,7 +85,16 @@
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sentence lacks its final period.",
+          "suggestion": "Οι χρήστες με τον τύπο <strong>'{{ firstType }}'</strong> θα μετακινηθούν στον τύπο <strong>'{{ secondType }}'</strong>.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
@@ -70,7 +106,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Käyttäjät siirretään tyypiksi' (users are moved to be a type) is a calque that does not work in Finnish.",
+          "suggestion": "Käyttäjien, joiden tyyppi on <strong>’{{ firstType }}’</strong>, uudeksi tyypiksi vaihdetaan <strong>’{{ secondType }}’</strong>.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +127,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The sentence ends with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "<strong>'{{ firstType }}'</strong> տեսակի օգտատերերը կտեղափոխվեն <strong>'{{ secondType }}'</strong> տեսակի։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -118,13 +172,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'type' is a het-word, so 'de ... type' is wrong, and the article is missing before the second type.",
+          "suggestion": "Gebruikers met het type <strong>'{{ firstType }}'</strong> worden verplaatst naar het type <strong>'{{ secondType }}'</strong>.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The space before the first type name is missing, so the words run together.",
+          "suggestion": "Użytkownicy o rodzaju <strong>'{{ firstType }}'</strong> zostaną przeniesieni do rodzaju <strong>'{{ secondType }}'</strong>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -154,7 +226,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for users is misspelled and the relation 'with the type' is ungrammatical.",
+          "suggestion": "<strong>'{{ firstType }}'</strong> වර්ගයේ පරිශීලකයින් <strong>'{{ secondType }}'</strong> වර්ගයට ගෙන යනු ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +253,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The letter 'ћ' in 'биће' is broken into 'ц' with a combining accent.",
+          "suggestion": "Корисници са типом <strong>'{{ firstType }}'</strong> биће премештени у тип <strong>'{{ secondType }}'</strong>.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -203,6 +293,21 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The English word \"type\" is left at the end of the sentence.",
+          "suggestion": "Përdoruesit me llojin <strong>'{{ firstType }}'</strong> do të transferohen në llojin <strong>'{{ secondType }}'</strong>.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

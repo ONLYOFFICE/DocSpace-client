@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"{{currency}} hər {{amount}}\" copies the English order and lacks the postposition \"üçün\".",
+          "suggestion": "Ayda hər {{amount}} üçün {{currency}} <1>(min {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -64,7 +73,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The Spanish abbreviation of 'mínimo' is 'mín.' with an accent.",
+          "suggestion": "{{currency}} por {{amount}}/mes <1>(mín. {{minValue}} {{storageUnit}})</1>",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -94,13 +112,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "critical",
+          "description": "The English word \"per\" is left in the text",
+          "suggestion": "{{amount}}あたり{{currency}}/月 <1>(最小 {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'{{currency}} 1개월당 {{amount}}' does not say that the price is charged per storage amount.",
+          "suggestion": "{{amount}}당 {{currency}}/월 <1>(최소 {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -130,7 +166,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation \"mín.\" needs a period.",
+          "suggestion": "{{currency}} por {{amount}}/mês <1>(mín. {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +187,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'per' is lost, so the price and the storage amount run together; the sibling PerStorage has 'pentru'.",
+          "suggestion": "{{currency}} pentru {{amount}}/lună <1>(min {{minValue}} {{storageUnit}})</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +208,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The word 'per' is lost, so price and storage amount stand side by side without a relation.",
+          "suggestion": "{{amount}} සඳහා මසකට {{currency}} <1>(අවම {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,13 +253,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Birim' does not mean 'per', so the price phrase is unintelligible.",
+          "suggestion": "{{amount}}/ay başına {{currency}} <1>(min {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation \"мін.\" needs a full stop, as in MinCurrency.",
+          "suggestion": "{{currency}} за {{amount}}/місяць <1>(мін. {{minValue}}{{storageUnit}})</1>",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
@@ -208,7 +289,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "'per' is lost, so the price and the amount stand side by side as two unrelated numbers; the sibling PerStorage has a slash.",
+          "suggestion": "{{currency}}/{{amount}}/月 <1>（最低 {{minValue}} {{storageUnit}}）</1>",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

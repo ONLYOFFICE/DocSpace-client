@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The masculine 'został zainstalowany' does not fit every inserted name; the sibling message uses the impersonal 'Zainstalowano'.",
+          "suggestion": "Zainstalowano {{name}} bez instrukcji z szablonu, ponieważ nie udało się ich zapisać.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settled European Portuguese interface term is \"modelo\" instead of \"template\"; this string uses the other word.",
+          "suggestion": "{{name}} foi instalado sem as instruções do modelo, pois não foi possível guardá-las.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Masculine 'je bil nameščen' does not agree when the installed item is a knowledge base or has a feminine name; the sibling string avoids this.",
+          "suggestion": "Nameščeno brez navodil predloge, ker jih ni bilo mogoče shraniti: {{name}}.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'mould' instead of the settled term for template.",
+          "suggestion": "සැකිල්ලේ උපදෙස් සුරැකිය නොහැකි වූ බැවින් {{name}} ඒවා නොමැතිව ස්ථාපනය කරන ලදී.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

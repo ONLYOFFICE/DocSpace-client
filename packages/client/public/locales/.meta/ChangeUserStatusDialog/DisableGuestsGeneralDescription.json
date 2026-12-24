@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Enabling an account is تفعيل in the user strings of the same dialog, but تمكين here. / Enabling an account is تفعيل in the user strings of the same dialog, but تمكين here.",
+          "suggestion": "يمكنك لاحقًا حذف الضيوف المعطلين أو تفعيلهم إذا لزم الأمر.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses 'zakázat/povolit' for guests while the button and status use 'deaktivovat/aktivovat'.",
+          "suggestion": "Deaktivované hosty můžete později v případě potřeby smazat nebo aktivovat.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -64,7 +82,16 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The personal 'a' is missing before persons as direct object, unlike the sibling user string.",
+          "suggestion": "Si es necesario, más tarde puede eliminar o activar a los invitados desactivados.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
@@ -82,13 +109,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'disabled guests' is translated as 'guests with limited abilities' (people with disabilities).",
+          "suggestion": "Հետագայում կարող եք ջնջել կամ միացնել անջատված հյուրերին, եթե անհրաժեշտ լինի:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Delete is 'eliminare' in the interface and in the same text for users, not 'cancellare'.",
+          "suggestion": "Se necessario, è possibile eliminare o abilitare in seguito gli ospiti disabilitati.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -106,13 +151,31 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Disabled guests\" is translated as \"handicapped guests\"",
+          "suggestion": "ທ່ານສາມາດລຶບ ຫຼື ເປີດໃຊ້ງານແຂກທີ່ຖືກປິດການໃຊ້ງານໃນພາຍຫຼັງໄດ້ ຖ້າຕ້ອງການ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'viesus ar invaliditāti' means guests with a disability instead of disabled guest accounts.",
+          "suggestion": "Ja nepieciešams, vēlāk varat izdzēst vai iespējot atspējotos viesus.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -124,13 +187,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+          "suggestion": "W razie potrzeby możesz później usunąć lub aktywować dezaktywowanych gości.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Says \"guests with a disability\" instead of \"disabled (deactivated) guests\"; \"excluir\" and \"hóspedes\" are also not the interface terms.",
+          "suggestion": "Posteriormente, pode eliminar ou ativar os convidados desativados, se necessário.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -154,7 +235,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "The word for 'enable' is spelled differently from the settled form.",
+          "suggestion": "අවශ්‍ය නම්, ඔබට පසුව අක්‍රිය කළ අමුත්තන් මකා දැමීමට හෝ සක්‍රිය කිරීමට හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {

@@ -46,13 +46,31 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_tag",
+          "severity": "minor",
+          "description": "The link covers only 'Zásadách ochrany' and cuts the document name in half.",
+          "suggestion": "Více informací o vymazání vašeho účtu a údajů s ním spojených naleznete v našich <1>Zásadách ochrany osobních údajů</1>.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "Speaks about deleting the portal instead of the user's account.",
+          "suggestion": "Erfahren Sie mehr über das Löschen Ihres Kontos und der zugehörigen Daten in unserer <1>Datenschutzerklärung</1>.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -142,7 +160,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'să luați la cunoștință' and 'suprimarea contului' are bureaucratic calques, and 'our' is lost.",
+          "suggestion": "Consultați <1>Politica noastră de confidențialitate</1> pentru a afla mai multe despre ștergerea contului și a datelor asociate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -166,19 +193,46 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The document is called 'Politika zasebnosti' in the rest of the interface.",
+          "suggestion": "Oglejte si našo <1>Politiko zasebnosti</1>, če želite izvedeti več o brisanju računa in podatkov, povezanih z njim.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'Privacy policy' is left in English although the interface has 'Политика приватности', and 'подацима' has the wrong case.",
+          "suggestion": "Погледајте нашу <1>Политику приватности</1> да бисте сазнали више о брисању налога и података повезаних са њим.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The policy link is left in English, and 'podacima povezanim' has the wrong case.",
+          "suggestion": "Pogledajte našu <1>Politiku privatnosti</1> da biste saznali više o brisanju naloga i podataka povezanih sa njim.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {

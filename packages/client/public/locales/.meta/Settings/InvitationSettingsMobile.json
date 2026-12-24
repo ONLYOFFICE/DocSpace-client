@@ -30,6 +30,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The description lacks its final full stop, unlike the neighbouring descriptions.",
+          "suggestion": "配置工作区内部成员及外部访客的邀请选项。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The guest role is 'konuk' in the interface, not 'misafir', and external is 'harici'. / Guest is 'konuk' in the interface, not 'misafir'.",
+          "suggestion": "Çalışma alanınızın dahili üyeleri ve harici konukları için davet seçeneklerini yapılandırın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ko-KR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Member is '멤버' in the interface, not '구성원'.",
+          "suggestion": "워크스페이스의 내부 멤버 및 외부 게스트를 위한 초대 옵션을 구성하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+          "suggestion": "Διαμορφώστε τις επιλογές πρόσκλησης για τα εσωτερικά μέλη και τους εξωτερικούς επισκέπτες του χώρου εργασίας σας.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Member is 'dalībnieks', not 'loceklis'.",
+          "suggestion": "Konfigurējiet uzaicinājumu opcijas jūsu darbvietas iekšējiem dalībniekiem un ārējiem viesiem.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The Guest type is \"Mysafir\", not \"të ftuar\".",
+          "suggestion": "Konfiguroni opsionet e ftesës për anëtarët e brendshëm dhe mysafirët e jashtëm të hapësirës suaj të punës.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Guests' does not use the settled term.",
+          "suggestion": "ඔබේ වැඩ අවකාශයේ අභ්‍යන්තර සාමාජිකයින් සහ බාහිර අමුත්තන් සඳහා ආරාධනා විකල්ප වින්‍යාස කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

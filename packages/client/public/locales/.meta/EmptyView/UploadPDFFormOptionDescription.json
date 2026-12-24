@@ -30,6 +30,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "fr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'Téléchargez-le' reads as download; the settled term for upload is 'téléverser'. / Upload is translated with the word used for Download.",
+          "suggestion": "Sélectionnez un formulaire PDF prêt à l'emploi disponible dans l'espace de travail et téléversez-le dans l'espace.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'formular PDF gata disponibil' is a calque that reads as broken; Romanian says 'gata făcut'.",
+          "suggestion": "Selectați un formular PDF gata făcut, disponibil în spațiul de lucru, și încărcați-l în spațiu.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Upload' is 'завантажити', not 'передати'. / Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+          "suggestion": "Виберіть готову PDF-форму, доступну в робочому просторі, і завантажте її до простору.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload is رفع, not تحميل, and the plural address differs from the sibling strings.",
+          "suggestion": "اختر نموذج PDF جاهزًا متاحًا في مساحة العمل وارفعه إلى المساحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

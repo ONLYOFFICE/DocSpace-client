@@ -24,6 +24,81 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Спросите меня имя файла' has wrong government: спросить у кого что, or спросить кого о чем.",
+          "suggestion": "Найдите комнату, в которой находится определённый файл. Спросите у меня имя файла или его тему и любые детали, которые помогут сузить поиск.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop.",
+          "suggestion": "Գտեք սենյակը, որտեղ գտնվում է որոշակի ֆայլ։ Հարցրեք ինձ ֆայլի անունը կամ թեման և ցանկացած մանրամասն, որը կարող է նվազեցնել որոնման շրջանակը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Запитайте мене назву\" has two accusative objects; \"запитати\" a person needs \"про\", as in the other prompts.",
+          "suggestion": "Знайдіть кімнату, у якій міститься певний файл. Запитайте мене про назву файлу або його тему та про будь-які деталі, що допоможуть звузити пошук.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Ρωτήστε με το όνομα' reads as 'ask using the name'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Βρείτε το δωμάτιο που περιέχει ένα συγκεκριμένο αρχείο. Ζητήστε μου το όνομα ή το θέμα του αρχείου και κάθε λεπτομέρεια που μπορεί να περιορίσει την αναζήτηση.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Gjeni dhomën që përmban një skedar të caktuar. Më pyetni për emrin ose temën e skedarit dhe çdo detaj që mund të ngushtojë kërkimin.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

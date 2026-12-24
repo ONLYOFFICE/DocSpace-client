@@ -142,7 +142,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled 'Salvează', not 'Salvare'.",
+          "suggestion": "Actualizați setările de limbă și fus orar pentru a le potrivi cu spațiul dvs. de lucru, apoi faceți clic pe Salvează pentru a aplica modificările.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +163,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The button name 'Save' is left in English while the button is translated.",
+          "suggestion": "ඔබේ වැඩ අවකාශයට ගැළපෙන පරිදි භාෂාව සහ වේලා කලාපයේ සැකසුම් යාවත්කාලීන කර, වෙනස්කම් යෙදීමට 'සුරකින්න' ක්ලික් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,7 +190,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The button is labelled \"Ruani\", not \"Ruaj\".",
+          "suggestion": "Përditësoni cilësimet e gjuhës dhe të zonës kohore për t'i përshtatur me hapësirën tuaj të punës, pastaj klikoni Ruani për të zbatuar ndryshimet.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {

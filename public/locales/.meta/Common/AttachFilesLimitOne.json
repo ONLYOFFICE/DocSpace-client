@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "An AI chat is '对话' in the interface, not '聊天'.",
+          "suggestion": "本次对话一次只能处理一个文件。请移除已附加的文件后再添加其他文件。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'chat' is the settled 'զրույց'; this string says 'չաթ'/'չատ'.",
+          "suggestion": "Այս զրույցը միաժամանակ աշխատում է միայն մեկ ֆայլի հետ: Մեկ ուրիշը ավելացնելու համար հեռացրեք կցված ֆայլը:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Cyrl-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is 'ћаскање', not 'чат'.",
+          "suggestion": "Ово ћаскање ради само са једном датотеком истовремено. Уклоните приложену датотеку да бисте додали другу.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat is ćaskanje in most strings.",
+          "suggestion": "Ovo ćaskanje radi samo sa jednom datotekom istovremeno. Uklonite priloženu datoteku da biste dodali drugu.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Addresses the user informally, while the sibling message about the file limit uses the formal form.",
+          "suggestion": "Ta klepet deluje z eno datoteko naenkrat. Odstranite pripeto datoteko, da dodate drugo.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+          "suggestion": "Bu söhbət eyni anda yalnız bir faylla işləyir. Başqasını əlavə etmək üçün əlavə edilmiş faylı silin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Chat uses another word than the settled term.",
+          "suggestion": "මෙම කතාබහ වරකට එක් ගොනුවක් සමඟ පමණක් ක්‍රියා කරයි. තවත් එකක් එක් කිරීමට අමුණා ඇති ගොනුව ඉවත් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

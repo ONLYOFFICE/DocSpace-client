@@ -28,187 +28,466 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "critical",
+          "description": "Only says 'Keep this window open'; the warning that canceling means starting over is lost.",
+          "suggestion": "يرجى عدم إغلاق هذه النافذة حتى يكتمل الإعداد — إذا ألغيت العملية، فسيتعين عليك البدء من جديد.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "The translation only says \"Keep this window open\"; until when and the warning about starting over are missing.",
+          "suggestion": "Quraşdırma bitənə qədər bu pəncərəni bağlamayın — ləğv etsəniz, yenidən başlamalı olacaqsınız.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only \"Keep the window open\" is left; the reason and the consequence of canceling are lost.",
+          "suggestion": "Моля, не затваряйте този прозорец, докато настройването не приключи — ако го отмените, ще трябва да започнете отначало.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says 'Keep this window open'; the warning that cancelling means starting over is lost.",
+          "suggestion": "Nezavírejte prosím toto okno, dokud se nastavení nedokončí — pokud ho zrušíte, budete muset začít znovu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Loses that the window must stay open until setup is finished and that canceling means starting over.",
+          "suggestion": "Bitte schließen Sie dieses Fenster nicht, bis die Einrichtung abgeschlossen ist — wenn Sie abbrechen, müssen Sie von vorn beginnen.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only says 'keep this window open'; the condition and the warning that canceling means starting over are lost.",
+          "suggestion": "Μην κλείσετε αυτό το παράθυρο μέχρι να ολοκληρωθεί η ρύθμιση — αν την ακυρώσετε, θα χρειαστεί να ξεκινήσετε από την αρχή.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Says only 'Keep this window open' and loses the warning that canceling means starting over.",
+          "suggestion": "No cierre esta ventana hasta que finalice la configuración: si la cancela, tendrá que empezar de nuevo.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only 'Keep this window open' is left; the reason and the warning that cancelling means starting over are lost.",
+          "suggestion": "Älä sulje tätä ikkunaa, ennen kuin käyttöönotto on valmis — jos peruutat, sinun on aloitettava alusta.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only \"Keep this window open\" is left; the warning that canceling means starting over is lost.",
+          "suggestion": "Veuillez ne pas fermer cette fenêtre avant la fin de la configuration — si vous annulez, vous devrez tout recommencer.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only \"Leave this window open\" remains; the condition and the warning about starting over are lost.",
+          "suggestion": "Խնդրում ենք չփակել այս պատուհանը, մինչև կարգավորումն ավարտվի — եթե չեղարկեք, ստիպված կլինեք նորից սկսել:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only says 'Keep this window open'; the time limit and the warning that canceling means starting over are lost.",
+          "suggestion": "Non chiudere questa finestra fino al termine della configurazione: se annulli, dovrai ricominciare da capo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Lost: until setup is finished, and the warning that cancelling means starting over",
+          "suggestion": "セットアップが完了するまで、このウィンドウを閉じないでください — キャンセルすると、最初からやり直す必要があります。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only says to keep the window open; the condition 'until setup is finished' and the warning about starting over are missing.",
+          "suggestion": "설정이 완료될 때까지 이 창을 닫지 마세요 — 취소하면 처음부터 다시 시작해야 합니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says \"keep this window open\"; the warning that cancelling means starting over is missing.",
+          "suggestion": "ກະລຸນາຢ່າປິດໜ້າຕ່າງນີ້ຈົນກວ່າການຕັ້ງຄ່າຈະສຳເລັດ — ຖ້າທ່ານຍົກເລີກ, ທ່ານຈະຕ້ອງເລີ່ມໃໝ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only says 'Keep this window open' and drops the warning that cancelling means starting over.",
+          "suggestion": "Lūdzu, neaizveriet šo logu, kamēr iestatīšana nav pabeigta — ja atcelsiet, būs jāsāk no jauna.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The condition and the warning that cancelling means starting over are missing.",
+          "suggestion": "Sluit dit venster niet voordat de installatie is voltooid — als u annuleert, moet u opnieuw beginnen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The condition 'until setup is finished' and the warning about starting over are missing.",
+          "suggestion": "Nie zamykaj tego okna do zakończenia konfiguracji — jeśli ją anulujesz, trzeba będzie zacząć od nowa.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says 'Keep this window open'; the warning that cancelling means starting over is missing.",
+          "suggestion": "Não feche esta janela até a configuração estar concluída — se cancelar, terá de começar de novo.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "It only says 'Keep this window open'; the warning that canceling means starting over is lost.",
+          "suggestion": "Não feche esta janela até que a configuração seja concluída — se você cancelar, precisará começar de novo.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The warning that cancelling means starting over, and until when to wait, is lost.",
+          "suggestion": "Nu închideți această fereastră până la finalizarea configurării — dacă anulați, va trebui să o luați de la capăt.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The warning lost its condition and consequence: wait until setup is finished, cancelling means starting over.",
+          "suggestion": "Не закрывайте это окно до завершения настройки: если вы прервете ее, придется начать заново.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says 'keep this window open'; until when and the warning about starting over are lost.",
+          "suggestion": "සැකසීම අවසන් වන තුරු කරුණාකර මෙම කවුළුව වසන්න එපා — ඔබ අවලංගු කළහොත්, නැවත මුල සිට ආරම්භ කිරීමට සිදු වේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only says 'keep this window open' and loses the warning that cancelling means starting over.",
+          "suggestion": "Nezatvárajte toto okno, kým sa nastavenie nedokončí — ak ho zrušíte, budete musieť začať odznova.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says \"Leave this window open\"; the condition and the warning about starting over are missing.",
+          "suggestion": "Ne zapirajte tega okna, dokler nastavitev ni končana — če jo prekličete, boste morali začeti znova.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says \"keep this window open\"; until when, and that cancelling means starting over, is lost.",
+          "suggestion": "Ju lutemi mos e mbyllni këtë dritare derisa të përfundojë konfigurimi — nëse e anuloni, do t'ju duhet të filloni nga e para.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says 'Keep this window open'; the reason and the warning that cancelling means starting over are missing.",
+          "suggestion": "Не затварајте овај прозор док се подешавање не заврши — ако откажете, мораћете да почнете испочетка.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only 'keep this window open' is translated; the condition and the warning about starting over are lost.",
+          "suggestion": "Ne zatvarajte ovaj prozor dok se podešavanje ne završi — ako otkažete, moraćete da počnete ispočetka.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says \"Keep this window open\"; the warning that cancelling means starting over is lost.",
+          "suggestion": "Lütfen kurulum tamamlanana kadar bu pencereyi kapatmayın — iptal ederseniz baştan başlamanız gerekir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "Only \"don't close this window\" is translated; the condition and the warning about starting over are lost.",
+          "suggestion": "Не закривайте це вікно до завершення налаштування — якщо ви скасуєте його, доведеться почати спочатку.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "stale_translation",
+          "severity": "major",
+          "description": "Only says 'Keep this window open'; the warning that canceling means starting over is lost.",
+          "suggestion": "Vui lòng không đóng cửa sổ này cho đến khi thiết lập xong — nếu hủy, bạn sẽ phải bắt đầu lại từ đầu.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The condition 'until setup is finished' and the warning that canceling means starting over are lost.",
+          "suggestion": "在设置完成之前，请不要关闭此窗口 — 如果取消，您将需要重新开始。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -24,6 +24,66 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'suitable' and 'new' are attached to the form instead of the template and the space.",
+          "suggestion": "Առաջարկեք ձևի համապատասխան կաղապար և օգտագործեք այն որպես ձևերի նոր տարածքի ելակետ։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ օգտագործման դեպքի, թիրախային պատասխանողների և հավաքվող տեղեկության մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "'τη περίπτωση' must be 'την περίπτωση' before π; also 'ρωτήστε με τη...' reads as 'ask using the...'.",
+          "suggestion": "Προτείνετε ένα κατάλληλο πρότυπο φόρμας και χρησιμοποιήστε το ως αφετηρία για έναν νέο χώρο φορμών. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου την περίπτωση χρήσης, τους αποδέκτες και τις πληροφορίες που πρέπει να συλλεχθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Rekomandoni një model formulari të përshtatshëm dhe përdorni atë si pikënisje për një hapësirë të re formularësh. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Template is translated with the word used for AI model instead of the settled term.",
+          "suggestion": "සුදුසු පෝරම සැකිල්ලක් නිර්දේශ කර එය නව පෝරම අවකාශයක් සඳහා ආරම්භක ලක්ෂ්‍යය ලෙස භාවිත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

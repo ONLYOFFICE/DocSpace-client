@@ -154,7 +154,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Editor is spelled differently from the rest of the interface.",
+          "suggestion": "සංස්කාරකයක් කාවැද්දීම අත්හදා බලන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -190,7 +199,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Editor software is 'düzenleyici', as in the description of the same preset; 'Editör' is the user role. / Editor software is 'düzenleyici', as in the description of the same preset; 'Editör' is the user role. / The embedded editor is 'düzenleyici' in the preset description of the same section; 'Editör' is a role.",
+          "suggestion": "Bir Düzenleyici yerleştirmesini deneyin",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
@@ -208,7 +226,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'试用编辑器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+          "suggestion": "试用嵌入式编辑器",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

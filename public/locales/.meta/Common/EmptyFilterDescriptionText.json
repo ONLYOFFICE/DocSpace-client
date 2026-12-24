@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Missing article before \"filter\".",
+          "suggestion": "No files or folders match this filter. Try a different one or clear the filter to view all files.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -34,13 +43,31 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+          "suggestion": "Heç bir fayl və ya qovluq bu filtrə uyğun deyil. Xahiş edirik digər filtr parametrindən istifadə edin və ya bütün faylların göstərilməsi üçün filtri sıfırlayın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Plural verb \"не пасват\" with the singular subject \"нито един файл или папка\".",
+          "suggestion": "Няма файлове или папки, отговарящи на този филтър. Опитайте друг или изчистете филтъра, за да видите всички файлове.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"մեկ այլը\" is ungrammatical, and folder is պանակ instead of թղթապանակ. / 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ մաքրեք զտիչը՝ բոլոր ֆայլերը դիտելու համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,19 +130,46 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Mixes 「フィルター」 with 「フィルタ」, and folder is mostly spelled 「フォルダ」",
+          "suggestion": "このフィルターに一致するファイルやフォルダはありません。別のフィルターを試すか、フィルターを解除してすべてのファイルを表示してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Says 'delete the filter' and 'try differently' instead of 'try a different filter or clear it'.",
+          "suggestion": "이 필터에 해당하는 파일이나 폴더가 없습니다. 다른 필터를 사용하거나 필터를 지워 모든 파일을 확인하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"Folder\" and \"filter\" have other names here; the settled terms are ໂຟນເດີ and ຕົວກອງ",
+          "suggestion": "ບໍ່ມີໄຟລ໌ ຫຼື ໂຟນເດີໃດທີ່ກົງກັບຕົວກອງນີ້. ລອງໃຊ້ຕົວກອງອື່ນ ຫຼື ລຶບລ້າງຕົວກອງເພື່ອເບິ່ງໄຟລ໌ທັງໝົດ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,13 +181,31 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The gender of 'filter' changes within the string: 'dit filter' but 'de filter'.",
+          "suggestion": "Geen bestanden of mappen komen overeen met dit filter. Probeer een ander filter of wis het filter om alle bestanden te zien.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Żaden plik ani folder' takes a singular verb: 'nie pasuje'.",
+          "suggestion": "Żaden plik ani folder nie pasuje do wybranego filtra. Wypróbuj inny lub usuń go, aby zobaczyć wszystkie pliki.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -142,7 +223,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Folder is 'folder', not 'dosar'; the sentence also has agreement errors.",
+          "suggestion": "Niciun fișier sau folder nu corespunde acestui filtru. Încercați un alt filtru sau goliți filtrul pentru a vedea toate fișierele.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,7 +244,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses another word than the settled term for folder.",
+          "suggestion": "මෙම පෙරහනට ගැළපෙන ගොනු හෝ ෆෝල්ඩර නැත. වෙනත් පෙරහනක් යොදන්න හෝ සියලුම ගොනු බැලීමට පෙරහන ඉවත් කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -172,13 +271,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Ниједна' requires a negated singular verb; the affirmative plural 'се поклапају' is ungrammatical.",
+          "suggestion": "Ниједна датотека или фолдер не одговара овом филтеру. Пробајте другачији или обришите филтер да бисте видели све датотеке.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Nijedna ... se poklapaju' lacks the negation and has a plural verb with a singular subject.",
+          "suggestion": "Nijedna datoteka ili folder ne odgovara ovom filteru. Probajte drugi ili obrišite filter da biste videli sve datoteke.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -202,7 +319,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The list filter is '筛选' in the interface, not '过滤'.",
+          "suggestion": "没有符合此筛选条件的文件或文件夹。请尝试其他筛选条件或清除筛选以查看所有文件。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

@@ -22,7 +22,16 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'sent to the owner to the email address' repeats the preposition awkwardly.",
+          "suggestion": "You are going to permanently delete the <1>{{domain}}</1> workspace with all the data and accounts. A request to delete <1>{{domain}}</1> will be sent to the owner's email address <1>{{email}}</1>.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The word order says \"the owner of the email address\" instead of the owner's email address. / The word order says \"the owner of the email address\" instead of the owner's email address.",
+          "suggestion": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ພ້ອມກັບຂໍ້ມູນ ແລະ ບັນຊີທັງໝົດຢ່າງຖາວອນ. ຄຳຮ້ອງຂໍລຶບ <1>{{domain}}</1> ຈະຖືກສົ່ງໄປຫາທີ່ຢູ່ອີເມວຂອງເຈົ້າຂອງ <1>{{email}}</1>.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -160,7 +178,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Chystáte sa natrvalo odstrániť pracovný priestor <1>{{domain}}</1> so všetkými údajmi a účtami. Žiadosť o odstránenie <1>{{domain}}</1> bude odoslaná vlastníkovi na e-mailovú adresu <1>{{email}}</1>.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -190,7 +217,16 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Two datives in a row ('sahibine ... adresine') and '{{domain}} silme isteği' without a case ending. / Two datives in a row ('sahibine ... adresine') and '{{domain}} silme isteği' without a case ending.",
+          "suggestion": "<1>{{domain}}</1> çalışma alanını tüm verileri ve hesaplarıyla birlikte kalıcı olarak silmek üzeresiniz. <1>{{domain}}</1> çalışma alanını silme isteği, sahibin <1>{{email}}</1> e-posta adresine gönderilecektir.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {

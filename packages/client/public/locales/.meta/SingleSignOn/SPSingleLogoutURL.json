@@ -22,55 +22,136 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'support POST and Redirect binding' lacks agreement, and the trailing colon is absent from the sibling field labels.",
+          "suggestion": "Service provider single logout URL (supports POST and Redirect bindings)",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Single logout became 'individual logout'; its pair single sign-on is الموحد.",
+          "suggestion": "عنوان URL لتسجيل الخروج الموحد لمزود الخدمة (يدعم ربط POST وRedirect):",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "\"birdəfəlik çıxış\" means a one-time exit; the sibling tooltip says \"tək çıxış\" for single logout.",
+          "suggestion": "Xidmət provayderinin tək çıxış URL-i (POST və Redirect bağlamasını dəstəkləyir):",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "Redirect is the name of a SAML binding, but the text says that POST and redirecting are supported and loses the word 'binding'.",
+          "suggestion": "URL за единично отписване на доставчика на услуги (поддържа POST и Redirect обвързване):",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "minor",
+          "description": "'Single Logout' is left in English, while the other fields say 'jednotné odhlášení'.",
+          "suggestion": "Adresa URL jednotného odhlášení poskytovatele služeb (podpora vazeb POST a přesměrování):",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Unconnected nouns in English word order; German needs the genitive and hyphenated compounds, as in the sibling labels.",
+          "suggestion": "Single-Logout-URL des Dienstanbieters (unterstützt POST- und Redirect-Bindung):",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Ενιαία' is attached to the URL ('single URL of logout') instead of the logout.",
+          "suggestion": "Διεύθυνση URL ενιαίας αποσύνδεσης παρόχου υπηρεσιών (υποστήριξη δεσμεύσεων POST και Redirect):",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Única' agrees with 'sesión', but it is the logout that is single: 'cierre de sesión único', as in the other strings.",
+          "suggestion": "URL de cierre de sesión único del proveedor de servicios (compatible con POST y redirección):",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Yksittäinen uloskirjautumis-URL' means a single URL for logout, not a URL for single logout.",
+          "suggestion": "Palveluntarjoajan kertauloskirjautumisen URL-osoite (tukee POST- ja Redirect-sidontaa):",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +163,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'single logout' is translated as 'one-time logout', and 'binding' is left in English.",
+          "suggestion": "Ծառայությունների մատակարարի միասնական ելքի URL (աջակցում է POST և Redirect կապումներին):",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "The SAML binding is rendered as 'collegamento' (link) although the setting is labelled 'Binding', and the binding name Redirect is translated.",
+          "suggestion": "URL di logout singolo del fornitore di servizi (supporta i binding POST e Redirect):",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -112,13 +211,31 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'vienas atteikšanās' reads as one refusal; single logout is 'vienotā izrakstīšanās'.",
+          "suggestion": "Pakalpojumu sniedzēja vienotās izrakstīšanās vietrādis URL (atbalsta POST un novirzīšanas saistīšanu):",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "'POST- en Redirect-binding' needs hyphens.",
+          "suggestion": "Service provider single logout URL (ondersteunt POST- en Redirect-binding):",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -136,13 +253,31 @@
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Suporte POST e ligação de redirecionamento' reads as a noun phrase and translates the SAML binding name Redirect; the sibling field says 'suporta POST e binding Redirect'.",
+          "suggestion": "URL de logout único do provedor de serviços (suporta os bindings POST e Redirect):",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'binding de redirecționare' leaves an English word and differs from the sibling field, which says 'metodele de legătură POST și Redirect'.",
+          "suggestion": "Adresa URL de deconectare unică a furnizorului de servicii (acceptă metodele de legătură POST și Redirect):",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -160,31 +295,76 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The SAML binding is 'väzba'; 'spojenia POST a presmerovania' reads as a connection.",
+          "suggestion": "URL jednotného odhlásenia poskytovateľa služieb (podporuje väzby POST a Redirect):",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The SAML binding name Redirect is translated as 'preusmeritve', while the sibling field keeps 'POST in Redirect'.",
+          "suggestion": "URL ponudnika storitev za enotno odjavo (podpira vezavi POST in Redirect):",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"URL\" lacks the definite ending that the sibling labels have.",
+          "suggestion": "URL-ja Single Logout e ofruesit të shërbimit (mbështet lidhjet POST dhe Redirect):",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'једнострано одјављивање' means unilateral logout; single logout is 'јединствено одјављивање'.",
+          "suggestion": "URL пружаоца услуга за јединствено одјављивање (подржава POST и Redirect везивање):",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'jednostrano' means unilateral; single logout is 'jedinstveno odjavljivanje'.",
+          "suggestion": "URL pružaoca usluga za jedinstveno odjavljivanje (podržava POST i Redirect vezivanje):",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -196,7 +376,16 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+          "suggestion": "URL-адреса єдиного виходу постачальника послуг (підтримуються зв’язування POST та Redirect):",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

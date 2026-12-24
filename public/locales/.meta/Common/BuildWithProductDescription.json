@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Plugins are 'المكونات الإضافية'; 'الإضافات' is the term for paid add-ons. / Plugins are called الإضافات, which is the name of the paid Add-ons; the plugin term is المكونات الإضافية.",
+          "suggestion": "وسّع حلّك بأدوات المطورين وواجهات برمجة التطبيقات والمكونات الإضافية.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -46,7 +55,16 @@
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Plugin is 'zásuvný modul' in the interface, here 'plugin'.",
+          "suggestion": "Rozšiřte své řešení pomocí nástrojů pro vývojáře, API a zásuvných modulů.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
@@ -70,7 +88,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Plugins are called 'lisäosat', the term for paid add-ons.",
+          "suggestion": "Laajenna ratkaisuasi kehittäjätyökaluilla, API-rajapinnoilla ja liitännäisillä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,7 +109,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Plugins are translated as հավելումներ, which is the term for paid add-ons; developer tools are մշակողի գործիքներ. / 'plugins' is translated as 'հավելումներ', which is the term for paid add-ons, and 'developer tools' is 'մշակողի գործիքներ' elsewhere.",
+          "suggestion": "Ընդլայնեք ձեր լուծումը մշակողի գործիքներով, API-ներով և փլագիններով:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -106,7 +142,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"Solution\" (a product) is translated as \"way to fix a problem\"; other strings use ໂຊລູຊັນ.",
+          "suggestion": "ຂະຫຍາຍໂຊລູຊັນຂອງທ່ານດ້ວຍເຄື່ອງມືສຳລັບນັກພັດທະນາ, API ແລະ ປລັກອິນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -124,7 +169,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Developer tools' is 'narzędzia programistyczne' everywhere else.",
+          "suggestion": "Rozszerz swoje rozwiązanie za pomocą narzędzi programistycznych, interfejsów API i wtyczek.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -178,7 +232,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "API is written in Latin script elsewhere (API кључ).",
+          "suggestion": "Проширите своје решење помоћу алата за програмере, API-ја и додатака.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {

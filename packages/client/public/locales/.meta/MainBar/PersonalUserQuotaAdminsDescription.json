@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Upload is رفع, quota is حصة (not الحصة النسبية, a proportional share), and there is a space before the comma.",
+          "suggestion": "لرفع ملفات ومجلدات جديدة وإنشائها، يرجى تحرير مساحة على القرص، أو إدارة الحصة لكل مستخدم في <1>إعدادات إدارة التخزين.</1>",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -52,7 +61,16 @@
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+          "suggestion": "Um neue Dateien und Ordner hochzuladen und zu erstellen, geben Sie bitte Speicherplatz frei oder verwalten Sie das Kontingent pro Benutzer in den <1>Speicherverwaltungseinstellungen.</1>",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
@@ -70,19 +88,46 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Reads as 'free up disk space in order to manage the quota' instead of offering two options, and the section is called memory management.",
+          "suggestion": "Jos haluat ladata ja luoda uusia tiedostoja ja kansioita, vapauta levytilaa tai hallitse käyttäjäkohtaista kiintiötä <1>Tallennustilan hallinta -asetuksissa.</1>",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "After 'veuillez libérer ... ou' the infinitive 'gérer' is required, 'télécharger' reads as download, and 'quotas d'utilisateurs' is a limit on the number of users. / Upload is translated with the word used for Download, and the infinitive and imperative after veuillez are mixed.",
+          "suggestion": "Pour téléverser et créer de nouveaux fichiers et dossiers, veuillez libérer de l'espace disque ou gérer le quota par utilisateur dans les <1>Paramètres de gestion du stockage.</1>",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The link text is left in English, and 'folder' and 'quota' differ from the settled terms. / the link text is left in English, 'quota' is the settled 'քվոտա', and 'please free up' has the wrong verb form; 'folder' is the settled 'թղթապանակ'; this string says 'պանակ'.",
+          "suggestion": "Նոր ֆայլեր և թղթապանակներ վերբեռնելու և ստեղծելու համար խնդրում ենք ազատել սկավառակի տարածքը կամ կառավարել յուրաքանչյուր օգտատիրոջ քվոտան <1>Պահեստի կառավարման կարգավորումներում։</1>",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -94,7 +139,16 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Disk space is 「ディスク容量」 elsewhere, not 「ディスク領域」",
+          "suggestion": "新しいファイルやフォルダをアップロードしたり作成したりするには、<1>ストレージ管理設定</1>でディスク容量を解放するか、ユーザーごとに容量制限を管理してください。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -124,13 +178,31 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'Folder' is 'folder' in the interface, not 'katalog'.",
+          "suggestion": "Aby móc przesyłać i tworzyć nowe pliki oraz foldery, zwolnij miejsce na dysku lub zmień limit pamięci na użytkownika w <1>ustawieniach zarządzania pamięcią.</1>",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\", \"utilizador\" instead of \"usuário\", \"definições\" instead of \"configurações\", \"gerir\" instead of \"gerenciar\", \"carregar\" instead of \"enviar/upload\"; this string uses the other word.",
+          "suggestion": "Para carregar e criar novos ficheiros e pastas, liberte espaço em disco ou faça a gestão da cota por utilizador nas <1>Definições de gestão de armazenamento.</1>",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -142,7 +214,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Folder is 'folder', not 'dosar'; the string also ends with two full stops.",
+          "suggestion": "Pentru a încărca și a crea fișiere și foldere noi, eliberați spațiu de stocare sau gestionați cota de stocare pentru fiecare utilizator din secțiunea <1>Setările de gestionare a spațiului de stocare.</1>",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +235,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses බහාලුම්, ආචයන and සලාකය instead of the settled ෆෝල්ඩර, ගබඩා and කෝටාව, so the settings name does not match.",
+          "suggestion": "නව ගොනු සහ ෆෝල්ඩර උඩුගත කිරීමට සහ සෑදීමට, කරුණාකර තැටි ඉඩ නිදහස් කරන්න, නැතහොත් <1>ගබඩා කළමනාකරණ සැකසුම්</1> තුළ පරිශීලකයෙකුට හිමි කෝටාව කළමනාකරණය කරන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "There is a stray space at the start of the link text, which gives a double space. / The settings section is called 'Správa úložiska', and there is a stray space inside the link.",
+          "suggestion": "Ak chcete nahrávať a vytvárať nové súbory a priečinky, uvoľnite miesto na disku alebo spravujte používateľské kvóty v <1>nastaveniach správy úložiska.</1>",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,13 +271,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The link text is left in English, and 'отпремили' should be imperfective like 'to upload new files'.",
+          "suggestion": "Да бисте отпремали и креирали нове датотеке и фолдере, ослободите простор на диску или управљајте квотом по кориснику у <1>подешавањима управљања складиштем.</1>",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The link text is left in English.",
+          "suggestion": "Da biste otpremali i kreirali nove datoteke i foldere, oslobodite prostor na disku ili upravljajte kvotom po korisniku u <1>podešavanjima upravljanja skladištem.</1>",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,13 +307,31 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "'вивантажити' means to unload; 'upload' is 'завантажувати', as in the sibling string. / Upload is \"завантажити\" in most strings, including the user version of this banner.",
+          "suggestion": "Щоб завантажувати та створювати нові файли й папки, звільніть місце на диску або керуйте квотою користувача в <1>Параметрах керування сховищем</1>.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "A file is 'tệp' in the interface, not 'tập tin'.",
+          "suggestion": "Để tải lên và tạo các tệp và thư mục mới, vui lòng giải phóng dung lượng đĩa hoặc quản lý hạn mức cho mỗi người dùng trong <1>cài đặt Quản lý lưu trữ.</1>",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

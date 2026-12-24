@@ -24,6 +24,51 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Sentences end with a Latin dot instead of the Armenian full stop, and 'recent' is attached to the forms instead of the spaces.",
+          "suggestion": "Ցույց տվեք ձևերի վերջին տարածքների վերջին արդյունքները հակիրճ և կառուցվածքային տեսքով։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ձևի կամ տարածքի, ամսաթվերի միջակայքի, հատվածների և ներառվող ցուցանիշների մասին։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'ρωτήστε με τη φόρμα' reads as 'ask using the form'; asking someone for something is 'ζητήστε μου'.",
+          "suggestion": "Εμφανίστε τα πρόσφατα αποτελέσματα από τους πρόσφατους χώρους φορμών σε μια συνοπτική και δομημένη προβολή. Αν δεν δίνονται αυτές οι πληροφορίες, ζητήστε μου τη φόρμα ή τον χώρο, το χρονικό διάστημα, τα τμήματα και τους δείκτες που θα συμπεριληφθούν.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+          "suggestion": "Shfaqni rezultatet e kohëve të fundit nga hapësirat e formularëve të kohëve të fundit në një pamje të përmbledhur dhe të strukturuar. Nëse ky informacion nuk është dhënë, më pyetni për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

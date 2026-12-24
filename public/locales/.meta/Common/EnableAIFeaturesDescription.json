@@ -24,6 +24,96 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "es": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Se agotan demasiado' (run out too much) is an illogical calque of 'run too low'.",
+          "suggestion": "El uso de IA se factura de sus créditos disponibles. Si quedan muy pocos créditos disponibles, las solicitudes de IA no se procesarán.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'Gefactureerd vanaf' is a calque of 'billed from'; usage is deducted from credits.",
+          "suggestion": "AI-gebruik wordt afgeschreven van uw beschikbare credits. Als de beschikbare credits te laag worden, worden AI-aanvragen niet verwerkt.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "\"Dostopni krediti preveč padejo\" is a calque; available credits are \"razpoložljivi krediti\" elsewhere.",
+          "suggestion": "Uporaba umetne inteligence se obračuna iz vaših razpoložljivih kreditov. Če razpoložljivih kreditov zmanjka, zahteve AI ne bodo obdelane.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "fi": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Credits are spelled 'krediitit' in the rest of the interface, not 'kreditit'.",
+          "suggestion": "AI:n käyttö veloitetaan saatavilla olevista krediiteistäsi. Jos saatavilla olevat krediitit ovat liian vähissä, AI-pyyntöjä ei käsitellä.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Says that usage is collected and that credits become 'too small'; the fee is collected and there are too few credits.",
+          "suggestion": "Maksa par MI lietojumu tiek iekasēta no jūsu pieejamajiem kredītiem. Ja pieejamo kredītu ir pārāk maz, MI pieprasījumi netiks apstrādāti.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'වැඩිපුර අඩු වුවහොත්' literally says 'if they get more less', a calque nobody would write.",
+          "suggestion": "AI භාවිතය ඔබේ ලබා ගත හැකි ක්‍රෙඩිට්වලින් බිල් කෙරේ. ලබා ගත හැකි ක්‍රෙඩිට් ඉතා අඩු වුවහොත්, AI ඉල්ලීම් සකසනු නොලැබේ.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

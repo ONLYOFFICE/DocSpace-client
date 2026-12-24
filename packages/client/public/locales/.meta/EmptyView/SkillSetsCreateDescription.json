@@ -24,6 +24,36 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'izleyeceği beceriler' reads as 'skills to watch'; the chat or agent applies the skills. / 'izleyeceği beceriler' reads as 'skills to watch'; the chat or agent applies the skills.",
+          "suggestion": "Bir sohbetin veya ajanın uygulayacağı beceriler",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One chat is 'čats' in the interface; 'tērzēšana' is the activity.",
+          "suggestion": "Prasmes, kuras ievēro čats vai aģents",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

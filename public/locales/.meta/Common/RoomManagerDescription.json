@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Admins are called مدراء, the word used for the Room manager role, instead of مسؤولين.",
+          "suggestion": "إدارة الغرف وأرشفتها، ودعوة المستخدمين وإدارتهم. يمكن تعيين عدة مسؤولين للغرفة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -106,7 +115,16 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ການບໍລິຫານຫ້ອງແລະການຈັດເກັບ, ການເຊື້ອເຊີນຜູ້ໃຊ້ແລະການຄຸ້ມຄອງ. ຜູ້ດູແລຫຼາຍຄົນສາມາດຖືກມອບຫມາຍໃຫ້ຫ້ອງ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
@@ -118,31 +136,76 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Room administration is 'kamerbeheer'; the string mixes 'ruimte' and 'kamer'.",
+          "suggestion": "Kamerbeheer en archivering, uitnodiging en beheer van gebruikers. Er kunnen meerdere beheerders aan de kamer worden toegewezen.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Zapraszanie' and 'archiwizowanie' govern different cases than 'zarządzanie' and 'administracja', so they cannot share one object.",
+          "suggestion": "Administrowanie pokojami i ich archiwizowanie, zapraszanie użytkowników i zarządzanie nimi. Do pokoju można przypisać kilku administratorów.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The usual noun is \"arquivamento\", and the role manages one room, not rooms in general.",
+          "suggestion": "Administração e arquivamento da sala, convite e gestão de utilizadores. Podem ser designados vários administradores para a sala.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Archiving' is the action 'arquivamento'; 'arquivo de salas' means a file or an archive of rooms.",
+          "suggestion": "Administração e arquivamento de salas, convite e gestão de usuários. Vários administradores podem ser atribuídos à sala.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'invitaţia' is the invitation itself, not the act of inviting users; cedilla letters are used as well.",
+          "suggestion": "Administrarea și arhivarea sălii, invitarea și gestionarea utilizatorilor. Mai mulți administratori pot fi desemnați pentru o sală.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -154,13 +217,31 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The two sentences are fused into one that does not agree, and 'user' is misspelled.",
+          "suggestion": "කාමර පරිපාලනය හා සංරක්ෂණය, පරිශීලකයින්ට ආරාධනා කිරීම හා ඔවුන් කළමනාකරණය කිරීම. කාමරයට පරිපාලකයින් කිහිප දෙනෙකු පත් කළ හැකිය.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "User is 'používateľ' everywhere else, not 'užívateľ'.",
+          "suggestion": "Administrácia a archivácia miestností, pozývanie a správa používateľov. K miestnosti je možné priradiť niekoľko administrátorov.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,13 +259,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Uses both 'просторија' and 'соба' for room in one string.",
+          "suggestion": "Администрација и архивирање соба, позивање корисника и управљање њима. Соби може бити додељено више администратора.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Administracija i arhiviranje soba, pozivanje korisnika i upravljanje. Nekoliko administratora može biti dodeljeno sobi.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +307,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "major",
+          "description": "The period between the two sentences is lost, so they run together into an unreadable phrase. / The full stop between the two sentences is missing, so the role description runs together and is misread.",
+          "suggestion": "房间管理和存档，用户邀请和管理。可为房间指派多名管理员。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -24,6 +24,111 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "ru": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'In a moment' became 'in the near future', which suggests a long wait instead of an immediate setup.",
+          "suggestion": "Создавайте формы, делитесь ими с командой и просматривайте все ответы в одном месте. Мы быстро всё для вас настроим.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"կիսեք դրանք\" means split them in half; sharing is կիսվեք դրանցով, and form is ձև. / 'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ստեղծեք ձևեր, կիսվեք դրանցով ձեր թիմի հետ և տեսեք բոլոր պատասխանները մեկ տեղում: Մի պահ — մենք ամեն ինչ կպատրաստենք ձեզ համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The interface addresses the user with a capital 'Ciebie', here it is lowercase.",
+          "suggestion": "Twórz formularze, udostępniaj je swojemu zespołowi i przeglądaj wszystkie odpowiedzi w jednym miejscu. Za chwilę wszystko dla Ciebie skonfigurujemy.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'We stellen alles voor u in een moment in' is a calque that reads as broken Dutch.",
+          "suggestion": "Maak formulieren, deel ze met uw team en bekijk alle antwoorden op één plek. We maken alles zo voor u klaar.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"bir anında\" is a wrong form of \"bir anda\".",
+          "suggestion": "Formalar yaradın, onları komandanızla paylaşın və bütün cavabları bir yerdə görün. Hər şeyi bir anda sizin üçün quracağıq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "'In a moment' is missing.",
+          "suggestion": "පෝරම නිර්මාණය කරන්න, ඒවා ඔබේ කණ්ඩායම සමඟ බෙදා ගන්න, සහ සියලු පිළිතුරු එකම තැනකදී බලන්න. අපි මොහොතකින් ඔබ වෙනුවෙන් සෑම දෙයක්ම සකස් කරන්නෙමු.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"In a moment\" is translated as \"at this moment\", as if the setup were already running.",
+          "suggestion": "ສ້າງແບບຟອມ, ແບ່ງປັນກັບທີມຂອງທ່ານ ແລະເບິ່ງຄຳຕອບທັງໝົດໃນບ່ອນດຽວ. ພວກເຮົາຈະຕັ້ງຄ່າທຸກຢ່າງໃຫ້ທ່ານໃນອີກບໍ່ດົນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

@@ -27,6 +27,186 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z"
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "English word order is kept: the location is appended after a comma instead of standing before the verb.",
+          "suggestion": "请在“集成 → 第三方服务”中配置数据库连接",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The path names sections that do not exist: they are called 'Integracja' and 'Usługi podmiotów trzecich'.",
+          "suggestion": "Skonfiguruj połączenie z bazą danych w Integracja → Usługi podmiotów trzecich",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The settings page is called 'Služby třetích stran', so the path 'Třetí strany' cannot be found.",
+          "suggestion": "Nakonfigurujte připojení k databázi v sekci Integrace → Služby třetích stran",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "pt": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"base de dados\" instead of \"banco de dados\"; this string uses the other word.",
+          "suggestion": "Configure a conexão com a base de dados em Integração → Serviços de terceiros",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The settings page it points to is called 'Diensten van derden', not 'Derde partij-services'. / The path must match the section title 'Diensten van derden'.",
+          "suggestion": "Configureer de databaseverbinding in Integratie → Diensten van derden",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The path names the section 'Външни услуги', but its title is 'Услуги на трети страни'.",
+          "suggestion": "Конфигурирайте връзката с базата данни в Интеграция → Услуги на трети страни",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sk": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The section is called 'Služby tretích strán' in the interface, and the nominative after 'v' needs a carrier noun.",
+          "suggestion": "Nakonfigurujte pripojenie k databáze v sekcii Integrácia → Služby tretích strán",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "The settings section name is left in English, but it is called Ενσωμάτωση in the interface.",
+          "suggestion": "Ρυθμίστε τη σύνδεση βάσης δεδομένων στην ενότητα Ενσωμάτωση → Υπηρεσίες τρίτων",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The path does not match the section names 'Integracija' and 'Storitve tretjih oseb'; 'Tretje strani' reads as 'third pages'.",
+          "suggestion": "Konfigurirajte povezavo z bazo podatkov v razdelku Integracija → Storitve tretjih oseb",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The settings path is attached without 'sadaļā', so the sentence is broken.",
+          "suggestion": "Konfigurējiet datubāzes savienojumu sadaļā Integrācija → Trešo pušu pakalpojumi",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The settings page is named \"Shërbime të palëve të treta\"; \"Shërbime të treta\" means third services.",
+          "suggestion": "Konfiguroni lidhjen me bazën e të dhënave në Integrimi → Shërbime të palëve të treta",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "si": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The path does not match the name of the settings page 'Third-party services' (තෙවන පාර්ශ්ව සේවා).",
+          "suggestion": "ඒකාබද්ධ කිරීම → තෙවන පාර්ශ්ව සේවා තුළ දත්ත සමුදා සම්බන්ධතාවය වින්‍යාස කරන්න",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

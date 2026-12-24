@@ -28,7 +28,16 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "كلاهما must be in the genitive (كليهما).",
+          "suggestion": "شهادات مزود الهوية العامة المستخدمة إما للتحقق من الطلبات والاستجابات الواردة من مزود الهوية أو لفك تشفيرها (أو لكليهما).",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
@@ -40,7 +49,16 @@
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "One sentence calls the same provider both 'доставчика на самоличност' and 'доставчика на идентичност'.",
+          "suggestion": "Публичните сертификати на доставчика на идентичност, използвани за проверка или декриптиране (или и двете) на заявките и отговорите от доставчика на идентичност.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
@@ -82,13 +100,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'certificate' is 'վկայական' in the dialogs; this string uses a third word, 'հավաստագիր'.",
+          "suggestion": "Ինքնության մատակարարի հանրային վկայականները, որոնք օգտագործվում են Ինքնության մատակարարից ստացված հարցումների և պատասխանների ստուգման կամ վերծանման (կամ երկուսի) համար:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'entrambi' must be feminine, as it refers to 'la verifica' and 'la decrittazione'; the other strings also say 'decrittografia'.",
+          "suggestion": "I certificati pubblici del provider di identità utilizzati per la verifica o la decrittografia (o entrambe) delle richieste e delle risposte dal provider di identità.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -100,7 +136,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Public certificate is named differently from the label, and decryption is '복호화' elsewhere.",
+          "suggestion": "ID 공급자의 요청 및 응답의 확인 또는 복호화(또는 둘 다)에 사용되는 ID 공급자 공개 인증서.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,7 +163,16 @@
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'versleuteling' is encryption; the certificates are used for decryption.",
+          "suggestion": "De openbare certificaten van de Identity provider die worden gebruikt voor de verificatie of ontsleuteling (of beide) van de verzoeken en antwoorden van de Identity provider.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,7 +196,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters instead of the Romanian comma-below letters.",
+          "suggestion": "Certificatele publice ale furnizorului de identitate care sunt utilizate fie pentru verificarea, fie pentru decriptarea (sau ambele) solicitărilor și răspunsurilor de la furnizorul de identitate.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -172,19 +235,46 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Decryption is \"dekriptim\" in most strings, not \"deshifrim\".",
+          "suggestion": "Certifikatat publike të ofruesit të identitetit që përdoren për verifikimin ose dekriptimin (ose të dyja) e kërkesave dhe përgjigjeve nga ofruesi i identitetit.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Decryption is 'дешифровање' next to 'шифровање' in this section, not 'декрипција'.",
+          "suggestion": "Јавни сертификати Идентитетског пружаоца који се користе за верификацију или дешифровање (или обоје) захтева и одговора од Идентитетског пружаоца.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Decryption is dešifrovanje elsewhere.",
+          "suggestion": "Javni sertifikati Identitetskog pružaoca koji se koriste za verifikaciju ili dešifrovanje (ili oboje) zahteva i odgovora od Identitetskog pružaoca.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -208,7 +298,16 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Responses' is translated as '信息' (information) instead of '响应'.",
+          "suggestion": "用于对来自身份供应商的请求和响应进行验证或解密（或两者皆有）的身份供应商公共证书。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

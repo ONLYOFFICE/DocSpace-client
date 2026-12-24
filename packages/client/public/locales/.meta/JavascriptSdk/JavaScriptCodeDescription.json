@@ -22,13 +22,112 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence is a fragment, unlike the HTML sibling 'Embed the workspace...', and 'its part' is not idiomatic.",
+          "suggestion": "Embed the workspace or a part of it using JavaScript. Copy the JavaScript code below.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Wrong diacritic: 'Încorporarea', not 'Incorporarea'.",
+          "suggestion": "Încorporarea spațiului de lucru sau a unei părți a acestuia cu ajutorul JavaScript. Copiați codul JavaScript de mai jos.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'pomoću' requires the genitive, 'JavaScript-a'.",
+          "suggestion": "Ugrađivanje radnog prostora ili njegovog dela pomoću JavaScript-a. Kopirajte JavaScript kod ispod.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "The first sentence is a noun fragment followed by an imperative.",
+          "suggestion": "Vložte pracovní prostor nebo jeho část pomocí JavaScriptu. Zkopírujte níže uvedený kód JavaScriptu.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The first sentence is a bare infinitive next to an imperative, and 'JavaScript-code' needs a hyphen.",
+          "suggestion": "Sluit de werkruimte of een deel ervan in met JavaScript. Kopieer de onderstaande JavaScript-code.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ar-SA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "JavaScript is written in two ways within one string, and the first sentence should be an instruction.",
+          "suggestion": "قم بتضمين مساحة العمل أو جزء منها باستخدام JavaScript. انسخ كود JavaScript أدناه.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The settled term for copy is ສຳເນົາ. / The settled term for copy is ສຳເນົາ.",
+          "suggestion": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ JavaScript. ສຳເນົາລະຫັດ JavaScript ດ້ານລຸ່ມນີ້.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

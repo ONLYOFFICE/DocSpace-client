@@ -70,7 +70,16 @@
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The raw ending '-sta' is glued to the product name.",
+          "suggestion": "Puuttuuko kohteesta {{organizationName}} {{productName}} hyödyllinen integraatio tai komponentti? Jätä pyyntö tiimillemme, niin tutkimme asiaa.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -82,13 +91,31 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "It says 'Are you absent ... integration?' and 'Please leave to our team'; the request itself is lost.",
+          "suggestion": "{{organizationName}} {{productName}}-ում պակասո՞ւմ է որևէ օգտակար ինտեգրում կամ բաղադրիչ: Հարցում թողեք մեր թիմին, և մենք կուսումնասիրենք այն:",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The pronoun 'lo' does not agree with the feminine 'richiesta' it refers to.",
+          "suggestion": "Ti manca un'integrazione o un componente utile in {{organizationName}} {{productName}}? Lascia una richiesta al nostro team e la esamineremo.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -202,13 +229,31 @@
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "'我们将进行调查' says the team will open an investigation, a calque of 'look into that'.",
+          "suggestion": "在 {{organizationName}} {{productName}} 中缺少有用的集成或组件？请向我们的团队提交请求，我们会加以研究。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal \"Të mungon\" is mixed with formal \"Lërini\".",
+          "suggestion": "Ju mungon një integrim ose komponent i dobishëm në {{organizationName}} {{productName}}? Lërini një kërkesë ekipit tonë dhe ne do ta shqyrtojmë atë.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

@@ -22,13 +22,127 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "Comma splice between two independent clauses.",
+          "suggestion": "User <1>{{email}}</1> is already registered in this workspace. Enter your password or go back to continue with another email.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'另一封电子邮件' is another email message, while the user must continue with another email address.",
+          "suggestion": "用户 <1>{{email}}</1> 已在此工作区中注册，请输入您的密码，或返回并使用其他邮箱继续。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The abbreviation 'dvs.' lacks its full stop, and the clauses are run together with a comma.",
+          "suggestion": "Utilizatorul <1>{{email}}</1> este deja înregistrat în acest spațiu de lucru. Introduceți parola dvs. sau reveniți pentru a continua cu un alt e-mail.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The sentence is cut off after the abbreviation 'էլ', so the word 'email' is lost. / 'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "<1>{{email}}</1> օգտատերն արդեն գրանցված է այս աշխատանքային տարածքում։ Մուտքագրեք ձեր գաղտնաբառը կամ վերադարձեք՝ մեկ այլ էլ. հասցեով շարունակելու համար։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The prevailing spelling is email.",
+          "suggestion": "Korisnik <1>{{email}}</1> je već registrovan u ovom radnom prostoru, unesite svoju lozinku ili se vratite da biste nastavili sa drugim email-om.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Email address is 'e-poštni naslov' in the settled terms.",
+          "suggestion": "Uporabnik <1>{{email}}</1> je že registriran v tem delovnem prostoru. Vnesite svoje geslo ali se vrnite nazaj in nadaljujte z drugim e-poštnim naslovom.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+          "suggestion": "<1>{{email}}</1> istifadəçisi artıq bu iş sahəsində qeydiyyatdan keçib, şifrənizi daxil edin və ya başqa e-poçtla davam etmək üçün geri qayıdın.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Informal \"fut fjalëkalimin tënd\" while the login pages use the formal address. / Informal \"fut fjalëkalimin tënd\" while the login pages use the formal address.",
+          "suggestion": "Përdoruesi <1>{{email}}</1> është regjistruar tashmë në këtë hapësirë pune. Futni fjalëkalimin tuaj ose kthehuni për të vazhduar me një email tjetër.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

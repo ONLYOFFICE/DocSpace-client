@@ -24,6 +24,21 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Storage space is \"hapësira ruajtëse\" in the sibling banners; \"magazinimit\" means warehousing.",
+          "suggestion": "Është arritur kufiri për hapësirën ruajtëse dhe numrin e agjentëve, grupeve të aftësive dhe bazave të njohurive",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

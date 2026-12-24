@@ -30,6 +30,261 @@
       "ai_model": null,
       "ai_spell_check_issues": [],
       "approved_at": null
+    },
+    "de": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The negation 'keine' covers only the first action, so 'oder neue Benutzer hinzufügen' reads as still allowed.",
+          "suggestion": "Die Übergangsfrist ist aktiv <1>vom {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: <2>{{delayDaysCount}}</2>). Während dieser Zeit können Administratoren weder neue Räume erstellen noch neue Benutzer hinzufügen. Sobald die Übergangsfrist endet, wird der Arbeitsbereich nicht verfügbar sein, bis eine neue Lizenz aktiviert wird.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "it": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Dates need the article ('dal ... al'), and 'termina ... diventerà non disponibile' is clumsy with mismatched tenses.",
+          "suggestion": "Il periodo di grazia è attivo <1>dal {{fromDate}} al {{byDate}}</1> (giorni rimanenti: <2>{{delayDaysCount}}</2>). Durante questo periodo, gli amministratori non possono creare nuove stanze o aggiungere nuovi utenti. Una volta terminato il periodo di grazia, lo spazio di lavoro non sarà disponibile fino all'attivazione di una nuova licenza.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "zh-CN": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "An ASCII period and half-width parentheses and colon are used inside Chinese text, and the date range is placed after the verb unnaturally.",
+          "suggestion": "宽限期<1>从 {{fromDate}} 到 {{byDate}}</1>有效（剩余天数：<2>{{delayDaysCount}}</2>）。在此期间，管理员无法创建新房间或添加新用户。宽限期结束后，工作区将无法使用，直到激活新的许可证为止。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "ro": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room is 'sală', not 'cameră'.",
+          "suggestion": "Perioada de grație este activă <1>de la {{fromDate}} până la {{byDate}}</1> (zile rămase: <2>{{delayDaysCount}}</2>). În acest timp, administratorii nu pot crea săli noi sau adăuga utilizatori noi. Odată ce perioada de grație se termină, spațiul de lucru va deveni indisponibil până când se activează o licență nouă.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "hy-AM": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Grace period is called 'transition period' here but 'արտոնյալ' in the sibling strings, and the date range lacks 'until'.",
+          "suggestion": "Արտոնյալ ժամկետը գործում է <1>{{fromDate}}-ից մինչև {{byDate}}</1> (մնացած օրերը՝ <2>{{delayDaysCount}}</2>)։ Այս ընթացքում ադմինները չեն կարող ստեղծել նոր սենյակներ կամ ավելացնել նոր օգտատերեր։ Արտոնյալ ժամկետի ավարտից հետո աշխատանքային տարածքը հասանելի չի լինի մինչև նոր լիցենզիայի ակտիվացումը։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "uk-UA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "A date range is \"з ... до\" in Ukrainian; \"від ... до\" is a calque.",
+          "suggestion": "Пільговий період діє <1>з {{fromDate}} до {{byDate}}</1> (залишилося днів: <2>{{delayDaysCount}}</2>). Протягом цього часу адміністратори не можуть створювати нові кімнати або додавати нових користувачів. Після закінчення пільгового періоду робочий простір стане недоступним до активації нової ліцензії.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sr-Latn-RS": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is soba, not prostorija.",
+          "suggestion": "Grejs period je aktivan <1>od {{fromDate}} do {{byDate}}</1> (preostalo dana: <2>{{delayDaysCount}}</2>). Tokom ovog perioda, administratorima nije dozvoljeno kreiranje novih soba ili dodavanje novih korisnika. Kada grejs period istekne, radni prostor će biti nedostupan dok se ne aktivira nova licenca.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "cs": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'doba odkladu' elsewhere, here 'přechodová doba' (transition period).",
+          "suggestion": "Doba odkladu platí <1>od {{fromDate}} do {{byDate}}</1> (zbývající dny: <2>{{delayDaysCount}}</2>). Během této doby nemohou administrátoři vytvářet nové místnosti ani přidávat nové uživatele. Jakmile doba odkladu skončí, pracovní prostor bude nedostupný, dokud nebude aktivována nová licence.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "tr": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "The grace period is 'ödemesiz dönem' in the sibling message, and the first sentence has no predicate.",
+          "suggestion": "Ödemesiz dönem <1>{{fromDate}} ile {{byDate}}</1> arasında geçerlidir (kalan gün sayısı: <2>{{delayDaysCount}}</2>). Bu süre zarfında, yöneticiler yeni odalar oluşturamaz veya yeni kullanıcı ekleyemez. Ödemesiz dönem sona erdiğinde, yeni bir lisans etkinleştirilene kadar çalışma alanı kullanılamaz olacaktır.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "nl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "major",
+          "description": "Rooms are 'kamers', and the grace period is 'respijtperiode' elsewhere, not 'overgangsperiode' (transition period).",
+          "suggestion": "De respijtperiode is actief <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: <2>{{delayDaysCount}}</2>). Gedurende deze tijd kunnen beheerders geen nieuwe kamers aanmaken of nieuwe gebruikers toevoegen. Zodra de respijtperiode eindigt, wordt de werkruimte onbeschikbaar totdat een nieuwe licentie is geactiveerd.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "bg": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "The license is called 'лицензия' and the grace period 'период на отсрочие', while the interface uses 'лиценз' and 'гратисен период'.",
+          "suggestion": "Гратисният период е активен <1>от {{fromDate}} до {{byDate}}</1> (оставащи дни: <2>{{delayDaysCount}}</2>). По време на този период администраторите не могат да създават нови стаи или да добавят нови потребители. След като гратисният период приключи, работното пространство ще стане недостъпно, докато не бъде активиран нов лиценз.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "el-GR": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Rooms are called χώροι instead of δωμάτια, next to 'χώρος εργασίας' in the same text.",
+          "suggestion": "Η περίοδος χάριτος είναι ενεργή <1>από {{fromDate}} έως {{byDate}}</1> (ημέρες που απομένουν: <2>{{delayDaysCount}}</2>). Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να δημιουργήσουν νέα δωμάτια ή να προσθέσουν νέους χρήστες. Μόλις τελειώσει η περίοδος χάριτος, ο χώρος εργασίας θα γίνει μη διαθέσιμος μέχρι να ενεργοποιηθεί μια νέα άδεια.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sl": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The grace period is 'obdobje odloga' in the notices, here 'prehodno obdobje'; admins are 'skrbniki'.",
+          "suggestion": "Obdobje odloga je aktivno <1>od {{fromDate}} do {{byDate}}</1> (preostalih dni: <2>{{delayDaysCount}}</2>). V tem času skrbniki ne morejo ustvarjati novih sob ali dodajati novih uporabnikov. Ko se obdobje odloga konča, delovni prostor ne bo na voljo, dokler ne bo aktivirana nova licenca.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "az": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Fixed case endings are glued to the date variables and will not agree with the real dates.",
+          "suggestion": "Güzəşt dövrü <1>{{fromDate}} tarixindən {{byDate}} tarixinədək</1> (qalan günlər: <2>{{delayDaysCount}}</2>) aktivdir. Bu müddət ərzində administratorlar yeni otaqlar yarada və ya yeni istifadəçilər əlavə edə bilməzlər. Güzəşt dövrü bitdikdən sonra, yeni bir lisenziya aktivləşdirilənə qədər iş sahəsi istifadə edilə bilməyəcək.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lv": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Atlaides periods' means a discount period; the grace period is 'pagarinājuma periods'.",
+          "suggestion": "Pagarinājuma periods ir aktīvs <1>no {{fromDate}} līdz {{byDate}}</1> (atlikušās dienas: <2>{{delayDaysCount}}</2>). Šajā laikā administratori nevar izveidot jaunas telpas vai pievienot jaunus lietotājus. Kad pagarinājuma periods beigsies, darbvieta kļūs nepieejama, līdz tiks aktivizēta jauna licence.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "\"jo-disponibël\" is not an Albanian word; the sibling string says \"e padisponueshme\".",
+          "suggestion": "Periudha e lehtësimit është aktive <1>nga {{fromDate}} deri në {{byDate}}</1> (ditë të mbetura: <2>{{delayDaysCount}}</2>). Gjatë kësaj kohe, administratorët nuk mund të krijojnë dhoma të reja ose të shtojnë përdorues të rinj. Pasi të përfundojë periudha e lehtësimit, hapësira e punës do të jetë e padisponueshme derisa të aktivizohet një licencë e re.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "lo-LA": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Admins are called differently across the interface; the settled word is ຜູ້ດູແລ",
+          "suggestion": "ໄລຍະຜ່ອນຜັນກຳລັງໃຊ້ງານ <1>ແຕ່ {{fromDate}} ເຖິງ {{byDate}}</1> (ມື້ທີ່ຍັງເຫຼືອ: <2>{{delayDaysCount}}</2>). ໃນໄລຍະນີ້, ຜູ້ດູແລລະບົບບໍ່ສາມາດສ້າງຫ້ອງໃໝ່ ຫຼື ເພີ່ມຜູ້ໃຊ້ໃໝ່ໄດ້. ເມື່ອໄລຍະຜ່ອນຜັນສິ້ນສຸດລົງ, ພື້ນທີ່ເຮັດວຽກຈະບໍ່ສາມາດໃຊ້ໄດ້ຈົນກວ່າຈະມີການເປີດໃຊ້ໃບອະນຸຍາດໃໝ່.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
     }
   }
 }

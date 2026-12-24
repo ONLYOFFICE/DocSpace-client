@@ -454,7 +454,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "minor",
+          "description": "Cedilla letters are used instead of the correct 'ș', 'ț'.",
+          "suggestion": "A intervenit o eroare neașteptată. Încercați din nou mai târziu sau contactați serviciul de asistență.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -466,7 +475,16 @@
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "minor",
+          "description": "The word 'later' is missing.",
+          "suggestion": "අනපේක්ෂිත දෝෂයක් සිදු විය. පසුව නැවත උත්සාහ කරන්න හෝ සහාය අමතන්න.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
@@ -520,7 +538,16 @@
     "sq-AL": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Informal address, while messages to the user are formal (\"Provoni sërish më vonë\").",
+          "suggestion": "Ndodhi një gabim i papritur. Provoni sërish më vonë ose kontaktoni mbështetjen.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

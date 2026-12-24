@@ -34,7 +34,16 @@
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable is already a verb or a label (\"redaktə et\", \"yalnız oxumaq üçün\"), so the text reads \"redaktə et edə bilər\".",
+          "suggestion": "<1>{{accessType}}</1> üçün icazə: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -100,7 +109,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Fixed particles do not fit the inserted values: it renders as '링크를 가진 누구나은 읽기 전용을 할 수 있습니다'.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> 권한.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -124,7 +142,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The rights are inserted as button-style labels ('edytuj', 'podgląd', 'tylko do odczytu'), so 'może edytuj' is ungrammatical, and the plural 'Tylko użytkownicy' does not agree with 'może'.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -148,7 +175,16 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The rights are inserted partly as nouns ('рецензирование', 'только чтение'), which gives 'может рецензирование'; a colon works with every value.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {
@@ -166,7 +202,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The variable holds a button label such as 'ogled' or 'samo za branje', which cannot follow 'lahko'.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,13 +235,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The inserted rights are labels such as 'salt görüntüleme' or 'editör', so '... yapabilir' gives broken sentences like 'herkes editör yapabilir'.",
+          "suggestion": "<1>{{accessType}}</1> için erişim hakkı: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "The subject is plural (\"Усі, хто має посилання\") and the rights are often nouns (\"лише читання\"), so \"може\" gives a broken sentence.",
+          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3>.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

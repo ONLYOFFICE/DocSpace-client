@@ -82,7 +82,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'user' is the settled 'օգտատեր'; this string says 'օգտվող'/'օգտագործող'.",
+          "suggestion": "Ընդհանուր ֆայլեր բաժնի ֆայլերի համար կստեղծվի առանձին սենյակ (Ընդհանուր ֆայլեր սենյակ)։ Այս սենյակին հասանելիություն կունենան միայն գերադմինիստրատորները։ Լռելյայն սենյակի սեփականատերը կլինի ներմուծումը սկսող օգտատերը՝ {{user}} (Դուք)։",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,7 +109,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' in the interface, not '룸'.",
+          "suggestion": "공통 파일 섹션의 파일을 위해 별도의 방(공통 파일 방)이 생성됩니다. 이 방에는 슈퍼 관리자만 액세스할 수 있습니다. 기본적으로 방의 소유자는 가져오기를 시작한 사용자인 {{user}}(귀하)입니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -130,7 +148,16 @@
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The settled European Portuguese interface term is \"ficheiro\" instead of \"arquivo\"; this string uses the other word.",
+          "suggestion": "Para os ficheiros na secção Ficheiros comuns, será criada uma sala separada (sala Ficheiros comuns). Apenas os superadministradores terão acesso a esta sala. Por predefinição, o proprietário da sala será o utilizador que inicia a importação: {{user}} (você).",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
@@ -160,7 +187,16 @@
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Owner is 'vlastník' in most of the interface.",
+          "suggestion": "Pre súbory v sekcii Spoločné súbory bude vytvorená samostatná miestnosť (miestnosť Spoločné súbory). Prístup do tejto miestnosti budú mať iba supersprávcovia. Vlastníkom miestnosti bude predvolene používateľ, ktorý import spustil: {{user}} (Vy).",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -178,7 +214,16 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "File is 'датотека'; the same sentence uses both words.",
+          "suggestion": "За датотеке у одељку Заједничке датотеке биће креирана посебна соба (соба Заједничке датотеке). Само суперадминистратори имаће приступ овој соби. Подразумевано, власник собе биће корисник који започиње увоз: {{user}} (Ви).",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
@@ -202,7 +247,16 @@
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Mixes 'tệp' and 'tập tin' for file in one sentence.",
+          "suggestion": "Đối với các tệp trong mục Các tệp chung, một phòng riêng sẽ được tạo (phòng Các tệp chung). Chỉ siêu quản trị viên có quyền truy cập vào phòng này. Theo mặc định, chủ sở hữu của phòng sẽ là người dùng khởi tạo việc nhập: {{user}} (Bạn).",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {

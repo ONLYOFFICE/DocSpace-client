@@ -28,19 +28,46 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "punctuation",
+          "severity": "minor",
+          "description": "The second sentence has no final period although the first one has.",
+          "suggestion": "Select who will complete the fields for each recipient role on this form. Select a recipient role and assign it to a space member.",
+          "checked_at": "2026-12-24T13:18:14.286Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "minor",
+          "description": "Plural imperative, while the interface addresses the user in the singular.",
+          "suggestion": "حدد من سيكمل الحقول لكل دور مستلم في هذا النموذج. حدد دور المستلم وعيّنه لأحد أعضاء المساحة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+          "suggestion": "Bu formada hər bir alıcı rolu üçün sahələri kimin dolduracağını seçin. Bir alıcı rolu seçin və onu sahə üzvünə təyin edin.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,7 +115,16 @@
     "hy-AM": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "'form' is the settled 'ձև'; this string says 'ձևաթուղթ'.",
+          "suggestion": "Ընտրեք, թե ով կլրացնի այս ձևի յուրաքանչյուր ստացողի դերի դաշտերը: Ընտրեք ստացողի դեր և նշանակեք այն տարածքի անդամին",
+          "checked_at": "2026-12-24T14:11:31.834Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "it": {
@@ -100,13 +136,31 @@
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Recipient is 「受信者」 and role is 「役割」 in the interface",
+          "suggestion": "このフォームの各受信者の役割について、誰が項目を記入するかを選択します。受信者の役割を選択し、スペースメンバーに割り当てます。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "'Member' is 멤버 in this language, not 구성원. / Member is '멤버' in the interface, not '구성원'.",
+          "suggestion": "이 양식의 각 수신자 역할에 대한 필드를 누가 작성할지 선택하세요. 수신자 역할을 선택하고 공간 멤버에게 할당하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -118,7 +172,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Form is 'veidlapa' and member is 'dalībnieks', not 'loceklis'.",
+          "suggestion": "Atlasiet, kas aizpildīs laukus katrai saņēmēja lomai šajā veidlapā. Atlasiet saņēmēja lomu un piešķiriet to telpas dalībniekam",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -130,7 +193,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "Wrong government: a role is assigned 'członkowi', not 'do członka', and fields are 'w formularzu', not 'na formularzu'.",
+          "suggestion": "Wybierz, kto wypełni pola dla każdej roli odbiorcy w tym formularzu. Wybierz rolę odbiorcy i przypisz ją członkowi obszaru.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -190,19 +262,46 @@
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Form is obrazac, not forma.",
+          "suggestion": "Izaberite ko će popuniti polja za svaku ulogu primaoca u ovom obrascu. Izaberite ulogu primaoca i dodelite je članu prostora",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The object 'the fields' is lost, so the sentence does not say what is to be filled in.",
+          "suggestion": "Bu formdaki her alıcı rolü için alanları kimin dolduracağını seçin. Bir alıcı rolü seçin ve bir alan üyesine atayın.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Member is \"учасник\" everywhere else.",
+          "suggestion": "Виберіть, хто заповнюватиме поля для кожної ролі одержувача у цій формі. Виберіть роль одержувача та призначте її учаснику простору.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

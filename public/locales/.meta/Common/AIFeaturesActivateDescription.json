@@ -63,13 +63,31 @@
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Actívelas' does not agree with 'los agentes y herramientas ... activos', and knowledge base deviates from 'base de conocimientos'.",
+          "suggestion": "<1>Los agentes y herramientas de IA no están activos.</1> Actívelos para crear agentes con su propia base de conocimientos, compartirlos con su equipo y permitirles ejecutar tareas en todas sus aplicaciones.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+          "suggestion": "<1>AI-agentit ja -työkalut eivät ole aktiiviset.</1> Aktivoi ne luodaksesi agentteja, joilla on oma tietämyskanta, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
@@ -87,7 +105,16 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'Attivale' is feminine but refers to the masculine 'agenti e strumenti'.",
+          "suggestion": "<1>Gli agenti e strumenti IA non sono attivi.</1> Attivali per creare agenti con la propria base di conoscenza, condividerli con il tuo team e lasciare che eseguano attività nelle tue app.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
@@ -99,7 +126,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "The first letter of 'AI' is lost: 'I 에이전트'.",
+          "suggestion": "<1>AI 에이전트 및 도구가 활성화되지 않았습니다.</1> 활성화하여 자체 지식 기반을 갖춘 에이전트를 만들고, 팀과 공유하고, 여러 앱에서 작업을 실행하도록 하세요.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -111,7 +147,16 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Feminine 'tās' does not agree with masculine 'aģenti un rīki'.",
+          "suggestion": "<1>MI aģenti un rīki nav aktīvi.</1> Aktivizējiet tos, lai izveidotu aģentus ar savu zināšanu bāzi, kopīgotu tos ar savu komandu un ļautu tiem izpildīt uzdevumus visās jūsu lietotnēs.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
@@ -123,7 +168,16 @@
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Agenci i narzędzia' was given the masculine personal 'aktywni', so the pronoun must be 'ich', not 'je'.",
+          "suggestion": "<1>Agenci i narzędzia AI nie są aktywni.</1> Aktywuj ich, aby tworzyć agentów z własną bazą wiedzy, udostępniać ich zespołowi i pozwolić im wykonywać zadania w Twoich aplikacjach.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
@@ -141,7 +195,16 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The pronoun 'Activați-le' does not agree with the masculine 'activi' of the previous sentence and with 'a-i lăsa'.",
+          "suggestion": "<1>Agenții și instrumentele IA nu sunt activi.</1> Activați-i pentru a crea agenți cu propria bază de cunoștințe, a-i partaja cu echipa dvs. și a-i lăsa să execute sarcini în toate aplicațiile dvs.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
@@ -165,7 +228,16 @@
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The chain 'za ustvarjanje agentov ..., jih delite' starts a clause with a clitic and mixes a noun phrase with imperatives.",
+          "suggestion": "<1>AI agenti in orodja niso aktivni.</1> Aktivirajte jih, da boste lahko ustvarjali agente z lastno zbirko znanja, jih delili s svojo ekipo in jim prepustili izvajanje nalog v vaših aplikacijah.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {

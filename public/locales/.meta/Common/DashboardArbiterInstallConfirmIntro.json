@@ -28,13 +28,31 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "AI is left in Latin letters while the interface uses الذكاء الاصطناعي.",
+          "suggestion": "اطرح السؤال نفسه على عدة خبراء ذكاء اصطناعي ودع المحكّم يوازن إجاباتهم — ثم احصل على حكم واحد مدروس. سنهيئ كل شيء في لحظة.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"arbitrin cavablarını\" reads as \"the arbiter's answers\", while the arbiter weighs the answers of the experts.",
+          "suggestion": "Eyni sualı bir neçə AI ekspertinə verin və arbitrə onların cavablarını qiymətləndirməyə imkan verin — sonra tək, yaxşı əsaslandırılmış hökm alın. Hər şeyi bir anda hazırlayacağıq.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
@@ -88,13 +106,31 @@
     "it": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "Uses the English abbreviation 'AI' where the interface says 'IA'.",
+          "suggestion": "Poni la stessa domanda a più esperti IA e lascia che l'arbitro pesi le loro risposte — poi ottieni un unico verdetto ben argomentato. Configureremo tutto in un momento.",
+          "checked_at": "2026-12-24T13:47:30.812Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ja-JP": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The AI experts are 「エキスパート」 elsewhere, not 「専門家」, and 「単一のよく推論された評決」 is a calque nobody would write",
+          "suggestion": "複数のAIエキスパートに同じ質問をして、アービターに回答を評価させましょう。根拠の明確な1つの評決が得られます。すぐにすべてをセットアップします。",
+          "checked_at": "2026-12-24T14:07:33.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ko-KR": {
@@ -106,19 +142,46 @@
     "lo-LA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The arbiter is called a court judge (ຕຸລາການ) here, but ຜູ້ຕັດສິນ in the name of the app.",
+          "suggestion": "ຖາມຄຳຖາມດຽວກັນກັບຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນ ແລະ ໃຫ້ຜູ້ຕັດສິນຊັ່ງນ້ຳໜັກຄຳຕອບຂອງພວກເຂົາ — ຈາກນັ້ນຮັບຄຳຕັດສິນດຽວທີ່ມີເຫດຜົນດີ. ພວກເຮົາຈະຕັ້ງຄ່າທຸກຢ່າງໃນອີກບໍ່ດົນ.",
+          "checked_at": "2026-12-24T16:29:48.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The arbiter is 'arbitrs' everywhere else, not 'šķīrējs'.",
+          "suggestion": "Uzdodiet vienu un to pašu jautājumu vairākiem MI ekspertiem un ļaujiet arbitram izvērtēt viņu atbildes — pēc tam saņemiet vienu labi pamatotu spriedumu. Mēs visu iestatīsim pēc brīža.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "style",
+          "severity": "major",
+          "description": "'We stellen alles in een moment in' is a calque that reads as broken Dutch.",
+          "suggestion": "Stel meerdere AI-experts dezelfde vraag en laat de arbiter hun antwoorden afwegen — en ontvang vervolgens één goed beargumenteerd oordeel. We maken alles zo voor u klaar.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
@@ -142,31 +205,76 @@
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "minor",
+          "description": "AI is 'IA' in Romanian across the interface.",
+          "suggestion": "Puneți aceeași întrebare mai multor experți IA și lăsați arbitrul să cântărească răspunsurile lor — apoi obțineți un singur verdict bine argumentat. Vom configura totul imediat.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'In a moment' became 'in the near future', which suggests a long wait instead of an immediate setup.",
+          "suggestion": "Задайте один и тот же вопрос нескольким экспертам ИИ и позвольте арбитру взвесить их ответы — затем получите единственный хорошо обоснованный вердикт. Мы быстро всё настроим.",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "wrong_language",
+          "severity": "major",
+          "description": "'arbiter' is left in English.",
+          "suggestion": "AI විශේෂඥයන් කිහිප දෙනෙකුගෙන් එකම ප්‍රශ්නය අසා, ඔවුන්ගේ පිළිතුරු කිරා බැලීමට බේරුම්කරුට ඉඩ දෙන්න — ඉන්පසු හොඳින් තර්ක කළ එකම තීරණයක් ලබා ගන්න. අපි මොහොතකින් සියල්ල සකස් කරන්නෙමු.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "'Odborníkom na AI' are human specialists in AI, not AI experts that answer the question.",
+          "suggestion": "Položte tú istú otázku viacerým AI expertom a nechajte arbitra zvážiť ich odpovede — potom získajte jeden dobre zdôvodnený verdikt. O chvíľu všetko nastavíme.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "\"AI experts\" became human experts in artificial intelligence (\"strokovnjakom za umetno inteligenco\").",
+          "suggestion": "Zastavite isto vprašanje več AI strokovnjakom in pustite arbitru, da oceni njihove odgovore — nato dobite eno samo, dobro utemeljeno razsodbo. Vse bomo nastavili v trenutku.",
+          "checked_at": "2026-12-24T15:42:37.638Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sq-AL": {
@@ -190,13 +298,31 @@
     "tr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Broken case government: \"hakeme yanıtlarını tartmasına izin verin\" must be \"hakemin yanıtlarını tartmasına\".",
+          "suggestion": "Aynı soruyu birden fazla AI uzmanına sorun ve hakemin yanıtlarını tartmasına izin verin — ardından tek, iyi gerekçelendirilmiş bir karar alın. Her şeyi kısa sürede ayarlayacağız.",
+          "checked_at": "2026-12-24T14:41:41.580Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "\"Найближчим часом\" means \"in the near future\" instead of \"in a moment\", and \"однакове запитання\" is not idiomatic for \"the same question\".",
+          "suggestion": "Поставте одне й те саме запитання кільком експертам AI і дозвольте арбітру зважити їхні відповіді — а потім отримайте єдиний добре обґрунтований вердикт. Ми налаштуємо все за мить.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {

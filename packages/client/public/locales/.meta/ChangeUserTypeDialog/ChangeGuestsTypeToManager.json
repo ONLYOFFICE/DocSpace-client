@@ -28,55 +28,136 @@
     "ar-SA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "The conjunction و is missing before 'دعوة مستخدمين جدد' in the list. / The conjunction و is missing before 'دعوة مستخدمين جدد' in the list.",
+          "suggestion": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع <strong>'{{ secondType }}'</strong> له. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، ودعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:59:20.655Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "az": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"təyin olunmuş otaqlar yarada və idarə edə\" is broken, since assigned rooms cannot be created and the object lacks the accusative; the role is called \"Otaq admini\" in the interface.",
+          "suggestion": "Qonaq <strong>{{userName}}</strong> {{membersSection}} bölməsinə köçürüləcək və ona <strong>'{{ secondType }}'</strong> növü təyin ediləcək. Otaq adminləri otaqlar yarada və təyin olunmuş otaqları idarə edə, yeni istifadəçiləri dəvət edə, Otaq admini və ondan aşağı rolları təyin edə bilər. Otaq adminləri {{documentsSection}} bölməsinə daxil ola bilər.",
+          "checked_at": "2026-12-24T15:57:56.226Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "bg": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "'Администраторите на стаята' refers to one particular room, while the text is about room admins in general; other strings say 'администраторите на стаи'.",
+          "suggestion": "Гост <strong>{{userName}}</strong> ще бъде преместен в раздел {{membersSection}} и ще му бъде назначен тип <strong>'{{ secondType }}'</strong>. Администраторите на стаи могат да създават и управляват назначените стаи, да канят нови потребители и да назначават роли на администратор на стаята и по-ниски. Администраторите на стаи имат достъп до раздел {{documentsSection}}.",
+          "checked_at": "2026-12-24T15:28:29.438Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "cs": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admin is called 'správce místnosti', which is the Room manager role.",
+          "suggestion": "Host <strong>{{userName}}</strong> bude přesunut do sekce {{membersSection}} a bude mu přiřazen typ <strong>'{{ secondType }}'</strong>. Administrátoři místností mohou vytvářet a spravovat přidělené místnosti, zvát nové uživatele a přidělovat role administrátora místnosti a nižší. Administrátoři místností mají přístup do sekce {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:37:14.090Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "de": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'Raum-Admin' in the rest of the interface.",
+          "suggestion": "Gast <strong>{{userName}}</strong> wird in den Bereich {{membersSection}} verschoben und erhält den Typ <strong>'{{ secondType }}'</strong>. Raum-Admins können die zugewiesenen Räume erstellen und verwalten, neue Benutzer einladen und die Rolle \"Raum-Admin\" und niedriger zuweisen. Raum-Admins haben Zugriff auf den Bereich {{documentsSection}}.",
+          "checked_at": "2026-12-24T13:37:36.054Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "el-GR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+          "suggestion": "Ο επισκέπτης <strong>{{userName}}</strong> θα μετακινηθεί στην ενότητα {{membersSection}} και θα του ανατεθεί ο τύπος <strong>'{{ secondType }}'</strong>. Οι διαχειριστές δωματίων μπορούν να δημιουργούν και να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους διαχειριστή δωματίου και κατώτερους. Οι διαχειριστές δωματίων έχουν πρόσβαση στην ενότητα {{documentsSection}}.",
+          "checked_at": "2026-12-24T15:41:04.854Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "es": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "spelling",
+          "severity": "major",
+          "description": "Guest is misspelled as 'envitado'.",
+          "suggestion": "El invitado <strong>{{userName}}</strong> se moverá a la sección {{membersSection}} y se le asignará el tipo <strong>'{{ secondType }}'</strong>. Los administradores de sala pueden crear y gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles de administrador de sala y roles inferiores. Los administradores de sala tienen acceso a la sección {{documentsSection}}.",
+          "checked_at": "2026-12-24T13:35:12.692Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "terminology",
+          "severity": "major",
+          "description": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen pääkäyttäjä'.",
+          "suggestion": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään tyyppi <strong>'{{ secondType }}'</strong>. Huoneen järjestelmänvalvojat voivat luoda ja hallita heille määrättyjä huoneita, kutsua uusia käyttäjiä ja määrätä huoneen järjestelmänvalvojan ja sitä alempia rooleja. Huoneen järjestelmänvalvojilla on pääsy {{documentsSection}}-osioon.",
+          "checked_at": "2026-12-24T15:54:35.307Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "fr": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"les rôles d'administrateur de salle et d'inférieur\" is ungrammatical.",
+          "suggestion": "L'invité <strong>{{userName}}</strong> sera déplacé dans la section {{membersSection}} et se verra attribuer le type <strong>'{{ secondType }}'</strong>. Les administrateurs de salle peuvent créer et gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer le rôle d'administrateur de salle et les rôles inférieurs. Les administrateurs de salle ont accès à la section {{documentsSection}}.",
+          "checked_at": "2026-12-24T13:35:43.706Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "hy-AM": {
@@ -100,7 +181,16 @@
     "ko-KR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+          "suggestion": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 방 관리자는 할당된 방을 생성 및 관리하고, 새로운 사용자를 초대하고, 방 관리자 이하의 역할을 할당할 수 있습니다. 방 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다.",
+          "checked_at": "2026-12-24T14:54:12.632Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "lo-LA": {
@@ -112,55 +202,136 @@
     "lv": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+          "suggestion": "Viesis <strong>{{userName}}</strong> tiks pārvietots uz {{membersSection}} sadaļu un tam tiks piešķirts <strong>'{{ secondType }}'</strong> veids. Telpu administratori var izveidot un pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora un zemākas lomas. Telpu administratoriem ir piekļuve {{documentsSection}} sadaļai.",
+          "checked_at": "2026-12-24T15:58:33.929Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "nl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'rollen van Kamerbeheerder en onder hun niveau toewijzen' is broken Dutch, and 'de {{x}} sectie' is English word order.",
+          "suggestion": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de sectie {{membersSection}} en krijgt het type <strong>'{{ secondType }}'</strong> toegewezen. Kamerbeheerders kunnen de toegewezen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en de rol van kamerbeheerder of lager toewijzen. Kamerbeheerders hebben toegang tot de sectie {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:49:52.062Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pl": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "missing_content",
+          "severity": "major",
+          "description": "The role 'Room admin' is reduced to 'administrator', which is a different role.",
+          "suggestion": "Gość <strong>{{userName}}</strong> zostanie przeniesiony do sekcji {{membersSection}} i zostanie mu przypisany rodzaj <strong>'{{ secondType }}'</strong>. Administratorzy pokoi mogą tworzyć pokoje i zarządzać przypisanymi pokojami, zapraszać nowych użytkowników oraz przypisywać im rolę administratora pokoju lub niższą. Administratorzy pokoi mają dostęp do sekcji {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:33:36.856Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "minor",
+          "description": "\"Funções de administrador de sala e inferior\" lacks plural agreement.",
+          "suggestion": "O convidado <strong>{{userName}}</strong> será movido para a secção {{membersSection}} e ser-lhe-á atribuído o tipo <strong>'{{ secondType }}'</strong>. Os administradores de salas podem criar e gerir as salas atribuídas, convidar novos utilizadores e atribuir funções de administrador de sala e inferiores. Os administradores de salas têm acesso à secção {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:47:28.219Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "pt-BR": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is 'administrador de sala' later in the same string and in the plural sibling, not 'administradores de salas'.",
+          "suggestion": "O convidado <strong>{{userName}}</strong> será movido para a seção {{membersSection}} e atribuído ao tipo <strong>'{{ secondType }}'</strong>. Os administradores de sala podem criar e gerenciar as salas atribuídas, convidar novos usuários e atribuir funções de administrador de sala e inferiores. Os administradores de sala têm acesso à seção {{documentsSection}}.",
+          "checked_at": "2026-12-24T13:48:22.516Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ro": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "'îi se va' must be 'i se va', the role name is 'Administrator de sală', and cedilla letters are mixed with the correct comma-below ones.",
+          "suggestion": "Invitatul <strong>{{userName}}</strong> va fi mutat în secțiunea {{membersSection}} și i se va atribui tipul <strong>'{{ secondType }}'</strong>. Administratorii de sală pot crea și gestiona sălile atribuite, invita utilizatori noi și atribui roluri de Administrator de sală și de nivel inferior. Administratorii de sală au acces la secțiunea {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:04:47.014Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Says room admins assign roles below their level, while they can also assign Room admin itself; 'создавать и управлять ... комнатами' has broken government.",
+          "suggestion": "Гость <strong>{{userName}}</strong> будет перемещен в раздел «{{membersSection}}», и ему будет назначен тип <strong>'{{ secondType }}'</strong>. Администраторы комнат могут создавать комнаты и управлять назначенными им комнатами, приглашать новых пользователей и назначать роль администратора комнаты и роли ниже. Администраторы комнат имеют доступ к разделу «{{documentsSection}}».",
+          "checked_at": "2026-12-24T13:22:56.923Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "'Moved' is written with a word meaning 'having paid', 'lower roles' is a broken word, and guest uses an unsettled term.",
+          "suggestion": "අමුත්තා <strong>{{userName}}</strong> {{membersSection}} කොටසට ගෙන යනු ලබන අතර, <strong>'{{ secondType }}'</strong> වර්ගයට පත් කරනු ලැබේ. කාමර පරිපාලකයින්ට පවරා ඇති කාමර නිර්මාණය කර කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ කාමර පරිපාලක සහ ඊට පහළ භූමිකා පැවරීමට හැකිය. කාමර පරිපාලකයින්ට {{documentsSection}} කොටසට ප්‍රවේශය ඇත.",
+          "checked_at": "2026-12-24T16:16:57.972Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sk": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "minor",
+          "description": "'zadávať roly' (enter roles) is the wrong verb for assigning roles.",
+          "suggestion": "Hosť <strong>{{userName}}</strong> bude premiestnený do časti {{membersSection}} a bude mu priradený typ <strong>'{{ secondType }}'</strong>. Administrátori miestností môžu vytvárať a spravovať pridelené miestnosti, pozývať nových používateľov a prideľovať rolu administrátora miestnosti a nižšie roly. Administrátori miestností majú prístup do časti {{documentsSection}}.",
+          "checked_at": "2026-12-24T15:39:19.210Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sl": {
@@ -172,13 +343,31 @@
     "sr-Cyrl-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "Typo 'преместен', the guest is 'assigned' instead of the type, wrong government in 'креирати и управљати собама', and 'секција' instead of 'одељак'.",
+          "suggestion": "Гост <strong>{{userName}}</strong> биће премештен у одељак {{membersSection}} и биће му додељен тип <strong>'{{ secondType }}'</strong>. Администратори собе могу креирати додељене собе и управљати њима, позивати нове кориснике и додељивати улоге администратора собе и ниже. Администратори собе имају приступ одељку {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:21:46.060Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "sr-Latn-RS": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "Section is odeljak elsewhere, and premesten lacks its diacritic.",
+          "suggestion": "Gost <strong>{{userName}}</strong> biće premešten u odeljak {{membersSection}} i biće mu dodeljen tip <strong>'{{ secondType }}'</strong>. Administratori sobe mogu kreirati i upravljati dodeljenim sobama, pozivati nove korisnike i dodeljivati uloge administratora sobe i niže. Administratori sobe imaju pristup odeljku {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:30:09.628Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "tr": {
@@ -190,19 +379,61 @@
     "uk-UA": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "grammar",
+          "severity": "major",
+          "description": "\"Гостя буде переміщено та призначено тип\" lacks the dative \"йому\", which the sibling User string has, and the quotes round the type are lost.",
+          "suggestion": "Гостя <strong>{{userName}}</strong> буде переміщено до розділу {{membersSection}}, йому буде призначено тип <strong>«{{ secondType }}»</strong>. Адміністратори кімнати можуть створювати кімнати та керувати призначеними їм кімнатами, запрошувати нових користувачів і призначати ролі адміністратора кімнати та нижче. Адміністратори кімнати мають доступ до розділу {{documentsSection}}.",
+          "checked_at": "2026-12-24T14:24:22.898Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "vi": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "inconsistency",
+          "severity": "minor",
+          "description": "The role is written 'quản trị viên Phòng' with a stray capital in the middle, unlike 'quản trị viên phòng' elsewhere.",
+          "suggestion": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại <strong>'{{ secondType }}'</strong>. Quản trị viên phòng có thể tạo và quản lý các phòng được chỉ định, mời người dùng mới và chỉ định vai trò từ quản trị viên phòng trở xuống. Quản trị viên phòng có quyền truy cập vào phần {{documentsSection}}.",
+          "checked_at": "2026-12-24T15:24:50.301Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     },
     "zh-CN": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [],
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "major",
+          "description": "Room admins assign roles, but the translation says permissions ('权限').",
+          "suggestion": "访客<strong>{{userName}}</strong>将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。房间管理员可以创建和管理所分配的房间、邀请新用户并分配房间管理员及以下的角色。房间管理员可访问{{documentsSection}}部分。",
+          "checked_at": "2026-12-24T13:50:18.765Z",
+          "checked_by": "translation-audit"
+        }
+      ],
+      "approved_at": null
+    },
+    "sq-AL": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [
+        {
+          "type": "incorrect_translation",
+          "severity": "critical",
+          "description": "\"Mikëkundër\" is not a word; Guest is \"Mysafiri\".",
+          "suggestion": "Mysafiri <strong>{{userName}}</strong> do të zhvendoset në seksionin {{membersSection}} dhe do t'i caktohet tipi <strong>'{{ secondType }}'</strong>. Administratorët e dhomës mund të krijojnë dhe menaxhojnë dhomat e caktuara, të ftojnë përdorues të rinj dhe të caktojnë role Administrator dhome dhe më poshtë. Administratorët e dhomës kanë akses në seksionin {{documentsSection}}.",
+          "checked_at": "2026-12-24T16:11:04.512Z",
+          "checked_by": "translation-audit"
+        }
+      ],
       "approved_at": null
     }
   }

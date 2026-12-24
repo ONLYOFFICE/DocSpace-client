@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Daha sürətli redaktə üçün aşağıdakı fayllar Office Open XML formatına konvertasiya olunacaq:",
   "ConversionMessage": "Bütün yüklənilmiş sənədlər sürətli redaktə etmək üçün Office Open XML formatına (docx, xlsx və ya pptx) konvertasiya olunur.",
+  "ConversionOtherFilesNote": "Digər fayllar öz formatlarında yüklənəcək.",
   "ConvertedFileDestination": "Faylın nüsxəsi <strong>{{folderTitle}}</strong> qovluğunda yaradılacaq.",
   "FileUploadTitle": "Fayl yükləndi",
   "InfoCreateFileIn": "Yeni fayl '{{fileTitle}}' '{{folderTitle}}' qovluğunda yaradıldı"

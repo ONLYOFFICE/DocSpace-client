@@ -299,6 +299,24 @@ Checked in the same run with the client of this branch:
 | **Request access again** for a file with no entry but the user's own and a link's | 409, the entry stayed, the dialog said that the stored key was not removed |
 | The same with the entries of the others back | 204; the owner then returned the access with the 24 words and the file opened |
 
+Repeated on 2026-12-24 after 13.7, with the server at `3406977ff9`, the client of
+`release/v4.1.0` at `35ac3ea9a4e`, which brings the new upload panel and newer builds of
+ui-kit and ai-chat, and the client of this branch at `dc1eee0f397`, on a new portal. The
+result was the same: every step worked, the released client sent no request of the
+recovery key, and the two requests that fail are the two named above. The current client
+then prepared all files, 8 of 8. The pages of the SDK were not part of this run.
+
+Checked in the same run with the client of this branch:
+
+| What | Result |
+|---|---|
+| Check with one damaged entry, then **Delete damaged keys** | No time while the damaged entry was there. After the deletion the client sent the `readOn` of the first page as `startedOn`, digit for digit, and the server stored it. No second check was needed. The entry prepared again afterwards counted as not checked |
+| Check interrupted between two rooms, a file added to the room already read, the check gone on with | It went on after the last file it had read, sent the time the first part began, and the added file counted as not checked |
+| `PUT recoveryKey/verified` without `startedOn`, with no date, with a time to come, with an earlier time, with another `id` | 400, 400, 400, 200 with the stored time unchanged, 409 |
+| **Request access again** with no entry but the user's own and a link's; with the former recovery key's beside them; with the entries of the others back | 409, 409, 204; at 409 the entry stayed and the dialog said so |
+| Six wrong passwords in a row, with the sign-in settings at 50 attempts and one second | Five refused as wrong, the sixth as too many; the right password was refused 3 seconds later and taken after 62 |
+| E-mails about a changed list and a replaced key | One each to both recovery administrators on the list, none to the owner, who had made the change, and none to an administrator off the list |
+
 ## The pass in Safari
 
 Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.

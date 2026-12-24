@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "autoprefixer": "^10.4.21",
-    "axios": "1.18.1",
+    "axios": "1.22.0",
     "framer-motion": "^11.18.2",
     "next": "16.3.5",
     "postcss": "^8.5.23",

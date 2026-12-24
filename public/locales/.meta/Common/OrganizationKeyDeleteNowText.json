@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyDeleteNowText",
-  "content": "The stored keys of all files prepared for recovery will be deleted from the portal. Copies of the database made earlier still contain them. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room.",
-  "content_en_sha1_hash": "72210f382bf9fff3caa0b805cc66827d9b9d8747",
+  "content": "The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room.",
+  "content_en_sha1_hash": "7a1999f26d633acdf6f87fa4cead0a81e455e867",
   "created_at": "2026-12-23T06:57:08.073Z",
-  "updated_at": "2026-12-24T09:00:00.000Z",
+  "updated_at": "2026-12-23T06:58:34.135Z",
   "comment": {
     "text": "Body of the dialog in which the portal owner deletes a disabled organization key at once, above the field for the password of the account. The stored keys are the file keys kept for the organization. Files returned to users are files an administrator gave a user access to again; a device trusts the organization key after the user confirmed it there.",
     "is_auto": true,

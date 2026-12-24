@@ -1,14 +1,14 @@
 {
   "key_path": "OrganizationKeyCheckWrapsText",
-  "content": "Enter the 24 words to check, room by room, that the stored keys of the prepared files open the encrypted names of these files. The content of the files is not checked. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail while it is on.",
-  "content_en_sha1_hash": "48077fd61b060ff318f92f9cb46d877b8f58a9f9",
+  "content": "Enter the 24 words to check, room by room, the stored keys of the prepared files against the names in the file headers. The content of the files is not checked. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail while it is on.",
+  "content_en_sha1_hash": "d5b1c2b3f3bc1059aa6fcf4924b77cabc70fd2af",
   "created_at": "2026-12-18T16:00:00.000Z",
-  "updated_at": "2026-12-24T09:00:00.000Z",
+  "updated_at": "2026-12-24T08:51:56.194Z",
   "comment": {
-    "text": "Hint above the field of the 24 words of the organization key when a recovery administrator starts the check of the files prepared for recovery.",
+    "text": "Hint above the field of the 24 words of the organization key when a recovery administrator starts the check of the files prepared for recovery. The check opens each stored key and compares it with the encrypted name in the header, the first bytes of the file; it does not read the rest of the file.",
     "is_auto": true,
-    "updated_at": "2026-12-18T16:00:00.000Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-24T08:51:56.194Z",
+    "model": "claude-opus-5-6"
   },
   "usage": [
     {

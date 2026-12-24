@@ -1,13 +1,13 @@
 {
   "key_path": "OrganizationKeyFormerDeleteText",
-  "content": "The stored keys made with the former key will be deleted from the portal, and the change of the key will be finished. Copies of the database made earlier still contain them, and the former words open them. This cannot be undone.",
-  "content_en_sha1_hash": "953c1ebd5c88056ce293f94cb43773daefa4f0f8",
+  "content": "The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone.",
+  "content_en_sha1_hash": "e870b387e96d1ed78c6dd0b9a7b79d011cefc6af",
   "created_at": "2026-12-22T20:31:41.596Z",
-  "updated_at": "2026-12-24T09:00:00.000Z",
+  "updated_at": "2026-12-22T20:32:55.238Z",
   "comment": {
-    "text": "Text of the dialog where the portal owner deletes the stored keys of the former organization key. The owner's password is asked for below. Files themselves are not deleted.",
+    "text": "Text of the dialog where the portal owner deletes the stored keys of the former organization key. The owner's password is asked for below. Files themselves are not deleted. The former words are the 24 words of the former key; they still open the stored keys in an earlier copy of the portal's database.",
     "is_auto": true,
-    "updated_at": "2026-12-22T20:32:55.238Z",
+    "updated_at": "2026-12-24T08:51:56.194Z",
     "model": "claude-opus-5-6"
   },
   "usage": [

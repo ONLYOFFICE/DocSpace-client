@@ -3,11 +3,11 @@
   "content": "Allow recovery of existing files?",
   "content_en_sha1_hash": "f2e6ccababaa98cf27759f41b17e8d375192f13a",
   "created_at": "2026-12-14T07:27:49.000Z",
-  "updated_at": "2026-12-24T09:00:00.000Z",
+  "updated_at": "2026-12-24T08:51:56.194Z",
   "comment": {
-    "text": "Title of the dialog that asks whether existing files may be prepared for recovery; they include files other members added, so do not translate as 'your files'.",
+    "text": "Title of the dialog in the encrypted rooms section that asks the user once whether files already in their encrypted rooms, also those of other members, may be opened with the organization's recovery key. A question.",
     "is_auto": true,
-    "updated_at": "2026-12-24T09:00:00.000Z",
+    "updated_at": "2026-12-24T08:51:56.194Z",
     "model": "claude-opus-5-6"
   },
   "usage": [],

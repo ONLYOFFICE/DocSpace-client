@@ -1,13 +1,13 @@
 {
   "key_path": "OrganizationKeyReplaceOrdinary",
-  "content": "Ordinary change: I have no reason to think that the present words are known to anyone who should not know them",
-  "content_en_sha1_hash": "15020bb2154f50d89ae7695f961d79afef6dcf46",
+  "content": "Ordinary change: nobody else knows the present words",
+  "content_en_sha1_hash": "aec68b060f84c26c8eee2cce2d340d27e7e7d1f3",
   "created_at": "2026-12-22T19:22:05.765Z",
-  "updated_at": "2026-12-24T09:00:00.000Z",
+  "updated_at": "2026-12-22T19:22:44.484Z",
   "comment": {
-    "text": "Option in the panel that changes the organization key: an ordinary change, with no sign that the present 24 words are known to people who should not know them.",
+    "text": "First of two radio options in the dialog that changes the organization's recovery key; they ask for the reason of the change. \"The present words\" are the 24 words of the key that is about to be replaced. First person, said by the administrator. Those who should know the words are the recovery administrators who hold them.",
     "is_auto": true,
-    "updated_at": "2026-12-24T09:00:00.000Z",
+    "updated_at": "2026-12-24T08:51:56.194Z",
     "model": "claude-opus-5-6"
   },
   "usage": [

@@ -304,7 +304,8 @@ export const STORAGE_SERVICE_ID = -11;
 
 const STORAGE_DUE_DATE = "2026-01-05T10:00:00.0000000Z";
 
-// The single-service endpoint is asked by the service enum, not the feature id.
+// The single-service endpoint is asked by the service enum, not the feature id:
+// ui-kit sends the name, the client's own store sends the number.
 const SERVICE_ID_BY_ENUM: Record<string, number> = {
   storage: -11,
   backup: -12,
@@ -326,8 +327,8 @@ export const walletServicesHandler = (on: string[] = []) => {
   return [
     http.get(apiUrl(WALLET_SERVICES_PATH), () => jsonResponse(services)),
     http.get(apiUrl(WALLET_SERVICE_PATH), ({ request }) => {
-      const id =
-        SERVICE_ID_BY_ENUM[new URL(request.url).searchParams.get("service") ?? ""];
+      const asked = new URL(request.url).searchParams.get("service") ?? "";
+      const id = SERVICE_ID_BY_ENUM[asked] ?? Number(asked);
 
       return jsonResponse(services.find((service) => service.id === id) ?? null);
     }),

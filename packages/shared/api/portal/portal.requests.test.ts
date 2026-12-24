@@ -307,7 +307,7 @@ const paymentCases: [string, () => unknown, object][] = [
     () => portal.getServiceQuota("backup", signal),
     {
       route: "GET /portal/payment/walletservice",
-      query: ["service=backup"],
+      query: ["service=-12"],
       signal,
     },
   ],
@@ -316,7 +316,7 @@ const paymentCases: [string, () => unknown, object][] = [
     () => portal.setServiceState({ service: "aisearch", enabled: true }),
     {
       route: "POST /portal/payment/servicestate",
-      body: { service: "aisearch", enabled: true },
+      body: { service: -18, enabled: true },
     },
   ],
   [
@@ -436,7 +436,7 @@ const paymentCases: [string, () => unknown, object][] = [
         credit: true,
         debit: false,
         participantName: "Al",
-        serviceName: "backup",
+        serviceName: ["backup"],
       },
     },
   ],
@@ -472,7 +472,7 @@ const paymentCases: [string, () => unknown, object][] = [
     () => portal.setUserAILimits(["u1"], 0, "Lifetime"),
     {
       route: "PUT /portal/payment/servicelimit/participants",
-      body: { userIds: ["u1"], amountValue: 0, period: "Lifetime" },
+      body: { userIds: ["u1"], amountValue: 0, period: 4 },
     },
   ],
   [
@@ -503,6 +503,19 @@ describe("portal API requests", () => {
       expect(request).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    ["getServiceQuota", () => portal.getServiceQuota("unknown")],
+    [
+      "setServiceState",
+      () => portal.setServiceState({ service: "unknown", enabled: true }),
+    ],
+    ["setUserAILimits", () => portal.setUserAILimits(["u1"], 1, "Year")],
+  ])("%s refuses a name the server does not know", async (_name, run) => {
+    await expect(run()).rejects.toThrow();
+
+    expect(request).not.toHaveBeenCalled();
+  });
 
   it("asks for the invitation links of every type", async () => {
     request.mockImplementation(async ({ url }) => url);

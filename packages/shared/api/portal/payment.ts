@@ -33,140 +33,127 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { TAccountingPrice } from "@onlyoffice/apps-ui-kit/billing/types";
-import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
-import { request } from "../client";
+import {
+  PaymentApi,
+  ServiceLimitPeriod,
+  TenantWalletService,
+  type ProductQuantityType,
+} from "@onlyoffice/docspace-api-sdk";
 import type {
+  TAccountingPrice,
+  TAiToolsPrices,
+} from "@onlyoffice/apps-ui-kit/billing/types";
+import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
+
+import type { Nullable } from "../../types";
+import { request } from "../client";
+import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
+import type {
+  TAiModelAvailabilitySettingsResponse,
   TBalance,
   TCustomerInfo,
   TPaymentQuota,
   TransactionHistoryReport,
+  TWalletPaymentCalculation,
 } from "./types";
 
-export async function getPortalPaymentQuotas(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/portal/payment/quotas",
-    signal,
-  })) as TPaymentQuota[];
+const paymentApi = createSdkApi(PaymentApi);
 
-  return res;
+export async function getPortalPaymentQuotas(signal?: AbortSignal) {
+  return call<TPaymentQuota[]>(paymentApi.getPaymentQuotas({}, { signal }));
 }
 
 export async function getServicesQuotas(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/portal/payment/walletservices",
-    signal,
-  })) as TPaymentQuota[];
-
-  return res;
+  return call<TPaymentQuota[]>(paymentApi.getWalletServices({ signal }));
 }
 
 export async function getServiceQuota(
-  serviceName?: string,
+  serviceName: string,
   signal?: AbortSignal,
 ) {
-  const res = (await request({
-    method: "get",
-    url: `/portal/payment/walletservice?service=${serviceName}`,
-    signal,
-  })) as TPaymentQuota;
-
-  return res;
+  return call<TPaymentQuota>(
+    paymentApi.getWalletService(
+      { service: requireEnum(TenantWalletService, serviceName) },
+      { signal },
+    ),
+  );
 }
 
-export async function setServiceState(data: {
+export async function setServiceState({
+  service,
+  enabled,
+}: {
   service: string;
   enabled: boolean;
 }) {
-  const res = (await request({
-    method: "post",
-    url: "/portal/payment/servicestate",
-    data,
-  })) as TPaymentQuota;
-
-  return res;
+  return call<TPaymentQuota>(
+    paymentApi.changeTenantWalletServiceState({
+      changeWalletServiceStateRequestDto: {
+        service: requireEnum(TenantWalletService, service),
+        enabled,
+      },
+    }),
+  );
 }
 
 export async function getPortalQuota(refresh = false, signal?: AbortSignal) {
-  const params = refresh ? { refresh: true } : {};
-  // console.log("getPortalQuota", { params });
-  const res = (await request({
-    method: "get",
-    url: "/portal/payment/quota",
-    params,
-    signal,
-  })) as TPaymentQuota;
-
-  return res;
+  return call<TPaymentQuota>(
+    paymentApi.getQuotaPaymentInformation(refresh ? { refresh } : {}, {
+      signal,
+    }),
+  );
 }
 
 export async function getPaymentAccount(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/portal/payment/account",
-    signal,
-  })) as string;
-
-  return res;
+  return call<string>(paymentApi.getPaymentAccount({}, { signal }));
 }
 
-export function updatePayment(adminCount, isYearTariff) {
-  const data = isYearTariff ? { adminyear: adminCount } : { admin: adminCount };
-
-  return request({
-    method: "put",
-    url: `/portal/payment/update`,
-    data: {
-      quantity: data,
-    },
-  });
+export function updatePayment(adminCount: number, isYearTariff: boolean) {
+  return call(
+    paymentApi.updatePayment({
+      quantityRequestDto: {
+        quantity: isYearTariff
+          ? { adminyear: adminCount }
+          : { admin: adminCount },
+      },
+    }),
+  );
 }
 
 export function updateWalletPayment(
-  amount: number | null,
-  productQuantityType: number,
+  amount: Nullable<number>,
+  productQuantityType: ProductQuantityType,
 ) {
-  return request({
-    method: "put",
-    url: `/portal/payment/updatewallet`,
-    data: {
-      quantity: {
-        storage: amount,
+  return call(
+    paymentApi.updateWalletPayment({
+      walletQuantityRequestDto: {
+        quantity: { storage: amount },
+        productQuantityType,
       },
-      productQuantityType,
-    },
-  });
+    }),
+  );
 }
 
 export function calcalateWalletPayment(
   amount: number,
-  productQuantityType: number,
+  productQuantityType: ProductQuantityType,
   signal?: AbortSignal,
 ) {
-  return request({
-    method: "put",
-    url: `/portal/payment/calculatewallet`,
-    data: {
-      quantity: {
-        storage: amount,
+  return call<TWalletPaymentCalculation>(
+    paymentApi.calculateWalletPayment(
+      {
+        walletQuantityRequestDto: {
+          quantity: { storage: amount },
+          productQuantityType,
+        },
       },
-      productQuantityType,
-    },
-    signal,
-  }) as {
-    operationId: number;
-    amount: number;
-    currency: string;
-    quantity: number;
-  };
+      { signal },
+    ),
+  );
 }
 
 export function getCurrencies() {
-  return request({ method: "get", url: "/portal/payment/currencies" });
+  return call(paymentApi.getPaymentCurrencies());
 }
 
 export function getPaymentTariff() {
@@ -177,45 +164,31 @@ export async function getWalletBalance(
   refresh?: boolean,
   signal?: AbortSignal,
 ) {
-  const params = refresh ? { refresh: true } : {};
-
-  return request({
-    method: "get",
-    url: `/portal/payment/customer/balance`,
-    params,
-    signal,
-  }) as TBalance;
+  return call<TBalance>(
+    paymentApi.getCustomerBalance(refresh ? { refresh } : {}, { signal }),
+  );
 }
 
 export async function getAiPrices(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: `/portal/payment/ai-prices`,
-    signal,
-  });
+  return call<Nullable<TAiToolsPrices>>(paymentApi.getAiPrices({ signal }));
 }
 
 export async function getServiceAccountingPrices(
   serviceName: string,
   signal?: AbortSignal,
 ) {
-  return (await request({
-    method: "get",
-    url: `/portal/payment/accounting/prices/${serviceName}`,
-    params: { active: true },
-    signal,
-  })) as TAccountingPrice[];
+  return call<TAccountingPrice[]>(
+    paymentApi.getAccountingServicePrices(
+      { serviceName, active: true },
+      { signal },
+    ),
+  );
 }
 
 export async function getWalletPayer(refresh?: boolean, signal?: AbortSignal) {
-  const params = refresh ? { refresh: true } : {};
-
-  const user = (await request({
-    method: "get",
-    url: `/portal/payment/customerinfo`,
-    params,
-    signal,
-  })) as TCustomerInfo;
+  const user = await call<TCustomerInfo>(
+    paymentApi.getCustomerInfo(refresh ? { refresh } : {}, { signal }),
+  );
 
   if (user && user.payer?.displayName) {
     user.payer.displayName = Encoder.htmlDecode(user.payer.displayName);
@@ -230,15 +203,12 @@ export async function getWalletPayer(refresh?: boolean, signal?: AbortSignal) {
 const DEPOSIT_TIMEOUT = 120_000;
 
 export async function saveDeposite(amount: number, currency: string) {
-  return request({
-    method: "post",
-    url: "/portal/payment/deposit",
-    timeout: DEPOSIT_TIMEOUT,
-    data: {
-      amount,
-      currency,
-    },
-  }) as Promise<boolean | null | undefined>;
+  return call<boolean | null | undefined>(
+    paymentApi.topUpDeposit(
+      { topUpDepositRequestDto: { amount, currency } },
+      sdkOptions({ timeout: DEPOSIT_TIMEOUT }),
+    ),
+  );
 }
 
 export async function startTransactionHistoryReport(
@@ -249,65 +219,42 @@ export async function startTransactionHistoryReport(
   participantName?: string,
   serviceName?: string,
 ) {
-  const data = {
-    startDate,
-    endDate,
-    credit,
-    debit,
-  };
-
-  if (participantName) {
-    data.participantName = participantName;
-  }
-
-  if (serviceName) {
-    data.serviceName = serviceName;
-  }
-
-  const options = {
-    method: "post",
-    url: "/portal/payment/customer/operationsreport",
-    data,
-  };
-  const res = (await request(options)) as TransactionHistoryReport;
-
-  return res;
+  return call<TransactionHistoryReport>(
+    paymentApi.createCustomerOperationsReport({
+      customerOperationsReportRequestDto: {
+        startDate,
+        endDate,
+        credit,
+        debit,
+        ...(participantName && { participantName }),
+        ...(serviceName && { serviceName: [serviceName] }),
+      },
+    }),
+  );
 }
 
 export async function checkTransactionHistoryReport() {
-  const options = {
-    method: "get",
-    url: "/portal/payment/customer/operationsreport",
-  };
-  const res = (await request(options)) as TransactionHistoryReport;
-
-  return res;
+  return call<TransactionHistoryReport>(
+    paymentApi.getCustomerOperationsReport(),
+  );
 }
 
-export type TAiModelAvailabilitySettingsResponse =
-  | []
-  | {
-      models: string[];
-    };
-
 export const getAiModelRestrictions = async (signal?: AbortSignal) => {
-  return request({
-    method: "get",
-    url: "/portal/payment/ai-model/restrictions",
-    signal,
-  }) as Promise<TAiModelAvailabilitySettingsResponse>;
+  return call<TAiModelAvailabilitySettingsResponse>(
+    paymentApi.getRestrictedAiModels({ signal }),
+  );
 };
 
 export const setAiModelRestrictions = async (
   models: string[],
   signal?: AbortSignal,
 ) => {
-  return request({
-    method: "put",
-    url: "/portal/payment/ai-model/restrictions",
-    data: { models },
-    signal,
-  });
+  return call(
+    paymentApi.setRestrictedAiModels(
+      { setRestrictedAiModelsRequestDto: { models: new Set(models) } },
+      { signal },
+    ),
+  );
 };
 
 export async function setUserAILimits(
@@ -315,18 +262,17 @@ export async function setUserAILimits(
   amountValue: number,
   period: string,
 ) {
-  const res = (await request({
-    method: "put",
-    url: "/portal/payment/servicelimit/participants",
-    data: { userIds, amountValue, period },
-  })) as number;
-
-  return res;
+  return call<number>(
+    paymentApi.setParticipantServiceLimits({
+      setParticipantServiceLimitsRequestDto: {
+        userIds,
+        amountValue,
+        period: requireEnum(ServiceLimitPeriod, period),
+      },
+    }),
+  );
 }
 
 export async function deleteServiceLimit(id: number) {
-  await request({
-    method: "delete",
-    url: `/portal/payment/servicelimit/${id}`,
-  });
+  await call(paymentApi.deleteServiceLimit({ id }));
 }

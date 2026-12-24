@@ -305,6 +305,19 @@ export type TAutoTopUpSettings = {
   currency: string | null;
 };
 
+export type TAiModelAvailabilitySettingsResponse =
+  | []
+  | {
+      models: string[];
+    };
+
+export type TWalletPaymentCalculation = {
+  operationId: number;
+  amount: number;
+  currency: string;
+  quantity: number;
+};
+
 export type TransactionHistoryReport = {
   id: string;
   error: string;

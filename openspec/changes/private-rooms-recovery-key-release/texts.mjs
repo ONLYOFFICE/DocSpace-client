@@ -17,6 +17,11 @@ const page = readFileSync(file, "utf8").replace(
   },
 );
 
+// the last column of the table of corrected texts
+const corrected = page.replace(/^\| (\w+) \| (.*) \| .* \|$/gm, (row, key, before) =>
+  key in texts ? `| ${key} | ${before} | ${cell(key)} |` : row,
+);
+
 const wanted = Object.keys(texts).filter(
   (key) =>
     /RecoveryKey|^OrganizationKey|^RestoreAccess|^RequestAccessAgain/.test(key) ||
@@ -25,5 +30,5 @@ const wanted = Object.keys(texts).filter(
 );
 const missing = wanted.filter((key) => !listed.has(key));
 if (missing.length > 0) throw new Error(`Not in texts.md: ${missing.join(", ")}`);
-writeFileSync(file, page);
+writeFileSync(file, corrected);
 console.log(`${listed.size} texts in texts.md, ${wanted.length} in Common.json`);

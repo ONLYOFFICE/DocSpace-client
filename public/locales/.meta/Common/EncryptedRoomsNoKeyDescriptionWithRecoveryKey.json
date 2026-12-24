@@ -1,9 +1,9 @@
 {
   "key_path": "EncryptedRoomsNoKeyDescriptionWithRecoveryKey",
-  "content": "Files in encrypted rooms are encrypted on your device. You and the room members can open them, and so can whoever holds the recovery key of your organization.",
-  "content_en_sha1_hash": "0511200794aa21524a0fc50eba76b376a011d76d",
+  "content": "Files in encrypted rooms are encrypted on your device. You, the room members and people who have a link to the files can open them, and so can whoever holds the recovery key of your organization.",
+  "content_en_sha1_hash": "fa28004c22a263ee4588012e7285ed72dca9d28a",
   "created_at": "2026-12-13T15:54:46.080Z",
-  "updated_at": "2026-12-13T15:59:39.613Z",
+  "updated_at": "2026-12-24T09:00:00.000Z",
   "comment": {
     "text": "Shown in place of EncryptedRoomsNoKeyDescription when the organization has a recovery key: text under the title of the empty Encrypted rooms section for a user without an encryption key. Files are encrypted on the user's device; the user, room members and the holder of the organization's recovery key can open them.",
     "is_auto": true,

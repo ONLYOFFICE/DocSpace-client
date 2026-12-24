@@ -232,7 +232,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
 
     await runCheck(page);
     const result = checkDialog(page).getByTestId("organization_key_wraps_result");
-    await expect(result).toContainText("Files that can be recovered: 3");
+    await expect(result).toContainText("Files whose stored key passed the check: 3");
     await expect(result).toContainText("Files whose stored key does not open them: 2");
     await expect(result).toContainText("Files that could not be checked: 0");
     await expect(checkDialog(page).getByTestId("organization_key_wraps_author")).toHaveText([

@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyReplaceExposedText",
-  "content": "Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back.",
-  "content_en_sha1_hash": "57a91af0953606d65e8b0b41ef33682e4905d011",
+  "content": "Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. Copies of the database made earlier still contain them, and the former words open them. This choice cannot be taken back.",
+  "content_en_sha1_hash": "3043f91d2759138a772cd43832424d480da447a0",
   "created_at": "2026-12-23T06:57:08.150Z",
-  "updated_at": "2026-12-23T06:58:34.135Z",
+  "updated_at": "2026-12-24T09:00:00.000Z",
   "comment": {
     "text": "Hint under the radio option \"Someone else may know the present words\", shown before the choice is made. \"Returned\" files are files whose access a recovery administrator gave back to a user who had lost their encryption key. \"Closed\" means that the files do not open. \"Their keys\" are the keys the files are encrypted with, which the change does not replace. \"Stored keys\" are the copies of file keys kept on the server for the recovery key.",
     "is_auto": true,

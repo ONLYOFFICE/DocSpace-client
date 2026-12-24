@@ -97,8 +97,8 @@ Give users the fingerprint and the date *outside the portal*: on paper, in perso
 ### What users see
 
 - A one-time message with the fingerprint. Files they add from now on can also be opened by whoever holds the key.
-- The dialog **Allow recovery of your files?**, about files that already exist: **Allow recovery** or **Not now**.
-- In their profile, under **Encryption**, the block **Organization recovery key**. After **Not now**, they can click **Review key** there once their own key is unlocked. Other members may still prepare files shared with them.
+- The dialog **Allow recovery of existing files?**, about files that already exist: **Allow recovery** or **Don't allow**.
+- In their profile, under **Encryption**, the block **Organization recovery key**. After **Don't allow**, they can click **Review key** there once their own key is unlocked. Other members may still prepare files shared with them.
 
 A new file is prepared when the person who adds it has unlocked their personal key and their browser trusts the organization key. Existing files are prepared by the browser of a member who can add files to the room and allowed recovery.
 
@@ -156,7 +156,7 @@ The user clicks **Reset key** and then **Create key** in their profile. Then you
 2. Read how many files can be returned, and how many are not prepared.
 3. Ask the user for the **Key fingerprint** shown in their profile. Ask in person or by phone, not through the portal.
 4. Compare it with the fingerprint in the dialog. If they differ, stop. The files would be locked for somebody else's key.
-5. Select **I compared the fingerprint with the user**. Click **Continue**.
+5. Select **I compared the fingerprint with the user outside this portal, and it is the same**. Click **Continue**.
 6. Enter the 24 words of the organization key.
 7. Wait for the result. Keep the page open. **Stop recovery** ends the run early.
 
@@ -182,7 +182,7 @@ The successor needs their own personal key. Only a portal administrator or a roo
 
 1. In the row of the room, open the menu and click **Add a member**.
 2. Choose the person and the **Role**. Click **Add**.
-3. Compare their **Key fingerprint** with the one in the dialog, outside the portal. Select **I compared the fingerprint with the user**.
+3. Compare their **Key fingerprint** with the one in the dialog, outside the portal. Select **I compared the fingerprint with the user outside this portal, and it is the same**.
 4. Click **Continue** and enter the organization words.
 5. In the same menu, click **Assign an owner**, choose the person, and click **Assign an owner**.
 
@@ -236,7 +236,7 @@ A replacement does not change the keys of the files, so whoever already opened a
 
 | Choice | What happens |
 |---|---|
-| **Ordinary change: nobody else knows the present words** | Files already returned to users keep opening on devices that trusted the former key, but not on new devices, until you return them again. |
+| **Ordinary change: I have no reason to think that the present words are known to anyone who should not know them** | Files already returned to users keep opening on devices that trusted the former key, but not on new devices, until you return them again. |
 | **Someone else may know the present words** | Returned files stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. |
 
 > Warning: the second choice cannot be taken back. Choose it unless you are sure that only trusted people know the words.

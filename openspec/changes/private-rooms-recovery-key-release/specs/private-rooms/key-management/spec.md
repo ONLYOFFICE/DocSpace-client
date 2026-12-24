@@ -24,6 +24,29 @@ The system SHALL say in the dialog that disables the organization key (Common:Or
 - **WHEN** the dialog that enables the key again is opened
 - **THEN** Common:OrganizationKeyDisableLimits is not shown
 
+### Requirement: Texts of the recovery key name what it does not reach
+The system SHALL say in the texts about the recovery key what an action on the portal does not reach: copies of the database made earlier, use of the words outside the portal, the content of files that a check did not read, and files that existed before a restore from a backup. It SHALL name the audit trail as a record only while it is on. A second wording that lists who can read files SHALL name the people who have a link to them.
+
+#### Scenario: Stored keys deleted
+- **WHEN** the dialog that disables the key, or one that deletes the stored keys of a former or a disabled key, is opened
+- **THEN** it says that copies of the database made before the deletion still contain them
+
+#### Scenario: Readers listed
+- **WHEN** a text that lists who can read the files is shown on a portal with a recovery key
+- **THEN** it names the members, the people who have a link and the holder of the recovery key
+
+#### Scenario: Existing files declined
+- **WHEN** the dialog about existing files is shown
+- **THEN** it says before the answer that files of other members are included, that other members may prepare shared files, and that prepared files stay prepared
+
+#### Scenario: Trust in a returned file asked
+- **WHEN** the dialog that asks to trust the key of a returned file is shown
+- **THEN** it says that files the user adds while the key is in use can be opened by its holder, whatever the answer is
+
+#### Scenario: Prepared files checked
+- **WHEN** the check of the prepared files ends
+- **THEN** the number of good files is named as files whose stored key passed the check, not as files that can be recovered
+
 ### Requirement: The tab of the organization key leads to the administrator guide
 The system SHALL show in the tab of the organization key a link (Common:LearnMore) that opens the administrator guide in a new browser tab, to everybody the tab is shown to and in every state of the key, while the external resources of the portal name an address for it. Without that address it SHALL show no link, and SHALL NOT lead to another page in its place.
 
@@ -526,7 +549,7 @@ The system SHALL offer to the portal owner and to recovery administrators of a p
 
 #### Scenario: What the action says
 - **WHEN** the action is shown
-- **THEN** Common:OrganizationKeyCheckWrapsText says that reading the entries and the headers of the files is recorded in the audit trail
+- **THEN** Common:OrganizationKeyCheckWrapsText says that the content of the files is not checked, and that reading the entries and the headers of the files is recorded in the audit trail while it is on
 
 #### Scenario: Result of a stopped check
 - **WHEN** the administrator stops the check and the dialog stays open

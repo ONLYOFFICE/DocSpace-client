@@ -562,8 +562,8 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await expectScreenshot(page, ["desktop", "organization-key", "rooms-not-prepared.png"]);
 
     await page.getByTestId("organization_key_cover_all").click();
-    const question = page.getByRole("dialog", { name: "Allow recovery of your files?" });
-    await question.getByRole("button", { name: "Not now" }).click();
+    const question = page.getByRole("dialog", { name: "Allow recovery of existing files?" });
+    await question.getByRole("button", { name: "Don't allow" }).click();
     await expect(question).toBeHidden();
     expect(preparedIn(portal, ROOM_C)).toEqual([]);
 

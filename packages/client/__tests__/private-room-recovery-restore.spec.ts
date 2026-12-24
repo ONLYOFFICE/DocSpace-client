@@ -468,8 +468,8 @@ test.describe("Recovery of one user", () => {
 
     // The member is asked about their existing files first; the answer does not change the offer.
     await page
-      .getByRole("dialog", { name: "Allow recovery of your files?" })
-      .getByRole("button", { name: "Not now" })
+      .getByRole("dialog", { name: "Allow recovery of existing files?" })
+      .getByRole("button", { name: "Don't allow" })
       .click({ timeout: 20000 });
     await expect(action).toBeVisible({ timeout: 20000 });
     await action.click();

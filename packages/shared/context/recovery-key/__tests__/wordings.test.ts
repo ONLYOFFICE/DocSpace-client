@@ -49,3 +49,30 @@ describe("Texts that say access cannot be restored have a wording for a portal w
     }
   });
 });
+
+describe("Texts of the recovery key name what it does not reach", () => {
+  it("Readers listed", () => {
+    for (const key of [
+      "DashboardE2eRoomsDescription",
+      "EncryptedRoomsNoKeyDescription",
+      "PrivateRoomDescription",
+      "PrivateRoomDisclosureBody",
+      "PrivateRoomPanelDescription",
+      "PrivateRoomsListEmptyDescription",
+      "PrivateRoomsSectionNote",
+    ]) {
+      expect(common[key + SUFFIX], key).toContain("people who have a link");
+    }
+  });
+
+  it("Stored keys deleted", () => {
+    for (const key of [
+      "OrganizationKeyDisableText",
+      "OrganizationKeyDeleteNowText",
+      "OrganizationKeyFormerDeleteText",
+      "OrganizationKeyReplaceExposedText",
+    ]) {
+      expect(common[key], key).toMatch(/Copies of the database made .* still contain them/);
+    }
+  });
+});

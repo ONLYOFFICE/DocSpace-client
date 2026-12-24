@@ -1,14 +1,14 @@
 {
   "key_path": "OrganizationKeyCheckWrapsGood",
-  "content": "Files that can be recovered: {{count}}",
-  "content_en_sha1_hash": "3ede18b3e766d2dff1491155aac7fa0fce823c12",
+  "content": "Files whose stored key passed the check: {{count}}",
+  "content_en_sha1_hash": "064d4721a2d2f437e9ebeb2e386604b2a102886d",
   "created_at": "2026-12-18T16:00:00.000Z",
-  "updated_at": "2026-12-18T16:00:00.000Z",
+  "updated_at": "2026-12-24T09:00:00.000Z",
   "comment": {
-    "text": "Result of the check of the files prepared for recovery: the number of files whose stored key opens them.",
+    "text": "Result of the check of the prepared files: how many stored keys opened the encrypted name of their file. The content is not checked, so do not promise recovery. {{count}} is a number.",
     "is_auto": true,
-    "updated_at": "2026-12-18T16:00:00.000Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-24T09:00:00.000Z",
+    "model": "claude-opus-5-6"
   },
   "usage": [
     {

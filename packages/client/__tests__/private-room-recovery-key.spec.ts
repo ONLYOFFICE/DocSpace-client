@@ -251,7 +251,7 @@ const reportsOf = (requests: string[]) =>
   requests.filter((r) => r.includes("/recoveryKey/missing"));
 
 const coverageDialog = (page: Page) =>
-  page.getByRole("dialog", { name: "Allow recovery of your files?" });
+  page.getByRole("dialog", { name: "Allow recovery of existing files?" });
 
 test.describe("Recovery key of the organization in the client", () => {
   test.beforeEach(({ mockRequest }) => {
@@ -315,7 +315,7 @@ test.describe("Recovery key of the organization in the client", () => {
     await navigateInApp(page, PRIVATE_LIST_URL);
     const dialog = coverageDialog(page);
     await expect(dialog).toBeVisible({ timeout: 15000 });
-    await dialog.getByRole("button", { name: "Not now" }).click();
+    await dialog.getByRole("button", { name: "Don't allow" }).click();
 
     await expect(
       page.getByText(/Your browser will not prepare your existing files for recovery/),

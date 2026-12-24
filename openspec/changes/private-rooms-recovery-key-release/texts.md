@@ -5,8 +5,9 @@ each. They are the 53 texts that need a legal judgement. The other 172 are at
 the end for completeness: statements of fact and plain labels.
 
 Every statement was checked on 2026-12-23 against the specification of the product by an AI
-agent, and what it reported as wrong was checked again and corrected. That is preparation, not
-an approval.
+agent, and what it reported as wrong was checked again and corrected. A second agent then read
+them with the eyes of a lawyer; what it proposed was checked against the code and is in the texts
+below. That is preparation, not an approval.
 
 ## The feature in five sentences
 
@@ -14,8 +15,9 @@ Files in encrypted rooms are encrypted in the user's browser, and the server sto
 encrypted. A company that runs its own portal may create an organization recovery key, which is
 24 words kept by people it trusts. From then on whoever has these words, through the portal or
 with a copy of its data, can open the files that were prepared for recovery. New files are
-prepared without asking, after a notice; files that existed before are prepared only by the
-browser of a member who agreed. A portal without such a key shows none of these texts except the
+prepared without asking. The portal shows a notice once; the version embedded in another site
+(SDK) prepares them without it. Files that existed before are prepared only by the browser of a
+member who agreed. A portal without such a key shows none of these texts except the
 first wording of question 1.
 
 ## Questions
@@ -35,35 +37,35 @@ a disabled key is not deleted yet: until then its words still open the files pre
 | Key | Place | Text |
 |---|---|---|
 | `DashboardE2eRoomsDescription` | Dashboard: encrypted rooms card | End-to-end encrypted rooms. Files are encrypted on your device before upload and only the people you invite can read them. |
-| `DashboardE2eRoomsDescriptionWithRecoveryKey` | Dashboard: encrypted rooms card | Encrypted rooms. Files are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. |
+| `DashboardE2eRoomsDescriptionWithRecoveryKey` | Dashboard: encrypted rooms card | Encrypted rooms. Files are encrypted on your device before upload. The people you invite and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. |
 | `EncryptedRoomsNoKeyDescription` | Private section, user without a key | Files in encrypted rooms are end-to-end encrypted. Only you and the room members can open them. Administrators outside the room cannot. |
-| `EncryptedRoomsNoKeyDescriptionWithRecoveryKey` | Private section, user without a key | Files in encrypted rooms are encrypted on your device. You and the room members can open them, and so can whoever holds the recovery key of your organization. |
+| `EncryptedRoomsNoKeyDescriptionWithRecoveryKey` | Private section, user without a key | Files in encrypted rooms are encrypted on your device. You, the room members and people who have a link to the files can open them, and so can whoever holds the recovery key of your organization. |
 | `KeySetupIntro` | Key setup dialog | Encrypted rooms are end-to-end encrypted: your key encrypts files on your device, and the server stores them only encrypted. Setting it up takes two steps. |
 | `KeySetupIntroWithRecoveryKey` | Key setup dialog | Files in encrypted rooms are encrypted on your device: your key encrypts them, and the server stores them only encrypted. The recovery key of your organization can open them too. Setting it up takes two steps. |
 | `KeysManagementIntro` | Profile: Keys management intro | Your encryption key protects files in end-to-end encrypted rooms: the server stores them only encrypted. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
 | `KeysManagementIntroWithRecoveryKey` | Profile: Keys management intro | Your encryption key protects files in encrypted rooms: they are encrypted on your device, and the server stores them only encrypted. The recovery key of your organization can open them too. Your passphrase unlocks the key; your recovery phrase helps restore access if you forget it. |
 | `PrivateRoomDescription` | Private room title tooltip | End-to-end encrypted: only room members can read the files |
-| `PrivateRoomDescriptionWithRecoveryKey` | Private room title tooltip | Encrypted on your device: room members and the holder of your organization's recovery key can read the files |
+| `PrivateRoomDescriptionWithRecoveryKey` | Private room title tooltip | Encrypted on your device: room members, people who have a link to the files and the holder of your organization's recovery key can read them |
 | `PrivateRoomDisclosureBody` | SDK disclosure banner | Encryption runs entirely in your browser, so files are readable only by the people you invite. You rely on the code your workspace serves — lock your session when you are not using it. |
-| `PrivateRoomDisclosureBodyWithRecoveryKey` | SDK disclosure banner | Files are encrypted on your device, in your browser. They are readable by the people you invite and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
+| `PrivateRoomDisclosureBodyWithRecoveryKey` | SDK disclosure banner | Files are encrypted on your device, in your browser. They are readable by the people you invite, by people who have a link to them and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
 | `PrivateRoomDisclosureTitle` | SDK disclosure banner | Client-side end-to-end encryption |
 | `PrivateRoomDisclosureTitleWithRecoveryKey` | SDK disclosure banner | Encrypted on your device, with an organization recovery key |
 | `PrivateRoomEmptyTitle` | Empty private room | Files in this room are end-to-end encrypted |
 | `PrivateRoomEmptyTitleWithRecoveryKey` | Empty private room | Files in this room are encrypted on your device; your organization holds a recovery key |
 | `PrivateRoomPanelDescription` | Create room panel | A room for confidential files with end-to-end encryption: files are encrypted on your device, and only room members can read them. An encrypted room cannot be turned into a regular room. |
-| `PrivateRoomPanelDescriptionWithRecoveryKey` | Create room panel | A room for confidential files, encrypted on your device. Room members can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
+| `PrivateRoomPanelDescriptionWithRecoveryKey` | Create room panel | A room for confidential files, encrypted on your device. Room members and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
 | `PrivateRoomsListEmptyDescription` | Empty private rooms list | Encrypted rooms are end-to-end encrypted. Files are encrypted on your device before upload and only the people you invite can read them. |
-| `PrivateRoomsListEmptyDescriptionWithRecoveryKey` | Empty private rooms list | Files in encrypted rooms are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. |
+| `PrivateRoomsListEmptyDescriptionWithRecoveryKey` | Empty private rooms list | Files in encrypted rooms are encrypted on your device before upload. The people you invite and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. |
 | `PrivateRoomsSectionNote` | Private section header note | Files here are end-to-end encrypted: only room members can read them. |
-| `PrivateRoomsSectionNoteWithRecoveryKey` | Private section header note | Files here are encrypted on your device: room members and the holder of your organization's recovery key can read them. |
+| `PrivateRoomsSectionNoteWithRecoveryKey` | Private section header note | Files here are encrypted on your device: room members, people who have a link to the files and the holder of your organization's recovery key can read them. |
 
 About the key itself:
 
 | Key | Place | Text |
 |---|---|---|
-| `OrganizationKeyDescription` | Org key tab (portal settings, Security) | With an organization key, recovery administrators can return access to files of encrypted rooms to a user who lost their encryption key. Whoever holds the 24 words of this key can open those files. |
+| `OrganizationKeyDescription` | Org key tab (portal settings, Security) | With an organization key, recovery administrators can return access to files prepared for recovery when a user loses their encryption key. Whoever holds the 24 words of this key can open those files. |
 | `RecoveryKeyBlockText` | Keys management: recovery key block | Your organization can recover files of encrypted rooms with this key. Compare its fingerprint with the one your administrator gave you outside this site. |
-| `RecoveryKeyBlockLimits` | Keys management: recovery key block | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it. |
+| `RecoveryKeyBlockLimits` | Keys management: recovery key block | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail while the trail is on, but the record does not prevent it. Use of the words outside the portal is not recorded. Disabling the key takes nothing back from those who have already opened a file with it. |
 
 ### 2. One member's consent for files that others share
 
@@ -79,30 +81,31 @@ allows recovery. The others are not asked.
 | `RecoveryKeyChangedCoversExisting` | Dialog/block: recovery key changed | You allowed recovery of your existing files earlier. If you trust the new key, the files created before today will be prepared for recovery with it as well. |
 | `RecoveryKeyCoverageAccept` | Dialog: allow recovery of existing files | Allow recovery |
 | `RecoveryKeyCoverageAllowed` | Dialog: allow recovery of existing files | Existing files: recovery allowed |
-| `RecoveryKeyCoverageDecline` | Dialog: allow recovery of existing files | Not now |
+| `RecoveryKeyCoverageDecline` | Dialog: allow recovery of existing files | Don't allow |
 | `RecoveryKeyCoverageDeclinedHint` | Dialog: allow recovery of existing files | Your browser will not prepare your existing files for recovery. Other members may still prepare files you share with them, and files that are already prepared stay prepared. You can change this in your profile, under {{sectionName}}. |
-| `RecoveryKeyCoverageDescription` | Dialog: allow recovery of existing files | Your organization uses a recovery key for encrypted rooms. If you allow it, the files that are already in your encrypted rooms, including those created before today, can be opened by whoever holds that key. |
+| `RecoveryKeyCoverageDescription` | Dialog: allow recovery of existing files | Your organization uses a recovery key for encrypted rooms. If you allow it, your browser prepares the files that are already in your encrypted rooms, including files other members added, and whoever holds that key can then open them. If you do not allow it, other members may still prepare the files you share with them. Prepared files stay prepared, even if you change your answer later. |
 | `RecoveryKeyCoverageNotAllowed` | Dialog: allow recovery of existing files | Existing files: you have not allowed recovery |
-| `RecoveryKeyCoverageTitle` | Dialog: allow recovery of existing files | Allow recovery of your files? |
+| `RecoveryKeyCoverageTitle` | Dialog: allow recovery of existing files | Allow recovery of existing files? |
 
 ### 3. Notice, not consent, for new files
 
-Files added after the key is created are prepared after a notice that is shown once. Trusting the
-key in a dialog has the same effect.
+Files added after the key is created are prepared without a question. The portal shows a notice
+once. The version embedded in another site (SDK) shows none; the user gets the notice at the next
+visit to the portal itself.
 
 - **(a) A notice is enough.** Recommended: the organization runs the portal and decides on the key.
 - (b) Ask for acceptance before the first file is prepared.
 
-Also: should "Trust the organization key?" say that new files will be prepared for recovery from
-then on? It does not say so today. Recommended: yes.
+The dialog "Trust the organization key?" now says that new files can be opened by the holder of
+the key. It is not a condition: they are prepared whatever the answer is.
 
 | Key | Place | Text |
 |---|---|---|
 | `RecoveryKeyFirstSeenNotice` | Recovery key notices, dates, fingerprint | Your organization uses a recovery key for encrypted rooms. Files you add from now on can also be opened by whoever holds that key. Key fingerprint: {{fingerprint}} |
 | `RecoveryKeyChangedBarText` | Dialog/block: recovery key changed | The recovery key of your organization has changed. Your browser does not prepare new files for recovery until you review the change. |
-| `RecoveryKeyChangedWarning` | Dialog/block: recovery key changed | Until you trust the new key, your browser does not prepare files for recovery with it. |
+| `RecoveryKeyChangedWarning` | Dialog/block: recovery key changed | Until you trust the new key, your browser does not prepare files for recovery with it. If you trust it, files you add while it is in use can also be opened by whoever holds it. |
 | `RecoveryKeyIssuedFileTitle` | Dialog: trust key for a returned file | Trust the organization key? |
-| `RecoveryKeyIssuedFileConfirmText` | Dialog: trust key for a returned file | Your organization returned access to files for you with its recovery key. You have not confirmed that key on this device yet. Compare the fingerprint with the one your administrator gave you outside this site. |
+| `RecoveryKeyIssuedFileConfirmText` | Dialog: trust key for a returned file | Your organization returned access to files for you with its recovery key. You have not confirmed that key on this device yet. Compare the fingerprint with the one your administrator gave you outside this site. Files you add while this key is in use can also be opened by whoever holds it. |
 | `RecoveryKeyIssuedFileAccept` | Dialog: trust key for a returned file | Trust key |
 
 ### 4. What the audit trail records
@@ -110,62 +113,64 @@ then on? It does not say so today. Recommended: yes.
 Actions through the portal are recorded. Use of the words outside it, with a copy of the data,
 is not.
 
-- **(a) Keep the statements as they are, limited to the portal.** Recommended.
+- **(a) Keep the statements, limited to the portal and to the time the trail is on.** Recommended,
+  and what the texts do: the trail can be switched off in the settings of the server.
 - (b) Say nothing about the audit trail.
 
 | Key | Place | Text |
 |---|---|---|
-| `OrganizationKeyAdminsRightsText` | Org key tab: administrators list | Each recovery administrator can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail. The list does not replace the words: keep them with people you trust. |
-| `OrganizationKeyCheckWrapsText` | Org key tab: prepared files check | Enter the 24 words to check, room by room, that the prepared files open with the organization key. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail. |
+| `OrganizationKeyAdminsRightsText` | Org key tab: administrators list | Each recovery administrator can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail while it is on. The list does not replace the words: keep them with people you trust. |
+| `OrganizationKeyCheckWrapsText` | Org key tab: prepared files check | Enter the 24 words to check, room by room, that the stored keys of the prepared files open the encrypted names of these files. The content of the files is not checked. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail while it is on. |
 
 ### 5. Deletion, and what it does not reach
 
 Deleting stored keys removes them from the portal. Copies of its database made earlier still hold
 them.
 
-- **(a) Say this in the administrator guide only.** Recommended: the dialogs are read by
-  administrators, and the guide has a section on backups.
-- (b) Say it in the dialogs of disabling and deleting too.
+- (a) Say this in the administrator guide only.
+- **(b) Say it in the dialogs of disabling and deleting too.** Recommended, and what the texts do:
+  the decision cannot be undone and is made there.
 
 | Key | Place | Text |
 |---|---|---|
-| `OrganizationKeyDisableText` | Org key tab: disable dialog / disabled state | New files will no longer be prepared for recovery, and access cannot be returned while the key is disabled. On {{date}} the stored keys will be deleted. Only the owner can enable the key again. |
+| `OrganizationKeyDisableText` | Org key tab: disable dialog / disabled state | New files will no longer be prepared for recovery, and access cannot be returned while the key is disabled. On {{date}} the stored keys will be deleted. Copies of the database made before that still contain them. Only the owner can enable the key again. |
 | `OrganizationKeyDisableLimits` | Org key tab: disable dialog / disabled state | Files that somebody has already opened with this key stay readable to them: disabling the key does not change the keys of the files. |
-| `OrganizationKeyDeleteNowText` | Org key tab (portal settings, Security) | The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room. |
-| `OrganizationKeyFormerDeleteText` | Org key tab: delete former keys dialog | The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone. |
+| `OrganizationKeyDeleteNowText` | Org key tab (portal settings, Security) | The stored keys of all files prepared for recovery will be deleted from the portal. Copies of the database made earlier still contain them. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room. |
+| `OrganizationKeyFormerDeleteText` | Org key tab: delete former keys dialog | The stored keys made with the former key will be deleted from the portal, and the change of the key will be finished. Copies of the database made earlier still contain them, and the former words open them. This cannot be undone. |
 | `OrganizationKeyFormerDeleteLeft` | Org key tab: delete former keys dialog | Files prepared with the former key only: {{count}}. They will no longer be prepared for recovery. |
 | `OrganizationKeyCheckWrapsDeleteText` | Org key tab: prepared files check | Stored keys to delete: {{count}}. Their files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the portal and unlocks their key. This cannot be undone. |
 | `OrganizationKeyReplaceText` | Org key tab: replace key panel | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Users who have already seen the present key will be asked to review the new one. |
-| `OrganizationKeyReplaceExposedText` | Org key tab: replace key panel | Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back. |
+| `OrganizationKeyReplaceExposedText` | Org key tab: replace key panel | Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. Copies of the database made earlier still contain them, and the former words open them. This choice cannot be taken back. |
 
 ### 6. Recovery is not guaranteed
 
-The texts say that an administrator "may be able to" return access. The check shows how many files
-"can be recovered" after it has compared each stored key with the name in the header of the file,
-not with its whole content.
+The texts say that an administrator "may be able to" return access. The check compares each stored
+key with the name in the header of the file, not with its content, and calls the good ones "files
+whose stored key passed the check".
 
 - **(a) The wording is careful enough.** Recommended.
 - (b) Add that recovery is not guaranteed.
 
 | Key | Place | Text |
 |---|---|---|
-| `OrganizationKeyCheckWrapsGood` | Org key tab: prepared files check | Files that can be recovered: {{count}} |
-| `OrganizationKeyBackupText` | Org key tab (portal settings, Security) | After a restore from a portal backup, access can be returned only for files added after the restore. |
+| `OrganizationKeyCheckWrapsGood` | Org key tab: prepared files check | Files whose stored key passed the check: {{count}} |
+| `OrganizationKeyBackupText` | Org key tab (portal settings, Security) | A portal backup does not contain the keys of encrypted files. After a restore from it, nobody can open the encrypted files that existed before, and access can be returned only for files added after the restore. |
 
 ### 7. Statements an administrator confirms
 
 Before an action the administrator states that they compared a fingerprint with the user, or that
-nobody else knows the words. The product cannot check either.
+they have no reason to think that the words are known to others. The product cannot check either,
+and the comparison is not recorded.
 
 - **(a) Keep the wording.** Recommended.
 - (b) Reword so that the responsibility is named.
 
 | Key | Place | Text |
 |---|---|---|
-| `RestoreAccessFingerprintCompared` | Accounts: restore access dialog | I compared the fingerprint with the user |
-| `OrganizationKeyReplaceOrdinary` | Org key tab: replace key panel | Ordinary change: nobody else knows the present words |
+| `RestoreAccessFingerprintCompared` | Accounts: restore access dialog | I compared the fingerprint with the user outside this portal, and it is the same |
+| `OrganizationKeyReplaceOrdinary` | Org key tab: replace key panel | Ordinary change: I have no reason to think that the present words are known to anyone who should not know them |
 
-## Corrected on 2026-12-23, before this approval
+## Corrected on 2026-12-23 and 2026-12-24, before this approval
 
 These texts were not exact about what the product does.
 
@@ -173,16 +178,36 @@ These texts were not exact about what the product does.
 |---|---|---|
 | RecoveryKeyCoverageNotAllowed | Existing files: recovery not allowed | Existing files: you have not allowed recovery |
 | RecoveryKeyCoverageDeclinedHint | Your existing files stay as they are. You can change this in your profile, under {{sectionName}}. | Your browser will not prepare your existing files for recovery. Other members may still prepare files you share with them, and files that are already prepared stay prepared. You can change this in your profile, under {{sectionName}}. |
-| OrganizationKeyDeleteNowText | The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Files returned to users earlier open only on devices that already trust this key. | The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room. |
-| OrganizationKeyReplaceExposedText | Files that were returned to users with the present key stay closed until you return them again. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back. | Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back. |
-| OrganizationKeyAdminsRightsText | Recovery administrators hold the 24 words. Each of them can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail. The list does not replace the words: keep them with people you trust. | Each recovery administrator can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail. The list does not replace the words: keep them with people you trust. |
+| OrganizationKeyDeleteNowText | The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Files returned to users earlier open only on devices that already trust this key. | The stored keys of all files prepared for recovery will be deleted from the portal. Copies of the database made earlier still contain them. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room. |
+| OrganizationKeyReplaceExposedText | Files that were returned to users with the present key stay closed until you return them again. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back. | Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. Copies of the database made earlier still contain them, and the former words open them. This choice cannot be taken back. |
+| OrganizationKeyAdminsRightsText | Recovery administrators hold the 24 words. Each of them can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail. The list does not replace the words: keep them with people you trust. | Each recovery administrator can create, replace and disable the organization key, carry files over to a new key, change this list, return access to a user, add a member to any encrypted room, assign its owner and check the files prepared for recovery. Changes of the key and of this list need their own password, and opening files for others needs the 24 words. Only the portal owner can enable the key again or delete the stored keys of a former or disabled key. These actions are written to the audit trail while it is on. The list does not replace the words: keep them with people you trust. |
 | OrganizationKeyCarryOverLost | If the former words are lost, members have to open the portal and trust the new key: their browsers prepare the files again. Archived rooms have to be restored first. | If the former words are lost, members have to open the portal, unlock their key and trust the new organization key: the browsers of those who allowed recovery of existing files prepare the files again. Archived rooms have to be restored first. |
-| OrganizationKeyCheckWrapsDeleteText | The stored keys of {{count}} files will be deleted. These files stay unprepared for recovery until a member who can open them and allows their recovery opens the room. This cannot be undone. | The stored keys of {{count}} files will be deleted. These files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the portal and unlocks their key. This cannot be undone. |
+| OrganizationKeyCheckWrapsDeleteText | The stored keys of {{count}} files will be deleted. These files stay unprepared for recovery until a member who can open them and allows their recovery opens the room. This cannot be undone. | Stored keys to delete: {{count}}. Their files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the portal and unlocks their key. This cannot be undone. |
 | OrganizationKeyCoverOthers | The files of these rooms are prepared when one of their members opens the portal. | The files of these rooms are prepared when a member who can add files there and allowed recovery of existing files opens the portal and unlocks their key. |
-| RecoveryKeyChangedWarning | Until you trust the new key, your files are not prepared for recovery with it. | Until you trust the new key, your browser does not prepare files for recovery with it. |
+| RecoveryKeyChangedWarning | Until you trust the new key, your files are not prepared for recovery with it. | Until you trust the new key, your browser does not prepare files for recovery with it. If you trust it, files you add while it is in use can also be opened by whoever holds it. |
 | RecoveryKeyChangedBarText | The recovery key of your organization has changed. New files are not prepared for recovery until you review the change. | The recovery key of your organization has changed. Your browser does not prepare new files for recovery until you review the change. |
 | OrganizationKeyReplaceText | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Every user will be asked to review the new key. | You will get 24 new words. Files that are already prepared stay with the former key until you carry them over to the new one; then the owner deletes the former stored keys. Users who have already seen the present key will be asked to review the new one. |
-| OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files added after the restore. | After a restore from a portal backup, access can be returned only for files added after the restore. |
+| OrganizationKeyBackupText | After the portal is restored from a backup, access can be returned only for files added after the restore. | A portal backup does not contain the keys of encrypted files. After a restore from it, nobody can open the encrypted files that existed before, and access can be returned only for files added after the restore. |
+| DashboardE2eRoomsDescriptionWithRecoveryKey | Encrypted rooms. Files are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. | Encrypted rooms. Files are encrypted on your device before upload. The people you invite and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. |
+| EncryptedRoomsNoKeyDescriptionWithRecoveryKey | Files in encrypted rooms are encrypted on your device. You and the room members can open them, and so can whoever holds the recovery key of your organization. | Files in encrypted rooms are encrypted on your device. You, the room members and people who have a link to the files can open them, and so can whoever holds the recovery key of your organization. |
+| PrivateRoomDescriptionWithRecoveryKey | Encrypted on your device: room members and the holder of your organization's recovery key can read the files | Encrypted on your device: room members, people who have a link to the files and the holder of your organization's recovery key can read them |
+| PrivateRoomDisclosureBodyWithRecoveryKey | Files are encrypted on your device, in your browser. They are readable by the people you invite and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. | Files are encrypted on your device, in your browser. They are readable by the people you invite, by people who have a link to them and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it. |
+| PrivateRoomPanelDescriptionWithRecoveryKey | A room for confidential files, encrypted on your device. Room members can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. | A room for confidential files, encrypted on your device. Room members and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. An encrypted room cannot be turned into a regular room. |
+| PrivateRoomsListEmptyDescriptionWithRecoveryKey | Files in encrypted rooms are encrypted on your device before upload. The people you invite can read them, and so can whoever holds the recovery key of your organization. | Files in encrypted rooms are encrypted on your device before upload. The people you invite and people who have a link to the files can read them, and so can whoever holds the recovery key of your organization. |
+| PrivateRoomsSectionNoteWithRecoveryKey | Files here are encrypted on your device: room members and the holder of your organization's recovery key can read them. | Files here are encrypted on your device: room members, people who have a link to the files and the holder of your organization's recovery key can read them. |
+| RecoveryKeyCoverageTitle | Allow recovery of your files? | Allow recovery of existing files? |
+| RecoveryKeyCoverageDecline | Not now | Don't allow |
+| RecoveryKeyCoverageDescription | Your organization uses a recovery key for encrypted rooms. If you allow it, the files that are already in your encrypted rooms, including those created before today, can be opened by whoever holds that key. | Your organization uses a recovery key for encrypted rooms. If you allow it, your browser prepares the files that are already in your encrypted rooms, including files other members added, and whoever holds that key can then open them. If you do not allow it, other members may still prepare the files you share with them. Prepared files stay prepared, even if you change your answer later. |
+| RecoveryKeyBlockLimits | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it. | Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail while the trail is on, but the record does not prevent it. Use of the words outside the portal is not recorded. Disabling the key takes nothing back from those who have already opened a file with it. |
+| RecoveryKeyIssuedFileConfirmText | Your organization returned access to files for you with its recovery key. You have not confirmed that key on this device yet. Compare the fingerprint with the one your administrator gave you outside this site. | Your organization returned access to files for you with its recovery key. You have not confirmed that key on this device yet. Compare the fingerprint with the one your administrator gave you outside this site. Files you add while this key is in use can also be opened by whoever holds it. |
+| OrganizationKeyCheckWrapsText | Enter the 24 words to check, room by room, that the prepared files open with the organization key. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail. | Enter the 24 words to check, room by room, that the stored keys of the prepared files open the encrypted names of these files. The content of the files is not checked. Nothing is deleted without your password. Reading the stored keys and the file headers is recorded in the audit trail while it is on. |
+| OrganizationKeyCheckWrapsGood | Files that can be recovered: {{count}} | Files whose stored key passed the check: {{count}} |
+| OrganizationKeyDisableText | New files will no longer be prepared for recovery, and access cannot be returned while the key is disabled. On {{date}} the stored keys will be deleted. Only the owner can enable the key again. | New files will no longer be prepared for recovery, and access cannot be returned while the key is disabled. On {{date}} the stored keys will be deleted. Copies of the database made before that still contain them. Only the owner can enable the key again. |
+| OrganizationKeyFormerDeleteText | The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone. | The stored keys made with the former key will be deleted from the portal, and the change of the key will be finished. Copies of the database made earlier still contain them, and the former words open them. This cannot be undone. |
+| OrganizationKeyDescription | With an organization key, recovery administrators can return access to files of encrypted rooms to a user who lost their encryption key. Whoever holds the 24 words of this key can open those files. | With an organization key, recovery administrators can return access to files prepared for recovery when a user loses their encryption key. Whoever holds the 24 words of this key can open those files. |
+| OrganizationKeyRoomsText | Encrypted rooms of this portal and how many of their files can be recovered. You can add a member to a room and hand them the keys of those files. | Encrypted rooms of this portal and how many of their files are prepared for recovery. You can add a member to a room and hand them the keys of those files. |
+| RestoreAccessFingerprintCompared | I compared the fingerprint with the user | I compared the fingerprint with the user outside this portal, and it is the same |
+| OrganizationKeyReplaceOrdinary | Ordinary change: nobody else knows the present words | Ordinary change: I have no reason to think that the present words are known to anyone who should not know them |
 
 ## Statements of fact (82)
 
@@ -237,7 +262,7 @@ Checked against the specification. Reading them is optional.
 | `OrganizationKeyRoomAssignOwnerText` | Org key tab: private rooms list and dialogs | {{userName}} will become the owner of the room {{roomTitle}}. The room history gets an entry. |
 | `OrganizationKeyRoomHandOutLeft` | Org key tab: private rooms list and dialogs | Files not prepared for recovery, which stay closed to this member: {{count}} |
 | `OrganizationKeyRoomHandOutText` | Org key tab: private rooms list and dialogs | Hand {{userName}} the keys of the files of {{roomTitle}} that were prepared for recovery. |
-| `OrganizationKeyRoomsText` | Org key tab: private rooms list and dialogs | Encrypted rooms of this portal and how many of their files can be recovered. You can add a member to a room and hand them the keys of those files. |
+| `OrganizationKeyRoomsText` | Org key tab: private rooms list and dialogs | Encrypted rooms of this portal and how many of their files are prepared for recovery. You can add a member to a room and hand them the keys of those files. |
 | `OrganizationKeyWordsText` | Org key tab (portal settings, Security) | These words are the organization key. They are shown only now and are not stored anywhere. If you reload or close this page before the last step, a new key has to be created. |
 | `PrivateRoomReplacedKeyBarTextWithRecoveryKey` | Private room: replaced-key notice | Files here encrypted for an encryption key you no longer have: {{count}}. An administrator of your organization may be able to return your access to them. |
 | `PrivateRoomReplacedKeyBarTitle` | Private room: replaced-key notice | Some files cannot be opened |

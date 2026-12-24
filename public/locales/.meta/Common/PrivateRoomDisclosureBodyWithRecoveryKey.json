@@ -1,9 +1,9 @@
 {
   "key_path": "PrivateRoomDisclosureBodyWithRecoveryKey",
-  "content": "Files are encrypted on your device, in your browser. They are readable by the people you invite and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it.",
-  "content_en_sha1_hash": "512518a41c6a5579546c263b99ecde79d511c74b",
+  "content": "Files are encrypted on your device, in your browser. They are readable by the people you invite, by people who have a link to them and by whoever holds the recovery key of your organization. You rely on the code your workspace serves — lock your session when you are not using it.",
+  "content_en_sha1_hash": "660753e18f3b697c1efb12d32947cd26ced7a71e",
   "created_at": "2026-12-13T15:56:07.274Z",
-  "updated_at": "2026-12-13T15:59:39.613Z",
+  "updated_at": "2026-12-24T09:00:00.000Z",
   "comment": {
     "text": "Shown in place of PrivateRoomDisclosureBody when the organization has a recovery key: body of the disclosure banner in encrypted rooms. Files are encrypted in the browser and readable by invited people and the holder of the organization's recovery key; the user relies on the code the workspace serves and should lock the session when away.",
     "is_auto": true,

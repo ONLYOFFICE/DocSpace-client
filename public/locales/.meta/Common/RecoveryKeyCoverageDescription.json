@@ -1,9 +1,9 @@
 {
   "key_path": "RecoveryKeyCoverageDescription",
-  "content": "Your organization uses a recovery key for encrypted rooms. If you allow it, the files that are already in your encrypted rooms, including those created before today, can be opened by whoever holds that key.",
-  "content_en_sha1_hash": "801d92aba80fd25c21fe212930389eada17763d8",
+  "content": "Your organization uses a recovery key for encrypted rooms. If you allow it, your browser prepares the files that are already in your encrypted rooms, including files other members added, and whoever holds that key can then open them. If you do not allow it, other members may still prepare the files you share with them. Prepared files stay prepared, even if you change your answer later.",
+  "content_en_sha1_hash": "5e2a0885768db72ec191e64387dbf5c186d5da36",
   "created_at": "2026-12-14T07:27:49.000Z",
-  "updated_at": "2026-12-14T07:27:49.000Z",
+  "updated_at": "2026-12-24T09:00:00.000Z",
   "comment": {
     "text": "Main text of the dialog that asks whether existing files may be prepared for recovery: explains that, if allowed, files already in the user's encrypted rooms, older ones included, can be opened by whoever holds the organization's recovery key.",
     "is_auto": true,

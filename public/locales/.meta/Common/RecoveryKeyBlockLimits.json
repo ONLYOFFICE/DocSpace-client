@@ -1,9 +1,9 @@
 {
   "key_path": "RecoveryKeyBlockLimits",
-  "content": "Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail, but the record does not prevent it. Disabling the key takes nothing back from those who have already opened a file with it.",
-  "content_en_sha1_hash": "9b03827883a9e3b59d2ea17fe983abb78888ad56",
+  "content": "Whoever holds the 24 words of this key can open every file prepared for recovery, including earlier files if you or another member allowed it. Access returned through the portal is recorded in the audit trail while the trail is on, but the record does not prevent it. Use of the words outside the portal is not recorded. Disabling the key takes nothing back from those who have already opened a file with it.",
+  "content_en_sha1_hash": "c30f826d7149f4e8572ae125718696fd9dcafb9d",
   "created_at": "2026-12-23T06:57:16.310Z",
-  "updated_at": "2026-12-23T06:58:34.135Z",
+  "updated_at": "2026-12-24T09:00:00.000Z",
   "comment": {
     "text": "Second paragraph of the recovery key block on the Keys management tab, for every user. The 24 words are the secret of the organization's recovery key; 'prepared for recovery' means the file has a stored key for it. Says what the audit trail and disabling the key do not protect from. 'Earlier files' are those created before the user agreed.",
     "is_auto": true,

@@ -97,6 +97,11 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 10.1 The tab says why a run of "Prepare all files" ended and what to do, with a text for each outcome; a lock of the personal key is not told as a change of the organization key. Verify: `UT recovery-key-coverage.test.ts`, `UT OrganizationKeyCoverage.test.tsx`; `texts.mjs`; locales
 - [x] 10.2 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-23: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
 
+## 11. Texts after a preliminary legal review
+
+- [x] 11.1 The texts shown on a portal with a recovery key name link holders among the readers, copies of the database, the switch of the audit trail and the limits of the check, and the administrator confirms only what they can know. The guide and the E2E specs quote the new wording. Verify: `UT wordings.test.ts`, UT of the folder `organization-key`; `texts.mjs`; locales
+- [ ] 11.2 The E2E specs of the recovery key once in Docker, then ask for the push
+
 ## Workflow follow-up
 
 - Archive this change, together with the server's part if it opens one.
